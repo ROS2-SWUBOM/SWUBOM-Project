@@ -13,5 +13,5 @@
   "mounts": [
     "source=${localWorkspaceFolder}/output,target=/app/output,type=bind"
   ],
-  "postCreateCommand": "pip install -r requirements.txt"
+  "postCreateCommand": "pip install -r requirements.txt && pip install -e ."
 }

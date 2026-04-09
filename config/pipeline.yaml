@@ -1,0 +1,21 @@
+workspace:
+  ros_ws: /ros2_ws
+  project_root: /app
+
+paths:
+  ground_truth: /app/data/nav2_humble_gt.json
+  output_dir: /app/output
+
+scanners:
+  syft: syft
+  grype: grype
+  trivy: trivy
+
+api:
+  enabled: false
+  host: 0.0.0.0
+  port: 8000
+
+options:
+  log_level: INFO
+  fail_on_missing_api_key: false
