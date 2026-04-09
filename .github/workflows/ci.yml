@@ -64,7 +64,7 @@ jobs:
       - name: Smoke test
         run: |
           docker run --rm ros2-sbom:ci bash -lc "\
-            ros2 --version && \
+            ros2 pkg list | grep -q '^nav2_amcl$' && \
             python3 -c 'import ros2_sbom; print(ros2_sbom.__version__)' && \
             grype version && \
             syft version && \
