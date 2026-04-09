@@ -16,22 +16,63 @@ CVE 매핑부터 영향 노드 추적까지 수행하는 공급망 보안 파이
 
 ```text
 SWUBOM-Project/
-├── .devcontainer/          # Dev Container entrypoint
-├── .github/workflows/      # CI/CD
-├── ros2_sbom/              # Core Python package
-├── viz/                    # Streamlit visualization
-├── api/                    # FastAPI backend
-├── frontend/               # Web UI
-├── scripts/                # Reproducibility scripts
-├── config/                 # Pipeline config
-├── data/                   # Ground truth
-├── tests/                  # Test suite
-├── output/                 # Experiment outputs (.gitignore)
+├── .devcontainer/                # Dev Container entrypoint
+├── .github/workflows/            # CI/CD
+├── ros2_sbom/                    # Core domain logic
+│   ├── collectors/               # Stage 1: metadata collection
+│   ├── resolver/                 # Stage 2: Algorithm 1, purl generation
+│   ├── parsers/                  # Scan/manifests result parsers
+│   ├── sbom/                     # Stage 3: CycloneDX generation
+│   ├── analyzer/                 # Stage 3.5: SCTS and baseline comparison
+│   ├── vulns/                    # Stage 4: CVE mapping
+│   ├── impact/                   # Stage 5: static/dynamic NTR analysis
+│   ├── services/                 # Pipeline orchestration
+│   ├── models/                   # Shared data models
+│   └── utils/                    # Config/path helpers
+├── api/                          # FastAPI backend
+│   ├── routers/
+│   ├── schemas/
+│   └── dependencies/
+├── frontend/                     # Web UI
+│   └── src/
+│       ├── components/
+│       ├── pages/
+│       └── lib/
+├── viz/                          # Streamlit visualization
+│   ├── pages/
+│   ├── components/
+│   └── data_access/
+├── scripts/                      # Reproducibility scripts
+├── config/                       # Pipeline config
+├── data/                         # Ground truth
+├── tests/                        # unit / integration / api
+├── output/                       # Experiment outputs (.gitignore)
 ├── Dockerfile
 ├── entrypoint.sh
 ├── pyproject.toml
 └── requirements.txt
 ```
+
+Stage mapping:
+
+| Stage | Directory |
+|---|---|
+| Stage 1 | `ros2_sbom/collectors` |
+| Stage 2 | `ros2_sbom/resolver` |
+| Stage 3 | `ros2_sbom/sbom` |
+| Stage 3.5 | `ros2_sbom/analyzer` |
+| Stage 4 | `ros2_sbom/vulns` |
+| Stage 5 | `ros2_sbom/impact` |
+
+| Stage | Directory | Core Contribution |
+|---|---|---|
+| Stage 1 | `collectors/` | Heterogeneous metadata collection |
+| Stage 2 | `resolver/` | Algorithm 1, purl |
+| Stage 3 | `sbom/` | CycloneDX generation |
+| Stage 3.5 | `analyzer/` | SCTS |
+| Stage 4 | `vulns/` | CVE mapping |
+| Stage 5 | `impact/` | NTR |
+| Common | `parsers/`, `services/`, `models/`, `utils/` | Support modules |
 
 ## Environment
 
