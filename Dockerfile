@@ -79,8 +79,10 @@ SHELL ["/bin/bash", "-c"]
 
 WORKDIR /app
 COPY --from=python-deps /app/.venv /app/.venv
-COPY src/ /app/src/
+COPY ros2_sbom/ /app/ros2_sbom/
+COPY config/ /app/config/
 COPY data/ /app/data/
+COPY pyproject.toml /app/pyproject.toml
 COPY entrypoint.sh /entrypoint.sh
 RUN chmod +x /entrypoint.sh
 
@@ -89,4 +91,4 @@ ENV ROS_WS=/ros2_ws
 ENV PYTHONUNBUFFERED=1
 
 ENTRYPOINT ["/entrypoint.sh"]
-CMD ["python3", "/app/src/stage1_collector.py"]
+CMD ["bash"]

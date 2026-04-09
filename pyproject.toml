@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ros2-sbom"
+version = "0.1.0"
+description = "ROS2 SBOM analysis platform scaffold"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "catkin-pkg>=0.5.0",
+  "rosdep>=0.22.0",
+  "cyclonedx-bom>=4.0,<5.0",
+  "packageurl-python>=0.11.0",
+  "PyYAML>=6.0",
+  "requests>=2.31.0",
+  "pytest>=7.0",
+  "black",
+]
+
+[tool.setuptools.packages.find]
+include = ["ros2_sbom*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
