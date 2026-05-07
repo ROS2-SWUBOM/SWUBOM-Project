@@ -16,6 +16,7 @@ Stage 1 - rosdep metadata resolver
 
 from __future__ import annotations
 
+import json
 import logging
 from pathlib import Path
 
@@ -222,6 +223,25 @@ class RosdepResolver:
 
 
 # ----------------------------------------------------------------------
+# external wrapper function
+# collector_service.py 에서 직접 사용
+# ----------------------------------------------------------------------
+
+def resolve_rosdeps(
+    rosdep_keys: list[str],
+    base_yaml: str | Path,
+    python_yaml: str | Path,
+) -> dict:
+
+    resolver = RosdepResolver(
+        base_yaml=base_yaml,
+        python_yaml=python_yaml,
+    )
+
+    return resolver.resolve_many(rosdep_keys)
+
+
+# ----------------------------------------------------------------------
 # standalone test
 # ----------------------------------------------------------------------
 
@@ -239,8 +259,6 @@ if __name__ == "__main__":
     ]
 
     result = resolver.resolve_many(test_keys)
-
-    import json
 
     print(json.dumps(
         result,
