@@ -26,6 +26,7 @@ from ros2_sbom.collectors.install_collector import (
     collect,
 )
 
+#rosdep parser
 from ros2_sbom.collectors.rosdep_parser import (
     resolve_rosdeps,
 )
