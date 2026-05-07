@@ -51,12 +51,20 @@ class RosdepResolver:
     def _load_yaml(self, path: Path) -> dict:
 
         if not path.exists():
-            logger.warning("rosdep yaml 없음: %s", path)
+
+            logger.warning(
+                "rosdep yaml 없음: %s",
+                path
+            )
+
             return {}
 
         with open(path, "r", encoding="utf-8") as f:
 
             data = yaml.safe_load(f)
+
+        if data is None:
+            data = {}
 
         logger.info(
             "rosdep yaml 로드 완료: %s (%d entries)",
@@ -66,4 +74,176 @@ class RosdepResolver:
 
         return data
 
+    # ------------------------------------------------------------------
+    # resolve single rosdep key
+    # ------------------------------------------------------------------
+
+    def resolve_key(
+        self,
+        rosdep_key: str
+    ) -> dict:
+
+        result = {
+            "apt": [],
+            "pip": [],
+            "ros": [],
+            "unknown": [],
+        }
+
+        # --------------------------------------------------------------
+        # apt mapping
+        # --------------------------------------------------------------
+
+        if rosdep_key in self.base_db:
+
+            apt_packages = self._extract_apt_packages(
+                self.base_db[rosdep_key]
+            )
+
+            result["apt"].extend(apt_packages)
+
+        # --------------------------------------------------------------
+        # pip mapping
+        # --------------------------------------------------------------
+
+        if rosdep_key in self.python_db:
+
+            pip_packages = self._extract_pip_packages(
+                self.python_db[rosdep_key]
+            )
+
+            result["pip"].extend(pip_packages)
+
+        return result
+
+    # ------------------------------------------------------------------
+    # extract apt packages
+    # ------------------------------------------------------------------
+
+    def _extract_apt_packages(
+        self,
+        rule: dict
+    ) -> list[str]:
+
+        packages = []
+
+        ubuntu_rule = rule.get("ubuntu")
+
+        if not ubuntu_rule:
+            return packages
+
+        # Case 1:
+        # ubuntu: [pkg1, pkg2]
+
+        if isinstance(ubuntu_rule, list):
+
+            packages.extend(ubuntu_rule)
+
+        # Case 2:
+        # ubuntu:
+        #   jammy:
+        #     packages: [...]
+
+        elif isinstance(ubuntu_rule, dict):
+
+            for _, distro_rule in ubuntu_rule.items():
+
+                if not isinstance(distro_rule, dict):
+                    continue
+
+                distro_packages = distro_rule.get(
+                    "packages",
+                    []
+                )
+
+                packages.extend(distro_packages)
+
+        return sorted(set(packages))
+
+    # ------------------------------------------------------------------
+    # extract pip packages
+    # ------------------------------------------------------------------
+
+    def _extract_pip_packages(
+        self,
+        rule: dict
+    ) -> list[str]:
+
+        packages = []
+
+        pip_rule = rule.get("pip")
+
+        if not pip_rule:
+            return packages
+
+        # Case 1:
+        # pip: [pkg1, pkg2]
+
+        if isinstance(pip_rule, list):
+
+            packages.extend(pip_rule)
+
+        # Case 2:
+        # pip:
+        #   packages: [...]
+
+        elif isinstance(pip_rule, dict):
+
+            packages.extend(
+                pip_rule.get(
+                    "packages",
+                    []
+                )
+            )
+
+        return sorted(set(packages))
+
+    # ------------------------------------------------------------------
+    # bulk resolve
+    # ------------------------------------------------------------------
+
+    def resolve_many(
+        self,
+        rosdep_keys: list[str]
+    ) -> dict:
+
+        resolved = {}
+
+        for key in rosdep_keys:
+
+            resolved[key] = self.resolve_key(key)
+
+        logger.info(
+            "rosdep resolve 완료 (%d keys)",
+            len(resolved),
+        )
+
+        return resolved
+
+
+# ----------------------------------------------------------------------
+# standalone test
+# ----------------------------------------------------------------------
+
+if __name__ == "__main__":
+
+    resolver = RosdepResolver(
+        base_yaml="rosdep/base.yaml",
+        python_yaml="rosdep/python.yaml",
+    )
+
+    test_keys = [
+        "rclcpp",
+        "python3-yaml",
+        "launch",
+    ]
+
+    result = resolver.resolve_many(test_keys)
+
+    import json
+
+    print(json.dumps(
+        result,
+        indent=2,
+        ensure_ascii=False
     ))
