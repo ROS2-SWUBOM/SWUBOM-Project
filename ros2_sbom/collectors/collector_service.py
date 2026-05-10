@@ -1,5 +1,5 @@
 """
-ros2_sbom/services/collector_service.py
+ros2_sbom/collectors/collector_service.py
 
 Stage 1 - Collector Orchestrator
 
@@ -26,9 +26,10 @@ from ros2_sbom.collectors.install_collector import (
     collect,
 )
 
-# 추후 연결
-# from ros2_sbom.collectors.rosdep_parser import resolve_rosdep
-
+#rosdep parser
+from ros2_sbom.collectors.rosdep_parser import (
+    resolve_rosdeps,
+)
 
 logging.basicConfig(
     level=logging.INFO,
@@ -44,10 +45,20 @@ class CollectorService:
         self,
         workspace_src: str | Path,
         install_dir: str | Path,
+        rosdep_base_yaml: str | Path,
+        rosdep_python_yaml: str | Path,
     ):
 
         self.workspace_src = Path(workspace_src)
         self.install_dir = Path(install_dir)
+
+        self.rosdep_base_yaml = Path(
+            rosdep_base_yaml
+        )
+
+        self.rosdep_python_yaml = Path(
+            rosdep_python_yaml
+        )
 
     # ------------------------------------------------------------------
     # 전체 파이프라인 실행
@@ -147,23 +158,21 @@ class CollectorService:
 
         logger.info("rosdep mapping 시작")
 
-        # 추후 rosdep_parser 연결 예정
-        # 현재 mock
-
-        resolved = {}
+        all_rosdep_keys = set()
 
         for pkg in packages:
 
             for dep in pkg["rosdep"]:
 
-                if dep not in resolved:
+                all_rosdep_keys.add(dep)
 
-                    resolved[dep] = {
-                        "apt": [],
-                        "pip": [],
-                        "ros": [],
-                        "unknown": [],
-                    }
+        resolved = resolve_rosdeps(
+            rosdep_keys=list(all_rosdep_keys),
+
+            base_yaml=self.rosdep_base_yaml,
+
+            python_yaml=self.rosdep_python_yaml,
+        )
 
         logger.info(
             "rosdep mapping 완료 (%d개)",
@@ -264,7 +273,12 @@ if __name__ == "__main__":
 
     service = CollectorService(
         workspace_src="~/ros2_ws/src",
+
         install_dir="~/ros2_ws/install",
+
+        rosdep_base_yaml="rosdep/base.yaml",
+
+        rosdep_python_yaml="rosdep/python.yaml",
     )
 
     result = service.collect_all_metadata()
