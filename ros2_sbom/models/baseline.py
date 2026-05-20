@@ -24,7 +24,8 @@ class FileHashEntry:
     sha256           : 실제 설치된 파일의 sha256
     file_type        : 파일 종류
                        "executable" / "library" / "launch" /
-                       "plugin_xml" / "python" / "other"
+                       "plugin_xml" / "plugin_library" /
+                       "python" / "interface" / "other"
     baseline_sha256  : baseline 기준 sha256 (없으면 None)
     baseline_source  : 이 baseline_sha256의 출처
     integrity_status : 비교 결과
