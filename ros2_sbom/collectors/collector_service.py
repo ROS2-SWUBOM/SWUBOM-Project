@@ -2,19 +2,25 @@
 ros2_sbom/collectors/collector_service.py
 
 Stage 1 - Collector Orchestrator
+Stage 2 - Security Metadata Integration
 
 역할
 - package.xml 메타데이터 수집
 - install/ 실제 설치 상태 수집
-- rosdep 매핑 결과 통합 (추후 연결)
+- rosdep 매핑 결과 통합
+- runtime surface / hash evidence / security status 통합
 - 최종 metadata JSON 생성
 """
 
 from __future__ import annotations
 
+import importlib
 import json
 import logging
+from dataclasses import asdict, is_dataclass
 from pathlib import Path
+from types import SimpleNamespace
+from typing import Any
 
 # collectors
 from ros2_sbom.collectors.package_parser import (
@@ -26,14 +32,20 @@ from ros2_sbom.collectors.install_collector import (
     collect,
 )
 
-#rosdep parser
+# rosdep parser
 from ros2_sbom.collectors.rosdep_parser import (
     resolve_rosdeps,
 )
 
+from ros2_sbom.resolver.security_enricher import SecurityStatusEnricher
+from ros2_sbom.resolver.unknown_classifier import (
+    build_unknown_package_summary,
+    classify_unknown_package,
+)
+
 logging.basicConfig(
     level=logging.INFO,
-    format="%(levelname)s: %(message)s"
+    format="%(levelname)s: %(message)s",
 )
 
 logger = logging.getLogger(__name__)
@@ -47,18 +59,24 @@ class CollectorService:
         install_dir: str | Path,
         rosdep_base_yaml: str | Path,
         rosdep_python_yaml: str | Path,
+        enable_security_enrichment: bool = True,
+        llm_client: Any | None = None,
     ):
 
-        self.workspace_src = Path(workspace_src)
-        self.install_dir = Path(install_dir)
+        self.workspace_src = Path(workspace_src).expanduser()
+        self.install_dir = Path(install_dir).expanduser()
 
         self.rosdep_base_yaml = Path(
             rosdep_base_yaml
-        )
+        ).expanduser()
 
         self.rosdep_python_yaml = Path(
             rosdep_python_yaml
-        )
+        ).expanduser()
+
+        self.enable_security_enrichment = enable_security_enrichment
+        self.security_enricher = SecurityStatusEnricher()
+        self.llm_client = llm_client
 
     # ------------------------------------------------------------------
     # 전체 파이프라인 실행
@@ -74,17 +92,21 @@ class CollectorService:
         # 2. install 상태 수집
         installed = self.collect_install_metadata()
 
-        # 3. rosdep 매핑 (추후 연결)
+        # 3. rosdep 매핑
         resolved = self.collect_rosdep_metadata(packages)
 
-        # 4. 통합
+        # 4. Stage 1 통합
         merged = self.merge_results(
             packages,
             installed,
             resolved,
         )
 
-        logger.info("=== Stage 1 Collector 완료 ===")
+        # 5. Stage 2 security metadata 통합
+        if self.enable_security_enrichment:
+            merged = self.attach_security_metadata(merged)
+
+        logger.info("=== Collector 완료 ===")
 
         return merged
 
@@ -105,7 +127,7 @@ class CollectorService:
 
         logger.info(
             "package.xml 파싱 완료 (%d개)",
-            len(result)
+            len(result),
         )
 
         return result
@@ -142,7 +164,7 @@ class CollectorService:
 
         logger.info(
             "install metadata 수집 완료 (%d개)",
-            len(result)
+            len(result),
         )
 
         return result
@@ -153,7 +175,7 @@ class CollectorService:
 
     def collect_rosdep_metadata(
         self,
-        packages: list[dict]
+        packages: list[dict],
     ) -> dict:
 
         logger.info("rosdep mapping 시작")
@@ -176,13 +198,13 @@ class CollectorService:
 
         logger.info(
             "rosdep mapping 완료 (%d개)",
-            len(resolved)
+            len(resolved),
         )
 
         return resolved
 
     # ------------------------------------------------------------------
-    # merge
+    # Stage 1 merge
     # ------------------------------------------------------------------
 
     def merge_results(
@@ -237,20 +259,228 @@ class CollectorService:
         return final_result
 
     # ------------------------------------------------------------------
+    # Stage 2 security integration
+    # ------------------------------------------------------------------
+
+    def attach_security_metadata(
+        self,
+        data: dict,
+    ) -> dict:
+
+        logger.info("security metadata 통합 시작")
+
+        for pkg_data in data.get("packages", []):
+
+            pkg_obj = self._build_package_object(pkg_data)
+
+            self._attach_runtime_surface(pkg_obj)
+            self._attach_file_hashes(pkg_obj)
+
+            status = self.security_enricher.enrich_security_status(pkg_obj)
+
+            if getattr(pkg_obj, "ecosystem", "unknown") == "unknown":
+                llm_result = classify_unknown_package(
+                    build_unknown_package_summary(pkg_obj),
+                    client=self.llm_client,
+                )
+                status.llm_classification = llm_result.classification
+                status.llm_confidence = llm_result.confidence
+
+            pkg_data["runtime_surface"] = self._to_dict(
+                getattr(pkg_obj, "runtime_surface", None)
+            )
+            pkg_data["file_hashes"] = [
+                self._to_dict(entry)
+                for entry in getattr(pkg_obj, "file_hashes", []) or []
+            ]
+            pkg_data["security_status"] = self._to_dict(status)
+
+        logger.info("security metadata 통합 완료")
+
+        return data
+
+    def _build_package_object(
+        self,
+        pkg_data: dict,
+    ) -> SimpleNamespace:
+
+        install_metadata = pkg_data.get("install_metadata", {}) or {}
+
+        ecosystem = self._infer_ecosystem(pkg_data)
+
+        return SimpleNamespace(
+            name=pkg_data.get("name"),
+            version=install_metadata.get("version"),
+            ecosystem=ecosystem,
+
+            depends=pkg_data.get("depends", []),
+            rosdep=pkg_data.get("rosdep", []),
+            resolved=pkg_data.get("resolved", {}),
+
+            installed=pkg_data.get("installed", False),
+            install_metadata=install_metadata,
+            install_path=install_metadata.get("install_path"),
+            install_prefix=install_metadata.get("install_path"),
+
+            baseline=pkg_data.get("baseline"),
+            runtime_surface=None,
+            file_hashes=[],
+            security_status=None,
+        )
+
+    def _infer_ecosystem(
+        self,
+        pkg_data: dict,
+    ) -> str:
+
+        resolved = pkg_data.get("resolved", {}) or {}
+
+        for value in resolved.values():
+
+            if not value:
+                continue
+
+            if value.get("apt"):
+                return "apt"
+
+            if value.get("pip"):
+                return "pip"
+
+        if pkg_data.get("installed"):
+            return "local"
+
+        return "unknown"
+
+    def _attach_runtime_surface(
+        self,
+        pkg_obj: SimpleNamespace,
+    ) -> None:
+
+        collector = self._load_collector_module(
+            "ros2_sbom.collectors.runtime_surface_collector"
+        )
+
+        if collector is None:
+            return
+
+        result = self._call_first(
+            collector,
+            (
+                "collect",
+                "collect_runtime_surface",
+            ),
+            pkg_obj,
+        )
+
+        if result is not None:
+            pkg_obj.runtime_surface = result
+
+    def _attach_file_hashes(
+        self,
+        pkg_obj: SimpleNamespace,
+    ) -> None:
+
+        collector = self._load_collector_module(
+            "ros2_sbom.collectors.hash_collector"
+        )
+
+        if collector is None:
+            return
+
+        result = self._call_first(
+            collector,
+            (
+                "collect",
+                "collect_hashes",
+                "collect_file_hashes",
+            ),
+            pkg_obj,
+        )
+
+        if result is not None:
+            pkg_obj.file_hashes = result
+
+    def _load_collector_module(
+        self,
+        module_name: str,
+    ) -> Any | None:
+
+        try:
+            return importlib.import_module(module_name)
+        except ImportError as exc:
+            logger.warning(
+                "collector module 로드 실패: %s (%s)",
+                module_name,
+                exc,
+            )
+            return None
+
+    def _call_first(
+        self,
+        target: Any,
+        names: tuple[str, ...],
+        *args: Any,
+    ) -> Any:
+
+        for name in names:
+
+            method = getattr(target, name, None)
+
+            if callable(method):
+                return method(*args)
+
+        return None
+
+    def _to_dict(
+        self,
+        value: Any,
+    ) -> Any:
+
+        if value is None:
+            return None
+
+        if is_dataclass(value):
+            return asdict(value)
+
+        if hasattr(value, "to_dict"):
+            return value.to_dict()
+
+        if isinstance(value, list):
+            return [
+                self._to_dict(item)
+                for item in value
+            ]
+
+        if isinstance(value, dict):
+            return {
+                key: self._to_dict(item)
+                for key, item in value.items()
+            }
+
+        if hasattr(value, "__dict__"):
+            return {
+                key: self._to_dict(item)
+                for key, item in vars(value).items()
+                if not key.startswith("_")
+            }
+
+        return value
+
+    # ------------------------------------------------------------------
     # save
     # ------------------------------------------------------------------
 
     def save_json(
         self,
         data: dict,
-        output_path: str | Path
+        output_path: str | Path,
     ):
 
         output_path = Path(output_path)
 
         output_path.parent.mkdir(
             parents=True,
-            exist_ok=True
+            exist_ok=True,
         )
 
         with open(output_path, "w", encoding="utf-8") as f:
@@ -259,7 +489,7 @@ class CollectorService:
                 data,
                 f,
                 indent=2,
-                ensure_ascii=False
+                ensure_ascii=False,
             )
 
         logger.info("JSON 저장 완료: %s", output_path)
@@ -285,11 +515,11 @@ if __name__ == "__main__":
 
     service.save_json(
         result,
-        "output/stage1_metadata.json"
+        "output/stage1_metadata.json",
     )
 
     print(json.dumps(
         result,
         indent=2,
-        ensure_ascii=False
+        ensure_ascii=False,
     ))
