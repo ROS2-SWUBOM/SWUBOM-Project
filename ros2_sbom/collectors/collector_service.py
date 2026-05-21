@@ -3,18 +3,12 @@ ros2_sbom/collectors/collector_service.py
 
 Stage 1 - Collector Orchestrator
 Stage 2 - Security Metadata Integration
-
-역할
-- package.xml 메타데이터 수집
-- install/ 실제 설치 상태 수집
-- rosdep 매핑 결과 통합
-- runtime surface / hash evidence / security status 통합
-- 최종 metadata JSON 생성
 """
 
 from __future__ import annotations
 
 import importlib
+import inspect
 import json
 import logging
 from dataclasses import asdict, is_dataclass
@@ -22,7 +16,6 @@ from pathlib import Path
 from types import SimpleNamespace
 from typing import Any
 
-# collectors
 from ros2_sbom.collectors.package_parser import (
     parse_workspace,
     to_dict,
@@ -32,7 +25,6 @@ from ros2_sbom.collectors.install_collector import (
     collect,
 )
 
-# rosdep parser
 from ros2_sbom.collectors.rosdep_parser import (
     resolve_rosdeps,
 )
@@ -66,53 +58,33 @@ class CollectorService:
         self.workspace_src = Path(workspace_src).expanduser()
         self.install_dir = Path(install_dir).expanduser()
 
-        self.rosdep_base_yaml = Path(
-            rosdep_base_yaml
-        ).expanduser()
-
-        self.rosdep_python_yaml = Path(
-            rosdep_python_yaml
-        ).expanduser()
+        self.rosdep_base_yaml = Path(rosdep_base_yaml).expanduser()
+        self.rosdep_python_yaml = Path(rosdep_python_yaml).expanduser()
 
         self.enable_security_enrichment = enable_security_enrichment
         self.security_enricher = SecurityStatusEnricher()
         self.llm_client = llm_client
 
-    # ------------------------------------------------------------------
-    # 전체 파이프라인 실행
-    # ------------------------------------------------------------------
-
     def collect_all_metadata(self) -> dict:
 
         logger.info("=== Stage 1 Collector 시작 ===")
 
-        # 1. package.xml 파싱
         packages = self.collect_package_metadata()
-
-        # 2. install 상태 수집
         installed = self.collect_install_metadata()
-
-        # 3. rosdep 매핑
         resolved = self.collect_rosdep_metadata(packages)
 
-        # 4. Stage 1 통합
         merged = self.merge_results(
             packages,
             installed,
             resolved,
         )
 
-        # 5. Stage 2 security metadata 통합
         if self.enable_security_enrichment:
             merged = self.attach_security_metadata(merged)
 
         logger.info("=== Collector 완료 ===")
 
         return merged
-
-    # ------------------------------------------------------------------
-    # package.xml
-    # ------------------------------------------------------------------
 
     def collect_package_metadata(self) -> list[dict]:
 
@@ -131,10 +103,6 @@ class CollectorService:
         )
 
         return result
-
-    # ------------------------------------------------------------------
-    # install/
-    # ------------------------------------------------------------------
 
     def collect_install_metadata(self) -> list[dict]:
 
@@ -169,10 +137,6 @@ class CollectorService:
 
         return result
 
-    # ------------------------------------------------------------------
-    # rosdep
-    # ------------------------------------------------------------------
-
     def collect_rosdep_metadata(
         self,
         packages: list[dict],
@@ -185,14 +149,11 @@ class CollectorService:
         for pkg in packages:
 
             for dep in pkg["rosdep"]:
-
                 all_rosdep_keys.add(dep)
 
         resolved = resolve_rosdeps(
             rosdep_keys=list(all_rosdep_keys),
-
             base_yaml=self.rosdep_base_yaml,
-
             python_yaml=self.rosdep_python_yaml,
         )
 
@@ -202,10 +163,6 @@ class CollectorService:
         )
 
         return resolved
-
-    # ------------------------------------------------------------------
-    # Stage 1 merge
-    # ------------------------------------------------------------------
 
     def merge_results(
         self,
@@ -226,15 +183,12 @@ class CollectorService:
         for pkg in packages:
 
             pkg_name = pkg["name"]
-
             install_info = install_map.get(pkg_name, {})
 
             merged_packages.append({
-
                 "name": pkg_name,
 
                 "depends": pkg["depends"],
-
                 "rosdep": pkg["rosdep"],
 
                 "resolved": {
@@ -243,7 +197,6 @@ class CollectorService:
                 },
 
                 "installed": bool(install_info),
-
                 "install_metadata": install_info,
             })
 
@@ -257,10 +210,6 @@ class CollectorService:
         logger.info("metadata 통합 완료")
 
         return final_result
-
-    # ------------------------------------------------------------------
-    # Stage 2 security integration
-    # ------------------------------------------------------------------
 
     def attach_security_metadata(
         self,
@@ -289,10 +238,12 @@ class CollectorService:
             pkg_data["runtime_surface"] = self._to_dict(
                 getattr(pkg_obj, "runtime_surface", None)
             )
+
             pkg_data["file_hashes"] = [
                 self._to_dict(entry)
                 for entry in getattr(pkg_obj, "file_hashes", []) or []
             ]
+
             pkg_data["security_status"] = self._to_dict(status)
 
         logger.info("security metadata 통합 완료")
@@ -305,13 +256,12 @@ class CollectorService:
     ) -> SimpleNamespace:
 
         install_metadata = pkg_data.get("install_metadata", {}) or {}
-
-        ecosystem = self._infer_ecosystem(pkg_data)
+        install_path = install_metadata.get("install_path")
 
         return SimpleNamespace(
             name=pkg_data.get("name"),
             version=install_metadata.get("version"),
-            ecosystem=ecosystem,
+            ecosystem=self._infer_ecosystem(pkg_data),
 
             depends=pkg_data.get("depends", []),
             rosdep=pkg_data.get("rosdep", []),
@@ -319,8 +269,8 @@ class CollectorService:
 
             installed=pkg_data.get("installed", False),
             install_metadata=install_metadata,
-            install_path=install_metadata.get("install_path"),
-            install_prefix=install_metadata.get("install_path"),
+            install_path=install_path,
+            install_prefix=install_path,
 
             baseline=pkg_data.get("baseline"),
             runtime_surface=None,
@@ -340,10 +290,10 @@ class CollectorService:
             if not value:
                 continue
 
-            if value.get("apt"):
+            if isinstance(value, dict) and value.get("apt"):
                 return "apt"
 
-            if value.get("pip"):
+            if isinstance(value, dict) and value.get("pip"):
                 return "pip"
 
         if pkg_data.get("installed"):
@@ -363,17 +313,39 @@ class CollectorService:
         if collector is None:
             return
 
-        result = self._call_first(
-            collector,
-            (
-                "collect",
+        try:
+            collect_runtime_surface = getattr(
+                collector,
                 "collect_runtime_surface",
-            ),
-            pkg_obj,
-        )
+                None,
+            )
 
-        if result is not None:
-            pkg_obj.runtime_surface = result
+            if callable(collect_runtime_surface):
+                result = self._call_collector_function(
+                    collect_runtime_surface,
+                    pkg_obj,
+                )
+                if result is not None:
+                    pkg_obj.runtime_surface = result
+                return
+
+            collect_method = getattr(collector, "collect", None)
+
+            if callable(collect_method):
+                result = self._call_collector_function(
+                    collect_method,
+                    pkg_obj,
+                )
+                if result is not None:
+                    pkg_obj.runtime_surface = result
+
+        except Exception as exc:
+            logger.warning(
+                "runtime surface 수집 실패: %s (%s)",
+                pkg_obj.name,
+                exc,
+            )
+            pkg_obj.runtime_surface = None
 
     def _attach_file_hashes(
         self,
@@ -387,18 +359,122 @@ class CollectorService:
         if collector is None:
             return
 
-        result = self._call_first(
-            collector,
-            (
-                "collect",
-                "collect_hashes",
+        if getattr(pkg_obj, "runtime_surface", None) is None:
+            pkg_obj.file_hashes = []
+            return
+
+        try:
+            collect_file_hashes = getattr(
+                collector,
                 "collect_file_hashes",
-            ),
-            pkg_obj,
+                None,
+            )
+
+            if callable(collect_file_hashes):
+                result = collect_file_hashes(
+                    pkg_obj.install_prefix,
+                    pkg_obj.runtime_surface,
+                    self._extract_baseline_hashes(pkg_obj),
+                    self._extract_baseline_source(pkg_obj),
+                )
+
+                if result is not None:
+                    pkg_obj.file_hashes = result
+
+                return
+
+            enrich_runtime_hashes = getattr(
+                collector,
+                "enrich_runtime_hashes",
+                None,
+            )
+
+            if callable(enrich_runtime_hashes):
+                result = enrich_runtime_hashes(
+                    pkg_obj,
+                    pkg_obj.install_prefix,
+                    self._extract_baseline_hashes(pkg_obj),
+                )
+
+                if result is not None:
+                    pkg_obj.file_hashes = getattr(result, "file_hashes", [])
+
+        except Exception as exc:
+            logger.warning(
+                "file hash 수집 실패: %s (%s)",
+                pkg_obj.name,
+                exc,
+            )
+            pkg_obj.file_hashes = []
+
+    def _extract_baseline_hashes(
+        self,
+        pkg_obj: SimpleNamespace,
+    ) -> dict | None:
+
+        baseline = getattr(pkg_obj, "baseline", None)
+
+        if baseline is None:
+            return None
+
+        if isinstance(baseline, dict):
+            return (
+                baseline.get("file_hashes")
+                or baseline.get("hashes")
+                or baseline.get("baseline_hashes")
+            )
+
+        return (
+            getattr(baseline, "file_hashes", None)
+            or getattr(baseline, "hashes", None)
+            or getattr(baseline, "baseline_hashes", None)
         )
 
-        if result is not None:
-            pkg_obj.file_hashes = result
+    def _extract_baseline_source(
+        self,
+        pkg_obj: SimpleNamespace,
+    ) -> str | None:
+
+        baseline = getattr(pkg_obj, "baseline", None)
+
+        if baseline is None:
+            return None
+
+        if isinstance(baseline, dict):
+            return baseline.get("baseline_source")
+
+        return getattr(baseline, "baseline_source", None)
+
+    def _call_collector_function(
+        self,
+        method: Any,
+        pkg_obj: SimpleNamespace,
+    ) -> Any:
+
+        try:
+            parameters = inspect.signature(method).parameters
+        except (TypeError, ValueError):
+            return method(pkg_obj)
+
+        param_count = len(parameters)
+
+        if param_count == 1:
+            return method(pkg_obj)
+
+        if param_count == 2:
+            return method(
+                pkg_obj.install_prefix,
+                pkg_obj.name,
+            )
+
+        if param_count == 3:
+            return method(
+                pkg_obj.install_prefix,
+                pkg_obj.name,
+                getattr(pkg_obj, "baseline", None),
+            )
+
+        return method(pkg_obj)
 
     def _load_collector_module(
         self,
@@ -414,22 +490,6 @@ class CollectorService:
                 exc,
             )
             return None
-
-    def _call_first(
-        self,
-        target: Any,
-        names: tuple[str, ...],
-        *args: Any,
-    ) -> Any:
-
-        for name in names:
-
-            method = getattr(target, name, None)
-
-            if callable(method):
-                return method(*args)
-
-        return None
 
     def _to_dict(
         self,
@@ -466,10 +526,6 @@ class CollectorService:
 
         return value
 
-    # ------------------------------------------------------------------
-    # save
-    # ------------------------------------------------------------------
-
     def save_json(
         self,
         data: dict,
@@ -495,19 +551,12 @@ class CollectorService:
         logger.info("JSON 저장 완료: %s", output_path)
 
 
-# ----------------------------------------------------------------------
-# 단독 실행
-# ----------------------------------------------------------------------
-
 if __name__ == "__main__":
 
     service = CollectorService(
         workspace_src="~/ros2_ws/src",
-
         install_dir="~/ros2_ws/install",
-
         rosdep_base_yaml="rosdep/base.yaml",
-
         rosdep_python_yaml="rosdep/python.yaml",
     )
 
