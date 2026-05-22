@@ -1,73 +1,34 @@
-from dataclasses import dataclass
-
-
-@dataclass
-class BaselineInfo:
-    baseline_source: str
-    baseline_trust: str
-    baseline_available: bool
-    provenance_status: str
+from ros2_sbom.models.baseline import BaselineInfo
 
 
 class BaselineCollector:
 
-    def determine_provenance(self, pkg):
+    def load_apt_baseline(self, pkg_name: str) -> BaselineInfo | None:
         """
-        official / local / unknown 판단
+        apt 기반 baseline 조회 (stub 구현)
+        실제로는 rosdep / apt DB 연결 가능
         """
-        eco = pkg.get("ecosystem", "unknown")
 
-        if eco in ["ros", "apt", "pip"]:
+        # TODO: 실제 apt/db 연동
+        return None
+
+
+    def determine_provenance(self, pkg) -> str:
+        name = pkg.get("name", "")
+
+        if name.startswith("ros") or "nav2" in name:
             return "official"
-        elif eco == "unknown":
-            return "unknown"
-        return "local"
 
-    def determine_baseline_source(self, pkg):
-        """
-        baseline이 어디서 왔는지
-        """
-        eco = pkg.get("ecosystem", "unknown")
+        return "unknown"
 
-        if eco == "ros":
-            return "rosdistro"
-        elif eco == "apt":
+
+    def determine_baseline_source(self, pkg) -> str:
+        if pkg.get("ecosystem") == "apt":
             return "package_manager"
-        elif eco == "pip":
-            return "pypi"
-        return "none"
+        return "unknown"
 
-    def determine_baseline_trust(self, pkg):
-        """
-        신뢰도 평가
-        """
-        prov = self.determine_provenance(pkg)
 
-        if prov == "official":
+    def determine_baseline_trust(self, pkg) -> str:
+        if pkg.get("ecosystem") in ["apt", "ros"]:
             return "high"
-        elif prov == "local":
-            return "medium"
         return "low"
-
-    def load_baseline(self, pkg_name: str):
-        """
-        임시 baseline DB (Stage2용 mock)
-        → 나중에 rosdep / apt DB 연결됨
-        """
-        known_packages = {
-            "rclcpp",
-            "nav2_amcl",
-            "nav2_planner",
-            "python3-numpy",
-            "libyaml-cpp-dev",
-        }
-
-        return pkg_name in known_packages
-
-    def collect(self, pkg: dict) -> BaselineInfo:
-        return BaselineInfo(
-            baseline_source=self.determine_baseline_source(pkg),
-            baseline_trust=self.determine_baseline_trust(pkg),
-            baseline_available=self.load_baseline(pkg.get("name", "")),
-            provenance_status=self.determine_provenance(pkg),
-        )
