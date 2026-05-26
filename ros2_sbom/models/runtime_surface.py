@@ -9,7 +9,26 @@ ROS 2 패키지의 런타임 실행 표면 데이터 모델
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import List
+from typing import Dict, List
+
+
+@dataclass
+class RuntimeSurfaceDiff:
+    added: Dict[str, List[str]] = field(default_factory=dict)
+    removed: Dict[str, List[str]] = field(default_factory=dict)
+
+    def has_changes(self) -> bool:
+        return any(self.added.values()) or any(self.removed.values())
+
+    def is_empty(self) -> bool:
+        return not self.has_changes()
+
+    def to_dict(self) -> dict:
+        return {
+            "added": self.added,
+            "removed": self.removed,
+            "changed": self.has_changes(),
+        }
 
 
 @dataclass
@@ -34,6 +53,7 @@ class RuntimeSurface:
     plugin_libraries:   List[str] = field(default_factory=list)
     python_files:       List[str] = field(default_factory=list)
     message_interfaces: List[str] = field(default_factory=list)
+    baseline_diff:      RuntimeSurfaceDiff | None = None
 
     def is_empty(self) -> bool:
         """실행 표면이 완전히 비어있는지 여부"""
@@ -70,6 +90,8 @@ class RuntimeSurface:
             "plugin_libraries":   self.plugin_libraries,
             "python_files":       self.python_files,
             "message_interfaces": self.message_interfaces,
+            "baseline_diff":      self.baseline_diff.to_dict()
+                                  if self.baseline_diff else None,
         }
 
     def __repr__(self) -> str:
