@@ -38,14 +38,14 @@ def collect_runtime_surface(install_dir: str | Path, pkg_name: str) -> RuntimeSu
     package_root = _resolve_package_root(install_dir, pkg_name)
     install_root = Path(install_dir).expanduser().resolve()
 
-    plugin_xml_files = collect_plugin_xml(package_root, install_root)
+    plugin_xml_abs = collect_plugin_xml(package_root, install_root)
 
     return RuntimeSurface(
         executables=collect_executables(package_root, pkg_name),
         libraries=collect_libraries(package_root, pkg_name),
         launch_files=collect_launch_files(package_root, pkg_name),
-        plugin_xml_files=plugin_xml_files,
-        plugin_libraries=collect_plugin_libraries(plugin_xml_files, install_root),
+        plugin_xml_files=[_safe_relative(Path(p), package_root) for p in plugin_xml_abs],
+        plugin_libraries=collect_plugin_libraries(plugin_xml_abs, package_root),
         python_files=collect_python_files(package_root, pkg_name),
         message_interfaces=collect_message_interfaces(package_root, pkg_name),
     )
@@ -141,7 +141,6 @@ def collect_plugin_xml(
     install_dir: str | Path,
     install_root: Path,
 ) -> list[str]:
-
     result = []
 
     for path in _iter_files(install_root):
@@ -156,7 +155,7 @@ def collect_plugin_xml(
 
 def collect_plugin_libraries(
     plugin_xml_files: Iterable[str | Path],
-    install_root: Path,
+    pkg_root: Path,
 ) -> list[str]:
 
     result: list[str] = []
@@ -165,7 +164,7 @@ def collect_plugin_libraries(
         path = Path(entry)
 
         for declared in _extract_library_paths(path):
-            resolved = _resolve_plugin_library_path(declared, install_root)
+            resolved = _resolve_plugin_library_path(declared, pkg_root)
             if resolved not in result:
                 result.append(resolved)
 
@@ -258,7 +257,7 @@ def _resolve_plugin_library_path(declared: str, root: Path) -> str:
     for c in candidates:
         try:
             if c.exists():
-                return str(c.resolve())
+                return _safe_relative(c, root)
         except Exception:
             continue
 
@@ -273,6 +272,7 @@ def _plugin_library_candidates(declared: str, root: Path) -> list[Path]:
         root / declared_p,
         root / "lib" / declared_p,
         root / f"lib{name}.so",
+        root / "lib" / f"lib{name}.so",
         root / "lib" / name,
     ]
 
