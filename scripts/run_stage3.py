@@ -1,0 +1,92 @@
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+from typing import Any
+
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
+DEFAULT_STAGE2_INPUT = PROJECT_ROOT / "output" / "stage2_metadata.json"
+FALLBACK_STAGE1_INPUT = PROJECT_ROOT / "output" / "stage1_metadata.json"
+DEFAULT_OUTPUT = PROJECT_ROOT / "output" / "ros2_sbom.cdx.json"
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(
+        description="Generate the ROS 2 CycloneDX Extended SBOM."
+    )
+    parser.add_argument(
+        "--input",
+        type=Path,
+        default=None,
+        help="Stage metadata JSON input path. Defaults to stage2_metadata.json, then falls back to stage1_metadata.json.",
+    )
+    parser.add_argument(
+        "--output",
+        type=Path,
+        default=DEFAULT_OUTPUT,
+        help="CycloneDX JSON output path.",
+    )
+    args = parser.parse_args(argv)
+
+    input_path = _resolve_input_path(args.input)
+    stage_data = _read_json(input_path)
+
+    from ros2_sbom.sbom.sbom_generator import SBOMGenerator
+
+    bom = SBOMGenerator().generate(stage_data)
+    payload = bom.to_dict() if hasattr(bom, "to_dict") else bom
+    if not isinstance(payload, dict):
+        raise TypeError("SBOMGenerator.generate() must return a CycloneDXBOM or dictionary.")
+
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(
+        json.dumps(payload, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
+
+    component_count = len(payload.get("components", []))
+    print(f"Input: {input_path}")
+    print(f"Generated {component_count} components: {args.output}")
+    return 0
+
+
+def _resolve_input_path(input_path: Path | None) -> Path:
+    if input_path is not None:
+        if not input_path.exists():
+            raise FileNotFoundError(f"Input metadata file not found: {input_path}")
+        return input_path
+
+    if DEFAULT_STAGE2_INPUT.exists():
+        return DEFAULT_STAGE2_INPUT
+
+    if FALLBACK_STAGE1_INPUT.exists():
+        print(
+            f"[WARN] {DEFAULT_STAGE2_INPUT} not found. "
+            f"Falling back to {FALLBACK_STAGE1_INPUT}."
+        )
+        return FALLBACK_STAGE1_INPUT
+
+    raise FileNotFoundError(
+        "No metadata input found. Expected one of:\n"
+        f"  - {DEFAULT_STAGE2_INPUT}\n"
+        f"  - {FALLBACK_STAGE1_INPUT}\n"
+        "Run Stage 1/2 first or pass --input explicitly."
+    )
+
+
+def _read_json(path: Path) -> dict[str, Any]:
+    with path.open("r", encoding="utf-8") as input_file:
+        data = json.load(input_file)
+    if not isinstance(data, dict):
+        raise ValueError("Stage metadata JSON root must be an object.")
+    return data
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

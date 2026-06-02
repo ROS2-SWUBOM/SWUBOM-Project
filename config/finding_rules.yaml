@@ -1,0 +1,63 @@
+rules:
+  - id: suspicious_network_behavior
+    severity: medium
+    confidence: 0.7
+    threshold: 2
+    description: Network-related API usage was detected multiple times.
+    conditions:
+      - evidence_kind: keyword_match
+        keyword_category: network
+    allowlist_key: allowed_network_packages
+
+  - id: suspicious_subprocess_behavior
+    severity: medium
+    confidence: 0.7
+    threshold: 1
+    description: Subprocess or shell execution behavior was detected.
+    conditions:
+      - evidence_kind: keyword_match
+        keyword_category: subprocess
+    allowlist_key: allowed_subprocess_packages
+
+  - id: suspicious_launch_behavior
+    severity: medium
+    confidence: 0.7
+    threshold: 1
+    description: Suspicious launch pattern was detected.
+    conditions:
+      - evidence_kind: launch_pattern
+    allowlist_key: allowed_launch_packages
+
+  - id: unexpected_native_extension
+    severity: high
+    confidence: 0.8
+    threshold: 1
+    description: Unexpected native extension was detected.
+    conditions:
+      - evidence_kind: native_extension
+
+  - id: plugin_library_mismatch
+    severity: high
+    confidence: 0.85
+    threshold: 1
+    description: Plugin XML library path does not match observed runtime libraries.
+    conditions:
+      - evidence_kind: path_mismatch
+
+  - id: runtime_surface_changed
+    severity: medium
+    confidence: 0.75
+    threshold: 1
+    description: Runtime surface status changed from the expected baseline.
+    conditions:
+      - field: security_status.runtime_surface_status
+        value: changed
+
+  - id: executable_surface_changed
+    severity: medium
+    confidence: 0.75
+    threshold: 1
+    description: Executable runtime surface changed from the expected baseline.
+    conditions:
+      - field: security_status.runtime_surface_status
+        value: suspicious
