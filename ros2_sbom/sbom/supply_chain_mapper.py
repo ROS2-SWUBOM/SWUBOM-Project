@@ -1,9 +1,3 @@
-"""
-ros2_sbom/sbom/supply_chain_mapper.py
-
-Stage 3 — 보안 상태·무결성 정보를 CycloneDX supply_chain:* properties로 변환한다.
-"""
-
 from __future__ import annotations
 
 from collections.abc import Mapping
@@ -11,63 +5,90 @@ from typing import Any
 
 from ros2_sbom.models.sbom import CycloneDXProperty
 
-_STATUS_KEYS = (
-    ("provenance_status",      "supply_chain:provenance_status"),
-    ("integrity_status",       "supply_chain:integrity_status"),
-    ("runtime_surface_status", "supply_chain:runtime_surface_status"),
-)
-
 
 class SupplyChainPropertyMapper:
-    def map_properties(self, pkg: Any) -> list[CycloneDXProperty]:
-        props: list[CycloneDXProperty] = []
-        props.extend(self.map_status_properties(pkg))
-        props.extend(self.map_baseline_properties(pkg))
-        return props
+    """Translate Stage 2 supply-chain metadata into CycloneDX properties."""
 
-    def map_status_properties(self, pkg: Any) -> list[CycloneDXProperty]:
-        m = _mapping(pkg)
-        ss = _mapping(m.get("security_status") or {})
-        props: list[CycloneDXProperty] = []
-        for field, prop_name in _STATUS_KEYS:
-            val = ss.get(field)
-            if val is not None:
-                props.append(_property(prop_name, val))
-        return props
+    def map_properties(self, pkg: dict[str, Any]) -> list[CycloneDXProperty]:
+        properties = self.map_status_properties(pkg)
+        properties.extend(self.map_baseline_properties(pkg))
+        return properties
 
-    def map_baseline_properties(self, pkg: Any) -> list[CycloneDXProperty]:
-        m = _mapping(pkg)
-        file_hashes = m.get("file_hashes") or []
-        source = _aggregate_baseline_source(file_hashes)
-        props = [_property("supply_chain:baseline_source", source)]
+    def map_status_properties(self, pkg: dict[str, Any]) -> list[CycloneDXProperty]:
+        security_status = _mapping(pkg.get("security_status"))
 
-        # baseline_trust: baseline이 있으면 "verified", 없으면 "unknown"
-        trust = "unknown" if source in ("none", "no_baseline") else "verified"
-        props.append(_property("supply_chain:baseline_trust", trust))
-        return props
+        properties = [
+            _property(
+                "supply_chain:provenance_status",
+                security_status.get("provenance_status"),
+                "unknown",
+            ),
+            _property(
+                "supply_chain:integrity_status",
+                security_status.get("integrity_status"),
+                "no_baseline",
+            ),
+            _property(
+                "supply_chain:runtime_surface_status",
+                security_status.get("runtime_surface_status"),
+                "unknown",
+            ),
+            _property(
+                "supply_chain:behavior_evidence_status",
+                security_status.get("behavior_evidence_status"),
+                "none",
+            ),
+        ]
+
+        derived_label = security_status.get("derived_label")
+        if derived_label not in (None, ""):
+            properties.append(
+                CycloneDXProperty(
+                    name="supply_chain:derived_label",
+                    value=str(derived_label),
+                )
+            )
+
+        return properties
+
+    def map_baseline_properties(self, pkg: dict[str, Any]) -> list[CycloneDXProperty]:
+        baseline = _mapping(pkg.get("baseline"))
+
+        baseline_source = (
+            baseline.get("baseline_source")
+            or pkg.get("baseline_source")
+            or self._aggregate_baseline_source(pkg.get("file_hashes", []))
+        )
+        baseline_trust = baseline.get("baseline_trust") or pkg.get("baseline_trust")
+
+        return [
+            _property("supply_chain:baseline_source", baseline_source, "none"),
+            _property("supply_chain:baseline_trust", baseline_trust, "unknown"),
+        ]
+
+    def _aggregate_baseline_source(self, file_hashes: Any) -> str:
+        if not isinstance(file_hashes, list):
+            return "none"
+
+        sources = {
+            str(entry.get("baseline_source"))
+            for entry in file_hashes
+            if isinstance(entry, Mapping) and entry.get("baseline_source")
+        }
+        if not sources:
+            return "none"
+        if len(sources) == 1:
+            return sources.pop()
+        return "mixed"
 
 
-def _aggregate_baseline_source(file_hashes: Any) -> str:
-    if not isinstance(file_hashes, list) or len(file_hashes) == 0:
-        return "none"
-    sources: set[str] = {
-        str(item.get("baseline_source", "none"))
-        for item in file_hashes
-        if isinstance(item, Mapping)
-    }
-    sources.discard("")
-    if not sources:
-        return "none"
-    if len(sources) == 1:
-        return sources.pop()
-    return "mixed"
-
-
-def _mapping(obj: Any) -> dict[str, Any]:
-    if isinstance(obj, Mapping):
-        return obj  # type: ignore[return-value]
+def _mapping(value: Any) -> Mapping[str, Any]:
+    if isinstance(value, Mapping):
+        return value
     return {}
 
 
-def _property(name: str, value: Any) -> CycloneDXProperty:
+def _property(name: str, value: Any, default: str) -> CycloneDXProperty:
+    if value in (None, ""):
+        value = default
     return CycloneDXProperty(name=name, value=str(value))
