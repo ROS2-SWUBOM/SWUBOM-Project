@@ -141,7 +141,10 @@ class TestNativeExtensions:
 
 class TestPluginXmlPaths:
     def test_mismatch_detected(self, extractor, tmp_path):
-        xml = tmp_path / "plugins.xml"
+        # XML 경로에 패키지 이름(test_package)이 포함돼야 필터를 통과함
+        own_dir = tmp_path / "test_package"
+        own_dir.mkdir()
+        xml = own_dir / "plugins.xml"
         xml.write_text(
             '<library path="my_special_plugin">'
             '<class type="Foo" base_class_type="Bar"/>'
@@ -157,7 +160,9 @@ class TestPluginXmlPaths:
         assert "path_mismatch" in kinds
 
     def test_matching_library_no_mismatch(self, extractor, tmp_path):
-        xml = tmp_path / "plugins.xml"
+        own_dir = tmp_path / "test_package"
+        own_dir.mkdir()
+        xml = own_dir / "plugins.xml"
         xml.write_text('<library path="my_plugin"><class type="X" base_class_type="Y"/></library>')
         pkg = _pkg(
             plugin_xml_files=[str(xml)],
@@ -180,6 +185,31 @@ class TestPluginXmlPaths:
         evidence = extractor.extract(pkg)
         mismatch = [e for e in evidence if e.kind == "path_mismatch"]
         assert mismatch == []
+
+    def test_foreign_package_xml_ignored(self, extractor, tmp_path):
+        # stage2가 다른 패키지의 XML을 섞어넣어도 자기 패키지 이름이 없으면 무시
+        foreign_xml = tmp_path / "other_package" / "plugins.xml"
+        foreign_xml.parent.mkdir()
+        foreign_xml.write_text(
+            '<library path="foreign_lib"><class type="X" base_class_type="Y"/></library>'
+        )
+        pkg = _pkg(plugin_xml_files=[str(foreign_xml)], libraries=[])
+        evidence = extractor.extract(pkg)
+        mismatch = [e for e in evidence if e.kind == "path_mismatch"]
+        assert mismatch == []
+
+    def test_own_xml_mismatch_still_detected(self, extractor, tmp_path):
+        # 자기 패키지 XML의 mismatch는 여전히 탐지돼야 함
+        own_dir = tmp_path / "test_package"
+        own_dir.mkdir()
+        own_xml = own_dir / "plugins.xml"
+        own_xml.write_text(
+            '<library path="missing_lib"><class type="X" base_class_type="Y"/></library>'
+        )
+        pkg = _pkg(plugin_xml_files=[str(own_xml)], libraries=[])
+        evidence = extractor.extract(pkg)
+        mismatch = [e for e in evidence if e.kind == "path_mismatch"]
+        assert len(mismatch) == 1
 
 
 # ---------------------------------------------------------------------------

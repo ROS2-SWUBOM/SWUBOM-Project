@@ -125,7 +125,13 @@ class StaticEvidenceExtractor:
     def _check_plugin_xml_paths(self, pkg: dict[str, Any]) -> list[EvidenceItem]:
         evidence: list[EvidenceItem] = []
         rs = pkg.get("runtime_surface", {})
-        plugin_xml_files: list[str] = rs.get("plugin_xml_files", [])
+        pkg_name: str = pkg.get("name", "")
+        # stage2가 워크스페이스 전체 plugin XML을 모든 패키지에 공유하는 문제 방지:
+        # 경로에 패키지 이름이 포함된 XML만 검사한다.
+        plugin_xml_files: list[str] = [
+            x for x in rs.get("plugin_xml_files", [])
+            if pkg_name and pkg_name in x
+        ]
         runtime_libs: list[str] = rs.get("libraries", [])
 
         # runtime library 이름 집합 (lib 접두사 제거, .so 제거)
