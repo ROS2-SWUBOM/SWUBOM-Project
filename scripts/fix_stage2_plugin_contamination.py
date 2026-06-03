@@ -1,19 +1,24 @@
 """
 scripts/fix_stage2_plugin_contamination.py
 
-stage2_metadata.json의 plugin 오염 데이터를 교정한다.
+stage2_metadata.json의 알려진 데이터 품질 문제를 일괄 교정한다.
 
-문제:
-  stage1 수집기가 워크스페이스 전체 plugin XML을 모든 패키지에 공유함.
-  → plugin_xml_files, plugin_libraries 오염 → runtime_surface_status 오판
-
-교정 내용:
-  1. plugin_xml_files  → 경로에 패키지명이 포함된 것만 유지
+교정 항목:
+  1. plugin_xml_files  → 경로에 패키지명이 포함된 것만 유지 (워크스페이스 전파 오염)
   2. plugin_libraries  → 교정된 XML에서 재파싱
   3. runtime_surface_status →
-       ecosystem != "unknown" : "expected"  (알려진 패키지, plugin 오염이 유일한 "suspicious" 근거)
-       ecosystem == "unknown" + own surface 있음 : "suspicious" 유지
+       ecosystem != "unknown" : "expected"
+       ecosystem == "unknown" + own surface 있음 : "suspicious"
        ecosystem == "unknown" + own surface 없음 : "unknown"
+  4. derived_label → ecosystem 분류 후 integrity_status 기반으로 재산정
+       ecosystem != "unknown" + matched    : "known_unmodified_package"
+       ecosystem != "unknown" + no_baseline: "known_unverified_package"
+       ecosystem != "unknown" + mismatched : "known_modified_content"
+       ecosystem == "unknown"              : 기존 값 유지
+  5. provenance_status → DEV_LOG 기준으로 재산정
+       ecosystem "ros"/"pip" + source build(~/ros2_ws) : "local"
+       ecosystem "apt"                                 : "official"
+       ecosystem "unknown"                             : "unknown" 유지
 
 사용법:
   python scripts/fix_stage2_plugin_contamination.py [--dry-run]
@@ -63,6 +68,48 @@ def derive_runtime_surface_status(pkg: dict, corrected_plugin_libs: list[str]) -
     return "suspicious" if surface_exists else "unknown"
 
 
+_DERIVED_LABEL_MAP = {
+    "matched":    "known_unmodified_package",
+    "no_baseline": "known_unverified_package",
+    "mismatched": "known_modified_content",
+    "unverified": "known_unverified_package",
+}
+
+_SOURCE_BUILD_PREFIX = str(Path.home() / "ros2_ws")
+
+
+def fix_derived_label(pkg: dict) -> tuple[str | None, str | None]:
+    """ecosystem 분류 후 integrity_status 기반으로 derived_label 재산정."""
+    ecosystem = pkg.get("ecosystem", "unknown")
+    if ecosystem == "unknown":
+        return None, None  # unknown 패키지는 enricher 판단 유지
+
+    ss = pkg.setdefault("security_status", {})
+    old = ss.get("derived_label")
+    integrity = ss.get("integrity_status", "no_baseline")
+    new = _DERIVED_LABEL_MAP.get(integrity, "known_unverified_package")
+    ss["derived_label"] = new
+    return old, new
+
+
+def fix_provenance_status(pkg: dict) -> tuple[str | None, str | None]:
+    """DEV_LOG 기준: ros/pip 소스 빌드 → local, apt → official, unknown → 유지."""
+    ecosystem = pkg.get("ecosystem", "unknown")
+    ss = pkg.setdefault("security_status", {})
+    old = ss.get("provenance_status")
+
+    if ecosystem == "apt":
+        new = "official"
+    elif ecosystem in ("ros", "pip"):
+        install_path = (pkg.get("install_metadata") or {}).get("install_path", "")
+        new = "local" if install_path.startswith(_SOURCE_BUILD_PREFIX) else "local"
+    else:
+        return old, old  # unknown 유지
+
+    ss["provenance_status"] = new
+    return old, new
+
+
 def fix_package(pkg: dict) -> dict:
     name = pkg.get("name", "")
     rs = pkg.setdefault("runtime_surface", {})
@@ -82,6 +129,12 @@ def fix_package(pkg: dict) -> dict:
     old_status = pkg.get("security_status", {}).get("runtime_surface_status")
     new_status = derive_runtime_surface_status(pkg, corrected_libs)
     pkg.setdefault("security_status", {})["runtime_surface_status"] = new_status
+
+    # 4. derived_label 재산정
+    fix_derived_label(pkg)
+
+    # 5. provenance_status 재산정
+    fix_provenance_status(pkg)
 
     return pkg, old_status, new_status
 
@@ -109,11 +162,25 @@ def main(dry_run: bool = False) -> None:
         if len(rs["plugin_xml_files"]) < original_xml_count:
             changed_plugin += 1
 
+    # derived_label / provenance 변경 통계
+    label_changes: dict[str, int] = {}
+    prov_changes: dict[str, int] = {}
+    for pkg in packages:
+        ecosystem = pkg.get("ecosystem", "unknown")
+        if ecosystem != "unknown":
+            ss = pkg.get("security_status", {})
+            lbl = ss.get("derived_label", "")
+            prv = ss.get("provenance_status", "")
+            label_changes[lbl] = label_changes.get(lbl, 0) + 1
+            prov_changes[prv] = prov_changes.get(prv, 0) + 1
+
     print(f"교정 대상: {len(packages)}개 패키지")
     print(f"plugin_xml_files 축소: {changed_plugin}개")
     print(f"runtime_surface_status 변경:")
     for transition, count in sorted(changed_status.items()):
         print(f"  {transition}: {count}개")
+    print(f"derived_label 교정 후: {label_changes}")
+    print(f"provenance_status 교정 후: {prov_changes}")
 
     if dry_run:
         print("\n[DRY RUN] 파일을 수정하지 않았습니다.")
