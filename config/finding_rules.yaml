@@ -53,11 +53,4 @@ rules:
       - field: security_status.runtime_surface_status
         value: changed
 
-  - id: executable_surface_changed
-    severity: medium
-    confidence: 0.75
-    threshold: 1
-    description: Executable runtime surface changed from the expected baseline.
-    conditions:
-      - field: security_status.runtime_surface_status
-        value: suspicious
+  
