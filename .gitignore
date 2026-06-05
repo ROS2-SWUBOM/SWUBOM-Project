@@ -7,3 +7,5 @@ __pycache__/
 data/rosdep_cache/
 *.json.bak
 build.log
+syft_result.json
+trivy_result.json
