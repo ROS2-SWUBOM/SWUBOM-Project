@@ -9,7 +9,32 @@ ROS 2 패키지의 런타임 실행 표면 데이터 모델
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import List
+from typing import Dict, List, Optional   # 🔥 (민서/세연 연결 안정화용 추가)
+
+
+@dataclass
+class RuntimeSurfaceDiff:
+    """
+    baseline runtime surface 대비 현재 설치 surface의 변화 evidence
+
+    added/removed는 각 runtime surface 필드별 상대 경로 목록이다.
+    """
+    added: Dict[str, List[str]] = field(default_factory=dict)
+    removed: Dict[str, List[str]] = field(default_factory=dict)
+
+    def has_changes(self) -> bool:
+        return any(self.added.values()) or any(self.removed.values())
+
+    # 🔥 추가 (안정성)
+    def is_empty(self) -> bool:
+        return not self.has_changes()
+
+    def to_dict(self) -> dict:
+        return {
+            "added": self.added,
+            "removed": self.removed,
+            "changed": self.has_changes(),
+        }
 
 
 @dataclass
@@ -34,6 +59,10 @@ class RuntimeSurface:
     plugin_libraries:   List[str] = field(default_factory=list)
     python_files:       List[str] = field(default_factory=list)
     message_interfaces: List[str] = field(default_factory=list)
+    baseline_diff:      RuntimeSurfaceDiff | None = None
+
+    # 🔥 민서/세연/재희 협업 연결 필드 (Stage2 안정화)
+    provenance_hint: Optional[str] = None
 
     def is_empty(self) -> bool:
         """실행 표면이 완전히 비어있는지 여부"""
@@ -53,12 +82,13 @@ class RuntimeSurface:
         - executable 있음
         - launch 파일 있음
         - plugin .so 있음
-        중 하나라도 해당하면 suspicious 후보
+        - shared library 있음 (세연/민서 기준 추가)
         """
         return bool(
             self.executables or
             self.launch_files or
-            self.plugin_libraries
+            self.plugin_libraries or
+            self.libraries
         )
 
     def to_dict(self) -> dict:
@@ -70,6 +100,11 @@ class RuntimeSurface:
             "plugin_libraries":   self.plugin_libraries,
             "python_files":       self.python_files,
             "message_interfaces": self.message_interfaces,
+            "baseline_diff":      self.baseline_diff.to_dict()
+                                  if self.baseline_diff else None,
+
+            # 🔥 Stage2 연결 (민서 → 세연 → 재희 pipeline)
+            "provenance_hint": self.provenance_hint,
         }
 
     def __repr__(self) -> str:

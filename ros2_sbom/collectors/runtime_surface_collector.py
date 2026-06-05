@@ -26,24 +26,26 @@ LAUNCH_SUFFIXES = (
 INTERFACE_SUFFIXES = (".msg", ".srv", ".action")
 
 
-def collect_runtime_surface(install_dir: str | Path | None, pkg_name: str) -> RuntimeSurface:
+# =========================================================
+# MAIN API
+# =========================================================
+
+def collect_runtime_surface(install_dir: str | Path, pkg_name: str) -> RuntimeSurface:
     """
     Collect runtime surface metadata for a package.
-
-    ``install_dir`` can be either the package install prefix
-    (``install/<pkg>``) or a workspace install root containing ``<pkg>``.
-    Returned paths are relative to the package install prefix when possible.
-    If a discovered file is outside the install prefix, its absolute path is returned.
+    install_dir can be install/<pkg> or workspace install root.
     """
     package_root = _resolve_package_root(install_dir, pkg_name)
-    plugin_xml_files = collect_plugin_xml(package_root, pkg_name)
+    install_root = Path(install_dir).expanduser().resolve()
+
+    plugin_xml_abs = collect_plugin_xml(package_root, install_root)
 
     return RuntimeSurface(
         executables=collect_executables(package_root, pkg_name),
         libraries=collect_libraries(package_root, pkg_name),
         launch_files=collect_launch_files(package_root, pkg_name),
-        plugin_xml_files=plugin_xml_files,
-        plugin_libraries=collect_plugin_libraries(plugin_xml_files, package_root),
+        plugin_xml_files=[_safe_relative(Path(p), package_root) for p in plugin_xml_abs],
+        plugin_libraries=collect_plugin_libraries(plugin_xml_abs, package_root),
         python_files=collect_python_files(package_root, pkg_name),
         message_interfaces=collect_message_interfaces(package_root, pkg_name),
     )
@@ -65,23 +67,33 @@ def enrich_runtime_surface(
     return pkg
 
 
+# =========================================================
+# DIFF
+# =========================================================
+
 def compare_with_baseline_surface(
     current: RuntimeSurface,
     baseline: RuntimeSurface,
 ) -> RuntimeSurfaceDiff:
+
     added: dict[str, list[str]] = {}
     removed: dict[str, list[str]] = {}
 
     for field_name in _surface_field_names():
-        current_values = set(getattr(current, field_name, []) or [])
-        baseline_values = set(getattr(baseline, field_name, []) or [])
+        current_values = set(getattr(current, field_name))
+        baseline_values = set(getattr(baseline, field_name))
+
         added[field_name] = sorted(current_values - baseline_values)
         removed[field_name] = sorted(baseline_values - current_values)
 
     return RuntimeSurfaceDiff(added=added, removed=removed)
 
 
-def collect_executables(install_dir: str | Path | None, pkg_name: str) -> list[str]:
+# =========================================================
+# COLLECTORS
+# =========================================================
+
+def collect_executables(install_dir: str | Path, pkg_name: str) -> list[str]:
     root = _resolve_package_root(install_dir, pkg_name)
     executable_root = root / "lib" / pkg_name
 
@@ -89,99 +101,112 @@ def collect_executables(install_dir: str | Path | None, pkg_name: str) -> list[s
         return []
 
     result = []
-
     for path in _iter_files(executable_root):
-        if _is_shared_library(path) or _is_python_file(path):
+        try:
+            if _is_shared_library(path) or _is_python_file(path):
+                continue
+            if os.access(path, os.X_OK):
+                result.append(_safe_relative(path, root))
+        except Exception:
             continue
-
-        if os.access(path, os.X_OK):
-            result.append(_relative(path, root))
 
     return sorted(result)
 
 
-def collect_libraries(install_dir: str | Path | None, pkg_name: str) -> list[str]:
+def collect_libraries(install_dir: str | Path, pkg_name: str) -> list[str]:
     root = _resolve_package_root(install_dir, pkg_name)
 
     return sorted(
-        _relative(path, root)
+        _safe_relative(path, root)
         for path in _iter_files(root)
         if _is_shared_library(path)
     )
 
 
-def collect_launch_files(install_dir: str | Path | None, pkg_name: str) -> list[str]:
+def collect_launch_files(install_dir: str | Path, pkg_name: str) -> list[str]:
     root = _resolve_package_root(install_dir, pkg_name)
 
     return sorted(
-        _relative(path, root)
+        _safe_relative(path, root)
         for path in _iter_files(root)
         if path.name.endswith(LAUNCH_SUFFIXES)
     )
 
 
-def collect_plugin_xml(install_dir: str | Path | None, pkg_name: str) -> list[str]:
-    root = _resolve_package_root(install_dir, pkg_name)
+# =========================================================
+# PLUGINS (FIXED)
+# =========================================================
+
+def collect_plugin_xml(
+    install_dir: str | Path,
+    install_root: Path,
+) -> list[str]:
     result = []
 
-    for path in _iter_files(root):
+    for path in _iter_files(install_root):
         if path.suffix.lower() != ".xml":
             continue
 
         if _extract_library_paths(path):
-            result.append(_relative(path, root))
+            result.append(str(path.resolve()))
 
-    return sorted(result)
+    return sorted(set(result))
 
 
 def collect_plugin_libraries(
     plugin_xml_files: Iterable[str | Path],
-    install_dir: str | Path | None = None,
+    pkg_root: Path,
 ) -> list[str]:
-    root = _safe_resolve(install_dir)
+
     result: list[str] = []
 
     for entry in plugin_xml_files:
-        path = Path(entry).expanduser()
+        path = Path(entry)
 
-        if not path.is_absolute() and root is not None:
-            path = root / path
-
-        for declared_path in _extract_library_paths(path):
-            library_path = _resolve_plugin_library_path(declared_path, root)
-
-            if library_path not in result:
-                result.append(library_path)
+        for declared in _extract_library_paths(path):
+            resolved = _resolve_plugin_library_path(declared, pkg_root)
+            if resolved not in result:
+                result.append(resolved)
 
     return sorted(result)
 
 
-def collect_python_files(install_dir: str | Path | None, pkg_name: str) -> list[str]:
+def collect_python_files(install_dir: str | Path, pkg_name: str) -> list[str]:
     root = _resolve_package_root(install_dir, pkg_name)
 
     return sorted(
-        _relative(path, root)
+        _safe_relative(path, root)
         for path in _iter_files(root)
         if _is_python_file(path) and not path.name.endswith(LAUNCH_SUFFIXES)
     )
 
 
-def collect_message_interfaces(install_dir: str | Path | None, pkg_name: str) -> list[str]:
+def collect_message_interfaces(install_dir: str | Path, pkg_name: str) -> list[str]:
     root = _resolve_package_root(install_dir, pkg_name)
 
     return sorted(
-        _relative(path, root)
+        _safe_relative(path, root)
         for path in _iter_files(root)
         if path.suffix in INTERFACE_SUFFIXES
     )
 
 
-def _resolve_package_root(install_dir: str | Path | None, pkg_name: str) -> Path:
-    root = _safe_resolve(install_dir)
+# =========================================================
+# PATH RESOLUTION FIX (CORE FIX)
+# =========================================================
 
-    if root is None:
-        return Path("__missing_install_prefix__").resolve()
+def _safe_relative(path: Path, root: Path) -> str:
+    """
+    Prevent runtime crash when install/src/build paths mismatch.
+    """
+    try:
+        return path.resolve().relative_to(root.resolve()).as_posix()
+    except Exception:
+        return str(path.resolve())
 
+
+def _resolve_package_root(install_dir: str | Path, pkg_name: str) -> Path:
+    root = Path(install_dir).expanduser().resolve()
     nested = root / pkg_name
 
     if nested.exists() and (nested / "share").exists():
@@ -190,32 +215,15 @@ def _resolve_package_root(install_dir: str | Path | None, pkg_name: str) -> Path
     return root
 
 
-def _safe_resolve(path: str | Path | None) -> Path | None:
-    if path is None:
-        return None
-
-    if str(path).strip() == "":
-        return None
-
-    return Path(path).expanduser().resolve()
-
-
 def _iter_files(root: Path) -> Iterable[Path]:
     if not root.exists():
         return []
+    return (p for p in root.rglob("*") if p.is_file())
 
-    return (path for path in root.rglob("*") if path.is_file())
 
-
-def _relative(path: Path, root: Path) -> str:
-    path = path.resolve()
-    root = root.resolve()
-
-    try:
-        return path.relative_to(root).as_posix()
-    except ValueError:
-        return path.as_posix()
-
+# =========================================================
+# HELPERS
+# =========================================================
 
 def _is_shared_library(path: Path) -> bool:
     name = path.name
@@ -227,67 +235,46 @@ def _is_python_file(path: Path) -> bool:
 
 
 def _extract_library_paths(xml_path: Path) -> list[str]:
-    if not xml_path.exists() or not xml_path.is_file():
+    if not xml_path.exists():
         return []
 
     try:
         tree = ET.parse(xml_path)
     except ET.ParseError:
         return []
-    except OSError:
-        return []
 
     result = []
-
-    for library in tree.getroot().iter("library"):
-        path = library.attrib.get("path")
-
-        if path:
-            result.append(path)
+    for lib in tree.getroot().iter("library"):
+        if "path" in lib.attrib:
+            result.append(lib.attrib["path"])
 
     return result
 
 
-def _resolve_plugin_library_path(declared_path: str, root: Path | None) -> str:
-    if root is None:
-        return declared_path
+def _resolve_plugin_library_path(declared: str, root: Path) -> str:
+    candidates = _plugin_library_candidates(declared, root)
 
-    candidates = _plugin_library_candidates(declared_path, root)
+    for c in candidates:
+        try:
+            if c.exists():
+                return _safe_relative(c, root)
+        except Exception:
+            continue
 
-    for candidate in candidates:
-        if candidate.exists() and candidate.is_file():
-            return _relative(candidate, root)
-
-    return declared_path
+    return declared
 
 
-def _plugin_library_candidates(declared_path: str, root: Path) -> list[Path]:
-    declared = Path(declared_path)
-    name = declared.name
-    stem = name[:-3] if name.endswith(".so") else name
+def _plugin_library_candidates(declared: str, root: Path) -> list[Path]:
+    declared_p = Path(declared)
+    name = declared_p.name
 
-    candidates = [
-        root / declared,
-        root / "lib" / declared,
-        root / f"{declared_path}.so",
-        root / "lib" / f"{declared_path}.so",
-        root / "lib" / f"lib{stem}.so",
+    return [
+        root / declared_p,
+        root / "lib" / declared_p,
+        root / f"lib{name}.so",
+        root / "lib" / f"lib{name}.so",
+        root / "lib" / name,
     ]
-
-    if name.startswith("lib"):
-        candidates.append(root / "lib" / f"{stem}.so")
-
-    result: list[Path] = []
-    seen: set[Path] = set()
-
-    for candidate in candidates:
-        normalized = candidate.resolve()
-
-        if normalized not in seen:
-            seen.add(normalized)
-            result.append(candidate)
-
-    return result
 
 
 def _surface_field_names() -> tuple[str, ...]:
