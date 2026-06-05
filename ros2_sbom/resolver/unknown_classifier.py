@@ -59,3 +59,39 @@ def classify_unknown_package(
         confidence=float(result.get("confidence", 0.0)),
         reason=str(result.get("reason", "")),
     )
+
+def build_unknown_package_summary_from_dict(pkg: dict) -> dict:
+    """
+    stage2_metadata.json의 dict 형식 패키지에서 요약 생성.
+    extract_unknown_packages.py에서 사용.
+    """
+    surface = pkg.get("runtime_surface", {}) or {}
+    status = pkg.get("security_status", {}) or {}
+
+    def count(key: str) -> int:
+        val = surface.get(key, [])
+        return len(val) if isinstance(val, list) else 0
+
+    keyword_evidence = status.get("keyword_evidence", {}) or {}
+
+    declared_deps = []
+    for dep in (pkg.get("depends", {}) or {}).get("exec", []) or []:
+        if isinstance(dep, dict):
+            declared_deps.append(dep.get("name", ""))
+        elif isinstance(dep, str):
+            declared_deps.append(dep)
+
+    return {
+        "package": pkg.get("name", ""),
+        "declared_dependencies": declared_deps,
+        "executables_count": count("executables"),
+        "libraries_count": count("libraries"),
+        "launch_files_count": count("launch_files"),
+        "plugin_count": count("plugin_libraries"),
+        "message_interfaces": bool(count("message_interfaces")),
+        "keyword_summary": {
+            "network_api": keyword_evidence.get("network", 0),
+            "subprocess_api": keyword_evidence.get("subprocess", 0),
+            "base64_api": keyword_evidence.get("obfuscation", 0),
+        },
+    }
