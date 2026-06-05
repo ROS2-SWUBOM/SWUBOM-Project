@@ -10,27 +10,5 @@ data/python.yaml
 data/rosdep_manifest.json
 *.json.bak
 build.log
-CLAUDE.md
-DEV_LOG.md
-
-# ROS
-*.bag
-*.bag.active
-
-# 스캐너 원본 출력 (Syft / Grype / Trivy)
-data/syft_*.json
-data/grype_*.json
-data/trivy_*.json
-data/scan_*/
-
-# SBOM 산출물
-*.spdx
-*.spdx.json
-*.cdx.json
-
-# 대용량 모델·바이너리
-*.pt
-*.pth
-*.onnx
-*.db
-*.sqlite
+syft_result.json
+trivy_result.json

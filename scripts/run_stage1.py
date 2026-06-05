@@ -8,7 +8,6 @@
     python3 scripts/fetch_rosdep.py   # 최초 1회 또는 업데이트 시
 """
 
-import json
 import sys
 from pathlib import Path
 
@@ -17,9 +16,10 @@ sys.path.insert(0, str(PROJECT_ROOT))
 
 from ros2_sbom.collectors.collector_service import CollectorService
 
-BASE_YAML   = PROJECT_ROOT / "data" / "base.yaml"
+BASE_YAML = PROJECT_ROOT / "data" / "base.yaml"
 PYTHON_YAML = PROJECT_ROOT / "data" / "python.yaml"
-OUTPUT_PATH = PROJECT_ROOT / "output" / "stage1_metadata.json"
+OUTPUT_STAGE1_PATH = PROJECT_ROOT / "output" / "stage1_metadata.json"
+OUTPUT_STAGE2_PATH = PROJECT_ROOT / "output" / "stage2_metadata.json"
 
 if not BASE_YAML.exists() or not PYTHON_YAML.exists():
     print("[ERROR] rosdep 데이터 파일이 없습니다. 먼저 실행하세요:")
@@ -34,8 +34,11 @@ service = CollectorService(
 )
 
 result = service.collect_all_metadata()
-service.save_json(result, OUTPUT_PATH)
+
+service.save_json(result, OUTPUT_STAGE1_PATH)
+service.save_json(result, OUTPUT_STAGE2_PATH)
 
 print(f"\n=== Stage 1 완료 ===")
 print(f"총 패키지:    {result['package_count']}개")
-print(f"결과 저장:    {OUTPUT_PATH}")
+print(f"Stage 1 저장: {OUTPUT_STAGE1_PATH}")
+print(f"Stage 2 저장: {OUTPUT_STAGE2_PATH}")
