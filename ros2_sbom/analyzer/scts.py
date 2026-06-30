@@ -30,6 +30,10 @@ class SCTSReport:
         }
 
 
+def calculate_scts() -> dict[str, str]:
+    return {"stage": "3.5", "status": "available"}
+
+
 class SCTSAggregator:
     WEIGHTS = {
         "provenance": 0.25,
@@ -104,7 +108,11 @@ class SCTSAggregator:
     def _impact_exposure_score(self, pkg_name: str, impact_map: dict | None) -> float:
         if not impact_map:
             return 0.0
-        pkg_impacts = impact_map.get(pkg_name, [])
+        package_impacts = impact_map.get("packages", impact_map)
+        if not isinstance(package_impacts, dict):
+            return 0.0
+
+        pkg_impacts = package_impacts.get(pkg_name, [])
         if not pkg_impacts:
             return 0.0
         max_score = max(

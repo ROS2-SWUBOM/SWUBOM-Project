@@ -1,81 +1,85 @@
-"""
-SCTS 집계 실행 스크립트.
+#!/usr/bin/env python3
+"""Run Stage 4.5 SCTS aggregation."""
 
-실행: python scripts/run_stage4_5.py
-      python scripts/run_stage4_5.py --impact output/stage5_impact.json (선택)
-입력: output/stage2_metadata.json
-출력: output/scts_report.json
-"""
+from __future__ import annotations
 
 import argparse
 import json
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
+from typing import Any
+
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT))
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 from ros2_sbom.analyzer.scts import SCTSAggregator
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser(description="Run SCTS aggregation (Stage 4.5)")
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Run Stage 4.5 SCTS aggregation.")
     parser.add_argument(
         "--stage2",
-        default=str(ROOT / "output" / "stage2_metadata.json"),
-        help="stage2 metadata JSON 경로 (기본: output/stage2_metadata.json)",
+        type=Path,
+        default=ROOT / "output" / "stage2_metadata.json",
+        help="Stage 2 metadata JSON path.",
     )
     parser.add_argument(
         "--impact",
+        type=Path,
         default=None,
-        help="stage5 impact JSON 경로 (선택, 없으면 impact_exposure=0.0)",
+        help="Optional Stage 5 impact JSON path.",
     )
     parser.add_argument(
         "--output",
-        default=str(ROOT / "output" / "scts_report.json"),
-        help="출력 경로 (기본: output/scts_report.json)",
+        type=Path,
+        default=ROOT / "output" / "scts_report.json",
+        help="SCTS report output path.",
     )
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
 
-    stage2_path = Path(args.stage2)
-    out_path = Path(args.output)
+    if not args.stage2.exists():
+        raise FileNotFoundError(f"Stage 2 metadata not found: {args.stage2}")
 
-    if not stage2_path.exists():
-        print(f"[ERROR] 입력 파일 없음: {stage2_path}")
-        sys.exit(1)
-
-    stage2 = json.loads(stage2_path.read_text(encoding="utf-8"))
-
-    impact_map = None
-    if args.impact:
-        impact_path = Path(args.impact)
-        if impact_path.exists():
-            impact_map = json.loads(impact_path.read_text(encoding="utf-8"))
-            print(f"[INFO] Impact 데이터 로드: {impact_path}")
-        else:
-            print(f"[WARN] Impact 파일 없음 (무시): {impact_path}")
+    stage2 = _read_json(args.stage2)
+    impact_map = _read_optional_impact(args.impact)
 
     aggregator = SCTSAggregator()
     reports = aggregator.aggregate_all(stage2, impact_map)
 
-    out_path.parent.mkdir(parents=True, exist_ok=True)
     result = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "total_packages": len(reports),
         "weight_basis": SCTSAggregator.WEIGHTS,
-        "reports": [r.to_dict() for r in reports],
+        "reports": [report.to_dict() for report in reports],
     }
-    out_path.write_text(
-        json.dumps(result, indent=2, ensure_ascii=False), encoding="utf-8"
-    )
-    print(f"[OK] {len(reports)}개 패키지 SCTS 집계 완료 → {out_path}")
 
-    sorted_reports = sorted(reports, key=lambda r: r.weighted_total)
-    print("\n[하위 5개 패키지 (위험도 높음)]")
-    for r in sorted_reports[:5]:
-        print(f"  {r.package_name}: {r.weighted_total:.4f}")
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    print(f"Generated SCTS report for {len(reports)} packages: {args.output}")
+    for report in sorted(reports, key=lambda item: item.weighted_total)[:5]:
+        print(f"  {report.package_name}: {report.weighted_total:.4f}")
+    return 0
+
+
+def _read_json(path: Path) -> dict[str, Any]:
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(data, dict):
+        raise ValueError(f"JSON root must be an object: {path}")
+    return data
+
+
+def _read_optional_impact(path: Path | None) -> dict[str, Any] | None:
+    if path is None:
+        return None
+    if not path.exists():
+        print(f"Warning: impact file not found, continuing without impact exposure: {path}")
+        return None
+    return _read_json(path)
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

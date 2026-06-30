@@ -29,7 +29,7 @@ def build_unknown_package_summary(pkg: Any) -> dict[str, Any]:
             "executables": values("executables"),
             "libraries": values("libraries"),
             "launch_files": values("launch_files"),
-            "plugin_xml": values("plugin_xml"),
+            "plugin_xml_files": values("plugin_xml_files"),
             "plugin_libraries": values("plugin_libraries"),
             "python_files": values("python_files"),
             "message_interfaces": values("message_interfaces"),
@@ -56,9 +56,17 @@ def classify_unknown_package(
 
     return LLMClassification(
         classification=str(result.get("classification", "unknown_unverified_package")),
-        confidence=float(result.get("confidence", 0.0)),
+        confidence=_clamp_confidence(result.get("confidence", 0.0)),
         reason=str(result.get("reason", "")),
     )
+
+
+def _clamp_confidence(value: Any) -> float:
+    try:
+        confidence = float(value)
+    except (TypeError, ValueError):
+        return 0.0
+    return max(0.0, min(1.0, confidence))
 
 def build_unknown_package_summary_from_dict(pkg: dict) -> dict:
     """

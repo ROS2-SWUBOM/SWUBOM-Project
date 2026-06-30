@@ -67,7 +67,7 @@ class StaticEvidenceExtractor:
         python_files: list[str] = pkg.get("runtime_surface", {}).get("python_files", [])
 
         for filepath in python_files:
-            path = Path(filepath)
+            path = _resolve_surface_path(pkg, filepath)
             if not path.exists() or path.suffix == ".so":
                 continue
             try:
@@ -98,7 +98,7 @@ class StaticEvidenceExtractor:
         compiled = [(p, re.compile(p)) for p in LAUNCH_SUSPICIOUS_PATTERNS]
 
         for filepath in launch_files:
-            path = Path(filepath)
+            path = _resolve_surface_path(pkg, filepath)
             if not path.exists():
                 continue
             try:
@@ -143,7 +143,7 @@ class StaticEvidenceExtractor:
                 runtime_lib_stems.add(stem[3:])  # "amcl_core"
 
         for xml_path in plugin_xml_files:
-            path = Path(xml_path)
+            path = _resolve_surface_path(pkg, xml_path)
             if not path.exists():
                 continue
             declared = self._parse_plugin_library_paths(path)
@@ -203,3 +203,24 @@ class StaticEvidenceExtractor:
                 ))
 
         return evidence
+
+
+def _resolve_surface_path(pkg: dict[str, Any], filepath: Any) -> Path:
+    path = Path(str(filepath)).expanduser()
+    if path.is_absolute():
+        return path
+
+    install_metadata = pkg.get("install_metadata", {}) or {}
+    roots = [
+        install_metadata.get("install_path"),
+        pkg.get("install_path"),
+        pkg.get("path"),
+    ]
+    for root in roots:
+        if not root:
+            continue
+        candidate = Path(str(root)).expanduser() / path
+        if candidate.exists():
+            return candidate
+
+    return path

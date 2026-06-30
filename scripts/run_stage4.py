@@ -26,7 +26,6 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from ros2_sbom.analyzer.behavior_findings import BehaviorFindingGenerator
-from ros2_sbom.analyzer.context_rule_engine import ContextRuleEngine
 from ros2_sbom.analyzer.integrity_findings import IntegrityFindingGenerator
 from ros2_sbom.analyzer.static_evidence_extractor import StaticEvidenceExtractor
 from ros2_sbom.models.finding import FindingCollection, FindingReport
@@ -57,7 +56,6 @@ def run_stage4(stage2_path: Path, output_path: Path) -> FindingCollection:
     logger.info("Target packages: %d", len(packages))
 
     evidence_extractor = StaticEvidenceExtractor()
-    context_rule_engine = ContextRuleEngine()
     integrity_generator = IntegrityFindingGenerator()
     behavior_generator = BehaviorFindingGenerator()
 
@@ -75,7 +73,6 @@ def run_stage4(stage2_path: Path, output_path: Path) -> FindingCollection:
             findings = _process_package(
                 pkg=pkg,
                 evidence_extractor=evidence_extractor,
-                context_rule_engine=context_rule_engine,
                 integrity_generator=integrity_generator,
                 behavior_generator=behavior_generator,
             )
@@ -110,14 +107,12 @@ def run_stage4(stage2_path: Path, output_path: Path) -> FindingCollection:
 def _process_package(
     pkg: dict[str, Any],
     evidence_extractor: StaticEvidenceExtractor,
-    context_rule_engine: ContextRuleEngine,
     integrity_generator: IntegrityFindingGenerator,
     behavior_generator: BehaviorFindingGenerator,
 ) -> list[FindingReport]:
     evidence = evidence_extractor.extract(pkg) or []
 
     findings: list[FindingReport] = []
-    findings.extend(context_rule_engine.evaluate(pkg, evidence) or [])
     findings.extend(integrity_generator.generate(pkg) or [])
     findings.extend(behavior_generator.generate(pkg, evidence) or [])
 

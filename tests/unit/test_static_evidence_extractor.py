@@ -73,6 +73,18 @@ class TestScanPythonFiles:
         sources = [e.source for e in evidence if e.kind == "keyword_match"]
         assert any(":2" in s for s in sources)
 
+    def test_relative_python_file_resolves_from_install_path(self, extractor, tmp_path):
+        py = tmp_path / "lib" / "test_package" / "node.py"
+        py.parent.mkdir(parents=True)
+        py.write_text("import socket\n")
+        pkg = _pkg(python_files=["lib/test_package/node.py"])
+        pkg["install_metadata"] = {"install_path": str(tmp_path)}
+
+        evidence = extractor.extract(pkg)
+        details = [e.detail for e in evidence if e.kind == "keyword_match"]
+
+        assert any("network" in detail for detail in details)
+
 
 # ---------------------------------------------------------------------------
 # launch_pattern — Launch 파일 스캔
