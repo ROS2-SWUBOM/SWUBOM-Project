@@ -1,0 +1,24 @@
+{
+  "fixtures": [
+    {
+      "name": "d2_unknown_network",
+      "python_files": ["network.py"],
+      "expected_finding_ids": ["suspicious_network_behavior"]
+    },
+    {
+      "name": "d2_unknown_subprocess",
+      "python_files": ["subprocess.py"],
+      "expected_finding_ids": ["suspicious_subprocess_behavior"]
+    },
+    {
+      "name": "d2_unknown_obfuscation",
+      "python_files": ["obfuscation.py"],
+      "expected_finding_ids": ["suspicious_obfuscation_behavior"]
+    },
+    {
+      "name": "d2_unknown_clean",
+      "python_files": ["clean.py"],
+      "expected_finding_ids": []
+    }
+  ]
+}

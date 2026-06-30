@@ -75,6 +75,14 @@ class StaticEvidenceExtractor:
             except OSError:
                 continue
 
+            if "exec(" in text and "base64.b64decode" in text:
+                evidence.append(EvidenceItem(
+                    kind="decode_exec",
+                    source=f"{filepath}:1",
+                    detail="base64 decode result is passed to exec",
+                    confidence=0.9,
+                ))
+
             for category, keywords in KEYWORD_CATEGORIES.items():
                 for keyword in keywords:
                     for lineno, line in enumerate(text.splitlines(), start=1):

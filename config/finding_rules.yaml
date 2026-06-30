@@ -53,4 +53,11 @@ rules:
       - field: security_status.runtime_surface_status
         value: changed
 
+  - id: suspicious_obfuscation_behavior
+    severity: high
+    confidence: 0.9
+    threshold: 1
+    description: Decode-to-execute behavior was detected.
+    conditions:
+      - evidence_kind: decode_exec
   
