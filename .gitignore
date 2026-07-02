@@ -9,3 +9,11 @@ data/rosdep_cache/
 build.log
 syft_result.json
 trivy_result.json
+
+# SBOM 품질 평가 도구 (로컬 설치, 커밋 대상 아님)
+sbomqs
+sbomqs_*.tar.gz
+
+# 실험 산출물 / 캐시
+output/_audit/
+output/_cache/
