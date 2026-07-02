@@ -4,6 +4,7 @@ from ros2_sbom.models.impact import ImpactReport, ImpactStatus
 
 
 CRITICAL_CONFIG = {
+    "remapping": {"match_base_name": True},
     "interfaces": [
         {"name": "/cmd_vel", "kind": "topic", "criticality": "critical", "weight": 1.0},
         {"name": "/navigate_to_pose", "kind": "action", "criticality": "medium", "weight": 0.4},
@@ -145,3 +146,62 @@ def test_action_interface_from_runtime_graph():
 
     assert result.impact_status == ImpactStatus.CRITICAL_INTERFACE_REACHABLE
     assert result.best_path.interface_kind == "action"
+
+
+def test_runtime_remapped_topic_matches_critical_base_name():
+    stage2 = {"packages": [{"name": "drive_pkg", "runtime_surface": {"executables": ["driver"]}}]}
+    runtime_graph = {
+        "nodes": [
+            {
+                "package": "drive_pkg",
+                "node": "/driver",
+                "publishers": ["/robot1/cmd_vel"],
+            }
+        ]
+    }
+    findings = [
+        {
+            "report_id": "r5",
+            "finding_id": "drive_issue",
+            "package_name": "drive_pkg",
+            "severity": "high",
+            "confidence": 1.0,
+        }
+    ]
+
+    report = analyze_static_impact(stage2, findings, CRITICAL_CONFIG, runtime_graph=runtime_graph)
+    result = report.packages["drive_pkg"][0]
+
+    assert result.impact_status == ImpactStatus.CRITICAL_INTERFACE_REACHABLE
+    assert result.best_path.target_interface == "/cmd_vel"
+    assert any(edge.kind == "topic_remapped_to" for edge in result.best_path.edges)
+
+
+def test_keyword_interface_path_is_marked_inferred_only():
+    graph = VDGraph(CRITICAL_CONFIG)
+    graph.build_from_stage2(
+        {
+            "packages": [
+                {
+                    "name": "nav2_controller",
+                    "runtime_surface": {"executables": ["controller_server"]},
+                }
+            ]
+        }
+    )
+    graph.add_findings(
+        [
+            {
+                "report_id": "r6",
+                "finding_id": "keyword_issue",
+                "package_name": "nav2_controller",
+                "severity": "medium",
+                "confidence": 1.0,
+            }
+        ]
+    )
+
+    paths = graph.top_k_paths("finding:r6")
+
+    assert paths[0].target_interface == "/cmd_vel"
+    assert paths[0].inferred_only is True

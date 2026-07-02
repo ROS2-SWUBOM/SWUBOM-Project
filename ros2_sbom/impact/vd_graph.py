@@ -68,12 +68,17 @@ class VDGraph:
     """Vehicle dependency graph for Stage 5 impact analysis."""
 
     def __init__(self, critical_config: dict[str, Any] | None = None) -> None:
+        self.critical_config = critical_config or {}
         self.nodes: dict[str, VDNode] = {}
         self.edges: list[VDEdge] = []
         self._adjacency: dict[str, list[VDEdge]] = {}
         self._edge_keys: set[tuple[str, str, str]] = set()
-        self.critical_interfaces = _load_critical_interfaces(critical_config or {})
+        self.critical_interfaces = _load_critical_interfaces(self.critical_config)
         self._critical_by_node = {interface.node_id: interface for interface in self.critical_interfaces}
+        self._critical_by_pair = {
+            (interface.kind, interface.name): interface
+            for interface in self.critical_interfaces
+        }
 
     def build_from_stage2(self, stage2_data: dict[str, Any]) -> None:
         for pkg in stage2_data.get("packages", []):
@@ -114,10 +119,17 @@ class VDGraph:
                 ("action_clients", "action", "node_calls_action"),
             ):
                 for name in _list_values(item.get(key)):
-                    interface_name = remappings.get(str(name), str(name))
+                    raw_name = str(name)
+                    interface_name = remappings.get(raw_name, raw_name)
                     interface_id = f"{kind}:{interface_name}"
                     self.add_node(interface_id, kind, {"name": interface_name, "runtime": True})
                     self.add_edge(node_id, interface_id, edge_kind, 1.0, source, InferenceMethod.EXPLICIT)
+                    self._connect_runtime_critical_alias(
+                        observed_id=interface_id,
+                        observed_name=interface_name,
+                        kind=kind,
+                        source=source,
+                    )
 
     def add_findings(self, findings: list[dict[str, Any]]) -> dict[str, str]:
         start_nodes: dict[str, str] = {}
@@ -169,7 +181,7 @@ class VDGraph:
             critical = self._critical_by_node.get(current)
             if critical and edges:
                 distance = len(edges)
-                inferred_only = all(edge.inference_method == InferenceMethod.KEYWORD for edge in edges)
+                inferred_only = self._is_inferred_only_path(edges)
                 candidates.append(
                     ImpactPath(
                         target_interface=critical.name,
@@ -200,6 +212,12 @@ class VDGraph:
     def critical_weight(self, interface_name: str, interface_kind: str) -> float:
         interface = self._critical_by_node.get(f"{interface_kind}:{interface_name}")
         return interface.weight if interface else 0.0
+
+    def _is_inferred_only_path(self, edges: list[VDEdge]) -> bool:
+        interface_edges = [edge for edge in edges if edge.dst in self._critical_by_node]
+        if not interface_edges:
+            return False
+        return all(edge.inference_method == InferenceMethod.KEYWORD for edge in interface_edges)
 
     def has_package(self, package_name: str) -> bool:
         return f"pkg:{package_name}" in self.nodes
@@ -404,6 +422,34 @@ class VDGraph:
         evidence = "keyword" if method == InferenceMethod.KEYWORD else "stage2_runtime_surface"
         self.add_edge(src, interface.node_id, edge_kind, confidence, evidence, method)
 
+    def _connect_runtime_critical_alias(
+        self,
+        observed_id: str,
+        observed_name: str,
+        kind: str,
+        source: str,
+    ) -> None:
+        critical = self._critical_by_pair.get((kind, observed_name))
+        if critical is None and _match_base_name_enabled(self.critical_config):
+            critical = _find_base_name_match(kind, observed_name, self.critical_interfaces)
+
+        if critical is None or critical.node_id == observed_id:
+            return
+
+        self.add_node(
+            critical.node_id,
+            critical.kind,
+            {"name": critical.name, "criticality": critical.criticality, "weight": critical.weight},
+        )
+        self.add_edge(
+            observed_id,
+            critical.node_id,
+            f"{kind}_remapped_to",
+            1.0,
+            source,
+            InferenceMethod.EXPLICIT,
+        )
+
 
 def _load_critical_interfaces(config: dict[str, Any]) -> list[CriticalInterface]:
     interfaces = []
@@ -423,6 +469,27 @@ def _load_critical_interfaces(config: dict[str, Any]) -> list[CriticalInterface]
             )
         )
     return interfaces
+
+
+def _match_base_name_enabled(config: dict[str, Any]) -> bool:
+    remapping = _mapping(config.get("remapping"))
+    return bool(remapping.get("match_base_name"))
+
+
+def _find_base_name_match(
+    kind: str,
+    observed_name: str,
+    critical_interfaces: list[CriticalInterface],
+) -> CriticalInterface | None:
+    observed_base = _interface_base_name(observed_name)
+    for interface in critical_interfaces:
+        if interface.kind == kind and _interface_base_name(interface.name) == observed_base:
+            return interface
+    return None
+
+
+def _interface_base_name(name: str) -> str:
+    return str(name).rstrip("/").rsplit("/", 1)[-1]
 
 
 def _extract_explicit_interfaces(pkg: dict[str, Any], critical_interfaces: list[CriticalInterface]) -> set[CriticalInterface]:

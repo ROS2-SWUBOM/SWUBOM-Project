@@ -32,6 +32,8 @@ def main(argv: list[str] | None = None) -> int:
     stage4 = load_json(args.findings)
     critical_cfg = load_yaml(args.critical_config)
     runtime_graph = load_json(args.runtime_graph) if args.runtime_graph else None
+    if args.mode == "runtime" and runtime_graph is None:
+        raise ValueError("--mode runtime requires --runtime-graph.")
 
     validation = validate_all(stage2, stage4, critical_cfg, runtime_graph)
     print(validation.report())
