@@ -1,24 +1,17 @@
 from __future__ import annotations
 
-from collections import deque
 from dataclasses import dataclass, field
 from pathlib import PurePath
 from typing import Any
 
+from ros2_sbom.models.impact import (
+    INFERENCE_CONFIDENCE,
+    ImpactFactor,
+    ImpactPath,
+    InferenceMethod,
+    PathEdge,
+)
 
-CRITICAL_TOPICS = {
-    "/cmd_vel": "critical",
-    "/ackermann_cmd": "critical",
-    "/drive": "critical",
-    "/steering": "high",
-    "/throttle": "high",
-    "/brake": "high",
-    "/move_base": "high",
-    "/navigate_to_pose": "medium",
-}
-
-TOPIC_CRITICALITY_WEIGHT = {"critical": 1.0, "high": 0.7, "medium": 0.4}
-SEVERITY_WEIGHT = {"critical": 1.0, "high": 0.8, "medium": 0.5, "low": 0.2, "info": 0.1}
 
 TOPIC_KEYWORDS = {
     "/cmd_vel": ("cmd_vel", "twist", "velocity", "diff_drive", "teleop", "controller"),
@@ -30,6 +23,18 @@ TOPIC_KEYWORDS = {
     "/move_base": ("move_base",),
     "/navigate_to_pose": ("navigate_to_pose", "nav2", "navigation", "navigator"),
 }
+
+
+@dataclass(frozen=True)
+class CriticalInterface:
+    name: str
+    kind: str
+    criticality: str
+    weight: float
+
+    @property
+    def node_id(self) -> str:
+        return f"{self.kind}:{self.name}"
 
 
 @dataclass
@@ -45,110 +50,232 @@ class VDEdge:
     dst: str
     kind: str
     confidence: float
+    evidence_source: str = "unknown"
+    inference_method: InferenceMethod = InferenceMethod.EXPLICIT
+
+    def to_path_edge(self) -> PathEdge:
+        return PathEdge(
+            src=self.src,
+            dst=self.dst,
+            kind=self.kind,
+            confidence=self.confidence,
+            evidence_source=self.evidence_source,
+            inference_method=self.inference_method,
+        )
 
 
 class VDGraph:
-    def __init__(self) -> None:
+    """Vehicle dependency graph for Stage 5 impact analysis."""
+
+    def __init__(self, critical_config: dict[str, Any] | None = None) -> None:
         self.nodes: dict[str, VDNode] = {}
         self.edges: list[VDEdge] = []
         self._adjacency: dict[str, list[VDEdge]] = {}
         self._edge_keys: set[tuple[str, str, str]] = set()
+        self.critical_interfaces = _load_critical_interfaces(critical_config or {})
+        self._critical_by_node = {interface.node_id: interface for interface in self.critical_interfaces}
 
     def build_from_stage2(self, stage2_data: dict[str, Any]) -> None:
         for pkg in stage2_data.get("packages", []):
             if isinstance(pkg, dict):
                 self._add_package(pkg)
 
-    def add_findings(self, findings: list[dict[str, Any]]) -> None:
+    def add_runtime_graph(self, runtime_graph: dict[str, Any] | None) -> None:
+        if not runtime_graph:
+            return
+
+        remappings = {
+            str(item.get("from")): str(item.get("to"))
+            for item in _list_values(runtime_graph.get("remappings"))
+            if isinstance(item, dict) and item.get("from") and item.get("to")
+        }
+        source = str(runtime_graph.get("source") or "runtime_ros_graph")
+
+        for item in _list_values(runtime_graph.get("nodes")):
+            if not isinstance(item, dict):
+                continue
+            package_name = str(item.get("package") or "").strip()
+            node_name = str(item.get("node") or item.get("executable") or "").strip()
+            if not package_name or not node_name:
+                continue
+
+            pkg_id = f"pkg:{package_name}"
+            node_id = _runtime_node_id(node_name, package_name)
+            self.add_node(pkg_id, "package", {"name": package_name})
+            self.add_node(node_id, "node", {"name": node_name, "package": package_name, "runtime": True})
+            self.add_edge(pkg_id, node_id, "package_runs_node", 1.0, source, InferenceMethod.EXPLICIT)
+
+            for key, kind, edge_kind in (
+                ("publishers", "topic", "node_publishes_topic"),
+                ("subscribers", "topic", "node_subscribes_topic"),
+                ("services", "service", "node_provides_service"),
+                ("service_clients", "service", "node_calls_service"),
+                ("action_servers", "action", "node_provides_action"),
+                ("action_clients", "action", "node_calls_action"),
+            ):
+                for name in _list_values(item.get(key)):
+                    interface_name = remappings.get(str(name), str(name))
+                    interface_id = f"{kind}:{interface_name}"
+                    self.add_node(interface_id, kind, {"name": interface_name, "runtime": True})
+                    self.add_edge(node_id, interface_id, edge_kind, 1.0, source, InferenceMethod.EXPLICIT)
+
+    def add_findings(self, findings: list[dict[str, Any]]) -> dict[str, str]:
+        start_nodes: dict[str, str] = {}
         for finding in findings:
             pkg_name = str(finding.get("package_name") or "").strip()
-            finding_id = str(finding.get("finding_id") or "finding").strip()
-            if not pkg_name:
+            report_id = str(finding.get("report_id") or "").strip()
+            if not pkg_name or not report_id:
                 continue
-            node_id = f"finding:{finding_id}:{pkg_name}"
-            self.add_node(node_id, "finding", dict(finding))
-            self.add_edge(node_id, f"pkg:{pkg_name}", "finding_affects_package", _confidence(finding, 1.0))
 
-    def distance_to_critical_topic(self, start_id: str) -> list[dict[str, Any]]:
-        if start_id not in self.nodes:
+            finding_id = f"finding:{report_id}"
+            start_nodes[report_id] = finding_id
+            self.add_node(
+                finding_id,
+                "finding",
+                {
+                    "report_id": report_id,
+                    "finding_id": finding.get("finding_id", "unknown_finding"),
+                    "package_name": pkg_name,
+                    "severity": finding.get("severity", "medium"),
+                    "confidence": finding.get("confidence", 1.0),
+                },
+            )
+
+            file_nodes = self._add_finding_file_edges(finding_id, finding, pkg_name)
+            component_nodes = self._add_finding_component_edges(finding_id, finding, pkg_name)
+            if not file_nodes and not component_nodes:
+                self.add_edge(
+                    finding_id,
+                    f"pkg:{pkg_name}",
+                    "finding_affects_package",
+                    _confidence(finding, 1.0),
+                    "stage4_finding",
+                    InferenceMethod.EXPLICIT,
+                )
+        return start_nodes
+
+    def top_k_paths(self, start_id: str, top_k: int = 3, max_depth: int = 8) -> list[ImpactPath]:
+        if start_id not in self.nodes or not self.critical_interfaces:
             return []
 
-        queue = deque([(start_id, [start_id], 1.0)])
-        best_seen = {start_id: 0}
-        results = []
+        candidates: list[ImpactPath] = []
+        stack: list[tuple[str, list[str], list[VDEdge], float]] = [(start_id, [start_id], [], 1.0)]
 
-        while queue:
-            current, path, confidence = queue.popleft()
-            distance = len(path) - 1
+        while stack:
+            current, nodes, edges, path_confidence = stack.pop()
+            if len(edges) > max_depth:
+                continue
 
-            if current.startswith("topic:"):
-                topic = current.removeprefix("topic:")
-                criticality = CRITICAL_TOPICS.get(topic)
-                if criticality:
-                    results.append({
-                        "topic": topic,
-                        "distance": distance,
-                        "criticality": criticality,
-                        "path": path,
-                        "confidence": round(confidence, 4),
-                    })
+            critical = self._critical_by_node.get(current)
+            if critical and edges:
+                distance = len(edges)
+                inferred_only = all(edge.inference_method == InferenceMethod.KEYWORD for edge in edges)
+                candidates.append(
+                    ImpactPath(
+                        target_interface=critical.name,
+                        interface_kind=critical.kind,
+                        nodes=list(nodes),
+                        edges=[edge.to_path_edge() for edge in edges],
+                        path_confidence=round(path_confidence, 6),
+                        distance=distance,
+                        inferred_only=inferred_only,
+                    )
+                )
+                continue
+
+            if len(edges) == max_depth:
                 continue
 
             for edge in self._adjacency.get(current, []):
-                next_distance = distance + 1
-                previous_distance = best_seen.get(edge.dst)
-                if previous_distance is not None and previous_distance <= next_distance:
+                if edge.dst in nodes:
                     continue
-                best_seen[edge.dst] = next_distance
-                queue.append((edge.dst, path + [edge.dst], confidence * edge.confidence))
+                stack.append((edge.dst, nodes + [edge.dst], edges + [edge], path_confidence * edge.confidence))
 
-        results.sort(
-            key=lambda item: (
-                item["distance"],
-                -TOPIC_CRITICALITY_WEIGHT[item["criticality"]],
-                -item.get("confidence", 0.0),
-                item["topic"],
-            )
-        )
-        return results
+        candidates.sort(key=lambda path: (-self.path_score(path), path.distance, path.target_interface))
+        return candidates[:top_k]
 
-    def impact_score(self, finding: dict[str, Any], distance_info: list[dict[str, Any]]) -> float:
-        if not distance_info:
-            return 0.0
+    def path_score(self, path: ImpactPath) -> float:
+        return self.critical_weight(path.target_interface, path.interface_kind) * path.path_confidence * ImpactFactor.distance_decay_value(path.distance)
 
-        severity = str(finding.get("severity") or "medium").lower()
-        severity_weight = SEVERITY_WEIGHT.get(severity, SEVERITY_WEIGHT["medium"])
-        finding_confidence = _confidence(finding, 1.0)
+    def critical_weight(self, interface_name: str, interface_kind: str) -> float:
+        interface = self._critical_by_node.get(f"{interface_kind}:{interface_name}")
+        return interface.weight if interface else 0.0
 
-        best_exposure = 0.0
-        for item in distance_info:
-            distance = max(int(item.get("distance") or 1), 1)
-            topic_weight = TOPIC_CRITICALITY_WEIGHT.get(str(item.get("criticality")), 0.0)
-            path_confidence = _confidence(item, 1.0)
-            exposure = topic_weight * (1.0 / distance) * path_confidence
-            best_exposure = max(best_exposure, exposure)
+    def has_package(self, package_name: str) -> bool:
+        return f"pkg:{package_name}" in self.nodes
 
-        return round(min(1.0, severity_weight * finding_confidence * best_exposure), 4)
+    def has_interface_evidence(self) -> bool:
+        return any(edge.dst in self._critical_by_node for edge in self.edges)
+
+    def coverage_counts(self) -> dict[str, int]:
+        explicit = 0
+        inferred = 0
+        runtime_nodes = 0
+        for node in self.nodes.values():
+            if node.kind == "node" and node.meta.get("runtime"):
+                runtime_nodes += 1
+        for edge in self.edges:
+            if edge.dst not in self._critical_by_node:
+                continue
+            if edge.inference_method == InferenceMethod.KEYWORD:
+                inferred += 1
+            else:
+                explicit += 1
+        return {
+            "packages_in_graph": sum(1 for node in self.nodes.values() if node.kind == "package"),
+            "runtime_nodes_observed": runtime_nodes,
+            "explicit_interface_edges": explicit,
+            "inferred_interface_edges": inferred,
+        }
 
     def add_node(self, node_id: str, kind: str, meta: dict[str, Any] | None = None) -> None:
         if node_id not in self.nodes:
             self.nodes[node_id] = VDNode(id=node_id, kind=kind, meta=dict(meta or {}))
-        elif meta:
+            return
+        if meta:
             self.nodes[node_id].meta.update(meta)
 
-    def add_edge(self, src: str, dst: str, kind: str, confidence: float) -> None:
+    def add_edge(
+        self,
+        src: str,
+        dst: str,
+        kind: str,
+        confidence: float,
+        evidence_source: str = "unknown",
+        inference_method: InferenceMethod = InferenceMethod.EXPLICIT,
+    ) -> None:
         key = (src, dst, kind)
         if key in self._edge_keys:
             return
         self._edge_keys.add(key)
-        edge = VDEdge(src=src, dst=dst, kind=kind, confidence=max(0.0, min(float(confidence), 1.0)))
+        edge = VDEdge(
+            src=src,
+            dst=dst,
+            kind=kind,
+            confidence=max(0.0, min(float(confidence), 1.0)),
+            evidence_source=evidence_source,
+            inference_method=inference_method,
+        )
         self.edges.append(edge)
         self._adjacency.setdefault(src, []).append(edge)
 
     def to_dict(self) -> dict[str, Any]:
         return {
-            "nodes": [{"id": n.id, "kind": n.kind, "meta": n.meta} for n in self.nodes.values()],
-            "edges": [{"src": e.src, "dst": e.dst, "kind": e.kind, "confidence": e.confidence} for e in self.edges],
+            "nodes": [
+                {"id": node.id, "kind": node.kind, "meta": node.meta}
+                for node in self.nodes.values()
+            ],
+            "edges": [
+                {
+                    "src": edge.src,
+                    "dst": edge.dst,
+                    "kind": edge.kind,
+                    "confidence": edge.confidence,
+                    "evidence_source": edge.evidence_source,
+                    "inference_method": edge.inference_method.value,
+                }
+                for edge in self.edges
+            ],
         }
 
     def _add_package(self, pkg: dict[str, Any]) -> None:
@@ -162,18 +289,21 @@ class VDGraph:
         surface = _mapping(pkg.get("runtime_surface"))
         install_metadata = _mapping(pkg.get("install_metadata"))
 
-        executable_ids = self._add_executables(pkg_id, pkg_name, surface, install_metadata)
-        launch_node_ids = self._add_launch_files(pkg_id, pkg_name, surface)
+        node_ids = self._add_executables(pkg_id, pkg_name, surface, install_metadata)
+        node_ids |= self._add_launch_files(pkg_id, pkg_name, surface)
         self._add_plugins(pkg_id, pkg_name, surface)
+        self._add_dependencies(pkg_id, pkg)
 
-        node_ids = executable_ids | launch_node_ids
-        explicit_topics = _extract_explicit_topics(pkg)
-        inferred_topics = _infer_critical_topics(pkg, surface, install_metadata)
-        topics = explicit_topics | inferred_topics
+        explicit_interfaces = _extract_explicit_interfaces(pkg, self.critical_interfaces)
+        inferred_interfaces = _infer_critical_interfaces(pkg, surface, install_metadata, self.critical_interfaces)
 
         for node_id in node_ids or {pkg_id}:
-            for topic in topics:
-                self._add_topic_edge(node_id, topic, 0.8 if topic in explicit_topics else 0.4)
+            for interface in explicit_interfaces:
+                self._add_interface_edge(node_id, interface, INFERENCE_CONFIDENCE[InferenceMethod.EXPLICIT], InferenceMethod.EXPLICIT)
+            for interface in inferred_interfaces:
+                if interface.node_id in {explicit.node_id for explicit in explicit_interfaces}:
+                    continue
+                self._add_interface_edge(node_id, interface, INFERENCE_CONFIDENCE[InferenceMethod.KEYWORD], InferenceMethod.KEYWORD)
 
     def _add_executables(
         self,
@@ -182,7 +312,7 @@ class VDGraph:
         surface: dict[str, Any],
         install_metadata: dict[str, Any],
     ) -> set[str]:
-        node_ids = set()
+        node_ids: set[str] = set()
         executables = _list_values(surface.get("executables")) or _list_values(install_metadata.get("executables"))
         for executable in executables:
             executable_name = _name_from_path(executable)
@@ -190,21 +320,21 @@ class VDGraph:
             node_id = f"node:{pkg_name}:{_node_name(executable_name)}"
             self.add_node(exe_id, "executable", {"name": executable_name, "package": pkg_name})
             self.add_node(node_id, "node", {"name": _node_name(executable_name), "package": pkg_name})
-            self.add_edge(pkg_id, exe_id, "package_has_executable", 1.0)
-            self.add_edge(exe_id, node_id, "executable_runs_node", 0.7)
+            self.add_edge(pkg_id, exe_id, "package_has_executable", 1.0, "stage2_runtime_surface", InferenceMethod.EXPLICIT)
+            self.add_edge(exe_id, node_id, "executable_runs_node", 0.7, "executable_name", InferenceMethod.SOURCE_CALL)
             node_ids.add(node_id)
         return node_ids
 
     def _add_launch_files(self, pkg_id: str, pkg_name: str, surface: dict[str, Any]) -> set[str]:
-        node_ids = set()
+        node_ids: set[str] = set()
         for launch_file in _list_values(surface.get("launch_files")):
             launch_name = _name_from_path(launch_file)
             launch_id = f"launch:{pkg_name}:{launch_name}"
             node_id = f"node:{pkg_name}:{_node_name(launch_name)}"
             self.add_node(launch_id, "launch", {"path": str(launch_file), "package": pkg_name})
             self.add_node(node_id, "node", {"name": _node_name(launch_name), "package": pkg_name})
-            self.add_edge(pkg_id, launch_id, "package_has_launch", 1.0)
-            self.add_edge(launch_id, node_id, "launch_starts_node", 0.6)
+            self.add_edge(pkg_id, launch_id, "package_has_launch", 1.0, "stage2_runtime_surface", InferenceMethod.EXPLICIT)
+            self.add_edge(launch_id, node_id, "launch_starts_node", 0.8, "launch_file", InferenceMethod.LAUNCH)
             node_ids.add(node_id)
         return node_ids
 
@@ -213,27 +343,114 @@ class VDGraph:
             plugin_name = _name_from_path(plugin)
             plugin_id = f"plugin:{pkg_name}:{plugin_name}"
             self.add_node(plugin_id, "plugin", {"name": plugin_name, "package": pkg_name})
-            self.add_edge(pkg_id, plugin_id, "package_has_plugin", 0.9)
+            self.add_edge(pkg_id, plugin_id, "plugin_loaded_by_package", 0.6, "stage2_runtime_surface", InferenceMethod.PLUGIN)
 
-    def _add_topic_edge(self, src: str, topic: str, confidence: float) -> None:
-        if topic not in CRITICAL_TOPICS:
-            return
-        topic_id = f"topic:{topic}"
-        self.add_node(topic_id, "topic", {"name": topic, "criticality": CRITICAL_TOPICS[topic]})
-        self.add_edge(src, topic_id, "node_publishes_topic", confidence)
+    def _add_dependencies(self, pkg_id: str, pkg: dict[str, Any]) -> None:
+        for dep in _dependency_values(pkg):
+            dep_id = _dependency_id(dep)
+            if not dep_id:
+                continue
+            self.add_node(dep_id, "dependency", {"name": _dependency_name(dep), "purl": _dependency_purl(dep)})
+            self.add_edge(pkg_id, dep_id, "package_depends_on", 0.9, "stage2_dependencies", InferenceMethod.EXPLICIT)
+            self.add_edge(dep_id, pkg_id, "dependency_used_by", 0.9, "stage2_dependencies", InferenceMethod.EXPLICIT)
+
+    def _add_finding_file_edges(self, finding_id: str, finding: dict[str, Any], pkg_name: str) -> set[str]:
+        file_nodes: set[str] = set()
+        for item in _list_values(finding.get("affected_files")):
+            path = str(item.get("path") if isinstance(item, dict) else item).strip()
+            if not path:
+                continue
+            file_id = f"file:{pkg_name}:{path}"
+            file_nodes.add(file_id)
+            self.add_node(file_id, "file", {"path": path, "package": pkg_name})
+            self.add_edge(finding_id, file_id, "finding_affects_file", _confidence(finding, 1.0), "stage4_affected_files", InferenceMethod.EXPLICIT)
+            self.add_edge(file_id, f"pkg:{pkg_name}", "file_belongs_to_package", 1.0, "stage4_affected_files", InferenceMethod.EXPLICIT)
+        return file_nodes
+
+    def _add_finding_component_edges(self, finding_id: str, finding: dict[str, Any], pkg_name: str) -> set[str]:
+        component_nodes: set[str] = set()
+        for component in _list_values(finding.get("affected_components")):
+            if not isinstance(component, dict):
+                continue
+            component_type = str(component.get("type") or "")
+            if component_type in {"dependency", "pip_dependency", "apt_dependency", "ros_dependency"}:
+                dep_id = _dependency_id(component)
+                if not dep_id:
+                    continue
+                component_nodes.add(dep_id)
+                self.add_node(dep_id, "dependency", {"name": _dependency_name(component), "purl": _dependency_purl(component)})
+                self.add_edge(finding_id, dep_id, "finding_affects_dependency", _confidence(finding, 1.0), "stage4_affected_components", InferenceMethod.EXPLICIT)
+                self.add_edge(dep_id, f"pkg:{pkg_name}", "dependency_used_by", 0.9, "stage4_affected_components", InferenceMethod.EXPLICIT)
+            elif component.get("path"):
+                path = str(component["path"])
+                file_id = f"file:{pkg_name}:{path}"
+                component_nodes.add(file_id)
+                self.add_node(file_id, "file", {"path": path, "package": pkg_name, "symbol": component.get("symbol")})
+                self.add_edge(finding_id, file_id, "finding_affects_file", _confidence(finding, 1.0), "stage4_affected_components", InferenceMethod.EXPLICIT)
+                self.add_edge(file_id, f"pkg:{pkg_name}", "file_belongs_to_package", 1.0, "stage4_affected_components", InferenceMethod.EXPLICIT)
+        return component_nodes
+
+    def _add_interface_edge(self, src: str, interface: CriticalInterface, confidence: float, method: InferenceMethod) -> None:
+        self.add_node(
+            interface.node_id,
+            interface.kind,
+            {"name": interface.name, "criticality": interface.criticality, "weight": interface.weight},
+        )
+        edge_kind = {
+            "topic": "node_publishes_topic",
+            "service": "node_provides_service",
+            "action": "node_provides_action",
+        }[interface.kind]
+        evidence = "keyword" if method == InferenceMethod.KEYWORD else "stage2_runtime_surface"
+        self.add_edge(src, interface.node_id, edge_kind, confidence, evidence, method)
 
 
-def _extract_explicit_topics(pkg: dict[str, Any]) -> set[str]:
+def _load_critical_interfaces(config: dict[str, Any]) -> list[CriticalInterface]:
+    interfaces = []
+    for item in _list_values(config.get("interfaces")):
+        if not isinstance(item, dict):
+            continue
+        name = str(item.get("name") or "").strip()
+        kind = str(item.get("kind") or "").strip()
+        if not name or kind not in {"topic", "service", "action"}:
+            continue
+        interfaces.append(
+            CriticalInterface(
+                name=name,
+                kind=kind,
+                criticality=str(item.get("criticality") or "medium"),
+                weight=max(0.0, min(float(item.get("weight", 0.0)), 1.0)),
+            )
+        )
+    return interfaces
+
+
+def _extract_explicit_interfaces(pkg: dict[str, Any], critical_interfaces: list[CriticalInterface]) -> set[CriticalInterface]:
     surface = _mapping(pkg.get("runtime_surface"))
-    candidates = []
+    critical_by_pair = {(interface.kind, interface.name): interface for interface in critical_interfaces}
+    candidates: list[tuple[str, Any]] = []
+
     for source in (pkg, surface):
         for key in ("topics", "published_topics", "subscriptions", "publishers"):
-            candidates.extend(_list_values(source.get(key)))
+            candidates.extend(("topic", value) for value in _list_values(source.get(key)))
+        for key in ("services", "service_clients"):
+            candidates.extend(("service", value) for value in _list_values(source.get(key)))
+        for key in ("actions", "action_servers", "action_clients"):
+            candidates.extend(("action", value) for value in _list_values(source.get(key)))
 
-    return {str(candidate) for candidate in candidates if str(candidate) in CRITICAL_TOPICS}
+    return {
+        critical_by_pair[(kind, str(name))]
+        for kind, name in candidates
+        if (kind, str(name)) in critical_by_pair
+    }
 
 
-def _infer_critical_topics(pkg: dict[str, Any], surface: dict[str, Any], install_metadata: dict[str, Any]) -> set[str]:
+def _infer_critical_interfaces(
+    pkg: dict[str, Any],
+    surface: dict[str, Any],
+    install_metadata: dict[str, Any],
+    critical_interfaces: list[CriticalInterface],
+) -> set[CriticalInterface]:
     text_parts = [
         pkg.get("name"),
         pkg.get("package_name"),
@@ -242,42 +459,51 @@ def _infer_critical_topics(pkg: dict[str, Any], surface: dict[str, Any], install
         *_list_values(surface.get("launch_files")),
         *_list_values(surface.get("libraries")),
         *_list_values(install_metadata.get("executables")),
-        *_dependency_names(pkg),
+        *[_dependency_name(dep) for dep in _dependency_values(pkg)],
     ]
     haystack = " ".join(str(part).lower() for part in text_parts if part)
 
-    topics = set()
-    for topic, keywords in TOPIC_KEYWORDS.items():
+    matches = set()
+    for interface in critical_interfaces:
+        keywords = TOPIC_KEYWORDS.get(interface.name, ())
         if any(keyword in haystack for keyword in keywords):
-            topics.add(topic)
-    return topics
+            matches.add(interface)
+    return matches
 
 
-def _dependency_names(pkg: dict[str, Any]) -> list[str]:
-    names = []
+def _dependency_values(pkg: dict[str, Any]) -> list[Any]:
+    values: list[Any] = []
     depends = _mapping(pkg.get("depends"))
     for key in ("exec", "run", "build"):
-        names.extend(_name_values(depends.get(key)))
+        values.extend(_list_values(depends.get(key)))
 
     classified = pkg.get("classified_deps") or pkg.get("resolved_deps") or []
     if isinstance(classified, dict):
         for value in classified.values():
-            names.extend(_name_values(value))
+            values.extend(_list_values(value))
     else:
-        names.extend(_name_values(classified))
-    return names
+        values.extend(_list_values(classified))
+    return values
 
 
-def _name_values(values: Any) -> list[str]:
-    names = []
-    for value in _list_values(values):
-        if isinstance(value, dict):
-            name = value.get("name") or value.get("package") or value.get("package_name")
-        else:
-            name = value
-        if name:
-            names.append(str(name))
-    return names
+def _dependency_id(value: Any) -> str | None:
+    purl = _dependency_purl(value)
+    if purl:
+        return f"dep:{purl}"
+    name = _dependency_name(value)
+    return f"dep:{name}" if name else None
+
+
+def _dependency_name(value: Any) -> str:
+    if isinstance(value, dict):
+        return str(value.get("name") or value.get("package") or value.get("package_name") or value.get("purl") or "")
+    return str(value or "")
+
+
+def _dependency_purl(value: Any) -> str | None:
+    if isinstance(value, dict) and value.get("purl"):
+        return str(value["purl"])
+    return None
 
 
 def _mapping(value: Any) -> dict[str, Any]:
@@ -310,6 +536,10 @@ def _node_name(value: str) -> str:
             name = name[: -len(suffix)]
             break
     return name.replace(" ", "_")
+
+
+def _runtime_node_id(node_name: str, package_name: str) -> str:
+    return f"node:{node_name}" if node_name.startswith("/") else f"node:{package_name}:{_node_name(node_name)}"
 
 
 def _confidence(value: dict[str, Any], default: float) -> float:

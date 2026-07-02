@@ -1,9 +1,18 @@
 from ros2_sbom.impact.static import analyze_static_impact
 from ros2_sbom.impact.vd_graph import VDGraph
+from ros2_sbom.models.impact import ImpactReport, ImpactStatus
 
 
-def test_bfs_distance_to_critical_topic_from_explicit_topic():
-    graph = VDGraph()
+CRITICAL_CONFIG = {
+    "interfaces": [
+        {"name": "/cmd_vel", "kind": "topic", "criticality": "critical", "weight": 1.0},
+        {"name": "/navigate_to_pose", "kind": "action", "criticality": "medium", "weight": 0.4},
+    ]
+}
+
+
+def test_top_k_path_uses_report_id_and_explicit_topic():
+    graph = VDGraph(CRITICAL_CONFIG)
     graph.build_from_stage2(
         {
             "packages": [
@@ -17,26 +26,26 @@ def test_bfs_distance_to_critical_topic_from_explicit_topic():
             ]
         }
     )
-
-    distances = graph.distance_to_critical_topic("pkg:drive_pkg")
-
-    assert distances[0]["topic"] == "/cmd_vel"
-    assert distances[0]["distance"] == 3
-    assert distances[0]["criticality"] == "critical"
-    assert distances[0]["confidence"] > 0
-
-
-def test_impact_score_uses_severity_distance_and_topic_weight():
-    graph = VDGraph()
-    score = graph.impact_score(
-        {"severity": "high", "confidence": 0.5},
-        [{"distance": 2, "criticality": "critical", "confidence": 0.5}],
+    graph.add_findings(
+        [
+            {
+                "report_id": "stable-1",
+                "finding_id": "same_type",
+                "package_name": "drive_pkg",
+                "severity": "high",
+            }
+        ]
     )
 
-    assert score == 0.1
+    paths = graph.top_k_paths("finding:stable-1")
+
+    assert paths[0].target_interface == "/cmd_vel"
+    assert paths[0].distance == 4
+    assert paths[0].path_confidence > 0
+    assert paths[0].edges[0].src == "finding:stable-1"
 
 
-def test_static_impact_groups_findings_by_package():
+def test_static_impact_returns_contract_report_and_score_factors():
     stage2 = {
         "packages": [
             {
@@ -46,10 +55,93 @@ def test_static_impact_groups_findings_by_package():
             }
         ]
     }
-    findings = [{"finding_id": "runtime_surface_changed", "package_name": "nav2_controller", "severity": "medium"}]
+    findings = [
+        {
+            "report_id": "r1",
+            "finding_id": "runtime_surface_changed",
+            "package_name": "nav2_controller",
+            "severity": "medium",
+            "confidence": 0.8,
+        }
+    ]
 
-    result = analyze_static_impact(stage2, findings)
+    report = analyze_static_impact(stage2, findings, CRITICAL_CONFIG)
 
-    assert "nav2_controller" in result
-    assert result["nav2_controller"][0]["impact_score"] > 0
-    assert result["nav2_controller"][0]["critical_topic_paths"]
+    assert isinstance(report, ImpactReport)
+    result = report.packages["nav2_controller"][0]
+    assert result.impact_status == ImpactStatus.CRITICAL_INTERFACE_REACHABLE
+    assert result.impact_score is not None
+    assert result.impact_score > 0
+    assert result.factor.distance is not None
+    assert result.best_path is not None
+
+
+def test_no_interface_evidence_is_unknown_not_zero():
+    stage2 = {"packages": [{"name": "utility_pkg", "runtime_surface": {"executables": ["helper"]}}]}
+    findings = [
+        {
+            "report_id": "r2",
+            "finding_id": "suspicious_file",
+            "package_name": "utility_pkg",
+            "severity": "high",
+        }
+    ]
+
+    report = analyze_static_impact(stage2, findings, CRITICAL_CONFIG)
+    result = report.packages["utility_pkg"][0]
+
+    assert result.impact_status == ImpactStatus.GRAPH_EVIDENCE_MISSING
+    assert result.impact_score is None
+
+
+def test_unreachable_with_other_interface_evidence_is_verified_zero():
+    stage2 = {
+        "packages": [
+            {
+                "name": "drive_pkg",
+                "runtime_surface": {"executables": ["drive_node"], "published_topics": ["/cmd_vel"]},
+            },
+            {"name": "utility_pkg", "runtime_surface": {"executables": ["helper"]}},
+        ]
+    }
+    findings = [
+        {
+            "report_id": "r3",
+            "finding_id": "utility_issue",
+            "package_name": "utility_pkg",
+            "severity": "high",
+        }
+    ]
+
+    report = analyze_static_impact(stage2, findings, CRITICAL_CONFIG)
+    result = report.packages["utility_pkg"][0]
+
+    assert result.impact_status == ImpactStatus.VERIFIED_NOT_REACHABLE
+    assert result.impact_score == 0.0
+
+
+def test_action_interface_from_runtime_graph():
+    stage2 = {"packages": [{"name": "nav_client", "runtime_surface": {"executables": ["client"]}}]}
+    runtime_graph = {
+        "nodes": [
+            {
+                "package": "nav_client",
+                "node": "/client",
+                "action_clients": ["/navigate_to_pose"],
+            }
+        ]
+    }
+    findings = [
+        {
+            "report_id": "r4",
+            "finding_id": "action_issue",
+            "package_name": "nav_client",
+            "severity": "medium",
+        }
+    ]
+
+    report = analyze_static_impact(stage2, findings, CRITICAL_CONFIG, runtime_graph=runtime_graph)
+    result = report.packages["nav_client"][0]
+
+    assert result.impact_status == ImpactStatus.CRITICAL_INTERFACE_REACHABLE
+    assert result.best_path.interface_kind == "action"

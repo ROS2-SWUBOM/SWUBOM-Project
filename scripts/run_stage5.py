@@ -1,11 +1,10 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import sys
-from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -14,61 +13,71 @@ if str(PROJECT_ROOT) not in sys.path:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Run Stage 5 static impact analysis.")
-    parser.add_argument(
-        "--stage2",
-        type=Path,
-        default=PROJECT_ROOT / "output" / "stage2_metadata.json",
-        help="Stage 2 metadata JSON path.",
-    )
-    parser.add_argument(
-        "--findings",
-        type=Path,
-        default=PROJECT_ROOT / "output" / "stage4_findings.json",
-        help="Stage 4 findings JSON path.",
-    )
-    parser.add_argument(
-        "--output",
-        type=Path,
-        default=PROJECT_ROOT / "output" / "stage5_impact.json",
-        help="Stage 5 impact report output path.",
-    )
+    parser = argparse.ArgumentParser(description="Run Stage 5 ROS 2 impact analysis.")
+    parser.add_argument("--stage2", type=Path, default=PROJECT_ROOT / "output" / "stage2_metadata.json")
+    parser.add_argument("--findings", type=Path, default=PROJECT_ROOT / "output" / "stage4_findings.json")
+    parser.add_argument("--runtime-graph", type=Path, default=None)
+    parser.add_argument("--critical-config", type=Path, default=PROJECT_ROOT / "config" / "critical_interfaces.yaml")
+    parser.add_argument("--mode", choices=("static", "runtime", "hybrid"), default="static")
+    parser.add_argument("--max-depth", type=int, default=8)
+    parser.add_argument("--top-k", type=int, default=3)
+    parser.add_argument("--output", type=Path, default=PROJECT_ROOT / "output" / "stage5_impact.json")
+    parser.add_argument("--graph-output", type=Path, default=None)
     args = parser.parse_args(argv)
 
+    from ros2_sbom.impact.input_contract import extract_findings, load_json, load_yaml, validate_all
     from ros2_sbom.impact.static import analyze_static_impact
 
-    stage2_data = _read_json(args.stage2)
-    findings_data = _read_json(args.findings)
-    findings = _extract_findings(findings_data)
-    package_impacts = analyze_static_impact(stage2_data, findings)
+    stage2 = load_json(args.stage2)
+    stage4 = load_json(args.findings)
+    critical_cfg = load_yaml(args.critical_config)
+    runtime_graph = load_json(args.runtime_graph) if args.runtime_graph else None
 
-    report = {
-        "generated_at": datetime.now(timezone.utc).isoformat(),
-        "analysis_limitation": "static analysis only",
-        "total_findings": len(findings),
-        "impacted_packages": len(package_impacts),
-        "packages": package_impacts,
+    validation = validate_all(stage2, stage4, critical_cfg, runtime_graph)
+    print(validation.report())
+    validation.raise_if_failed()
+
+    findings = extract_findings(stage4)
+    report = analyze_static_impact(
+        stage2,
+        findings,
+        critical_cfg,
+        runtime_graph=runtime_graph if args.mode in {"runtime", "hybrid"} else None,
+        top_k=args.top_k,
+        max_depth=args.max_depth,
+    )
+    report.input_provenance = {
+        "stage2_sha256": _sha256(args.stage2),
+        "stage4_sha256": _sha256(args.findings),
+        "critical_config_sha256": _sha256(args.critical_config),
+        "runtime_graph_sha256": _sha256(args.runtime_graph) if args.runtime_graph else None,
     }
 
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"Generated Stage 5 impact report for {len(package_impacts)} packages: {args.output}")
+    args.output.write_text(json.dumps(report.to_dict(), indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"Generated Stage 5 impact report: {args.output}")
+
+    if args.graph_output:
+        from ros2_sbom.impact.vd_graph import VDGraph
+
+        graph = VDGraph(critical_cfg)
+        graph.build_from_stage2(stage2)
+        graph.add_runtime_graph(runtime_graph if args.mode in {"runtime", "hybrid"} else None)
+        graph.add_findings(findings)
+        args.graph_output.parent.mkdir(parents=True, exist_ok=True)
+        args.graph_output.write_text(json.dumps(graph.to_dict(), indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        print(f"Generated Stage 5 graph debug output: {args.graph_output}")
     return 0
 
 
-def _read_json(path: Path) -> dict[str, Any]:
-    with path.open("r", encoding="utf-8") as input_file:
-        data = json.load(input_file)
-    if not isinstance(data, dict):
-        raise ValueError(f"JSON root must be an object: {path}")
-    return data
-
-
-def _extract_findings(data: dict[str, Any]) -> list[dict[str, Any]]:
-    findings = data.get("findings", data.get("results", []))
-    if not isinstance(findings, list):
-        raise ValueError("Stage 4 findings JSON must contain a list under 'findings'.")
-    return [finding for finding in findings if isinstance(finding, dict)]
+def _sha256(path: Path | None) -> str | None:
+    if path is None:
+        return None
+    digest = hashlib.sha256()
+    with path.open("rb") as input_file:
+        for chunk in iter(lambda: input_file.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
 
 
 if __name__ == "__main__":
