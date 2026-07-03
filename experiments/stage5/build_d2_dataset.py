@@ -15,14 +15,13 @@ D2 실측 데이터셋 빌더 — 세연 담당(평가/Ground Truth).
     * affected_files     : 실측. Stage 4 가 실제로 탐지한 파일.
     * interface 도달성   :
         - keyword 경로   : 실측. vd_graph 가 실제 이름 기반 추론(inferred_only).
-        - explicit 경로  : authored. published_topics 는 Stage 1 runtime_surface
-          collector 의 산출물이어야 하지만 그 collector 가 아직 없음(문서 #12).
-          그전까지 stage2 에 직접 기입한다. collector 생기면 이 부분이 실측으로 바뀜.
+        - explicit 경로  : 실측. StaticROSInterfaceExtractor 가 소스의
+          create_publisher('/cmd_vel') 등을 정적 추출해 채운다(문서 #12 보완).
+          (C++ 노드는 소스 미포함이라 정적 추출 불가 → 후속.)
 
-report_id 안정화:
-    Stage 4 는 report_id 를 매 실행 랜덤 uuid 로 준다(재현 불가). Stage 4 는
-    (package_name, finding_id) 로 중복제거하므로 이 조합은 패키지 내 고유하다.
-    평가 재현성을 위해 report_id 를 f"{package}::{finding_id}" 안정 ID 로 재작성한다.
+report_id:
+    Stage 4 FindingReport 가 이제 결정적 안정 ID(f"{package}:{finding_id}@해시")를
+    내보내므로(finding 모델 수정) 재작성 없이 그대로 쓴다 — 평가/그래프 노드 재현 가능.
 
 빌드/실행 불필요:
     Stage 4 는 runtime_surface.python_files 의 파일을 절대경로/ install_path 로
@@ -51,14 +50,15 @@ SCENARIO_OUT = PROJECT_ROOT / "experiments" / "stage5" / "scenarios" / "s9_d2_re
 # 각 fixture 패키지 스펙.
 #   source          : sbom_fixtures/<pkg>/<pkg>/node.py (실제 스캔 대상)
 #   executables     : stage2 runtime_surface.executables (이름이 keyword 추론에 쓰임)
-#   published_topics: authored explicit interface (collector 대체). None 이면 없음.
 #   ground_truth    : (finding_id -> {expected_status, interface, ...}) 세연 라벨 초안
+#   (interface 는 authored 하지 않음 — StaticROSInterfaceExtractor 가 소스에서 실측 추출)
 FIXTURE_SPECS = [
     {
         "package": "fixture_subprocess_reachable",
         "source": "node.py",
         "executables": ["base_output_node"],
-        "published_topics": ["/cmd_vel"],
+        # interface(/cmd_vel)는 authored 하지 않는다 — StaticROSInterfaceExtractor 가
+        # 소스의 create_publisher('/cmd_vel') 를 정적 추출해 채운다(실측, 문서 #12).
         "ground_truth": {
             "suspicious_subprocess_behavior": {
                 "expected_status": "critical_interface_reachable",
@@ -74,7 +74,6 @@ FIXTURE_SPECS = [
         "package": "fixture_subprocess_isolated",
         "source": "node.py",
         "executables": ["log_rotator"],
-        "published_topics": None,
         "ground_truth": {
             "suspicious_subprocess_behavior": {
                 "expected_status": "verified_not_reachable",
@@ -89,7 +88,6 @@ FIXTURE_SPECS = [
         "package": "fixture_network_keyword",
         "source": "node.py",
         "executables": ["diff_drive_teleop_node"],  # 이름 keyword -> /cmd_vel 추론
-        "published_topics": None,
         "ground_truth": {
             "suspicious_network_behavior": {
                 "expected_status": "critical_interface_reachable",
@@ -105,7 +103,6 @@ FIXTURE_SPECS = [
         "package": "fixture_obfuscation_isolated",
         "source": "node.py",
         "executables": ["plugin_loader"],
-        "published_topics": None,
         "ground_truth": {
             "suspicious_obfuscation_behavior": {
                 "expected_status": "verified_not_reachable",
@@ -120,7 +117,6 @@ FIXTURE_SPECS = [
         "package": "fixture_clean",
         "source": "node.py",
         "executables": ["healthcheck"],
-        "published_topics": None,
         "ground_truth": {},  # 정상 -> finding 없어야 함(등장하면 오탐)
     },
 ]
@@ -149,7 +145,9 @@ def scaffold_package_xml() -> None:
 
 
 def build_stage2() -> dict:
-    """실제 소스 파일을 가리키는 stage2_metadata 를 만든다(interface 는 authored)."""
+    """실제 소스 파일을 가리키는 stage2_metadata 를 만든다.
+    interface(published_topics 등)는 authored 하지 않는다 — 이후 StaticROSInterfaceExtractor
+    가 소스에서 정적 추출해 채운다(실측, 문서 #12)."""
     packages = []
     for spec in FIXTURE_SPECS:
         pkg = spec["package"]
@@ -166,18 +164,16 @@ def build_stage2() -> dict:
             "plugin_libraries": [],
             "python_files": [source_rel],
         }
-        topics = spec.get("published_topics")
-        if topics:
-            # authored explicit interface (Stage 1 collector 대체, 문서 #12)
-            surface["published_topics"] = list(topics)
-
         packages.append({
             "name": pkg,
             "ecosystem": "unknown",
             "install_metadata": {"install_path": str(pkg_dir)},
             "runtime_surface": surface,
         })
-    return {"packages": packages}
+    # 정적 ROS interface 추출(실측): create_publisher('/cmd_vel') 등을 소스에서 뽑아
+    # runtime_surface 에 병합. keyword 추측이 아니라 소스 근거로 도달성이 세워진다.
+    from ros2_sbom.collectors.static_ros_interface_extractor import merge_into_stage2
+    return merge_into_stage2({"packages": packages})
 
 
 def run_real_stage4(stage2_path: Path, stage4_path: Path) -> dict:
@@ -195,14 +191,9 @@ def run_real_stage4(stage2_path: Path, stage4_path: Path) -> dict:
 
 
 def stabilize_report_ids(stage4: dict) -> list[dict]:
-    """report_id 를 f'{package}::{finding_id}' 안정 ID 로 재작성."""
-    findings = []
-    for f in stage4.get("findings", []):
-        stable = f"{f['package_name']}::{f['finding_id']}"
-        g = dict(f)
-        g["report_id"] = stable
-        findings.append(g)
-    return findings
+    """Stage 4 FindingReport 가 이제 결정적 report_id 를 내보내므로(안정 ID) 그대로 사용.
+    (과거엔 랜덤 uuid 라 여기서 재작성했으나, finding 모델 수정으로 불필요해짐.)"""
+    return [dict(f) for f in stage4.get("findings", [])]
 
 
 def build_ground_truth(findings: list[dict]) -> list[dict]:
@@ -266,9 +257,9 @@ def main() -> int:
         "provenance": {
             "findings": "real (scripts/run_stage4.py on sbom_fixtures source)",
             "affected_files": "real",
-            "explicit_interface": "authored (pending runtime_surface publisher collector, #12)",
+            "explicit_interface": "real (StaticROSInterfaceExtractor: create_publisher AST 추출, #12)",
             "keyword_interface": "real (vd_graph name inference)",
-            "report_id": "stabilized to '{package}::{finding_id}' for reproducibility",
+            "report_id": "real (Stage 4 결정적 stable id)",
         },
         "stage2": stage2,
         "findings": findings,

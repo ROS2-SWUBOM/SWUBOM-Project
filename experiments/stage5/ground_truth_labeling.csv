@@ -1,4 +1,6 @@
 scenario_id,report_id,package,finding_id,seyeon_status,seyeon_interface,labeler2_status,labeler2_interface,consensus_status,consensus_interface,agree,notes
+S10,s10_ghost,ghost_pkg,suspicious_behavior,package_not_in_graph,,,,,,,
+S11,s11_noconf,drive_pkg,suspicious_behavior,no_critical_interface_configured,,,,,,,
 S1,s1_direct,base_output,suspicious_subprocess_behavior,critical_interface_reachable,/cmd_vel,,,,,,
 S2,s2_utility,json_logger,suspicious_file_write,verified_not_reachable,,,,,,,
 S3,s3_dep,motion_pipeline,vulnerable_dependency,critical_interface_reachable,/cmd_vel,,,,,,
@@ -7,7 +9,7 @@ S5,s5_multi,velocity_smoother,suspicious_subprocess_behavior,critical_interface_
 S6,s6_unknown,config_store,suspicious_file_write,graph_evidence_missing,,,,,,,
 S7,s7_action,waypoint_client,suspicious_behavior,critical_interface_reachable,/navigate_to_pose,,,,,,
 S8,s8_cycle,perception_lib,suspicious_subprocess_behavior,critical_interface_reachable,/cmd_vel,,,,,,
-S9,fixture_subprocess_reachable::suspicious_subprocess_behavior,fixture_subprocess_reachable,suspicious_subprocess_behavior,critical_interface_reachable,/cmd_vel,,,,,,
-S9,fixture_subprocess_isolated::suspicious_subprocess_behavior,fixture_subprocess_isolated,suspicious_subprocess_behavior,verified_not_reachable,,,,,,,
-S9,fixture_network_keyword::suspicious_network_behavior,fixture_network_keyword,suspicious_network_behavior,critical_interface_reachable,/cmd_vel,,,,,,
-S9,fixture_obfuscation_isolated::suspicious_obfuscation_behavior,fixture_obfuscation_isolated,suspicious_obfuscation_behavior,verified_not_reachable,,,,,,,
+S9,fixture_subprocess_reachable:suspicious_subprocess_behavior@64192b,fixture_subprocess_reachable,suspicious_subprocess_behavior,critical_interface_reachable,/cmd_vel,,,,,,
+S9,fixture_subprocess_isolated:suspicious_subprocess_behavior@2b54d1,fixture_subprocess_isolated,suspicious_subprocess_behavior,verified_not_reachable,,,,,,,
+S9,fixture_network_keyword:suspicious_network_behavior@9fe796,fixture_network_keyword,suspicious_network_behavior,critical_interface_reachable,/cmd_vel,,,,,,
+S9,fixture_obfuscation_isolated:suspicious_obfuscation_behavior@f08a27,fixture_obfuscation_isolated,suspicious_obfuscation_behavior,verified_not_reachable,,,,,,,

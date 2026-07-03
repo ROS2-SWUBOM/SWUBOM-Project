@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import heapq
 from dataclasses import dataclass, field
 from pathlib import PurePath
 from typing import Any
@@ -167,35 +168,59 @@ class VDGraph:
         return start_nodes
 
     def top_k_paths(self, start_id: str, top_k: int = 3, max_depth: int = 8) -> list[ImpactPath]:
+        """finding 노드에서 critical interface 까지 top-k 경로.
+
+        성능: 순진한 "모든 단순경로 완전열거" DFS 는 dense 한 실제 그래프에서 폭발한다
+        (실측: 실제 Nav2 40패키지에서 finding 1개에 ~80s). 여기서는 결과를 바꾸지 않는
+        admissible pruning 을 쓴다: 어떤 분기의 '달성 가능한 최선 점수 상한'이 현재 top-k
+        하한보다 낮으면(그 분기는 top-k 에 못 든다) 가지친다. path_score 는
+          weight × path_confidence × distance_decay 이고 셋 다 진행할수록 증가하지 않으므로
+          상한 = max_weight × path_confidence_so_far × decay(edges_so_far). (admissible)
+        소형 그래프(top-k 미만 경로)에서는 pruning 이 발동하지 않아 결과가 기존과 동일하다.
+        추가로 반복 상한(HARD_CAP)을 둬 병리적 그래프에서도 무한 탐색을 막는다.
+        """
         if start_id not in self.nodes or not self.critical_interfaces:
             return []
 
+        max_weight = max((interface.weight for interface in self.critical_interfaces), default=0.0)
         candidates: list[ImpactPath] = []
+        best_scores: list[float] = []  # 현재 top-k 점수의 min-heap → best_scores[0] 이 하한
         stack: list[tuple[str, list[str], list[VDEdge], float]] = [(start_id, [start_id], [], 1.0)]
+        iterations = 0
+        HARD_CAP = 500_000
 
         while stack:
+            iterations += 1
+            if iterations > HARD_CAP:  # 안전장치: 폭발 방지(부분 결과 반환)
+                break
             current, nodes, edges, path_confidence = stack.pop()
-            if len(edges) > max_depth:
-                continue
+
+            # admissible pruning: 이 분기 최선 상한 < 현재 top-k 하한이면 버림(결과 불변)
+            if len(best_scores) == top_k:
+                bound = max_weight * path_confidence * ImpactFactor.distance_decay_value(len(edges))
+                if bound < best_scores[0]:
+                    continue
 
             critical = self._critical_by_node.get(current)
             if critical and edges:
-                distance = len(edges)
-                inferred_only = self._is_inferred_only_path(edges)
-                candidates.append(
-                    ImpactPath(
-                        target_interface=critical.name,
-                        interface_kind=critical.kind,
-                        nodes=list(nodes),
-                        edges=[edge.to_path_edge() for edge in edges],
-                        path_confidence=round(path_confidence, 6),
-                        distance=distance,
-                        inferred_only=inferred_only,
-                    )
+                path = ImpactPath(
+                    target_interface=critical.name,
+                    interface_kind=critical.kind,
+                    nodes=list(nodes),
+                    edges=[edge.to_path_edge() for edge in edges],
+                    path_confidence=round(path_confidence, 6),
+                    distance=len(edges),
+                    inferred_only=self._is_inferred_only_path(edges),
                 )
+                candidates.append(path)
+                score = self.path_score(path)
+                if len(best_scores) < top_k:
+                    heapq.heappush(best_scores, score)
+                elif score > best_scores[0]:
+                    heapq.heapreplace(best_scores, score)
                 continue
 
-            if len(edges) == max_depth:
+            if len(edges) >= max_depth:
                 continue
 
             for edge in self._adjacency.get(current, []):

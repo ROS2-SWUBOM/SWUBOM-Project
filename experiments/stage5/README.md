@@ -22,11 +22,17 @@ Nav2 를 실제로 빌드하지 않아도 각 시나리오를 self-contained JSO
 experiments/stage5/
 ├── README.md                    # 이 파일
 ├── build_d2_dataset.py          # D2 실측: 실제 소스 → 진짜 Stage4 → S9 시나리오 생성
+├── verify_ground_truth.py       # GT construction-check (구현 실행 없이 규칙과 대조)
+├── measure_real_nav2.py         # 실제 Nav2 40pkg 측정(keyword 오탐/스케일/경로폭발)
+├── ablation_impact_score.py     # 점수 가중치 ablation(랭킹 민감도)
 ├── make_labeling_worksheet.py   # GT 2인 라벨링 워크시트(CSV) 생성기
 ├── ground_truth_labeling.csv    # (생성물) 세연 라벨 채워짐, 팀원 라벨 대기
+├── real_nav2_report.md          # (생성물) 실제 Nav2 측정 리포트
+├── ablation_report.md           # (생성물) ablation 리포트
 └── scenarios/                   # 시나리오 (self-contained + ground_truth)
-    ├── s1_direct_cmd_vel.json ... s8_cycle_dependency.json   # 합성 시나리오
-    └── s9_d2_realscan.json      # (생성물) D2 실측 — 진짜 Stage4 finding 기반
+    ├── s1_direct_cmd_vel.json ... s8_cycle_dependency.json   # 합성 시나리오(도달성/상태)
+    ├── s9_d2_realscan.json      # (생성물) D2 실측 — 진짜 Stage4 finding 기반
+    └── s10_*, s11_*             # package_not_in_graph / no_critical_interface_configured
 
 experiments/workspaces/nav2_injected/          # D2 overlay (Navigation2 원본 미수정)
 ├── src/sbom_fixtures/fixture_*/               # 실제 악성패턴 소스 + package.xml
@@ -106,6 +112,19 @@ pytest tests/evaluation/test_stage5_eval.py -q
 python experiments/stage5/make_labeling_worksheet.py
 ```
 
+### 평가 신뢰성/실측 분석 도구
+
+```bash
+# GT construction-check — 구현 실행 없이 GT 가 설계 규칙과 일관되는지(순환검증 완화)
+python experiments/stage5/verify_ground_truth.py
+
+# 실제 Nav2(40pkg) 측정 — keyword 오탐 성향 / 그래프 스케일 / 경로탐색 폭발
+python experiments/stage5/measure_real_nav2.py        # -> real_nav2_report.md
+
+# 점수 가중치 ablation — decay/criticality/keyword 변형이 랭킹을 얼마나 바꾸나
+python experiments/stage5/ablation_impact_score.py    # -> ablation_report.md
+```
+
 ### runtime_graph 실측 수집 (문서 #12 보완)
 
 ```bash
@@ -154,21 +173,28 @@ inter-annotator agreement 로 확보한다. 이때 `make_labeling_worksheet.py` 
 ## 진행 현황 / 남은 것
 
 **완료:**
-- ✅ Stage 5 평가 러너 + S1~S8 합성 시나리오 + 지표
-- ✅ **D2 실측 파이프라인**: 실제 소스 → 진짜 Stage 4 AST 스캔 → S9 시나리오
-  (finding/affected_files 실측). `build_d2_dataset.py`.
+- ✅ Stage 5 평가 러너 + S1~S11 시나리오(합성 8 + 실측 1 + status 2) + 지표
+- ✅ **D2 실측 파이프라인**: 실제 소스 → 진짜 Stage 4 AST 스캔 → S9. `build_d2_dataset.py`.
 - ✅ **runtime_graph 실측 collector**(문서 #12 보완): `ros2 node info` → runtime_graph.json.
-  `scripts/collect_runtime_graph.py`. S4/S5/S7 스텁을 실측으로 교체할 경로 확보.
+- ✅ **StaticROSInterfaceExtractor**(문서 #12 보완): 소스의 `create_publisher('/cmd_vel')` 등을
+  AST 로 정적 추출 → S9 의 explicit 도달성이 authored→**실측(source-call)**. `scripts/extract_static_interfaces.py`.
+- ✅ **경로폭발 수정**(`vd_graph.top_k_paths`): admissible pruning 으로 실제 Nav2 depth8 **80s→~0.2s**, 결과 불변.
+- ✅ **report_id 안정 ID**(`models/finding.py`): 랜덤 uuid → 결정적 `{pkg}:{fid}@해시`. 재현 가능, build_d2 워크어라운드 제거.
+- ✅ **판별력 테스트**: 올바른 리포트 오염 시 지표 하락 증명(`test_stage5_eval_negative`).
+- ✅ **GT construction-check**: 구현 실행 없이 GT 를 설계 규칙과 대조(순환검증 완화, `verify_ground_truth.py`).
+- ✅ **실제 Nav2 측정**: keyword 오탐 성향(/cmd_vel ← 27/40 pkg)·스케일(252노드)·경로폭발
+  (depth8≈80s) 정량화(`measure_real_nav2.py` → `real_nav2_report.md`).
+- ✅ **점수 ablation**: decay/criticality/keyword 변형의 랭킹 민감도(`ablation_impact_score.py`).
 - ✅ GT 라벨링 워크시트 + 세연 본인 라벨(1열).
 
-**남은 것 (팀/환경 의존, real-world 확장 단계):**
-- ⏳ **GT 2인 합의**: 현재 합성 세트는 단일 저자 라벨로 확정. real 프로젝트 확장 시
-  워크시트(`ground_truth_labeling.csv`)의 `labeler2_*` 를 팀원이 채워 합의로 고정.
-- ⏳ **explicit interface 실측화**: S9 의 published_topics 는 아직 authored(Stage 1 에
-  publisher 추출 collector 가 없어서). runtime_graph collector 를 실제 실행 노드에
-  붙이거나 Stage 1 에 publisher 추출이 생기면 이 부분도 실측으로 전환.
-- ⏳ **D2 full Stage 1 실측**: 현재는 Stage 4 만 실측(빌드 불필요). fixture 를 colcon
-  빌드해 Stage 1 부터 돌리면 dependency/ecosystem/purl 까지 실측 → S3 형태 dependency
-  경로도 실측 가능.
-- ⏳ **D4 PyYAML CVE 통합**: `experiments/vulnerability_fixtures/pyyaml_cve_2020_14343/`
-  의 CVE→dependency finding 이 S3 형태 경로로 이어지는지 검증.
+**남은 것 (다른 담당/환경 의존 — 세연 단독 불가):**
+- ⏳ **C++ interface 정적 추출**: StaticROSInterfaceExtractor 는 Python AST 만. 실제 Nav2 는
+  C++ 중심 + 소스가 stage2(install 스캔)에 없어 추출 0 → keyword 100% 유지(`real_nav2_report.md`).
+  C++ 소스 스캐너 또는 실행노드 runtime_graph 수집이 필요.
+- ⏳ **integrity/CVE finding-type 실측 · D4 통합**: integrity generator/CVE(OSV) stage 의
+  특정 입력이 필요(cross-stage). behavior finding 은 이미 실측(S9).
+- ⏳ **GT 2인 합의**: real-world 확장 시. 현재 합성 세트는 단일 저자 라벨로 확정.
+- 🚫 **SCTS/impact_trust/최종 보고서**: 민서 담당(Stage 5 다음 파트).
+
+**이번에 추가 개선(다른 담당 코드도 조율 하에 수정):**
+- ✅ 경로폭발 수정(재희 `top_k_paths`) · report_id 안정 ID(은아 `finding.py`) · §12 static 추출기.

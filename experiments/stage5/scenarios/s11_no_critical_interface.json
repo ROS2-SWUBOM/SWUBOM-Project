@@ -1,0 +1,40 @@
+{
+  "scenario_id": "S11",
+  "name": "no_critical_interface_configured",
+  "description": "critical_interfaces 설정이 비어 있으면 어떤 finding 도 NO_CRITICAL_INTERFACE_CONFIGURED, score None. published_topics 가 /cmd_vel 여도 config 에 critical 정의가 없으니 판정 불가. scenario 의 critical_config override 로 검증.",
+  "mode": "static",
+  "critical_config": {
+    "interfaces": []
+  },
+  "stage2": {
+    "packages": [
+      {
+        "name": "drive_pkg",
+        "ecosystem": "ros",
+        "runtime_surface": {
+          "executables": ["drive_node"],
+          "published_topics": ["/cmd_vel"]
+        }
+      }
+    ]
+  },
+  "findings": [
+    {
+      "report_id": "s11_noconf",
+      "finding_id": "suspicious_behavior",
+      "package_name": "drive_pkg",
+      "severity": "high",
+      "confidence": 0.9
+    }
+  ],
+  "runtime_graph": null,
+  "ground_truth": [
+    {
+      "report_id": "s11_noconf",
+      "expected_status": "no_critical_interface_configured",
+      "expected_critical_interface": null,
+      "expected_interface_kind": null,
+      "score_is_none": true
+    }
+  ]
+}

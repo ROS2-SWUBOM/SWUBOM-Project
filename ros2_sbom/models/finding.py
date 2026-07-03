@@ -14,7 +14,7 @@ A(민서)·C(세연)가 이 파일의 EvidenceItem, FindingReport를 import해�
 
 from __future__ import annotations
 
-import uuid
+import hashlib
 from dataclasses import dataclass, field
 from typing import List, Literal, Optional
 
@@ -139,7 +139,22 @@ class FindingReport:
     description:    str                    = ""
     affected_files: List[str]             = field(default_factory=list)
     fp_controls:    List[str]             = field(default_factory=list)
-    report_id:      str                   = field(default_factory=lambda: str(uuid.uuid4())[:8])
+    # report_id 는 결정적(안정) ID. 빈 값이면 (package, finding_id, affected_files)에서
+    # 재현 가능하게 파생한다. 랜덤 uuid 는 매 실행 달라져 평가/그래프 노드 재현이 불가했음.
+    report_id:      str                   = ""
+
+    def __post_init__(self) -> None:
+        if not self.report_id:
+            self.report_id = self._stable_report_id()
+
+    def _stable_report_id(self) -> str:
+        base = f"{self.package_name}:{self.finding_id}"
+        if self.affected_files:
+            digest = hashlib.sha1(
+                ",".join(sorted(str(f) for f in self.affected_files)).encode("utf-8")
+            ).hexdigest()[:6]
+            base = f"{base}@{digest}"
+        return base
 
     def to_dict(self) -> dict:
         d = {
@@ -167,7 +182,7 @@ class FindingReport:
             description    = d.get("description", ""),
             affected_files = d.get("affected_files", []),
             fp_controls    = d.get("fp_controls", []),
-            report_id      = d.get("report_id", str(uuid.uuid4())[:8]),
+            report_id      = d.get("report_id", ""),
         )
 
     def is_high_risk(self) -> bool:

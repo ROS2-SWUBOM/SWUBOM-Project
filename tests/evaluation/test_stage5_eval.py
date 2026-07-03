@@ -52,6 +52,14 @@ def test_all_scenarios_present(runner):
     assert {f"S{i}" for i in range(1, 9)} <= ids
 
 
+def test_ground_truth_is_construction_consistent():
+    """GT 가 구현이 아니라 '설계 규칙'과 일관되는지(순환 검증 완화). 구현 실행 안 함."""
+    from experiments.stage5.verify_ground_truth import verify_all
+
+    issues = verify_all()
+    assert not issues, "GT construction-check 불일치:\n" + "\n".join(issues)
+
+
 def test_all_scenarios_pass(runner):
     scenarios = runner.load_scenarios(DEFAULT_SCENARIOS)
     report = runner.run_all(scenarios)

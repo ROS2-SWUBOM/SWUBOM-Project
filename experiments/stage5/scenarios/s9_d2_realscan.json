@@ -6,9 +6,9 @@
   "provenance": {
     "findings": "real (scripts/run_stage4.py on sbom_fixtures source)",
     "affected_files": "real",
-    "explicit_interface": "authored (pending runtime_surface publisher collector, #12)",
+    "explicit_interface": "real (StaticROSInterfaceExtractor: create_publisher AST 추출, #12)",
     "keyword_interface": "real (vd_graph name inference)",
-    "report_id": "stabilized to '{package}::{finding_id}' for reproducibility"
+    "report_id": "real (Stage 4 결정적 stable id)"
   },
   "stage2": {
     "packages": [
@@ -114,7 +114,7 @@
   },
   "findings": [
     {
-      "report_id": "fixture_subprocess_reachable::suspicious_subprocess_behavior",
+      "report_id": "fixture_subprocess_reachable:suspicious_subprocess_behavior@64192b",
       "finding_id": "suspicious_subprocess_behavior",
       "package_name": "fixture_subprocess_reachable",
       "severity": "medium",
@@ -137,7 +137,7 @@
       ]
     },
     {
-      "report_id": "fixture_subprocess_isolated::suspicious_subprocess_behavior",
+      "report_id": "fixture_subprocess_isolated:suspicious_subprocess_behavior@2b54d1",
       "finding_id": "suspicious_subprocess_behavior",
       "package_name": "fixture_subprocess_isolated",
       "severity": "medium",
@@ -160,7 +160,7 @@
       ]
     },
     {
-      "report_id": "fixture_network_keyword::suspicious_network_behavior",
+      "report_id": "fixture_network_keyword:suspicious_network_behavior@9fe796",
       "finding_id": "suspicious_network_behavior",
       "package_name": "fixture_network_keyword",
       "severity": "medium",
@@ -213,7 +213,7 @@
       ]
     },
     {
-      "report_id": "fixture_obfuscation_isolated::suspicious_obfuscation_behavior",
+      "report_id": "fixture_obfuscation_isolated:suspicious_obfuscation_behavior@f08a27",
       "finding_id": "suspicious_obfuscation_behavior",
       "package_name": "fixture_obfuscation_isolated",
       "severity": "high",
@@ -244,7 +244,7 @@
       "score_is_none": false,
       "min_impact_score": 0.0,
       "expected_inferred_only": false,
-      "report_id": "fixture_subprocess_reachable::suspicious_subprocess_behavior"
+      "report_id": "fixture_subprocess_reachable:suspicious_subprocess_behavior@64192b"
     },
     {
       "expected_status": "verified_not_reachable",
@@ -252,7 +252,7 @@
       "expected_interface_kind": null,
       "score_is_none": false,
       "expected_score": 0.0,
-      "report_id": "fixture_subprocess_isolated::suspicious_subprocess_behavior"
+      "report_id": "fixture_subprocess_isolated:suspicious_subprocess_behavior@2b54d1"
     },
     {
       "expected_status": "critical_interface_reachable",
@@ -261,7 +261,7 @@
       "score_is_none": false,
       "min_impact_score": 0.0,
       "expected_inferred_only": true,
-      "report_id": "fixture_network_keyword::suspicious_network_behavior"
+      "report_id": "fixture_network_keyword:suspicious_network_behavior@9fe796"
     },
     {
       "expected_status": "verified_not_reachable",
@@ -269,7 +269,7 @@
       "expected_interface_kind": null,
       "score_is_none": false,
       "expected_score": 0.0,
-      "report_id": "fixture_obfuscation_isolated::suspicious_obfuscation_behavior"
+      "report_id": "fixture_obfuscation_isolated:suspicious_obfuscation_behavior@f08a27"
     }
   ]
 }

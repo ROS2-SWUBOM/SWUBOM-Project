@@ -1,0 +1,37 @@
+{
+  "scenario_id": "S10",
+  "name": "package_not_in_graph",
+  "description": "finding 의 package_name 이 stage2 그래프에 없음 → PACKAGE_NOT_IN_GRAPH, score None. 분석 대상 자체가 그래프에 없어서 '도달 없음(0.0)'과 다르게 채점되어야 함(unknown 계열).",
+  "mode": "static",
+  "stage2": {
+    "packages": [
+      {
+        "name": "present_pkg",
+        "ecosystem": "ros",
+        "runtime_surface": {
+          "executables": ["present_node"],
+          "published_topics": ["/cmd_vel"]
+        }
+      }
+    ]
+  },
+  "findings": [
+    {
+      "report_id": "s10_ghost",
+      "finding_id": "suspicious_behavior",
+      "package_name": "ghost_pkg",
+      "severity": "high",
+      "confidence": 0.9
+    }
+  ],
+  "runtime_graph": null,
+  "ground_truth": [
+    {
+      "report_id": "s10_ghost",
+      "expected_status": "package_not_in_graph",
+      "expected_critical_interface": null,
+      "expected_interface_kind": null,
+      "score_is_none": true
+    }
+  ]
+}
