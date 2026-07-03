@@ -1,0 +1,45 @@
+{
+  "scenario_id": "S2",
+  "name": "non_critical_utility_package",
+  "description": "utility 패키지의 finding. 그래프에는 다른 패키지(base_output)의 critical interface 근거가 있으나 이 finding 에서 도달 경로 없음 -> verified_not_reachable(=없음이 검증됨, score 0.0). graph_evidence_missing 과 구분되어야 함.",
+  "mode": "static",
+  "stage2": {
+    "packages": [
+      {
+        "name": "base_output",
+        "ecosystem": "ros",
+        "runtime_surface": {
+          "executables": ["base_output_node"],
+          "published_topics": ["/cmd_vel"]
+        }
+      },
+      {
+        "name": "json_logger",
+        "ecosystem": "ros",
+        "runtime_surface": {
+          "executables": ["json_logger_node"]
+        }
+      }
+    ]
+  },
+  "findings": [
+    {
+      "report_id": "s2_utility",
+      "finding_id": "suspicious_file_write",
+      "package_name": "json_logger",
+      "severity": "high",
+      "confidence": 0.9
+    }
+  ],
+  "runtime_graph": null,
+  "ground_truth": [
+    {
+      "report_id": "s2_utility",
+      "expected_status": "verified_not_reachable",
+      "expected_critical_interface": null,
+      "expected_interface_kind": null,
+      "score_is_none": false,
+      "expected_score": 0.0
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "scenario_id": "S1",
+  "name": "direct_cmd_vel_reachable",
+  "description": "finding -> package -> executable -> node -> /cmd_vel. 명시적 published_topics 로 도달. reachable, score>0, explicit(inferred_only=false).",
+  "mode": "static",
+  "stage2": {
+    "packages": [
+      {
+        "name": "base_output",
+        "ecosystem": "ros",
+        "runtime_surface": {
+          "executables": ["base_output_node"],
+          "published_topics": ["/cmd_vel"]
+        }
+      }
+    ]
+  },
+  "findings": [
+    {
+      "report_id": "s1_direct",
+      "finding_id": "suspicious_subprocess_behavior",
+      "package_name": "base_output",
+      "severity": "high",
+      "confidence": 0.9
+    }
+  ],
+  "runtime_graph": null,
+  "ground_truth": [
+    {
+      "report_id": "s1_direct",
+      "expected_status": "critical_interface_reachable",
+      "expected_critical_interface": "/cmd_vel",
+      "expected_interface_kind": "topic",
+      "score_is_none": false,
+      "min_impact_score": 0.0,
+      "expected_inferred_only": false,
+      "expected_rank": 1
+    }
+  ]
+}

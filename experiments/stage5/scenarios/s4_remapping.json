@@ -1,0 +1,51 @@
+{
+  "scenario_id": "S4",
+  "name": "namespace_remapping",
+  "description": "runtime graph 에서 /cmd_vel 가 /robot1/cmd_vel 로 remap 되어도 config match_base_name 로 동일 critical(/cmd_vel)에 연결. best_path 에 topic_remapped_to edge 근거가 남아야 함.",
+  "mode": "hybrid",
+  "stage2": {
+    "packages": [
+      {
+        "name": "omni_base",
+        "ecosystem": "ros",
+        "runtime_surface": {
+          "executables": ["omni_base_node"]
+        }
+      }
+    ]
+  },
+  "findings": [
+    {
+      "report_id": "s4_remap",
+      "finding_id": "suspicious_subprocess_behavior",
+      "package_name": "omni_base",
+      "severity": "high",
+      "confidence": 1.0
+    }
+  ],
+  "runtime_graph": {
+    "nodes": [
+      {
+        "package": "omni_base",
+        "node": "/omni_base",
+        "publishers": ["/cmd_vel"]
+      }
+    ],
+    "remappings": [
+      {"from": "/cmd_vel", "to": "/robot1/cmd_vel"}
+    ],
+    "source": "fixture_runtime_graph"
+  },
+  "ground_truth": [
+    {
+      "report_id": "s4_remap",
+      "expected_status": "critical_interface_reachable",
+      "expected_critical_interface": "/cmd_vel",
+      "expected_interface_kind": "topic",
+      "score_is_none": false,
+      "min_impact_score": 0.0,
+      "expected_path_contains_kind": "topic_remapped_to",
+      "expected_inferred_only": false
+    }
+  ]
+}

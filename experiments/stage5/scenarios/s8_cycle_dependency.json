@@ -1,0 +1,56 @@
+{
+  "scenario_id": "S8",
+  "name": "cycle_and_shared_dependency",
+  "description": "perception_lib 와 base_output 이 공유 dependency(common_msgs)를 통해 연결. finding(perception_lib) -> shared dep -> base_output -> node -> /cmd_vel 로 cross-package transitive 도달. dep<->pkg 2-cycle 및 dep->원래패키지 재방문이 무한탐색 없이 종료되어야 함(경로 내 노드 재방문 금지).",
+  "mode": "static",
+  "stage2": {
+    "packages": [
+      {
+        "name": "perception_lib",
+        "ecosystem": "ros",
+        "runtime_surface": {
+          "executables": ["perception_lib_node"]
+        },
+        "depends": {
+          "exec": [
+            {"name": "common_msgs", "purl": "pkg:ros/humble/common_msgs"}
+          ]
+        }
+      },
+      {
+        "name": "base_output",
+        "ecosystem": "ros",
+        "runtime_surface": {
+          "executables": ["base_output_node"],
+          "published_topics": ["/cmd_vel"]
+        },
+        "depends": {
+          "exec": [
+            {"name": "common_msgs", "purl": "pkg:ros/humble/common_msgs"}
+          ]
+        }
+      }
+    ]
+  },
+  "findings": [
+    {
+      "report_id": "s8_cycle",
+      "finding_id": "suspicious_subprocess_behavior",
+      "package_name": "perception_lib",
+      "severity": "high",
+      "confidence": 0.9
+    }
+  ],
+  "runtime_graph": null,
+  "ground_truth": [
+    {
+      "report_id": "s8_cycle",
+      "expected_status": "critical_interface_reachable",
+      "expected_critical_interface": "/cmd_vel",
+      "expected_interface_kind": "topic",
+      "score_is_none": false,
+      "min_impact_score": 0.0,
+      "expected_path_contains_kind": "dependency_used_by"
+    }
+  ]
+}

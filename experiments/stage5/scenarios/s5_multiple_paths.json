@@ -1,0 +1,48 @@
+{
+  "scenario_id": "S5",
+  "name": "multiple_paths_runtime_beats_keyword",
+  "description": "같은 패키지에 (1)이름 keyword 추론 경로(velocity_smoother -> /cmd_vel, KEYWORD)와 (2)runtime observation 명시 경로(/cmd_vel publish, EXPLICIT)가 동시에 존재. best_path 는 confidence 높은 explicit 경로여야 하고 inferred_only=false. keyword 경로는 alternative_paths 에 inferred_only=true 로 남아야 함.",
+  "mode": "hybrid",
+  "stage2": {
+    "packages": [
+      {
+        "name": "velocity_smoother",
+        "ecosystem": "ros",
+        "runtime_surface": {
+          "executables": ["velocity_smoother_node"]
+        }
+      }
+    ]
+  },
+  "findings": [
+    {
+      "report_id": "s5_multi",
+      "finding_id": "suspicious_subprocess_behavior",
+      "package_name": "velocity_smoother",
+      "severity": "high",
+      "confidence": 0.9
+    }
+  ],
+  "runtime_graph": {
+    "nodes": [
+      {
+        "package": "velocity_smoother",
+        "node": "/velocity_smoother",
+        "publishers": ["/cmd_vel"]
+      }
+    ],
+    "source": "fixture_runtime_graph"
+  },
+  "ground_truth": [
+    {
+      "report_id": "s5_multi",
+      "expected_status": "critical_interface_reachable",
+      "expected_critical_interface": "/cmd_vel",
+      "expected_interface_kind": "topic",
+      "score_is_none": false,
+      "min_impact_score": 0.0,
+      "expected_inferred_only": false,
+      "expect_inferred_alternative": true
+    }
+  ]
+}

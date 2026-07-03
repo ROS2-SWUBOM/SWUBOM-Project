@@ -1,0 +1,48 @@
+{
+  "scenario_id": "S3",
+  "name": "transitive_dependency_path",
+  "description": "취약 pip dependency(PyYAML) -> 이를 쓰는 controller 패키지 -> node -> /cmd_vel. finding 이 affected_components(dependency)로 연결되어 dependency edge 를 타고 도달. 이종 dependency 기반 SBOM 목표와 Stage5 를 잇는 핵심 시나리오.",
+  "mode": "static",
+  "stage2": {
+    "packages": [
+      {
+        "name": "motion_pipeline",
+        "ecosystem": "ros",
+        "runtime_surface": {
+          "executables": ["motion_pipeline_node"],
+          "published_topics": ["/cmd_vel"]
+        },
+        "depends": {
+          "exec": [
+            {"name": "PyYAML", "purl": "pkg:pypi/pyyaml@5.3.1"}
+          ]
+        }
+      }
+    ]
+  },
+  "findings": [
+    {
+      "report_id": "s3_dep",
+      "finding_id": "vulnerable_dependency",
+      "package_name": "motion_pipeline",
+      "severity": "high",
+      "confidence": 0.9,
+      "affected_components": [
+        {"type": "pip_dependency", "name": "PyYAML", "purl": "pkg:pypi/pyyaml@5.3.1"}
+      ]
+    }
+  ],
+  "runtime_graph": null,
+  "ground_truth": [
+    {
+      "report_id": "s3_dep",
+      "expected_status": "critical_interface_reachable",
+      "expected_critical_interface": "/cmd_vel",
+      "expected_interface_kind": "topic",
+      "score_is_none": false,
+      "min_impact_score": 0.0,
+      "expected_path_contains_kind": "finding_affects_dependency",
+      "expected_rank": 2
+    }
+  ]
+}

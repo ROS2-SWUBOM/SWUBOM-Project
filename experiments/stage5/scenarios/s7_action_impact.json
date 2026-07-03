@@ -1,0 +1,46 @@
+{
+  "scenario_id": "S7",
+  "name": "action_interface_impact",
+  "description": "node 가 /navigate_to_pose action 을 호출(action_clients). topic 이 아니라 action 으로 구분되어 연결되어야 함(kind=action, weight=0.4).",
+  "mode": "hybrid",
+  "stage2": {
+    "packages": [
+      {
+        "name": "waypoint_client",
+        "ecosystem": "ros",
+        "runtime_surface": {
+          "executables": ["waypoint_client"]
+        }
+      }
+    ]
+  },
+  "findings": [
+    {
+      "report_id": "s7_action",
+      "finding_id": "suspicious_behavior",
+      "package_name": "waypoint_client",
+      "severity": "medium",
+      "confidence": 0.8
+    }
+  ],
+  "runtime_graph": {
+    "nodes": [
+      {
+        "package": "waypoint_client",
+        "node": "/waypoint_client",
+        "action_clients": ["/navigate_to_pose"]
+      }
+    ],
+    "source": "fixture_runtime_graph"
+  },
+  "ground_truth": [
+    {
+      "report_id": "s7_action",
+      "expected_status": "critical_interface_reachable",
+      "expected_critical_interface": "/navigate_to_pose",
+      "expected_interface_kind": "action",
+      "score_is_none": false,
+      "min_impact_score": 0.0
+    }
+  ]
+}

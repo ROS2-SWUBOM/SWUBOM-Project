@@ -1,0 +1,36 @@
+{
+  "scenario_id": "S6",
+  "name": "graph_coverage_missing",
+  "description": "finding 패키지는 그래프에 있으나 graph 전체에 어떤 critical interface 근거도 없음. '경로 없음'을 0.0(안전)으로 단정하면 안 됨 -> graph_evidence_missing, impact_score=None. verified_not_reachable(S2)와 반드시 구분.",
+  "mode": "static",
+  "stage2": {
+    "packages": [
+      {
+        "name": "config_store",
+        "ecosystem": "ros",
+        "runtime_surface": {
+          "executables": ["config_store_node"]
+        }
+      }
+    ]
+  },
+  "findings": [
+    {
+      "report_id": "s6_unknown",
+      "finding_id": "suspicious_file_write",
+      "package_name": "config_store",
+      "severity": "high",
+      "confidence": 0.9
+    }
+  ],
+  "runtime_graph": null,
+  "ground_truth": [
+    {
+      "report_id": "s6_unknown",
+      "expected_status": "graph_evidence_missing",
+      "expected_critical_interface": null,
+      "expected_interface_kind": null,
+      "score_is_none": true
+    }
+  ]
+}

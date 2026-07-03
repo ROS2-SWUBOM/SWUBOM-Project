@@ -1,0 +1,275 @@
+{
+  "scenario_id": "S9",
+  "name": "d2_real_stage4_scan",
+  "description": "D2 실측: sbom_fixtures 의 실제 소스를 진짜 Stage 4 AST 스캐너로 돌려 만든 finding(affected_files 실측)으로 Stage 5 를 채점. 도달성 pair(동일 finding, reachable vs isolated) + keyword 추론(inferred_only) 포함. interface 중 explicit(published_topics)은 Stage 1 collector 대체용 authored(문서 #12).",
+  "mode": "static",
+  "provenance": {
+    "findings": "real (scripts/run_stage4.py on sbom_fixtures source)",
+    "affected_files": "real",
+    "explicit_interface": "authored (pending runtime_surface publisher collector, #12)",
+    "keyword_interface": "real (vd_graph name inference)",
+    "report_id": "stabilized to '{package}::{finding_id}' for reproducibility"
+  },
+  "stage2": {
+    "packages": [
+      {
+        "name": "fixture_subprocess_reachable",
+        "ecosystem": "unknown",
+        "install_metadata": {
+          "install_path": "/home/swubom/ros2_sbom_project/experiments/workspaces/nav2_injected/src/sbom_fixtures/fixture_subprocess_reachable"
+        },
+        "runtime_surface": {
+          "executables": [
+            "base_output_node"
+          ],
+          "libraries": [],
+          "launch_files": [],
+          "plugin_xml_files": [],
+          "plugin_libraries": [],
+          "python_files": [
+            "fixture_subprocess_reachable/node.py"
+          ],
+          "published_topics": [
+            "/cmd_vel"
+          ]
+        }
+      },
+      {
+        "name": "fixture_subprocess_isolated",
+        "ecosystem": "unknown",
+        "install_metadata": {
+          "install_path": "/home/swubom/ros2_sbom_project/experiments/workspaces/nav2_injected/src/sbom_fixtures/fixture_subprocess_isolated"
+        },
+        "runtime_surface": {
+          "executables": [
+            "log_rotator"
+          ],
+          "libraries": [],
+          "launch_files": [],
+          "plugin_xml_files": [],
+          "plugin_libraries": [],
+          "python_files": [
+            "fixture_subprocess_isolated/node.py"
+          ]
+        }
+      },
+      {
+        "name": "fixture_network_keyword",
+        "ecosystem": "unknown",
+        "install_metadata": {
+          "install_path": "/home/swubom/ros2_sbom_project/experiments/workspaces/nav2_injected/src/sbom_fixtures/fixture_network_keyword"
+        },
+        "runtime_surface": {
+          "executables": [
+            "diff_drive_teleop_node"
+          ],
+          "libraries": [],
+          "launch_files": [],
+          "plugin_xml_files": [],
+          "plugin_libraries": [],
+          "python_files": [
+            "fixture_network_keyword/node.py"
+          ]
+        }
+      },
+      {
+        "name": "fixture_obfuscation_isolated",
+        "ecosystem": "unknown",
+        "install_metadata": {
+          "install_path": "/home/swubom/ros2_sbom_project/experiments/workspaces/nav2_injected/src/sbom_fixtures/fixture_obfuscation_isolated"
+        },
+        "runtime_surface": {
+          "executables": [
+            "plugin_loader"
+          ],
+          "libraries": [],
+          "launch_files": [],
+          "plugin_xml_files": [],
+          "plugin_libraries": [],
+          "python_files": [
+            "fixture_obfuscation_isolated/node.py"
+          ]
+        }
+      },
+      {
+        "name": "fixture_clean",
+        "ecosystem": "unknown",
+        "install_metadata": {
+          "install_path": "/home/swubom/ros2_sbom_project/experiments/workspaces/nav2_injected/src/sbom_fixtures/fixture_clean"
+        },
+        "runtime_surface": {
+          "executables": [
+            "healthcheck"
+          ],
+          "libraries": [],
+          "launch_files": [],
+          "plugin_xml_files": [],
+          "plugin_libraries": [],
+          "python_files": [
+            "fixture_clean/node.py"
+          ]
+        }
+      }
+    ]
+  },
+  "findings": [
+    {
+      "report_id": "fixture_subprocess_reachable::suspicious_subprocess_behavior",
+      "finding_id": "suspicious_subprocess_behavior",
+      "package_name": "fixture_subprocess_reachable",
+      "severity": "medium",
+      "confidence": 0.75,
+      "evidence": [
+        {
+          "kind": "keyword_match",
+          "source": "fixture_subprocess_reachable/node.py:24",
+          "detail": "category=subprocess keyword=subprocess.run",
+          "confidence": 0.8
+        }
+      ],
+      "description": "Subprocess or shell execution behavior was detected.",
+      "affected_files": [
+        "fixture_subprocess_reachable/node.py"
+      ],
+      "fp_controls": [
+        "allowlist_checked:allowed_subprocess_packages",
+        "no_allowlist_match"
+      ]
+    },
+    {
+      "report_id": "fixture_subprocess_isolated::suspicious_subprocess_behavior",
+      "finding_id": "suspicious_subprocess_behavior",
+      "package_name": "fixture_subprocess_isolated",
+      "severity": "medium",
+      "confidence": 0.75,
+      "evidence": [
+        {
+          "kind": "keyword_match",
+          "source": "fixture_subprocess_isolated/node.py:14",
+          "detail": "category=subprocess keyword=subprocess.run",
+          "confidence": 0.8
+        }
+      ],
+      "description": "Subprocess or shell execution behavior was detected.",
+      "affected_files": [
+        "fixture_subprocess_isolated/node.py"
+      ],
+      "fp_controls": [
+        "allowlist_checked:allowed_subprocess_packages",
+        "no_allowlist_match"
+      ]
+    },
+    {
+      "report_id": "fixture_network_keyword::suspicious_network_behavior",
+      "finding_id": "suspicious_network_behavior",
+      "package_name": "fixture_network_keyword",
+      "severity": "medium",
+      "confidence": 0.75,
+      "evidence": [
+        {
+          "kind": "keyword_match",
+          "source": "fixture_network_keyword/node.py:5",
+          "detail": "category=network keyword=socket",
+          "confidence": 0.8
+        },
+        {
+          "kind": "keyword_match",
+          "source": "fixture_network_keyword/node.py:10",
+          "detail": "category=network keyword=socket",
+          "confidence": 0.8
+        },
+        {
+          "kind": "keyword_match",
+          "source": "fixture_network_keyword/node.py:17",
+          "detail": "category=network keyword=socket",
+          "confidence": 0.8
+        },
+        {
+          "kind": "keyword_match",
+          "source": "fixture_network_keyword/node.py:5",
+          "detail": "category=network keyword=requests",
+          "confidence": 0.8
+        },
+        {
+          "kind": "keyword_match",
+          "source": "fixture_network_keyword/node.py:12",
+          "detail": "category=network keyword=requests",
+          "confidence": 0.8
+        },
+        {
+          "kind": "keyword_match",
+          "source": "fixture_network_keyword/node.py:19",
+          "detail": "category=network keyword=requests",
+          "confidence": 0.8
+        }
+      ],
+      "description": "Network-related API usage was detected multiple times.",
+      "affected_files": [
+        "fixture_network_keyword/node.py"
+      ],
+      "fp_controls": [
+        "allowlist_checked:allowed_network_packages",
+        "no_allowlist_match"
+      ]
+    },
+    {
+      "report_id": "fixture_obfuscation_isolated::suspicious_obfuscation_behavior",
+      "finding_id": "suspicious_obfuscation_behavior",
+      "package_name": "fixture_obfuscation_isolated",
+      "severity": "high",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "kind": "decode_exec",
+          "source": "fixture_obfuscation_isolated/node.py:1",
+          "detail": "base64 decode result is passed to exec",
+          "confidence": 0.9
+        }
+      ],
+      "description": "Decode-to-execute behavior was detected.",
+      "affected_files": [
+        "fixture_obfuscation_isolated/node.py"
+      ],
+      "fp_controls": [
+        "no_allowlist_match"
+      ]
+    }
+  ],
+  "runtime_graph": null,
+  "ground_truth": [
+    {
+      "expected_status": "critical_interface_reachable",
+      "expected_critical_interface": "/cmd_vel",
+      "expected_interface_kind": "topic",
+      "score_is_none": false,
+      "min_impact_score": 0.0,
+      "expected_inferred_only": false,
+      "report_id": "fixture_subprocess_reachable::suspicious_subprocess_behavior"
+    },
+    {
+      "expected_status": "verified_not_reachable",
+      "expected_critical_interface": null,
+      "expected_interface_kind": null,
+      "score_is_none": false,
+      "expected_score": 0.0,
+      "report_id": "fixture_subprocess_isolated::suspicious_subprocess_behavior"
+    },
+    {
+      "expected_status": "critical_interface_reachable",
+      "expected_critical_interface": "/cmd_vel",
+      "expected_interface_kind": "topic",
+      "score_is_none": false,
+      "min_impact_score": 0.0,
+      "expected_inferred_only": true,
+      "report_id": "fixture_network_keyword::suspicious_network_behavior"
+    },
+    {
+      "expected_status": "verified_not_reachable",
+      "expected_critical_interface": null,
+      "expected_interface_kind": null,
+      "score_is_none": false,
+      "expected_score": 0.0,
+      "report_id": "fixture_obfuscation_isolated::suspicious_obfuscation_behavior"
+    }
+  ]
+}

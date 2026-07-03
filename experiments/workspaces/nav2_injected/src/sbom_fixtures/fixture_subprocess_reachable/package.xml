@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>fixture_subprocess_reachable</name>
+  <version>0.0.0</version>
+  <description>Stage 5 D2 evaluation fixture (injected). Not for production.</description>
+  <maintainer email="swubom.project@gmail.com">swubom</maintainer>
+  <license>Apache-2.0</license>
+  <depend>rclpy</depend>
+  <depend>geometry_msgs</depend>
+</package>
