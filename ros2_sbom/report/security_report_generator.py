@@ -227,7 +227,7 @@ class SecurityReportGenerator:
                 "영향 경로를 검토하고 dependency 업데이트를 고려하세요."
             )
         
-        if critical_reachable == 0 and high_reachable == 0 and self.scts["scts_final"] is not None:
+        if critical_reachable == 0 and high_reachable == 0 and self.scts["final_scts"] is not None:
             recommendations.append(
                 "분석 범위 내에서 critical interface에 도달하는 위협이 없습니다. "
                 "정기적인 보안 스캔을 계속 실시하세요."

@@ -52,11 +52,17 @@ def main():
     print("[1/5] 입력 파일 로드 중...")
     try:
         stage2 = load_json(args.stage2)
-        findings = load_json(args.findings)
+        stage4_raw = load_json(args.findings)
         impact = load_json(args.impact)
     except FileNotFoundError as e:
         print(f"❌ 파일을 찾을 수 없습니다: {e}")
         return 1
+    
+    # stage4_findings 추출 (구조: {"findings": [...]} 또는 바로 [...])
+    if isinstance(stage4_raw, dict) and "findings" in stage4_raw:
+        findings = stage4_raw["findings"]
+    else:
+        findings = stage4_raw if isinstance(stage4_raw, list) else []
     
     # 출력 디렉토리 생성
     output_dir = Path(args.output_dir)
@@ -116,9 +122,15 @@ def main():
     print(f"   SCTS:     {scts_path}")
     print()
     print("=== SCTS 점수 ===")
-    print(f"최종 SCTS:      {scts_result.final_scts:.2f if scts_result.final_scts is not None else 'N/A'}")
-    print(f"Behavior Trust: {scts_result.behavior_trust:.2f if scts_result.behavior_trust is not None else 'N/A'}")
-    print(f"Impact Trust:   {scts_result.impact_trust:.2f if scts_result.impact_trust is not None else 'N/A'}")
+    
+    # 포맷팅 에러 방지를 위해 변수에 먼저 저장
+    final_scts_str = f"{scts_result.final_scts:.2f}" if scts_result.final_scts is not None else 'N/A'
+    behavior_trust_str = f"{scts_result.behavior_trust:.2f}" if scts_result.behavior_trust is not None else 'N/A'
+    impact_trust_str = f"{scts_result.impact_trust:.2f}" if scts_result.impact_trust is not None else 'N/A'
+    
+    print(f"최종 SCTS:      {final_scts_str}")
+    print(f"Behavior Trust: {behavior_trust_str}")
+    print(f"Impact Trust:   {impact_trust_str}")
     print(f"상태:           {scts_result.analysis_status}")
     print()
     
