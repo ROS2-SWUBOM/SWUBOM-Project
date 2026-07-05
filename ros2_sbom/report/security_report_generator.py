@@ -217,24 +217,24 @@ class SecurityReportGenerator:
         
         if critical_reachable > 0:
             recommendations.append(
-                f"🔴 CRITICAL: {critical_reachable}개의 심각한 위협이 로봇 제어 인터페이스에 도달 가능합니다. "
+                f"CRITICAL: {critical_reachable}개의 심각한 위협이 로봇 제어 인터페이스에 도달 가능합니다. "
                 "즉시 패키지 업데이트 또는 격리 검토를 권장합니다."
             )
         
         if high_reachable > 0:
             recommendations.append(
-                f"🟠 HIGH: {high_reachable}개의 높은 위협이 탐지되었습니다. "
+                f"HIGH: {high_reachable}개의 높은 위협이 탐지되었습니다. "
                 "영향 경로를 검토하고 dependency 업데이트를 고려하세요."
             )
         
         if critical_reachable == 0 and high_reachable == 0 and self.scts["scts_final"] is not None:
             recommendations.append(
-                "✅ 분석 범위 내에서 critical interface에 도달하는 위협이 없습니다. "
+                "분석 범위 내에서 critical interface에 도달하는 위협이 없습니다. "
                 "정기적인 보안 스캔을 계속 실시하세요."
             )
         
         recommendations.append(
-            "📊 Stage 5 분석 범위: 정적 분석 기반 경로 탐색. "
+            "Stage 5 분석 범위: 정적 분석 기반 경로 탐색. "
             "Runtime 환경에서의 실제 거동은 별도 검증 필요합니다."
         )
         
@@ -254,7 +254,7 @@ class SecurityReportGenerator:
             inferred_ratio = coverage.get("inferred_interface_edges", 0) / total_edges if total_edges > 0 else 0
             if inferred_ratio > 0.5:
                 limitations.append(
-                    f"⚠️ 인터페이스 연결 {inferred_ratio:.0%}이 이름 기반 추론(keyword)입니다. "
+                    f"인터페이스 연결 {inferred_ratio:.0%}이 이름 기반 추론(keyword)입니다. "
                     "명시적 runtime graph 수집으로 신뢰도를 높이세요."
                 )
         
@@ -344,69 +344,75 @@ class SecurityReportGenerator:
     
     def to_markdown(self, report: SecurityAnalysisReport) -> str:
         """Markdown 형식 보고서"""
+        # 변수를 먼저 계산해서 f-string 에러 방지
+        scts_score_str = f"{report.scts_final:.2f}" if report.scts_final is not None else 'N/A'
+        scts_status = 'Safe' if report.scts_final and report.scts_final >= 0.7 else 'Risk' if report.scts_final is not None else 'Unknown'
+        behavior_trust_str = f"{report.behavior_trust:.2f}" if report.behavior_trust is not None else 'N/A'
+        impact_trust_str = f"{report.impact_trust:.2f}" if report.impact_trust is not None else 'N/A'
+        
         md = f"""# Security Analysis Report
 
-**생성일**: {report.generated_at}  
-**분석 대상**: {report.package_name} v{report.version} ({report.ecosystem})
+**Generated**: {report.generated_at}  
+**Target**: {report.package_name} v{report.version} ({report.ecosystem})
 
 ---
 
-## 📊 SCTS (Supply Chain Transparency Score)
+## SCTS (Supply Chain Transparency Score)
 
-| 항목 | 점수 | 평가 |
-|------|------|------|
-| **최종 SCTS** | {report.scts_final:.2f if report.scts_final is not None else 'N/A'} | {'안전' if report.scts_final and report.scts_final >= 0.7 else '위험' if report.scts_final is not None else '분석 불가'} |
-| Behavior Trust (Stage 4) | {report.behavior_trust:.2f if report.behavior_trust is not None else 'N/A'} | 발견된 위협의 심각도 |
-| Impact Trust (Stage 5) | {report.impact_trust:.2f if report.impact_trust is not None else 'N/A'} | 로봇 제어 영향 범위 |
-
----
-
-## 🔍 Finding 요약
-
-**총 {report.total_findings}개 발견됨**
-
-- 🔴 **Critical**: {len(report.critical_findings)}개
-- 🟠 **High**: {len(report.high_findings)}개  
-- 🟡 **Medium**: {len(report.medium_findings)}개
-- 🔵 **Low**: {len(report.low_findings)}개
-
-### Critical Interface 도달 현황
-
-- ✅ Critical interface 도달: **{report.critical_interface_reachable_count}개**
-- ❌ 도달 경로 없음(검증됨): **{report.verified_not_reachable_count}개**
-- ❓ 분석 증거 부족: **{report.graph_evidence_missing_count}개**
+| Item | Score | Assessment |
+|------|-------|---|
+| Final SCTS | {scts_score_str} | {scts_status} |
+| Behavior Trust (Stage 4) | {behavior_trust_str} | Threat Severity |
+| Impact Trust (Stage 5) | {impact_trust_str} | Robot Control Impact |
 
 ---
 
-## 📋 상세 Finding
+## Finding Summary
+
+**Total {report.total_findings} findings detected**
+
+- Critical: {len(report.critical_findings)}
+- High: {len(report.high_findings)}
+- Medium: {len(report.medium_findings)}
+- Low: {len(report.low_findings)}
+
+### Critical Interface Reachability
+
+- Critical interface reachable: {report.critical_interface_reachable_count}
+- Verified not reachable: {report.verified_not_reachable_count}
+- Evidence missing: {report.graph_evidence_missing_count}
+
+---
+
+## Detailed Findings
 
 """
         
         # Critical findings
         if report.critical_findings:
-            md += f"\n### 🔴 Critical ({len(report.critical_findings)}개)\n\n"
+            md += f"\n### Critical ({len(report.critical_findings)})\n\n"
             for f in report.critical_findings:
                 md += self._finding_to_markdown(f)
         
         # High findings
         if report.high_findings:
-            md += f"\n### 🟠 High ({len(report.high_findings)}개)\n\n"
+            md += f"\n### High ({len(report.high_findings)})\n\n"
             for f in report.high_findings:
                 md += self._finding_to_markdown(f)
         
         # Medium findings
         if report.medium_findings:
-            md += f"\n### 🟡 Medium ({len(report.medium_findings)}개)\n\n"
+            md += f"\n### Medium ({len(report.medium_findings)})\n\n"
             for f in report.medium_findings:
                 md += self._finding_to_markdown(f)
         
         # Recommendations
-        md += "\n---\n\n## 💡 권고사항\n\n"
+        md += "\n---\n\n## Recommendations\n\n"
         for i, rec in enumerate(report.recommendations, 1):
             md += f"{i}. {rec}\n\n"
         
         # Limitations
-        md += "\n---\n\n## ⚠️ 분석 제한사항\n\n"
+        md += "\n---\n\n## Analysis Limitations\n\n"
         for lim in report.analysis_limitations:
             md += f"- {lim}\n"
         
@@ -415,13 +421,13 @@ class SecurityReportGenerator:
 
 ---
 
-## 📊 분석 메타데이터
+## Analysis Metadata
 
-| 항목 | 값 |
-|------|-----|
-| 분석 대상 패키지 수 | {report.packages_analyzed} |
-| 명시적 인터페이스 엣지 | {report.explicit_interface_edges} |
-| 추론된 인터페이스 엣지 | {report.inferred_interface_edges} |
+| Item | Value |
+|------|-------|
+| Packages Analyzed | {report.packages_analyzed} |
+| Explicit Interface Edges | {report.explicit_interface_edges} |
+| Inferred Interface Edges | {report.inferred_interface_edges} |
 
 """
         
@@ -431,21 +437,21 @@ class SecurityReportGenerator:
         """단일 finding을 markdown으로"""
         md = f"""#### {detail.finding_id}
 
-**패키지**: {detail.package_name}  
-**신뢰도**: {detail.confidence:.1%}  
-**영향 상태**: {detail.impact_status}  
+**Package**: {detail.package_name}  
+**Confidence**: {detail.confidence:.1%}  
+**Impact Status**: {detail.impact_status}  
 **Risk Band**: {detail.risk_band}
 
 """
         if detail.affected_files:
-            md += f"**영향 파일**:\n"
+            md += "**Affected Files**:\n"
             for f in detail.affected_files[:3]:
                 md += f"  - {f}\n"
             if len(detail.affected_files) > 3:
-                md += f"  - ... 외 {len(detail.affected_files) - 3}개\n"
+                md += f"  - ... +{len(detail.affected_files) - 3} more\n"
             md += "\n"
         
         if detail.evidence:
-            md += f"**증거**: `{detail.evidence}`\n\n"
+            md += f"**Evidence**: `{detail.evidence}`\n\n"
         
         return md
