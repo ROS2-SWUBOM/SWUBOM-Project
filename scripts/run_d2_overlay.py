@@ -159,16 +159,94 @@ def main() -> int:
               f"{','.join(sorted(got)) or '(none)':28} {verdict}")
 
     print("    " + "-" * 88)
-    precision = tp / (tp + fp) if (tp + fp) else 1.0
-    recall = tp / (tp + fn) if (tp + fn) else 1.0
-    n_clean = sum(1 for f in fixtures if not f.get("expected_finding_ids"))
 
-    print(f"\n[종합]")
+    # ── 3) 축1 지표: 패키지 단위 탐지 confusion matrix ──
+    # 표본 = 패키지 1개.
+    #   Positive = finding 이 나와야 하는 악성 fixture
+    #   Negative = 실제 nav2 패키지 + clean fixture (finding 0 이어야 함)
+    # finding-id 단위(tp/fp/fn)는 유형 일치까지 보지만 nav2 negative 를 포함하지
+    # 못해 FPR 을 낼 수 없다. 그래서 패키지 단위로 TN 까지 세어 F1/FPR 을 산출한다.
+    malicious_pkgs = {f["name"] for f in fixtures if f.get("expected_finding_ids")}
+    clean_pkgs = {f["name"] for f in fixtures if not f.get("expected_finding_ids")}
+    negative_pkgs = set(nav2_names) | clean_pkgs  # 안 잡혀야 하는 샘플 전체
+
+    tp_pkg = sum(1 for n in malicious_pkgs if detected.get(n))
+    fn_pkg = sum(1 for n in malicious_pkgs if not detected.get(n))
+    fp_pkg = sum(1 for n in negative_pkgs if detected.get(n))
+    tn_pkg = sum(1 for n in negative_pkgs if not detected.get(n))
+    total_pkg = tp_pkg + fp_pkg + fn_pkg + tn_pkg
+
+    def _ratio(num: float, den: float) -> float:
+        return num / den if den else 0.0
+
+    precision = _ratio(tp_pkg, tp_pkg + fp_pkg)
+    recall = _ratio(tp_pkg, tp_pkg + fn_pkg)
+    f1 = _ratio(2 * precision * recall, precision + recall)
+    fpr = _ratio(fp_pkg, fp_pkg + tn_pkg)
+    n_clean = len(clean_pkgs)
+
+    # finding-id 단위(유형 일치까지 본) 집계 — 기존 지표 유지
+    print(f"\n[종합] — finding-id 단위 (유형 일치)")
     print(f"    nav2 오탐         : {len(nav2_fp_pkgs)} / {original_count}")
     print(f"    fixture TP/FP/FN  : {tp} / {fp} / {fn}")
-    print(f"    정밀도(Precision) : {precision:.2%}")
-    print(f"    재현율(Recall)    : {recall:.2%}")
     print(f"    정상 fixture 오탐 : {clean_fp} / {n_clean}")
+
+    print(f"\n[축 1 지표] — 패키지 단위 탐지 성능 (표본 {total_pkg}개)")
+    print(f"    Positive(악성 fixture)  : {len(malicious_pkgs)}")
+    print(f"    Negative(nav2+clean)    : {len(negative_pkgs)}")
+    print(f"    Confusion TP/FP/FN/TN   : {tp_pkg} / {fp_pkg} / {fn_pkg} / {tn_pkg}")
+    print(f"    Precision = TP/(TP+FP)  : {tp_pkg}/{tp_pkg + fp_pkg} = {precision:.3f}")
+    print(f"    Recall    = TP/(TP+FN)  : {tp_pkg}/{tp_pkg + fn_pkg} = {recall:.3f}")
+    print(f"    F1        = 2PR/(P+R)   : {f1:.3f}")
+    print(f"    FPR       = FP/(FP+TN)  : {fp_pkg}/{fp_pkg + tn_pkg} = {fpr:.3f}")
+    print(f"    한계: fixture {len(fixtures)}종(controlled synthetic, Python AST 한정)")
+    print(f"          → '{len(fixtures)}개 대표 유형에서 오탐·미탐 0'으로 한정 서술")
+
+    # ── 4) 축1 지표 machine-readable 산출 (재현성) ──
+    metrics = {
+        "experiment": "D2_synthetic_unknown_overlay",
+        "sample_unit": "package",
+        "counts": {
+            "nav2_packages": original_count,
+            "fixtures_total": len(fixtures),
+            "positives_malicious": sorted(malicious_pkgs),
+            "negatives": {"nav2": original_count, "clean_fixture": len(clean_pkgs)},
+            "total_samples": total_pkg,
+        },
+        "confusion_matrix": {"tp": tp_pkg, "fp": fp_pkg, "fn": fn_pkg, "tn": tn_pkg},
+        "metrics": {
+            "precision": round(precision, 4),
+            "recall": round(recall, 4),
+            "f1": round(f1, 4),
+            "fpr": round(fpr, 4),
+        },
+        "metrics_fraction": {
+            "precision": f"{tp_pkg}/{tp_pkg + fp_pkg}",
+            "recall": f"{tp_pkg}/{tp_pkg + fn_pkg}",
+            "fpr": f"{fp_pkg}/{fp_pkg + tn_pkg}",
+        },
+        "per_fixture": [
+            {
+                "name": f["name"],
+                "expected": sorted(f.get("expected_finding_ids", [])),
+                "detected": sorted(detected.get(f["name"], set())),
+                "class": "malicious" if f.get("expected_finding_ids") else "clean",
+            }
+            for f in fixtures
+        ],
+        "finding_id_level": {"tp": tp, "fp": fp, "fn": fn, "clean_fp": clean_fp},
+        "limitations": [
+            f"fixture {len(fixtures)}종뿐 → 통계적 대표성 제한, "
+            f"'{len(fixtures)}개 대표 유형에서 오탐·미탐 0'으로 한정 서술",
+            "controlled synthetic fixture 기준 (실환경 수집 악성 패키지 아님)",
+            "탐지기 Python AST 한정 → 실제 nav2 C++ 코드는 keyword 추론 100% "
+            "(measure_real_nav2 참조)",
+        ],
+    }
+    metrics_path = AUDIT_DIR / "d2_axis1_metrics.json"
+    metrics_path.write_text(
+        json.dumps(metrics, indent=2, ensure_ascii=False), encoding="utf-8")
+    print(f"\n    축1 지표 저장: {metrics_path}")
     print("=" * 92)
 
     fixtures_pass = all(

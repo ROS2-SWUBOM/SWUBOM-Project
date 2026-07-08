@@ -27,11 +27,15 @@ def main(argv: list[str] | None = None) -> int:
 
     from ros2_sbom.impact.input_contract import extract_findings, load_json, load_yaml, validate_all
     from ros2_sbom.impact.static import analyze_static_impact
+    from ros2_sbom.resolver.purl import enrich_stage2_purls
 
     stage2 = load_json(args.stage2)
+    enrich_stage2_purls(stage2)
+
     stage4 = load_json(args.findings)
     critical_cfg = load_yaml(args.critical_config)
     runtime_graph = load_json(args.runtime_graph) if args.runtime_graph else None
+
     if args.mode == "runtime" and runtime_graph is None:
         raise ValueError("--mode runtime requires --runtime-graph.")
 
@@ -48,6 +52,7 @@ def main(argv: list[str] | None = None) -> int:
         top_k=args.top_k,
         max_depth=args.max_depth,
     )
+
     report.input_provenance = {
         "stage2_sha256": _sha256(args.stage2),
         "stage4_sha256": _sha256(args.findings),
@@ -56,7 +61,10 @@ def main(argv: list[str] | None = None) -> int:
     }
 
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(report.to_dict(), indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    args.output.write_text(
+        json.dumps(report.to_dict(), indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
     print(f"Generated Stage 5 impact report: {args.output}")
 
     if args.graph_output:
@@ -66,15 +74,21 @@ def main(argv: list[str] | None = None) -> int:
         graph.build_from_stage2(stage2)
         graph.add_runtime_graph(runtime_graph if args.mode in {"runtime", "hybrid"} else None)
         graph.add_findings(findings)
+
         args.graph_output.parent.mkdir(parents=True, exist_ok=True)
-        args.graph_output.write_text(json.dumps(graph.to_dict(), indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        args.graph_output.write_text(
+            json.dumps(graph.to_dict(), indent=2, ensure_ascii=False) + "\n",
+            encoding="utf-8",
+        )
         print(f"Generated Stage 5 graph debug output: {args.graph_output}")
+
     return 0
 
 
 def _sha256(path: Path | None) -> str | None:
     if path is None:
         return None
+
     digest = hashlib.sha256()
     with path.open("rb") as input_file:
         for chunk in iter(lambda: input_file.read(1024 * 1024), b""):

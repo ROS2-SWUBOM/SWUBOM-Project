@@ -1,8 +1,3 @@
-"""
-ros2_sbom/collectors/collector_service.py
-FIXED + STABLE VERSION
-"""
-
 from __future__ import annotations
 
 import importlib
@@ -11,255 +6,220 @@ import logging
 from dataclasses import asdict, is_dataclass
 from pathlib import Path
 from types import SimpleNamespace
-from typing import Any
+from typing import Any, Iterable
 
-from ros2_sbom.collectors.package_parser import parse_workspace, to_dict
-from ros2_sbom.collectors.install_collector import collect
-from ros2_sbom.collectors.rosdep_parser import resolve_rosdeps
-
+from ros2_sbom.resolver.purl import enrich_stage2_purls
 from ros2_sbom.resolver.security_enricher import SecurityStatusEnricher
 from ros2_sbom.resolver.unknown_classifier import (
     build_unknown_package_summary,
     classify_unknown_package,
 )
 
+
 logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
 logger = logging.getLogger(__name__)
 
 
 class CollectorService:
-
     def __init__(
         self,
-        workspace_src: str | Path,
-        install_dir: str | Path,
-        rosdep_base_yaml: str | Path,
-        rosdep_python_yaml: str | Path,
+        workspace_src: str | Path | None = None,
+        install_dir: str | Path | None = None,
+        rosdep_base_yaml: str | Path | None = None,
+        rosdep_python_yaml: str | Path | None = None,
         enable_security_enrichment: bool = True,
+        baseline_collector: Any | None = None,
+        runtime_surface_collector: Any | None = None,
+        hash_collector: Any | None = None,
+        security_enricher: SecurityStatusEnricher | None = None,
         llm_client: Any | None = None,
-    ):
-        self.workspace_src = Path(workspace_src).expanduser()
-        self.install_dir = Path(install_dir).expanduser()
-
-        self.rosdep_base_yaml = Path(rosdep_base_yaml).expanduser()
-        self.rosdep_python_yaml = Path(rosdep_python_yaml).expanduser()
-
+    ) -> None:
+        self.workspace_src = Path(workspace_src).expanduser() if workspace_src is not None else None
+        self.install_dir = Path(install_dir).expanduser() if install_dir is not None else None
+        self.rosdep_base_yaml = Path(rosdep_base_yaml).expanduser() if rosdep_base_yaml is not None else None
+        self.rosdep_python_yaml = Path(rosdep_python_yaml).expanduser() if rosdep_python_yaml is not None else None
         self.enable_security_enrichment = enable_security_enrichment
-        self.security_enricher = SecurityStatusEnricher()
+
+        self.baseline_collector = baseline_collector or self._load_default_collector(
+            "ros2_sbom.collectors.baseline_collector",
+            "BaselineCollector",
+        )
+        self.runtime_surface_collector = runtime_surface_collector or self._load_default_collector(
+            "ros2_sbom.collectors.runtime_surface_collector",
+            "RuntimeSurfaceCollector",
+        )
+        self.hash_collector = hash_collector or self._load_default_collector(
+            "ros2_sbom.collectors.hash_collector",
+            "HashCollector",
+        )
+        self.security_enricher = security_enricher or SecurityStatusEnricher()
         self.llm_client = llm_client
 
-    # =========================================================
-    # MAIN PIPELINE
-    # =========================================================
-
-    def collect_all_metadata(self) -> dict:
-        logger.info("=== Stage 1 Collector 시작 ===")
+    def collect_all_metadata(self) -> dict[str, Any]:
+        if self.workspace_src is None:
+            raise ValueError("workspace_src is required for collect_all_metadata().")
+        if self.install_dir is None:
+            raise ValueError("install_dir is required for collect_all_metadata().")
+        if self.rosdep_base_yaml is None or self.rosdep_python_yaml is None:
+            raise ValueError("rosdep_base_yaml and rosdep_python_yaml are required.")
 
         packages = self.collect_package_metadata()
         installed = self.collect_install_metadata()
         resolved = self.collect_rosdep_metadata(packages)
 
-        merged = self.merge_results(packages, installed, resolved)
-
+        data = self.merge_results(packages, installed, resolved)
         if self.enable_security_enrichment:
-            merged = self.attach_security_metadata(merged)
+            data = self.attach_security_metadata(data)
 
-        logger.info("=== Collector 완료 ===")
-        return merged
+        enrich_stage2_purls(data)
+        return data
 
-    # =========================================================
-    # PACKAGE PARSE
-    # =========================================================
-
-    def collect_package_metadata(self) -> list[dict]:
-        logger.info("package.xml 파싱 시작")
+    def collect_package_metadata(self) -> list[dict[str, Any]]:
+        module = importlib.import_module("ros2_sbom.collectors.package_parser")
+        parse_workspace = getattr(module, "parse_workspace")
+        to_dict = getattr(module, "to_dict")
 
         parsed = parse_workspace(self.workspace_src)
-        result = [to_dict(p) for p in parsed]
+        return [to_dict(pkg) for pkg in parsed]
 
-        logger.info("package.xml 파싱 완료 (%d개)", len(result))
-        return result
+    def collect_install_metadata(self) -> list[dict[str, Any]]:
+        try:
+            module = importlib.import_module("ros2_sbom.collectors.install_collector")
+        except ImportError:
+            logger.warning("install_collector is missing; install metadata will be empty.")
+            return []
 
-    # =========================================================
-    # INSTALL COLLECT
-    # =========================================================
-
-    def collect_install_metadata(self) -> list[dict]:
-        logger.info("install metadata 수집 시작")
-
+        collect = getattr(module, "collect")
         installed_packages = collect(self.install_dir)
-        result = []
 
+        result: list[dict[str, Any]] = []
         for pkg in installed_packages:
-            result.append({
-                "name": pkg.name,
-                "version": pkg.version,
-                "install_path": str(Path(pkg.install_path).expanduser().resolve()),
-                "executables": pkg.executables,
-                "libraries": pkg.libraries,
-                "run_depends": pkg.run_depends,
-                "has_plugins": pkg.has_plugins,
-                "has_msg_defs": pkg.has_msg_defs,
-                "discovery_method": pkg.discovery_method,
-            })
-
-        logger.info("install metadata 수집 완료 (%d개)", len(result))
+            result.append(
+                {
+                    "name": getattr(pkg, "name", ""),
+                    "version": getattr(pkg, "version", ""),
+                    "install_path": str(Path(getattr(pkg, "install_path", "")).expanduser()),
+                    "executables": getattr(pkg, "executables", []),
+                    "libraries": getattr(pkg, "libraries", []),
+                    "run_depends": getattr(pkg, "run_depends", []),
+                    "has_plugins": getattr(pkg, "has_plugins", False),
+                    "has_msg_defs": getattr(pkg, "has_msg_defs", False),
+                    "discovery_method": getattr(pkg, "discovery_method", ""),
+                }
+            )
         return result
 
-    # =========================================================
-    # ROSDEP
-    # =========================================================
+    def collect_rosdep_metadata(self, packages: list[dict[str, Any]]) -> dict[str, Any]:
+        module = importlib.import_module("ros2_sbom.collectors.rosdep_parser")
+        resolve_rosdeps = getattr(module, "resolve_rosdeps")
 
-    def collect_rosdep_metadata(self, packages: list[dict]) -> dict:
-        logger.info("rosdep mapping 시작")
-
-        keys = set()
+        keys: set[str] = set()
         for pkg in packages:
-            for dep in pkg.get("rosdep", []):
-                keys.add(dep)
+            for dep in _list_values(pkg.get("rosdep")):
+                keys.add(str(dep))
 
-        resolved = resolve_rosdeps(
-            rosdep_keys=list(keys),
+        return resolve_rosdeps(
+            rosdep_keys=sorted(keys),
             base_yaml=self.rosdep_base_yaml,
             python_yaml=self.rosdep_python_yaml,
         )
 
-        logger.info("rosdep mapping 완료 (%d개)", len(resolved))
-        return resolved
-
-    # =========================================================
-    # MERGE
-    # =========================================================
-
     def merge_results(
         self,
-        packages: list[dict],
-        installed: list[dict],
-        resolved: dict,
-    ) -> dict:
-
-        logger.info("metadata 통합 시작")
-
-        install_map = {p["name"]: p for p in installed}
-        merged = []
+        packages: list[dict[str, Any]],
+        installed: list[dict[str, Any]],
+        resolved: dict[str, Any],
+    ) -> dict[str, Any]:
+        install_map = {pkg.get("name"): pkg for pkg in installed if pkg.get("name")}
+        merged: list[dict[str, Any]] = []
 
         for pkg in packages:
-            name = pkg["name"]
+            name = str(pkg.get("name", ""))
             install_info = install_map.get(name, {})
+            merged.append(
+                {
+                    "name": name,
+                    "version": install_info.get("version") or pkg.get("version"),
+                    "ecosystem": pkg.get("ecosystem") or "ros",
+                    "depends": pkg.get("depends", []),
+                    "rosdep": pkg.get("rosdep", []),
+                    "resolved": {
+                        dep: resolved.get(dep, {})
+                        for dep in _list_values(pkg.get("rosdep"))
+                    },
+                    "installed": bool(install_info),
+                    "install_metadata": install_info,
+                }
+            )
 
-            merged.append({
-                "name": name,
-                "depends": pkg.get("depends", []),
-                "rosdep": pkg.get("rosdep", []),
-
-                "resolved": {
-                    dep: resolved.get(dep, {})
-                    for dep in pkg.get("rosdep", [])
-                },
-
-                "installed": bool(install_info),
-                "install_metadata": install_info,
-            })
-
-        return {
+        result = {
             "workspace": str(self.workspace_src),
             "install_dir": str(self.install_dir),
             "package_count": len(merged),
             "packages": merged,
         }
 
-    # =========================================================
-    # 🔥 FIXED SECURITY PIPELINE (missing function fix)
-    # =========================================================
+        enrich_stage2_purls(result)
+        return result
 
-    def attach_security_metadata(self, data: dict) -> dict:
-        logger.info("security metadata 통합 시작")
-
+    def attach_security_metadata(self, data: dict[str, Any]) -> dict[str, Any]:
         for pkg_data in data.get("packages", []):
             pkg_obj = self._build_package_object(pkg_data)
-
-            # runtime surface + hash
             self._attach_runtime_surface(pkg_obj)
             self._attach_file_hashes(pkg_obj)
 
             status = self.security_enricher.enrich_security_status(pkg_obj)
-
-            # unknown package LLM classification
             if getattr(pkg_obj, "ecosystem", "unknown") == "unknown":
-                llm_result = classify_unknown_package(
+                classification = classify_unknown_package(
                     build_unknown_package_summary(pkg_obj),
                     client=self.llm_client,
                 )
-                status.llm_classification = llm_result.classification
-                status.llm_confidence = llm_result.confidence
+                status.llm_classification = classification.classification
+                status.llm_confidence = classification.confidence
 
-            pkg_data["runtime_surface"] = self._to_dict(
-                getattr(pkg_obj, "runtime_surface", None)
-            )
-
+            pkg_data["runtime_surface"] = self._to_dict(getattr(pkg_obj, "runtime_surface", None))
             pkg_data["file_hashes"] = [
-                self._to_dict(h) for h in getattr(pkg_obj, "file_hashes", []) or []
+                self._to_dict(item) for item in getattr(pkg_obj, "file_hashes", []) or []
             ]
-
             pkg_data["security_status"] = self._to_dict(status)
 
-        logger.info("security metadata 통합 완료")
         return data
 
-    # =========================================================
-    # OBJECT BUILDER
-    # =========================================================
+    def save_json(self, data: dict[str, Any], output_path: str | Path) -> None:
+        path = Path(output_path)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(
+            json.dumps(data, indent=2, ensure_ascii=False) + "\n",
+            encoding="utf-8",
+        )
 
-    def _build_package_object(self, pkg_data: dict) -> SimpleNamespace:
+    def _build_package_object(self, pkg_data: dict[str, Any]) -> SimpleNamespace:
         install = pkg_data.get("install_metadata", {}) or {}
-
         return SimpleNamespace(
             name=pkg_data.get("name"),
-            version=install.get("version"),
-            ecosystem="unknown",
-
+            version=pkg_data.get("version") or install.get("version"),
+            ecosystem=pkg_data.get("ecosystem", "unknown"),
+            purl=pkg_data.get("purl"),
             depends=pkg_data.get("depends", []),
             rosdep=pkg_data.get("rosdep", []),
             resolved=pkg_data.get("resolved", {}),
-
             installed=pkg_data.get("installed", False),
             install_metadata=install,
-
             install_path=install.get("install_path"),
             install_prefix=install.get("install_path"),
-
             runtime_surface=None,
             file_hashes=[],
         )
 
-    # =========================================================
-    # 🔥 FIXED runtime_surface CALL (correct signature)
-    # =========================================================
-
     def _attach_runtime_surface(self, pkg_obj: SimpleNamespace) -> None:
         try:
-            mod = importlib.import_module(
-                "ros2_sbom.collectors.runtime_surface_collector"
-            )
-
-            fn = getattr(mod, "collect_runtime_surface", None)
-            if not callable(fn):
-                return
-
-            # IMPORTANT FIX:
-            # runtime_surface_collector expects:
-            # collect_runtime_surface(install_dir, pkg_name)
-            result = fn(self.install_dir, pkg_obj.name)
-
-            pkg_obj.runtime_surface = result
-
+            module = importlib.import_module("ros2_sbom.collectors.runtime_surface_collector")
+            fn = getattr(module, "collect_runtime_surface", None)
+            if callable(fn):
+                pkg_obj.runtime_surface = fn(self.install_dir, pkg_obj.name)
         except Exception as exc:
-            logger.warning("runtime surface 실패: %s (%s)", pkg_obj.name, exc)
+            logger.warning("runtime surface failed: %s (%s)", pkg_obj.name, exc)
             pkg_obj.runtime_surface = None
-
-    # =========================================================
-    # 🔥 FIXED hash collector CALL
-    # =========================================================
 
     def _attach_file_hashes(self, pkg_obj: SimpleNamespace) -> None:
         if pkg_obj.runtime_surface is None:
@@ -267,41 +227,46 @@ class CollectorService:
             return
 
         try:
-            mod = importlib.import_module(
-                "ros2_sbom.collectors.hash_collector"
-            )
-
-            fn = getattr(mod, "collect_file_hashes", None)
-            if not callable(fn):
-                return
-
-            pkg_obj.file_hashes = fn(
-                self.install_dir,
-                pkg_obj.runtime_surface,
-                None,
-                None,
-            ) or []
-
+            module = importlib.import_module("ros2_sbom.collectors.hash_collector")
+            fn = getattr(module, "collect_file_hashes", None)
+            if callable(fn):
+                pkg_obj.file_hashes = fn(self.install_dir, pkg_obj.runtime_surface, None, None) or []
         except Exception as exc:
-            logger.warning("file hash 실패: %s (%s)", pkg_obj.name, exc)
+            logger.warning("file hash failed: %s (%s)", pkg_obj.name, exc)
             pkg_obj.file_hashes = []
 
-    # =========================================================
-    # HELPERS
-    # =========================================================
-
-    def _to_dict(self, v):
-        if v is None:
+    def _load_default_collector(self, module_name: str, class_name: str) -> Any | None:
+        try:
+            module = importlib.import_module(module_name)
+        except ImportError:
             return None
-        if is_dataclass(v):
-            return asdict(v)
-        if hasattr(v, "__dict__"):
-            return dict(v.__dict__)
-        return v
 
-    def save_json(self, data: dict, output_path: str | Path):
-        path = Path(output_path)
-        path.parent.mkdir(parents=True, exist_ok=True)
+        collector_class = getattr(module, class_name, None)
+        if collector_class is not None:
+            try:
+                return collector_class()
+            except TypeError:
+                return collector_class
 
-        with open(path, "w", encoding="utf-8") as f:
-            json.dump(data, f, indent=2, ensure_ascii=False)
+        return module
+
+    def _to_dict(self, value: Any) -> Any:
+        if value is None:
+            return None
+        if is_dataclass(value):
+            return asdict(value)
+        if hasattr(value, "to_dict"):
+            return value.to_dict()
+        if hasattr(value, "__dict__"):
+            return dict(value.__dict__)
+        return value
+
+
+def _list_values(value: Any) -> list[Any]:
+    if value is None:
+        return []
+    if isinstance(value, list):
+        return value
+    if isinstance(value, tuple) or isinstance(value, set):
+        return list(value)
+    return [value]
