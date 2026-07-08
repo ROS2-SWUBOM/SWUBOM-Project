@@ -150,10 +150,66 @@ class CVEMatcher:
             osv = self.client.query(pkg.name, pkg.version, ecosystem="PyPI")
             vulns = osv.get("vulns", []) if isinstance(osv, dict) else []
 
-            for v in vulns:
-                match = vuln_from_osv(v, pkg.name, pkg.version, "PyPI")
+            raw_matches = [
+                vuln_from_osv(v, pkg.name, pkg.version, "PyPI") for v in vulns
+            ]
+            # 같은 취약점을 여러 advisory(GHSA/PYSEC 등)로 중복 반환하는 경우가 많다.
+            # primary_id(CVE 우선) 기준으로 합쳐 취약점 개수 부풀림을 막는다.
+            for match in self._dedupe_matches(raw_matches):
                 report.add(match)
                 pkgs_with_vulns.add(pkg.name.lower())
 
         report.packages_with_vulns = len(pkgs_with_vulns)
         return report
+
+    @staticmethod
+    def _dedupe_matches(matches: list[VulnerabilityMatch]) -> list[VulnerabilityMatch]:
+        """
+        같은 취약점(primary_id)끼리 병합.
+        - primary_id(CVE 있으면 CVE, 없으면 OSV id) 기준으로 그룹핑
+        - severity 는 'unknown' 이 아닌 값을 우선(정보 많은 쪽)
+        - cvss / fixed_version / summary 도 빈 값이면 채워지는 쪽 채택
+        - aliases / references 는 합집합
+        - CVE 별칭을 공유하면 서로 다른 OSV id 여도 같은 취약점으로 묶임
+        """
+        _SEV_RANK = {"critical": 4, "high": 3, "medium": 2, "low": 1, "unknown": 0}
+
+        merged: dict[str, VulnerabilityMatch] = {}
+        # CVE 별칭 → 대표 키 매핑 (다른 OSV id 라도 같은 CVE 면 합침)
+        alias_to_key: dict[str, str] = {}
+
+        for m in matches:
+            # 이 match 가 이미 등록된 CVE 별칭을 공유하면 그 키로, 아니면 primary_id
+            key = None
+            for a in [m.primary_id, *m.aliases]:
+                if a in alias_to_key:
+                    key = alias_to_key[a]
+                    break
+            if key is None:
+                key = m.primary_id
+
+            # 이 match 의 모든 별칭을 대표 키에 연결
+            for a in [m.primary_id, m.vuln_id, m.cve_id, *m.aliases]:
+                if a:
+                    alias_to_key[a] = key
+
+            if key not in merged:
+                merged[key] = m
+                continue
+
+            # 병합: 기존(exist) 에 새 정보(m) 를 보강
+            exist = merged[key]
+            # severity: 더 높은 정보(unknown 아님) 우선
+            if _SEV_RANK.get(m.severity, 0) > _SEV_RANK.get(exist.severity, 0):
+                exist.severity = m.severity
+            # 빈 값 채우기
+            exist.cvss = exist.cvss or m.cvss
+            exist.fixed_version = exist.fixed_version or m.fixed_version
+            exist.introduced = exist.introduced or m.introduced
+            exist.summary = exist.summary or m.summary
+            exist.cve_id = exist.cve_id or m.cve_id
+            # 합집합
+            exist.aliases = sorted(set(exist.aliases) | set(m.aliases))
+            exist.references = sorted(set(exist.references) | set(m.references))
+
+        return list(merged.values())
