@@ -150,14 +150,20 @@ def _first_known_ecosystem(*values: Any) -> str:
 def _package_purl_name(pkg: dict[str, Any], ecosystem: str) -> str:
     resolved = _mapping(pkg.get("resolved"))
     install_metadata = _mapping(pkg.get("install_metadata"))
+
     for key in ("package_name", "apt_name", "name"):
         value = resolved.get(key) or install_metadata.get(key)
         if value:
             return str(value)
 
     name = str(pkg.get("name") or "")
+    normalized = name.replace("_", "-")
+
     if _normalize_ecosystem(ecosystem) in {"ros", "apt", "deb", "debian", "dpkg"}:
-        return name.replace("_", "-")
+        if normalized.startswith("ros-humble-"):
+            return normalized
+        return f"ros-humble-{normalized}"
+
     return name
 
 

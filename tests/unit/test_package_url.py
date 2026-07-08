@@ -6,7 +6,6 @@ from ros2_sbom.collectors.package_url import (
     enrich_dependency_purls,
     infer_ecosystem,
 )
-from ros2_sbom.models.baseline import BaselineInfo
 from ros2_sbom.resolver.purl import enrich_stage2_purls, make_purl
 
 
@@ -15,11 +14,14 @@ def test_builds_osv_ready_pypi_purl():
 
 
 def test_builds_ros_apt_package_as_deb_purl():
-    assert build_purl("ros-humble-nav2-amcl", "1.1.20", "ros") == "pkg:deb/ros-humble-nav2-amcl@1.1.20"
+    assert (
+        build_purl("ros-humble-nav2-amcl", "1.1.20", "ros")
+        == "pkg:deb/ros-humble-nav2-amcl@1.1.20"
+    )
 
 
 def test_infers_apt_ecosystem_from_baseline():
-    baseline = BaselineInfo(
+    baseline = SimpleNamespace(
         package_name="ros-humble-nav2-amcl",
         baseline_source="package_manager",
         baseline_trust="high",
@@ -33,7 +35,7 @@ def test_infers_apt_ecosystem_from_baseline():
 
 
 def test_attaches_resolved_metadata_to_object_package():
-    baseline = BaselineInfo(
+    baseline = SimpleNamespace(
         package_name="ros-humble-nav2-amcl",
         baseline_source="package_manager",
         baseline_trust="high",
@@ -52,7 +54,7 @@ def test_attaches_resolved_metadata_to_object_package():
 
 
 def test_prefers_apt_baseline_name_for_ros_purl():
-    baseline = BaselineInfo(
+    baseline = SimpleNamespace(
         package_name="ros-humble-nav2-controller",
         baseline_source="package_manager",
         baseline_trust="high",
@@ -119,7 +121,7 @@ def test_cve_matching_branch_stage2_resolved_entries_get_purls():
 
     assert pkg["version"] == "1.1.20"
     assert pkg["ecosystem"] == "ros"
-    assert pkg["purl"] == "pkg:deb/nav2-controller@1.1.20"
+    assert pkg["purl"] == "pkg:deb/ros-humble-nav2-controller@1.1.20"
     assert pkg["resolved"]["python3-yaml"]["resolved_packages"] == [
         {
             "name": "PyYAML",
@@ -136,7 +138,10 @@ def test_cve_matching_branch_stage2_resolved_entries_get_purls():
 
 def test_make_purl_uses_standard_osv_parseable_format():
     assert make_purl("PyYAML", "pip", "5.3.1") == "pkg:pypi/pyyaml@5.3.1"
-    assert make_purl("ros-humble-nav2-amcl", "apt", "1.1.20") == "pkg:deb/ros-humble-nav2-amcl@1.1.20"
+    assert (
+        make_purl("ros-humble-nav2-amcl", "apt", "1.1.20")
+        == "pkg:deb/ros-humble-nav2-amcl@1.1.20"
+    )
 
 
 def test_stage2_package_gets_required_metadata_even_without_version():
@@ -155,10 +160,10 @@ def test_stage2_package_gets_required_metadata_even_without_version():
 
     assert pkg["version"] == ""
     assert pkg["ecosystem"] == "ros"
-    assert pkg["purl"] == "pkg:deb/nav2-collision-monitor"
+    assert pkg["purl"] == "pkg:deb/ros-humble-nav2-collision-monitor"
     assert pkg["resolved"]["version"] == ""
     assert pkg["resolved"]["ecosystem"] == "ros"
-    assert pkg["resolved"]["purl"] == "pkg:deb/nav2-collision-monitor"
+    assert pkg["resolved"]["purl"] == "pkg:deb/ros-humble-nav2-collision-monitor"
 
 
 def test_stage2_unknown_ecosystem_is_overwritten_when_package_is_ros_like():
@@ -178,4 +183,4 @@ def test_stage2_unknown_ecosystem_is_overwritten_when_package_is_ros_like():
     pkg = stage2["packages"][0]
 
     assert pkg["ecosystem"] == "ros"
-    assert pkg["purl"] == "pkg:deb/nav2-amcl@1.1.20"
+    assert pkg["purl"] == "pkg:deb/ros-humble-nav2-amcl@1.1.20"
