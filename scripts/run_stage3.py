@@ -38,8 +38,10 @@ def main(argv: list[str] | None = None) -> int:
     stage_data = _read_json(input_path)
 
     from ros2_sbom.sbom.sbom_generator import SBOMGenerator
+    from ros2_sbom.sbom.cve_enricher import CVEEnricher
 
     bom = SBOMGenerator().generate(stage_data)
+    bom = CVEEnricher().enrich(bom)               #CVE 얹기 bom.to_dict() → ros2_sbom.cdx.json
     payload = bom.to_dict() if hasattr(bom, "to_dict") else bom
     if not isinstance(payload, dict):
         raise TypeError("SBOMGenerator.generate() must return a CycloneDXBOM or dictionary.")

@@ -17,6 +17,39 @@ import json
 from dataclasses import dataclass, field
 from typing import Any
 
+@dataclass
+class CycloneDXRating:
+    severity: str
+    method: str | None = None
+    vector: str | None = None
+    score: float | None = None
+    def to_dict(self) -> dict[str, Any]:
+        data: dict[str, Any] = {"severity": self.severity}
+        if self.method: data["method"] = self.method
+        if self.score is not None: data["score"] = self.score
+        if self.vector: data["vector"] = self.vector
+        return data
+
+@dataclass
+class CycloneDXVulnerability:
+    id: str
+    bom_ref: str | None = None
+    source_name: str = "OSV"
+    source_url: str | None = None
+    ratings: list[CycloneDXRating] = field(default_factory=list)
+    description: str = ""
+    affects: list[str] = field(default_factory=list)
+    def to_dict(self) -> dict[str, Any]:
+        data: dict[str, Any] = {"id": self.id}
+        if self.bom_ref: data["bom-ref"] = self.bom_ref
+        source: dict[str, Any] = {"name": self.source_name}
+        if self.source_url: source["url"] = self.source_url
+        data["source"] = source
+        if self.ratings: data["ratings"] = [r.to_dict() for r in self.ratings]
+        if self.description: data["description"] = self.description
+        if self.affects: data["affects"] = [{"ref": ref} for ref in self.affects]
+        return data
+
 
 @dataclass
 class CycloneDXProperty:
@@ -84,12 +117,16 @@ class CycloneDXBOM:
         }
     )
     components: list[CycloneDXComponent] = field(default_factory=list)
+    vulnerabilities: list[CycloneDXVulnerability] = field(default_factory=list)
 
     def to_dict(self) -> dict[str, Any]:
-        return {
+        result = {
             "bomFormat": self.bomFormat,
             "specVersion": self.specVersion,
             "version": self.version,
             "metadata": self.metadata,
             "components": [component.to_dict() for component in self.components],
         }
+        if self.vulnerabilities:
+            result["vulnerabilities"] = [v.to_dict() for v in self.vulnerabilities]
+        return result
