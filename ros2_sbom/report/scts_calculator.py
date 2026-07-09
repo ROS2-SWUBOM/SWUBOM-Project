@@ -23,20 +23,20 @@ class SCTSScores:
     """SCTS 최종 점수 (high=1.0, low=0.0)"""
     
     # Stage 4: 발견된 위험의 심각도 (0~1)
-    behavior_trust: Optional[float]  # None=분석 미실행 또는 데이터 부족
+    behavior_trust: Optional[float]
     
     # Stage 5: 그 위험이 critical interface에 미치는 영향 (0~1)
-    impact_trust: Optional[float]  # None=그래프 coverage 부족
+    impact_trust: Optional[float]
     
     # 최종 통합 점수
-    final_scts: Optional[float]  # None=양쪽 모두 None일 때만
+    final_scts: Optional[float]
     
     # 차원별 가중치
     behavior_weight: float = 0.4
     impact_weight: float = 0.6
     
-    # 분석 상태 (사람이 읽을 설명)
-    analysis_status: str = ""  # "complete" / "partial" / "insufficient"
+    # 분석 상태
+    analysis_status: str = ""
     
     def to_dict(self) -> Dict[str, Any]:
         return asdict(self)
@@ -44,19 +44,12 @@ class SCTSScores:
 
 class SCTSCalculator:
     """
-    SCTS 최종 점수 계산기
+    SCTS 최종 점수 계산기 (결정 c+b 반영)
     
-    의미:
-      1.0 = 안전/신뢰 (위험 발견 안 됨, 또는 발견되어도 도달 경로 없음)
-      0.0 = 위험 (critical interface까지 영향 있음)
-    
-    None vs 0.0 구분:
-      - None = 분석 불가 (Stage 4 미실행 / Stage 5 coverage 부족)
-                → weight 재정규화, SCTS 계산 제외
-      - 0.0 = 분석했고 위험함 → 그대로 사용
+    결정 c: behavior_trust와 impact_trust를 분리 보존
+    결정 b: verified_not_reachable(격리)이면 감점 완화
     """
     
-    # Stage 4 severity weight (behavior_trust 계산용)
     SEVERITY_WEIGHT = {
         "critical": 1.0,
         "high": 0.8,
@@ -65,7 +58,6 @@ class SCTSCalculator:
         "info": 0.1,
     }
     
-    # Risk band (impact_score → risk level)
     RISK_BAND = {
         "critical": (0.70, 1.00),
         "high": (0.40, 0.69),
@@ -76,29 +68,43 @@ class SCTSCalculator:
     
     def __init__(self, 
                  behavior_weight: float = 0.4,
-                 impact_weight: float = 0.6):
+                 impact_weight: float = 0.6,
+                 isolation_mitigation: float = 0.5):
         """
         Args:
             behavior_weight: Stage 4 기여도 (기본 0.4)
             impact_weight: Stage 5 기여도 (기본 0.6)
+            isolation_mitigation: 격리 시 감점 배율 (기본 0.5, 결정 b)
         """
         assert 0 < behavior_weight + impact_weight <= 1.0
         self.behavior_weight = behavior_weight
         self.impact_weight = impact_weight
+        self.isolation_mitigation = isolation_mitigation
+    
+    def _is_finding_isolated(self, finding_id: str, stage5_impact: Dict[str, Any]) -> bool:
+        """finding이 verified_not_reachable(격리)인지 확인"""
+        for pkg_results in stage5_impact.get("packages", {}).values():
+            for result in pkg_results:
+                if result.get("finding_id") == finding_id:
+                    if result.get("impact_status") == "verified_not_reachable":
+                        return True
+        return False
     
     def calculate_behavior_trust(self,
-                                stage4_findings: list) -> Optional[float]:
+                                stage4_findings: list,
+                                stage5_impact: Dict[str, Any] = None) -> Optional[float]:
         """
-        Stage 4에서 behavior_trust 계산
+        Stage 4에서 behavior_trust 계산 (결정 b: 격리 시 감점 완화 포함)
         
         Args:
-            stage4_findings: [{"severity": "high", "confidence": 0.9}, ...]
+            stage4_findings: [{"severity": "high", "confidence": 0.9, "finding_id": "..."}, ...]
+            stage5_impact: stage5_impact.json (verified_not_reachable 확인용)
         
         Returns:
-            trust (1.0 - max_risk) 또는 None
+            trust (1.0 - max_risk)
         """
         if not stage4_findings:
-            return 1.0  # finding이 없으면 신뢰도 1.0
+            return 1.0
         
         max_risk = 0.0
         for finding in stage4_findings:
@@ -107,6 +113,13 @@ class SCTSCalculator:
             
             severity_weight = self.SEVERITY_WEIGHT.get(severity, 0.1)
             risk = severity_weight * confidence
+            
+            # 결정 b: 격리 시 감점 완화
+            if stage5_impact:
+                finding_id = finding.get("finding_id")
+                if finding_id and self._is_finding_isolated(finding_id, stage5_impact):
+                    risk *= self.isolation_mitigation
+            
             max_risk = max(max_risk, risk)
         
         behavior_trust = 1.0 - max_risk
@@ -118,23 +131,13 @@ class SCTSCalculator:
         Stage 5에서 impact_trust 계산
         
         Args:
-            stage5_impact: stage5_impact.json 또는 ImpactReport.to_dict()
+            stage5_impact: stage5_impact.json
         
         Returns:
-            trust (1.0 - max_impact_score) 또는 None
+            trust (1.0 - max_impact_score)
         """
         if not stage5_impact:
             return None
-        
-        # stage5_impact.json 구조:
-        # {
-        #   "packages": {
-        #     "package_name": [
-        #       {"impact_score": 0.144, "impact_status": "..."},
-        #       ...
-        #     ]
-        #   }
-        # }
         
         packages = stage5_impact.get("packages", {})
         if not packages:
@@ -146,9 +149,7 @@ class SCTSCalculator:
         for pkg_name, results in packages.items():
             for result in results:
                 impact_score = result.get("impact_score")
-                impact_status = result.get("impact_status")
                 
-                # None은 분석 불가 → 이번 계산에 포함 안 함
                 if impact_score is None:
                     continue
                 
@@ -156,7 +157,6 @@ class SCTSCalculator:
                 max_impact_score = max(max_impact_score, impact_score)
         
         if not found_reachable:
-            # 분석은 했지만 도달 경로 없음 → 0.0 반환
             return 0.0
         
         impact_trust = 1.0 - max_impact_score
@@ -166,13 +166,7 @@ class SCTSCalculator:
                             behavior_trust: Optional[float],
                             impact_trust: Optional[float]) -> Optional[float]:
         """
-        Stage 4와 Stage 5 점수를 통합
-        
-        규칙:
-          - 둘 다 None → SCTS = None (분석 불가)
-          - behavior만 None → impact_trust 사용 (weight 재정규화 안 함, 이미 필수)
-          - impact만 None → behavior_trust 사용
-          - 둘 다 값 → weighted average
+        Stage 4와 Stage 5 점수를 통합 (결정 c: 분리 보존하되 통합)
         """
         if behavior_trust is None and impact_trust is None:
             return None
@@ -183,7 +177,6 @@ class SCTSCalculator:
         if impact_trust is None:
             return behavior_trust
         
-        # 둘 다 있음 → weighted average
         final_scts = (
             self.behavior_weight * behavior_trust +
             self.impact_weight * impact_trust
@@ -195,25 +188,26 @@ class SCTSCalculator:
                                  impact_trust: Optional[float]) -> str:
         """분석 상태를 텍스트로"""
         if behavior_trust is None and impact_trust is None:
-            return "insufficient"  # 둘 다 없음
+            return "insufficient"
         if behavior_trust is None or impact_trust is None:
-            return "partial"  # 하나만 없음
-        return "complete"  # 둘 다 있음
+            return "partial"
+        return "complete"
     
     def run(self,
             stage4_findings: list,
             stage5_impact: Dict[str, Any]) -> SCTSScores:
         """
-        전체 계산 실행
+        전체 계산 실행 (결정 c+b 반영)
         
         Args:
-            stage4_findings: Stage 4 finding 목록 (JSON)
-            stage5_impact: Stage 5 impact 분석 결과 (JSON)
+            stage4_findings: Stage 4 finding 목록
+            stage5_impact: Stage 5 impact 분석 결과
         
         Returns:
-            SCTSScores (final_scts, 상태, 근거 포함)
+            SCTSScores
         """
-        behavior_trust = self.calculate_behavior_trust(stage4_findings)
+        # 결정 b: stage5_impact 전달해서 격리 여부 확인
+        behavior_trust = self.calculate_behavior_trust(stage4_findings, stage5_impact)
         impact_trust = self.calculate_impact_trust(stage5_impact)
         final_scts = self.calculate_final_scts(behavior_trust, impact_trust)
         
