@@ -155,8 +155,9 @@ def test_merge_cpp_into_stage2_writes_vdgraph_keys() -> None:
                                          ["publisher_cmdvel.cpp", "subscription.cpp"])]}
     merged = merge_cpp_into_stage2(stage2)
     surface = merged["packages"][0]["runtime_surface"]
-    assert surface["published_topics"] == ["cmd_vel"]
-    assert surface["subscriptions"] == ["scan"]
+    # 병합 시 절대이름으로 정규화(critical_interfaces 매칭용)
+    assert surface["published_topics"] == ["/cmd_vel"]
+    assert surface["subscriptions"] == ["/scan"]
     # 원본 불변(사본 반환)
     assert "published_topics" not in stage2["packages"][0]["runtime_surface"]
 
@@ -167,7 +168,8 @@ def test_merge_preserves_existing_interfaces() -> None:
     pkg["runtime_surface"]["published_topics"] = ["odom", "cmd_vel"]
     merged = merge_cpp_into_stage2({"packages": [pkg]})
     topics = merged["packages"][0]["runtime_surface"]["published_topics"]
-    assert topics == ["odom", "cmd_vel"]          # cmd_vel 중복 안 됨
+    # 절대이름 정규화 후 중복 제거 (기존 cmd_vel 과 신규 cmd_vel 이 /cmd_vel 로 합쳐짐)
+    assert topics == ["/odom", "/cmd_vel"]
 
 
 def test_is_valid_topic_filters_fragments() -> None:

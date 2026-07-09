@@ -212,6 +212,15 @@ def _is_test_path(path: Path) -> bool:
     return any(m in s for m in _TEST_MARKERS)
 
 
+def _normalize_topic(name: str) -> str:
+    """상대 토픽 이름(cmd_vel)을 절대(/cmd_vel)로. critical_interfaces(절대)와 매칭되게.
+
+    주의: root 네임스페이스 가정. 네임스페이스가 있으면 실제론 /ns/cmd_vel 이므로
+    완전한 매칭은 vd_graph 의 base-name 매칭(match_base_name)이 필요하다(후속/재희 조율).
+    """
+    return name if name.startswith("/") else "/" + name
+
+
 def _resolve_source_dir(pkg: dict[str, Any], src_root: Path | None) -> Path | None:
     """패키지 소스 디렉터리 추정: src_root/<name> → plugin_xml 부모 중 name 일치."""
     name = pkg.get("name", "")
@@ -290,6 +299,18 @@ def extract_package_cpp(pkg: dict[str, Any],
     return node
 
 
+def extract_static_graph_cpp(stage2: dict[str, Any],
+                             src_root: Path | str | None = None) -> dict[str, Any]:
+    """stage2 전체 → runtime_graph.json 포맷(C++ 정적 추출). extract_static_graph 의 C++ 짝."""
+    nodes = []
+    for pkg in stage2.get("packages", []):
+        if isinstance(pkg, dict):
+            node = extract_package_cpp(pkg, src_root)
+            if node:
+                nodes.append(node)
+    return {"nodes": nodes, "remappings": [], "source": "static_cpp_source_call"}
+
+
 def merge_cpp_into_stage2(stage2: dict[str, Any],
                           src_root: Path | str | None = None) -> dict[str, Any]:
     """C++ 정적 추출(리터럴 토픽)을 각 패키지 runtime_surface 에 병합(사본 반환).
@@ -309,5 +330,6 @@ def merge_cpp_into_stage2(stage2: dict[str, Any],
             values = node.get(src_field, [])
             if values:
                 existing = surface.get(dst_key, []) or []
-                surface[dst_key] = list(dict.fromkeys(list(existing) + list(values)))
+                combined = [_normalize_topic(str(v)) for v in list(existing) + list(values)]
+                surface[dst_key] = list(dict.fromkeys(combined))
     return merged
