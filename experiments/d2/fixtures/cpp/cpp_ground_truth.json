@@ -1,0 +1,51 @@
+{
+  "_comment": "C++ 인터페이스 추출 정답셋. Step 2 추출기를 이 기대값으로 채점한다. tier 는 추출 난이도: literal=Tier2(토픽까지), type_only=Tier1(타입만, 토픽은 Tier3 대상), none=음성대조.",
+  "fixtures": [
+    {
+      "name": "cpp_publisher_cmdvel",
+      "cpp_files": ["publisher_cmdvel.cpp"],
+      "expected_node": "cmd_vel_publisher",
+      "expected_publishers": [
+        {"topic": "cmd_vel", "message_type": "geometry_msgs::msg::Twist", "tier": "literal"}
+      ],
+      "expected_subscribers": [],
+      "expected_services": [],
+      "expected_message_types": ["geometry_msgs::msg::Twist"],
+      "notes": "토픽이 리터럴 → Tier2 로 토픽명까지 확보. 가장 쉬운 케이스."
+    },
+    {
+      "name": "cpp_publisher_param",
+      "cpp_files": ["publisher_param.cpp"],
+      "expected_node": "velocity_smoother",
+      "expected_publishers": [
+        {"topic": "cmd_vel", "message_type": "geometry_msgs::msg::Twist", "tier": "type_only", "param_default": "cmd_vel"}
+      ],
+      "expected_subscribers": [],
+      "expected_services": [],
+      "expected_message_types": ["geometry_msgs::msg::Twist"],
+      "notes": "실제 Nav2 전형. Tier1 은 타입만. 토픽 'cmd_vel' 은 declare_parameter 기본값에 있어 Tier3 상관분석 필요. param_default 는 Tier3 채점용."
+    },
+    {
+      "name": "cpp_subscription",
+      "cpp_files": ["subscription.cpp"],
+      "expected_node": "scan_listener",
+      "expected_publishers": [],
+      "expected_subscribers": [
+        {"topic": "scan", "message_type": "sensor_msgs::msg::LaserScan", "tier": "literal"}
+      ],
+      "expected_services": [],
+      "expected_message_types": ["sensor_msgs::msg::LaserScan"],
+      "notes": "멀티라인 호출 + 주석 속 create_publisher 는 잡히면 안 됨(오탐 함정)."
+    },
+    {
+      "name": "cpp_no_interface",
+      "cpp_files": ["no_interface.cpp"],
+      "expected_node": "param_only_node",
+      "expected_publishers": [],
+      "expected_subscribers": [],
+      "expected_services": [],
+      "expected_message_types": [],
+      "notes": "음성 대조군. create_* 호출 없음 → 추출 0 이어야 함. 문자열 'cmd_vel' 은 함정."
+    }
+  ]
+}
