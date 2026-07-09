@@ -25,7 +25,9 @@ service/client/action 을 정규식으로 추출해 그 공백을 메운다.
 
 from __future__ import annotations
 
+import copy
 import re
+from pathlib import Path
 from typing import Any
 
 # create_<X> 호출 종류 -> runtime_graph 필드
@@ -173,3 +175,139 @@ def _strip_comments(text: str) -> str:
         i += 1
 
     return "".join(out)
+
+
+# ---------------------------------------------------------------------------
+# 패키지 / stage2 단위 (static_ros_interface_extractor 미러링)
+#
+# 설계 결정(제안2): C++ 은 파일≠노드(node->create_publisher 로 노드가 딴 파일에
+# 있음) 이므로 노드명을 추적하지 않고 '패키지 단위'로 인터페이스를 귀속한다.
+# vd_graph 가 이미 패키지에서 interface 를 읽고(node_ids or {pkg_id}) 있으므로
+# 노드명은 best-effort 메타데이터로만 둔다.
+# ---------------------------------------------------------------------------
+
+_TEST_MARKERS = ("/test", "/tests", "/example", "/examples", "benchmark", "/gtest")
+_TOPIC_RE = re.compile(r"~?/?[A-Za-z][A-Za-z0-9_/]*$")
+
+# publishers/subscribers/... → vd_graph 가 읽는 runtime_surface 키
+_MERGE_KEY_MAP = {
+    "publishers": "published_topics",
+    "subscribers": "subscriptions",
+    "services": "services",
+    "service_clients": "service_clients",
+    "action_servers": "action_servers",
+    "action_clients": "action_clients",
+}
+
+
+def is_valid_topic(name: str | None) -> bool:
+    """토픽 문법 통과 + 연결조각(_로 시작/끝) 배제. 노이즈('_updates','clear_around_') 방지."""
+    if not name or name.startswith("_") or name.endswith("_"):
+        return False
+    return bool(_TOPIC_RE.fullmatch(name))
+
+
+def _is_test_path(path: Path) -> bool:
+    s = str(path).lower()
+    return any(m in s for m in _TEST_MARKERS)
+
+
+def _resolve_source_dir(pkg: dict[str, Any], src_root: Path | None) -> Path | None:
+    """패키지 소스 디렉터리 추정: src_root/<name> → plugin_xml 부모 중 name 일치."""
+    name = pkg.get("name", "")
+    if src_root is not None:
+        cand = src_root / name
+        if cand.is_dir():
+            return cand
+    rs = pkg.get("runtime_surface", {}) or {}
+    for x in rs.get("plugin_xml_files", []) or []:
+        for parent in Path(str(x)).parents:
+            if parent.name == name and parent.is_dir():
+                return parent
+    return None
+
+
+def _find_package_cpp_files(pkg: dict[str, Any], src_root: Path | None) -> list[Path]:
+    """패키지의 C++ 소스 파일 목록. 우선 runtime_surface['cpp_files'](collector 채움),
+    없으면 src_root 로 소스 디렉터리를 찾아 rglob(테스트 제외)."""
+    rs = pkg.get("runtime_surface", {}) or {}
+    cpp_files = rs.get("cpp_files")
+    if cpp_files:
+        return [Path(str(p)) for p in cpp_files
+                if str(p).endswith((".cpp", ".hpp", ".cc", ".h"))]
+    srcdir = _resolve_source_dir(pkg, src_root)
+    if srcdir is None:
+        return []
+    files = list(srcdir.rglob("*.cpp")) + list(srcdir.rglob("*.hpp"))
+    return [f for f in files if not _is_test_path(f)]
+
+
+def extract_package_cpp(pkg: dict[str, Any],
+                        src_root: Path | str | None = None) -> dict[str, Any] | None:
+    """한 stage2 패키지의 모든 C++ 소스에서 인터페이스를 '패키지 단위'로 집계.
+
+    - 리터럴 토픽(tier=literal)만 flat 필드에 넣는다(실제 이름 확보 → 도달성 사용 가능).
+      type_only(타입만)는 토픽명이 없어 병합 대상 아님(type→interface 매핑은 후속).
+    - node 는 처음 발견한 노드명 or /<package> (메타데이터, 도달성에 필수 아님).
+    반환 포맷은 static_ros_interface_extractor.extract_package 와 호환(+message_types).
+    """
+    root = Path(src_root) if isinstance(src_root, str) else src_root
+    files = _find_package_cpp_files(pkg, root)
+    if not files:
+        return None
+
+    agg: dict[str, list[str]] = {f: [] for f in _FIELDS}
+    node_name: str | None = None
+    message_types: list[str] = []
+
+    for path in files:
+        try:
+            text = path.read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            continue
+        info = extract_from_cpp_source(text)
+        node_name = node_name or info["node_name"]
+        for t in info["message_types"]:
+            if t not in message_types:
+                message_types.append(t)
+        for iface in info["interfaces"]:
+            if iface["tier"] != "literal":
+                continue
+            topic = iface["topic"]
+            if not is_valid_topic(topic):
+                continue
+            field = iface["kind"]
+            if topic not in agg[field]:
+                agg[field].append(topic)
+
+    if not any(agg[f] for f in _FIELDS):
+        return None
+
+    pkg_name = pkg.get("name", "")
+    node = {"package": pkg_name, "node": node_name or f"/{pkg_name}",
+            "message_types": message_types}
+    node.update(agg)
+    return node
+
+
+def merge_cpp_into_stage2(stage2: dict[str, Any],
+                          src_root: Path | str | None = None) -> dict[str, Any]:
+    """C++ 정적 추출(리터럴 토픽)을 각 패키지 runtime_surface 에 병합(사본 반환).
+
+    static_ros_interface_extractor.merge_into_stage2 의 C++ 대응. 같은 키로 병합하므로
+    vd_graph 는 무수정으로 이 인터페이스를 패키지 단위 도달성 근거로 사용한다.
+    """
+    merged = copy.deepcopy(stage2)
+    for pkg in merged.get("packages", []):
+        if not isinstance(pkg, dict):
+            continue
+        node = extract_package_cpp(pkg, src_root)
+        if not node:
+            continue
+        surface = pkg.setdefault("runtime_surface", {})
+        for src_field, dst_key in _MERGE_KEY_MAP.items():
+            values = node.get(src_field, [])
+            if values:
+                existing = surface.get(dst_key, []) or []
+                surface[dst_key] = list(dict.fromkeys(list(existing) + list(values)))
+    return merged

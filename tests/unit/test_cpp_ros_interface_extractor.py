@@ -14,6 +14,9 @@ import pytest
 
 from ros2_sbom.collectors.cpp_ros_interface_extractor import (
     extract_from_cpp_source,
+    extract_package_cpp,
+    merge_cpp_into_stage2,
+    is_valid_topic,
     _strip_comments,
 )
 
@@ -112,3 +115,67 @@ def test_syntax_garbage_is_safe() -> None:
     got = extract_from_cpp_source("<<<not c++ at all >>> {{{")
     assert got["interfaces"] == []
     assert got["node_name"] is None
+
+
+# ---------------------------------------------------------------------------
+# 패키지 단위 집계 / 병합 (제안2: 패키지 귀속)
+# ---------------------------------------------------------------------------
+
+def _pkg_with_cpp(name: str, rel_files: list[str]) -> dict:
+    """fixture 파일을 cpp_files 로 가리키는 가짜 stage2 패키지."""
+    return {
+        "name": name,
+        "runtime_surface": {"cpp_files": [str(FIXTURE_DIR / r) for r in rel_files]},
+    }
+
+
+def test_extract_package_cpp_aggregates_literal_topics() -> None:
+    """여러 파일의 리터럴 토픽을 패키지 단위로 모은다. type_only 는 제외."""
+    pkg = _pkg_with_cpp("nav2_demo", ["publisher_cmdvel.cpp", "subscription.cpp",
+                                      "publisher_param.cpp"])
+    node = extract_package_cpp(pkg)
+    assert node is not None
+    assert node["package"] == "nav2_demo"
+    assert node["publishers"] == ["cmd_vel"]      # publisher_param(변수)은 제외됨
+    assert node["subscribers"] == ["scan"]
+    # 메시지 타입은 type_only 것도 포함(Tier1)
+    assert "geometry_msgs::msg::Twist" in node["message_types"]
+    assert "sensor_msgs::msg::LaserScan" in node["message_types"]
+
+
+def test_extract_package_cpp_none_when_no_interface() -> None:
+    """인터페이스 없는 패키지는 None."""
+    pkg = _pkg_with_cpp("empty_pkg", ["no_interface.cpp"])
+    assert extract_package_cpp(pkg) is None
+
+
+def test_merge_cpp_into_stage2_writes_vdgraph_keys() -> None:
+    """병합이 vd_graph 가 읽는 키(published_topics/subscriptions)로 들어간다."""
+    stage2 = {"packages": [_pkg_with_cpp("nav2_demo",
+                                         ["publisher_cmdvel.cpp", "subscription.cpp"])]}
+    merged = merge_cpp_into_stage2(stage2)
+    surface = merged["packages"][0]["runtime_surface"]
+    assert surface["published_topics"] == ["cmd_vel"]
+    assert surface["subscriptions"] == ["scan"]
+    # 원본 불변(사본 반환)
+    assert "published_topics" not in stage2["packages"][0]["runtime_surface"]
+
+
+def test_merge_preserves_existing_interfaces() -> None:
+    """기존 runtime_surface 인터페이스와 합쳐지고 중복 제거."""
+    pkg = _pkg_with_cpp("nav2_demo", ["publisher_cmdvel.cpp"])
+    pkg["runtime_surface"]["published_topics"] = ["odom", "cmd_vel"]
+    merged = merge_cpp_into_stage2({"packages": [pkg]})
+    topics = merged["packages"][0]["runtime_surface"]["published_topics"]
+    assert topics == ["odom", "cmd_vel"]          # cmd_vel 중복 안 됨
+
+
+def test_is_valid_topic_filters_fragments() -> None:
+    """연결조각/문법위반 배제, 정상 토픽 통과."""
+    assert is_valid_topic("cmd_vel")
+    assert is_valid_topic("/map_server/load_map")
+    assert not is_valid_topic("_updates")         # 연결조각(앞)
+    assert not is_valid_topic("clear_around_")    # 연결조각(뒤)
+    assert not is_valid_topic("/")
+    assert not is_valid_topic("")
+    assert not is_valid_topic(None)
