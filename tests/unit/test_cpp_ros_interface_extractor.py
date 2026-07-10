@@ -181,3 +181,30 @@ def test_is_valid_topic_filters_fragments() -> None:
     assert not is_valid_topic("/")
     assert not is_valid_topic("")
     assert not is_valid_topic(None)
+
+
+def test_action_client_not_double_counted_as_service_client() -> None:
+    """rclcpp_action::create_client 는 action_clients 로만 계수된다.
+
+    _CALL_RE 의 create_client 는 접두사를 보지 않으므로 _ACTION_RE 와 같은 구간을
+    매칭한다. 방지하지 않으면 액션 클라이언트 하나가 service_clients 로도 잡혀
+    이중 계수된다(실제 Nav2 에서 FP 9건의 원인이었다).
+    """
+    src = '''
+    auto ac = rclcpp_action::create_client<nav2_msgs::action::NavigateToPose>(
+        node, "navigate_to_pose");
+    auto sc = node->create_client<nav2_msgs::srv::IsPathValid>("is_path_valid");
+    '''
+    got = extract_from_cpp_source(src)
+    assert got["action_clients"] == ["navigate_to_pose"]
+    assert got["service_clients"] == ["is_path_valid"]      # 액션이 섞이지 않음
+    kinds = sorted(i["kind"] for i in got["interfaces"])
+    assert kinds == ["action_clients", "service_clients"]   # 총 2건 (3건 아님)
+
+
+def test_action_server_still_extracted() -> None:
+    """create_server 는 _CALL_RE 대상이 아니므로 영향 없음."""
+    src = 'rclcpp_action::create_server<nav2_msgs::action::Spin>(node, "spin", cb);'
+    got = extract_from_cpp_source(src)
+    assert got["action_servers"] == ["spin"]
+    assert got["service_clients"] == []

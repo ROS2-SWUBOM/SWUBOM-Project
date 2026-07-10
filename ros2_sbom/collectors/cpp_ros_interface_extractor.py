@@ -122,8 +122,19 @@ def extract_from_cpp_source(
     if m:
         result["node_name"] = m.group(1)
 
+    # `rclcpp_action::create_client<T>` 는 _ACTION_RE 와 _CALL_RE 가 모두 매칭한다
+    # (_CALL_RE 의 create_client 가 접두사를 안 보기 때문). 그대로 두면 하나의 액션
+    # 클라이언트가 action_clients + service_clients 로 이중 계수된다.
+    # 액션 매치 구간을 먼저 기록해 두고, 그 안에서 시작하는 _CALL_RE 매치는 건너뛴다.
+    action_spans = [(m.start(), m.end()) for m in _ACTION_RE.finditer(code)]
+
+    def _covered_by_action(pos: int) -> bool:
+        return any(start <= pos < end for start, end in action_spans)
+
     for regex, kind_map in ((_CALL_RE, _CALL_KIND), (_ACTION_RE, _ACTION_KIND)):
         for match in regex.finditer(code):
+            if regex is _CALL_RE and _covered_by_action(match.start()):
+                continue  # rclcpp_action::create_client → 액션으로만 계수
             field = kind_map[match.group(1)]
             raw_type = match.group(2)
             # using 별칭이면 실제 타입으로 해소. 그 외 template 파라미터면 제네릭.
