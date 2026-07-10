@@ -104,13 +104,21 @@ def _classify_ownership(has_iface: bool, node: str | None,
 
 
 def find_source_dir(pkg: dict, src_root: Path) -> Path | None:
+    name = pkg.get("name", "")
+    cand = src_root / name
+    if cand.is_dir():
+        return cand
     rs = pkg.get("runtime_surface", {}) or {}
     for x in rs.get("plugin_xml_files", []) or []:
-        m = re.search(r"(.*/src/navigation2/[^/]+)/", str(x))
-        if m and Path(m.group(1)).is_dir():
-            return Path(m.group(1))
-    cand = src_root / pkg.get("name", "")
-    return cand if cand.is_dir() else None
+        for parent in Path(str(x)).parents:
+            if parent.name == name and parent.is_dir():
+                return parent
+    # 중첩 배치(dwb_core 는 nav2_dwb_controller/dwb_core): package.xml 로 재귀 탐색
+    if src_root.is_dir():
+        for pkgxml in src_root.rglob("package.xml"):
+            if pkgxml.parent.name == name:
+                return pkgxml.parent
+    return None
 
 
 def main() -> int:
@@ -149,7 +157,11 @@ def main() -> int:
             continue
         n_located += 1
 
-        files = list(srcdir.rglob("*.cpp")) + list(srcdir.rglob("*.hpp"))
+        # 자식 패키지(자체 package.xml) 서브트리 제외 — 부모 메타디렉터리가 자식
+        # 소스를 삼켜 인터페이스가 잘못 귀속되는 것을 막는다(nav2_dwb_controller).
+        nested = [x.parent for x in srcdir.rglob("package.xml") if x.parent != srcdir]
+        files = [f for f in (list(srcdir.rglob("*.cpp")) + list(srcdir.rglob("*.hpp")))
+                 if not any(nd in f.parents for nd in nested)]
         pkg_topics: set[str] = set()
         pkg_types: set[str] = set()
         pkg_node = None

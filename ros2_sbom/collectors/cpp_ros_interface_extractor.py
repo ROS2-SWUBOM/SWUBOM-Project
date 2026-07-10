@@ -296,23 +296,52 @@ def _normalize_topic(name: str) -> str:
 
 
 def _resolve_source_dir(pkg: dict[str, Any], src_root: Path | None) -> Path | None:
-    """패키지 소스 디렉터리 추정: src_root/<name> → plugin_xml 부모 중 name 일치."""
+    """패키지 소스 디렉터리 추정.
+
+    1) src_root/<name> (평면 배치)
+    2) plugin_xml 부모 중 name 일치
+    3) src_root 하위에서 package.xml 을 가진 <name> 디렉터리 재귀 탐색
+       (예: dwb_core 는 nav2_dwb_controller/dwb_core 에 중첩돼 있음 — 이걸 놓쳐
+        recall 이 낮아졌다). package.xml 로 확인해 우연한 동명 디렉터리 오탐 방지.
+    """
     name = pkg.get("name", "")
+    if not name:
+        return None
     if src_root is not None:
         cand = src_root / name
-        if cand.is_dir():
+        if (cand / "package.xml").is_file() or cand.is_dir():
             return cand
     rs = pkg.get("runtime_surface", {}) or {}
     for x in rs.get("plugin_xml_files", []) or []:
         for parent in Path(str(x)).parents:
             if parent.name == name and parent.is_dir():
                 return parent
+    # 중첩 배치: package.xml 이 있는 <name> 디렉터리를 찾는다
+    if src_root is not None and src_root.is_dir():
+        for pkgxml in src_root.rglob("package.xml"):
+            if pkgxml.parent.name == name:
+                return pkgxml.parent
     return None
+
+
+def _nested_package_dirs(srcdir: Path) -> list[Path]:
+    """srcdir 하위의 '자식 패키지' 디렉터리(자체 package.xml 보유, srcdir 본인 제외).
+
+    nav2_dwb_controller 는 dwb_core/dwb_critics/... 를 품은 메타 디렉터리다.
+    rglob 하면 자식 소스까지 삼켜 인터페이스가 부모로 잘못 귀속된다. 자식 패키지
+    경계에서 멈추기 위해 그 서브트리를 걷어낸다(자식은 자기 이름으로 따로 스캔됨).
+    """
+    out = []
+    for pkgxml in srcdir.rglob("package.xml"):
+        parent = pkgxml.parent
+        if parent != srcdir:
+            out.append(parent)
+    return out
 
 
 def _find_package_cpp_files(pkg: dict[str, Any], src_root: Path | None) -> list[Path]:
     """패키지의 C++ 소스 파일 목록. 우선 runtime_surface['cpp_files'](collector 채움),
-    없으면 src_root 로 소스 디렉터리를 찾아 rglob(테스트 제외)."""
+    없으면 src_root 로 소스 디렉터리를 찾아 rglob(테스트 + 자식 패키지 서브트리 제외)."""
     rs = pkg.get("runtime_surface", {}) or {}
     cpp_files = rs.get("cpp_files")
     if cpp_files:
@@ -321,8 +350,13 @@ def _find_package_cpp_files(pkg: dict[str, Any], src_root: Path | None) -> list[
     srcdir = _resolve_source_dir(pkg, src_root)
     if srcdir is None:
         return []
+    nested = _nested_package_dirs(srcdir)
+
+    def _in_nested(f: Path) -> bool:
+        return any(nd in f.parents for nd in nested)
+
     files = list(srcdir.rglob("*.cpp")) + list(srcdir.rglob("*.hpp"))
-    return [f for f in files if not _is_test_path(f)]
+    return [f for f in files if not _is_test_path(f) and not _in_nested(f)]
 
 
 def extract_package_cpp(pkg: dict[str, Any],
