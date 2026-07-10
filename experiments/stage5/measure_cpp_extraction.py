@@ -146,6 +146,7 @@ def main() -> int:
     prod_type_only_types: list[str] = []
     message_types: set[str] = set()
     generic_types: set[str] = set()
+    param_topics_all: set[str] = set()
     per_pkg = []
 
     for pkg in pkgs:
@@ -193,6 +194,8 @@ def main() -> int:
         for f, text in scanned:
             r = extract_from_cpp_source(text, scope=scope)
             pkg_node = pkg_node or r["node_name"]
+            for pt in r.get("param_topics", []):   # Tier3 회수 토픽
+                param_topics_all.add(pt)
             if r["interfaces"] and not r["node_name"]:
                 files_iface_no_node += 1
             for i in r["interfaces"]:
@@ -256,6 +259,8 @@ def main() -> int:
             "unique_message_types": len(message_types),
             "generic_template_types_excluded": len(generic_types),
             "generic_type_examples": sorted(generic_types),
+            "tier3_param_recovered_topics": sorted(param_topics_all - set(clean_prod)),
+            "tier3_param_recovered_count": len(param_topics_all - set(clean_prod)),
         },
         # v3: 파일 단위 '실패' 대신 패키지 단위 소유권 분류
         "node_attribution": {
@@ -312,6 +317,8 @@ def main() -> int:
     print(f"  type_only(토픽 미해소) 타입    : {e['type_only_unique_types']}")
     print(f"  고유 메시지 타입               : {e['unique_message_types']} "
           f"(제네릭 파라미터 {e['generic_template_types_excluded']}개 제외: {e['generic_type_examples']})")
+    print(f"  Tier3 param 회수 토픽          : {e['tier3_param_recovered_count']} "
+          f"{e['tier3_param_recovered_topics']}")
     print("-" * 72)
     print("  노드 소유권 (패키지 단위) — 플러그인은 노드 미소유가 정상:")
     print(f"    노드 보유                    : {na['packages_with_node']}")

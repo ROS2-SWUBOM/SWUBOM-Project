@@ -93,12 +93,13 @@ def _extracted_basenames(stage2: dict, src_root: Path) -> tuple[set[str], dict[s
     owner: dict[str, set[str]] = {}
     for node in graph["nodes"]:
         pkg = node.get("package", "")
-        for k in _IFACE_KEYS:
-            for name in node.get(k, []):
-                if is_valid_topic(name):
-                    bn = base_name(name)
-                    out.add(bn)
-                    owner.setdefault(bn, set()).add(pkg)
+        names = [n for k in _IFACE_KEYS for n in node.get(k, [])]
+        names += node.get("param_default_topics", [])   # Tier3 회수 토픽 포함
+        for name in names:
+            if is_valid_topic(name):
+                bn = base_name(name)
+                out.add(bn)
+                owner.setdefault(bn, set()).add(pkg)
     return out, owner
 
 

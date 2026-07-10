@@ -57,6 +57,15 @@ _NODE_RE = re.compile(r"\b[A-Za-z_]*Node\s*\(\s*\"([^\"]+)\"")
 # 문자열 리터럴 (첫 인자 토픽 탐색용)
 _STR_RE = re.compile(r"\"([^\"]*)\"")
 
+# Tier 3: declare_parameter("<name>_topic", ParameterValue("<default>"))
+#   토픽이 파라미터 변수라 create_*<T>(var) 로는 이름을 못 뽑을 때, 파라미터 기본값에서
+#   실제 토픽 이름을 회수한다. 파라미터명이 topic 을 포함하는 것만(오탐 방지).
+_PARAM_TOPIC_RE = re.compile(
+    r'"([A-Za-z_]\w*topic\w*)"\s*,\s*rclcpp::ParameterValue\s*\(\s*"([^"]+)"'
+)
+# 플레이스홀더 기본값(실제 토픽 아님)
+_PARAM_PLACEHOLDER = {"dummy_topic", "topic", "test_topic"}
+
 # template<typename ActionT, class SrvT> → 제네릭 파라미터 이름 수집
 _TEMPLATE_DECL_RE = re.compile(r"template\s*<([^>]*)>")
 _TEMPLATE_PARAM_RE = re.compile(r"\b(?:typename|class)\s*(?:\.\.\.\s*)?([A-Za-z_]\w*)")
@@ -105,9 +114,18 @@ def extract_from_cpp_source(
     result["node_name"] = None
     result["message_types"] = []
     result["generic_types"] = []
+    result["param_topics"] = []       # Tier3: 파라미터 기본값에서 회수한 토픽 이름
     result["interfaces"] = []
 
     code = _strip_comments(text)  # 주석 속 create_* 오탐 방지 (문자열 리터럴은 보존)
+
+    # Tier3: declare_parameter 의 *_topic 기본값 회수 (방향 미상 → 별도 필드)
+    for pm in _PARAM_TOPIC_RE.finditer(code):
+        default = pm.group(2)
+        if default in _PARAM_PLACEHOLDER or not is_valid_topic(default):
+            continue
+        if default not in result["param_topics"]:
+            result["param_topics"].append(default)
 
     # 파일 로컬 수집 + 패키지 스코프 병합. 같은 이름(예: ActionT)이 어떤 패키지에선
     # template 파라미터, 다른 곳에선 using 별칭일 수 있으므로 스코프를 함께 본다.
@@ -376,6 +394,7 @@ def extract_package_cpp(pkg: dict[str, Any],
     agg: dict[str, list[str]] = {f: [] for f in _FIELDS}
     node_name: str | None = None
     message_types: list[str] = []
+    param_topics: list[str] = []
 
     # 선언(헤더)과 사용(.cpp)이 갈리므로 패키지 전체에서 타입 스코프를 먼저 모은다.
     texts: list[str] = []
@@ -392,6 +411,9 @@ def extract_package_cpp(pkg: dict[str, Any],
         for t in info["message_types"]:   # 제네릭(template 파라미터)은 이미 제외됨
             if t not in message_types:
                 message_types.append(t)
+        for t in info["param_topics"]:    # Tier3: 파라미터 기본값 회수 토픽
+            if t not in param_topics:
+                param_topics.append(t)
         for iface in info["interfaces"]:
             if iface["tier"] != "literal":
                 continue
@@ -402,12 +424,17 @@ def extract_package_cpp(pkg: dict[str, Any],
             if topic not in agg[field]:
                 agg[field].append(topic)
 
-    if not any(agg[f] for f in _FIELDS):
+    # 이미 리터럴로 잡힌 토픽은 param_topics 에서 중복 제거
+    literal_all = {t for f in _FIELDS for t in agg[f]}
+    param_topics = [t for t in param_topics if t not in literal_all]
+
+    if not any(agg[f] for f in _FIELDS) and not param_topics:
         return None
 
     pkg_name = pkg.get("name", "")
     node = {"package": pkg_name, "node": node_name or f"/{pkg_name}",
-            "message_types": message_types}
+            "message_types": message_types,
+            "param_default_topics": param_topics}   # Tier3, 방향 미상
     node.update(agg)
     return node
 

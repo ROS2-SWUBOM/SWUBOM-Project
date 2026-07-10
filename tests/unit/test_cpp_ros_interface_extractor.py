@@ -208,3 +208,30 @@ def test_action_server_still_extracted() -> None:
     got = extract_from_cpp_source(src)
     assert got["action_servers"] == ["spin"]
     assert got["service_clients"] == []
+
+
+def test_tier3_param_default_topic_recovered() -> None:
+    """토픽이 변수라 리터럴로는 못 뽑아도, declare_parameter 기본값에서 회수한다."""
+    src = '''
+    nav2_util::declare_parameter_if_not_declared(
+        node, "cmd_vel_out_topic", rclcpp::ParameterValue("cmd_vel"));
+    node->get_parameter("cmd_vel_out_topic", cmd_vel_out_topic_);
+    cmd_vel_pub_ = this->create_publisher<geometry_msgs::msg::Twist>(
+        cmd_vel_out_topic_, 1);
+    '''
+    got = extract_from_cpp_source(src)
+    # 리터럴로는 토픽 못 뽑음(변수) → publishers 비어야 정상
+    assert got["publishers"] == []
+    # 하지만 param 기본값에서 실제 토픽 회수
+    assert "cmd_vel" in got["param_topics"]
+
+
+def test_tier3_placeholder_and_nontopic_filtered() -> None:
+    """dummy_topic 플레이스홀더와 non-topic 파라미터는 회수하지 않는다."""
+    src = '''
+    declare_parameter("costmap_topic", rclcpp::ParameterValue("dummy_topic"));
+    declare_parameter("use_sim_time", rclcpp::ParameterValue(false));
+    declare_parameter("robot_radius", rclcpp::ParameterValue(0.3));
+    '''
+    got = extract_from_cpp_source(src)
+    assert got["param_topics"] == []       # dummy_topic 제외, 숫자/불린 파라미터 무시
