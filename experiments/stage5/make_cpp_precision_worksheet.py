@@ -35,7 +35,7 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from ros2_sbom.collectors.cpp_ros_interface_extractor import (
-    extract_from_cpp_source, is_valid_topic, _is_test_path, _resolve_source_dir,
+    build_type_scope, extract_from_cpp_source, is_valid_topic, _is_test_path, _resolve_source_dir,
 )
 
 COLUMNS = [
@@ -76,13 +76,20 @@ def build_rows(stage2: dict, src_root: Path) -> list[dict]:
             continue
         files = [f for f in (list(srcdir.rglob("*.cpp")) + list(srcdir.rglob("*.hpp")))
                  if not _is_test_path(f)]
-        # (kind, topic) -> {message_type, occurrences}
-        seen: dict[tuple[str, str], dict] = {}
+        # 선언(헤더)과 사용(.cpp)이 갈리므로 패키지 단위 타입 스코프를 먼저 만든다
+        # (create_client<ClientT> 의 ClientT 를 실제 타입으로 해소하기 위함)
+        texts: list[str] = []
         for f in files:
             try:
-                info = extract_from_cpp_source(f.read_text(encoding="utf-8", errors="replace"))
+                texts.append(f.read_text(encoding="utf-8", errors="replace"))
             except OSError:
-                continue
+                texts.append("")
+        scope = build_type_scope(texts)
+
+        # (kind, topic) -> {message_type, occurrences}
+        seen: dict[tuple[str, str], dict] = {}
+        for text in texts:
+            info = extract_from_cpp_source(text, scope=scope)
             for iface in info["interfaces"]:
                 if iface["tier"] != "literal":
                     continue

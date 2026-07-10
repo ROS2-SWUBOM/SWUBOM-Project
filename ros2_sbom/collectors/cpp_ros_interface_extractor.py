@@ -57,27 +57,66 @@ _NODE_RE = re.compile(r"\b[A-Za-z_]*Node\s*\(\s*\"([^\"]+)\"")
 # 문자열 리터럴 (첫 인자 토픽 탐색용)
 _STR_RE = re.compile(r"\"([^\"]*)\"")
 
+# template<typename ActionT, class SrvT> → 제네릭 파라미터 이름 수집
+_TEMPLATE_DECL_RE = re.compile(r"template\s*<([^>]*)>")
+_TEMPLATE_PARAM_RE = re.compile(r"\b(?:typename|class)\s*(?:\.\.\.\s*)?([A-Za-z_]\w*)")
+# using ClientT = nav2_msgs::action::NavigateToPose;  → 별칭 해소
+_USING_RE = re.compile(r"\busing\s+([A-Za-z_]\w*)\s*=\s*([\w:]+)\s*;")
+
 # create 호출 뒤에서 토픽 리터럴을 찾을 최대 창(문자). 문장(;)까지가 원칙이나 안전상 상한.
 _ARG_WINDOW = 400
 
 
-def extract_from_cpp_source(text: str) -> dict[str, Any]:
+def build_type_scope(texts: list[str]) -> tuple[set[str], dict[str, str]]:
+    """여러 소스(보통 한 패키지)에서 template 파라미터와 using 별칭을 모아 스코프를 만든다.
+
+    선언(헤더)과 사용(.cpp)이 다른 파일에 있는 경우가 흔하므로 파일 단위로는
+    `create_client<ClientT>` 의 ClientT 를 해소할 수 없다. 패키지 단위로 올린다.
+    """
+    params: set[str] = set()
+    aliases: dict[str, str] = {}
+    for t in texts:
+        code = _strip_comments(t)
+        params |= _collect_template_params(code)
+        aliases.update(_collect_using_aliases(code))
+    return params, aliases
+
+
+def extract_from_cpp_source(
+    text: str,
+    scope: tuple[set[str], dict[str, str]] | None = None,
+) -> dict[str, Any]:
     """C++ 소스 문자열에서 인터페이스/노드명/메시지타입을 추출.
+
+    scope: (template_params, using_map). 패키지 단위로 미리 모은 타입 스코프.
+           선언이 다른 파일(헤더)에 있는 제네릭/별칭을 해소하기 위함. 파일 로컬
+           수집분과 합쳐 쓰며, 파일 로컬 using 이 우선한다.
 
     반환:
         {
           node_name, publishers, subscribers, services, service_clients,
           action_servers, action_clients,   # ← 리터럴 토픽 이름만(Python 호환)
-          message_types,                      # ← Tier1: 발견된 모든 메시지 타입
-          interfaces,                         # ← 풍부한 레코드(kind/topic/message_type/tier)
+          message_types,                      # ← Tier1: 제네릭 제외한 실제 메시지 타입
+          generic_types,                      # ← template 파라미터로 판명된 이름
+          interfaces,                         # ← 레코드(kind/topic/message_type/tier/generic)
         }
     """
     result: dict[str, Any] = {f: [] for f in _FIELDS}
     result["node_name"] = None
     result["message_types"] = []
+    result["generic_types"] = []
     result["interfaces"] = []
 
     code = _strip_comments(text)  # 주석 속 create_* 오탐 방지 (문자열 리터럴은 보존)
+
+    # 파일 로컬 수집 + 패키지 스코프 병합. 같은 이름(예: ActionT)이 어떤 패키지에선
+    # template 파라미터, 다른 곳에선 using 별칭일 수 있으므로 스코프를 함께 본다.
+    template_params = _collect_template_params(code)
+    using_map = _collect_using_aliases(code)
+    if scope is not None:
+        scope_params, scope_aliases = scope
+        template_params = template_params | scope_params
+        using_map = {**scope_aliases, **using_map}  # 파일 로컬 using 우선
 
     m = _NODE_RE.search(code)
     if m:
@@ -86,10 +125,16 @@ def extract_from_cpp_source(text: str) -> dict[str, Any]:
     for regex, kind_map in ((_CALL_RE, _CALL_KIND), (_ACTION_RE, _ACTION_KIND)):
         for match in regex.finditer(code):
             field = kind_map[match.group(1)]
-            msg_type = match.group(2)
+            raw_type = match.group(2)
+            # using 별칭이면 실제 타입으로 해소. 그 외 template 파라미터면 제네릭.
+            msg_type = using_map.get(raw_type, raw_type)
+            generic = raw_type not in using_map and raw_type in template_params
             topic = _first_string_after(code, match.end())
 
-            if msg_type not in result["message_types"]:
+            if generic:
+                if msg_type not in result["generic_types"]:
+                    result["generic_types"].append(msg_type)
+            elif msg_type not in result["message_types"]:
                 result["message_types"].append(msg_type)
 
             if topic is not None:
@@ -104,9 +149,27 @@ def extract_from_cpp_source(text: str) -> dict[str, Any]:
                 "topic": topic,
                 "message_type": msg_type,
                 "tier": tier,
+                "generic": generic,
             })
 
     return result
+
+
+def _collect_template_params(code: str) -> set[str]:
+    """`template<typename ActionT, class SrvT>` 의 파라미터 이름을 모은다.
+
+    이 이름들은 실제 ROS 메시지 타입이 아니라 제네릭 자리표시자다. 헬퍼 템플릿의
+    create_client<ActionT> 를 메시지 타입으로 세면 타입 수가 부풀려진다.
+    """
+    params: set[str] = set()
+    for decl in _TEMPLATE_DECL_RE.finditer(code):
+        params.update(_TEMPLATE_PARAM_RE.findall(decl.group(1)))
+    return params
+
+
+def _collect_using_aliases(code: str) -> dict[str, str]:
+    """`using ClientT = nav2_msgs::action::NavigateToPose;` → {ClientT: 실제타입}."""
+    return {m.group(1): m.group(2) for m in _USING_RE.finditer(code)}
 
 
 def _first_string_after(code: str, pos: int) -> str | None:
@@ -269,14 +332,19 @@ def extract_package_cpp(pkg: dict[str, Any],
     node_name: str | None = None
     message_types: list[str] = []
 
+    # 선언(헤더)과 사용(.cpp)이 갈리므로 패키지 전체에서 타입 스코프를 먼저 모은다.
+    texts: list[str] = []
     for path in files:
         try:
-            text = path.read_text(encoding="utf-8", errors="replace")
+            texts.append(path.read_text(encoding="utf-8", errors="replace"))
         except OSError:
             continue
-        info = extract_from_cpp_source(text)
+    scope = build_type_scope(texts)
+
+    for text in texts:
+        info = extract_from_cpp_source(text, scope=scope)
         node_name = node_name or info["node_name"]
-        for t in info["message_types"]:
+        for t in info["message_types"]:   # 제네릭(template 파라미터)은 이미 제외됨
             if t not in message_types:
                 message_types.append(t)
         for iface in info["interfaces"]:

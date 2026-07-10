@@ -44,7 +44,9 @@ import json
 import re
 from pathlib import Path
 
-from ros2_sbom.collectors.cpp_ros_interface_extractor import extract_from_cpp_source
+from ros2_sbom.collectors.cpp_ros_interface_extractor import (
+    build_type_scope, extract_from_cpp_source,
+)
 
 _TEST_MARKERS = ("/test", "/tests", "/example", "/examples", "benchmark", "/gtest")
 # ROS 토픽/서비스/액션 이름 문법: (~|/)? 로 시작, 글자로 시작, 끝이 '_' 면 연결조각으로 간주
@@ -135,6 +137,7 @@ def main() -> int:
     prod_literal: list[str] = []         # 테스트 제외, 중복 포함
     prod_type_only_types: list[str] = []
     message_types: set[str] = set()
+    generic_types: set[str] = set()
     per_pkg = []
 
     for pkg in pkgs:
@@ -153,6 +156,8 @@ def main() -> int:
         pkg_is_plugin = False      # PLUGINLIB_EXPORT_CLASS / BT_REGISTER_NODES 존재
         pkg_has_main = False       # 비테스트 .cpp 에 main() 존재 = 독립 실행 노드
 
+        # 1-pass: 텍스트 수집 + 플러그인/main 판정 (스코프를 먼저 만들어야 하므로)
+        scanned: list[tuple[Path, str]] = []
         for f in files:
             is_test = is_test_path(f)
             if is_test and not args.include_tests:
@@ -167,7 +172,14 @@ def main() -> int:
                 pkg_is_plugin = True
             if f.suffix == ".cpp" and not is_test and _MAIN_RE.search(text):
                 pkg_has_main = True
-            r = extract_from_cpp_source(text)
+            scanned.append((f, text))
+
+        # 선언(헤더)과 사용(.cpp)이 갈리므로 패키지 단위 타입 스코프를 먼저 만든다
+        scope = build_type_scope([t for _, t in scanned])
+
+        # 2-pass: 스코프를 적용해 추출
+        for f, text in scanned:
+            r = extract_from_cpp_source(text, scope=scope)
             pkg_node = pkg_node or r["node_name"]
             if r["interfaces"] and not r["node_name"]:
                 files_iface_no_node += 1
@@ -176,8 +188,13 @@ def main() -> int:
                     raw_literal.append(i["topic"])
                     prod_literal.append(i["topic"])
                     pkg_topics.add(i["topic"])
-                else:
+                elif not i.get("generic"):
                     prod_type_only_types.append(i["message_type"])
+
+                # 제네릭(template 파라미터)은 실제 메시지 타입이 아니므로 타입 수에서 제외
+                if i.get("generic"):
+                    generic_types.add(i["message_type"])
+                    continue
                 message_types.add(i["message_type"])
                 pkg_types.add(i["message_type"])
 
@@ -225,6 +242,8 @@ def main() -> int:
             "clean_production_topics": len(clean_prod),
             "type_only_unique_types": len(set(prod_type_only_types)),
             "unique_message_types": len(message_types),
+            "generic_template_types_excluded": len(generic_types),
+            "generic_type_examples": sorted(generic_types),
         },
         # v3: 파일 단위 '실패' 대신 패키지 단위 소유권 분류
         "node_attribution": {
@@ -249,6 +268,8 @@ def main() -> int:
             "주입하므로 자기 노드를 소유하지 않는 것이 정상이다(귀속 실패 아님). 인터페이스는 "
             "패키지 단위로 귀속한다(제안2). merge_cpp_into_stage2 는 node_name 을 쓰지 않아 "
             "도달성에 영향 없음.",
+            "unique_message_types 는 template<typename ActionT> 같은 제네릭 파라미터를 제외한 값이다. "
+            "using 별칭(using ClientT = nav2_msgs::action::NavigateToPose)은 실제 타입으로 해소한다.",
             "type_only 는 토픽 미해소(파라미터화) — Tier3 별도 스프린트.",
             "진짜 recall 은 runtime GT 부재로 미측정.",
         ],
@@ -277,6 +298,8 @@ def main() -> int:
     print("-" * 72)
     print(f"  [정직 headline] 소스 근거 토픽 : {e['clean_production_topics']}  (before: 0)")
     print(f"  type_only(토픽 미해소) 타입    : {e['type_only_unique_types']}")
+    print(f"  고유 메시지 타입               : {e['unique_message_types']} "
+          f"(제네릭 파라미터 {e['generic_template_types_excluded']}개 제외: {e['generic_type_examples']})")
     print("-" * 72)
     print("  노드 소유권 (패키지 단위) — 플러그인은 노드 미소유가 정상:")
     print(f"    노드 보유                    : {na['packages_with_node']}")
