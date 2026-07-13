@@ -21,14 +21,14 @@ from ros2_sbom.collectors.cpp_ros_interface_extractor import (
 )
 
 FIXTURE_DIR = Path(__file__).resolve().parents[2] / "experiments" / "d2" / "fixtures" / "cpp"
-GROUND_TRUTH = json.loads((FIXTURE_DIR / "cpp_ground_truth.json").read_text())
+GROUND_TRUTH = json.loads((FIXTURE_DIR / "cpp_ground_truth.json").read_text(encoding="utf-8"))
 
 
 def _run_fixture(fx: dict) -> dict:
     """fixture 의 cpp_files 를 합쳐 추출 결과를 낸다."""
     result = None
     for rel in fx["cpp_files"]:
-        text = (FIXTURE_DIR / rel).read_text()
+        text = (FIXTURE_DIR / rel).read_text(encoding="utf-8")
         result = extract_from_cpp_source(text)
     return result
 
@@ -158,8 +158,45 @@ def test_merge_cpp_into_stage2_writes_vdgraph_keys() -> None:
     # 병합 시 절대이름으로 정규화(critical_interfaces 매칭용)
     assert surface["published_topics"] == ["/cmd_vel"]
     assert surface["subscriptions"] == ["/scan"]
+    assert surface["cpp_interfaces"] == [
+        {
+            "kind": "topic",
+            "direction": "publish",
+            "topic": "/cmd_vel",
+            "message_type": "geometry_msgs::msg::Twist",
+            "tier": "literal",
+            "generic": False,
+        },
+        {
+            "kind": "topic",
+            "direction": "subscribe",
+            "topic": "/scan",
+            "message_type": "sensor_msgs::msg::LaserScan",
+            "tier": "literal",
+            "generic": False,
+        },
+    ]
     # 원본 불변(사본 반환)
     assert "published_topics" not in stage2["packages"][0]["runtime_surface"]
+
+
+def test_merge_preserves_type_only_and_param_default_evidence() -> None:
+    stage2 = {"packages": [_pkg_with_cpp("nav2_demo", ["publisher_param.cpp"])]}
+    merged = merge_cpp_into_stage2(stage2)
+    surface = merged["packages"][0]["runtime_surface"]
+
+    assert "published_topics" not in surface
+    assert surface["type_only_interfaces"] == [
+        {
+            "kind": "topic",
+            "direction": "publish",
+            "topic": None,
+            "message_type": "geometry_msgs::msg::Twist",
+            "tier": "type_only",
+            "generic": False,
+        }
+    ]
+    assert surface["param_default_topics"] == ["/cmd_vel"]
 
 
 def test_merge_preserves_existing_interfaces() -> None:

@@ -45,6 +45,18 @@ _ACTION_KIND = {
 _FIELDS = ("publishers", "subscribers", "services", "service_clients",
            "action_servers", "action_clients")
 
+# Keep call direction and extraction tier after merging into Stage 2.  The
+# legacy flat fields alone cannot distinguish a C++ source call from runtime
+# observation.
+_INTERFACE_META = {
+    "publishers": ("topic", "publish"),
+    "subscribers": ("topic", "subscribe"),
+    "services": ("service", "provide"),
+    "service_clients": ("service", "call"),
+    "action_servers": ("action", "provide"),
+    "action_clients": ("action", "call"),
+}
+
 # create_publisher< geometry_msgs::msg::Twist > — 종류와 메시지 타입 캡처
 _CALL_RE = re.compile(
     r"create_(publisher|subscription|service|client)\s*<\s*([A-Za-z_][\w:]*)\s*>"
@@ -395,6 +407,7 @@ def extract_package_cpp(pkg: dict[str, Any],
     node_name: str | None = None
     message_types: list[str] = []
     param_topics: list[str] = []
+    cpp_interfaces: list[dict[str, Any]] = []
 
     # 선언(헤더)과 사용(.cpp)이 갈리므로 패키지 전체에서 타입 스코프를 먼저 모은다.
     texts: list[str] = []
@@ -415,20 +428,29 @@ def extract_package_cpp(pkg: dict[str, Any],
             if t not in param_topics:
                 param_topics.append(t)
         for iface in info["interfaces"]:
-            if iface["tier"] != "literal":
-                continue
-            topic = iface["topic"]
-            if not is_valid_topic(topic):
-                continue
             field = iface["kind"]
-            if topic not in agg[field]:
-                agg[field].append(topic)
+            topic = iface["topic"]
+            if iface["tier"] == "literal" and is_valid_topic(topic):
+                if topic not in agg[field]:
+                    agg[field].append(topic)
+
+            interface_kind, direction = _INTERFACE_META[field]
+            record = {
+                "kind": interface_kind,
+                "direction": direction,
+                "topic": _normalize_topic(topic) if topic else None,
+                "message_type": iface["message_type"],
+                "tier": iface["tier"],
+                "generic": bool(iface["generic"]),
+            }
+            if record not in cpp_interfaces:
+                cpp_interfaces.append(record)
 
     # 이미 리터럴로 잡힌 토픽은 param_topics 에서 중복 제거
     literal_all = {t for f in _FIELDS for t in agg[f]}
     param_topics = [t for t in param_topics if t not in literal_all]
 
-    if not any(agg[f] for f in _FIELDS) and not param_topics:
+    if not cpp_interfaces and not param_topics:
         return None
 
     pkg_name = pkg.get("name", "")
@@ -436,6 +458,10 @@ def extract_package_cpp(pkg: dict[str, Any],
             "message_types": message_types,
             "param_default_topics": param_topics}   # Tier3, 방향 미상
     node.update(agg)
+    node["cpp_interfaces"] = cpp_interfaces
+    node["type_only_interfaces"] = [
+        interface for interface in cpp_interfaces if interface["tier"] == "type_only"
+    ]
     return node
 
 
@@ -472,4 +498,22 @@ def merge_cpp_into_stage2(stage2: dict[str, Any],
                 existing = surface.get(dst_key, []) or []
                 combined = [_normalize_topic(str(v)) for v in list(existing) + list(values)]
                 surface[dst_key] = list(dict.fromkeys(combined))
+        # Preserve C++ provenance in addition to the legacy lists.  VDGraph
+        # consumes these records first, retaining SOURCE_CALL (0.9) rather than
+        # silently treating static source evidence as runtime EXPLICIT (1.0).
+        for key in ("cpp_interfaces", "type_only_interfaces"):
+            records = node.get(key, [])
+            if not records:
+                continue
+            existing = [item for item in surface.get(key, []) or [] if isinstance(item, dict)]
+            for record in records:
+                if record not in existing:
+                    existing.append(record)
+            surface[key] = existing
+        param_topics = node.get("param_default_topics", [])
+        if param_topics:
+            existing = surface.get("param_default_topics", []) or []
+            surface["param_default_topics"] = list(dict.fromkeys(
+                list(existing) + [_normalize_topic(str(topic)) for topic in param_topics]
+            ))
     return merged

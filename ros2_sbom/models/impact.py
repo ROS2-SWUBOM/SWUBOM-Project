@@ -71,6 +71,9 @@ class InferenceMethod(str, Enum):
     KEYWORD = "keyword"             # 이름 기반 추론 (약함)
 
 
+    TYPE_INFERRED = "type_inferred"
+
+
 class AnalysisMode(str, Enum):
     STATIC = "static"
     RUNTIME = "runtime"
@@ -81,6 +84,7 @@ class AnalysisMode(str, Enum):
 INFERENCE_CONFIDENCE = {
     InferenceMethod.EXPLICIT: 1.0,
     InferenceMethod.SOURCE_CALL: 0.9,
+    InferenceMethod.TYPE_INFERRED: 0.5,
     InferenceMethod.LAUNCH: 0.8,
     InferenceMethod.PLUGIN: 0.6,
     InferenceMethod.KEYWORD: 0.25,
@@ -301,6 +305,10 @@ class CoverageReport:
     runtime_nodes_observed: int = 0
     explicit_interface_edges: int = 0
     inferred_interface_edges: int = 0
+    source_call_interface_edges: int = 0
+    type_inferred_interface_edges: int = 0
+    unresolved_type_only_interfaces: int = 0
+    unresolved_param_default_topics: int = 0
 
     def to_dict(self) -> dict:
         return {
@@ -311,6 +319,10 @@ class CoverageReport:
             "runtime_nodes_observed": self.runtime_nodes_observed,
             "explicit_interface_edges": self.explicit_interface_edges,
             "inferred_interface_edges": self.inferred_interface_edges,
+            "source_call_interface_edges": self.source_call_interface_edges,
+            "type_inferred_interface_edges": self.type_inferred_interface_edges,
+            "unresolved_type_only_interfaces": self.unresolved_type_only_interfaces,
+            "unresolved_param_default_topics": self.unresolved_param_default_topics,
         }
 
     @staticmethod
@@ -346,6 +358,7 @@ class ImpactReport:
     input_provenance: dict = field(default_factory=dict)
     coverage: CoverageReport = field(default_factory=CoverageReport)
     graph_summary: GraphSummary = field(default_factory=GraphSummary)
+    analysis_limitations: List[str] = field(default_factory=list)
     # 패키지 이름 → 그 패키지 finding 들의 ImpactResult 목록
     packages: dict[str, List[ImpactResult]] = field(default_factory=dict)
     unmapped_findings: List[dict] = field(default_factory=list)
@@ -391,6 +404,7 @@ class ImpactReport:
             "input_provenance": self.input_provenance,
             "coverage": self.coverage.to_dict(),
             "graph_summary": self.graph_summary.to_dict(),
+            "analysis_limitations": self.analysis_limitations,
             "package_classification": {
                 "analyzed_packages": self.analyzed_packages(),
                 "reachable_packages": self.reachable_packages(),
@@ -413,6 +427,7 @@ class ImpactReport:
             input_provenance=d.get("input_provenance", {}),
             coverage=CoverageReport.from_dict(d.get("coverage", {})),
             graph_summary=GraphSummary.from_dict(d.get("graph_summary", {})),
+            analysis_limitations=d.get("analysis_limitations", []),
             unmapped_findings=d.get("unmapped_findings", []),
         )
         for name, results in d.get("packages", {}).items():

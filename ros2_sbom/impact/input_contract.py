@@ -194,6 +194,12 @@ def validate_runtime_graph(data: dict[str, Any]) -> ValidationResult:
     remaps = data.get("remappings", [])
     if remaps and not isinstance(remaps, list):
         r.error("runtime_graph: 'remappings' 가 리스트가 아닙니다.")
+    capture = data.get("capture")
+    if capture is not None:
+        if not isinstance(capture, dict):
+            r.error("runtime_graph: capture must be an object.")
+        elif capture.get("coverage") not in {"partial", "complete"}:
+            r.error("runtime_graph: capture.coverage must be 'partial' or 'complete'.")
     return r
 
 

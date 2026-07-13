@@ -205,3 +205,73 @@ def test_keyword_interface_path_is_marked_inferred_only():
 
     assert paths[0].target_interface == "/cmd_vel"
     assert paths[0].inferred_only is True
+
+
+def test_static_cpp_graph_uses_source_call_confidence():
+    graph = VDGraph(CRITICAL_CONFIG)
+    graph.add_runtime_graph(
+        {
+            "source": "static_cpp_source_call",
+            "nodes": [
+                {"package": "drive_pkg", "node": "/driver", "publishers": ["/cmd_vel"]}
+            ],
+        }
+    )
+
+    edges = [edge for edge in graph.edges if edge.dst == "topic:/cmd_vel"]
+    assert edges
+    assert all(edge.inference_method.value == "source_call" for edge in edges)
+    assert all(edge.confidence == 0.9 for edge in edges)
+
+
+def test_type_only_requires_approved_mapping_and_param_default_is_not_an_edge():
+    config = {
+        **CRITICAL_CONFIG,
+        "type_to_interface_mapping": {
+            "geometry_msgs::msg::Twist": [
+                {"name": "/cmd_vel", "kind": "topic", "direction": "publish"}
+            ]
+        },
+    }
+    graph = VDGraph(config)
+    graph.build_from_stage2(
+        {
+            "packages": [
+                {
+                    "name": "param_pkg",
+                    "runtime_surface": {
+                        "type_only_interfaces": [
+                            {
+                                "kind": "topic",
+                                "direction": "publish",
+                                "topic": None,
+                                "message_type": "geometry_msgs::msg::Twist",
+                                "tier": "type_only",
+                            }
+                        ],
+                        "param_default_topics": ["/speed_limit"],
+                    },
+                }
+            ]
+        }
+    )
+
+    edges = [edge for edge in graph.edges if edge.dst == "topic:/cmd_vel"]
+    assert edges
+    assert all(edge.inference_method.value == "type_inferred" for edge in edges)
+    assert all(edge.confidence == 0.5 for edge in edges)
+    assert graph.coverage_counts()["unresolved_param_default_topics"] == 1
+
+
+def test_partial_runtime_absence_is_inconclusive():
+    stage2 = {"packages": [{"name": "utility_pkg", "runtime_surface": {"executables": ["helper"]}}]}
+    findings = [{"report_id": "r7", "finding_id": "utility_issue", "package_name": "utility_pkg", "severity": "high"}]
+    runtime_graph = {
+        "capture": {"coverage": "partial", "launch_profile": "navigation_launch"},
+        "nodes": [{"package": "other_pkg", "node": "/driver", "publishers": ["/cmd_vel"]}],
+    }
+
+    report = analyze_static_impact(stage2, findings, CRITICAL_CONFIG, runtime_graph=runtime_graph)
+
+    assert report.packages["utility_pkg"][0].impact_status == ImpactStatus.GRAPH_EVIDENCE_MISSING
+    assert "runtime graph capture is partial" in report.analysis_limitations[0]

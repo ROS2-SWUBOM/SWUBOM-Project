@@ -58,6 +58,7 @@ def main(argv: list[str] | None = None) -> int:
         "stage4_sha256": _sha256(args.findings),
         "critical_config_sha256": _sha256(args.critical_config),
         "runtime_graph_sha256": _sha256(args.runtime_graph) if args.runtime_graph else None,
+        "runtime_capture": runtime_graph.get("capture") if isinstance(runtime_graph, dict) else None,
     }
 
     args.output.parent.mkdir(parents=True, exist_ok=True)

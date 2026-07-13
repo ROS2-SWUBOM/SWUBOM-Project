@@ -33,6 +33,7 @@ def analyze_static_impact(
     report = ImpactReport(
         generated_at=datetime.now(timezone.utc).isoformat(),
         analysis_mode=AnalysisMode.STATIC if runtime_graph is None else AnalysisMode.HYBRID,
+        analysis_limitations=graph.analysis_limitations(),
     )
 
     file_mapped = 0
@@ -57,6 +58,10 @@ def analyze_static_impact(
         runtime_nodes_observed=coverage["runtime_nodes_observed"],
         explicit_interface_edges=coverage["explicit_interface_edges"],
         inferred_interface_edges=coverage["inferred_interface_edges"],
+        source_call_interface_edges=coverage["source_call_interface_edges"],
+        type_inferred_interface_edges=coverage["type_inferred_interface_edges"],
+        unresolved_type_only_interfaces=coverage["unresolved_type_only_interfaces"],
+        unresolved_param_default_topics=coverage["unresolved_param_default_topics"],
     )
     report.graph_summary = GraphSummary(node_count=len(graph.nodes), edge_count=len(graph.edges))
     return report
@@ -94,7 +99,11 @@ def _analyze_finding(
     start_id = start_nodes.get(report_id)
     paths = graph.top_k_paths(start_id or "", top_k=top_k, max_depth=max_depth)
     if not paths:
-        if graph.has_interface_evidence():
+        if graph.runtime_capture_is_partial:
+            status = ImpactStatus.GRAPH_EVIDENCE_MISSING
+            score = None
+            limitations.append("runtime graph capture is partial; absent path is inconclusive")
+        elif graph.has_interface_evidence():
             status = ImpactStatus.VERIFIED_NOT_REACHABLE
             score = 0.0
             limitations.append("graph contains critical interface evidence but no path from finding")

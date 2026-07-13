@@ -45,6 +45,12 @@ def main(argv: list[str] | None = None) -> int:
                         help="node명 -> package명 매핑 JSON (finding 상관용)")
     parser.add_argument("--keep-infra", action="store_true",
                         help="/parameter_events, /rosout 등 인프라 인터페이스도 포함")
+    parser.add_argument("--coverage", choices=("partial", "complete"), default="partial",
+                        help="capture completeness; partial prevents false verified-not-reachable results")
+    parser.add_argument("--launch-profile", default=None,
+                        help="launch profile used for this capture (for example navigation_launch)")
+    parser.add_argument("--missing-component", action="append", default=[],
+                        help="known component absent from this capture; repeatable")
     args = parser.parse_args(argv)
 
     package_map = None
@@ -64,6 +70,11 @@ def main(argv: list[str] | None = None) -> int:
         print(f"[ERROR] {exc}")
         return 1
 
+    graph["capture"] = {
+        "coverage": args.coverage,
+        "launch_profile": args.launch_profile,
+        "missing_components": args.missing_component,
+    }
     save(graph, args.output)
     node_count = len(graph["nodes"])
     iface_count = sum(

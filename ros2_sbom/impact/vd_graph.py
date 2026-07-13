@@ -80,6 +80,10 @@ class VDGraph:
             (interface.kind, interface.name): interface
             for interface in self.critical_interfaces
         }
+        self._runtime_graph_added = False
+        self._runtime_capture: dict[str, Any] = {}
+        self._unresolved_type_only: set[tuple[str, str, str]] = set()
+        self._unresolved_param_defaults: set[tuple[str, str]] = set()
 
     def build_from_stage2(self, stage2_data: dict[str, Any]) -> None:
         for pkg in stage2_data.get("packages", []):
@@ -90,12 +94,21 @@ class VDGraph:
         if not runtime_graph:
             return
 
+        self._runtime_graph_added = True
+        self._runtime_capture = _mapping(runtime_graph.get("capture"))
+
         remappings = {
             str(item.get("from")): str(item.get("to"))
             for item in _list_values(runtime_graph.get("remappings"))
             if isinstance(item, dict) and item.get("from") and item.get("to")
         }
         source = str(runtime_graph.get("source") or "runtime_ros_graph")
+        source_method = (
+            InferenceMethod.SOURCE_CALL
+            if source.startswith("static_")
+            else InferenceMethod.EXPLICIT
+        )
+        source_confidence = INFERENCE_CONFIDENCE[source_method]
 
         for item in _list_values(runtime_graph.get("nodes")):
             if not isinstance(item, dict):
@@ -108,7 +121,11 @@ class VDGraph:
             pkg_id = f"pkg:{package_name}"
             node_id = _runtime_node_id(node_name, package_name)
             self.add_node(pkg_id, "package", {"name": package_name})
-            self.add_node(node_id, "node", {"name": node_name, "package": package_name, "runtime": True})
+            self.add_node(
+                node_id,
+                "node",
+                {"name": node_name, "package": package_name, "runtime": source_method == InferenceMethod.EXPLICIT},
+            )
             self.add_edge(pkg_id, node_id, "package_runs_node", 1.0, source, InferenceMethod.EXPLICIT)
 
             for key, kind, edge_kind in (
@@ -124,13 +141,20 @@ class VDGraph:
                     interface_name = remappings.get(raw_name, raw_name)
                     interface_id = f"{kind}:{interface_name}"
                     self.add_node(interface_id, kind, {"name": interface_name, "runtime": True})
-                    self.add_edge(node_id, interface_id, edge_kind, 1.0, source, InferenceMethod.EXPLICIT)
+                    self.add_edge(node_id, interface_id, edge_kind, source_confidence, source, source_method)
                     self._connect_runtime_critical_alias(
                         observed_id=interface_id,
                         observed_name=interface_name,
                         kind=kind,
                         source=source,
+                        confidence=source_confidence,
+                        method=source_method,
                     )
+
+            self._add_type_only_runtime_observations(node_id, package_name, item)
+            for topic in _list_values(item.get("param_default_topics")):
+                if topic:
+                    self._unresolved_param_defaults.add((package_name, str(topic)))
 
     def add_findings(self, findings: list[dict[str, Any]]) -> dict[str, str]:
         start_nodes: dict[str, str] = {}
@@ -242,7 +266,71 @@ class VDGraph:
         interface_edges = [edge for edge in edges if edge.dst in self._critical_by_node]
         if not interface_edges:
             return False
-        return all(edge.inference_method == InferenceMethod.KEYWORD for edge in interface_edges)
+        return all(
+            edge.inference_method in {InferenceMethod.KEYWORD, InferenceMethod.TYPE_INFERRED}
+            for edge in interface_edges
+        )
+
+    def _add_type_only_runtime_observations(
+        self,
+        node_id: str,
+        package_name: str,
+        item: dict[str, Any],
+    ) -> None:
+        mappings = _mapping(self.critical_config.get("type_to_interface_mapping"))
+        for observation in _list_values(item.get("type_only_interfaces")):
+            if not isinstance(observation, dict):
+                continue
+            message_type = str(observation.get("message_type") or "")
+            kind = str(observation.get("kind") or "").lower()
+            direction = str(observation.get("direction") or "").lower()
+            mapped = False
+            for candidate in _list_values(mappings.get(message_type)):
+                if not isinstance(candidate, dict):
+                    continue
+                name = str(candidate.get("name") or "")
+                candidate_kind = str(candidate.get("kind") or kind).lower()
+                candidate_direction = str(candidate.get("direction") or direction).lower()
+                interface = self._critical_by_pair.get((candidate_kind, name))
+                edge_kind = _interface_edge_kind(candidate_kind, candidate_direction)
+                if interface is None or edge_kind is None:
+                    continue
+                self.add_node(
+                    interface.node_id,
+                    interface.kind,
+                    {"name": interface.name, "criticality": interface.criticality, "weight": interface.weight},
+                )
+                self.add_edge(
+                    node_id,
+                    interface.node_id,
+                    edge_kind,
+                    INFERENCE_CONFIDENCE[InferenceMethod.TYPE_INFERRED],
+                    "type_to_interface_mapping",
+                    InferenceMethod.TYPE_INFERRED,
+                )
+                mapped = True
+            if not mapped:
+                self._unresolved_type_only.add((package_name, message_type, direction))
+
+    @property
+    def runtime_capture_is_partial(self) -> bool:
+        return str(self._runtime_capture.get("coverage") or "").lower() == "partial"
+
+    def analysis_limitations(self) -> list[str]:
+        limitations: list[str] = []
+        if not self._runtime_graph_added:
+            limitations.append("static analysis cannot observe runtime-generated interfaces")
+        elif self.runtime_capture_is_partial:
+            limitations.append("runtime graph capture is partial; absent paths are inconclusive")
+        if self._unresolved_type_only:
+            limitations.append(
+                f"{len(self._unresolved_type_only)} type-only observations were excluded from reachability"
+            )
+        if self._unresolved_param_defaults:
+            limitations.append(
+                f"{len(self._unresolved_param_defaults)} parameter-default topics have unresolved direction"
+            )
+        return limitations
 
     def has_package(self, package_name: str) -> bool:
         return f"pkg:{package_name}" in self.nodes
@@ -253,6 +341,8 @@ class VDGraph:
     def coverage_counts(self) -> dict[str, int]:
         explicit = 0
         inferred = 0
+        source_call = 0
+        type_inferred = 0
         runtime_nodes = 0
         for node in self.nodes.values():
             if node.kind == "node" and node.meta.get("runtime"):
@@ -260,15 +350,24 @@ class VDGraph:
         for edge in self.edges:
             if edge.dst not in self._critical_by_node:
                 continue
-            if edge.inference_method == InferenceMethod.KEYWORD:
-                inferred += 1
-            else:
+            if edge.inference_method == InferenceMethod.EXPLICIT:
                 explicit += 1
+            elif edge.inference_method == InferenceMethod.SOURCE_CALL:
+                source_call += 1
+            elif edge.inference_method == InferenceMethod.TYPE_INFERRED:
+                type_inferred += 1
+                inferred += 1
+            elif edge.inference_method == InferenceMethod.KEYWORD:
+                inferred += 1
         return {
             "packages_in_graph": sum(1 for node in self.nodes.values() if node.kind == "package"),
             "runtime_nodes_observed": runtime_nodes,
             "explicit_interface_edges": explicit,
             "inferred_interface_edges": inferred,
+            "source_call_interface_edges": source_call,
+            "type_inferred_interface_edges": type_inferred,
+            "unresolved_type_only_interfaces": len(self._unresolved_type_only),
+            "unresolved_param_default_topics": len(self._unresolved_param_defaults),
         }
 
     def add_node(self, node_id: str, kind: str, meta: dict[str, Any] | None = None) -> None:
@@ -337,16 +436,27 @@ class VDGraph:
         self._add_plugins(pkg_id, pkg_name, surface)
         self._add_dependencies(pkg_id, pkg)
 
-        explicit_interfaces = _extract_explicit_interfaces(pkg, self.critical_interfaces)
+        explicit_interfaces = _extract_interface_observations(pkg, self.critical_interfaces)
         inferred_interfaces = _infer_critical_interfaces(pkg, surface, install_metadata, self.critical_interfaces)
+        for topic in _list_values(surface.get("param_default_topics")):
+            if topic:
+                self._unresolved_param_defaults.add((pkg_name, str(topic)))
 
         for node_id in node_ids or {pkg_id}:
-            for interface in explicit_interfaces:
-                self._add_interface_edge(node_id, interface, INFERENCE_CONFIDENCE[InferenceMethod.EXPLICIT], InferenceMethod.EXPLICIT)
+            self._add_type_only_runtime_observations(node_id, pkg_name, surface)
+            for interface, confidence, method, direction, evidence in explicit_interfaces:
+                self._add_interface_edge(node_id, interface, confidence, method, direction, evidence)
             for interface in inferred_interfaces:
-                if interface.node_id in {explicit.node_id for explicit in explicit_interfaces}:
+                if interface.node_id in {explicit[0].node_id for explicit in explicit_interfaces}:
                     continue
-                self._add_interface_edge(node_id, interface, INFERENCE_CONFIDENCE[InferenceMethod.KEYWORD], InferenceMethod.KEYWORD)
+                self._add_interface_edge(
+                    node_id,
+                    interface,
+                    INFERENCE_CONFIDENCE[InferenceMethod.KEYWORD],
+                    InferenceMethod.KEYWORD,
+                    "publish",
+                    "keyword",
+                )
 
     def _add_executables(
         self,
@@ -433,18 +543,23 @@ class VDGraph:
                 self.add_edge(file_id, f"pkg:{pkg_name}", "file_belongs_to_package", 1.0, "stage4_affected_components", InferenceMethod.EXPLICIT)
         return component_nodes
 
-    def _add_interface_edge(self, src: str, interface: CriticalInterface, confidence: float, method: InferenceMethod) -> None:
+    def _add_interface_edge(
+        self,
+        src: str,
+        interface: CriticalInterface,
+        confidence: float,
+        method: InferenceMethod,
+        direction: str,
+        evidence: str,
+    ) -> None:
         self.add_node(
             interface.node_id,
             interface.kind,
             {"name": interface.name, "criticality": interface.criticality, "weight": interface.weight},
         )
-        edge_kind = {
-            "topic": "node_publishes_topic",
-            "service": "node_provides_service",
-            "action": "node_provides_action",
-        }[interface.kind]
-        evidence = "keyword" if method == InferenceMethod.KEYWORD else "stage2_runtime_surface"
+        edge_kind = _interface_edge_kind(interface.kind, direction)
+        if edge_kind is None:
+            return
         self.add_edge(src, interface.node_id, edge_kind, confidence, evidence, method)
 
     def _connect_runtime_critical_alias(
@@ -453,6 +568,8 @@ class VDGraph:
         observed_name: str,
         kind: str,
         source: str,
+        confidence: float = 1.0,
+        method: InferenceMethod = InferenceMethod.EXPLICIT,
     ) -> None:
         critical = self._critical_by_pair.get((kind, observed_name))
         if critical is None and _match_base_name_enabled(self.critical_config):
@@ -470,9 +587,9 @@ class VDGraph:
             observed_id,
             critical.node_id,
             f"{kind}_remapped_to",
-            1.0,
+            confidence,
             source,
-            InferenceMethod.EXPLICIT,
+            method,
         )
 
 
@@ -517,24 +634,72 @@ def _interface_base_name(name: str) -> str:
     return str(name).rstrip("/").rsplit("/", 1)[-1]
 
 
-def _extract_explicit_interfaces(pkg: dict[str, Any], critical_interfaces: list[CriticalInterface]) -> set[CriticalInterface]:
+def _extract_interface_observations(
+    pkg: dict[str, Any],
+    critical_interfaces: list[CriticalInterface],
+) -> list[tuple[CriticalInterface, float, InferenceMethod, str, str]]:
     surface = _mapping(pkg.get("runtime_surface"))
     critical_by_pair = {(interface.kind, interface.name): interface for interface in critical_interfaces}
-    candidates: list[tuple[str, Any]] = []
+    observations: list[tuple[CriticalInterface, float, InferenceMethod, str, str]] = []
 
+    # C++ extraction records are read before the compatibility lists so their
+    # SOURCE_CALL confidence survives a duplicate legacy published_topics value.
+    for record in _list_values(surface.get("cpp_interfaces")):
+        if not isinstance(record, dict) or record.get("tier") != "literal":
+            continue
+        kind = str(record.get("kind") or "").lower()
+        name = str(record.get("topic") or "")
+        direction = str(record.get("direction") or "").lower()
+        interface = critical_by_pair.get((kind, name))
+        if interface is not None:
+            observations.append(
+                (
+                    interface,
+                    INFERENCE_CONFIDENCE[InferenceMethod.SOURCE_CALL],
+                    InferenceMethod.SOURCE_CALL,
+                    direction,
+                    "cpp_source_call",
+                )
+            )
+
+    legacy_fields = (
+        ("topics", "topic", "publish"),
+        ("published_topics", "topic", "publish"),
+        ("publishers", "topic", "publish"),
+        ("subscriptions", "topic", "subscribe"),
+        ("services", "service", "provide"),
+        ("service_clients", "service", "call"),
+        ("actions", "action", "provide"),
+        ("action_servers", "action", "provide"),
+        ("action_clients", "action", "call"),
+    )
     for source in (pkg, surface):
-        for key in ("topics", "published_topics", "subscriptions", "publishers"):
-            candidates.extend(("topic", value) for value in _list_values(source.get(key)))
-        for key in ("services", "service_clients"):
-            candidates.extend(("service", value) for value in _list_values(source.get(key)))
-        for key in ("actions", "action_servers", "action_clients"):
-            candidates.extend(("action", value) for value in _list_values(source.get(key)))
+        for key, kind, direction in legacy_fields:
+            for name in _list_values(source.get(key)):
+                interface = critical_by_pair.get((kind, str(name)))
+                if interface is not None:
+                    observations.append(
+                        (
+                            interface,
+                            INFERENCE_CONFIDENCE[InferenceMethod.EXPLICIT],
+                            InferenceMethod.EXPLICIT,
+                            direction,
+                            f"legacy_stage2:{key}",
+                        )
+                    )
 
+    return observations
+
+
+def _interface_edge_kind(kind: str, direction: str) -> str | None:
     return {
-        critical_by_pair[(kind, str(name))]
-        for kind, name in candidates
-        if (kind, str(name)) in critical_by_pair
-    }
+        ("topic", "publish"): "node_publishes_topic",
+        ("topic", "subscribe"): "node_subscribes_topic",
+        ("service", "provide"): "node_provides_service",
+        ("service", "call"): "node_calls_service",
+        ("action", "provide"): "node_provides_action",
+        ("action", "call"): "node_calls_action",
+    }.get((kind, direction))
 
 
 def _infer_critical_interfaces(
