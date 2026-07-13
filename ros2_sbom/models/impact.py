@@ -433,3 +433,4 @@ class ImpactReport:
         for name, results in d.get("packages", {}).items():
             report.packages[name] = [ImpactResult.from_dict(r) for r in results]
         return report
+ 

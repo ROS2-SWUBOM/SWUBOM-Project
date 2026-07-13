@@ -298,3 +298,4 @@ def extract_findings(stage4: dict[str, Any]) -> list[dict[str, Any]]:
     if not isinstance(findings, list):
         return []
     return [finding for finding in findings if isinstance(finding, dict)]
+ 

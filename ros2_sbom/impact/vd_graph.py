@@ -804,3 +804,4 @@ def _confidence(value: dict[str, Any], default: float) -> float:
         return max(0.0, min(float(value.get("confidence", default)), 1.0))
     except (TypeError, ValueError):
         return default
+ 

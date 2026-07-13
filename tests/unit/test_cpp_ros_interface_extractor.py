@@ -272,3 +272,4 @@ def test_tier3_placeholder_and_nontopic_filtered() -> None:
     '''
     got = extract_from_cpp_source(src)
     assert got["param_topics"] == []       # dummy_topic 제외, 숫자/불린 파라미터 무시
+ 

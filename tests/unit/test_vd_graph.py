@@ -275,3 +275,4 @@ def test_partial_runtime_absence_is_inconclusive():
 
     assert report.packages["utility_pkg"][0].impact_status == ImpactStatus.GRAPH_EVIDENCE_MISSING
     assert "runtime graph capture is partial" in report.analysis_limitations[0]
+ 

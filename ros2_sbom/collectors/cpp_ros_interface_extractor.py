@@ -517,3 +517,4 @@ def merge_cpp_into_stage2(stage2: dict[str, Any],
                 list(existing) + [_normalize_topic(str(topic)) for topic in param_topics]
             ))
     return merged
+ 

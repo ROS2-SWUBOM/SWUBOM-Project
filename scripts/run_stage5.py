@@ -99,3 +99,4 @@ def _sha256(path: Path | None) -> str | None:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+ 
