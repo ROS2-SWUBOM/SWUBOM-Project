@@ -1,6 +1,7 @@
 import { useI18n } from "../i18n/I18nContext";
 import { PageHead } from "../components/PageHead";
 import { IconDownload } from "../components/icons";
+import { downloadSbom } from "../utils/exportSbom";
 
 export function Reports() {
   const { t } = useI18n();
@@ -52,7 +53,7 @@ export function Reports() {
 
         <div className="span-8">
           <div style={{ display: "flex", gap: 10, justifyContent: "flex-end", marginBottom: 12 }}>
-            <button className="btn">{t("sbExport")}</button>
+            <button className="btn" onClick={() => downloadSbom()}>{t("sbExport")}</button>
             <button className="btn primary"><IconDownload />{t("rpPdf")}</button>
           </div>
           <div className="paper">

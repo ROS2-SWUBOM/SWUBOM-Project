@@ -4,6 +4,7 @@ import { useApi } from "../api/useApi";
 import { getFindings } from "../api/client";
 import { useI18n } from "../i18n/I18nContext";
 import { PageHead } from "../components/PageHead";
+import { PageError, PageLoading } from "../components/DataState";
 import type { Finding, SeverityKey } from "../api/types";
 
 const SEVN: Record<SeverityKey, string> = { crit: "CRITICAL", high: "HIGH", med: "MEDIUM", low: "LOW" };
@@ -50,11 +51,11 @@ function FindingCard({ f, isCve }: { f: Finding; isCve: boolean }) {
 
 export function Findings() {
   const { t } = useI18n();
-  const { data, error } = useApi(getFindings);
+  const { data, error, loading, refetch } = useApi(getFindings);
   const [tab, setTab] = useState<"cve" | "cfg">("cve");
 
-  if (error) return <p style={{ color: "var(--crit)" }}>data load failed: {String(error)}</p>;
-  if (!data) return null;
+  if (loading) return <PageLoading />;
+  if (error || !data) return <PageError error={error} onRetry={refetch} />;
 
   const list = tab === "cve" ? data.cve : data.config;
   const counts: Record<SeverityKey, number> = { crit: 0, high: 0, med: 0, low: 0 };

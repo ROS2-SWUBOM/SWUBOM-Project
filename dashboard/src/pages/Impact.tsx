@@ -3,6 +3,7 @@ import { useApi } from "../api/useApi";
 import { getImpact } from "../api/client";
 import { useI18n } from "../i18n/I18nContext";
 import { PageHead } from "../components/PageHead";
+import { PageError, PageLoading } from "../components/DataState";
 import { ChartTip } from "../components/charts/ChartTip";
 import type { TipState } from "../components/charts/ChartTip";
 import type { GraphNodeType, ImpactData } from "../api/types";
@@ -104,11 +105,12 @@ function ReachGraph({ data, sel }: { data: ImpactData["graph"]; sel: number }) {
 
 export function Impact() {
   const { t, lang } = useI18n();
-  const { data, error } = useApi(getImpact);
+  const { data, error, loading, refetch } = useApi(getImpact);
   const [sel, setSel] = useState(1);
+  const [mode, setMode] = useState<"vuln" | "full">("vuln");
 
-  if (error) return <p style={{ color: "var(--crit)" }}>data load failed: {String(error)}</p>;
-  if (!data) return null;
+  if (loading) return <PageLoading />;
+  if (error || !data) return <PageError error={error} onRetry={refetch} />;
 
   const selPath = data.paths.find((p) => p.k === sel) ?? data.paths[0];
 
@@ -120,8 +122,8 @@ export function Impact() {
         sub={t("imSub")}
         actions={
           <div className="pill-time" role="group" aria-label="Graph focus">
-            <button aria-pressed="true">{t("imVuln")}</button>
-            <button aria-pressed="false">{t("imFull")}</button>
+            <button aria-pressed={mode === "vuln"} onClick={() => setMode("vuln")}>{t("imVuln")}</button>
+            <button aria-pressed={mode === "full"} onClick={() => setMode("full")}>{t("imFull")}</button>
           </div>
         }
       />
@@ -143,7 +145,8 @@ export function Impact() {
             <span className="hint">{data.focus.pkg} · {data.focus.cve}</span>
           </div>
           <div className="graph-wrap">
-            <ReachGraph data={data.graph} sel={sel} />
+            {/* full 모드는 경로 하이라이트 없이 전체 그래프를 동일 강조로 표시 */}
+            <ReachGraph data={data.graph} sel={mode === "vuln" ? sel : 0} />
           </div>
           <div className="legend">
             <span><i style={{ background: "var(--c-apt)" }} />{t("lgComp")}</span>
@@ -158,7 +161,12 @@ export function Impact() {
           <div className="card-head"><h2>{t("imCandT")}</h2><span className="hint">{t("imCandH")}</span></div>
           <div>
             {data.paths.map((p) => (
-              <button key={p.k} className="path-item" aria-pressed={p.k === sel} onClick={() => setSel(p.k)}>
+              <button
+                key={p.k}
+                className="path-item"
+                aria-pressed={mode === "vuln" && p.k === sel}
+                onClick={() => { setSel(p.k); setMode("vuln"); }}
+              >
                 <span className="rt">
                   <span className={`badge ${p.verdict.cls} plain`}>{p.verdict.label[lang]}</span>
                   Path P-{p.k}

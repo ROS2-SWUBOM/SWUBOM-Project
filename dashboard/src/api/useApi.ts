@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 interface ApiState<T> {
   data: T | null;
@@ -6,8 +6,13 @@ interface ApiState<T> {
   loading: boolean;
 }
 
-export function useApi<T>(fetcher: () => Promise<T>): ApiState<T> {
+export interface ApiResult<T> extends ApiState<T> {
+  refetch: () => void;
+}
+
+export function useApi<T>(fetcher: () => Promise<T>): ApiResult<T> {
   const [state, setState] = useState<ApiState<T>>({ data: null, error: null, loading: true });
+  const [tick, setTick] = useState(0);
 
   useEffect(() => {
     let alive = true;
@@ -18,7 +23,8 @@ export function useApi<T>(fetcher: () => Promise<T>): ApiState<T> {
     return () => {
       alive = false;
     };
-  }, [fetcher]);
+  }, [fetcher, tick]);
 
-  return state;
+  const refetch = useCallback(() => setTick((t) => t + 1), []);
+  return { ...state, refetch };
 }

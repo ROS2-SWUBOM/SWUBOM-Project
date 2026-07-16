@@ -2,6 +2,7 @@ import { useApi } from "../api/useApi";
 import { getSummary } from "../api/client";
 import { useI18n } from "../i18n/I18nContext";
 import { PageHead } from "../components/PageHead";
+import { PageError, PageLoading } from "../components/DataState";
 import { LineChart } from "../components/charts/LineChart";
 import type { EvidenceMetric } from "../api/types";
 import type { DictKey } from "../i18n/dict";
@@ -36,10 +37,10 @@ function EvidenceTable({ metrics }: { metrics: EvidenceMetric[] }) {
 
 export function Scts() {
   const { t } = useI18n();
-  const { data, error } = useApi(getSummary);
+  const { data, error, loading, refetch } = useApi(getSummary);
 
-  if (error) return <p style={{ color: "var(--crit)" }}>data load failed: {String(error)}</p>;
-  if (!data) return null;
+  if (loading) return <PageLoading />;
+  if (error || !data) return <PageError error={error} onRetry={refetch} />;
 
   const { trust, sctsEvidence, trend } = data;
 

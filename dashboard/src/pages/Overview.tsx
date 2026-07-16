@@ -1,8 +1,10 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useApi } from "../api/useApi";
 import { getSummary } from "../api/client";
 import { useI18n } from "../i18n/I18nContext";
 import { PageHead } from "../components/PageHead";
+import { PageError, PageLoading } from "../components/DataState";
 import { Ticker } from "../components/Ticker";
 import { Sparkline } from "../components/charts/Sparkline";
 import { Gauge } from "../components/charts/Gauge";
@@ -23,12 +25,17 @@ const ACTIONS: {
   { stripe: "var(--med)", titleKey: "ac3T", descKey: "ac3D", effectKey: "ac3E", effect2Key: "ac3E2", to: "/sbom" },
 ];
 
+/* 주 단위 스캔 데이터이므로 7d≈최근 2회, 30d≈최근 5회, 90d≈12회 스캔으로 매핑 */
+const RANGE_POINTS = { "7d": 2, "30d": 5, "90d": 12 } as const;
+type Range = keyof typeof RANGE_POINTS;
+
 export function Overview() {
   const { t, lang } = useI18n();
-  const { data, error, loading } = useApi(getSummary);
+  const { data, error, loading, refetch } = useApi(getSummary);
+  const [range, setRange] = useState<Range>("30d");
 
-  if (loading) return null;
-  if (error || !data) return <p style={{ color: "var(--crit)" }}>data load failed: {String(error)}</p>;
+  if (loading) return <PageLoading />;
+  if (error || !data) return <PageError error={error} onRetry={refetch} />;
 
   const { kpi, trust, severity, topAffected, ecosystems, runtimeSurface, reachability, trend, scan } = data;
   const sevTotal = severity.critical + severity.high + severity.medium + severity.low;
@@ -43,9 +50,9 @@ export function Overview() {
         sub={<><span>{scan.workspace} · <span className="mono">{scan.workspacePath}</span> · </span>{t("ovLastScan")}</>}
         actions={
           <div className="pill-time" role="group" aria-label="Time range">
-            <button aria-pressed="false">7d</button>
-            <button aria-pressed="true">30d</button>
-            <button aria-pressed="false">90d</button>
+            {(Object.keys(RANGE_POINTS) as Range[]).map((r) => (
+              <button key={r} aria-pressed={range === r} onClick={() => setRange(r)}>{r}</button>
+            ))}
           </div>
         }
       />
@@ -211,11 +218,12 @@ export function Overview() {
           </div>
           <LineChart
             label="Findings over time"
-            labels={trend.labels}
+            labels={trend.labels.slice(-RANGE_POINTS[range])}
             max={190}
+            xEvery={range === "90d" ? 2 : 1}
             series={[
-              { name: "Open", data: trend.openFindings, color: "var(--accent)", area: true },
-              { name: "Critical", data: trend.criticalFindings, color: "var(--crit)" },
+              { name: "Open", data: trend.openFindings.slice(-RANGE_POINTS[range]), color: "var(--accent)", area: true },
+              { name: "Critical", data: trend.criticalFindings.slice(-RANGE_POINTS[range]), color: "var(--crit)" },
             ]}
           />
         </div>

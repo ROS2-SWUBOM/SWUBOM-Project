@@ -2,8 +2,9 @@ import { useEffect, useState } from "react";
 import { useI18n } from "../i18n/I18nContext";
 import type { Lang } from "../i18n/dict";
 
-/* Scan-log ticker, ported from the mockup. Static demo entries with markup. */
-const TICKS: Record<Lang, string[]> = {
+/* Scan-log ticker, ported from the mockup. Static demo entries with markup.
+   Also consumed by the topbar notification popover. */
+export const TICKS: Record<Lang, string[]> = {
   ko: [
     "<em>09:42:17</em>SCAN <b>#52</b> 완료 · 구성요소 486개 분석 · 진단 Δ −8",
     "<em>09:42:05</em>런타임 추적 · <b>/cmd_vel</b> 20 Hz 퍼블리셔 검증 (bt_navigator)",

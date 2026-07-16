@@ -224,6 +224,12 @@ def main() -> None:
     with open(args.output_dir / "sbom.json", "w") as f:
         json.dump(sbom, f, ensure_ascii=False, indent=2)
         f.write("\n")
+
+    # 파이프라인 CycloneDX 문서를 대시보드 다운로드용으로 동기화
+    cdx_src = OUTPUT_DIR / "ros2_sbom.enriched.cdx.json"
+    if cdx_src.exists():
+        (args.output_dir / "sbom.cdx.json").write_bytes(cdx_src.read_bytes())
+        print("[sbom.cdx.json] CycloneDX 문서 동기화")
     n_vuln = sum(1 for r in sbom if r.get("vulnerable"))
     n_lic = sum(1 for r in sbom if r["license"] != "—")
     print(f"[sbom.json] {len(sbom)}개 패키지 (라이선스 {n_lic}, CVE 매칭 {n_vuln})")
