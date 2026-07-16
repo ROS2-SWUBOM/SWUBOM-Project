@@ -20,7 +20,7 @@ const INTEG_BADGE: Record<SbomPackage["integrity"], { cls: string; label: string
 };
 
 export function Sbom() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const { data, error } = useApi(getPackages);
   const [eco, setEco] = useState<Ecosystem | null>(null);
   const [selected, setSelected] = useState<SbomPackage | null>(null);
@@ -33,7 +33,12 @@ export function Sbom() {
       <PageHead
         code="SB·02"
         title={t("sbTitle")}
-        sub={<>{t("sbSub")} <span className="mono">package.xml + rosdep + colcon install/</span></>}
+        sub={
+          <>
+            {(data ?? []).length}{lang === "ko" ? "" : " "}{t("sbSub")}{" "}
+            <span className="mono">package.xml + rosdep + colcon install/</span>
+          </>
+        }
         actions={<button className="btn"><IconDownload />{t("sbExport")}</button>}
       />
 

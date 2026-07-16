@@ -224,7 +224,7 @@ export function Overview() {
         <div className="card span-5">
           <div className="card-head">
             <h2>{t("ecoT")}</h2>
-            <span className="hint">{t("ecoH")}</span>
+            <span className="hint">{ecoTotal}{lang === "ko" ? "" : " "}{t("ecoH")}</span>
           </div>
           <div className="eco-bar" role="img" aria-label={`ROS ${ecosystems.ros}, apt ${ecosystems.apt}, pip ${ecosystems.pip}, unknown ${ecosystems.unknown}`}>
             <i style={{ width: `${(ecosystems.ros / ecoTotal) * 100}%`, background: "var(--c-ros)" }} />

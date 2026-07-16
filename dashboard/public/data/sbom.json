@@ -1,14 +1,423 @@
 [
-  { "name": "nav2_bt_navigator", "version": "1.1.13", "ecosystem": "ros", "purl": "pkg:ros/humble/nav2_bt_navigator@1.1.13", "license": "Apache-2.0", "integrity": "verified", "links": ["lib/nav2_bt_navigator/bt_navigator", "lib/libbt_navigator_core.so"] },
-  { "name": "nav2_controller", "version": "1.1.13", "ecosystem": "ros", "purl": "pkg:ros/humble/nav2_controller@1.1.13", "license": "Apache-2.0", "integrity": "verified", "links": ["lib/nav2_controller/controller_server"] },
-  { "name": "nav2_amcl", "version": "1.1.13", "ecosystem": "ros", "purl": "pkg:ros/humble/nav2_amcl@1.1.13", "license": "LGPL-2.1", "integrity": "verified", "links": ["lib/nav2_amcl/amcl"] },
-  { "name": "behaviortree_cpp_v3", "version": "3.8.5", "ecosystem": "ros", "purl": "pkg:ros/humble/behaviortree_cpp_v3@3.8.5", "license": "MIT", "integrity": "verified", "links": ["lib/libbehaviortree_cpp_v3.so"] },
-  { "name": "rclcpp", "version": "16.0.8", "ecosystem": "ros", "purl": "pkg:ros/humble/rclcpp@16.0.8", "license": "Apache-2.0", "integrity": "verified", "links": ["lib/librclcpp.so"] },
-  { "name": "tf2_ros", "version": "0.25.6", "ecosystem": "ros", "purl": "pkg:ros/humble/tf2_ros@0.25.6", "license": "BSD-3-Clause", "integrity": "verified", "links": ["lib/libtf2_ros.so"] },
-  { "name": "libyaml-cpp0.7", "version": "0.7.0+dfsg-8", "ecosystem": "apt", "purl": "pkg:deb/ubuntu/libyaml-cpp0.7@0.7.0", "license": "MIT", "integrity": "verified", "links": ["/usr/lib/x86_64-linux-gnu/libyaml-cpp.so.0.7"] },
-  { "name": "libceres2", "version": "2.0.0+dfsg1-5", "ecosystem": "apt", "purl": "pkg:deb/ubuntu/libceres2@2.0.0", "license": "BSD-3-Clause", "integrity": "verified", "links": ["/usr/lib/x86_64-linux-gnu/libceres.so.2"] },
-  { "name": "PyYAML", "version": "5.3.1", "ecosystem": "pip", "purl": "pkg:pypi/pyyaml@5.3.1", "license": "MIT", "integrity": "verified", "vulnerable": true, "links": ["launch/bringup_launch.py", "nav2_simple_commander/robot_navigator.py"] },
-  { "name": "numpy", "version": "1.21.5", "ecosystem": "pip", "purl": "pkg:pypi/numpy@1.21.5", "license": "BSD-3-Clause", "integrity": "verified", "vulnerable": true, "links": ["nav2_simple_commander/costmap_2d.py"] },
-  { "name": "transforms3d", "version": "0.4.1", "ecosystem": "pip", "purl": "pkg:pypi/transforms3d@0.4.1", "license": "BSD-2-Clause", "integrity": "unsigned", "links": ["tf_transformations/__init__.py"] },
-  { "name": "vendor_slam_driver", "version": "2.4.1", "ecosystem": "unknown", "purl": "pkg:generic/vendor_slam_driver@2.4.1", "license": "Proprietary", "integrity": "missing", "links": ["lib/vendor_slam/slam_node"] }
+  {
+    "name": "costmap_queue",
+    "version": "0.0.0",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/ros-humble-costmap-queue",
+    "license": "BSD-3-Clause",
+    "integrity": "missing",
+    "links": []
+  },
+  {
+    "name": "dwb_core",
+    "version": "0.0.0",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/ros-humble-dwb-core",
+    "license": "BSD-3-Clause",
+    "integrity": "missing",
+    "links": []
+  },
+  {
+    "name": "dwb_critics",
+    "version": "0.0.0",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/ros-humble-dwb-critics",
+    "license": "BSD-3-Clause",
+    "integrity": "missing",
+    "links": []
+  },
+  {
+    "name": "dwb_msgs",
+    "version": "0.0.0",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/ros-humble-dwb-msgs",
+    "license": "BSD-3-Clause",
+    "integrity": "missing",
+    "links": []
+  },
+  {
+    "name": "dwb_plugins",
+    "version": "0.0.0",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/ros-humble-dwb-plugins",
+    "license": "BSD-3-Clause",
+    "integrity": "missing",
+    "links": []
+  },
+  {
+    "name": "nav2_amcl",
+    "version": "1.1.20",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/nav2_amcl@1.1.20",
+    "license": "LGPL-2.1-or-later",
+    "integrity": "missing",
+    "links": [
+      "build/nav2_amcl/amcl",
+      "build/nav2_amcl/libamcl_core.so",
+      "build/nav2_amcl/src/map/libmap_lib.so",
+      "build/nav2_amcl/src/motion_model/libmotions_lib.so",
+      "build/nav2_amcl/src/pf/libpf_lib.so",
+      "build/nav2_amcl/src/sensors/libsensors_lib.so"
+    ]
+  },
+  {
+    "name": "nav2_behavior_tree",
+    "version": "1.1.20",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/nav2_behavior_tree@1.1.20",
+    "license": "Apache-2.0",
+    "integrity": "missing",
+    "links": [
+      "build/nav2_behavior_tree/libnav2_assisted_teleop_action_bt_node.so",
+      "build/nav2_behavior_tree/libnav2_assisted_teleop_cancel_bt_node.so",
+      "build/nav2_behavior_tree/libnav2_back_up_action_bt_node.so",
+      "build/nav2_behavior_tree/libnav2_back_up_cancel_bt_node.so",
+      "build/nav2_behavior_tree/libnav2_behavior_tree.so",
+      "build/nav2_behavior_tree/libnav2_clear_costmap_service_bt_node.so"
+    ]
+  },
+  {
+    "name": "nav2_behaviors",
+    "version": "0.0.0",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/ros-humble-nav2-behaviors",
+    "license": "Apache-2.0",
+    "integrity": "missing",
+    "links": []
+  },
+  {
+    "name": "nav2_bringup",
+    "version": "0.0.0",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/ros-humble-nav2-bringup",
+    "license": "Apache-2.0",
+    "integrity": "missing",
+    "links": []
+  },
+  {
+    "name": "nav2_bt_navigator",
+    "version": "1.1.20",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/nav2_bt_navigator@1.1.20",
+    "license": "Apache-2.0",
+    "integrity": "missing",
+    "links": [
+      "build/nav2_bt_navigator/bt_navigator",
+      "build/nav2_bt_navigator/libbt_navigator_core.so"
+    ]
+  },
+  {
+    "name": "nav2_collision_monitor",
+    "version": "0.0.0",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/ros-humble-nav2-collision-monitor",
+    "license": "Apache-2.0",
+    "integrity": "missing",
+    "links": []
+  },
+  {
+    "name": "nav2_common",
+    "version": "1.1.20",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/nav2_common@1.1.20",
+    "license": "Apache-2.0",
+    "integrity": "missing",
+    "links": []
+  },
+  {
+    "name": "nav2_constrained_smoother",
+    "version": "0.0.0",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/ros-humble-nav2-constrained-smoother",
+    "license": "Apache-2.0",
+    "integrity": "missing",
+    "links": []
+  },
+  {
+    "name": "nav2_controller",
+    "version": "1.1.20",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/nav2_controller@1.1.20",
+    "license": "Apache-2.0",
+    "integrity": "missing",
+    "links": [
+      "build/nav2_controller/controller_server",
+      "build/nav2_controller/libcontroller_server_core.so",
+      "build/nav2_controller/libpose_progress_checker.so",
+      "build/nav2_controller/libposition_goal_checker.so",
+      "build/nav2_controller/libsimple_goal_checker.so",
+      "build/nav2_controller/libsimple_progress_checker.so"
+    ]
+  },
+  {
+    "name": "nav2_core",
+    "version": "1.1.20",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/nav2_core@1.1.20",
+    "license": "Apache-2.0",
+    "integrity": "missing",
+    "links": []
+  },
+  {
+    "name": "nav2_costmap_2d",
+    "version": "1.1.20",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/nav2_costmap_2d@1.1.20",
+    "license": "BSD-3-Clause / Apache-2.0",
+    "integrity": "missing",
+    "links": [
+      "build/nav2_costmap_2d/nav2_costmap_2d",
+      "build/nav2_costmap_2d/nav2_costmap_2d_cloud",
+      "build/nav2_costmap_2d/nav2_costmap_2d_markers",
+      "build/nav2_costmap_2d/test/regression/liborder_layer.so"
+    ]
+  },
+  {
+    "name": "nav2_dwb_controller",
+    "version": "0.0.0",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/ros-humble-nav2-dwb-controller",
+    "license": "Apache-2.0",
+    "integrity": "missing",
+    "links": []
+  },
+  {
+    "name": "nav2_graceful_controller",
+    "version": "0.0.0",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/ros-humble-nav2-graceful-controller",
+    "license": "Apache-2.0",
+    "integrity": "missing",
+    "links": []
+  },
+  {
+    "name": "nav2_lifecycle_manager",
+    "version": "1.1.20",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/nav2_lifecycle_manager@1.1.20",
+    "license": "Apache-2.0",
+    "integrity": "missing",
+    "links": [
+      "build/nav2_lifecycle_manager/lifecycle_manager",
+      "build/nav2_lifecycle_manager/libnav2_lifecycle_manager_core.so"
+    ]
+  },
+  {
+    "name": "nav2_map_server",
+    "version": "1.1.20",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/nav2_map_server@1.1.20",
+    "license": "Apache-2.0 / BSD-3-Clause",
+    "integrity": "missing",
+    "links": [
+      "build/nav2_map_server/costmap_filter_info_server",
+      "build/nav2_map_server/map_saver_cli",
+      "build/nav2_map_server/map_saver_server",
+      "build/nav2_map_server/map_server",
+      "build/nav2_map_server/libmap_io.so",
+      "build/nav2_map_server/libmap_server_core.so"
+    ]
+  },
+  {
+    "name": "nav2_mppi_controller",
+    "version": "0.0.0",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/ros-humble-nav2-mppi-controller",
+    "license": "MIT",
+    "integrity": "missing",
+    "links": []
+  },
+  {
+    "name": "nav2_msgs",
+    "version": "1.1.20",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/nav2_msgs@1.1.20",
+    "license": "Apache-2.0",
+    "integrity": "missing",
+    "links": [
+      "build/nav2_msgs/rosidl_generator_py/nav2_msgs/libnav2_msgs__rosidl_generator_py.so",
+      "build/nav2_msgs/rosidl_generator_py/nav2_msgs/nav2_msgs_s__rosidl_typesupport_c.cpython-310-x86_64-linux-gnu.so",
+      "build/nav2_msgs/rosidl_generator_py/nav2_msgs/nav2_msgs_s__rosidl_typesupport_fastrtps_c.cpython-310-x86_64-linux-gnu.so",
+      "build/nav2_msgs/rosidl_generator_py/nav2_msgs/nav2_msgs_s__rosidl_typesupport_introspection_c.cpython-310-x86_64-linux-gnu.so"
+    ]
+  },
+  {
+    "name": "nav2_navfn_planner",
+    "version": "0.0.0",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/ros-humble-nav2-navfn-planner",
+    "license": "Apache-2.0 / BSD-3-Clause",
+    "integrity": "missing",
+    "links": []
+  },
+  {
+    "name": "nav2_planner",
+    "version": "1.1.20",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/nav2_planner@1.1.20",
+    "license": "Apache-2.0",
+    "integrity": "missing",
+    "links": [
+      "build/nav2_planner/planner_server",
+      "build/nav2_planner/libplanner_server_core.so"
+    ]
+  },
+  {
+    "name": "nav2_regulated_pure_pursuit_controller",
+    "version": "0.0.0",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/ros-humble-nav2-regulated-pure-pursuit-controller",
+    "license": "Apache-2.0",
+    "integrity": "missing",
+    "links": []
+  },
+  {
+    "name": "nav2_rotation_shim_controller",
+    "version": "0.0.0",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/ros-humble-nav2-rotation-shim-controller",
+    "license": "Apache-2.0",
+    "integrity": "missing",
+    "links": []
+  },
+  {
+    "name": "nav2_route",
+    "version": "0.0.0",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/ros-humble-nav2-route",
+    "license": "Apache-2.0",
+    "integrity": "missing",
+    "links": []
+  },
+  {
+    "name": "nav2_rviz_plugins",
+    "version": "0.0.0",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/ros-humble-nav2-rviz-plugins",
+    "license": "Apache-2.0",
+    "integrity": "missing",
+    "links": []
+  },
+  {
+    "name": "nav2_simple_commander",
+    "version": "0.0.0",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/ros-humble-nav2-simple-commander",
+    "license": "Apache-2.0",
+    "integrity": "missing",
+    "links": []
+  },
+  {
+    "name": "nav2_smac_planner",
+    "version": "0.0.0",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/ros-humble-nav2-smac-planner",
+    "license": "Apache-2.0",
+    "integrity": "missing",
+    "links": []
+  },
+  {
+    "name": "nav2_smoother",
+    "version": "0.0.0",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/ros-humble-nav2-smoother",
+    "license": "Apache-2.0",
+    "integrity": "missing",
+    "links": []
+  },
+  {
+    "name": "nav2_system_tests",
+    "version": "0.0.0",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/ros-humble-nav2-system-tests",
+    "license": "Apache-2.0",
+    "integrity": "missing",
+    "links": []
+  },
+  {
+    "name": "nav2_theta_star_planner",
+    "version": "0.0.0",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/ros-humble-nav2-theta-star-planner",
+    "license": "Apache-2.0",
+    "integrity": "missing",
+    "links": []
+  },
+  {
+    "name": "nav2_util",
+    "version": "1.1.20",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/nav2_util@1.1.20",
+    "license": "Apache-2.0 / BSD-3-Clause",
+    "integrity": "missing",
+    "links": [
+      "build/nav2_util/src/lifecycle_bringup",
+      "build/nav2_util/src/libnav2_util_core.so"
+    ]
+  },
+  {
+    "name": "nav2_velocity_smoother",
+    "version": "0.0.0",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/ros-humble-nav2-velocity-smoother",
+    "license": "Apache-2.0",
+    "integrity": "missing",
+    "links": []
+  },
+  {
+    "name": "nav2_voxel_grid",
+    "version": "1.1.20",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/nav2_voxel_grid@1.1.20",
+    "license": "BSD-3-Clause",
+    "integrity": "missing",
+    "links": [
+      "build/nav2_voxel_grid/libvoxel_grid.so"
+    ]
+  },
+  {
+    "name": "nav2_waypoint_follower",
+    "version": "0.0.0",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/ros-humble-nav2-waypoint-follower",
+    "license": "Apache-2.0",
+    "integrity": "missing",
+    "links": []
+  },
+  {
+    "name": "nav_2d_msgs",
+    "version": "1.1.20",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/nav_2d_msgs@1.1.20",
+    "license": "BSD-3-Clause",
+    "integrity": "missing",
+    "links": [
+      "build/nav_2d_msgs/rosidl_generator_py/nav_2d_msgs/libnav_2d_msgs__rosidl_generator_py.so",
+      "build/nav_2d_msgs/rosidl_generator_py/nav_2d_msgs/nav_2d_msgs_s__rosidl_typesupport_c.cpython-310-x86_64-linux-gnu.so",
+      "build/nav_2d_msgs/rosidl_generator_py/nav_2d_msgs/nav_2d_msgs_s__rosidl_typesupport_fastrtps_c.cpython-310-x86_64-linux-gnu.so",
+      "build/nav_2d_msgs/rosidl_generator_py/nav_2d_msgs/nav_2d_msgs_s__rosidl_typesupport_introspection_c.cpython-310-x86_64-linux-gnu.so"
+    ]
+  },
+  {
+    "name": "nav_2d_utils",
+    "version": "1.1.20",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/nav_2d_utils@1.1.20",
+    "license": "BSD-3-Clause",
+    "integrity": "missing",
+    "links": [
+      "build/nav_2d_utils/libconversions.so",
+      "build/nav_2d_utils/libpath_ops.so",
+      "build/nav_2d_utils/libtf_help.so"
+    ]
+  },
+  {
+    "name": "navigation2",
+    "version": "0.0.0",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/ros-humble-navigation2",
+    "license": "Apache-2.0",
+    "integrity": "missing",
+    "links": []
+  }
 ]
