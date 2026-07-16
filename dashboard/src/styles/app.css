@@ -1,0 +1,22 @@
+/* React adaptation layer on top of the ported design system (swubom.css).
+   swubom.css was written for a single-file SPA where views toggle via
+   .view/.view.active and nav items are <button>; the router renders one
+   view at a time and nav items are <a>. */
+
+.view { display: block; }
+
+a.nav-item { text-decoration: none; cursor: pointer; }
+.card-head a.more { text-decoration: none; }
+.card-head a.more:hover { text-decoration: underline; }
+
+/* placeholder card for pages not yet ported */
+.placeholder-card {
+  display: grid;
+  place-items: center;
+  min-height: 320px;
+  color: var(--ink-3);
+  font: 600 12px var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-style: dashed;
+}

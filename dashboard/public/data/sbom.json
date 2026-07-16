@@ -1,0 +1,14 @@
+[
+  { "name": "nav2_bt_navigator", "version": "1.1.13", "ecosystem": "ros", "purl": "pkg:ros/humble/nav2_bt_navigator@1.1.13", "license": "Apache-2.0", "integrity": "verified", "links": ["lib/nav2_bt_navigator/bt_navigator", "lib/libbt_navigator_core.so"] },
+  { "name": "nav2_controller", "version": "1.1.13", "ecosystem": "ros", "purl": "pkg:ros/humble/nav2_controller@1.1.13", "license": "Apache-2.0", "integrity": "verified", "links": ["lib/nav2_controller/controller_server"] },
+  { "name": "nav2_amcl", "version": "1.1.13", "ecosystem": "ros", "purl": "pkg:ros/humble/nav2_amcl@1.1.13", "license": "LGPL-2.1", "integrity": "verified", "links": ["lib/nav2_amcl/amcl"] },
+  { "name": "behaviortree_cpp_v3", "version": "3.8.5", "ecosystem": "ros", "purl": "pkg:ros/humble/behaviortree_cpp_v3@3.8.5", "license": "MIT", "integrity": "verified", "links": ["lib/libbehaviortree_cpp_v3.so"] },
+  { "name": "rclcpp", "version": "16.0.8", "ecosystem": "ros", "purl": "pkg:ros/humble/rclcpp@16.0.8", "license": "Apache-2.0", "integrity": "verified", "links": ["lib/librclcpp.so"] },
+  { "name": "tf2_ros", "version": "0.25.6", "ecosystem": "ros", "purl": "pkg:ros/humble/tf2_ros@0.25.6", "license": "BSD-3-Clause", "integrity": "verified", "links": ["lib/libtf2_ros.so"] },
+  { "name": "libyaml-cpp0.7", "version": "0.7.0+dfsg-8", "ecosystem": "apt", "purl": "pkg:deb/ubuntu/libyaml-cpp0.7@0.7.0", "license": "MIT", "integrity": "verified", "links": ["/usr/lib/x86_64-linux-gnu/libyaml-cpp.so.0.7"] },
+  { "name": "libceres2", "version": "2.0.0+dfsg1-5", "ecosystem": "apt", "purl": "pkg:deb/ubuntu/libceres2@2.0.0", "license": "BSD-3-Clause", "integrity": "verified", "links": ["/usr/lib/x86_64-linux-gnu/libceres.so.2"] },
+  { "name": "PyYAML", "version": "5.3.1", "ecosystem": "pip", "purl": "pkg:pypi/pyyaml@5.3.1", "license": "MIT", "integrity": "verified", "vulnerable": true, "links": ["launch/bringup_launch.py", "nav2_simple_commander/robot_navigator.py"] },
+  { "name": "numpy", "version": "1.21.5", "ecosystem": "pip", "purl": "pkg:pypi/numpy@1.21.5", "license": "BSD-3-Clause", "integrity": "verified", "vulnerable": true, "links": ["nav2_simple_commander/costmap_2d.py"] },
+  { "name": "transforms3d", "version": "0.4.1", "ecosystem": "pip", "purl": "pkg:pypi/transforms3d@0.4.1", "license": "BSD-2-Clause", "integrity": "unsigned", "links": ["tf_transformations/__init__.py"] },
+  { "name": "vendor_slam_driver", "version": "2.4.1", "ecosystem": "unknown", "purl": "pkg:generic/vendor_slam_driver@2.4.1", "license": "Proprietary", "integrity": "missing", "links": ["lib/vendor_slam/slam_node"] }
+]

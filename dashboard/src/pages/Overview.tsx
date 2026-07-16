@@ -1,0 +1,281 @@
+import { Link } from "react-router-dom";
+import { useApi } from "../api/useApi";
+import { getSummary } from "../api/client";
+import { useI18n } from "../i18n/I18nContext";
+import { PageHead } from "../components/PageHead";
+import { Ticker } from "../components/Ticker";
+import { Sparkline } from "../components/charts/Sparkline";
+import { Gauge } from "../components/charts/Gauge";
+import { Donut } from "../components/charts/Donut";
+import { LineChart } from "../components/charts/LineChart";
+import {
+  IconArrowRight, IconCheck, IconCheckCircle, IconCube, IconGauge, IconInfo, IconWarn,
+} from "../components/icons";
+import type { DictKey } from "../i18n/dict";
+
+const ACTIONS: {
+  stripe: string;
+  titleKey: DictKey; descKey: DictKey; effectKey: DictKey; effect2Key: DictKey;
+  to: string;
+}[] = [
+  { stripe: "var(--crit)", titleKey: "ac1T", descKey: "ac1D", effectKey: "ac1E", effect2Key: "ac1E2", to: "/assistant" },
+  { stripe: "var(--high)", titleKey: "ac2T", descKey: "ac2D", effectKey: "ac2E", effect2Key: "ac2E2", to: "/findings" },
+  { stripe: "var(--med)", titleKey: "ac3T", descKey: "ac3D", effectKey: "ac3E", effect2Key: "ac3E2", to: "/sbom" },
+];
+
+export function Overview() {
+  const { t, lang } = useI18n();
+  const { data, error, loading } = useApi(getSummary);
+
+  if (loading) return null;
+  if (error || !data) return <p style={{ color: "var(--crit)" }}>data load failed: {String(error)}</p>;
+
+  const { kpi, trust, severity, topAffected, ecosystems, runtimeSurface, reachability, trend, scan } = data;
+  const sevTotal = severity.critical + severity.high + severity.medium + severity.low;
+  const ecoTotal = ecosystems.ros + ecosystems.apt + ecosystems.pip + ecosystems.unknown;
+  const maxAffected = Math.max(...topAffected.map((p) => p.findings));
+
+  return (
+    <>
+      <PageHead
+        code="OV·01"
+        title={t("ovTitle")}
+        sub={<><span>{scan.workspace} · <span className="mono">{scan.workspacePath}</span> · </span>{t("ovLastScan")}</>}
+        actions={
+          <div className="pill-time" role="group" aria-label="Time range">
+            <button aria-pressed="false">7d</button>
+            <button aria-pressed="true">30d</button>
+            <button aria-pressed="false">90d</button>
+          </div>
+        }
+      />
+
+      <Ticker />
+
+      <div className="grid">
+        {/* KPI row */}
+        <div className="card kpi">
+          <div className="kpi-top">
+            <div className="kpi-ic"><IconCube size={16} /></div>
+            <span className="kpi-lab">{t("kPkgs")}</span>
+          </div>
+          <div className="kpi-row">
+            <span className="kpi-val">{kpi.packages}</span>
+            <Sparkline data={kpi.packagesSpark} />
+          </div>
+          <span className="kpi-delta up">{t("kPkgsD")}</span>
+        </div>
+
+        <div className="card kpi">
+          <div className="kpi-top">
+            <div className="kpi-ic"><IconCheckCircle /></div>
+            <span className="kpi-lab">{t("kComp")}</span>
+          </div>
+          <div className="kpi-row">
+            <span className="kpi-val">{kpi.components}</span>
+            <Sparkline data={kpi.componentsSpark} color="var(--accent-2)" />
+          </div>
+          <span className="kpi-delta flat">{t("kCompD")}</span>
+        </div>
+
+        <div className="card kpi warn">
+          <div className="kpi-top">
+            <div className="kpi-ic"><IconWarn size={16} /></div>
+            <span className="kpi-lab">{t("kFind")}</span>
+          </div>
+          <div className="kpi-row">
+            <span className="kpi-val">
+              {kpi.openFindings}{" "}
+              <small><span className="badge crit" style={{ verticalAlign: 3 }}>{t("kCrit12")}</span></small>
+            </span>
+            <Sparkline data={kpi.findingsSpark} color="var(--crit)" />
+          </div>
+          <span className="kpi-delta down">{t("kFindD")}</span>
+        </div>
+
+        <div className="card kpi">
+          <div className="kpi-top">
+            <div className="kpi-ic"><IconGauge size={16} /></div>
+            <span className="kpi-lab">{t("kScts")}</span>
+          </div>
+          <div className="kpi-row">
+            <span className="kpi-val">{trust.scts.toFixed(2)} <small>/ 1.00</small></span>
+            <span className="kpi-gauge"><Gauge value={trust.scts} size={66} thick={7} showNum /></span>
+          </div>
+          <span className="kpi-delta up">{t("kSctsD")}</span>
+        </div>
+
+        {/* Action center */}
+        <div className="card scts-panel">
+          <div className="card-head">
+            <h2>{t("acT")}</h2>
+            <span className="hint">{t("acH")}</span>
+            <Link className="more" to="/findings">{t("allFind")}</Link>
+          </div>
+          {ACTIONS.map((a) => (
+            <div className="action" key={a.titleKey} style={{ borderLeft: `3px solid ${a.stripe}` }}>
+              <div className="a-body">
+                <b>{t(a.titleKey)}</b>
+                <span>{t(a.descKey)}</span>
+              </div>
+              <div className="a-eff">
+                <i>{t("effect")}</i>
+                <b>{t(a.effectKey)}</b>
+                <span>{t(a.effect2Key)}</span>
+              </div>
+              <Link className="btn" to={a.to}>{t("acBtn")}</Link>
+            </div>
+          ))}
+          <div className="trust-strip">
+            <div className="ts-gauge">
+              <Gauge value={trust.scts} size={126} thick={12} />
+              <div className="scts-final-num">
+                <b>{trust.scts.toFixed(2)}</b>
+                <span>SCTS · <span style={{ color: "var(--good)", fontWeight: 750 }}>{t("good")}</span></span>
+              </div>
+            </div>
+            <div className="ts-meters">
+              <div className="ts-row">
+                <span>{t("behavior")}</span>
+                <div className="trust-meter"><i style={{ width: `${trust.behavior * 100}%`, background: "var(--c-apt)" }} /></div>
+                <b>{trust.behavior.toFixed(2)}</b>
+              </div>
+              <div className="ts-row">
+                <span>{t("impactT")}</span>
+                <div className="trust-meter"><i style={{ width: `${trust.impact * 100}%`, background: "var(--accent)" }} /></div>
+                <b>{trust.impact.toFixed(2)}</b>
+              </div>
+              <p className="ts-foot">
+                <span className="mono">
+                  SCTS = {trust.behaviorWeight} × Behavior + {trust.impactWeight} × Impact
+                </span>
+                <Link className="more" to="/scts">{t("tsCalc")}</Link>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Severity distribution */}
+        <div className="card span-5">
+          <div className="card-head">
+            <h2>{t("sevDistT")}</h2>
+            <Link className="more" to="/findings">{t("allFind")}</Link>
+          </div>
+          <div style={{ display: "flex", alignItems: "center", gap: 20, flexWrap: "wrap" }}>
+            <div style={{ flex: "0 0 220px" }}>
+              <Donut
+                segments={[
+                  { name: t("sevC"), value: severity.critical, color: "var(--crit)" },
+                  { name: t("sevH"), value: severity.high, color: "var(--high)" },
+                  { name: t("sevM"), value: severity.medium, color: "var(--med)" },
+                  { name: t("sevL"), value: severity.low, color: "var(--low)" },
+                ]}
+                total={sevTotal}
+                size={210}
+                subLabel={lang === "ko" ? "미해결 진단" : "open findings"}
+              />
+            </div>
+            <div className="sev-summary" style={{ flex: 1, minWidth: 170 }}>
+              {([
+                ["sevC", severity.critical, "var(--crit)"],
+                ["sevH", severity.high, "var(--high)"],
+                ["sevM", severity.medium, "var(--med)"],
+                ["sevL", severity.low, "var(--low)"],
+              ] as [DictKey, number, string][]).map(([k, v, c]) => (
+                <div className="sev-line" key={k}>
+                  <i style={{ background: c }} />
+                  <span>{t(k)}</span>
+                  <span className="track"><i style={{ width: `${Math.round((v / sevTotal) * 100)}%`, background: c }} /></span>
+                  <b>{v}</b>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="sec-lab">{t("topAffT")}</div>
+          <div className="top-pkgs">
+            {topAffected.map((p) => (
+              <div className="top-pkg" key={p.name}>
+                <span className="mono">{p.name}</span>
+                <span className="track"><i style={{ width: `${Math.round((p.findings / maxAffected) * 100)}%` }} /></span>
+                <b>{p.findings}</b>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Findings over time */}
+        <div className="card span-7">
+          <div className="card-head">
+            <h2>{t("fotT")}</h2>
+            <span className="hint">{t("fotH")}</span>
+          </div>
+          <LineChart
+            label="Findings over time"
+            labels={trend.labels}
+            max={190}
+            series={[
+              { name: "Open", data: trend.openFindings, color: "var(--accent)", area: true },
+              { name: "Critical", data: trend.criticalFindings, color: "var(--crit)" },
+            ]}
+          />
+        </div>
+
+        {/* Ecosystem breakdown */}
+        <div className="card span-5">
+          <div className="card-head">
+            <h2>{t("ecoT")}</h2>
+            <span className="hint">{t("ecoH")}</span>
+          </div>
+          <div className="eco-bar" role="img" aria-label={`ROS ${ecosystems.ros}, apt ${ecosystems.apt}, pip ${ecosystems.pip}, unknown ${ecosystems.unknown}`}>
+            <i style={{ width: `${(ecosystems.ros / ecoTotal) * 100}%`, background: "var(--c-ros)" }} />
+            <i style={{ width: `${(ecosystems.apt / ecoTotal) * 100}%`, background: "var(--c-apt)" }} />
+            <i style={{ width: `${(ecosystems.pip / ecoTotal) * 100}%`, background: "var(--c-pip)" }} />
+            <i style={{ width: `${(ecosystems.unknown / ecoTotal) * 100}%`, background: "var(--c-unk)" }} />
+          </div>
+          <div className="legend">
+            <span><i style={{ background: "var(--c-ros)" }} />ROS · {ecosystems.ros}</span>
+            <span><i style={{ background: "var(--c-apt)" }} />apt · {ecosystems.apt}</span>
+            <span><i style={{ background: "var(--c-pip)" }} />pip · {ecosystems.pip}</span>
+            <span><i style={{ background: "var(--c-unk)" }} />{t("unknown")} · {ecosystems.unknown}</span>
+          </div>
+          <div className="sec-lab" style={{ marginTop: 18 }}>{t("rtT")}</div>
+          <div className="rt-strip">
+            <div className="rt-cell"><b>{runtimeSurface.executables}</b><span>{t("rtExe")}</span></div>
+            <div className="rt-cell"><b>{runtimeSurface.libraries}</b><span>{t("rtLib")}</span></div>
+            <div className="rt-cell"><b>{runtimeSurface.launchFiles}</b><span>{t("rtLaunch")}</span></div>
+            <div className="rt-cell"><b>{runtimeSurface.pluginLibs}</b><span>{t("rtPlugin")}</span></div>
+            <div className="rt-cell"><b>{runtimeSurface.msgInterfaces}</b><span>{t("rtMsg")}</span></div>
+          </div>
+        </div>
+
+        {/* Reachability */}
+        <div className="card span-12">
+          <div className="card-head">
+            <h2>{t("reachT")}</h2>
+            <span className="hint">
+              {t("reachH")} · <span className="mono">{reachability.interfaces.slice(0, 3).join(" · ")} …</span>
+            </span>
+            <Link className="more" to="/impact">{t("toImpact")}</Link>
+          </div>
+          <div className="reach-row">
+            <div className="reach-card">
+              <div className="reach-ic" style={{ background: "var(--crit-wash)", color: "var(--crit)" }}><IconArrowRight /></div>
+              <div><b>{reachability.reachable}</b><span>{t("reach1")}</span></div>
+              <span className="badge crit plain" style={{ marginLeft: "auto" }}>{t("reach1B")}</span>
+            </div>
+            <div className="reach-card">
+              <div className="reach-ic" style={{ background: "var(--low-wash)", color: "var(--good)" }}><IconCheck /></div>
+              <div><b>{reachability.verifiedNotReachable}</b><span>{t("reach2")}</span></div>
+              <span className="badge ok plain" style={{ marginLeft: "auto" }}>{t("reach2B")}</span>
+            </div>
+            <div className="reach-card">
+              <div className="reach-ic" style={{ background: "var(--med-wash)", color: "var(--med)" }}><IconInfo /></div>
+              <div><b>{reachability.evidenceMissing}</b><span>{t("reach3")}</span></div>
+              <span className="badge med plain" style={{ marginLeft: "auto" }}>{t("reach3B")}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}
