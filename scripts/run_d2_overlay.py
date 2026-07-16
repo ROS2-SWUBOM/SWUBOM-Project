@@ -37,6 +37,50 @@ DEFAULT_FIXTURES = ROOT / "experiments" / "d2" / "fixtures"
 DEFAULT_RUN_STAGE4 = ROOT / "scripts" / "run_stage4.py"
 AUDIT_DIR = ROOT / "output" / "_audit"
 
+# Stage 4 finding 중 악성 행위를 뜻하지 않고 검증 상태만 나타내는 항목.
+# finding 자체는 산출물에 보존하되 D2 축 1 confusion matrix에서는 제외한다.
+NON_SCORABLE_FINDING_IDS = frozenset({
+    "unverified_known_package",
+})
+
+
+def classify_findings(findings: list[dict]) -> tuple[
+    dict[str, set[str]],
+    dict[str, set[str]],
+    dict[str, set[str]],
+]:
+    """finding을 전체/채점 대상/상태 경고로 패키지별 분류한다."""
+    detected_all: dict[str, set[str]] = {}
+    detected_scored: dict[str, set[str]] = {}
+    detected_status: dict[str, set[str]] = {}
+
+    for finding in findings:
+        package_name = finding["package_name"]
+        finding_id = finding["finding_id"]
+        detected_all.setdefault(package_name, set()).add(finding_id)
+
+        target = (
+            detected_status
+            if finding_id in NON_SCORABLE_FINDING_IDS
+            else detected_scored
+        )
+        target.setdefault(package_name, set()).add(finding_id)
+
+    return detected_all, detected_scored, detected_status
+
+
+def calculate_package_confusion(
+    malicious_pkgs: set[str],
+    negative_pkgs: set[str],
+    detected_scored: dict[str, set[str]],
+) -> tuple[int, int, int, int]:
+    """채점 대상 finding만 사용해 패키지 단위 TP/FP/FN/TN을 계산한다."""
+    tp = sum(1 for name in malicious_pkgs if detected_scored.get(name))
+    fn = sum(1 for name in malicious_pkgs if not detected_scored.get(name))
+    fp = sum(1 for name in negative_pkgs if detected_scored.get(name))
+    tn = sum(1 for name in negative_pkgs if not detected_scored.get(name))
+    return tp, fp, fn, tn
+
 
 def build_fixture_pkg(name: str, fixtures_dir: Path, py_rel_files: list[str]) -> dict:
     abs_files = [str((fixtures_dir / rel).resolve()) for rel in py_rel_files]
@@ -103,6 +147,16 @@ def main() -> int:
 
     gt = json.loads(gt_path.read_text(encoding="utf-8"))
     fixtures = gt.get("fixtures", [])
+    for fixture in fixtures:
+        expected = set(fixture.get("expected_finding_ids", []))
+        invalid = expected & NON_SCORABLE_FINDING_IDS
+        if invalid:
+            print(
+                f"[ERROR] {fixture['name']}: 채점 제외 finding이 "
+                f"expected에 포함됨: {sorted(invalid)}"
+            )
+            return 1
+
     fixture_names = set()
     for f in fixtures:
         pkg = build_fixture_pkg(f["name"], fixtures_dir, f["python_files"])
@@ -123,19 +177,28 @@ def main() -> int:
 
     findings_data = run_stage4(Path(args.run_stage4), overlay_path, out_path)
 
-    detected: dict[str, set[str]] = {}
-    for fd in findings_data.get("findings", []):
-        detected.setdefault(fd["package_name"], set()).add(fd["finding_id"])
+    detected_all, detected_scored, detected_status = classify_findings(
+        findings_data.get("findings", [])
+    )
 
     # ── 1) nav2 정상 패키지 오탐 검사 ──
-    nav2_fp_pkgs = [n for n in nav2_names if detected.get(n)]
+    nav2_fp_pkgs = [n for n in nav2_names if detected_scored.get(n)]
+    nav2_status_pkgs = {
+        n: detected_status[n]
+        for n in nav2_names
+        if detected_status.get(n)
+    }
     print("\n[1] 실제 nav2 패키지 오탐 검사")
     if nav2_fp_pkgs:
-        print(f"    ✗ 오탐 발생: {len(nav2_fp_pkgs)}개 패키지")
+        print(f"    ✗ 악성 탐지 오탐: {len(nav2_fp_pkgs)}개 패키지")
         for n in sorted(nav2_fp_pkgs)[:10]:
-            print(f"        {n}: {sorted(detected[n])}")
+            print(f"        {n}: {sorted(detected_scored[n])}")
     else:
-        print(f"    ✓ nav2 {original_count}개 전부 finding 0 (오탐 없음)")
+        print(f"    ✓ nav2 악성 탐지 오탐: 0 / {original_count}")
+    print(
+        f"    ℹ baseline 미설정 상태 경고: "
+        f"{len(nav2_status_pkgs)} / {original_count}"
+    )
 
     # ── 2) fixture 탐지 채점 ──
     print("\n[2] fixture 탐지 채점")
@@ -146,7 +209,7 @@ def main() -> int:
     for f in fixtures:
         name = f["name"]
         expected = set(f.get("expected_finding_ids", []))
-        got = detected.get(name, set())
+        got = detected_scored.get(name, set())
         tp += len(expected & got)
         fp += len(got - expected)
         fn += len(expected - got)
@@ -170,10 +233,11 @@ def main() -> int:
     clean_pkgs = {f["name"] for f in fixtures if not f.get("expected_finding_ids")}
     negative_pkgs = set(nav2_names) | clean_pkgs  # 안 잡혀야 하는 샘플 전체
 
-    tp_pkg = sum(1 for n in malicious_pkgs if detected.get(n))
-    fn_pkg = sum(1 for n in malicious_pkgs if not detected.get(n))
-    fp_pkg = sum(1 for n in negative_pkgs if detected.get(n))
-    tn_pkg = sum(1 for n in negative_pkgs if not detected.get(n))
+    tp_pkg, fp_pkg, fn_pkg, tn_pkg = calculate_package_confusion(
+        malicious_pkgs,
+        negative_pkgs,
+        detected_scored,
+    )
     total_pkg = tp_pkg + fp_pkg + fn_pkg + tn_pkg
 
     def _ratio(num: float, den: float) -> float:
@@ -186,8 +250,9 @@ def main() -> int:
     n_clean = len(clean_pkgs)
 
     # finding-id 단위(유형 일치까지 본) 집계 — 기존 지표 유지
-    print(f"\n[종합] — finding-id 단위 (유형 일치)")
-    print(f"    nav2 오탐         : {len(nav2_fp_pkgs)} / {original_count}")
+    print("\n[종합] — finding-id 단위 (유형 일치)")
+    print(f"    nav2 악성 탐지 오탐: {len(nav2_fp_pkgs)} / {original_count}")
+    print(f"    nav2 상태 경고     : {len(nav2_status_pkgs)} / {original_count}")
     print(f"    fixture TP/FP/FN  : {tp} / {fp} / {fn}")
     print(f"    정상 fixture 오탐 : {clean_fp} / {n_clean}")
 
@@ -206,6 +271,12 @@ def main() -> int:
     metrics = {
         "experiment": "D2_synthetic_unknown_overlay",
         "sample_unit": "package",
+        "scoring_policy": {
+            "excluded_finding_ids": sorted(NON_SCORABLE_FINDING_IDS),
+            "exclusion_reason": (
+                "Verification-status findings do not assert malicious behavior."
+            ),
+        },
         "counts": {
             "nav2_packages": original_count,
             "fixtures_total": len(fixtures),
@@ -225,11 +296,24 @@ def main() -> int:
             "recall": f"{tp_pkg}/{tp_pkg + fn_pkg}",
             "fpr": f"{fp_pkg}/{fp_pkg + tn_pkg}",
         },
+        "status_findings": {
+            "packages_total": len(detected_status),
+            "nav2_packages": len(nav2_status_pkgs),
+            "findings_total": sum(len(ids) for ids in detected_status.values()),
+            "by_package": {
+                name: sorted(ids)
+                for name, ids in sorted(detected_status.items())
+            },
+        },
         "per_fixture": [
             {
                 "name": f["name"],
                 "expected": sorted(f.get("expected_finding_ids", [])),
-                "detected": sorted(detected.get(f["name"], set())),
+                "detected": sorted(detected_scored.get(f["name"], set())),
+                "detected_all": sorted(detected_all.get(f["name"], set())),
+                "excluded_status": sorted(
+                    detected_status.get(f["name"], set())
+                ),
                 "class": "malicious" if f.get("expected_finding_ids") else "clean",
             }
             for f in fixtures
@@ -250,12 +334,13 @@ def main() -> int:
     print("=" * 92)
 
     fixtures_pass = all(
-        detected.get(f["name"], set()) == set(f.get("expected_finding_ids", []))
+        detected_scored.get(f["name"], set())
+        == set(f.get("expected_finding_ids", []))
         for f in fixtures
     )
     overall = (not nav2_fp_pkgs) and fixtures_pass
     if overall:
-        print("결과: PASS — nav2 오탐 0, fixture 전부 정답 일치")
+        print("결과: PASS — nav2 악성 탐지 오탐 0, fixture 전부 정답 일치")
         rc = 0
     else:
         print("결과: FAIL — 위 [1]/[2] 의 오탐/미탐 확인")
