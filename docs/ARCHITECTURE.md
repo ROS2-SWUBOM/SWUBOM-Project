@@ -30,11 +30,13 @@ ROS2 로봇 워크스페이스를 입력받아 **① 이종 의존성(ROS/apt/pi
              │
              ▼
 ┌─────────────────────────────────────────────────────────────────┐
-│ Stage 2 : resolver/                                            │
-│   Algorithm 1: 의존성을 ROS/apt/pip/unknown으로 분류             │
-│   purl 생성 (pkg:deb/…, pkg:pypi/…)                             │
-│   unknown 패키지는 LLM(Qwen via Ollama)로 재분류                 │
-│   ※ 현재 collector_service 안에서 함께 실행됨                    │
+│ Stage 2 : collectors/ + resolver/                              │
+│   CollectorService 안에서 Algorithm 1이 오케스트레이션됨:        │
+│     rosdep 해석 → ecosystem 분류 → purl 생성                     │
+│     unknown 패키지는 LLM(Qwen via Ollama)로 재분류               │
+│   실제 파일: collectors/collector_service.py 가 흐름을 잡고     │
+│              resolver/purl.py, resolver/unknown_classifier.py    │
+│              가 각 단계를 담당                                    │
 │   출력: stage2_metadata.json 갱신 (in-place)                     │
 └─────────────────────────────────────────────────────────────────┘
              │
@@ -101,7 +103,7 @@ ROS2 로봇 워크스페이스를 입력받아 **① 이종 의존성(ROS/apt/pi
 
 ```bash
 python3 scripts/fetch_rosdep.py            # 최초 1회
-python3 scripts/run_stage1.py              # Stage 1 + 2 (collector_service가 함께 처리)
+python3 scripts/run_stage1.py              # Stage 1 + 2 (CollectorService가 함께 처리)
 python3 scripts/fix_stage2_plugin_contamination.py   # 데이터 품질 교정
 python3 scripts/run_stage3.py              # SBOM + CVE 보강
 python3 scripts/run_stage3_5.py            # (선택) LLM 결과 병합
@@ -146,8 +148,8 @@ python3 scripts/generate_pdf_report.py     # 최종 리포트
 
 | 서브패키지 | 스테이지 | 역할 |
 |---|---|---|
-| `collectors/` | Stage 1 | 이종 메타데이터 수집 (package.xml, install/, rosdep, runtime surface, file hash) |
-| `resolver/` | Stage 2 | Algorithm 1 (의존성 분류), purl 생성, 미상 패키지 LLM 분류 |
+| `collectors/` | Stage 1 + Stage 2 | 이종 메타데이터 수집(package.xml, install/, rosdep, runtime surface, file hash) 및 Stage 2 오케스트레이션 |
+| `resolver/` | Stage 2 | purl 생성, 미상 패키지 LLM 분류 (Algorithm 1의 세부 단계) |
 | `sbom/` | Stage 3 | CycloneDX SBOM 생성 + CVE 보강 |
 | `analyzer/` | Stage 3.5 / 4 / 4.5 | evidence 추출, 룰 엔진, SCTS 6차원 집계 |
 | `vulns/` | Stage 4 (CVE 트랙) | OSV 클라이언트 + CVE 매처 |
@@ -155,10 +157,10 @@ python3 scripts/generate_pdf_report.py     # 최종 리포트
 | `report/` | Report | Security Analysis Report, PDF, 최종 SCTS |
 | `models/` | 공통 | 스테이지 간 데이터 계약 (Package, FindingReport, ImpactPath 등) |
 | `llm/` | 공통 | Qwen 클라이언트 (Ollama / API 두 모드) |
-| `parsers/` | 공통 | 스캐너 결과 파서 (Syft/Trivy) — 현재 빈 폴더 |
-| `services/` | 공통 | 파이프라인 오케스트레이션 — 현재 스텁 |
+| `parsers/` | 공통 | 스캐너 결과 파서 (Syft/Trivy) — 현재 빈 폴더 (자리표) |
+| `services/` | 공통 | 파이프라인 오케스트레이션 — 현재 자리표 |
 | `utils/` | 공통 | 설정 파일 로더 |
-| `schemas/` | 공통 | JSON 스키마 — 현재 빈 파일 |
+| `schemas/` | 공통 | JSON 스키마 — 현재 빈 파일 (자리표) |
 
 ### 기타 최상위 폴더
 
@@ -167,6 +169,7 @@ python3 scripts/generate_pdf_report.py     # 최종 리포트
 | `scripts/` | Stage별 실행 CLI 15개 | 활발히 개발 중 |
 | `config/` | 파이프라인/룰/인터페이스 YAML | 완성 |
 | `data/` | rosdep DB, ground truth, rosdistro | 완성 (다수는 fetch_rosdep로 재생성) |
+| `docs/` | 프로젝트 분석 문서 (이 파일 포함) | 진행 중 |
 | `tests/` | pytest 스위트 | unit 13개, evaluation 4개, integration/api는 빈 폴더 |
 | `experiments/` | 논문/평가용 실험 코드 | 활발 (Stage 5 관련이 대부분) |
 | `api/` | FastAPI 백엔드 | **스캐폴딩만** — `.gitkeep`뿐 |
@@ -180,18 +183,15 @@ python3 scripts/generate_pdf_report.py     # 최종 리포트
 
 ---
 
-## 5. 팀원별 담당 영역
+## 5. 파일별 담당자
 
-코드 docstring에서 자주 언급되는 이름을 근거로 재구성. 참고용이며 실제 협업 구조와 다를 수 있음.
+각 파일의 담당자는 해당 파일의 **docstring 헤더**에 명시되어 있다. 예를 들어:
 
-| 이름 | 코드에서 언급되는 담당 |
-|---|---|
-| **재희** | 기본 SBOMGenerator (Stage 3), security_enricher, VDGraph (Stage 5), qwen_client |
-| **은아** | CVE Enricher (Stage 3 뒤), models/impact 스키마, impact/input_contract (Stage 5 입력 계약), vulns/ 전반 |
-| **민서** | Algorithm 1 (Stage 2 골격), analyzer/behavior_findings, report/scts_calculator, security_report_generator |
-| **세연** | static_ros_interface_extractor, cpp_ros_interface_extractor, runtime_graph_collector, runtime_surface_collector |
+- `ros2_sbom/models/finding.py`의 docstring에는 "A(민서)·C(세연)가 이 파일의 EvidenceItem, FindingReport를 import해서 사용한다"라고 명시
+- `ros2_sbom/models/security_status.py`에는 "재희(security_enricher.py)가 채움" 명시
+- `ros2_sbom/impact/input_contract.py`에는 "Stage 5 입력 계약 검증 (은아 담당)" 명시
 
-`ros2_sbom/models/finding.py`처럼 여러 사람이 함께 쓰는 파일에는 "채우는 주체" 코멘트로 담당이 명시되어 있다.
+여러 사람이 함께 쓰는 데이터 모델(`models/`)에는 "채우는 주체" 코멘트로 각 필드의 담당이 표시되어 있다. 협업 구조가 시간에 따라 바뀔 수 있으므로, 최신 담당 정보는 각 파일의 docstring을 참조.
 
 ---
 
@@ -208,7 +208,7 @@ python3 scripts/generate_pdf_report.py     # 최종 리포트
 | `sbom.py` | `CycloneDXBOM`, `CycloneDXComponent`, `CycloneDXVulnerability` 등 | SBOMGenerator → CVEEnricher → JSON 출력 |
 | `finding.py` | `EvidenceItem`, `FindingReport`, `FindingCollection` | static_evidence_extractor → behavior/integrity generator → Stage 5 |
 | `impact.py` | `ImpactStatus`, `RiskBand`, `PathEdge`, `ImpactPath`, `ImpactFactor`, `ImpactResult`, `CoverageReport`, `GraphSummary` | VDGraph + analyze_static_impact → SCTSCalculator, SecurityReport |
-| `project.py` | `ProjectContext` | 현재 거의 사용 안 됨 (스텁) |
+| `project.py` | `ProjectContext` | 현재 거의 사용 안 됨 (자리표) |
 
 ---
 
@@ -255,11 +255,13 @@ Dockerfile에서 정리:
 
 ## 10. 지금 알아둘 만한 특이사항
 
-- **Stage 1과 Stage 2가 물리적으로 분리되어 있지 않다.** `CollectorService.collect_all_metadata()`가 rosdep 해석과 purl enrich를 함께 하고, 결과를 stage1과 stage2 두 파일로 동일하게 저장한다. `run_stage2.py`는 존재하지 않고, 대신 `fix_stage2_plugin_contamination.py`로 데이터 품질 교정만 한다.
+- **Stage 2가 `resolver/` 단독이 아니라 `collectors/` + `resolver/` 걸침.** `CollectorService.collect_all_metadata()`가 rosdep 해석 직후 이어서 `resolver/purl.py`의 `enrich_stage2_purls`와 `resolver/unknown_classifier.py`의 LLM 분류를 함께 호출한다. Algorithm 1은 하나의 파일이 아니라 이 오케스트레이션 흐름 자체다. `resolver/algorithm1.py`는 스텁으로 남아 있음(자리표).
+- **Stage 1과 Stage 2의 파일 산출물이 사실상 같다.** `stage1_metadata.json`과 `stage2_metadata.json`은 동일 내용이 두 파일로 저장된다(편의상 복사). `run_stage2.py`는 존재하지 않고, 대신 `fix_stage2_plugin_contamination.py`로 데이터 품질 교정만 한다.
 - **CVE는 두 곳에서 처리된다.** Stage 3의 `CVEEnricher`는 SBOM 컴포넌트에 vulnerability를 얹고, Stage 4의 `vulns/matcher.py`는 pip 패키지에 대해 별도 CVE 매칭 트랙을 돌린다.
 - **정적 인터페이스 추출이 두 언어로 나뉜다.** `static_ros_interface_extractor.py`는 Python AST, `cpp_ros_interface_extractor.py`는 C++ 정규식. C++ 파일이 큼 (519 LOC) — 실제 Nav2가 대부분 C++이라 정확도가 파이프라인 신뢰성에 크게 기여.
 - **Stage 5 입력 계약 검증이 명시적이다.** `input_contract.validate_all`이 fail-fast로 stage2/stage4/critical_config/runtime_graph 4종을 모두 검증한다. `SHA256`도 리포트에 기록.
 - **API/Frontend/Viz는 실체 없음.** `feature/dashboard` 브랜치에서 개발 중일 것으로 보인다.
+- **자리표(placeholder) 파일들이 있다.** `analyzer/baseline.py`, `analyzer/completeness.py`, `impact/dynamic.py`, `services/pipeline.py`, `resolver/algorithm1.py`, `collectors/baseline_collector.py`는 README의 Stage 매핑과 코드 구조 대응을 유지하기 위한 자리표. 파이썬 실행 시 호출되지 않는다. 상세 목록은 `CODE_INVENTORY.md` 참조.
 
 ---
 
@@ -267,10 +269,14 @@ Dockerfile에서 정리:
 
 자세한 목록은 `CLEANUP_TASKS.md` 참조.
 
-1. `.envrc.backup*` 4종 삭제 (동일 내용 중복)
-2. 루트의 `test_classifier.py` → `tests/unit/`으로 이동 또는 삭제
-3. `syft_result.json`, `trivy_result.json` — `git rm --cached`
-4. `impact/input_contract.py`의 `load_json`/`load_yaml` 중복 정의 제거
-5. 스텁 파일들의 상태 명시 (또는 삭제): `analyzer/baseline.py`, `analyzer/completeness.py`, `impact/dynamic.py`, `services/pipeline.py`, `collectors/baseline_collector.py`, `resolver/algorithm1.py`, `analyzer/scts.py`의 `calculate_scts()`
-6. `parsers/` 폴더 실체 확인 (빈 상태로 보임)
-7. `schemas/ros2_sbom_schema.json` 빈 파일 처리
+**완료된 P0** (2026-07-19):
+1. ✅ `.envrc.backup*` 4종 삭제
+2. ✅ `syft_result.json`, `trivy_result.json` untrack
+3. ✅ 루트의 `test_classifier.py` 삭제
+4. ✅ `impact/input_contract.py`의 중복 함수 정의 제거
+
+**남은 항목:**
+5. 자리표 파일들에 "placeholder" 표시 주석 추가 (주석 정리 라운드에 함께)
+6. 파일별 주석 정리 (큰 파일부터: `vd_graph.py`, `cpp_ros_interface_extractor.py`)
+7. 스크립트 스타일 통일 (shebang, argparse, 로깅)
+8. Type hint 일관성 (mypy 도입 검토)

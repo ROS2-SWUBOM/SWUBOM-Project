@@ -5,8 +5,10 @@
 **상태 라벨:**
 - ✅ **완성** — 실제 파이프라인에서 동작하고 테스트가 붙어 있거나 실사용 중
 - 🟡 **부분구현** — 동작하지만 TODO 있거나 일부 케이스 미커버
-- ⚫ **스텁** — 함수/클래스 껍데기만 있고 실제 로직 없음
+- ⚫ **자리표(placeholder)** — 함수/클래스 껍데기만 있음. README의 Stage 매핑이나 향후 확장을 위해 유지되는 자리표. 파이썬 실행 시 호출되지 않음.
 - 🗑 **정리 대상** — 삭제/이동/중복 제거 필요 (`CLEANUP_TASKS.md` 참조)
+
+> **자리표(placeholder)에 대해:** 이전 버전 문서에서는 "스텁"이라고 표기했으나, 이 파일들 대부분은 실수로 남긴 미완성 코드가 아니라 README의 Stage 매핑과 코드 구조 대응을 유지하기 위한 의도적 자리표다. 삭제하지 않고 유지하며, 주석 정리 라운드에 상단에 "placeholder" 표시를 추가할 예정.
 
 ---
 
@@ -22,36 +24,36 @@
 | `requirements.txt` | — | ✅ | pip 의존성 |
 | `.gitignore` | 20 | ✅ | output/, venv, 스캔 결과 등 |
 | `.envrc` | 4 | ✅ | direnv: venv + ROS 소스 |
-| `.envrc.backup` | 4 | 🗑 | `.envrc`와 동일 |
-| `.envrc.backupp` | 4 | 🗑 | `.envrc`와 동일 (오타 파일명) |
-| `.envrc_back` | 0 | 🗑 | **빈 파일** |
-| `.envrc_backupp` | 4 | 🗑 | `.envrc`와 동일 (오타 파일명) |
-| `test_classifier.py` | 22 | 🗑 | 루트에 있는 임시 테스트 — `tests/unit/`으로 이동 or 삭제 |
-| `syft_result.json` | — | 🗑 | `.gitignore`에 있으나 커밋됨 (`git rm --cached`) |
-| `trivy_result.json` | — | 🗑 | `.gitignore`에 있으나 커밋됨 (`git rm --cached`) |
+| ~~`.envrc.backup`~~ | — | ✅ | **P0-1에서 삭제 완료** |
+| ~~`.envrc.backupp`~~ | — | ✅ | **P0-1에서 삭제 완료** |
+| ~~`.envrc_back`~~ | — | ✅ | **P0-1에서 삭제 완료** |
+| ~~`.envrc_backupp`~~ | — | ✅ | **P0-1에서 삭제 완료** |
+| ~~`test_classifier.py`~~ | — | ✅ | **P0-3에서 삭제 완료** |
+| ~~`syft_result.json`~~ | — | ✅ | **P0-2에서 untrack 완료** (로컬 파일은 유지) |
+| ~~`trivy_result.json`~~ | — | ✅ | **P0-2에서 untrack 완료** (로컬 파일은 유지) |
 
 ---
 
 ## `ros2_sbom/` — 코어 도메인 (8,335 LOC)
 
-### `collectors/` — Stage 1: 메타데이터 수집
+### `collectors/` — Stage 1 + Stage 2: 메타데이터 수집 및 오케스트레이션
 
 | 파일 | 라인 | 상태 | 요약 |
 |---|---:|:---:|---|
 | `__init__.py` | 1 | ✅ | docstring만 |
-| `collector_service.py` | 271 | ✅ | **Stage 1의 오케스트레이터.** package/install/rosdep 수집 → merge → security enrich → purl enrich. Stage 2 purl 처리도 여기서. |
+| `collector_service.py` | 271 | ✅ | **Stage 1의 오케스트레이터.** package/install/rosdep 수집 → merge → security enrich → purl enrich. Stage 2의 Algorithm 1 오케스트레이션도 여기서. |
 | `package_parser.py` | 192 | ✅ | `package.xml` 파서 (catkin_pkg 사용). buildtool/build/exec/test 분리. |
 | `install_collector.py` | 169 | ✅ | `install/` 디렉토리 스캔. colcon 산출물, executables, libraries, msg 정의 판별. |
 | `rosdep_parser.py` | 326 | ✅ | rosdep key → apt/pip/ros 해석. `base.yaml`/`python.yaml` 파싱 + rosdistro Humble 조회. |
 | `runtime_surface_collector.py` | 288 | ✅ | 패키지의 실행 표면(executables, libraries, launch, plugin XML, python, msg) 수집. |
 | `hash_collector.py` | 198 | ✅ | 파일 SHA256 계산 + baseline 비교. `FileHashEntry` 생성. |
-| `baseline_collector.py` | 15 | ⚫ | **스텁.** `load_apt_baseline`이 항상 `None`. TODO 주석 있음. |
+| `baseline_collector.py` | 15 | ⚫ | 자리표. `load_apt_baseline`이 항상 `None`. 실제 baseline 비교는 `hash_collector`에서 처리. |
 | `static_ros_interface_extractor.py` | 179 | ✅ | Python AST 기반 pub/sub/service/action 추출. Stage 5 도달성 근거. |
 | `cpp_ros_interface_extractor.py` | 519 | ✅ | **C++ 정규식 기반 인터페이스 추출.** 파일 최대 크기. Nav2가 C++이라 중요. |
 | `runtime_graph_collector.py` | 174 | ✅ | 실행 중 ROS graph에서 `ros2 node info` 파싱 → runtime_graph.json |
 | `package_url.py` | 170 | ✅ | purl 유틸의 얇은 래퍼. `resolver/purl.py`로 위임. |
 
-### `resolver/` — Stage 2: 분류 + purl
+### `resolver/` — Stage 2: 분류 + purl (Algorithm 1의 세부 단계)
 
 | 파일 | 라인 | 상태 | 요약 |
 |---|---:|:---:|---|
@@ -60,8 +62,8 @@
 | `unknown_classifier.py` | 106 | ✅ | Unknown 패키지 요약 생성 + LLM(Qwen) 분류 호출. |
 | `security_enricher.py` | 100 | ✅ | `SecurityStatus` 생성 (provenance/integrity/runtime_surface/behavior_evidence 판단). |
 | `graph_builder.py` | 60 | ✅ | 의존성 그래프 엣지 생성 (Stage 5의 VDGraph와 별개). |
-| `classifier.py` | ~60 | 🟡 | `PackageClassifier` 클래스. 실사용은 `test_classifier.py`뿐 — 정말 필요한지 확인 필요. |
-| `algorithm1.py` | 4 | ⚫ | **스텁.** 함수 하나가 `{"status": "scaffolded"}`만 반환. 실제 로직은 `collector_service`에 분산되어 있음. |
+| `classifier.py` | ~60 | 🟡 | `PackageClassifier` 클래스. 현재 파이프라인에서 미사용. P1에서 처리 예정. |
+| `algorithm1.py` | 4 | ⚫ | 자리표. 실제 Algorithm 1 로직은 `collectors/collector_service.py`의 흐름 전체가 담당. 이 파일은 README-코드 매핑 유지용. |
 | `purl_factory.py` | 3 | 🟡 | `purl.py`의 심볼 re-export만. 사실상 alias 파일. |
 
 ### `sbom/` — Stage 3: CycloneDX 생성
@@ -69,8 +71,8 @@
 | 파일 | 라인 | 상태 | 요약 |
 |---|---:|:---:|---|
 | `__init__.py` | 1 | ✅ | docstring만 |
-| `sbom_generator.py` | ~90 | ✅ | Stage 2 metadata → CycloneDXBOM (재희 담당) |
-| `cve_enricher.py` | 170 | ✅ | 각 component의 purl로 OSV 조회 → vulnerabilities 필드 채움 (은아 담당) |
+| `sbom_generator.py` | ~90 | ✅ | Stage 2 metadata → CycloneDXBOM |
+| `cve_enricher.py` | 170 | ✅ | 각 component의 purl로 OSV 조회 → vulnerabilities 필드 채움 |
 | `supply_chain_mapper.py` | ~100 | ✅ | Stage 2 supply-chain 메타 → CycloneDX properties |
 | `ros2_property_mapper.py` | ~90 | ✅ | ROS2 runtime surface 메타 → CycloneDX properties |
 
@@ -83,9 +85,9 @@
 | `context_rule_engine.py` | 251 | ✅ | `finding_rules.yaml` 룰 평가 → `FindingReport[]`. Stage 4의 핵심 엔진. |
 | `behavior_findings.py` | ~40 | ✅ | `ContextRuleEngine`을 감싼 얇은 wrapper. Stage 4 진입점. |
 | `integrity_findings.py` | ~50 | ✅ | 무결성(hash mismatch 등) finding 생성. |
-| `scts.py` | 127 | 🟡 | `SCTSAggregator`가 6차원 가중 평균으로 SCTS 산출. 최상단 `calculate_scts()` 함수 1개는 스텁 (실제 안 쓰임 — 삭제 대상). |
-| `baseline.py` | 5 | ⚫ | **스텁.** `compare_baselines()`가 상수 dict만 반환. |
-| `completeness.py` | 5 | ⚫ | **스텁.** 위와 동일. |
+| `scts.py` | 127 | 🟡 | `SCTSAggregator`가 6차원 가중 평균으로 SCTS 산출. 최상단 `calculate_scts()` 함수 1개는 자리표(미사용, 삭제 후보). |
+| `baseline.py` | 5 | ⚫ | 자리표. Syft/Trivy 대비 baseline 비교 로직 예정지 (미구현). |
+| `completeness.py` | 5 | ⚫ | 자리표. SBOM completeness 지표 예정지 (미구현). |
 
 ### `vulns/` — Stage 4 CVE 트랙
 
@@ -102,16 +104,16 @@
 |---|---:|:---:|---|
 | `__init__.py` | 3 | ✅ | `VDGraph`, `analyze_static_impact` re-export |
 | `vd_graph.py` | 806 | ✅ | **파일 최대 크기.** Vehicle Dependency Graph 구축, Dijkstra 유사 경로 탐색, critical interface 매칭. |
-| `input_contract.py` | 300 | 🟡 | 입력 3종 계약 검증 (fail-fast). **`load_json`, `load_yaml`이 각각 2번 정의됨** (279/287, 283/291) — 중복 제거 필요. |
+| `input_contract.py` | 292 | ✅ | 입력 3종 계약 검증 (fail-fast). **P0-4에서 중복 함수 정의 제거 완료** (300 → 292 LOC). |
 | `static.py` | 194 | ✅ | `analyze_static_impact` — VDGraph를 이용한 Top-K 경로 분석. |
-| `dynamic.py` | 5 | ⚫ | **스텁.** `analyze_dynamic_impact()`가 상수 dict만 반환. |
+| `dynamic.py` | 5 | ⚫ | 자리표. Stage 5 `--mode dynamic` 확장 여지 (현재는 `static.py`가 runtime_graph 파라미터로 hybrid 처리). |
 
 ### `report/` — 최종 리포트
 
 | 파일 | 라인 | 상태 | 요약 |
 |---|---:|:---:|---|
 | `__init__.py` | 0 | 🟡 | 빈 파일. docstring 추가 권장. |
-| `scts_calculator.py` | 223 | ✅ | Stage 4 behavior_trust × Stage 5 impact_trust → 최종 SCTS. 가중치 튜닝 대상 (`experiments/scripts/sensitivity_check.py`에서 사용). |
+| `scts_calculator.py` | 223 | ✅ | Stage 4 behavior_trust × Stage 5 impact_trust → 최종 SCTS. 가중치 튜닝 대상. |
 | `security_report_generator.py` | 457 | ✅ | Security Analysis Report 생성 (Executive summary, findings, critical reach, SCTS, 권고). |
 
 ### `models/` — 데이터 계약
@@ -134,10 +136,10 @@
 |---|---:|:---:|---|
 | `__init__.py` | 3 | ✅ | 버전 정보 |
 | `llm/qwen_client.py` | 117 | ✅ | Ollama/API 두 모드 지원. `USE_OLLAMA=true`로 로컬. |
-| `parsers/` | — | ⚫ | **빈 폴더** — Syft/Trivy 결과 파서 예정지. 현재 미구현. |
-| `services/pipeline.py` | 6 | ⚫ | **스텁.** `get_pipeline_status()`가 상수만 반환. |
+| `parsers/` | — | ⚫ | 자리표. Syft/Trivy 결과 파서 예정지 (빈 폴더). |
+| `services/pipeline.py` | 6 | ⚫ | 자리표. `get_pipeline_status()`가 상수만 반환. 실제 오케스트레이션은 `scripts/run_stage*.py`가 분산 처리. |
 | `services/__init__.py` | 1 | ✅ | docstring만 |
-| `schemas/ros2_sbom_schema.json` | 0 | ⚫ | **빈 파일.** |
+| `schemas/ros2_sbom_schema.json` | 0 | ⚫ | 자리표. 빈 파일. JSON 스키마 확장 여지. |
 | `utils/config.py` | ~20 | ✅ | `load_pipeline_config` YAML 로더. |
 | `utils/__init__.py` | 1 | ✅ | docstring만 |
 
@@ -171,8 +173,8 @@
 |---|---:|:---:|---|
 | `tests/unit/` | 13 | ✅ | 대부분의 코어 모듈 커버 |
 | `tests/evaluation/` | 4 | ✅ | Stage 5 시나리오 러너 + 양성/음성 평가 |
-| `tests/integration/` | 0 | ⚫ | **빈 폴더** |
-| `tests/api/` | 0 | ⚫ | **빈 폴더** |
+| `tests/integration/` | 0 | ⚫ | 빈 폴더 (자리표) |
+| `tests/api/` | 0 | ⚫ | 빈 폴더 (자리표) |
 | `tests/conftest.py` | — | ✅ | pytest fixture 공용 |
 
 ### `tests/unit/` 개별
@@ -232,7 +234,7 @@
 
 | 폴더 | 상태 | 비고 |
 |---|:---:|---|
-| `api/app.py` | ⚫ | 스텁 (`{"app": "api scaffold"}` 반환) |
+| `api/app.py` | ⚫ | 자리표 (`{"app": "api scaffold"}` 반환) |
 | `api/routers/` | ⚫ | 빈 폴더 (`.gitkeep`만) |
 | `api/schemas/` | ⚫ | 빈 폴더 (`.gitkeep`만) |
 | `api/dependencies/` | ⚫ | 빈 폴더 (`.gitkeep`만) |
@@ -247,10 +249,13 @@
 
 ---
 
-## 정리 대상 요약
+## 정리 진행 현황
 
-`CLEANUP_TASKS.md`에서 상세히 다룸. 여기선 개수만:
+`CLEANUP_TASKS.md`에서 상세히 다룸.
 
-- 🗑 **정리 대상 (즉시)**: 8건 (백업 4 + envrc 백업들 + 루트 test + 커밋된 스캔 결과 2)
-- ⚫ **스텁 (검토 후 삭제 또는 구현)**: 11건
-- 🟡 **부분구현/불명확 (리팩토링)**: 6건
+**완료:**
+- 🗑 P0 정리 (7개 파일 삭제 + 8줄 중복 코드 제거) — 2026-07-19
+
+**남음:**
+- ⚫ 자리표 파일들에 "placeholder" 마킹 주석 추가 (주석 정리 라운드에 함께)
+- 🟡 부분구현/불명확 항목 리팩토링 (`classifier.py`, `purl_factory.py`, `report/__init__.py` 등)

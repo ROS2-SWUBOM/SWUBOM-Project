@@ -23,11 +23,13 @@ SWUBOM-Project/
 │   ├── resolver/                 # Stage 2: Algorithm 1, purl generation
 │   ├── parsers/                  # Scan/manifests result parsers
 │   ├── sbom/                     # Stage 3: CycloneDX generation
-│   ├── analyzer/                 # Stage 3.5: SCTS and baseline comparison
-│   ├── vulns/                    # Stage 4: CVE mapping
+│   ├── analyzer/                 # Stage 3.5 / 4 / 4.5: rules, SCTS
+│   ├── vulns/                    # Stage 4 (CVE track): OSV-based matching
 │   ├── impact/                   # Stage 5: static/dynamic NTR analysis
+│   ├── report/                   # Report: SCTS calculator, PDF report
 │   ├── services/                 # Pipeline orchestration
 │   ├── models/                   # Shared data models
+│   ├── llm/                      # LLM client (Qwen via Ollama/API)
 │   └── utils/                    # Config/path helpers
 ├── api/                          # FastAPI backend
 │   ├── routers/
@@ -46,6 +48,7 @@ SWUBOM-Project/
 ├── config/                       # Pipeline config
 ├── data/                         # Ground truth
 ├── tests/                        # unit / integration / api
+├── docs/                         # Architecture & cleanup notes
 ├── output/                       # Experiment outputs (.gitignore)
 ├── Dockerfile
 ├── entrypoint.sh
@@ -55,24 +58,19 @@ SWUBOM-Project/
 
 Stage mapping:
 
-| Stage | Directory |
-|---|---|
-| Stage 1 | `ros2_sbom/collectors` |
-| Stage 2 | `ros2_sbom/resolver` |
-| Stage 3 | `ros2_sbom/sbom` |
-| Stage 3.5 | `ros2_sbom/analyzer` |
-| Stage 4 | `ros2_sbom/vulns` |
-| Stage 5 | `ros2_sbom/impact` |
-
 | Stage | Directory | Core Contribution |
 |---|---|---|
 | Stage 1 | `collectors/` | Heterogeneous metadata collection |
-| Stage 2 | `resolver/` | Algorithm 1, purl |
-| Stage 3 | `sbom/` | CycloneDX generation |
-| Stage 3.5 | `analyzer/` | SCTS |
-| Stage 4 | `vulns/` | CVE mapping |
-| Stage 5 | `impact/` | NTR |
-| Common | `parsers/`, `services/`, `models/`, `utils/` | Support modules |
+| Stage 2 | `collectors/` + `resolver/` | Algorithm 1, purl (orchestrated by `CollectorService`) |
+| Stage 3 | `sbom/` | CycloneDX generation + CVE enrichment |
+| Stage 3.5 | (LLM merge script) | Merge Colab LLM classification into Stage 2 |
+| Stage 4 | `analyzer/` + `vulns/` | Rule-based findings + OSV CVE matching |
+| Stage 4.5 | `analyzer/scts.py` | SCTS six-dimension aggregation |
+| Stage 5 | `impact/` | NTR (Node-to-Reach) impact analysis |
+| Report | `report/` | Final SCTS + Security Analysis Report |
+| Common | `models/`, `llm/`, `services/`, `utils/`, `parsers/` | Support modules |
+
+> **Stage 2 배치 참고:** README 초기에는 Stage 2를 `resolver/`로만 표시했으나, 실제로 Algorithm 1(의존성 분류) + purl enrich는 `collectors/collector_service.py`에서 rosdep 해석 직후 함께 처리된다. `resolver/purl.py`, `resolver/unknown_classifier.py` 등이 여기서 호출되는 구조.
 
 ## Environment
 
@@ -95,7 +93,7 @@ Tools used in the project:
 ### Dev Container
 
 ```bash
-git clone https://github.com/banda59/SWUBOM-Project.git
+git clone git@github.com:ROS2-SWUBOM/SWUBOM-Project.git
 cd SWUBOM-Project
 ```
 
@@ -118,3 +116,11 @@ ROS2 Humble, Grype, Syft, Trivy는 로컬 환경에 별도 설치가 필요하�
 ```bash
 pytest -q
 ```
+
+## Documentation
+
+프로젝트 구조와 정리 계획은 `docs/` 폴더 참조:
+
+- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — 파이프라인 흐름, 모듈 지도, 데이터 모델
+- [`docs/CODE_INVENTORY.md`](docs/CODE_INVENTORY.md) — 파일별 상태 라벨
+- [`docs/CLEANUP_TASKS.md`](docs/CLEANUP_TASKS.md) — 우선순위별 정리 작업 목록
