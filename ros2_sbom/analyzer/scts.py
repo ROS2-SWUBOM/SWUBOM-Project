@@ -1,3 +1,18 @@
+"""SCTS (Supply Chain Trust Score) aggregation for Stage 4.5.
+
+Weighted average across six dimensions (provenance, integrity,
+runtime surface, behavior evidence, dependency completeness,
+impact exposure) into a single per-package score.
+
+Stage: 4.5
+Depends on:
+    - Stage 2 metadata (security_status fields)
+    - Stage 5 impact map (optional, for impact_exposure)
+Called by:
+    - scripts/run_stage4_5.py
+    - ros2_sbom.report.scts_calculator
+"""
+
 from __future__ import annotations
 from dataclasses import dataclass, field
 
@@ -31,6 +46,11 @@ class SCTSReport:
 
 
 def calculate_scts() -> dict[str, str]:
+    """[Placeholder] Return a scaffolding status marker for the SCTS module.
+
+    Kept as a structural marker so ``test_pipeline_structure`` can verify
+    the module is exposed. Real SCTS logic lives in ``SCTSAggregator``.
+    """
     return {"stage": "3.5", "status": "available"}
 
 
