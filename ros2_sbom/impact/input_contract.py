@@ -284,14 +284,6 @@ def load_yaml(path: str | Path) -> dict:
     import yaml
     return yaml.safe_load(Path(path).read_text(encoding="utf-8")) or {}
 
-def load_json(path: str | Path) -> dict:
-    return json.loads(Path(path).read_text(encoding="utf-8"))
-
-
-def load_yaml(path: str | Path) -> dict:
-    import yaml
-    return yaml.safe_load(Path(path).read_text(encoding="utf-8")) or {}
-
 
 def extract_findings(stage4: dict[str, Any]) -> list[dict[str, Any]]:
     findings = stage4.get("findings", [])
