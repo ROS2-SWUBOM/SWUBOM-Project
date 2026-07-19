@@ -7,7 +7,7 @@ Stage 1 -> Stage 2 공통 데이터 모델 (데이터 계약서)
     package_parser.py  -> name, version, description, maintainers,
                           licenses, depends, rosdep
     classifier.py      -> resolved, resolved_deps, ecosystem
-    purl_factory.py    -> purl, resolved_deps[*].purl
+    resolver/purl.py   -> purl, resolved_deps[*].purl
     graph_builder.py   -> depends["exec"] 읽어서 그래프 구성
 """
 
@@ -85,7 +85,7 @@ class ResolvedDependency:
     """
     rosdep key 하나의 최종 분류 결과.
 
-    classifier.py가 생성하고, purl_factory.py가 purl을 채운다.
+    classifier.py가 생성하고, resolver/purl.py가 purl을 채운다.
     """
 
     key: str
@@ -112,7 +112,7 @@ class Package:
     Stage 1 -> Stage 2 공통 Package 모델.
 
     package_parser.py가 원본 package.xml 메타데이터를 채우고,
-    classifier.py / purl_factory.py / graph_builder.py가 Stage 2 필드를 채운다.
+    classifier.py / resolver/purl.py / graph_builder.py가 Stage 2 필드를 채운다.
     """
 
     name: str
@@ -149,7 +149,7 @@ class Package:
     # }
     resolved: Dict[str, Dict[str, List[str]]] = field(default_factory=dict)
 
-    # Stage 2: classifier.py가 생성하고 purl_factory.py가 purl을 채우는 상세 결과
+    # Stage 2: classifier.py가 생성하고 resolver/purl.py가 purl을 채우는 상세 결과
     resolved_deps: List[ResolvedDependency] = field(default_factory=list)
 
     # Stage 2: 이 Package 본인의 생태계와 purl
@@ -185,7 +185,7 @@ class Package:
         return self.ecosystem is not None
 
     def is_purl_ready(self) -> bool:
-        """purl_factory.py가 패키지 본인 purl을 생성했는지 여부."""
+        """resolver/purl.py가 패키지 본인 purl을 생성했는지 여부."""
         return self.purl is not None
 
     def to_dict(self) -> dict:
