@@ -1,3 +1,25 @@
+"""Stage 1 + Stage 2 orchestrator for the SBOM pipeline.
+
+Coordinates package metadata collection (package.xml parsing, install/
+directory scan, rosdep resolution, runtime surface, file hashes) and
+runs Stage 2 enrichment in the same pass (Algorithm 1 dependency
+classification, purl generation, LLM re-classification for unknown
+packages).
+
+Stage: 1 + 2 (metadata collection and Algorithm 1 orchestration)
+Depends on:
+    - ros2_sbom.collectors.package_parser
+    - ros2_sbom.collectors.install_collector
+    - ros2_sbom.collectors.rosdep_parser
+    - ros2_sbom.collectors.runtime_surface_collector
+    - ros2_sbom.collectors.hash_collector
+    - ros2_sbom.resolver.purl (Stage 2 purl enrichment)
+    - ros2_sbom.resolver.security_enricher
+    - ros2_sbom.resolver.unknown_classifier (Stage 2 LLM classification)
+Called by:
+    - scripts/run_stage1.py
+"""
+
 from __future__ import annotations
 
 import importlib

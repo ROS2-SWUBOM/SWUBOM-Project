@@ -1,3 +1,24 @@
+"""Vehicle Dependency Graph implementation for Stage 5 impact analysis.
+
+Builds a directed graph over packages, ROS interfaces, and findings,
+then supports Top-K path search from findings to critical interfaces.
+Combines static edges (Stage 2 package.xml + ROS interface extractors)
+with optional runtime edges (``runtime_graph.json``).
+
+Stage: 5 (impact analysis)
+Depends on:
+    - ros2_sbom.models.impact (path/edge dataclasses)
+    - config/critical_interfaces.yaml (critical interface definitions)
+Called by:
+    - ros2_sbom.impact.static.analyze_static_impact
+    - scripts/run_stage5.py (via analyze_static_impact)
+
+Notes:
+    Path search uses a Dijkstra-like traversal with a
+    confidence-weighted cost function; see ``VDGraph.top_k_paths``
+    for the exact scoring formula and admissible pruning rule.
+"""
+
 from __future__ import annotations
 
 import heapq
