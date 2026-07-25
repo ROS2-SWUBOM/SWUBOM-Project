@@ -1,25 +1,11 @@
 import { useI18n } from "../i18n/I18nContext";
+import { RobotLoader } from "./RobotLoader";
 
-/* Skeleton shown while page data loads — mirrors the KPI + panel layout
-   so the page doesn't jump when content arrives. */
+/* Full-view loading state — centered line-art robot with an orbiting scan ring. */
 export function PageLoading() {
   return (
-    <div className="grid" aria-busy="true" aria-label="Loading">
-      {[0, 1, 2, 3].map((i) => (
-        <div className="card kpi skeleton" key={i}>
-          <div className="sk-line" style={{ width: "45%" }} />
-          <div className="sk-block" style={{ height: 42, width: "60%" }} />
-          <div className="sk-line" style={{ width: "35%" }} />
-        </div>
-      ))}
-      <div className="card span-7 skeleton" style={{ minHeight: 260 }}>
-        <div className="sk-line" style={{ width: "30%" }} />
-        <div className="sk-block" style={{ height: 180 }} />
-      </div>
-      <div className="card span-5 skeleton" style={{ minHeight: 260 }}>
-        <div className="sk-line" style={{ width: "40%" }} />
-        <div className="sk-block" style={{ height: 180 }} />
-      </div>
+    <div className="page-loading" aria-busy="true">
+      <RobotLoader />
     </div>
   );
 }

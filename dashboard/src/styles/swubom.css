@@ -534,6 +534,48 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;back
 .side-user .chev{color:var(--ink-3)}
 
 
+/* brand logo (logo3 — bomb mark, transparent on the dark cockpit) */
+.brand-mark{background:none;border:none;padding:0;width:26px;height:26px;flex:0 0 26px}
+.brand-mark img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 0 6px rgba(59,130,246,.35))}
+/* brand wordmark — Archivo 800 (bundled via @fontsource): solid gothic grotesque */
+.brand-name{font-family:Archivo,Pretendard,-apple-system,sans-serif;font-weight:800;font-size:19px;letter-spacing:.11em}
+
+/* trust direction scale (0 = risk · 1 = safe) */
+.scale-row{display:flex;justify-content:space-between;font:650 9px var(--mono);color:var(--ink-3);letter-spacing:.08em;text-transform:uppercase;margin-top:5px}
+.scale-row .hi{color:var(--good)}
+.scale-hint{font:600 10px var(--mono);color:var(--ink-3);letter-spacing:.04em}
+.scale-hint b{color:var(--good);font-weight:700}
+
+/* isolation → deduction-relief note inside SCTS cards */
+.iso-line{
+  display:flex;align-items:center;gap:8px;font:650 11px var(--mono);letter-spacing:.02em;
+  color:var(--good);background:var(--low-wash);
+  border:1px solid color-mix(in srgb,var(--good) 35%,transparent);
+  border-radius:6px;padding:6px 10px;
+}
+.iso-line svg{flex:0 0 13px}
+
+/* finding type badges — blue = CVE match, purple = behavior-based */
+.badge.type-cve{background:var(--accent-wash);color:var(--accent-ink);border-color:color-mix(in srgb,var(--accent) 50%,transparent)}
+.badge.type-beh{background:color-mix(in srgb,var(--c-apt) 14%,transparent);color:var(--c-apt);border-color:color-mix(in srgb,var(--c-apt) 50%,transparent)}
+.hybrid-hint{margin:0 0 12px;font-size:11.5px;color:var(--ink-3);line-height:1.55}
+.hybrid-hint i{display:inline-block;width:7px;height:7px;border-radius:2px;margin:0 4px 0 2px;vertical-align:0}
+
+/* NIS-SBOM guideline conformance */
+.nis-sum{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.nis-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 26px}
+.nis-row{display:flex;align-items:center;gap:9px;font-size:12px;padding:6px 2px;border-bottom:1px dashed var(--border)}
+.nis-row .n{font:700 9.5px var(--mono);color:var(--ink-3);flex:0 0 18px;text-align:right}
+.nis-row .f{font-weight:650;white-space:nowrap}
+.nis-row .d{color:var(--ink-3);font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0}
+.nis-row .badge{margin-left:auto;flex:0 0 auto}
+.nis-foot{margin:12px 0 0;font-size:11px;color:var(--ink-3);line-height:1.6}
+@media (max-width:900px){.nis-grid{grid-template-columns:1fr}}
+/* slideover — per-component NIS fields */
+.nis-kv{margin-bottom:8px}
+.nis-kv dt .no{font-style:normal;color:var(--accent-ink);margin-right:5px;font-size:12px;vertical-align:-1px}
+.nis-kv-foot{margin:0 0 16px;font-size:10.5px;color:var(--ink-3);line-height:1.6;border-left:2px solid var(--border-strong);padding-left:9px}
+
 /* assistant robot avatar */
 .chat-ava{border-radius:50%}
 .msg.bot{flex-direction:row;align-items:flex-start;gap:10px;max-width:82%}

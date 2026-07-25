@@ -11,13 +11,16 @@ const SEVN: Record<SeverityKey, string> = { crit: "CRITICAL", high: "HIGH", med:
 const SEV_ORDER: SeverityKey[] = ["crit", "high", "med", "low"];
 
 function FindingCard({ f, isCve }: { f: Finding; isCve: boolean }) {
-  const { lang } = useI18n();
+  const { t, lang } = useI18n();
   return (
     <div className="finding">
       <span className="finding-stripe" style={{ background: `var(--${f.severity})` }} />
       <div>
         <h4>
           <span className={`badge ${f.severity}`}>{SEVN[f.severity]}</span>
+          <span className={`badge plain ${isCve ? "type-cve" : "type-beh"}`}>
+            {isCve ? t("badgeCve") : t("badgeBeh")}
+          </span>
           {f.title[lang]}
           <span className="fid">{f.id}</span>
         </h4>
@@ -67,6 +70,11 @@ export function Findings() {
       <PageHead code="FD·03" title={t("fdTitle")} sub={t("fdSub")} />
       <div className="grid">
         <div className="span-8">
+          <p className="hybrid-hint">
+            <i style={{ background: "var(--accent)" }} aria-hidden="true" />
+            <i style={{ background: "var(--c-apt)" }} aria-hidden="true" />
+            {t("hybridHint")}
+          </p>
           <div className="tabs" role="tablist">
             <button className="tab" role="tab" aria-selected={tab === "cve"} onClick={() => setTab("cve")}>
               <span>{t("tabCve")}</span> <span className="cnt">{data.cve.length}</span>

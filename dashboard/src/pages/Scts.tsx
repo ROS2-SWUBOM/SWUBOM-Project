@@ -36,22 +36,17 @@ function EvidenceTable({ metrics }: { metrics: EvidenceMetric[] }) {
 }
 
 export function Scts() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const { data, error, loading, refetch } = useApi(getSummary);
 
   if (loading) return <PageLoading />;
   if (error || !data) return <PageError error={error} onRetry={refetch} />;
 
-  const { trust, sctsEvidence, trend } = data;
+  const { trust, sctsEvidence, trend, reachability } = data;
 
   return (
     <>
-      <PageHead
-        code="SC·05"
-        title={t("scTitle")}
-        sub={t("scSub")}
-        actions={<span className="badge ok plain" style={{ fontSize: 11 }}>{t("scBase")}</span>}
-      />
+      <PageHead code="SC·05" title={t("scTitle")} sub={t("scSub")} />
 
       <div className="grid">
         <div className="card span-6">
@@ -66,9 +61,14 @@ export function Scts() {
             <b>{trust.behavior.toFixed(2)}</b>
             <span>/ 1.00 · <b style={{ color: "var(--c-apt)", fontSize: 12 }}>{t("scNeedsEv")}</b></span>
           </div>
-          <div className="trust-meter" style={{ margin: "10px 0 16px" }}>
+          <div className="trust-meter" style={{ marginTop: 10 }}>
             <i style={{ width: `${trust.behavior * 100}%`, background: "var(--c-apt)" }} />
           </div>
+          <div className="scale-row">
+            <span>{t("scaleLo")}</span>
+            <span className="hi">{t("scaleHi")}</span>
+          </div>
+          <p className="trust-note" style={{ margin: "8px 0 14px" }}>{t("behaviorNote")}</p>
           <EvidenceTable metrics={sctsEvidence.behavior} />
         </div>
 
@@ -84,8 +84,20 @@ export function Scts() {
             <b>{trust.impact.toFixed(2)}</b>
             <span>/ 1.00 · <b style={{ color: "var(--good)", fontSize: 12 }}>{t("scComplete")}</b></span>
           </div>
-          <div className="trust-meter" style={{ margin: "10px 0 16px" }}>
+          <div className="trust-meter" style={{ marginTop: 10 }}>
             <i style={{ width: `${trust.impact * 100}%`, background: "linear-gradient(90deg,var(--accent),var(--accent-2))" }} />
+          </div>
+          <div className="scale-row">
+            <span>{t("scaleLo")}</span>
+            <span className="hi">{t("scaleHi")}</span>
+          </div>
+          <p className="trust-note" style={{ margin: "8px 0 10px" }}>{t("impactNote")}</p>
+          <div className="iso-line" style={{ marginBottom: 14 }}>
+            <span>
+              {lang === "ko"
+                ? `격리 ${reachability.verifiedNotReachable}건 검증(미도달) → 감점 완화 적용 · 도달 ${reachability.reachable} / 증거부족 ${reachability.evidenceMissing}`
+                : `${reachability.verifiedNotReachable} isolated (verified not reachable) → deduction relief · ${reachability.reachable} reachable / ${reachability.evidenceMissing} evidence missing`}
+            </span>
           </div>
           <EvidenceTable metrics={sctsEvidence.impact} />
         </div>

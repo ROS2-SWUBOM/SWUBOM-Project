@@ -19,6 +19,25 @@ const INTEG_BADGE: Record<SbomPackage["integrity"], { cls: string; label: string
   missing: { cls: "crit", label: "No Evidence" },
 };
 
+/* NIS-SBOM 기본항목(표 35) 컴포넌트 레벨 필드 파생 —
+   문서 레벨 항목(①~⑦·⑭·⑰·⑲)은 SBOM 페이지 하단 적합성 카드가 담당 */
+const aliasOf = (p: SbomPackage): string | null => {
+  const tail = p.purl.split("/").pop()?.split("@")[0] ?? "";
+  return tail && tail !== p.name ? tail : null;
+};
+const pathOf = (p: SbomPackage): string | null => {
+  if (p.ecosystem === "ros") return `~/ros2_ws/install/${p.name}`;
+  if (p.ecosystem === "apt") return "/opt/ros/humble (deb)";
+  if (p.ecosystem === "pip") return `.venv/…/site-packages/${p.name}`;
+  return null;
+};
+/* 컴포넌트 해시(⑫)는 무결성 검증 상태에서 파생 */
+const HASH_STATE: Record<SbomPackage["integrity"], { cls: string; en: string; ko: string }> = {
+  verified: { cls: "ok", en: "SHA-256 match — verified", ko: "SHA-256 일치 — 검증됨" },
+  unsigned: { cls: "med", en: "hash not verified", ko: "해시 미검증" },
+  missing: { cls: "crit", en: "not collected", ko: "미수집" },
+};
+
 interface Props {
   pkg: SbomPackage | null;
   onClose: () => void;
@@ -51,13 +70,57 @@ export function Slideover({ pkg, onClose }: Props) {
               </button>
             </div>
             <div className="slideover-body">
+              <div className="sec-lab" style={{ marginTop: 0 }}>
+                {lang === "ko" ? "NIS-SBOM 기본항목 · 컴포넌트" : "NIS-SBOM basic fields · component"}
+              </div>
+              <dl className="kv nis-kv">
+                <dt><i className="no">⑧</i>{lang === "ko" ? "이름" : "Name"}</dt>
+                <dd>{pkg.name}</dd>
+                <dt><i className="no">⑨</i>{lang === "ko" ? "별칭" : "Alias"}</dt>
+                <dd className="mono">{aliasOf(pkg) ?? "—"}</dd>
+                <dt><i className="no">⑩</i>{lang === "ko" ? "버전" : "Version"}</dt>
+                <dd className="mono">{pkg.version}</dd>
+                <dt><i className="no">⑪</i>{lang === "ko" ? "공급자" : "Supplier"}</dt>
+                <dd>
+                  <span className="badge med plain">
+                    {lang === "ko" ? "미수집 · Stage 1 확장 예정" : "not collected · Stage 1 roadmap"}
+                  </span>
+                </dd>
+                <dt><i className="no">⑫</i>{lang === "ko" ? "해시" : "Hash"}</dt>
+                <dd>
+                  <span className={`badge ${HASH_STATE[pkg.integrity].cls} plain`}>
+                    {HASH_STATE[pkg.integrity][lang]}
+                  </span>
+                </dd>
+                <dt><i className="no">⑬</i>{lang === "ko" ? "경로" : "Path"}</dt>
+                <dd className="mono">{pathOf(pkg) ?? "—"}</dd>
+                <dt><i className="no">⑮</i>{lang === "ko" ? "고유 식별자" : "Unique ID"}</dt>
+                <dd className="mono">{pkg.purl}</dd>
+                <dt><i className="no">⑯</i>{lang === "ko" ? "종속 관계" : "Dependency"}</dt>
+                <dd>Nav2 Navigation Stack ⊃ <span className="mono">{pkg.name}</span></dd>
+                <dt><i className="no">⑱</i>{lang === "ko" ? "라이선스" : "License"}</dt>
+                <dd>{pkg.license}</dd>
+                <dt><i className="no">⑳</i>{lang === "ko" ? "취약점" : "Vul. Info"}</dt>
+                <dd>
+                  {pkg.vulnerable ? (
+                    <span className="badge crit plain">
+                      {lang === "ko" ? "CVE 매칭 — 진단 결과 참조" : "CVE matched — see Findings"}
+                    </span>
+                  ) : (
+                    <span className="badge ok plain">{lang === "ko" ? "매칭 없음" : "none matched"}</span>
+                  )}
+                </dd>
+              </dl>
+              <p className="nis-kv-foot">
+                {lang === "ko"
+                  ? "문서 레벨 항목(①~⑦·⑭·⑰·⑲)은 SBOM 탐색기 하단 「NIS-SBOM 기본항목 적합성」 카드를 참고하세요."
+                  : "Document-level fields (1–7, 14, 17, 19) are covered by the NIS-SBOM conformance card at the bottom of the SBOM Explorer."}
+              </p>
+
+              <div className="sec-lab">{lang === "ko" ? "수집 메타" : "Collection meta"}</div>
               <dl className="kv">
-                <dt>purl</dt><dd className="mono">{pkg.purl}</dd>
-                <dt>bom-ref</dt><dd className="mono">urn:swubom:{pkg.ecosystem}:{pkg.name}@{pkg.version}</dd>
-                <dt>{lang === "ko" ? "라이선스" : "License"}</dt><dd>{pkg.license}</dd>
                 <dt>{lang === "ko" ? "무결성" : "Integrity"}</dt>
                 <dd><span className={`badge ${integ.cls}`}>{integ.label}</span></dd>
-                <dt>{lang === "ko" ? "최초 확인" : "First seen"}</dt><dd>baseline-47 · 2026-06-02</dd>
                 <dt>{lang === "ko" ? "수집 출처" : "Source"}</dt><dd>{SRC[pkg.ecosystem][lang]}</dd>
               </dl>
 
@@ -65,11 +128,10 @@ export function Slideover({ pkg, onClose }: Props) {
                 <>
                   <div className="sec-lab">{lang === "ko" ? "미해결 진단" : "Open findings"}</div>
                   <div className="link-item" style={{ borderColor: "color-mix(in srgb,var(--crit) 40%,transparent)" }}>
-                    <span className="badge crit">Critical</span>
-                    <span className="mono">{pkg.name === "PyYAML" ? "CVE-2020-14343" : "CVE-2021-34141"}</span>
-                    <span style={{ marginLeft: "auto", color: "var(--ink-3)", fontSize: 11 }}>
-                      {lang === "ko" ? "도달 가능" : "reachable"}
-                    </span>
+                    <span className="badge crit">CVE</span>
+                    <Link className="mono" to="/findings" onClick={onClose} style={{ color: "var(--accent-ink)" }}>
+                      {lang === "ko" ? "진단 결과에서 상세 확인 →" : "See details in Findings →"}
+                    </Link>
                   </div>
                 </>
               )}

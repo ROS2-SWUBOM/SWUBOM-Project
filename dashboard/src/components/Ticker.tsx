@@ -1,44 +1,56 @@
 import { useEffect, useState } from "react";
+import { useApi } from "../api/useApi";
+import { getSummary } from "../api/client";
 import { useI18n } from "../i18n/I18nContext";
 import type { Lang } from "../i18n/dict";
+import type { Summary } from "../api/types";
 
-/* Scan-log ticker, ported from the mockup. Static demo entries with markup.
+/* Scan-log ticker entries, derived from the current scan's summary data
+   so they stay correct when the backend/DB is swapped in.
    Also consumed by the topbar notification popover. */
-export const TICKS: Record<Lang, string[]> = {
-  ko: [
-    "<em>09:42:17</em>SCAN <b>#52</b> 완료 · 구성요소 486개 분석 · 진단 Δ −8",
-    "<em>09:42:05</em>런타임 추적 · <b>/cmd_vel</b> 20 Hz 퍼블리셔 검증 (bt_navigator)",
-    "<em>09:41:48</em>도달성 판정 · 경로 <b>P-1</b> 신뢰도 0.94 확정 → /cmd_vel",
-    "<em>09:41:12</em>SBOM 변경 감지 · <b>transforms3d 0.4.1</b> 추가 (서명 없음)",
-    "<em>09:40:56</em>CVE 피드 매칭 · <b>CVE-2020-14343</b> ↔ PyYAML 5.3.1 (CVSS 9.8)",
-  ],
-  en: [
-    "<em>09:42:17</em>SCAN <b>#52</b> complete · 486 components analyzed · findings Δ −8",
-    "<em>09:42:05</em>RUNTIME TRACE · <b>/cmd_vel</b> 20 Hz publisher verified (bt_navigator)",
-    "<em>09:41:48</em>REACHABILITY · path <b>P-1</b> confidence 0.94 confirmed → /cmd_vel",
-    "<em>09:41:12</em>SBOM DIFF · <b>transforms3d 0.4.1</b> added (unsigned)",
-    "<em>09:40:56</em>CVE FEED · <b>CVE-2020-14343</b> matched PyYAML 5.3.1 (CVSS 9.8)",
-  ],
-};
+export function buildTicks(s: Summary, lang: Lang): string[] {
+  const cov = (s.scan.evidenceCoverage * 100).toFixed(1);
+  const delta = `${s.trust.delta >= 0 ? "+" : ""}${s.trust.delta.toFixed(2)}`;
+  const r = s.reachability;
+  if (lang === "ko") {
+    return [
+      `SCAN <b>#${s.scan.scanId}</b> 완료 · 구성요소 ${s.kpi.components}개 분석 · 미해결 진단 ${s.kpi.openFindings}건`,
+      `증거 커버리지 <b>${cov}%</b> · 그래프 ${s.scan.graphNodes}N / ${s.scan.graphEdges}E`,
+      `핵심 인터페이스 도달성 · 도달 <b>${r.reachable}</b> / 격리 <b>${r.verifiedNotReachable}</b> / 증거부족 <b>${r.evidenceMissing}</b>`,
+      `SCTS <b>${s.trust.scts.toFixed(2)}</b> · 직전 스캔 대비 ${delta}`,
+    ];
+  }
+  return [
+    `SCAN <b>#${s.scan.scanId}</b> complete · ${s.kpi.components} components analyzed · ${s.kpi.openFindings} open findings`,
+    `EVIDENCE COVERAGE <b>${cov}%</b> · graph ${s.scan.graphNodes}N / ${s.scan.graphEdges}E`,
+    `REACHABILITY · <b>${r.reachable}</b> reachable / <b>${r.verifiedNotReachable}</b> isolated / <b>${r.evidenceMissing}</b> evidence missing`,
+    `SCTS <b>${s.trust.scts.toFixed(2)}</b> · ${delta} vs previous scan`,
+  ];
+}
 
 export function Ticker() {
   const { lang } = useI18n();
+  const { data } = useApi(getSummary);
   const [idx, setIdx] = useState(0);
   const [visible, setVisible] = useState(true);
+  const count = data ? buildTicks(data, lang).length : 0;
 
   useEffect(() => {
     setIdx(0);
     setVisible(true);
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!count || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const timer = setInterval(() => {
       setVisible(false);
       setTimeout(() => {
-        setIdx((i) => (i + 1) % TICKS[lang].length);
+        setIdx((i) => (i + 1) % count);
         setVisible(true);
       }, 180);
     }, 3400);
     return () => clearInterval(timer);
-  }, [lang]);
+  }, [lang, count]);
+
+  if (!data) return null;
+  const ticks = buildTicks(data, lang);
 
   return (
     <div className="ticker" role="log" aria-label="Scan activity">
@@ -46,7 +58,7 @@ export function Ticker() {
       <div
         className="tk-body"
         style={{ opacity: visible ? 1 : 0 }}
-        dangerouslySetInnerHTML={{ __html: TICKS[lang][idx] }}
+        dangerouslySetInnerHTML={{ __html: ticks[Math.min(idx, ticks.length - 1)] }}
       />
     </div>
   );

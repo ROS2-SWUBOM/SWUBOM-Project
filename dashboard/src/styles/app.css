@@ -9,16 +9,73 @@ a.nav-item { text-decoration: none; cursor: pointer; }
 .card-head a.more { text-decoration: none; }
 .card-head a.more:hover { text-decoration: underline; }
 
-/* ── loading skeleton ─────────────────────────────────────── */
-.skeleton { pointer-events: none; }
-.sk-line, .sk-block {
-  background: var(--surface-3);
-  border-radius: 4px;
-  margin: 8px 0;
-  animation: sk-pulse 1.4s ease-in-out infinite;
+/* ── robot loading state ──────────────────────────────────── */
+.page-loading {
+  min-height: calc(100vh - 260px);
+  display: grid; place-items: center;
 }
-.sk-line { height: 11px; }
-@keyframes sk-pulse { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+.robot-loader { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.rl-svg { width: 176px; height: 176px; }
+/* single-hue palette: everything derives from --accent (opacity for hierarchy) */
+.rl-line {
+  stroke: var(--accent); stroke-width: 2.2;
+  stroke-linecap: round; stroke-linejoin: round; fill: none;
+}
+.rl-draw {
+  stroke-dasharray: 220; stroke-dashoffset: 220;
+  animation: rl-draw 0.9s ease-out forwards;
+}
+@keyframes rl-draw { to { stroke-dashoffset: 0; } }
+/* mark: barely-there float — instrument, not mascot */
+.rl-bot { animation: rl-float 3s ease-in-out infinite; }
+@keyframes rl-float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-3px); }
+}
+/* reticle arcs: counter-rotating at different speeds */
+.rl-orbit { animation: rl-spin 2.6s linear infinite; transform-origin: 80px 80px; }
+.rl-orbit2 { animation: rl-spin 4.1s linear infinite reverse; transform-origin: 80px 80px; }
+@keyframes rl-spin { to { transform: rotate(360deg); } }
+.rl-arc { stroke: var(--accent); stroke-width: 1.6; fill: none; opacity: 0.55; stroke-linecap: round; }
+.rl-arc2 { stroke-width: 1.2; opacity: 0.3; }
+.rl-ticks .rl-line { stroke-width: 1.6; opacity: 0.4; animation: rl-tick 2.6s ease-in-out infinite; }
+@keyframes rl-tick { 0%, 100% { opacity: 0.2; } 50% { opacity: 0.6; } }
+/* visor scan bar sweeping left-right */
+.rl-scanbar {
+  stroke: var(--accent); stroke-width: 5; stroke-linecap: round;
+  animation: rl-sweep 1.5s ease-in-out infinite;
+}
+@keyframes rl-sweep {
+  0%, 100% { transform: translateX(0); }
+  50%      { transform: translateX(19px); }
+}
+/* chest core: pulsing diamond */
+.rl-core {
+  fill: var(--accent); stroke: none;
+  transform-origin: 80px 103.5px;
+  animation: rl-core 1.4s ease-in-out infinite;
+}
+@keyframes rl-core {
+  0%, 100% { transform: scale(0.8); opacity: 0.45; }
+  50%      { transform: scale(1.15); opacity: 1; }
+}
+.rl-text {
+  font: 650 11px var(--mono); letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--ink-3);
+}
+.rl-dots i { font-style: normal; animation: rl-dot 1.2s infinite; }
+.rl-dots i:nth-child(2) { animation-delay: 0.2s; }
+.rl-dots i:nth-child(3) { animation-delay: 0.4s; }
+@keyframes rl-dot { 0%, 60%, 100% { opacity: 0.2; } 30% { opacity: 1; } }
+/* Under prefers-reduced-motion the global rule kills all animation, which made the
+   loader look frozen. Keep a slow, smooth rotation (loading indicators are exempt
+   by convention) and render draw-in strokes as already complete. */
+@media (prefers-reduced-motion: reduce) {
+  .rl-draw { stroke-dasharray: none; stroke-dashoffset: 0; }
+  .rl-orbit  { animation: rl-spin 6s linear infinite !important; }
+  .rl-orbit2 { animation: rl-spin 9s linear infinite reverse !important; }
+  .rl-core { transform: scale(1); opacity: 0.9; }
+}
 
 /* ── sortable table headers ───────────────────────────────── */
 .tbl th.sortable { cursor: pointer; user-select: none; }

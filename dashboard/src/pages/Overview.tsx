@@ -29,6 +29,19 @@ const ACTIONS: {
 const RANGE_POINTS = { "7d": 2, "30d": 5, "90d": 12 } as const;
 type Range = keyof typeof RANGE_POINTS;
 
+/* 스파크라인 마지막 두 점의 차 = 직전 스캔 대비 증감 */
+const sparkDelta = (spark: number[]): number =>
+  spark.length >= 2 ? spark[spark.length - 1] - spark[spark.length - 2] : 0;
+
+function timeAgo(iso: string, lang: "ko" | "en"): string {
+  const mins = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 60000));
+  if (mins < 60) return lang === "ko" ? `마지막 스캔 ${mins}분 전` : `last scan ${mins} min ago`;
+  const hours = Math.round(mins / 60);
+  if (hours < 48) return lang === "ko" ? `마지막 스캔 ${hours}시간 전` : `last scan ${hours} h ago`;
+  const days = Math.round(hours / 24);
+  return lang === "ko" ? `마지막 스캔 ${days}일 전` : `last scan ${days} d ago`;
+}
+
 export function Overview() {
   const { t, lang } = useI18n();
   const { data, error, loading, refetch } = useApi(getSummary);
@@ -41,13 +54,19 @@ export function Overview() {
   const sevTotal = severity.critical + severity.high + severity.medium + severity.low;
   const ecoTotal = ecosystems.ros + ecosystems.apt + ecosystems.pip + ecosystems.unknown;
   const maxAffected = Math.max(...topAffected.map((p) => p.findings));
+  /* KPI 서브텍스트 — 전부 스캔 데이터에서 파생 (DB 연동 시 자동 갱신) */
+  const pkgDelta = sparkDelta(kpi.packagesSpark);
+  const findDelta = sparkDelta(kpi.findingsSpark);
+  const sctsDelta = trust.delta;
+  const reachTotal = reachability.reachable + reachability.verifiedNotReachable + reachability.evidenceMissing;
+  const arrow = (d: number) => (d > 0 ? "▲" : d < 0 ? "▼" : "·");
 
   return (
     <>
       <PageHead
         code="OV·01"
         title={t("ovTitle")}
-        sub={<><span>{scan.workspace} · <span className="mono">{scan.workspacePath}</span> · </span>{t("ovLastScan")}</>}
+        sub={<><span>{scan.workspace} · <span className="mono">{scan.workspacePath}</span> · </span>{timeAgo(scan.scannedAt, lang)}</>}
         actions={
           <div className="pill-time" role="group" aria-label="Time range">
             {(Object.keys(RANGE_POINTS) as Range[]).map((r) => (
@@ -70,7 +89,11 @@ export function Overview() {
             <span className="kpi-val">{kpi.packages}</span>
             <Sparkline data={kpi.packagesSpark} />
           </div>
-          <span className="kpi-delta up">{t("kPkgsD")}</span>
+          <span className={`kpi-delta ${pkgDelta > 0 ? "up" : pkgDelta < 0 ? "down" : "flat"}`}>
+            {lang === "ko"
+              ? `${arrow(pkgDelta)} 직전 스캔 대비 ${pkgDelta > 0 ? "+" : ""}${pkgDelta || "±0"}`
+              : `${arrow(pkgDelta)} ${pkgDelta > 0 ? "+" : ""}${pkgDelta || "±0"} vs last scan`}
+          </span>
         </div>
 
         <div className="card kpi">
@@ -82,7 +105,11 @@ export function Overview() {
             <span className="kpi-val">{kpi.components}</span>
             <Sparkline data={kpi.componentsSpark} color="var(--accent-2)" />
           </div>
-          <span className="kpi-delta flat">{t("kCompD")}</span>
+          <span className="kpi-delta flat">
+            {lang === "ko"
+              ? `증거 커버리지 ${(scan.evidenceCoverage * 100).toFixed(1)}%`
+              : `${(scan.evidenceCoverage * 100).toFixed(1)}% evidence coverage`}
+          </span>
         </div>
 
         <div className="card kpi warn">
@@ -93,11 +120,15 @@ export function Overview() {
           <div className="kpi-row">
             <span className="kpi-val">
               {kpi.openFindings}{" "}
-              <small><span className="badge crit" style={{ verticalAlign: 3 }}>{t("kCrit12")}</span></small>
+              <small><span className="badge crit" style={{ verticalAlign: 3 }}>Critical {kpi.criticalFindings}</span></small>
             </span>
             <Sparkline data={kpi.findingsSpark} color="var(--crit)" />
           </div>
-          <span className="kpi-delta down">{t("kFindD")}</span>
+          <span className={`kpi-delta ${findDelta < 0 ? "down" : findDelta > 0 ? "up" : "flat"}`}>
+            {lang === "ko"
+              ? findDelta < 0 ? `▼ 직전 스캔 대비 ${-findDelta}건 해결` : findDelta > 0 ? `▲ 직전 스캔 대비 +${findDelta}건` : "· 직전 스캔과 동일"
+              : findDelta < 0 ? `▼ ${-findDelta} resolved vs last scan` : findDelta > 0 ? `▲ +${findDelta} vs last scan` : "· unchanged vs last scan"}
+          </span>
         </div>
 
         <div className="card kpi">
@@ -109,7 +140,11 @@ export function Overview() {
             <span className="kpi-val">{trust.scts.toFixed(2)} <small>/ 1.00</small></span>
             <span className="kpi-gauge"><Gauge value={trust.scts} size={66} thick={7} showNum /></span>
           </div>
-          <span className="kpi-delta up">{t("kSctsD")}</span>
+          <span className={`kpi-delta ${sctsDelta > 0 ? "up" : sctsDelta < 0 ? "down" : "flat"}`}>
+            {lang === "ko"
+              ? `${arrow(sctsDelta)} 직전 스캔 대비 ${sctsDelta > 0 ? "+" : ""}${sctsDelta.toFixed(2)}`
+              : `${arrow(sctsDelta)} ${sctsDelta > 0 ? "+" : ""}${sctsDelta.toFixed(2)} vs last scan`}
+          </span>
         </div>
 
         {/* Action center */}
@@ -152,7 +187,16 @@ export function Overview() {
                 <div className="trust-meter"><i style={{ width: `${trust.impact * 100}%`, background: "var(--accent)" }} /></div>
                 <b>{trust.impact.toFixed(2)}</b>
               </div>
+              <div className="iso-line" style={{ marginBottom: 8 }}>
+                <IconCheck />
+                <span>
+                  {lang === "ko"
+                    ? `격리 ${reachability.verifiedNotReachable}건 검증(미도달) → Impact 감점 완화 적용`
+                    : `${reachability.verifiedNotReachable} isolated (verified not reachable) → Impact deduction relief applied`}
+                </span>
+              </div>
               <p className="ts-foot">
+                <span className="scale-hint">{t("scaleHint")}</span>
                 <span className="mono">
                   SCTS = {trust.behaviorWeight} × Behavior + {trust.impactWeight} × Impact
                 </span>
@@ -261,7 +305,8 @@ export function Overview() {
           <div className="card-head">
             <h2>{t("reachT")}</h2>
             <span className="hint">
-              {t("reachH")} · <span className="mono">{reachability.interfaces.slice(0, 3).join(" · ")} …</span>
+              {lang === "ko" ? `등록된 제어 인터페이스 ${reachTotal}개` : `${reachTotal} registered control interfaces`}
+              {" · "}<span className="mono">{reachability.interfaces.slice(0, 3).join(" · ")} …</span>
             </span>
             <Link className="more" to="/impact">{t("toImpact")}</Link>
           </div>

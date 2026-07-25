@@ -5,6 +5,7 @@ import { useI18n } from "../i18n/I18nContext";
 import { PageHead } from "../components/PageHead";
 import { PageError, PageLoading } from "../components/DataState";
 import { Slideover } from "../components/Slideover";
+import { NisCompliance } from "../components/NisCompliance";
 import { IconDownload, IconSearch } from "../components/icons";
 import { downloadSbom } from "../utils/exportSbom";
 import type { Ecosystem, SbomPackage } from "../api/types";
@@ -203,6 +204,10 @@ export function Sbom() {
             </tbody>
           </table>
         </div>
+      </div>
+
+      <div className="grid" style={{ marginTop: 16 }}>
+        <NisCompliance />
       </div>
 
       <Slideover pkg={selected} onClose={() => setSelected(null)} />

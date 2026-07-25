@@ -1,6 +1,9 @@
 import { NavLink } from "react-router-dom";
+import { useApi } from "../../api/useApi";
+import { getSummary } from "../../api/client";
 import { useI18n } from "../../i18n/I18nContext";
 import type { DictKey } from "../../i18n/dict";
+import type { Summary } from "../../api/types";
 import {
   IconChat, IconChevronDown, IconCube, IconDoc, IconGauge, IconGear, IconGraph, IconGrid, IconWarn,
 } from "../icons";
@@ -13,39 +16,32 @@ interface NavEntry {
   badge?: number;
 }
 
-const ANALYZE: NavEntry[] = [
-  { to: "/", labelKey: "mOverview", icon: <IconGrid /> },
-  { to: "/sbom", labelKey: "mSbom", icon: <IconCube /> },
-  { to: "/findings", labelKey: "mFindings", icon: <IconWarn />, badge: 12 },
-  { to: "/impact", labelKey: "mImpact", icon: <IconGraph /> },
-  { to: "/scts", labelKey: "mScts", icon: <IconGauge /> },
-];
-
 const OPERATE: NavEntry[] = [
   { to: "/reports", labelKey: "mReports", icon: <IconDoc /> },
   { to: "/assistant", labelKey: "mAssistant", icon: <IconChat /> },
   { to: "/settings", labelKey: "mSettings", icon: <IconGear /> },
 ];
 
-const CHAIN_ROWS: { labelKey: DictKey; count: number; color: string }[] = [
-  { labelKey: "lgComp", count: 486, color: "var(--c-apt)" },
-  { labelKey: "lgExe", count: 87, color: "var(--c-ros)" },
-  { labelKey: "lgNode", count: 41, color: "var(--accent)" },
-  { labelKey: "lgTopic", count: 156, color: "var(--c-pip)" },
-  { labelKey: "lgCrit", count: 8, color: "var(--crit)" },
-];
-
-function ChainMini() {
+function ChainMini({ data }: { data: Summary | null }) {
   const { t, lang } = useI18n();
+  const reachTotal = data
+    ? data.reachability.reachable + data.reachability.verifiedNotReachable + data.reachability.evidenceMissing
+    : null;
+  const rows: { labelKey: DictKey; count: number | null; color: string }[] = [
+    { labelKey: "lgComp", count: data?.kpi.components ?? null, color: "var(--c-apt)" },
+    { labelKey: "lgExe", count: data?.runtimeSurface.executables ?? null, color: "var(--c-ros)" },
+    { labelKey: "rtLaunch", count: data?.runtimeSurface.launchFiles ?? null, color: "var(--accent)" },
+    { labelKey: "lgCrit", count: reachTotal, color: "var(--crit)" },
+  ];
   return (
     <div className="chain-mini">
       <div className="cm-title">{lang === "ko" ? "공급망 계층" : "Supply chain layers"}</div>
       <div className="cm-rows">
-        {CHAIN_ROWS.map((r) => (
+        {rows.map((r) => (
           <div className="cm-row" key={r.labelKey}>
             <i style={{ background: r.color }} />
             {t(r.labelKey)}
-            <b>{r.count}</b>
+            <b>{r.count ?? "—"}</b>
           </div>
         ))}
       </div>
@@ -59,31 +55,47 @@ function NavItem({ entry }: { entry: NavEntry }) {
     <NavLink to={entry.to} end={entry.to === "/"} className={({ isActive }) => "nav-item" + (isActive ? " active" : "")}>
       {entry.icon}
       <span>{t(entry.labelKey)}</span>
-      {entry.badge != null && <em className="nav-badge">{entry.badge}</em>}
+      {entry.badge != null && entry.badge > 0 && <em className="nav-badge">{entry.badge}</em>}
     </NavLink>
   );
 }
 
 export function Sidebar() {
   const { t } = useI18n();
+  const { data } = useApi(getSummary);
+
+  const analyze: NavEntry[] = [
+    { to: "/", labelKey: "mOverview", icon: <IconGrid /> },
+    { to: "/sbom", labelKey: "mSbom", icon: <IconCube /> },
+    { to: "/findings", labelKey: "mFindings", icon: <IconWarn />, badge: data?.kpi.criticalFindings },
+    { to: "/impact", labelKey: "mImpact", icon: <IconGraph /> },
+    { to: "/scts", labelKey: "mScts", icon: <IconGauge /> },
+  ];
+
+  const scts = data?.trust.scts ?? null;
+
   return (
     <aside className="sidebar">
       <div className="brand">
-        <div className="brand-mark"><IconCube /></div>
+        <div className="brand-mark">
+          <img src="/logo3.png" alt="SWUBOM logo" />
+        </div>
         <div className="brand-name">SWUBOM</div>
       </div>
       <nav className="nav" aria-label="Primary">
         <div className="nav-label">{t("navAnalyze")}</div>
-        {ANALYZE.map((e) => <NavItem key={e.to} entry={e} />)}
+        {analyze.map((e) => <NavItem key={e.to} entry={e} />)}
         <div className="nav-label">{t("navOperate")}</div>
         {OPERATE.map((e) => <NavItem key={e.to} entry={e} />)}
       </nav>
-      <ChainMini />
+      <ChainMini data={data} />
       <div className="side-foot">
         <div className="side-score">
           <div className="side-score-lab">{t("sideScore")}</div>
-          <div className="side-score-num">0.71 <small>{t("sideGood")}</small></div>
-          <div className="side-meter"><i /></div>
+          <div className="side-score-num">
+            {scts != null ? scts.toFixed(2) : "—"} <small>{t("sideGood")}</small>
+          </div>
+          <div className="side-meter"><i style={{ width: `${(scts ?? 0) * 100}%` }} /></div>
         </div>
         <div className="side-user">
           <span className="avatar">SY</span>
