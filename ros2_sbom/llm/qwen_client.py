@@ -64,6 +64,7 @@ class QwenClient:
         payload = json.dumps({
             "model": self.model,
             "format": "json",
+            "think": False,
             "options": {"temperature": 0},
             "prompt": prompt,
             "stream": False,
