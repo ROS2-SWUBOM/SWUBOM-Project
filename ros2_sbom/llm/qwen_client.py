@@ -6,13 +6,19 @@ import urllib.error
 
 
 class QwenClient:
-    def __init__(self, api_key: str | None = None, model: str | None = None):
+    def __init__(
+        self,
+        api_key: str | None = None,
+        model: str | None = None,
+        timeout: float | None = None,
+    ):
         self.local = os.getenv("USE_OLLAMA", "false").lower() == "true"
+        self.timeout = timeout or float(os.getenv("QWEN_TIMEOUT_SECONDS", "120"))
 
         if self.local:
             base = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
             self.endpoint = base.rstrip("/") + "/api/generate"
-            self.model = os.getenv("OLLAMA_MODEL", "qwen2.5:7b")
+            self.model = model or os.getenv("OLLAMA_MODEL", "qwen2.5:7b")
             self.api_key = None
         else:
             self.api_key = (
@@ -25,6 +31,10 @@ class QwenClient:
                 "QWEN_ENDPOINT",
                 "https://dashscope-intl.aliyuncs.com/compatible-mode/v1/chat/completions",
             )
+
+    @property
+    def classification_method(self) -> str:
+        return "qwen_ollama" if self.local else "qwen_api"
 
     def is_available(self) -> bool:
         if not self.local:
@@ -53,6 +63,8 @@ class QwenClient:
         prompt = f"System: {system_prompt}\n\nUser: {json.dumps(summary, ensure_ascii=False)}"
         payload = json.dumps({
             "model": self.model,
+            "format": "json",
+            "options": {"temperature": 0},
             "prompt": prompt,
             "stream": False,
         }).encode("utf-8")
@@ -64,7 +76,7 @@ class QwenClient:
             method="POST",
         )
         try:
-            with urllib.request.urlopen(req, timeout=60) as resp:
+            with urllib.request.urlopen(req, timeout=self.timeout) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
                 reply = data.get("response", "")
                 parsed = json.loads(reply.strip())
@@ -93,6 +105,8 @@ class QwenClient:
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": json.dumps(summary, ensure_ascii=False)},
             ],
+            "response_format": {"type": "json_object"},
+            "temperature": 0,
         }).encode("utf-8")
 
         req = urllib.request.Request(
@@ -105,7 +119,7 @@ class QwenClient:
             method="POST",
         )
         try:
-            with urllib.request.urlopen(req, timeout=60) as resp:
+            with urllib.request.urlopen(req, timeout=self.timeout) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
                 reply = data["choices"][0]["message"]["content"]
                 parsed = json.loads(reply.strip())

@@ -83,19 +83,38 @@ def build_unknown_package_summary_from_dict(pkg: dict) -> dict:
     keyword_evidence = status.get("keyword_evidence", {}) or {}
 
     declared_deps = []
-    for dep in (pkg.get("depends", {}) or {}).get("exec", []) or []:
+    depends = pkg.get("depends", {}) or {}
+    if isinstance(depends, dict):
+        dependency_items = depends.get("exec", []) or []
+    elif isinstance(depends, list):
+        dependency_items = depends
+    else:
+        dependency_items = []
+    for dep in dependency_items:
         if isinstance(dep, dict):
             declared_deps.append(dep.get("name", ""))
         elif isinstance(dep, str):
             declared_deps.append(dep)
 
+    integrity_counts: dict[str, int] = {}
+    for item in pkg.get("file_hashes", []) or []:
+        if isinstance(item, dict):
+            state = str(item.get("integrity_status") or "unknown")
+            integrity_counts[state] = integrity_counts.get(state, 0) + 1
+
     return {
         "package": pkg.get("name", ""),
+        "version": pkg.get("version"),
+        "ecosystem": pkg.get("ecosystem", "unknown"),
+        "installed": bool(pkg.get("installed")),
+        "install_source": pkg.get("install_source")
+        or (pkg.get("install_metadata", {}) or {}).get("discovery_method"),
         "declared_dependencies": declared_deps,
         "executables_count": count("executables"),
         "libraries_count": count("libraries"),
         "launch_files_count": count("launch_files"),
         "plugin_count": count("plugin_libraries"),
+        "integrity_evidence_counts": integrity_counts,
         "message_interfaces": bool(count("message_interfaces")),
         "keyword_summary": {
             "network_api": keyword_evidence.get("network", 0),
