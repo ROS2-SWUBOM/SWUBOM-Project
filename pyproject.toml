@@ -20,6 +20,13 @@ dependencies = [
   "ruff",
 ]
 
+[project.optional-dependencies]
+llm-local = [
+  "torch>=2.1",
+  "transformers>=4.40",
+  "accelerate>=0.30",
+]
+
 [tool.setuptools.packages.find]
 include = ["ros2_sbom*"]
 
