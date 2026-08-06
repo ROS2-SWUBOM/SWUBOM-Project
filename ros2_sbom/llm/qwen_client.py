@@ -56,8 +56,13 @@ class QwenClient:
         ALLOWED = {"unknown_unverified_package", "modified_unknown_package"}
         system_prompt = (
             "Classify unknown ROS package metadata for SBOM triage. "
-            "Do not judge malice. Return JSON only with keys: "
-            "classification, confidence, reason. "
+            "Do not judge malice. "
+            "Classification rule: use integrity_status as the sole signal. "
+            "If integrity_status is 'mismatched', classify as 'modified_unknown_package'. "
+            "If integrity_status is 'no_baseline' or absent, classify as 'unknown_unverified_package'. "
+            "Do NOT infer modification from version number, file counts, library counts, "
+            "or source location such as GitHub; these are not evidence of modification. "
+            "Return JSON only with keys: classification, confidence, reason. "
             f"Allowed classifications: {sorted(ALLOWED)}"
         )
         prompt = f"System: {system_prompt}\n\nUser: {json.dumps(summary, ensure_ascii=False)}"
@@ -96,8 +101,13 @@ class QwenClient:
 
         system_prompt = (
             "Classify unknown ROS package metadata for SBOM triage. "
-            "Do not judge malice. Return JSON only with keys: "
-            "classification, confidence, reason. "
+            "Do not judge malice. "
+            "Classification rule: use integrity_status as the sole signal. "
+            "If integrity_status is 'mismatched', classify as 'modified_unknown_package'. "
+            "If integrity_status is 'no_baseline' or absent, classify as 'unknown_unverified_package'. "
+            "Do NOT infer modification from version number, file counts, library counts, "
+            "or source location such as GitHub; these are not evidence of modification. "
+            "Return JSON only with keys: classification, confidence, reason. "
             f"Allowed classifications: {sorted(ALLOWED)}"
         )
         payload = json.dumps({
