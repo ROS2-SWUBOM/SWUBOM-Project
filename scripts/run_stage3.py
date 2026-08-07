@@ -39,12 +39,44 @@ def main(argv: list[str] | None = None) -> int:
 
     from ros2_sbom.sbom.sbom_generator import SBOMGenerator
     from ros2_sbom.sbom.cve_enricher import CVEEnricher
+    from ros2_sbom.sbom.nis_enricher import NISEnricher
+    from ros2_sbom.sbom.nis_validator import NISValidator
+
+    # CVE 스캔 전에 package.xml 버전을 주입해 purl을 버전 고정(pinned)시킨다
+    filled = NISEnricher.backfill_stage_versions(stage_data)
+    if filled:
+        print(f"NIS version backfill: {filled} packages pinned from package.xml")
 
     bom = SBOMGenerator().generate(stage_data)
     bom = CVEEnricher().enrich(bom)               #CVE 얹기 bom.to_dict() → ros2_sbom.cdx.json
     payload = bom.to_dict() if hasattr(bom, "to_dict") else bom
     if not isinstance(payload, dict):
         raise TypeError("SBOMGenerator.generate() must return a CycloneDXBOM or dictionary.")
+
+    # 국정원 NIS-SBOM 기본항목(표 35) 주입 + 적합성 리포트
+    output_dir = args.output.parent
+    payload = NISEnricher(serial_file=output_dir / ".nis_serial.json").enrich(
+        payload,
+        stage2_data=stage_data,
+        workspace_src=stage_data.get("workspace"),
+    )
+    # ⑳ 채점용 스캔 실측치 — 매칭 0건과 "스캔 안 함"을 구분한다
+    scanned = sum(1 for c in payload.get("components", []) if c.get("purl"))
+    cve_stats = {
+        "packages_scanned": scanned,
+        "total_matches": len(payload.get("vulnerabilities", [])),
+    }
+    nis_report = NISValidator().validate(payload, cve_report=cve_stats)
+    report_path = output_dir / "nis_compliance_report.json"
+    output_dir.mkdir(parents=True, exist_ok=True)
+    report_path.write_text(
+        json.dumps(nis_report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
+    print(
+        f"NIS-SBOM compliance: ok {nis_report['summary']['ok']} / part "
+        f"{nis_report['summary']['part']} / miss {nis_report['summary']['miss']} "
+        f"(score {nis_report['summary']['score_pct']}%) -> {report_path}"
+    )
 
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(

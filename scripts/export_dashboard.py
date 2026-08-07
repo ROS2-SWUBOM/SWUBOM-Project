@@ -226,10 +226,21 @@ def main() -> None:
         f.write("\n")
 
     # 파이프라인 CycloneDX 문서를 대시보드 다운로드용으로 동기화
-    cdx_src = OUTPUT_DIR / "ros2_sbom.enriched.cdx.json"
-    if cdx_src.exists():
+    # NIS 기본항목 주입본(run_stage3/run_nis_compliance 산출)이 있으면 우선
+    cdx_src = None
+    for candidate in ("ros2_sbom.nis.cdx.json", "ros2_sbom.enriched.cdx.json"):
+        if (OUTPUT_DIR / candidate).exists():
+            cdx_src = OUTPUT_DIR / candidate
+            break
+    if cdx_src is not None:
         (args.output_dir / "sbom.cdx.json").write_bytes(cdx_src.read_bytes())
-        print("[sbom.cdx.json] CycloneDX 문서 동기화")
+        print(f"[sbom.cdx.json] CycloneDX 문서 동기화 ({cdx_src.name})")
+
+    # 국정원 NIS-SBOM 적합성 실측 리포트 → 대시보드 NIS 뷰 데이터
+    nis_src = OUTPUT_DIR / "nis_compliance_report.json"
+    if nis_src.exists():
+        (args.output_dir / "nis.json").write_bytes(nis_src.read_bytes())
+        print("[nis.json] NIS-SBOM 적합성 리포트 동기화")
     n_vuln = sum(1 for r in sbom if r.get("vulnerable"))
     n_lic = sum(1 for r in sbom if r["license"] != "—")
     print(f"[sbom.json] {len(sbom)}개 패키지 (라이선스 {n_lic}, CVE 매칭 {n_vuln})")
