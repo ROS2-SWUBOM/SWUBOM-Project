@@ -1,70 +1,37 @@
 {
   "scan": {
-    "scanId": 52,
+    "scanId": 1,
     "workspace": "Nav2 Navigation Stack",
     "workspacePath": "~/ros2_ws",
     "rosDistro": "HUMBLE",
     "os": "UBUNTU 22.04",
-    "scannedAt": "2026-08-07T18:10:35+09:00",
+    "scannedAt": "2026-08-07T18:28:56+09:00",
     "graphNodes": 261,
     "graphEdges": 1162,
-    "evidenceCoverage": 0.924
+    "evidenceCoverage": 1.0
   },
   "kpi": {
     "packages": 40,
     "packagesSpark": [
-      40,
-      40,
-      40,
-      40,
-      40,
-      40,
-      40,
-      40,
-      40,
-      40,
-      40,
       40
     ],
     "components": 246,
     "componentsSpark": [
-      246,
-      246,
-      246,
-      246,
-      246,
-      246,
-      246,
-      246,
-      246,
-      246,
-      246,
       246
     ],
     "openFindings": 3,
     "criticalFindings": 0,
     "findingsSpark": [
-      3,
-      3,
-      3,
-      3,
-      3,
-      3,
-      3,
-      3,
-      3,
-      3,
-      3,
       3
     ]
   },
   "trust": {
-    "scts": 0.71,
-    "behavior": 0.28,
+    "scts": 0.712,
+    "behavior": 0.2799999999999999,
     "impact": 1.0,
     "behaviorWeight": 0.4,
     "impactWeight": 0.6,
-    "delta": 0.06
+    "delta": 0.0
   },
   "severity": {
     "critical": 0,
@@ -105,10 +72,13 @@
     "evidenceMissing": 0,
     "interfaces": [
       "/cmd_vel",
-      "/initialpose",
-      "/navigate_to_pose",
-      "/follow_path",
-      "/emergency_stop"
+      "/cmd_vel_nav",
+      "/ackermann_cmd",
+      "/drive",
+      "/steering",
+      "/throttle",
+      "/brake",
+      "/reset_controller"
     ]
   },
   "sctsEvidence": {
@@ -162,88 +132,84 @@
   },
   "trend": {
     "labels": [
-      "W27",
-      "W28",
-      "W29",
-      "W30",
-      "W31",
-      "W32",
-      "W33",
-      "W34",
-      "W35",
-      "W36",
-      "W37",
-      "W38"
+      "08-07"
     ],
     "openFindings": [
-      172,
-      168,
-      171,
-      160,
-      155,
-      158,
-      149,
-      150,
-      142,
-      140,
-      139,
-      134
+      3
     ],
     "criticalFindings": [
-      21,
-      21,
-      19,
-      19,
-      18,
-      17,
-      15,
-      16,
-      14,
-      13,
-      12,
-      12
+      0
     ],
     "scts": [
-      0.42,
-      0.44,
-      0.47,
-      0.52,
-      0.55,
-      0.58,
-      0.61,
-      0.63,
-      0.66,
-      0.68,
-      0.7,
-      0.71
+      0.712
     ],
     "behavior": [
-      0.11,
-      0.12,
-      0.14,
-      0.17,
-      0.19,
-      0.21,
-      0.23,
-      0.24,
-      0.26,
-      0.27,
-      0.28,
-      0.28
+      0.2799999999999999
     ],
     "impact": [
-      0.63,
-      0.66,
-      0.69,
-      0.75,
-      0.79,
-      0.83,
-      0.86,
-      0.89,
-      0.93,
-      0.96,
-      0.98,
       1.0
     ]
-  }
+  },
+  "actions": [
+    {
+      "severity": "high",
+      "title": {
+        "en": "Quarantine d2_unknown_obfuscation & verify provenance",
+        "ko": "d2_unknown_obfuscation 격리 및 출처 증빙 확인"
+      },
+      "desc": {
+        "en": "Behavior-based detection (suspicious obfuscation behavior, confidence 90%). Verify the package origin or remove it from the workspace.",
+        "ko": "행동 기반 탐지(suspicious obfuscation behavior, 신뢰도 90%). 패키지 출처를 증빙하거나 워크스페이스에서 제거하세요."
+      },
+      "effect": {
+        "en": "Open findings −1",
+        "ko": "미해결 진단 −1"
+      },
+      "effect2": {
+        "en": "HIGH · S4-003",
+        "ko": "HIGH · S4-003"
+      },
+      "to": "/findings"
+    },
+    {
+      "severity": "med",
+      "title": {
+        "en": "Quarantine d2_unknown_network & verify provenance",
+        "ko": "d2_unknown_network 격리 및 출처 증빙 확인"
+      },
+      "desc": {
+        "en": "Behavior-based detection (suspicious network behavior, confidence 75%). Verify the package origin or remove it from the workspace.",
+        "ko": "행동 기반 탐지(suspicious network behavior, 신뢰도 75%). 패키지 출처를 증빙하거나 워크스페이스에서 제거하세요."
+      },
+      "effect": {
+        "en": "Open findings −1",
+        "ko": "미해결 진단 −1"
+      },
+      "effect2": {
+        "en": "MED · S4-001",
+        "ko": "MED · S4-001"
+      },
+      "to": "/findings"
+    },
+    {
+      "severity": "med",
+      "title": {
+        "en": "Quarantine d2_unknown_subprocess & verify provenance",
+        "ko": "d2_unknown_subprocess 격리 및 출처 증빙 확인"
+      },
+      "desc": {
+        "en": "Behavior-based detection (suspicious subprocess behavior, confidence 75%). Verify the package origin or remove it from the workspace.",
+        "ko": "행동 기반 탐지(suspicious subprocess behavior, 신뢰도 75%). 패키지 출처를 증빙하거나 워크스페이스에서 제거하세요."
+      },
+      "effect": {
+        "en": "Open findings −1",
+        "ko": "미해결 진단 −1"
+      },
+      "effect2": {
+        "en": "MED · S4-002",
+        "ko": "MED · S4-002"
+      },
+      "to": "/findings"
+    }
+  ]
 }

@@ -25,6 +25,10 @@ const ACTIONS: {
   { stripe: "var(--med)", titleKey: "ac3T", descKey: "ac3D", effectKey: "ac3E", effect2Key: "ac3E2", to: "/sbom" },
 ];
 
+const SEV_STRIPE = {
+  crit: "var(--crit)", high: "var(--high)", med: "var(--med)", low: "var(--low)",
+} as const;
+
 /* 주 단위 스캔 데이터이므로 7d≈최근 2회, 30d≈최근 5회, 90d≈12회 스캔으로 매핑 */
 const RANGE_POINTS = { "7d": 2, "30d": 5, "90d": 12 } as const;
 type Range = keyof typeof RANGE_POINTS;
@@ -154,20 +158,35 @@ export function Overview() {
             <span className="hint">{t("acH")}</span>
             <Link className="more" to="/findings">{t("allFind")}</Link>
           </div>
-          {ACTIONS.map((a) => (
-            <div className="action" key={a.titleKey} style={{ borderLeft: `3px solid ${a.stripe}` }}>
-              <div className="a-body">
-                <b>{t(a.titleKey)}</b>
-                <span>{t(a.descKey)}</span>
-              </div>
-              <div className="a-eff">
-                <i>{t("effect")}</i>
-                <b>{t(a.effectKey)}</b>
-                <span>{t(a.effect2Key)}</span>
-              </div>
-              <Link className="btn" to={a.to}>{t("acBtn")}</Link>
-            </div>
-          ))}
+          {data.actions?.length
+            ? data.actions.map((a) => (
+                <div className="action" key={a.effect2[lang]} style={{ borderLeft: `3px solid ${SEV_STRIPE[a.severity]}` }}>
+                  <div className="a-body">
+                    <b>{a.title[lang]}</b>
+                    <span>{a.desc[lang]}</span>
+                  </div>
+                  <div className="a-eff">
+                    <i>{t("effect")}</i>
+                    <b>{a.effect[lang]}</b>
+                    <span>{a.effect2[lang]}</span>
+                  </div>
+                  <Link className="btn" to={a.to}>{t("acBtn")}</Link>
+                </div>
+              ))
+            : ACTIONS.map((a) => (
+                <div className="action" key={a.titleKey} style={{ borderLeft: `3px solid ${a.stripe}` }}>
+                  <div className="a-body">
+                    <b>{t(a.titleKey)}</b>
+                    <span>{t(a.descKey)}</span>
+                  </div>
+                  <div className="a-eff">
+                    <i>{t("effect")}</i>
+                    <b>{t(a.effectKey)}</b>
+                    <span>{t(a.effect2Key)}</span>
+                  </div>
+                  <Link className="btn" to={a.to}>{t("acBtn")}</Link>
+                </div>
+              ))}
           <div className="trust-strip">
             <div className="ts-gauge">
               <Gauge value={trust.scts} size={126} thick={12} />

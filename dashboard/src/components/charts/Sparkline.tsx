@@ -10,7 +10,9 @@ export function Sparkline({ data, color = "var(--accent)" }: Props) {
   const mn = Math.min(...data);
   const mx = Math.max(...data);
   const rg = mx - mn || 1;
-  const X = (i: number) => 2 + (i * (W - 8)) / (data.length - 1);
+  // 데이터 1점(첫 스캔 이력)일 때 0으로 나누기 방지 — 중앙 단일점으로 렌더
+  const X = (i: number) =>
+    data.length < 2 ? W / 2 : 2 + (i * (W - 8)) / (data.length - 1);
   const Y = (v: number) => H - 5 - ((v - mn) / rg) * (H - 10);
   const pts = data.map((v, i) => [X(i), Y(v)] as [number, number]);
   const line = smoothPath(pts);

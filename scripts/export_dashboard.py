@@ -184,6 +184,101 @@ def build_findings(stage4: dict | None, cve: dict | None, impact: dict | None) -
     return {"cve": cve_rows, "config": config_rows, "triage": triage}
 
 
+_SEVERITY_ORDER = {"crit": 0, "high": 1, "med": 2, "low": 3}
+
+
+def build_actions(findings: dict) -> list[dict]:
+    """실측 finding → Action Center 카드 (심각도 높은 순 최대 3건).
+
+    CVE finding은 버전 업그레이드, 행동 기반 finding은 격리·출처 증빙 액션으로 변환.
+    """
+    rows = sorted(
+        findings["cve"] + findings["config"],
+        key=lambda r: (_SEVERITY_ORDER[r["severity"]], -r["confidence"]),
+    )
+    actions = []
+    for row in rows[:3]:
+        pkg = row["pkg"].split(" ")[0]
+        if row.get("cve"):
+            fix = row.get("fix", {}).get("en", "")
+            title = {"en": f"Upgrade {row['pkg']}", "ko": f"{row['pkg']} 업그레이드"}
+            desc = _loc(f"{row['cve']} — {row['desc']['en'][:120]}")
+            effect = _loc(fix if fix != "—" else row["cve"])
+        else:
+            title = {
+                "en": f"Quarantine {pkg} & verify provenance",
+                "ko": f"{pkg} 격리 및 출처 증빙 확인",
+            }
+            desc = {
+                "en": f"Behavior-based detection ({row['status']['label']['en']}, confidence {row['confidence']}%). Verify the package origin or remove it from the workspace.",
+                "ko": f"행동 기반 탐지({row['status']['label']['en']}, 신뢰도 {row['confidence']}%). 패키지 출처를 증빙하거나 워크스페이스에서 제거하세요.",
+            }
+            effect = {"en": "Open findings −1", "ko": "미해결 진단 −1"}
+        actions.append({
+            "severity": row["severity"],
+            "title": title,
+            "desc": desc,
+            "effect": effect,
+            "effect2": _loc(f"{row['severity'].upper()} · {row['id']}"),
+            "to": "/findings",
+        })
+    return actions
+
+
+def load_critical_interfaces(config_path: Path) -> list[str]:
+    """config/critical_interfaces.yaml에서 인터페이스 이름 목록 (weight 내림차순).
+
+    PyYAML 의존을 피하기 위해 라인 파싱 — 이 파일의 구조(name/weight 필드)에만 의존한다.
+    """
+    if not config_path.exists():
+        return []
+    entries: list[tuple[float, str]] = []
+    name, weight = None, 0.0
+    for line in config_path.read_text(encoding="utf-8").splitlines():
+        stripped = line.strip()
+        if stripped.startswith("- name:"):
+            if name:
+                entries.append((weight, name))
+            name, weight = stripped.split(":", 1)[1].strip(), 0.0
+        elif stripped.startswith("weight:") and name:
+            try:
+                weight = float(stripped.split(":", 1)[1].strip())
+            except ValueError:
+                pass
+    if name:
+        entries.append((weight, name))
+    return [n for _, n in sorted(entries, key=lambda e: -e[0])]
+
+
+def append_scan_history(summary: dict, history_path: Path) -> tuple[int, dict]:
+    """스캔 이력에 이번 스냅샷을 추가하고 (scanId, trend 시리즈)를 반환한다."""
+    history = load_json(history_path) or []
+    history.append({
+        "at": summary["scan"]["scannedAt"],
+        "openFindings": summary["kpi"]["openFindings"],
+        "criticalFindings": summary["kpi"]["criticalFindings"],
+        "packages": summary["kpi"]["packages"],
+        "components": summary["kpi"]["components"],
+        "scts": summary["trust"]["scts"],
+        "behavior": summary["trust"]["behavior"],
+        "impact": summary["trust"]["impact"],
+    })
+    with open(history_path, "w") as f:
+        json.dump(history, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+
+    recent = history[-12:]
+    trend = {
+        "labels": [e["at"][5:10] for e in recent],  # MM-DD
+        "openFindings": [e["openFindings"] for e in recent],
+        "criticalFindings": [e["criticalFindings"] for e in recent],
+        "scts": [e["scts"] for e in recent],
+        "behavior": [e["behavior"] for e in recent],
+        "impact": [e["impact"] for e in recent],
+    }
+    return len(history), trend
+
+
 def aggregate_runtime_surface(stage2: dict) -> dict:
     """워크스페이스 전체 runtime surface — 패키지 간 중복(전역 오염) 제거를 위해
     고유 경로 기준으로 집계한다."""
@@ -249,16 +344,28 @@ def update_summary(
 
     summary["kpi"]["packages"] = n_pkgs
     summary["kpi"]["components"] = n_comps
-    # 스캔 이력이 아직 없으므로 스파크라인은 현재값 평평한 시리즈 (목 추이와 혼용 방지)
-    summary["kpi"]["packagesSpark"] = [n_pkgs] * 12
-    summary["kpi"]["componentsSpark"] = [n_comps] * 12
-    updated.append("kpi.packages/components(+spark)")
+    updated.append("kpi.packages/components")
 
     summary["ecosystems"] = eco
     updated.append("ecosystems")
 
     summary["runtimeSurface"] = aggregate_runtime_surface(stage2)
     updated.append("runtimeSurface")
+
+    # 증거 커버리지: finding→파일 매핑 비율 (stage5 impact 실측)
+    coverage = (impact or {}).get("coverage") or {}
+    if coverage:
+        total_f = coverage.get("total_findings", 0)
+        summary["scan"]["evidenceCoverage"] = (
+            round(coverage.get("findings_mapped_to_file", 0) / total_f, 3) if total_f else 1.0
+        )
+        updated.append("scan.evidenceCoverage")
+
+    # 핵심 인터페이스 목록: Stage 5 critical config 실측
+    interfaces = load_critical_interfaces(PROJECT_ROOT / "config" / "critical_interfaces.yaml")
+    if interfaces:
+        summary["reachability"]["interfaces"] = interfaces[:8]
+        updated.append("reachability.interfaces")
 
     # --findings 시 진단 계열도 실측으로 (심각도·집중 패키지·KPI·도달성)
     if findings is not None:
@@ -285,7 +392,8 @@ def update_summary(
                 "evidenceMissing": findings["triage"]["needsEvidence"],
             }
         )
-        updated.append("severity/topAffected/kpi.findings/reachability")
+        summary["actions"] = build_actions(findings)
+        updated.append("severity/topAffected/kpi.findings/reachability/actions")
 
     # SCTS는 behavior/impact 둘 다 산출됐을 때만 반영 (partial이면 목데이터 유지)
     if scts and scts.get("behavior_trust") is not None and scts.get("impact_trust") is not None:
@@ -299,6 +407,26 @@ def update_summary(
             }
         )
         updated.append("trust")
+
+    # 스캔 이력 → scanId·추이·스파크라인·SCTS delta
+    # (trust 갱신 뒤에 실행해야 이력·delta가 최종 실측값을 기록한다)
+    prev_scts = None
+    history_path = OUTPUT_DIR / "scan_history.json"
+    prev_history = load_json(history_path) or []
+    if prev_history:
+        prev_scts = prev_history[-1].get("scts")
+    scan_id, trend = append_scan_history(summary, history_path)
+    recent = (load_json(history_path) or [])[-12:]
+    summary["scan"]["scanId"] = scan_id
+    summary["trend"] = trend
+    summary["kpi"]["packagesSpark"] = [h["packages"] for h in recent]
+    summary["kpi"]["componentsSpark"] = [h["components"] for h in recent]
+    summary["kpi"]["findingsSpark"] = trend["openFindings"]
+    # 첫 스캔은 비교 대상이 없으므로 delta 0 (목데이터 delta 잔재 제거)
+    summary["trust"]["delta"] = (
+        round(summary["trust"]["scts"] - prev_scts, 2) if prev_scts is not None else 0.0
+    )
+    updated.append("scan.scanId/trend/sparks/trust.delta")
 
     with open(path, "w") as f:
         json.dump(summary, f, ensure_ascii=False, indent=2)
@@ -315,13 +443,15 @@ def main() -> None:
                     help="stage4 findings 경로 (기본 output/stage4_findings.json, D2는 output/_audit/d2_stage4_overlay.json)")
     ap.add_argument("--impact-file", type=Path, default=None,
                     help="stage5 impact 경로 재정의 (unknown 주입 테스트는 output/stage5_impact_with_unknown.json)")
+    ap.add_argument("--scts-file", type=Path, default=None,
+                    help="SCTS scores 경로 재정의 (unknown 주입 테스트는 output/final_reports_with_unknown/scts_scores.json)")
     ap.add_argument("--output-dir", type=Path, default=DATA_DIR)
     args = ap.parse_args()
 
     stage2 = load_json(OUTPUT_DIR / "stage2_metadata.enriched.json", required=True)
     cve = load_json(OUTPUT_DIR / "cve_findings.json")
     impact = load_json(args.impact_file or OUTPUT_DIR / "stage5_impact.json")
-    scts = load_json(OUTPUT_DIR / "final_reports_clean" / "scts_scores.json")
+    scts = load_json(args.scts_file or OUTPUT_DIR / "final_reports_clean" / "scts_scores.json")
 
     findings_data = None
     if args.findings:
@@ -365,11 +495,11 @@ def main() -> None:
     if args.summary:
         updated = update_summary(stage2, impact, scts, findings=findings_data)
         print(f"[summary.json] 실측 갱신: {', '.join(updated)}")
-        mocks = ["scanId", "evidenceCoverage", "trend", "sctsEvidence", "Action Center(i18n)"]
+        mocks = ["sctsEvidence(산출 근거 표)"]
         if findings_data is None:
-            mocks = ["severity", "topAffected", "reachability"] + mocks
+            mocks = ["severity", "topAffected", "reachability", "Action Center"] + mocks
         if "trust" not in updated:
-            mocks.append("trust(SCTS impact 미산출)")
+            mocks.append("trust(SCTS impact 미산출 — --scts-file 지정 검토)")
         print(f"[summary.json] 목데이터 유지: {', '.join(mocks)}")
     print("완료 — dashboard/public/data/ 갱신됨")
 

@@ -28,7 +28,11 @@ export function LineChart({ series, labels, label, max, ticks = 4, xEvery = 2, f
 
   const W = 720, H = 308, padL = 44, padR = 18, padT = 18, padB = 32;
   const maxV = max ?? Math.max(...series.flatMap((s) => s.data)) * 1.15;
-  const X = (i: number) => padL + (i * (W - padL - padR)) / (labels.length - 1);
+  // 라벨 1개(첫 스캔 이력)일 때 0으로 나누기 방지 — 중앙 단일점으로 렌더
+  const X = (i: number) =>
+    labels.length < 2
+      ? padL + (W - padL - padR) / 2
+      : padL + (i * (W - padL - padR)) / (labels.length - 1);
   const Y = (v: number) => H - padB - (v / maxV) * (H - padT - padB);
   const format = (v: number) => (fmt ? fmt(v) : String(Math.round(v)));
 

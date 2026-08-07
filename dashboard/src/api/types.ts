@@ -90,6 +90,7 @@ export interface Summary {
   reachability: Reachability;
   trend: TrendSeries;
   sctsEvidence: { behavior: EvidenceMetric[]; impact: EvidenceMetric[] };
+  actions?: ActionItem[];
 }
 
 export interface LocalizedText {
@@ -196,4 +197,15 @@ export interface NisReport {
   component_count: number;
   summary: { ok: number; part: number; miss: number; na: number; score_pct: number };
   items: NisReportItem[];
+}
+
+/* Action Center 실측 카드 — export_dashboard --findings 가 finding에서 생성.
+   summary.actions 가 있으면 Overview가 이걸 렌더링, 없으면 i18n 데모 카드 폴백. */
+export interface ActionItem {
+  severity: SeverityKey;
+  title: LocalizedText;
+  desc: LocalizedText;
+  effect: LocalizedText;
+  effect2: LocalizedText;
+  to: string;
 }
