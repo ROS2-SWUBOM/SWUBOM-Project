@@ -1,0 +1,151 @@
+import { useApi } from "../api/useApi";
+import { getFindings, getSummary } from "../api/client";
+import { useI18n } from "../i18n/I18nContext";
+import { PageHead } from "../components/PageHead";
+import { PageError, PageLoading } from "../components/DataState";
+import { IconDownload } from "../components/icons";
+import { downloadSbom } from "../utils/exportSbom";
+import type { SeverityKey } from "../api/types";
+
+/* 보고서 지면(밝은 종이)용 심각도 배지 팔레트 — 다크 토큰과 분리 */
+const P_BADGE: Record<SeverityKey, { bg: string; c: string; label: string }> = {
+  crit: { bg: "#FBE2EB", c: "#B01E55", label: "CRITICAL" },
+  high: { bg: "#F1E4FC", c: "#7A22C4", label: "HIGH" },
+  med: { bg: "#E3E8FA", c: "#3346A8", label: "MEDIUM" },
+  low: { bg: "#DDF3EC", c: "#0E8F72", label: "LOW" },
+};
+
+export function Reports() {
+  const { t, lang } = useI18n();
+  const summaryApi = useApi(getSummary);
+  const findingsApi = useApi(getFindings);
+
+  if (summaryApi.loading || findingsApi.loading) return <PageLoading />;
+  if (summaryApi.error || !summaryApi.data) return <PageError error={summaryApi.error} onRetry={summaryApi.refetch} />;
+  if (findingsApi.error || !findingsApi.data) return <PageError error={findingsApi.error} onRetry={findingsApi.refetch} />;
+
+  const { scan, kpi, trust, severity, reachability } = summaryApi.data;
+  const sevMax = Math.max(severity.critical, severity.high, severity.medium, severity.low, 1);
+  const topCve = findingsApi.data.cve.slice(0, 3);
+  const genAt = scan.scannedAt.replace("T", " ").slice(0, 16);
+
+  return (
+    <>
+      <PageHead code="RP·06" title={t("rpTitle")} sub={t("rpSub")} />
+      <div className="grid">
+        <div className="card span-4">
+          <div className="card-head"><h2>{t("rpOptT")}</h2></div>
+          <div className="form-row">
+            <label htmlFor="rWs">{t("rpWs")}</label>
+            <select className="select" id="rWs">
+              <option>Nav2 Navigation Stack (~/ros2_ws)</option>
+              <option>TurtleBot3 Simulation</option>
+            </select>
+          </div>
+          <div className="form-row">
+            <label htmlFor="rType">{t("rpType")}</label>
+            <select className="select" id="rType">
+              <option>{t("rpT1")}</option>
+              <option>{t("rpT2")}</option>
+              <option>{t("rpT3")}</option>
+              <option>{t("rpT4")}</option>
+              <option>{t("rpT5")}</option>
+            </select>
+          </div>
+          <div className="form-row">
+            <label htmlFor="rRange">{t("rpRange")}</label>
+            <select className="select" id="rRange">
+              <option>{t("rpR1")}</option>
+              <option>{t("rpR2")}</option>
+              <option>{t("rpR3")}</option>
+            </select>
+          </div>
+          <div className="form-row">
+            <label>{t("rpInc")}</label>
+            <label className="check"><input type="checkbox" defaultChecked /> <span>{t("rpI1")}</span></label>
+            <label className="check"><input type="checkbox" defaultChecked /> <span>{t("rpI2")}</span></label>
+            <label className="check"><input type="checkbox" defaultChecked /> <span>{t("rpI3")}</span></label>
+            <label className="check"><input type="checkbox" /> <span>{t("rpI4")}</span></label>
+          </div>
+          <div className="form-row">
+            <label htmlFor="rDetail">{t("rpDetail")}</label>
+            <input type="range" className="range" id="rDetail" min={1} max={3} defaultValue={2} />
+            <div className="range-labs"><span>{t("rpD1")}</span><span>{t("rpD2")}</span><span>{t("rpD3")}</span></div>
+          </div>
+          <button className="btn primary block"><IconDownload />{t("rpGen")}</button>
+        </div>
+
+        <div className="span-8">
+          <div style={{ display: "flex", gap: 10, justifyContent: "flex-end", marginBottom: 12 }}>
+            <button className="btn" onClick={() => downloadSbom()}>{t("sbExport")}</button>
+            <button className="btn primary"><IconDownload />{t("rpPdf")}</button>
+          </div>
+          <div className="paper">
+            <div className="paper-head">
+              <div>
+                <h3>{t("ppTitle")}</h3>
+                <div className="p-sub">
+                  <span>{scan.workspace} · ROS 2 {scan.rosDistro} · {scan.os} · </span>
+                  {lang === "ko" ? `생성일 ${genAt} KST` : `Generated ${genAt} KST`}
+                </div>
+              </div>
+              <div className="p-brand"><i />SWUBOM</div>
+            </div>
+            <div className="p-sec">{t("ppExecT")}</div>
+            <p style={{ margin: 0 }}>
+              {lang === "ko"
+                ? `${kpi.packages}개 패키지(${kpi.components}개 구성요소) 중 ${kpi.openFindings}건의 진단이 미해결 상태입니다. 핵심 제어 인터페이스까지 검증된 도달 경로를 보유한 취약 구성요소는 ${reachability.reachable}개이며, 격리가 검증된 구성요소 ${reachability.verifiedNotReachable}개에는 SCTS 감점 완화가 적용되었습니다.`
+                : `Of ${kpi.packages} packages (${kpi.components} components), ${kpi.openFindings} findings remain open. ${reachability.reachable} vulnerable components hold a verified reachable path to a critical control interface; deduction relief is applied for ${reachability.verifiedNotReachable} components with verified isolation.`}
+            </p>
+            <div className="p-stats">
+              <div className="p-stat"><b>{kpi.packages}</b><span>{t("ppS1")}</span></div>
+              <div className="p-stat"><b>{kpi.openFindings}</b><span>{t("ppS2")}</span></div>
+              <div className="p-stat"><b>{reachability.reachable}</b><span>{t("ppS3")}</span></div>
+              <div className="p-stat"><b style={{ color: "#2563EB" }}>{trust.scts.toFixed(2)}</b><span>SCTS · {t("good")}</span></div>
+            </div>
+            <div className="p-sec">{t("ppBarsT")}</div>
+            <div className="p-bars">
+              <div className="p-bar"><b>{severity.critical}</b><i style={{ height: `${(severity.critical / sevMax) * 80}%`, background: "#D6336C" }} /></div>
+              <div className="p-bar"><b>{severity.high}</b><i style={{ height: `${(severity.high / sevMax) * 80}%`, background: "#9333EA" }} /></div>
+              <div className="p-bar"><b>{severity.medium}</b><i style={{ height: `${(severity.medium / sevMax) * 80}%`, background: "#4056C9" }} /></div>
+              <div className="p-bar"><b>{severity.low}</b><i style={{ height: `${(severity.low / sevMax) * 80}%`, background: "#0E8F72" }} /></div>
+            </div>
+            <div className="p-bar-labs">
+              <span>{t("sevC")}</span><span>{t("sevH")}</span><span>{t("sevM")}</span><span>{t("sevL")}</span>
+            </div>
+            <div className="p-sec">{t("ppTopT")}</div>
+            <table>
+              <thead>
+                <tr>
+                  <th>{t("thPkg")}</th><th>CVE</th><th>{t("thSev")}</th>
+                  <th>CVSS</th><th>{t("thReach")}</th><th>{t("thFix")}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {topCve.map((f) => (
+                  <tr key={f.id}>
+                    <td>{f.pkg}</td>
+                    <td style={{ fontFamily: "var(--mono)" }}>{f.cve}</td>
+                    <td><span className="p-badge" style={{ background: P_BADGE[f.severity].bg, color: P_BADGE[f.severity].c }}>{P_BADGE[f.severity].label}</span></td>
+                    <td>{f.cvss}</td>
+                    <td>{f.status.label[lang]}</td>
+                    <td>{f.fix?.[lang] ?? "—"}</td>
+                  </tr>
+                ))}
+                {topCve.length === 0 && (
+                  <tr><td colSpan={6} style={{ textAlign: "center", color: "var(--paper-ink-2)" }}>
+                    {lang === "ko" ? "매칭된 CVE가 없습니다" : "No CVEs matched"}
+                  </td></tr>
+                )}
+              </tbody>
+            </table>
+            <div className="p-foot">
+              <span>SWUBOM v1.4 · CycloneDX 1.5 · NIS-SBOM v1.0 mapped</span>
+              <span>{t("ppPage")}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}

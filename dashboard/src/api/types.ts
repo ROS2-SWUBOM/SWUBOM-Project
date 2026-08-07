@@ -1,0 +1,178 @@
+/* Data contract between the ros2_sbom pipeline and the dashboard.
+   Served as static JSON during development (/data/*.json);
+   the same shapes will later be served by a FastAPI backend. */
+
+export type Ecosystem = "ros" | "apt" | "pip" | "unknown";
+export type Severity = "critical" | "high" | "medium" | "low";
+
+export interface ScanMeta {
+  scanId: number;
+  workspace: string;
+  workspacePath: string;
+  rosDistro: string;
+  os: string;
+  scannedAt: string;
+  graphNodes: number;
+  graphEdges: number;
+  evidenceCoverage: number; // 0..1
+}
+
+export interface Kpi {
+  packages: number;
+  packagesSpark: number[];
+  components: number;
+  componentsSpark: number[];
+  openFindings: number;
+  criticalFindings: number;
+  findingsSpark: number[];
+}
+
+export interface TrustScores {
+  scts: number;
+  behavior: number;
+  impact: number;
+  behaviorWeight: number;
+  impactWeight: number;
+  delta: number; // vs previous scan
+}
+
+export interface SeverityCounts {
+  critical: number;
+  high: number;
+  medium: number;
+  low: number;
+}
+
+export interface AffectedPackage {
+  name: string;
+  findings: number;
+}
+
+export interface EcosystemCounts {
+  ros: number;
+  apt: number;
+  pip: number;
+  unknown: number;
+}
+
+export interface RuntimeSurface {
+  executables: number;
+  libraries: number;
+  launchFiles: number;
+  pluginLibs: number;
+  msgInterfaces: number;
+}
+
+export interface Reachability {
+  reachable: number;
+  verifiedNotReachable: number;
+  evidenceMissing: number;
+  interfaces: string[];
+}
+
+export interface TrendSeries {
+  labels: string[];
+  openFindings: number[];
+  criticalFindings: number[];
+  scts: number[];
+  behavior: number[];
+  impact: number[];
+}
+
+export interface Summary {
+  scan: ScanMeta;
+  kpi: Kpi;
+  trust: TrustScores;
+  severity: SeverityCounts;
+  topAffected: AffectedPackage[];
+  ecosystems: EcosystemCounts;
+  runtimeSurface: RuntimeSurface;
+  reachability: Reachability;
+  trend: TrendSeries;
+  sctsEvidence: { behavior: EvidenceMetric[]; impact: EvidenceMetric[] };
+}
+
+export interface LocalizedText {
+  en: string;
+  ko: string;
+}
+
+export type SeverityKey = "crit" | "high" | "med" | "low";
+export type BadgeCls = "crit" | "high" | "med" | "low" | "ok";
+
+export interface Finding {
+  severity: SeverityKey;
+  id: string;
+  pkg: string;
+  confidence: number;
+  status: { cls: BadgeCls; label: LocalizedText };
+  file: LocalizedText;
+  title: LocalizedText;
+  desc: LocalizedText;
+  /* CVE findings only */
+  cve?: string;
+  cvss?: string;
+  fix?: LocalizedText;
+}
+
+export interface FindingsData {
+  cve: Finding[];
+  config: Finding[];
+  triage: { verifiedNotReachable: number; reachable: number; needsEvidence: number };
+}
+
+export type GraphNodeType = "comp" | "exe" | "node" | "topic" | "crit";
+
+export interface GraphNode {
+  id: string;
+  x: number;
+  y: number;
+  type: GraphNodeType;
+  label: string;
+  sub?: string;
+  vuln?: boolean;
+}
+
+export interface GraphEdge {
+  from: string;
+  to: string;
+  paths: number[];
+}
+
+export interface ImpactPath {
+  k: number;
+  confidence: number;
+  verdict: { cls: BadgeCls; label: LocalizedText };
+  route: string;
+  steps: { en: [string, string][]; ko: [string, string][] };
+}
+
+export interface ImpactData {
+  stats: { nodes: number; edges: number; coverage: number; candidatePaths: number; target: string };
+  focus: { pkg: string; cve: string };
+  graph: {
+    layers: { label: string; x: number }[];
+    nodes: GraphNode[];
+    edges: GraphEdge[];
+  };
+  paths: ImpactPath[];
+}
+
+export interface EvidenceMetric {
+  labelKey: string; // i18n dict key (bm1..bm4, im1..im3)
+  value: string;
+  weight: number;
+  contrib: string;
+  negative?: boolean;
+}
+
+export interface SbomPackage {
+  name: string;
+  version: string;
+  ecosystem: Ecosystem;
+  purl: string;
+  license: string;
+  integrity: "verified" | "unsigned" | "missing";
+  vulnerable?: boolean;
+  links: string[];
+}

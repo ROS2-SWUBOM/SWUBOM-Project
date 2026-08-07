@@ -1,0 +1,253 @@
+{
+  "scan": {
+    "scanId": 52,
+    "workspace": "Nav2 Navigation Stack",
+    "workspacePath": "~/ros2_ws",
+    "rosDistro": "HUMBLE",
+    "os": "UBUNTU 22.04",
+    "scannedAt": "2026-07-17T03:07:58+09:00",
+    "graphNodes": 251,
+    "graphEdges": 1156,
+    "evidenceCoverage": 0.924
+  },
+  "kpi": {
+    "packages": 40,
+    "packagesSpark": [
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40
+    ],
+    "components": 246,
+    "componentsSpark": [
+      246,
+      246,
+      246,
+      246,
+      246,
+      246,
+      246,
+      246,
+      246,
+      246,
+      246,
+      246
+    ],
+    "openFindings": 134,
+    "criticalFindings": 12,
+    "findingsSpark": [
+      172,
+      168,
+      171,
+      160,
+      155,
+      158,
+      149,
+      150,
+      142,
+      140,
+      139,
+      134
+    ]
+  },
+  "trust": {
+    "scts": 0.71,
+    "behavior": 0.28,
+    "impact": 1.0,
+    "behaviorWeight": 0.4,
+    "impactWeight": 0.6,
+    "delta": 0.06
+  },
+  "severity": {
+    "critical": 12,
+    "high": 34,
+    "medium": 61,
+    "low": 27
+  },
+  "topAffected": [
+    {
+      "name": "PyYAML",
+      "findings": 3
+    },
+    {
+      "name": "nav2_bringup",
+      "findings": 2
+    },
+    {
+      "name": "nav2_amcl",
+      "findings": 2
+    },
+    {
+      "name": "numpy",
+      "findings": 1
+    }
+  ],
+  "ecosystems": {
+    "ros": 118,
+    "apt": 128,
+    "pip": 0,
+    "unknown": 0
+  },
+  "runtimeSurface": {
+    "executables": 13,
+    "libraries": 123,
+    "launchFiles": 1,
+    "pluginLibs": 9,
+    "msgInterfaces": 68
+  },
+  "reachability": {
+    "reachable": 2,
+    "verifiedNotReachable": 5,
+    "evidenceMissing": 1,
+    "interfaces": [
+      "/cmd_vel",
+      "/initialpose",
+      "/navigate_to_pose",
+      "/follow_path",
+      "/emergency_stop"
+    ]
+  },
+  "sctsEvidence": {
+    "behavior": [
+      {
+        "labelKey": "bm1",
+        "value": "0.932",
+        "weight": 0.35,
+        "contrib": "0.326"
+      },
+      {
+        "labelKey": "bm2",
+        "value": "0.41",
+        "weight": 0.35,
+        "contrib": "0.144"
+      },
+      {
+        "labelKey": "bm3",
+        "value": "0.76",
+        "weight": 0.15,
+        "contrib": "0.114"
+      },
+      {
+        "labelKey": "bm4",
+        "value": "−0.30",
+        "weight": 0.15,
+        "contrib": "−0.045",
+        "negative": true
+      }
+    ],
+    "impact": [
+      {
+        "labelKey": "im1",
+        "value": "8 / 8",
+        "weight": 0.5,
+        "contrib": "0.500"
+      },
+      {
+        "labelKey": "im2",
+        "value": "1.00",
+        "weight": 0.3,
+        "contrib": "0.300"
+      },
+      {
+        "labelKey": "im3",
+        "value": "1.00",
+        "weight": 0.2,
+        "contrib": "0.200"
+      }
+    ]
+  },
+  "trend": {
+    "labels": [
+      "W27",
+      "W28",
+      "W29",
+      "W30",
+      "W31",
+      "W32",
+      "W33",
+      "W34",
+      "W35",
+      "W36",
+      "W37",
+      "W38"
+    ],
+    "openFindings": [
+      172,
+      168,
+      171,
+      160,
+      155,
+      158,
+      149,
+      150,
+      142,
+      140,
+      139,
+      134
+    ],
+    "criticalFindings": [
+      21,
+      21,
+      19,
+      19,
+      18,
+      17,
+      15,
+      16,
+      14,
+      13,
+      12,
+      12
+    ],
+    "scts": [
+      0.42,
+      0.44,
+      0.47,
+      0.52,
+      0.55,
+      0.58,
+      0.61,
+      0.63,
+      0.66,
+      0.68,
+      0.7,
+      0.71
+    ],
+    "behavior": [
+      0.11,
+      0.12,
+      0.14,
+      0.17,
+      0.19,
+      0.21,
+      0.23,
+      0.24,
+      0.26,
+      0.27,
+      0.28,
+      0.28
+    ],
+    "impact": [
+      0.63,
+      0.66,
+      0.69,
+      0.75,
+      0.79,
+      0.83,
+      0.86,
+      0.89,
+      0.93,
+      0.96,
+      0.98,
+      1.0
+    ]
+  }
+}
