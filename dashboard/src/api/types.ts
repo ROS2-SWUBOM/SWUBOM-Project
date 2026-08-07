@@ -176,3 +176,24 @@ export interface SbomPackage {
   vulnerable?: boolean;
   links: string[];
 }
+
+/* 국정원 NIS-SBOM 적합성 실측 리포트 — output/nis_compliance_report.json
+   (생성: scripts/run_stage3.py 또는 scripts/run_nis_compliance.py) */
+export type NisStatus = "ok" | "part" | "miss" | "na";
+
+export interface NisReportItem {
+  n: number;
+  field: string;
+  field_ko: string;
+  status: NisStatus;
+  coverage_pct: number;
+  detail: string;
+}
+
+export interface NisReport {
+  standard: string;
+  generated_at: string;
+  component_count: number;
+  summary: { ok: number; part: number; miss: number; na: number; score_pct: number };
+  items: NisReportItem[];
+}

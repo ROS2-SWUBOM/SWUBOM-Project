@@ -1,4 +1,4 @@
-import type { FindingsData, ImpactData, SbomPackage, Summary } from "./types";
+import type { FindingsData, ImpactData, NisReport, SbomPackage, Summary } from "./types";
 
 /* All dashboard data flows through this module.
    During development it reads static JSON from public/data/.
@@ -27,3 +27,4 @@ export const getSummary = () => get<Summary>("summary");
 export const getPackages = () => get<SbomPackage[]>("sbom");
 export const getFindings = () => get<FindingsData>("findings");
 export const getImpact = () => get<ImpactData>("impact");
+export const getNis = () => get<NisReport>("nis");

@@ -96,7 +96,9 @@ const en = {
   hybridHint: "Hybrid diagnostics — pip components are matched against CVE databases (blue); ROS·apt components are checked by behavior-based analysis (purple).",
   nisT: "NIS-SBOM guideline conformance",
   nisH: "NIS “SW Supply-Chain Security Guidelines” (May 2024) · Table 35 · NIS-SBOM basic fields v1.0",
-  nisOk: "Met", nisPart: "Partial", nisNa: "N/A",
+  nisOk: "Met", nisPart: "Partial", nisNa: "N/A", nisMiss: "Missing",
+  nisScore: "coverage",
+  nisStatic: "Measured report (nis.json) not found — showing design-time expectations. Run scripts/export_dashboard.py to switch to measured values.",
   rpT5: "NIS supply-chain guideline conformance (NIS-SBOM)",
 };
 const ko: typeof en = {
@@ -195,7 +197,9 @@ const ko: typeof en = {
   hybridHint: "하이브리드 진단 — pip 구성요소는 CVE 데이터베이스 매칭(파랑), ROS·apt 구성요소는 행위 기반 점검(보라)으로 진단합니다.",
   nisT: "국정원 NIS-SBOM 기본항목 적합성",
   nisH: "국가정보원 『SW 공급망 보안 가이드라인』(2024.05) 표 35 · NIS-SBOM 기본항목 v1.0",
-  nisOk: "충족", nisPart: "부분", nisNa: "해당없음",
+  nisOk: "충족", nisPart: "부분", nisNa: "해당없음", nisMiss: "미충족",
+  nisScore: "커버리지",
+  nisStatic: "실측 리포트(nis.json)가 없어 설계 기준을 표시 중입니다. scripts/export_dashboard.py 실행 시 실측치로 전환됩니다.",
   rpT5: "국정원 SW 공급망 가이드라인 적합성 (NIS-SBOM)",
 };
 export type DictKey = keyof typeof en;

@@ -14,8 +14,36 @@
       {
         "name": "ros2_sbom:source_stage",
         "value": "stage2_metadata"
+      },
+      {
+        "name": "nis:sbom_standard",
+        "value": "NIS-SBOM 1.0 / CycloneDX 1.6"
+      },
+      {
+        "name": "nis:sbom_type",
+        "value": "Analyzed"
+      },
+      {
+        "name": "nis:sbom_id",
+        "value": "SWUBOM-20260807-000004"
+      },
+      {
+        "name": "nis:vul_db",
+        "value": "OSV, NVD(CVE)"
       }
-    ]
+    ],
+    "timestamp": "2026-08-07T08:47:50+00:00",
+    "authors": [
+      {
+        "name": "SWUBOM pipeline"
+      }
+    ],
+    "component": {
+      "type": "application",
+      "bom-ref": "product:nav2-navigation-stack",
+      "name": "Nav2 Navigation Stack",
+      "version": "ROS 2 Humble"
+    }
   },
   "components": [
     {
@@ -84,6 +112,40 @@
         {
           "name": "supply_chain:baseline_trust",
           "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ros2_ws/install/nav2_amcl"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-nav2-amcl\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "10"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "LGPL-2.1-or-later"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Mohammad Haghighipanah",
+        "contact": [
+          {
+            "name": "Mohammad Haghighipanah",
+            "email": "mohammad.haghighipanah@intel.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1d1d4543b8a5271ff9802a2b4b5ff9a55f1e961718fcd1473e1e6dc5aa6d6587"
         }
       ]
     },
@@ -153,14 +215,57 @@
         {
           "name": "supply_chain:baseline_trust",
           "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ros2_ws/install/nav2_behavior_tree"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-nav2-behavior-tree\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "57"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Michael Jeronimo",
+        "contact": [
+          {
+            "name": "Michael Jeronimo",
+            "email": "michael.jeronimo@intel.com"
+          },
+          {
+            "name": "Carlos Orduno",
+            "email": "carlos.a.orduno@intel.com"
+          },
+          {
+            "name": "Carlos Orduno",
+            "email": "mohammad.haghighipanah@intel.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ce9df5caf0f25815b746e3f3e0b8c123f73c5d32bddb16022d3d2e7ff2c54317"
         }
       ]
     },
     {
       "type": "library",
       "name": "nav2_behaviors",
-      "purl": "pkg:deb/ros-humble-nav2-behaviors",
-      "bom-ref": "pkg:deb/ros-humble-nav2-behaviors",
+      "version": "1.1.20",
+      "purl": "pkg:deb/nav2_behaviors@1.1.20",
+      "bom-ref": "pkg:deb/nav2_behaviors@1.1.20",
       "properties": [
         {
           "name": "ros2:executables",
@@ -221,14 +326,53 @@
         {
           "name": "supply_chain:baseline_trust",
           "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ros2_ws/install/nav2_behaviors"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-nav2-behaviors\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "236"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Carlos Orduno",
+        "contact": [
+          {
+            "name": "Carlos Orduno",
+            "email": "carlos.a.orduno@intel.com"
+          },
+          {
+            "name": "Steve Macenski",
+            "email": "stevenmacenski@gmail.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "140623b1c6402d1c5852e4e6e40838988e06a574bb3fa7774255448d86d2a8d0"
         }
       ]
     },
     {
       "type": "library",
       "name": "nav2_bringup",
-      "purl": "pkg:deb/ros-humble-nav2-bringup",
-      "bom-ref": "pkg:deb/ros-humble-nav2-bringup",
+      "version": "1.1.20",
+      "purl": "pkg:deb/nav2_bringup@1.1.20",
+      "bom-ref": "pkg:deb/nav2_bringup@1.1.20",
       "properties": [
         {
           "name": "ros2:executables",
@@ -289,6 +433,48 @@
         {
           "name": "supply_chain:baseline_trust",
           "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ros2_ws/install/nav2_bringup"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-nav2-bringup\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "236"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Michael Jeronimo",
+        "contact": [
+          {
+            "name": "Michael Jeronimo",
+            "email": "michael.jeronimo@intel.com"
+          },
+          {
+            "name": "Steve Macenski",
+            "email": "stevenmacenski@gmail.com"
+          },
+          {
+            "name": "Carlos Orduno",
+            "email": "carlos.a.orduno@intel.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "140623b1c6402d1c5852e4e6e40838988e06a574bb3fa7774255448d86d2a8d0"
         }
       ]
     },
@@ -358,14 +544,49 @@
         {
           "name": "supply_chain:baseline_trust",
           "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ros2_ws/install/nav2_bt_navigator"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-nav2-bt-navigator\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "6"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Michael Jeronimo",
+        "contact": [
+          {
+            "name": "Michael Jeronimo",
+            "email": "michael.jeronimo@intel.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "69f8d7a062d324e39cca88163d33615effb7280e912f9ad3f3cbaa75e8005de4"
         }
       ]
     },
     {
       "type": "library",
       "name": "nav2_collision_monitor",
-      "purl": "pkg:deb/ros-humble-nav2-collision-monitor",
-      "bom-ref": "pkg:deb/ros-humble-nav2-collision-monitor",
+      "version": "1.1.20",
+      "purl": "pkg:deb/nav2_collision_monitor@1.1.20",
+      "bom-ref": "pkg:deb/nav2_collision_monitor@1.1.20",
       "properties": [
         {
           "name": "ros2:executables",
@@ -426,6 +647,44 @@
         {
           "name": "supply_chain:baseline_trust",
           "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ros2_ws/install/nav2_collision_monitor"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-nav2-collision-monitor\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "236"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Alexey Merzlyakov",
+        "contact": [
+          {
+            "name": "Alexey Merzlyakov",
+            "email": "alexey.merzlyakov@samsung.com"
+          },
+          {
+            "name": "Steve Macenski",
+            "email": "stevenmacenski@gmail.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "140623b1c6402d1c5852e4e6e40838988e06a574bb3fa7774255448d86d2a8d0"
         }
       ]
     },
@@ -495,14 +754,49 @@
         {
           "name": "supply_chain:baseline_trust",
           "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ros2_ws/install/nav2_common"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-nav2-common\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "10"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Carl Delsey",
+        "contact": [
+          {
+            "name": "Carl Delsey",
+            "email": "carl.r.delsey@intel.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "190acf91202752e89c586999089403e7ed1284c47254630b542dced7ba47f305"
         }
       ]
     },
     {
       "type": "library",
       "name": "nav2_constrained_smoother",
-      "purl": "pkg:deb/ros-humble-nav2-constrained-smoother",
-      "bom-ref": "pkg:deb/ros-humble-nav2-constrained-smoother",
+      "version": "1.1.20",
+      "purl": "pkg:deb/nav2_constrained_smoother@1.1.20",
+      "bom-ref": "pkg:deb/nav2_constrained_smoother@1.1.20",
       "properties": [
         {
           "name": "ros2:executables",
@@ -563,6 +857,44 @@
         {
           "name": "supply_chain:baseline_trust",
           "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ros2_ws/install/nav2_constrained_smoother"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-nav2-constrained-smoother\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "236"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Matej Vargovcik",
+        "contact": [
+          {
+            "name": "Matej Vargovcik",
+            "email": "vargovcik@robotechvision.com"
+          },
+          {
+            "name": "Steve Macenski",
+            "email": "stevenmacenski@gmail.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "140623b1c6402d1c5852e4e6e40838988e06a574bb3fa7774255448d86d2a8d0"
         }
       ]
     },
@@ -632,6 +964,40 @@
         {
           "name": "supply_chain:baseline_trust",
           "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ros2_ws/install/nav2_controller"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-nav2-controller\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "11"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Carl Delsey",
+        "contact": [
+          {
+            "name": "Carl Delsey",
+            "email": "carl.r.delsey@intel.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "96ab72dddbaa3dd4a8f79b6790e8352a97345012db8cf7b40f33a7b7174d89d8"
         }
       ]
     },
@@ -701,6 +1067,44 @@
         {
           "name": "supply_chain:baseline_trust",
           "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ros2_ws/install/nav2_core"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-nav2-core\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "4"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Steve Macenski",
+        "contact": [
+          {
+            "name": "Steve Macenski",
+            "email": "stevenmacenski@gmail.com"
+          },
+          {
+            "name": "Carl Delsey",
+            "email": "carl.r.delsey@intel.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d9e9a55e49a728101773316eb0363a61a0397d8cab1592eacc34d694e747c5d2"
         }
       ]
     },
@@ -770,14 +1174,54 @@
         {
           "name": "supply_chain:baseline_trust",
           "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ros2_ws/install/nav2_costmap_2d"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-nav2-costmap-2d\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "8"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-3-Clause"
+          }
+        },
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Steve Macenski",
+        "contact": [
+          {
+            "name": "Steve Macenski",
+            "email": "stevenmacenski@gmail.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c78bc9a98a876df86bc2d72ec0ef75459e031756ddeb20df598d9e79bd101cc2"
         }
       ]
     },
     {
       "type": "library",
       "name": "costmap_queue",
-      "purl": "pkg:deb/ros-humble-costmap-queue",
-      "bom-ref": "pkg:deb/ros-humble-costmap-queue",
+      "version": "1.1.20",
+      "purl": "pkg:deb/costmap_queue@1.1.20",
+      "bom-ref": "pkg:deb/costmap_queue@1.1.20",
       "properties": [
         {
           "name": "ros2:executables",
@@ -838,14 +1282,49 @@
         {
           "name": "supply_chain:baseline_trust",
           "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ros2_ws/install/costmap_queue"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-costmap-queue\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "236"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-3-Clause"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "David V. Lu!!",
+        "contact": [
+          {
+            "name": "David V. Lu!!",
+            "email": "davidvlu@gmail.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "140623b1c6402d1c5852e4e6e40838988e06a574bb3fa7774255448d86d2a8d0"
         }
       ]
     },
     {
       "type": "library",
       "name": "dwb_core",
-      "purl": "pkg:deb/ros-humble-dwb-core",
-      "bom-ref": "pkg:deb/ros-humble-dwb-core",
+      "version": "1.1.20",
+      "purl": "pkg:deb/dwb_core@1.1.20",
+      "bom-ref": "pkg:deb/dwb_core@1.1.20",
       "properties": [
         {
           "name": "ros2:executables",
@@ -906,14 +1385,49 @@
         {
           "name": "supply_chain:baseline_trust",
           "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ros2_ws/install/dwb_core"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-dwb-core\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "236"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-3-Clause"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Carl Delsey",
+        "contact": [
+          {
+            "name": "Carl Delsey",
+            "email": "carl.r.delsey@intel.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "140623b1c6402d1c5852e4e6e40838988e06a574bb3fa7774255448d86d2a8d0"
         }
       ]
     },
     {
       "type": "library",
       "name": "dwb_critics",
-      "purl": "pkg:deb/ros-humble-dwb-critics",
-      "bom-ref": "pkg:deb/ros-humble-dwb-critics",
+      "version": "1.1.20",
+      "purl": "pkg:deb/dwb_critics@1.1.20",
+      "bom-ref": "pkg:deb/dwb_critics@1.1.20",
       "properties": [
         {
           "name": "ros2:executables",
@@ -974,14 +1488,49 @@
         {
           "name": "supply_chain:baseline_trust",
           "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ros2_ws/install/dwb_critics"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-dwb-critics\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "236"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-3-Clause"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "David V. Lu!!",
+        "contact": [
+          {
+            "name": "David V. Lu!!",
+            "email": "davidvlu@gmail.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "140623b1c6402d1c5852e4e6e40838988e06a574bb3fa7774255448d86d2a8d0"
         }
       ]
     },
     {
       "type": "library",
       "name": "dwb_msgs",
-      "purl": "pkg:deb/ros-humble-dwb-msgs",
-      "bom-ref": "pkg:deb/ros-humble-dwb-msgs",
+      "version": "1.1.20",
+      "purl": "pkg:deb/dwb_msgs@1.1.20",
+      "bom-ref": "pkg:deb/dwb_msgs@1.1.20",
       "properties": [
         {
           "name": "ros2:executables",
@@ -1042,14 +1591,49 @@
         {
           "name": "supply_chain:baseline_trust",
           "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ros2_ws/install/dwb_msgs"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-dwb-msgs\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "236"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-3-Clause"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "David V. Lu!!",
+        "contact": [
+          {
+            "name": "David V. Lu!!",
+            "email": "davidvlu@gmail.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "140623b1c6402d1c5852e4e6e40838988e06a574bb3fa7774255448d86d2a8d0"
         }
       ]
     },
     {
       "type": "library",
       "name": "dwb_plugins",
-      "purl": "pkg:deb/ros-humble-dwb-plugins",
-      "bom-ref": "pkg:deb/ros-humble-dwb-plugins",
+      "version": "1.1.20",
+      "purl": "pkg:deb/dwb_plugins@1.1.20",
+      "bom-ref": "pkg:deb/dwb_plugins@1.1.20",
       "properties": [
         {
           "name": "ros2:executables",
@@ -1110,14 +1694,49 @@
         {
           "name": "supply_chain:baseline_trust",
           "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ros2_ws/install/dwb_plugins"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-dwb-plugins\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "236"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-3-Clause"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "David V. Lu!!",
+        "contact": [
+          {
+            "name": "David V. Lu!!",
+            "email": "davidvlu@gmail.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "140623b1c6402d1c5852e4e6e40838988e06a574bb3fa7774255448d86d2a8d0"
         }
       ]
     },
     {
       "type": "library",
       "name": "nav2_dwb_controller",
-      "purl": "pkg:deb/ros-humble-nav2-dwb-controller",
-      "bom-ref": "pkg:deb/ros-humble-nav2-dwb-controller",
+      "version": "1.1.20",
+      "purl": "pkg:deb/nav2_dwb_controller@1.1.20",
+      "bom-ref": "pkg:deb/nav2_dwb_controller@1.1.20",
       "properties": [
         {
           "name": "ros2:executables",
@@ -1178,6 +1797,44 @@
         {
           "name": "supply_chain:baseline_trust",
           "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ros2_ws/install/nav2_dwb_controller"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-nav2-dwb-controller\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "236"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Carl Delsey",
+        "contact": [
+          {
+            "name": "Carl Delsey",
+            "email": "carl.r.delsey@intel.com"
+          },
+          {
+            "name": "Steve Macenski",
+            "email": "stevenmacenski@gmail.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "140623b1c6402d1c5852e4e6e40838988e06a574bb3fa7774255448d86d2a8d0"
         }
       ]
     },
@@ -1247,6 +1904,40 @@
         {
           "name": "supply_chain:baseline_trust",
           "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ros2_ws/install/nav_2d_msgs"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-nav-2d-msgs\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "22"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-3-Clause"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "David V. Lu!!",
+        "contact": [
+          {
+            "name": "David V. Lu!!",
+            "email": "davidvlu@gmail.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f2b4d389deca3101c134dbc39b40cf979cd4899b00929b98de043e7e8d44e42a"
         }
       ]
     },
@@ -1316,14 +2007,49 @@
         {
           "name": "supply_chain:baseline_trust",
           "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ros2_ws/install/nav_2d_utils"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-nav-2d-utils\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "7"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-3-Clause"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "David V. Lu!!",
+        "contact": [
+          {
+            "name": "David V. Lu!!",
+            "email": "davidvlu@gmail.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e4f74a9d87fef5887791da8dce4f635316806b178f7afc20c316a77d7c1a73e4"
         }
       ]
     },
     {
       "type": "library",
       "name": "nav2_graceful_controller",
-      "purl": "pkg:deb/ros-humble-nav2-graceful-controller",
-      "bom-ref": "pkg:deb/ros-humble-nav2-graceful-controller",
+      "version": "1.1.20",
+      "purl": "pkg:deb/nav2_graceful_controller@1.1.20",
+      "bom-ref": "pkg:deb/nav2_graceful_controller@1.1.20",
       "properties": [
         {
           "name": "ros2:executables",
@@ -1384,6 +2110,36 @@
         {
           "name": "supply_chain:baseline_trust",
           "value": "unknown"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-nav2-graceful-controller\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "236"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Alberto Tudela",
+        "contact": [
+          {
+            "name": "Alberto Tudela",
+            "email": "ajtudela@gmail.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "140623b1c6402d1c5852e4e6e40838988e06a574bb3fa7774255448d86d2a8d0"
         }
       ]
     },
@@ -1453,6 +2209,40 @@
         {
           "name": "supply_chain:baseline_trust",
           "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ros2_ws/install/nav2_lifecycle_manager"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-nav2-lifecycle-manager\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "6"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Michael Jeronimo",
+        "contact": [
+          {
+            "name": "Michael Jeronimo",
+            "email": "michael.jeronimo@intel.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9c076c6b17bf97d6a9b35bd9400b6ac80f8291647e2fae19492f8f88d668e604"
         }
       ]
     },
@@ -1522,14 +2312,54 @@
         {
           "name": "supply_chain:baseline_trust",
           "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ros2_ws/install/nav2_map_server"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-nav2-map-server\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "11"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        },
+        {
+          "license": {
+            "name": "BSD-3-Clause"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Brian Wilcox",
+        "contact": [
+          {
+            "name": "Brian Wilcox",
+            "email": "brian.wilcox@intel.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f41296ed5de97132bd310e02494710435cb43f3c60f7a892b84fb2cdef0c5a10"
         }
       ]
     },
     {
       "type": "library",
       "name": "nav2_mppi_controller",
-      "purl": "pkg:deb/ros-humble-nav2-mppi-controller",
-      "bom-ref": "pkg:deb/ros-humble-nav2-mppi-controller",
+      "version": "1.1.20",
+      "purl": "pkg:deb/nav2_mppi_controller@1.1.20",
+      "bom-ref": "pkg:deb/nav2_mppi_controller@1.1.20",
       "properties": [
         {
           "name": "ros2:executables",
@@ -1590,6 +2420,44 @@
         {
           "name": "supply_chain:baseline_trust",
           "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ros2_ws/install/nav2_mppi_controller"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-nav2-mppi-controller\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "236"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Steve Macenski",
+        "contact": [
+          {
+            "name": "Steve Macenski",
+            "email": "stevenmacenski@gmail.com"
+          },
+          {
+            "name": "Aleksei Budyakov",
+            "email": "budyakov.aleksei@gmail.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "140623b1c6402d1c5852e4e6e40838988e06a574bb3fa7774255448d86d2a8d0"
         }
       ]
     },
@@ -1659,14 +2527,57 @@
         {
           "name": "supply_chain:baseline_trust",
           "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ros2_ws/install/nav2_msgs"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-nav2-msgs\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "114"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Michael Jeronimo",
+        "contact": [
+          {
+            "name": "Michael Jeronimo",
+            "email": "michael.jeronimo@intel.com"
+          },
+          {
+            "name": "Steve Macenski",
+            "email": "stevenmacenski@gmail.com"
+          },
+          {
+            "name": "Carlos Orduno",
+            "email": "carlos.a.orduno@intel.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e38bad742c02cee135e5e3cec60bd9e35aa1f28e4181ff50d04a5555a6a05b59"
         }
       ]
     },
     {
       "type": "library",
       "name": "nav2_navfn_planner",
-      "purl": "pkg:deb/ros-humble-nav2-navfn-planner",
-      "bom-ref": "pkg:deb/ros-humble-nav2-navfn-planner",
+      "version": "1.1.20",
+      "purl": "pkg:deb/nav2_navfn_planner@1.1.20",
+      "bom-ref": "pkg:deb/nav2_navfn_planner@1.1.20",
       "properties": [
         {
           "name": "ros2:executables",
@@ -1727,6 +2638,49 @@
         {
           "name": "supply_chain:baseline_trust",
           "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ros2_ws/install/nav2_navfn_planner"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-nav2-navfn-planner\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "236"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        },
+        {
+          "license": {
+            "name": "BSD-3-Clause"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Steve Macenski",
+        "contact": [
+          {
+            "name": "Steve Macenski",
+            "email": "stevenmacenski@gmail.com"
+          },
+          {
+            "name": "Carlos Orduno",
+            "email": "carlos.a.orduno@intel.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "140623b1c6402d1c5852e4e6e40838988e06a574bb3fa7774255448d86d2a8d0"
         }
       ]
     },
@@ -1796,14 +2750,49 @@
         {
           "name": "supply_chain:baseline_trust",
           "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ros2_ws/install/nav2_planner"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-nav2-planner\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "6"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Steve Macenski",
+        "contact": [
+          {
+            "name": "Steve Macenski",
+            "email": "stevenmacenski@gmail.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5d406058b08b9d5ff77b17c8df988bba5739fb83d2654e6f079f91b65b4661a6"
         }
       ]
     },
     {
       "type": "library",
       "name": "nav2_regulated_pure_pursuit_controller",
-      "purl": "pkg:deb/ros-humble-nav2-regulated-pure-pursuit-controller",
-      "bom-ref": "pkg:deb/ros-humble-nav2-regulated-pure-pursuit-controller",
+      "version": "1.1.20",
+      "purl": "pkg:deb/nav2_regulated_pure_pursuit_controller@1.1.20",
+      "bom-ref": "pkg:deb/nav2_regulated_pure_pursuit_controller@1.1.20",
       "properties": [
         {
           "name": "ros2:executables",
@@ -1864,14 +2853,53 @@
         {
           "name": "supply_chain:baseline_trust",
           "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ros2_ws/install/nav2_regulated_pure_pursuit_controller"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-nav2-regulated-pure-pursuit-controller\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "236"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Steve Macenski",
+        "contact": [
+          {
+            "name": "Steve Macenski",
+            "email": "stevenmacenski@gmail.com"
+          },
+          {
+            "name": "Shrijit Singh",
+            "email": "shrijitsingh99@gmail.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "140623b1c6402d1c5852e4e6e40838988e06a574bb3fa7774255448d86d2a8d0"
         }
       ]
     },
     {
       "type": "library",
       "name": "nav2_rotation_shim_controller",
-      "purl": "pkg:deb/ros-humble-nav2-rotation-shim-controller",
-      "bom-ref": "pkg:deb/ros-humble-nav2-rotation-shim-controller",
+      "version": "1.1.20",
+      "purl": "pkg:deb/nav2_rotation_shim_controller@1.1.20",
+      "bom-ref": "pkg:deb/nav2_rotation_shim_controller@1.1.20",
       "properties": [
         {
           "name": "ros2:executables",
@@ -1932,14 +2960,49 @@
         {
           "name": "supply_chain:baseline_trust",
           "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ros2_ws/install/nav2_rotation_shim_controller"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-nav2-rotation-shim-controller\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "236"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Steve Macenski",
+        "contact": [
+          {
+            "name": "Steve Macenski",
+            "email": "stevenmacenski@gmail.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "140623b1c6402d1c5852e4e6e40838988e06a574bb3fa7774255448d86d2a8d0"
         }
       ]
     },
     {
       "type": "library",
       "name": "nav2_route",
-      "purl": "pkg:deb/ros-humble-nav2-route",
-      "bom-ref": "pkg:deb/ros-humble-nav2-route",
+      "version": "1.1.20",
+      "purl": "pkg:deb/nav2_route@1.1.20",
+      "bom-ref": "pkg:deb/nav2_route@1.1.20",
       "properties": [
         {
           "name": "ros2:executables",
@@ -2000,14 +3063,49 @@
         {
           "name": "supply_chain:baseline_trust",
           "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ros2_ws/install/nav2_route"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-nav2-route\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "236"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Steve Macenski",
+        "contact": [
+          {
+            "name": "Steve Macenski",
+            "email": "stevenmacenski@gmail.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "140623b1c6402d1c5852e4e6e40838988e06a574bb3fa7774255448d86d2a8d0"
         }
       ]
     },
     {
       "type": "library",
       "name": "nav2_rviz_plugins",
-      "purl": "pkg:deb/ros-humble-nav2-rviz-plugins",
-      "bom-ref": "pkg:deb/ros-humble-nav2-rviz-plugins",
+      "version": "1.1.20",
+      "purl": "pkg:deb/nav2_rviz_plugins@1.1.20",
+      "bom-ref": "pkg:deb/nav2_rviz_plugins@1.1.20",
       "properties": [
         {
           "name": "ros2:executables",
@@ -2068,14 +3166,49 @@
         {
           "name": "supply_chain:baseline_trust",
           "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ros2_ws/install/nav2_rviz_plugins"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-nav2-rviz-plugins\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "236"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Michael Jeronimo",
+        "contact": [
+          {
+            "name": "Michael Jeronimo",
+            "email": "michael.jeronimo@intel.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "140623b1c6402d1c5852e4e6e40838988e06a574bb3fa7774255448d86d2a8d0"
         }
       ]
     },
     {
       "type": "library",
       "name": "nav2_simple_commander",
-      "purl": "pkg:deb/ros-humble-nav2-simple-commander",
-      "bom-ref": "pkg:deb/ros-humble-nav2-simple-commander",
+      "version": "1.1.20",
+      "purl": "pkg:deb/nav2_simple_commander@1.1.20",
+      "bom-ref": "pkg:deb/nav2_simple_commander@1.1.20",
       "properties": [
         {
           "name": "ros2:executables",
@@ -2136,14 +3269,49 @@
         {
           "name": "supply_chain:baseline_trust",
           "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ros2_ws/install/nav2_simple_commander"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-nav2-simple-commander\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "236"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "steve",
+        "contact": [
+          {
+            "name": "steve",
+            "email": "stevenmacenski@gmail.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "140623b1c6402d1c5852e4e6e40838988e06a574bb3fa7774255448d86d2a8d0"
         }
       ]
     },
     {
       "type": "library",
       "name": "nav2_smac_planner",
-      "purl": "pkg:deb/ros-humble-nav2-smac-planner",
-      "bom-ref": "pkg:deb/ros-humble-nav2-smac-planner",
+      "version": "1.1.20",
+      "purl": "pkg:deb/nav2_smac_planner@1.1.20",
+      "bom-ref": "pkg:deb/nav2_smac_planner@1.1.20",
       "properties": [
         {
           "name": "ros2:executables",
@@ -2204,14 +3372,49 @@
         {
           "name": "supply_chain:baseline_trust",
           "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ros2_ws/install/nav2_smac_planner"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-nav2-smac-planner\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "236"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Steve Macenski",
+        "contact": [
+          {
+            "name": "Steve Macenski",
+            "email": "stevenmacenski@gmail.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "140623b1c6402d1c5852e4e6e40838988e06a574bb3fa7774255448d86d2a8d0"
         }
       ]
     },
     {
       "type": "library",
       "name": "nav2_smoother",
-      "purl": "pkg:deb/ros-humble-nav2-smoother",
-      "bom-ref": "pkg:deb/ros-humble-nav2-smoother",
+      "version": "1.1.20",
+      "purl": "pkg:deb/nav2_smoother@1.1.20",
+      "bom-ref": "pkg:deb/nav2_smoother@1.1.20",
       "properties": [
         {
           "name": "ros2:executables",
@@ -2272,14 +3475,53 @@
         {
           "name": "supply_chain:baseline_trust",
           "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ros2_ws/install/nav2_smoother"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-nav2-smoother\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "236"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Matej Vargovcik",
+        "contact": [
+          {
+            "name": "Matej Vargovcik",
+            "email": "vargovcik@robotechvision.com"
+          },
+          {
+            "name": "Steve Macenski",
+            "email": "stevenmacenski@gmail.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "140623b1c6402d1c5852e4e6e40838988e06a574bb3fa7774255448d86d2a8d0"
         }
       ]
     },
     {
       "type": "library",
       "name": "nav2_system_tests",
-      "purl": "pkg:deb/ros-humble-nav2-system-tests",
-      "bom-ref": "pkg:deb/ros-humble-nav2-system-tests",
+      "version": "1.1.20",
+      "purl": "pkg:deb/nav2_system_tests@1.1.20",
+      "bom-ref": "pkg:deb/nav2_system_tests@1.1.20",
       "properties": [
         {
           "name": "ros2:executables",
@@ -2340,14 +3582,45 @@
         {
           "name": "supply_chain:baseline_trust",
           "value": "unknown"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-nav2-system-tests\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "236"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Carlos Orduno",
+        "contact": [
+          {
+            "name": "Carlos Orduno",
+            "email": "carlos.a.orduno@intel.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "140623b1c6402d1c5852e4e6e40838988e06a574bb3fa7774255448d86d2a8d0"
         }
       ]
     },
     {
       "type": "library",
       "name": "nav2_theta_star_planner",
-      "purl": "pkg:deb/ros-humble-nav2-theta-star-planner",
-      "bom-ref": "pkg:deb/ros-humble-nav2-theta-star-planner",
+      "version": "1.1.20",
+      "purl": "pkg:deb/nav2_theta_star_planner@1.1.20",
+      "bom-ref": "pkg:deb/nav2_theta_star_planner@1.1.20",
       "properties": [
         {
           "name": "ros2:executables",
@@ -2408,6 +3681,44 @@
         {
           "name": "supply_chain:baseline_trust",
           "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ros2_ws/install/nav2_theta_star_planner"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-nav2-theta-star-planner\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "236"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Steve Macenski",
+        "contact": [
+          {
+            "name": "Steve Macenski",
+            "email": "stevenmacenski@gmail.com"
+          },
+          {
+            "name": "Anshumaan Singh",
+            "email": "anshumaan567@gmail.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "140623b1c6402d1c5852e4e6e40838988e06a574bb3fa7774255448d86d2a8d0"
         }
       ]
     },
@@ -2477,14 +3788,58 @@
         {
           "name": "supply_chain:baseline_trust",
           "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ros2_ws/install/nav2_util"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-nav2-util\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "6"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        },
+        {
+          "license": {
+            "name": "BSD-3-Clause"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Michael Jeronimo",
+        "contact": [
+          {
+            "name": "Michael Jeronimo",
+            "email": "michael.jeronimo@intel.com"
+          },
+          {
+            "name": "Mohammad Haghighipanah",
+            "email": "mohammad.haghighipanah@intel.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8cd926b38e11237412a0d5b32db24d35dfe647b50acce431e86e703b70a2d2e3"
         }
       ]
     },
     {
       "type": "library",
       "name": "nav2_velocity_smoother",
-      "purl": "pkg:deb/ros-humble-nav2-velocity-smoother",
-      "bom-ref": "pkg:deb/ros-humble-nav2-velocity-smoother",
+      "version": "1.1.20",
+      "purl": "pkg:deb/nav2_velocity_smoother@1.1.20",
+      "bom-ref": "pkg:deb/nav2_velocity_smoother@1.1.20",
       "properties": [
         {
           "name": "ros2:executables",
@@ -2545,6 +3900,40 @@
         {
           "name": "supply_chain:baseline_trust",
           "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ros2_ws/install/nav2_velocity_smoother"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-nav2-velocity-smoother\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "236"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Steve Macenski",
+        "contact": [
+          {
+            "name": "Steve Macenski",
+            "email": "stevenmacenski@gmail.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "140623b1c6402d1c5852e4e6e40838988e06a574bb3fa7774255448d86d2a8d0"
         }
       ]
     },
@@ -2614,14 +4003,49 @@
         {
           "name": "supply_chain:baseline_trust",
           "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ros2_ws/install/nav2_voxel_grid"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-nav2-voxel-grid\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "5"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-3-Clause"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Carl Delsey",
+        "contact": [
+          {
+            "name": "Carl Delsey",
+            "email": "carl.r.delsey@intel.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "fb34ca05273e02ed4ec5d1ada944d083076a602214755f3aa83a9fdb97d54423"
         }
       ]
     },
     {
       "type": "library",
       "name": "nav2_waypoint_follower",
-      "purl": "pkg:deb/ros-humble-nav2-waypoint-follower",
-      "bom-ref": "pkg:deb/ros-humble-nav2-waypoint-follower",
+      "version": "1.1.20",
+      "purl": "pkg:deb/nav2_waypoint_follower@1.1.20",
+      "bom-ref": "pkg:deb/nav2_waypoint_follower@1.1.20",
       "properties": [
         {
           "name": "ros2:executables",
@@ -2682,14 +4106,49 @@
         {
           "name": "supply_chain:baseline_trust",
           "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ros2_ws/install/nav2_waypoint_follower"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-nav2-waypoint-follower\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "236"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Steve Macenski",
+        "contact": [
+          {
+            "name": "Steve Macenski",
+            "email": "stevenmacenski@gmail.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "140623b1c6402d1c5852e4e6e40838988e06a574bb3fa7774255448d86d2a8d0"
         }
       ]
     },
     {
       "type": "library",
       "name": "navigation2",
-      "purl": "pkg:deb/ros-humble-navigation2",
-      "bom-ref": "pkg:deb/ros-humble-navigation2",
+      "version": "1.1.20",
+      "purl": "pkg:deb/navigation2@1.1.20",
+      "bom-ref": "pkg:deb/navigation2@1.1.20",
       "properties": [
         {
           "name": "ros2:executables",
@@ -2750,7 +4209,476 @@
         {
           "name": "supply_chain:baseline_trust",
           "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ros2_ws/install/navigation2"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-navigation2\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "236"
         }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Steve Macenski",
+        "contact": [
+          {
+            "name": "Steve Macenski",
+            "email": "stevenmacenski@gmail.com"
+          },
+          {
+            "name": "Carl Delsey",
+            "email": "carl.r.delsey@intel.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "140623b1c6402d1c5852e4e6e40838988e06a574bb3fa7774255448d86d2a8d0"
+        }
+      ]
+    }
+  ],
+  "serialNumber": "urn:uuid:babaf4bb-88dd-4a22-9b0c-8236f7e85c70",
+  "dependencies": [
+    {
+      "ref": "product:nav2-navigation-stack",
+      "dependsOn": [
+        "pkg:deb/costmap_queue@1.1.20",
+        "pkg:deb/dwb_core@1.1.20",
+        "pkg:deb/dwb_critics@1.1.20",
+        "pkg:deb/dwb_msgs@1.1.20",
+        "pkg:deb/dwb_plugins@1.1.20",
+        "pkg:deb/nav2_amcl@1.1.20",
+        "pkg:deb/nav2_behavior_tree@1.1.20",
+        "pkg:deb/nav2_behaviors@1.1.20",
+        "pkg:deb/nav2_bringup@1.1.20",
+        "pkg:deb/nav2_bt_navigator@1.1.20",
+        "pkg:deb/nav2_collision_monitor@1.1.20",
+        "pkg:deb/nav2_common@1.1.20",
+        "pkg:deb/nav2_constrained_smoother@1.1.20",
+        "pkg:deb/nav2_controller@1.1.20",
+        "pkg:deb/nav2_core@1.1.20",
+        "pkg:deb/nav2_costmap_2d@1.1.20",
+        "pkg:deb/nav2_dwb_controller@1.1.20",
+        "pkg:deb/nav2_graceful_controller@1.1.20",
+        "pkg:deb/nav2_lifecycle_manager@1.1.20",
+        "pkg:deb/nav2_map_server@1.1.20",
+        "pkg:deb/nav2_mppi_controller@1.1.20",
+        "pkg:deb/nav2_msgs@1.1.20",
+        "pkg:deb/nav2_navfn_planner@1.1.20",
+        "pkg:deb/nav2_planner@1.1.20",
+        "pkg:deb/nav2_regulated_pure_pursuit_controller@1.1.20",
+        "pkg:deb/nav2_rotation_shim_controller@1.1.20",
+        "pkg:deb/nav2_route@1.1.20",
+        "pkg:deb/nav2_rviz_plugins@1.1.20",
+        "pkg:deb/nav2_simple_commander@1.1.20",
+        "pkg:deb/nav2_smac_planner@1.1.20",
+        "pkg:deb/nav2_smoother@1.1.20",
+        "pkg:deb/nav2_system_tests@1.1.20",
+        "pkg:deb/nav2_theta_star_planner@1.1.20",
+        "pkg:deb/nav2_util@1.1.20",
+        "pkg:deb/nav2_velocity_smoother@1.1.20",
+        "pkg:deb/nav2_voxel_grid@1.1.20",
+        "pkg:deb/nav2_waypoint_follower@1.1.20",
+        "pkg:deb/nav_2d_msgs@1.1.20",
+        "pkg:deb/nav_2d_utils@1.1.20",
+        "pkg:deb/navigation2@1.1.20"
+      ]
+    },
+    {
+      "ref": "pkg:deb/nav2_amcl@1.1.20",
+      "dependsOn": [
+        "pkg:deb/nav2_common@1.1.20",
+        "pkg:deb/nav2_msgs@1.1.20",
+        "pkg:deb/nav2_util@1.1.20"
+      ]
+    },
+    {
+      "ref": "pkg:deb/nav2_behavior_tree@1.1.20",
+      "dependsOn": [
+        "pkg:deb/nav2_common@1.1.20",
+        "pkg:deb/nav2_msgs@1.1.20",
+        "pkg:deb/nav2_util@1.1.20"
+      ]
+    },
+    {
+      "ref": "pkg:deb/nav2_behaviors@1.1.20",
+      "dependsOn": [
+        "pkg:deb/nav2_behavior_tree@1.1.20",
+        "pkg:deb/nav2_common@1.1.20",
+        "pkg:deb/nav2_core@1.1.20",
+        "pkg:deb/nav2_costmap_2d@1.1.20",
+        "pkg:deb/nav2_msgs@1.1.20",
+        "pkg:deb/nav2_util@1.1.20"
+      ]
+    },
+    {
+      "ref": "pkg:deb/nav2_bringup@1.1.20",
+      "dependsOn": [
+        "pkg:deb/nav2_common@1.1.20",
+        "pkg:deb/navigation2@1.1.20"
+      ]
+    },
+    {
+      "ref": "pkg:deb/nav2_bt_navigator@1.1.20",
+      "dependsOn": [
+        "pkg:deb/nav2_behavior_tree@1.1.20",
+        "pkg:deb/nav2_common@1.1.20",
+        "pkg:deb/nav2_core@1.1.20",
+        "pkg:deb/nav2_msgs@1.1.20",
+        "pkg:deb/nav2_util@1.1.20"
+      ]
+    },
+    {
+      "ref": "pkg:deb/nav2_collision_monitor@1.1.20",
+      "dependsOn": [
+        "pkg:deb/nav2_common@1.1.20",
+        "pkg:deb/nav2_costmap_2d@1.1.20",
+        "pkg:deb/nav2_util@1.1.20"
+      ]
+    },
+    {
+      "ref": "pkg:deb/nav2_common@1.1.20",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:deb/nav2_constrained_smoother@1.1.20",
+      "dependsOn": [
+        "pkg:deb/nav2_common@1.1.20",
+        "pkg:deb/nav2_core@1.1.20",
+        "pkg:deb/nav2_costmap_2d@1.1.20",
+        "pkg:deb/nav2_msgs@1.1.20",
+        "pkg:deb/nav2_util@1.1.20"
+      ]
+    },
+    {
+      "ref": "pkg:deb/nav2_controller@1.1.20",
+      "dependsOn": [
+        "pkg:deb/nav2_common@1.1.20",
+        "pkg:deb/nav2_core@1.1.20",
+        "pkg:deb/nav2_msgs@1.1.20",
+        "pkg:deb/nav2_util@1.1.20",
+        "pkg:deb/nav_2d_msgs@1.1.20",
+        "pkg:deb/nav_2d_utils@1.1.20"
+      ]
+    },
+    {
+      "ref": "pkg:deb/nav2_core@1.1.20",
+      "dependsOn": [
+        "pkg:deb/nav2_common@1.1.20",
+        "pkg:deb/nav2_costmap_2d@1.1.20",
+        "pkg:deb/nav2_util@1.1.20"
+      ]
+    },
+    {
+      "ref": "pkg:deb/nav2_costmap_2d@1.1.20",
+      "dependsOn": [
+        "pkg:deb/nav2_common@1.1.20",
+        "pkg:deb/nav2_msgs@1.1.20",
+        "pkg:deb/nav2_util@1.1.20",
+        "pkg:deb/nav2_voxel_grid@1.1.20"
+      ]
+    },
+    {
+      "ref": "pkg:deb/costmap_queue@1.1.20",
+      "dependsOn": [
+        "pkg:deb/nav2_common@1.1.20",
+        "pkg:deb/nav2_costmap_2d@1.1.20"
+      ]
+    },
+    {
+      "ref": "pkg:deb/dwb_core@1.1.20",
+      "dependsOn": [
+        "pkg:deb/dwb_msgs@1.1.20",
+        "pkg:deb/nav2_common@1.1.20",
+        "pkg:deb/nav2_core@1.1.20",
+        "pkg:deb/nav2_costmap_2d@1.1.20",
+        "pkg:deb/nav2_util@1.1.20",
+        "pkg:deb/nav_2d_msgs@1.1.20",
+        "pkg:deb/nav_2d_utils@1.1.20"
+      ]
+    },
+    {
+      "ref": "pkg:deb/dwb_critics@1.1.20",
+      "dependsOn": [
+        "pkg:deb/costmap_queue@1.1.20",
+        "pkg:deb/dwb_core@1.1.20",
+        "pkg:deb/nav2_common@1.1.20",
+        "pkg:deb/nav2_costmap_2d@1.1.20",
+        "pkg:deb/nav2_util@1.1.20",
+        "pkg:deb/nav_2d_msgs@1.1.20",
+        "pkg:deb/nav_2d_utils@1.1.20"
+      ]
+    },
+    {
+      "ref": "pkg:deb/dwb_msgs@1.1.20",
+      "dependsOn": [
+        "pkg:deb/nav_2d_msgs@1.1.20"
+      ]
+    },
+    {
+      "ref": "pkg:deb/dwb_plugins@1.1.20",
+      "dependsOn": [
+        "pkg:deb/dwb_core@1.1.20",
+        "pkg:deb/nav2_common@1.1.20",
+        "pkg:deb/nav2_util@1.1.20",
+        "pkg:deb/nav_2d_msgs@1.1.20",
+        "pkg:deb/nav_2d_utils@1.1.20"
+      ]
+    },
+    {
+      "ref": "pkg:deb/nav2_dwb_controller@1.1.20",
+      "dependsOn": [
+        "pkg:deb/costmap_queue@1.1.20",
+        "pkg:deb/dwb_core@1.1.20",
+        "pkg:deb/dwb_critics@1.1.20",
+        "pkg:deb/dwb_msgs@1.1.20",
+        "pkg:deb/dwb_plugins@1.1.20",
+        "pkg:deb/nav_2d_msgs@1.1.20",
+        "pkg:deb/nav_2d_utils@1.1.20"
+      ]
+    },
+    {
+      "ref": "pkg:deb/nav_2d_msgs@1.1.20",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:deb/nav_2d_utils@1.1.20",
+      "dependsOn": [
+        "pkg:deb/nav2_common@1.1.20",
+        "pkg:deb/nav2_msgs@1.1.20",
+        "pkg:deb/nav2_util@1.1.20",
+        "pkg:deb/nav_2d_msgs@1.1.20"
+      ]
+    },
+    {
+      "ref": "pkg:deb/nav2_graceful_controller@1.1.20",
+      "dependsOn": [
+        "pkg:deb/nav2_common@1.1.20",
+        "pkg:deb/nav2_core@1.1.20",
+        "pkg:deb/nav2_costmap_2d@1.1.20",
+        "pkg:deb/nav2_msgs@1.1.20",
+        "pkg:deb/nav2_util@1.1.20",
+        "pkg:deb/nav_2d_utils@1.1.20"
+      ]
+    },
+    {
+      "ref": "pkg:deb/nav2_lifecycle_manager@1.1.20",
+      "dependsOn": [
+        "pkg:deb/nav2_common@1.1.20",
+        "pkg:deb/nav2_msgs@1.1.20",
+        "pkg:deb/nav2_util@1.1.20"
+      ]
+    },
+    {
+      "ref": "pkg:deb/nav2_map_server@1.1.20",
+      "dependsOn": [
+        "pkg:deb/nav2_common@1.1.20",
+        "pkg:deb/nav2_msgs@1.1.20",
+        "pkg:deb/nav2_util@1.1.20"
+      ]
+    },
+    {
+      "ref": "pkg:deb/nav2_mppi_controller@1.1.20",
+      "dependsOn": [
+        "pkg:deb/nav2_common@1.1.20",
+        "pkg:deb/nav2_core@1.1.20",
+        "pkg:deb/nav2_costmap_2d@1.1.20",
+        "pkg:deb/nav2_msgs@1.1.20",
+        "pkg:deb/nav2_util@1.1.20"
+      ]
+    },
+    {
+      "ref": "pkg:deb/nav2_msgs@1.1.20",
+      "dependsOn": [
+        "pkg:deb/nav2_common@1.1.20"
+      ]
+    },
+    {
+      "ref": "pkg:deb/nav2_navfn_planner@1.1.20",
+      "dependsOn": [
+        "pkg:deb/nav2_common@1.1.20",
+        "pkg:deb/nav2_core@1.1.20",
+        "pkg:deb/nav2_costmap_2d@1.1.20",
+        "pkg:deb/nav2_msgs@1.1.20",
+        "pkg:deb/nav2_util@1.1.20"
+      ]
+    },
+    {
+      "ref": "pkg:deb/nav2_planner@1.1.20",
+      "dependsOn": [
+        "pkg:deb/nav2_common@1.1.20",
+        "pkg:deb/nav2_core@1.1.20",
+        "pkg:deb/nav2_costmap_2d@1.1.20",
+        "pkg:deb/nav2_msgs@1.1.20",
+        "pkg:deb/nav2_util@1.1.20"
+      ]
+    },
+    {
+      "ref": "pkg:deb/nav2_regulated_pure_pursuit_controller@1.1.20",
+      "dependsOn": [
+        "pkg:deb/nav2_common@1.1.20",
+        "pkg:deb/nav2_core@1.1.20",
+        "pkg:deb/nav2_costmap_2d@1.1.20",
+        "pkg:deb/nav2_msgs@1.1.20",
+        "pkg:deb/nav2_util@1.1.20"
+      ]
+    },
+    {
+      "ref": "pkg:deb/nav2_rotation_shim_controller@1.1.20",
+      "dependsOn": [
+        "pkg:deb/nav2_common@1.1.20",
+        "pkg:deb/nav2_controller@1.1.20",
+        "pkg:deb/nav2_core@1.1.20",
+        "pkg:deb/nav2_costmap_2d@1.1.20",
+        "pkg:deb/nav2_msgs@1.1.20",
+        "pkg:deb/nav2_util@1.1.20"
+      ]
+    },
+    {
+      "ref": "pkg:deb/nav2_route@1.1.20",
+      "dependsOn": [
+        "pkg:deb/nav2_common@1.1.20",
+        "pkg:deb/nav2_core@1.1.20",
+        "pkg:deb/nav2_costmap_2d@1.1.20",
+        "pkg:deb/nav2_msgs@1.1.20",
+        "pkg:deb/nav2_util@1.1.20"
+      ]
+    },
+    {
+      "ref": "pkg:deb/nav2_rviz_plugins@1.1.20",
+      "dependsOn": [
+        "pkg:deb/nav2_lifecycle_manager@1.1.20",
+        "pkg:deb/nav2_msgs@1.1.20",
+        "pkg:deb/nav2_util@1.1.20"
+      ]
+    },
+    {
+      "ref": "pkg:deb/nav2_simple_commander@1.1.20",
+      "dependsOn": [
+        "pkg:deb/nav2_msgs@1.1.20"
+      ]
+    },
+    {
+      "ref": "pkg:deb/nav2_smac_planner@1.1.20",
+      "dependsOn": [
+        "pkg:deb/nav2_common@1.1.20",
+        "pkg:deb/nav2_core@1.1.20",
+        "pkg:deb/nav2_costmap_2d@1.1.20",
+        "pkg:deb/nav2_msgs@1.1.20",
+        "pkg:deb/nav2_util@1.1.20"
+      ]
+    },
+    {
+      "ref": "pkg:deb/nav2_smoother@1.1.20",
+      "dependsOn": [
+        "pkg:deb/nav2_common@1.1.20",
+        "pkg:deb/nav2_core@1.1.20",
+        "pkg:deb/nav2_msgs@1.1.20",
+        "pkg:deb/nav2_util@1.1.20",
+        "pkg:deb/nav_2d_msgs@1.1.20",
+        "pkg:deb/nav_2d_utils@1.1.20"
+      ]
+    },
+    {
+      "ref": "pkg:deb/nav2_system_tests@1.1.20",
+      "dependsOn": [
+        "pkg:deb/nav2_amcl@1.1.20",
+        "pkg:deb/nav2_behavior_tree@1.1.20",
+        "pkg:deb/nav2_bringup@1.1.20",
+        "pkg:deb/nav2_common@1.1.20",
+        "pkg:deb/nav2_lifecycle_manager@1.1.20",
+        "pkg:deb/nav2_map_server@1.1.20",
+        "pkg:deb/nav2_msgs@1.1.20",
+        "pkg:deb/nav2_navfn_planner@1.1.20",
+        "pkg:deb/nav2_planner@1.1.20",
+        "pkg:deb/nav2_util@1.1.20",
+        "pkg:deb/navigation2@1.1.20"
+      ]
+    },
+    {
+      "ref": "pkg:deb/nav2_theta_star_planner@1.1.20",
+      "dependsOn": [
+        "pkg:deb/nav2_common@1.1.20",
+        "pkg:deb/nav2_core@1.1.20",
+        "pkg:deb/nav2_costmap_2d@1.1.20",
+        "pkg:deb/nav2_msgs@1.1.20",
+        "pkg:deb/nav2_util@1.1.20"
+      ]
+    },
+    {
+      "ref": "pkg:deb/nav2_util@1.1.20",
+      "dependsOn": [
+        "pkg:deb/nav2_common@1.1.20",
+        "pkg:deb/nav2_msgs@1.1.20"
+      ]
+    },
+    {
+      "ref": "pkg:deb/nav2_velocity_smoother@1.1.20",
+      "dependsOn": [
+        "pkg:deb/nav2_common@1.1.20",
+        "pkg:deb/nav2_util@1.1.20"
+      ]
+    },
+    {
+      "ref": "pkg:deb/nav2_voxel_grid@1.1.20",
+      "dependsOn": [
+        "pkg:deb/nav2_common@1.1.20"
+      ]
+    },
+    {
+      "ref": "pkg:deb/nav2_waypoint_follower@1.1.20",
+      "dependsOn": [
+        "pkg:deb/nav2_common@1.1.20",
+        "pkg:deb/nav2_core@1.1.20",
+        "pkg:deb/nav2_msgs@1.1.20",
+        "pkg:deb/nav2_util@1.1.20"
+      ]
+    },
+    {
+      "ref": "pkg:deb/navigation2@1.1.20",
+      "dependsOn": [
+        "pkg:deb/nav2_amcl@1.1.20",
+        "pkg:deb/nav2_behavior_tree@1.1.20",
+        "pkg:deb/nav2_behaviors@1.1.20",
+        "pkg:deb/nav2_bt_navigator@1.1.20",
+        "pkg:deb/nav2_collision_monitor@1.1.20",
+        "pkg:deb/nav2_constrained_smoother@1.1.20",
+        "pkg:deb/nav2_controller@1.1.20",
+        "pkg:deb/nav2_core@1.1.20",
+        "pkg:deb/nav2_costmap_2d@1.1.20",
+        "pkg:deb/nav2_dwb_controller@1.1.20",
+        "pkg:deb/nav2_lifecycle_manager@1.1.20",
+        "pkg:deb/nav2_map_server@1.1.20",
+        "pkg:deb/nav2_mppi_controller@1.1.20",
+        "pkg:deb/nav2_msgs@1.1.20",
+        "pkg:deb/nav2_navfn_planner@1.1.20",
+        "pkg:deb/nav2_planner@1.1.20",
+        "pkg:deb/nav2_regulated_pure_pursuit_controller@1.1.20",
+        "pkg:deb/nav2_rotation_shim_controller@1.1.20",
+        "pkg:deb/nav2_route@1.1.20",
+        "pkg:deb/nav2_rviz_plugins@1.1.20",
+        "pkg:deb/nav2_simple_commander@1.1.20",
+        "pkg:deb/nav2_smac_planner@1.1.20",
+        "pkg:deb/nav2_smoother@1.1.20",
+        "pkg:deb/nav2_theta_star_planner@1.1.20",
+        "pkg:deb/nav2_util@1.1.20",
+        "pkg:deb/nav2_velocity_smoother@1.1.20",
+        "pkg:deb/nav2_voxel_grid@1.1.20",
+        "pkg:deb/nav2_waypoint_follower@1.1.20"
       ]
     }
   ]
