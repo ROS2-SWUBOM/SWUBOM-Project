@@ -7,17 +7,24 @@ Stage 산출물이 바뀌면 여기만 고치면 된다.
 
 입력 (output/):
   stage2_metadata.enriched.json   필수 — 패키지 인벤토리·runtime surface·보안 상태
-  cve_findings.json               선택 — vulnerable 플래그
-  stage5_impact.json              선택 — 그래프 노드/엣지 수
+  cve_findings.json               선택 — vulnerable 플래그·CVE 진단
+  stage5_impact.json              선택 — 그래프 노드/엣지 수·도달성 (--impact-file로 재정의)
+  stage4_findings.json            선택 — 행동 기반 진단 (--stage4로 재정의, D2 overlay 지원)
   final_reports_clean/scts_scores.json  선택 — SCTS (behavior/impact 모두 있을 때만 반영)
+  nis_compliance_report.json      선택 — NIS-SBOM 적합성 실측
 
 출력 (dashboard/public/data/):
   sbom.json                       항상 — SBOM 탐색기 실데이터
-  summary.json                    --summary 시 — 실측 가능한 필드만 갱신, 나머지(진단·추이 등)는 기존 값 유지
+  summary.json                    --summary 시 — 실측 가능한 필드만 갱신, 나머지(추이 등)는 기존 값 유지
+  findings.json                   --findings 시 — stage4/CVE 실측 진단으로 교체
 
 사용:
   python scripts/export_dashboard.py            # sbom.json만
   python scripts/export_dashboard.py --summary  # summary.json 부분 갱신 포함
+  # unknown 주입(D2) 테스트 결과를 대시보드로:
+  python scripts/export_dashboard.py --summary --findings \
+      --stage4 output/_audit/d2_stage4_overlay.json \
+      --impact-file output/stage5_impact_with_unknown.json
 """
 from __future__ import annotations
 
@@ -115,6 +122,68 @@ def build_sbom(stage2: dict, cve: dict | None, licenses: dict[str, str]) -> list
     return rows
 
 
+SEVERITY_KEY = {"critical": "crit", "high": "high", "medium": "med", "low": "low"}
+
+
+def _loc(text: str) -> dict:
+    """실측 산출물 텍스트는 영문 단일 — 양 언어에 동일 노출."""
+    return {"en": text, "ko": text}
+
+
+def _strip_root(path: str) -> str:
+    return path.replace(str(PROJECT_ROOT) + "/", "")
+
+
+def build_findings(stage4: dict | None, cve: dict | None, impact: dict | None) -> dict:
+    """stage4 행동 기반 finding + CVE 매칭 → 대시보드 FindingsData 계약.
+
+    D2 overlay 산출물(output/_audit/d2_stage4_overlay.json)도 동일 스키마라 그대로 지원.
+    """
+    config_rows = []
+    for i, f in enumerate((stage4 or {}).get("findings") or [], start=1):
+        sev = SEVERITY_KEY.get(str(f.get("severity", "")).lower(), "med")
+        finding_id = str(f.get("finding_id", "finding")).replace("_", " ")
+        confidence = f.get("confidence", 0)
+        files = [_strip_root(str(p)) for p in f.get("affected_files") or []]
+        config_rows.append({
+            "severity": sev,
+            "id": f"S4-{i:03d}",
+            "pkg": f.get("package_name", "unknown"),
+            "confidence": round(confidence * 100) if confidence <= 1 else round(confidence),
+            "status": {"cls": sev, "label": _loc(finding_id)},
+            "file": _loc(files[0] if files else "—"),
+            "title": _loc(f"{f.get('package_name', '')} — {finding_id}"),
+            "desc": _loc(f.get("description", "")),
+        })
+
+    cve_rows = []
+    for i, m in enumerate((cve or {}).get("matches") or [], start=1):
+        sev = SEVERITY_KEY.get(str(m.get("severity", "")).lower(), "med")
+        cve_id = m.get("cve_id") or m.get("id") or ""
+        fixed = m.get("fixed_version") or ""
+        cve_rows.append({
+            "severity": sev,
+            "id": f"CVE-{i:03d}",
+            "pkg": f"{m.get('package') or m.get('package_name', '')} {m.get('version', '')}".strip(),
+            "confidence": 100,
+            "status": {"cls": sev, "label": _loc(cve_id)},
+            "file": _loc(m.get("purl", "—")),
+            "title": _loc(f"{m.get('package') or m.get('package_name', '')} — {cve_id}"),
+            "desc": _loc(m.get("summary") or m.get("description", "")),
+            "cve": cve_id,
+            "cvss": str(m.get("cvss_score") or m.get("cvss") or ""),
+            "fix": _loc(f"Fixed in {fixed}" if fixed else "—"),
+        })
+
+    pc = (impact or {}).get("package_classification") or {}
+    triage = {
+        "reachable": pc.get("reachable_packages", 0),
+        "verifiedNotReachable": pc.get("unreachable_packages", 0),
+        "needsEvidence": pc.get("unknown_packages", 0),
+    }
+    return {"cve": cve_rows, "config": config_rows, "triage": triage}
+
+
 def aggregate_runtime_surface(stage2: dict) -> dict:
     """워크스페이스 전체 runtime surface — 패키지 간 중복(전역 오염) 제거를 위해
     고유 경로 기준으로 집계한다."""
@@ -153,7 +222,12 @@ def count_components(stage2: dict) -> tuple[int, dict]:
     return len(seen), eco
 
 
-def update_summary(stage2: dict, impact: dict | None, scts: dict | None) -> list[str]:
+def update_summary(
+    stage2: dict,
+    impact: dict | None,
+    scts: dict | None,
+    findings: dict | None = None,
+) -> list[str]:
     """summary.json의 실측 가능 필드만 갱신. 갱신한 필드 목록을 반환."""
     path = DATA_DIR / "summary.json"
     summary = load_json(path, required=True)
@@ -186,6 +260,33 @@ def update_summary(stage2: dict, impact: dict | None, scts: dict | None) -> list
     summary["runtimeSurface"] = aggregate_runtime_surface(stage2)
     updated.append("runtimeSurface")
 
+    # --findings 시 진단 계열도 실측으로 (심각도·집중 패키지·KPI·도달성)
+    if findings is not None:
+        all_rows = findings["cve"] + findings["config"]
+        sev_full = {"crit": "critical", "high": "high", "med": "medium", "low": "low"}
+        severity = {"critical": 0, "high": 0, "medium": 0, "low": 0}
+        per_pkg: dict[str, int] = {}
+        for row in all_rows:
+            severity[sev_full[row["severity"]]] += 1
+            pkg_name = row["pkg"].split(" ")[0]
+            per_pkg[pkg_name] = per_pkg.get(pkg_name, 0) + 1
+        summary["severity"] = severity
+        summary["topAffected"] = [
+            {"name": name, "findings": count}
+            for name, count in sorted(per_pkg.items(), key=lambda kv: -kv[1])[:4]
+        ]
+        summary["kpi"]["openFindings"] = len(all_rows)
+        summary["kpi"]["criticalFindings"] = severity["critical"]
+        summary["kpi"]["findingsSpark"] = [len(all_rows)] * 12
+        summary["reachability"].update(
+            {
+                "reachable": findings["triage"]["reachable"],
+                "verifiedNotReachable": findings["triage"]["verifiedNotReachable"],
+                "evidenceMissing": findings["triage"]["needsEvidence"],
+            }
+        )
+        updated.append("severity/topAffected/kpi.findings/reachability")
+
     # SCTS는 behavior/impact 둘 다 산출됐을 때만 반영 (partial이면 목데이터 유지)
     if scts and scts.get("behavior_trust") is not None and scts.get("impact_trust") is not None:
         summary["trust"].update(
@@ -208,13 +309,29 @@ def update_summary(stage2: dict, impact: dict | None, scts: dict | None) -> list
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--summary", action="store_true", help="summary.json의 실측 필드도 갱신")
+    ap.add_argument("--findings", action="store_true",
+                    help="findings.json을 stage4/CVE 실측 진단으로 교체 (+--summary 시 심각도·도달성 갱신)")
+    ap.add_argument("--stage4", type=Path, default=None,
+                    help="stage4 findings 경로 (기본 output/stage4_findings.json, D2는 output/_audit/d2_stage4_overlay.json)")
+    ap.add_argument("--impact-file", type=Path, default=None,
+                    help="stage5 impact 경로 재정의 (unknown 주입 테스트는 output/stage5_impact_with_unknown.json)")
     ap.add_argument("--output-dir", type=Path, default=DATA_DIR)
     args = ap.parse_args()
 
     stage2 = load_json(OUTPUT_DIR / "stage2_metadata.enriched.json", required=True)
     cve = load_json(OUTPUT_DIR / "cve_findings.json")
-    impact = load_json(OUTPUT_DIR / "stage5_impact.json")
+    impact = load_json(args.impact_file or OUTPUT_DIR / "stage5_impact.json")
     scts = load_json(OUTPUT_DIR / "final_reports_clean" / "scts_scores.json")
+
+    findings_data = None
+    if args.findings:
+        stage4 = load_json(args.stage4 or OUTPUT_DIR / "stage4_findings.json")
+        findings_data = build_findings(stage4, cve, impact)
+        with open(args.output_dir / "findings.json", "w") as f:
+            json.dump(findings_data, f, ensure_ascii=False, indent=2)
+            f.write("\n")
+        print(f"[findings.json] 실측 진단 — CVE {len(findings_data['cve'])}건, "
+              f"행동 기반 {len(findings_data['config'])}건, triage {findings_data['triage']}")
 
     src_dir = Path(stage2.get("workspace", ""))
     licenses = collect_licenses(src_dir)
@@ -246,10 +363,14 @@ def main() -> None:
     print(f"[sbom.json] {len(sbom)}개 패키지 (라이선스 {n_lic}, CVE 매칭 {n_vuln})")
 
     if args.summary:
-        updated = update_summary(stage2, impact, scts)
+        updated = update_summary(stage2, impact, scts, findings=findings_data)
         print(f"[summary.json] 실측 갱신: {', '.join(updated)}")
-        print("[summary.json] 목데이터 유지: severity, topAffected, reachability, trend"
-              + ("" if "trust" in updated else ", trust(SCTS partial)"))
+        mocks = ["scanId", "evidenceCoverage", "trend", "sctsEvidence", "Action Center(i18n)"]
+        if findings_data is None:
+            mocks = ["severity", "topAffected", "reachability"] + mocks
+        if "trust" not in updated:
+            mocks.append("trust(SCTS impact 미산출)")
+        print(f"[summary.json] 목데이터 유지: {', '.join(mocks)}")
     print("완료 — dashboard/public/data/ 갱신됨")
 
 

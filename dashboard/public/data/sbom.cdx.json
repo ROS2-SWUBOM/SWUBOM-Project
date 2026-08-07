@@ -25,14 +25,14 @@
       },
       {
         "name": "nis:sbom_id",
-        "value": "SWUBOM-20260807-000004"
+        "value": "SWUBOM-20260807-000005"
       },
       {
         "name": "nis:vul_db",
         "value": "OSV, NVD(CVE)"
       }
     ],
-    "timestamp": "2026-08-07T08:47:50+00:00",
+    "timestamp": "2026-08-07T09:01:27+00:00",
     "authors": [
       {
         "name": "SWUBOM pipeline"
@@ -263,9 +263,8 @@
     {
       "type": "library",
       "name": "nav2_behaviors",
-      "version": "1.1.20",
-      "purl": "pkg:deb/nav2_behaviors@1.1.20",
-      "bom-ref": "pkg:deb/nav2_behaviors@1.1.20",
+      "purl": "pkg:deb/ros-humble-nav2-behaviors@1.1.20",
+      "bom-ref": "pkg:deb/ros-humble-nav2-behaviors",
       "properties": [
         {
           "name": "ros2:executables",
@@ -340,6 +339,7 @@
           "value": "236"
         }
       ],
+      "version": "1.1.20",
       "licenses": [
         {
           "license": {
@@ -370,9 +370,8 @@
     {
       "type": "library",
       "name": "nav2_bringup",
-      "version": "1.1.20",
-      "purl": "pkg:deb/nav2_bringup@1.1.20",
-      "bom-ref": "pkg:deb/nav2_bringup@1.1.20",
+      "purl": "pkg:deb/ros-humble-nav2-bringup@1.1.20",
+      "bom-ref": "pkg:deb/ros-humble-nav2-bringup",
       "properties": [
         {
           "name": "ros2:executables",
@@ -447,6 +446,7 @@
           "value": "236"
         }
       ],
+      "version": "1.1.20",
       "licenses": [
         {
           "license": {
@@ -584,9 +584,8 @@
     {
       "type": "library",
       "name": "nav2_collision_monitor",
-      "version": "1.1.20",
-      "purl": "pkg:deb/nav2_collision_monitor@1.1.20",
-      "bom-ref": "pkg:deb/nav2_collision_monitor@1.1.20",
+      "purl": "pkg:deb/ros-humble-nav2-collision-monitor@1.1.20",
+      "bom-ref": "pkg:deb/ros-humble-nav2-collision-monitor",
       "properties": [
         {
           "name": "ros2:executables",
@@ -661,6 +660,7 @@
           "value": "236"
         }
       ],
+      "version": "1.1.20",
       "licenses": [
         {
           "license": {
@@ -794,9 +794,8 @@
     {
       "type": "library",
       "name": "nav2_constrained_smoother",
-      "version": "1.1.20",
-      "purl": "pkg:deb/nav2_constrained_smoother@1.1.20",
-      "bom-ref": "pkg:deb/nav2_constrained_smoother@1.1.20",
+      "purl": "pkg:deb/ros-humble-nav2-constrained-smoother@1.1.20",
+      "bom-ref": "pkg:deb/ros-humble-nav2-constrained-smoother",
       "properties": [
         {
           "name": "ros2:executables",
@@ -871,6 +870,7 @@
           "value": "236"
         }
       ],
+      "version": "1.1.20",
       "licenses": [
         {
           "license": {
@@ -1219,9 +1219,8 @@
     {
       "type": "library",
       "name": "costmap_queue",
-      "version": "1.1.20",
-      "purl": "pkg:deb/costmap_queue@1.1.20",
-      "bom-ref": "pkg:deb/costmap_queue@1.1.20",
+      "purl": "pkg:deb/ros-humble-costmap-queue@1.1.20",
+      "bom-ref": "pkg:deb/ros-humble-costmap-queue",
       "properties": [
         {
           "name": "ros2:executables",
@@ -1296,6 +1295,7 @@
           "value": "236"
         }
       ],
+      "version": "1.1.20",
       "licenses": [
         {
           "license": {
@@ -1322,9 +1322,8 @@
     {
       "type": "library",
       "name": "dwb_core",
-      "version": "1.1.20",
-      "purl": "pkg:deb/dwb_core@1.1.20",
-      "bom-ref": "pkg:deb/dwb_core@1.1.20",
+      "purl": "pkg:deb/ros-humble-dwb-core@1.1.20",
+      "bom-ref": "pkg:deb/ros-humble-dwb-core",
       "properties": [
         {
           "name": "ros2:executables",
@@ -1399,6 +1398,7 @@
           "value": "236"
         }
       ],
+      "version": "1.1.20",
       "licenses": [
         {
           "license": {
@@ -1425,9 +1425,8 @@
     {
       "type": "library",
       "name": "dwb_critics",
-      "version": "1.1.20",
-      "purl": "pkg:deb/dwb_critics@1.1.20",
-      "bom-ref": "pkg:deb/dwb_critics@1.1.20",
+      "purl": "pkg:deb/ros-humble-dwb-critics@1.1.20",
+      "bom-ref": "pkg:deb/ros-humble-dwb-critics",
       "properties": [
         {
           "name": "ros2:executables",
@@ -1502,6 +1501,7 @@
           "value": "236"
         }
       ],
+      "version": "1.1.20",
       "licenses": [
         {
           "license": {
@@ -1528,9 +1528,8 @@
     {
       "type": "library",
       "name": "dwb_msgs",
-      "version": "1.1.20",
-      "purl": "pkg:deb/dwb_msgs@1.1.20",
-      "bom-ref": "pkg:deb/dwb_msgs@1.1.20",
+      "purl": "pkg:deb/ros-humble-dwb-msgs@1.1.20",
+      "bom-ref": "pkg:deb/ros-humble-dwb-msgs",
       "properties": [
         {
           "name": "ros2:executables",
@@ -1605,6 +1604,7 @@
           "value": "236"
         }
       ],
+      "version": "1.1.20",
       "licenses": [
         {
           "license": {
@@ -1631,9 +1631,8 @@
     {
       "type": "library",
       "name": "dwb_plugins",
-      "version": "1.1.20",
-      "purl": "pkg:deb/dwb_plugins@1.1.20",
-      "bom-ref": "pkg:deb/dwb_plugins@1.1.20",
+      "purl": "pkg:deb/ros-humble-dwb-plugins@1.1.20",
+      "bom-ref": "pkg:deb/ros-humble-dwb-plugins",
       "properties": [
         {
           "name": "ros2:executables",
@@ -1708,6 +1707,7 @@
           "value": "236"
         }
       ],
+      "version": "1.1.20",
       "licenses": [
         {
           "license": {
@@ -1734,9 +1734,8 @@
     {
       "type": "library",
       "name": "nav2_dwb_controller",
-      "version": "1.1.20",
-      "purl": "pkg:deb/nav2_dwb_controller@1.1.20",
-      "bom-ref": "pkg:deb/nav2_dwb_controller@1.1.20",
+      "purl": "pkg:deb/ros-humble-nav2-dwb-controller@1.1.20",
+      "bom-ref": "pkg:deb/ros-humble-nav2-dwb-controller",
       "properties": [
         {
           "name": "ros2:executables",
@@ -1811,6 +1810,7 @@
           "value": "236"
         }
       ],
+      "version": "1.1.20",
       "licenses": [
         {
           "license": {
@@ -2047,9 +2047,8 @@
     {
       "type": "library",
       "name": "nav2_graceful_controller",
-      "version": "1.1.20",
-      "purl": "pkg:deb/nav2_graceful_controller@1.1.20",
-      "bom-ref": "pkg:deb/nav2_graceful_controller@1.1.20",
+      "purl": "pkg:deb/ros-humble-nav2-graceful-controller@1.1.20",
+      "bom-ref": "pkg:deb/ros-humble-nav2-graceful-controller",
       "properties": [
         {
           "name": "ros2:executables",
@@ -2120,6 +2119,7 @@
           "value": "236"
         }
       ],
+      "version": "1.1.20",
       "licenses": [
         {
           "license": {
@@ -2357,9 +2357,8 @@
     {
       "type": "library",
       "name": "nav2_mppi_controller",
-      "version": "1.1.20",
-      "purl": "pkg:deb/nav2_mppi_controller@1.1.20",
-      "bom-ref": "pkg:deb/nav2_mppi_controller@1.1.20",
+      "purl": "pkg:deb/ros-humble-nav2-mppi-controller@1.1.20",
+      "bom-ref": "pkg:deb/ros-humble-nav2-mppi-controller",
       "properties": [
         {
           "name": "ros2:executables",
@@ -2434,6 +2433,7 @@
           "value": "236"
         }
       ],
+      "version": "1.1.20",
       "licenses": [
         {
           "license": {
@@ -2575,9 +2575,8 @@
     {
       "type": "library",
       "name": "nav2_navfn_planner",
-      "version": "1.1.20",
-      "purl": "pkg:deb/nav2_navfn_planner@1.1.20",
-      "bom-ref": "pkg:deb/nav2_navfn_planner@1.1.20",
+      "purl": "pkg:deb/ros-humble-nav2-navfn-planner@1.1.20",
+      "bom-ref": "pkg:deb/ros-humble-nav2-navfn-planner",
       "properties": [
         {
           "name": "ros2:executables",
@@ -2652,6 +2651,7 @@
           "value": "236"
         }
       ],
+      "version": "1.1.20",
       "licenses": [
         {
           "license": {
@@ -2790,9 +2790,8 @@
     {
       "type": "library",
       "name": "nav2_regulated_pure_pursuit_controller",
-      "version": "1.1.20",
-      "purl": "pkg:deb/nav2_regulated_pure_pursuit_controller@1.1.20",
-      "bom-ref": "pkg:deb/nav2_regulated_pure_pursuit_controller@1.1.20",
+      "purl": "pkg:deb/ros-humble-nav2-regulated-pure-pursuit-controller@1.1.20",
+      "bom-ref": "pkg:deb/ros-humble-nav2-regulated-pure-pursuit-controller",
       "properties": [
         {
           "name": "ros2:executables",
@@ -2867,6 +2866,7 @@
           "value": "236"
         }
       ],
+      "version": "1.1.20",
       "licenses": [
         {
           "license": {
@@ -2897,9 +2897,8 @@
     {
       "type": "library",
       "name": "nav2_rotation_shim_controller",
-      "version": "1.1.20",
-      "purl": "pkg:deb/nav2_rotation_shim_controller@1.1.20",
-      "bom-ref": "pkg:deb/nav2_rotation_shim_controller@1.1.20",
+      "purl": "pkg:deb/ros-humble-nav2-rotation-shim-controller@1.1.20",
+      "bom-ref": "pkg:deb/ros-humble-nav2-rotation-shim-controller",
       "properties": [
         {
           "name": "ros2:executables",
@@ -2974,6 +2973,7 @@
           "value": "236"
         }
       ],
+      "version": "1.1.20",
       "licenses": [
         {
           "license": {
@@ -3000,9 +3000,8 @@
     {
       "type": "library",
       "name": "nav2_route",
-      "version": "1.1.20",
-      "purl": "pkg:deb/nav2_route@1.1.20",
-      "bom-ref": "pkg:deb/nav2_route@1.1.20",
+      "purl": "pkg:deb/ros-humble-nav2-route@1.1.20",
+      "bom-ref": "pkg:deb/ros-humble-nav2-route",
       "properties": [
         {
           "name": "ros2:executables",
@@ -3077,6 +3076,7 @@
           "value": "236"
         }
       ],
+      "version": "1.1.20",
       "licenses": [
         {
           "license": {
@@ -3103,9 +3103,8 @@
     {
       "type": "library",
       "name": "nav2_rviz_plugins",
-      "version": "1.1.20",
-      "purl": "pkg:deb/nav2_rviz_plugins@1.1.20",
-      "bom-ref": "pkg:deb/nav2_rviz_plugins@1.1.20",
+      "purl": "pkg:deb/ros-humble-nav2-rviz-plugins@1.1.20",
+      "bom-ref": "pkg:deb/ros-humble-nav2-rviz-plugins",
       "properties": [
         {
           "name": "ros2:executables",
@@ -3180,6 +3179,7 @@
           "value": "236"
         }
       ],
+      "version": "1.1.20",
       "licenses": [
         {
           "license": {
@@ -3206,9 +3206,8 @@
     {
       "type": "library",
       "name": "nav2_simple_commander",
-      "version": "1.1.20",
-      "purl": "pkg:deb/nav2_simple_commander@1.1.20",
-      "bom-ref": "pkg:deb/nav2_simple_commander@1.1.20",
+      "purl": "pkg:deb/ros-humble-nav2-simple-commander@1.1.20",
+      "bom-ref": "pkg:deb/ros-humble-nav2-simple-commander",
       "properties": [
         {
           "name": "ros2:executables",
@@ -3283,6 +3282,7 @@
           "value": "236"
         }
       ],
+      "version": "1.1.20",
       "licenses": [
         {
           "license": {
@@ -3309,9 +3309,8 @@
     {
       "type": "library",
       "name": "nav2_smac_planner",
-      "version": "1.1.20",
-      "purl": "pkg:deb/nav2_smac_planner@1.1.20",
-      "bom-ref": "pkg:deb/nav2_smac_planner@1.1.20",
+      "purl": "pkg:deb/ros-humble-nav2-smac-planner@1.1.20",
+      "bom-ref": "pkg:deb/ros-humble-nav2-smac-planner",
       "properties": [
         {
           "name": "ros2:executables",
@@ -3386,6 +3385,7 @@
           "value": "236"
         }
       ],
+      "version": "1.1.20",
       "licenses": [
         {
           "license": {
@@ -3412,9 +3412,8 @@
     {
       "type": "library",
       "name": "nav2_smoother",
-      "version": "1.1.20",
-      "purl": "pkg:deb/nav2_smoother@1.1.20",
-      "bom-ref": "pkg:deb/nav2_smoother@1.1.20",
+      "purl": "pkg:deb/ros-humble-nav2-smoother@1.1.20",
+      "bom-ref": "pkg:deb/ros-humble-nav2-smoother",
       "properties": [
         {
           "name": "ros2:executables",
@@ -3489,6 +3488,7 @@
           "value": "236"
         }
       ],
+      "version": "1.1.20",
       "licenses": [
         {
           "license": {
@@ -3519,9 +3519,8 @@
     {
       "type": "library",
       "name": "nav2_system_tests",
-      "version": "1.1.20",
-      "purl": "pkg:deb/nav2_system_tests@1.1.20",
-      "bom-ref": "pkg:deb/nav2_system_tests@1.1.20",
+      "purl": "pkg:deb/ros-humble-nav2-system-tests@1.1.20",
+      "bom-ref": "pkg:deb/ros-humble-nav2-system-tests",
       "properties": [
         {
           "name": "ros2:executables",
@@ -3592,6 +3591,7 @@
           "value": "236"
         }
       ],
+      "version": "1.1.20",
       "licenses": [
         {
           "license": {
@@ -3618,9 +3618,8 @@
     {
       "type": "library",
       "name": "nav2_theta_star_planner",
-      "version": "1.1.20",
-      "purl": "pkg:deb/nav2_theta_star_planner@1.1.20",
-      "bom-ref": "pkg:deb/nav2_theta_star_planner@1.1.20",
+      "purl": "pkg:deb/ros-humble-nav2-theta-star-planner@1.1.20",
+      "bom-ref": "pkg:deb/ros-humble-nav2-theta-star-planner",
       "properties": [
         {
           "name": "ros2:executables",
@@ -3695,6 +3694,7 @@
           "value": "236"
         }
       ],
+      "version": "1.1.20",
       "licenses": [
         {
           "license": {
@@ -3837,9 +3837,8 @@
     {
       "type": "library",
       "name": "nav2_velocity_smoother",
-      "version": "1.1.20",
-      "purl": "pkg:deb/nav2_velocity_smoother@1.1.20",
-      "bom-ref": "pkg:deb/nav2_velocity_smoother@1.1.20",
+      "purl": "pkg:deb/ros-humble-nav2-velocity-smoother@1.1.20",
+      "bom-ref": "pkg:deb/ros-humble-nav2-velocity-smoother",
       "properties": [
         {
           "name": "ros2:executables",
@@ -3914,6 +3913,7 @@
           "value": "236"
         }
       ],
+      "version": "1.1.20",
       "licenses": [
         {
           "license": {
@@ -4043,9 +4043,8 @@
     {
       "type": "library",
       "name": "nav2_waypoint_follower",
-      "version": "1.1.20",
-      "purl": "pkg:deb/nav2_waypoint_follower@1.1.20",
-      "bom-ref": "pkg:deb/nav2_waypoint_follower@1.1.20",
+      "purl": "pkg:deb/ros-humble-nav2-waypoint-follower@1.1.20",
+      "bom-ref": "pkg:deb/ros-humble-nav2-waypoint-follower",
       "properties": [
         {
           "name": "ros2:executables",
@@ -4120,6 +4119,7 @@
           "value": "236"
         }
       ],
+      "version": "1.1.20",
       "licenses": [
         {
           "license": {
@@ -4146,9 +4146,8 @@
     {
       "type": "library",
       "name": "navigation2",
-      "version": "1.1.20",
-      "purl": "pkg:deb/navigation2@1.1.20",
-      "bom-ref": "pkg:deb/navigation2@1.1.20",
+      "purl": "pkg:deb/ros-humble-navigation2@1.1.20",
+      "bom-ref": "pkg:deb/ros-humble-navigation2",
       "properties": [
         {
           "name": "ros2:executables",
@@ -4223,6 +4222,7 @@
           "value": "236"
         }
       ],
+      "version": "1.1.20",
       "licenses": [
         {
           "license": {
@@ -4251,51 +4251,51 @@
       ]
     }
   ],
-  "serialNumber": "urn:uuid:babaf4bb-88dd-4a22-9b0c-8236f7e85c70",
+  "serialNumber": "urn:uuid:8c5046be-abfd-4abc-878a-b33a80d51247",
   "dependencies": [
     {
       "ref": "product:nav2-navigation-stack",
       "dependsOn": [
-        "pkg:deb/costmap_queue@1.1.20",
-        "pkg:deb/dwb_core@1.1.20",
-        "pkg:deb/dwb_critics@1.1.20",
-        "pkg:deb/dwb_msgs@1.1.20",
-        "pkg:deb/dwb_plugins@1.1.20",
         "pkg:deb/nav2_amcl@1.1.20",
         "pkg:deb/nav2_behavior_tree@1.1.20",
-        "pkg:deb/nav2_behaviors@1.1.20",
-        "pkg:deb/nav2_bringup@1.1.20",
         "pkg:deb/nav2_bt_navigator@1.1.20",
-        "pkg:deb/nav2_collision_monitor@1.1.20",
         "pkg:deb/nav2_common@1.1.20",
-        "pkg:deb/nav2_constrained_smoother@1.1.20",
         "pkg:deb/nav2_controller@1.1.20",
         "pkg:deb/nav2_core@1.1.20",
         "pkg:deb/nav2_costmap_2d@1.1.20",
-        "pkg:deb/nav2_dwb_controller@1.1.20",
-        "pkg:deb/nav2_graceful_controller@1.1.20",
         "pkg:deb/nav2_lifecycle_manager@1.1.20",
         "pkg:deb/nav2_map_server@1.1.20",
-        "pkg:deb/nav2_mppi_controller@1.1.20",
         "pkg:deb/nav2_msgs@1.1.20",
-        "pkg:deb/nav2_navfn_planner@1.1.20",
         "pkg:deb/nav2_planner@1.1.20",
-        "pkg:deb/nav2_regulated_pure_pursuit_controller@1.1.20",
-        "pkg:deb/nav2_rotation_shim_controller@1.1.20",
-        "pkg:deb/nav2_route@1.1.20",
-        "pkg:deb/nav2_rviz_plugins@1.1.20",
-        "pkg:deb/nav2_simple_commander@1.1.20",
-        "pkg:deb/nav2_smac_planner@1.1.20",
-        "pkg:deb/nav2_smoother@1.1.20",
-        "pkg:deb/nav2_system_tests@1.1.20",
-        "pkg:deb/nav2_theta_star_planner@1.1.20",
         "pkg:deb/nav2_util@1.1.20",
-        "pkg:deb/nav2_velocity_smoother@1.1.20",
         "pkg:deb/nav2_voxel_grid@1.1.20",
-        "pkg:deb/nav2_waypoint_follower@1.1.20",
         "pkg:deb/nav_2d_msgs@1.1.20",
         "pkg:deb/nav_2d_utils@1.1.20",
-        "pkg:deb/navigation2@1.1.20"
+        "pkg:deb/ros-humble-costmap-queue",
+        "pkg:deb/ros-humble-dwb-core",
+        "pkg:deb/ros-humble-dwb-critics",
+        "pkg:deb/ros-humble-dwb-msgs",
+        "pkg:deb/ros-humble-dwb-plugins",
+        "pkg:deb/ros-humble-nav2-behaviors",
+        "pkg:deb/ros-humble-nav2-bringup",
+        "pkg:deb/ros-humble-nav2-collision-monitor",
+        "pkg:deb/ros-humble-nav2-constrained-smoother",
+        "pkg:deb/ros-humble-nav2-dwb-controller",
+        "pkg:deb/ros-humble-nav2-graceful-controller",
+        "pkg:deb/ros-humble-nav2-mppi-controller",
+        "pkg:deb/ros-humble-nav2-navfn-planner",
+        "pkg:deb/ros-humble-nav2-regulated-pure-pursuit-controller",
+        "pkg:deb/ros-humble-nav2-rotation-shim-controller",
+        "pkg:deb/ros-humble-nav2-route",
+        "pkg:deb/ros-humble-nav2-rviz-plugins",
+        "pkg:deb/ros-humble-nav2-simple-commander",
+        "pkg:deb/ros-humble-nav2-smac-planner",
+        "pkg:deb/ros-humble-nav2-smoother",
+        "pkg:deb/ros-humble-nav2-system-tests",
+        "pkg:deb/ros-humble-nav2-theta-star-planner",
+        "pkg:deb/ros-humble-nav2-velocity-smoother",
+        "pkg:deb/ros-humble-nav2-waypoint-follower",
+        "pkg:deb/ros-humble-navigation2"
       ]
     },
     {
@@ -4315,7 +4315,7 @@
       ]
     },
     {
-      "ref": "pkg:deb/nav2_behaviors@1.1.20",
+      "ref": "pkg:deb/ros-humble-nav2-behaviors",
       "dependsOn": [
         "pkg:deb/nav2_behavior_tree@1.1.20",
         "pkg:deb/nav2_common@1.1.20",
@@ -4326,10 +4326,10 @@
       ]
     },
     {
-      "ref": "pkg:deb/nav2_bringup@1.1.20",
+      "ref": "pkg:deb/ros-humble-nav2-bringup",
       "dependsOn": [
         "pkg:deb/nav2_common@1.1.20",
-        "pkg:deb/navigation2@1.1.20"
+        "pkg:deb/ros-humble-navigation2"
       ]
     },
     {
@@ -4343,7 +4343,7 @@
       ]
     },
     {
-      "ref": "pkg:deb/nav2_collision_monitor@1.1.20",
+      "ref": "pkg:deb/ros-humble-nav2-collision-monitor",
       "dependsOn": [
         "pkg:deb/nav2_common@1.1.20",
         "pkg:deb/nav2_costmap_2d@1.1.20",
@@ -4355,7 +4355,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:deb/nav2_constrained_smoother@1.1.20",
+      "ref": "pkg:deb/ros-humble-nav2-constrained-smoother",
       "dependsOn": [
         "pkg:deb/nav2_common@1.1.20",
         "pkg:deb/nav2_core@1.1.20",
@@ -4393,62 +4393,62 @@
       ]
     },
     {
-      "ref": "pkg:deb/costmap_queue@1.1.20",
+      "ref": "pkg:deb/ros-humble-costmap-queue",
       "dependsOn": [
         "pkg:deb/nav2_common@1.1.20",
         "pkg:deb/nav2_costmap_2d@1.1.20"
       ]
     },
     {
-      "ref": "pkg:deb/dwb_core@1.1.20",
+      "ref": "pkg:deb/ros-humble-dwb-core",
       "dependsOn": [
-        "pkg:deb/dwb_msgs@1.1.20",
         "pkg:deb/nav2_common@1.1.20",
         "pkg:deb/nav2_core@1.1.20",
         "pkg:deb/nav2_costmap_2d@1.1.20",
         "pkg:deb/nav2_util@1.1.20",
         "pkg:deb/nav_2d_msgs@1.1.20",
-        "pkg:deb/nav_2d_utils@1.1.20"
+        "pkg:deb/nav_2d_utils@1.1.20",
+        "pkg:deb/ros-humble-dwb-msgs"
       ]
     },
     {
-      "ref": "pkg:deb/dwb_critics@1.1.20",
+      "ref": "pkg:deb/ros-humble-dwb-critics",
       "dependsOn": [
-        "pkg:deb/costmap_queue@1.1.20",
-        "pkg:deb/dwb_core@1.1.20",
         "pkg:deb/nav2_common@1.1.20",
         "pkg:deb/nav2_costmap_2d@1.1.20",
         "pkg:deb/nav2_util@1.1.20",
         "pkg:deb/nav_2d_msgs@1.1.20",
-        "pkg:deb/nav_2d_utils@1.1.20"
+        "pkg:deb/nav_2d_utils@1.1.20",
+        "pkg:deb/ros-humble-costmap-queue",
+        "pkg:deb/ros-humble-dwb-core"
       ]
     },
     {
-      "ref": "pkg:deb/dwb_msgs@1.1.20",
+      "ref": "pkg:deb/ros-humble-dwb-msgs",
       "dependsOn": [
         "pkg:deb/nav_2d_msgs@1.1.20"
       ]
     },
     {
-      "ref": "pkg:deb/dwb_plugins@1.1.20",
+      "ref": "pkg:deb/ros-humble-dwb-plugins",
       "dependsOn": [
-        "pkg:deb/dwb_core@1.1.20",
         "pkg:deb/nav2_common@1.1.20",
         "pkg:deb/nav2_util@1.1.20",
         "pkg:deb/nav_2d_msgs@1.1.20",
-        "pkg:deb/nav_2d_utils@1.1.20"
+        "pkg:deb/nav_2d_utils@1.1.20",
+        "pkg:deb/ros-humble-dwb-core"
       ]
     },
     {
-      "ref": "pkg:deb/nav2_dwb_controller@1.1.20",
+      "ref": "pkg:deb/ros-humble-nav2-dwb-controller",
       "dependsOn": [
-        "pkg:deb/costmap_queue@1.1.20",
-        "pkg:deb/dwb_core@1.1.20",
-        "pkg:deb/dwb_critics@1.1.20",
-        "pkg:deb/dwb_msgs@1.1.20",
-        "pkg:deb/dwb_plugins@1.1.20",
         "pkg:deb/nav_2d_msgs@1.1.20",
-        "pkg:deb/nav_2d_utils@1.1.20"
+        "pkg:deb/nav_2d_utils@1.1.20",
+        "pkg:deb/ros-humble-costmap-queue",
+        "pkg:deb/ros-humble-dwb-core",
+        "pkg:deb/ros-humble-dwb-critics",
+        "pkg:deb/ros-humble-dwb-msgs",
+        "pkg:deb/ros-humble-dwb-plugins"
       ]
     },
     {
@@ -4465,7 +4465,7 @@
       ]
     },
     {
-      "ref": "pkg:deb/nav2_graceful_controller@1.1.20",
+      "ref": "pkg:deb/ros-humble-nav2-graceful-controller",
       "dependsOn": [
         "pkg:deb/nav2_common@1.1.20",
         "pkg:deb/nav2_core@1.1.20",
@@ -4492,7 +4492,7 @@
       ]
     },
     {
-      "ref": "pkg:deb/nav2_mppi_controller@1.1.20",
+      "ref": "pkg:deb/ros-humble-nav2-mppi-controller",
       "dependsOn": [
         "pkg:deb/nav2_common@1.1.20",
         "pkg:deb/nav2_core@1.1.20",
@@ -4508,7 +4508,7 @@
       ]
     },
     {
-      "ref": "pkg:deb/nav2_navfn_planner@1.1.20",
+      "ref": "pkg:deb/ros-humble-nav2-navfn-planner",
       "dependsOn": [
         "pkg:deb/nav2_common@1.1.20",
         "pkg:deb/nav2_core@1.1.20",
@@ -4528,7 +4528,7 @@
       ]
     },
     {
-      "ref": "pkg:deb/nav2_regulated_pure_pursuit_controller@1.1.20",
+      "ref": "pkg:deb/ros-humble-nav2-regulated-pure-pursuit-controller",
       "dependsOn": [
         "pkg:deb/nav2_common@1.1.20",
         "pkg:deb/nav2_core@1.1.20",
@@ -4538,7 +4538,7 @@
       ]
     },
     {
-      "ref": "pkg:deb/nav2_rotation_shim_controller@1.1.20",
+      "ref": "pkg:deb/ros-humble-nav2-rotation-shim-controller",
       "dependsOn": [
         "pkg:deb/nav2_common@1.1.20",
         "pkg:deb/nav2_controller@1.1.20",
@@ -4549,7 +4549,7 @@
       ]
     },
     {
-      "ref": "pkg:deb/nav2_route@1.1.20",
+      "ref": "pkg:deb/ros-humble-nav2-route",
       "dependsOn": [
         "pkg:deb/nav2_common@1.1.20",
         "pkg:deb/nav2_core@1.1.20",
@@ -4559,7 +4559,7 @@
       ]
     },
     {
-      "ref": "pkg:deb/nav2_rviz_plugins@1.1.20",
+      "ref": "pkg:deb/ros-humble-nav2-rviz-plugins",
       "dependsOn": [
         "pkg:deb/nav2_lifecycle_manager@1.1.20",
         "pkg:deb/nav2_msgs@1.1.20",
@@ -4567,13 +4567,13 @@
       ]
     },
     {
-      "ref": "pkg:deb/nav2_simple_commander@1.1.20",
+      "ref": "pkg:deb/ros-humble-nav2-simple-commander",
       "dependsOn": [
         "pkg:deb/nav2_msgs@1.1.20"
       ]
     },
     {
-      "ref": "pkg:deb/nav2_smac_planner@1.1.20",
+      "ref": "pkg:deb/ros-humble-nav2-smac-planner",
       "dependsOn": [
         "pkg:deb/nav2_common@1.1.20",
         "pkg:deb/nav2_core@1.1.20",
@@ -4583,7 +4583,7 @@
       ]
     },
     {
-      "ref": "pkg:deb/nav2_smoother@1.1.20",
+      "ref": "pkg:deb/ros-humble-nav2-smoother",
       "dependsOn": [
         "pkg:deb/nav2_common@1.1.20",
         "pkg:deb/nav2_core@1.1.20",
@@ -4594,23 +4594,23 @@
       ]
     },
     {
-      "ref": "pkg:deb/nav2_system_tests@1.1.20",
+      "ref": "pkg:deb/ros-humble-nav2-system-tests",
       "dependsOn": [
         "pkg:deb/nav2_amcl@1.1.20",
         "pkg:deb/nav2_behavior_tree@1.1.20",
-        "pkg:deb/nav2_bringup@1.1.20",
         "pkg:deb/nav2_common@1.1.20",
         "pkg:deb/nav2_lifecycle_manager@1.1.20",
         "pkg:deb/nav2_map_server@1.1.20",
         "pkg:deb/nav2_msgs@1.1.20",
-        "pkg:deb/nav2_navfn_planner@1.1.20",
         "pkg:deb/nav2_planner@1.1.20",
         "pkg:deb/nav2_util@1.1.20",
-        "pkg:deb/navigation2@1.1.20"
+        "pkg:deb/ros-humble-nav2-bringup",
+        "pkg:deb/ros-humble-nav2-navfn-planner",
+        "pkg:deb/ros-humble-navigation2"
       ]
     },
     {
-      "ref": "pkg:deb/nav2_theta_star_planner@1.1.20",
+      "ref": "pkg:deb/ros-humble-nav2-theta-star-planner",
       "dependsOn": [
         "pkg:deb/nav2_common@1.1.20",
         "pkg:deb/nav2_core@1.1.20",
@@ -4627,7 +4627,7 @@
       ]
     },
     {
-      "ref": "pkg:deb/nav2_velocity_smoother@1.1.20",
+      "ref": "pkg:deb/ros-humble-nav2-velocity-smoother",
       "dependsOn": [
         "pkg:deb/nav2_common@1.1.20",
         "pkg:deb/nav2_util@1.1.20"
@@ -4640,7 +4640,7 @@
       ]
     },
     {
-      "ref": "pkg:deb/nav2_waypoint_follower@1.1.20",
+      "ref": "pkg:deb/ros-humble-nav2-waypoint-follower",
       "dependsOn": [
         "pkg:deb/nav2_common@1.1.20",
         "pkg:deb/nav2_core@1.1.20",
@@ -4649,36 +4649,36 @@
       ]
     },
     {
-      "ref": "pkg:deb/navigation2@1.1.20",
+      "ref": "pkg:deb/ros-humble-navigation2",
       "dependsOn": [
         "pkg:deb/nav2_amcl@1.1.20",
         "pkg:deb/nav2_behavior_tree@1.1.20",
-        "pkg:deb/nav2_behaviors@1.1.20",
         "pkg:deb/nav2_bt_navigator@1.1.20",
-        "pkg:deb/nav2_collision_monitor@1.1.20",
-        "pkg:deb/nav2_constrained_smoother@1.1.20",
         "pkg:deb/nav2_controller@1.1.20",
         "pkg:deb/nav2_core@1.1.20",
         "pkg:deb/nav2_costmap_2d@1.1.20",
-        "pkg:deb/nav2_dwb_controller@1.1.20",
         "pkg:deb/nav2_lifecycle_manager@1.1.20",
         "pkg:deb/nav2_map_server@1.1.20",
-        "pkg:deb/nav2_mppi_controller@1.1.20",
         "pkg:deb/nav2_msgs@1.1.20",
-        "pkg:deb/nav2_navfn_planner@1.1.20",
         "pkg:deb/nav2_planner@1.1.20",
-        "pkg:deb/nav2_regulated_pure_pursuit_controller@1.1.20",
-        "pkg:deb/nav2_rotation_shim_controller@1.1.20",
-        "pkg:deb/nav2_route@1.1.20",
-        "pkg:deb/nav2_rviz_plugins@1.1.20",
-        "pkg:deb/nav2_simple_commander@1.1.20",
-        "pkg:deb/nav2_smac_planner@1.1.20",
-        "pkg:deb/nav2_smoother@1.1.20",
-        "pkg:deb/nav2_theta_star_planner@1.1.20",
         "pkg:deb/nav2_util@1.1.20",
-        "pkg:deb/nav2_velocity_smoother@1.1.20",
         "pkg:deb/nav2_voxel_grid@1.1.20",
-        "pkg:deb/nav2_waypoint_follower@1.1.20"
+        "pkg:deb/ros-humble-nav2-behaviors",
+        "pkg:deb/ros-humble-nav2-collision-monitor",
+        "pkg:deb/ros-humble-nav2-constrained-smoother",
+        "pkg:deb/ros-humble-nav2-dwb-controller",
+        "pkg:deb/ros-humble-nav2-mppi-controller",
+        "pkg:deb/ros-humble-nav2-navfn-planner",
+        "pkg:deb/ros-humble-nav2-regulated-pure-pursuit-controller",
+        "pkg:deb/ros-humble-nav2-rotation-shim-controller",
+        "pkg:deb/ros-humble-nav2-route",
+        "pkg:deb/ros-humble-nav2-rviz-plugins",
+        "pkg:deb/ros-humble-nav2-simple-commander",
+        "pkg:deb/ros-humble-nav2-smac-planner",
+        "pkg:deb/ros-humble-nav2-smoother",
+        "pkg:deb/ros-humble-nav2-theta-star-planner",
+        "pkg:deb/ros-humble-nav2-velocity-smoother",
+        "pkg:deb/ros-humble-nav2-waypoint-follower"
       ]
     }
   ]

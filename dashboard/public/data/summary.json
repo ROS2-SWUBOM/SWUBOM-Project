@@ -5,9 +5,9 @@
     "workspacePath": "~/ros2_ws",
     "rosDistro": "HUMBLE",
     "os": "UBUNTU 22.04",
-    "scannedAt": "2026-07-17T03:07:58+09:00",
-    "graphNodes": 251,
-    "graphEdges": 1156,
+    "scannedAt": "2026-08-07T18:10:35+09:00",
+    "graphNodes": 261,
+    "graphEdges": 1162,
     "evidenceCoverage": 0.924
   },
   "kpi": {
@@ -41,21 +41,21 @@
       246,
       246
     ],
-    "openFindings": 134,
-    "criticalFindings": 12,
+    "openFindings": 3,
+    "criticalFindings": 0,
     "findingsSpark": [
-      172,
-      168,
-      171,
-      160,
-      155,
-      158,
-      149,
-      150,
-      142,
-      140,
-      139,
-      134
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
     ]
   },
   "trust": {
@@ -67,26 +67,22 @@
     "delta": 0.06
   },
   "severity": {
-    "critical": 12,
-    "high": 34,
-    "medium": 61,
-    "low": 27
+    "critical": 0,
+    "high": 1,
+    "medium": 2,
+    "low": 0
   },
   "topAffected": [
     {
-      "name": "PyYAML",
-      "findings": 3
+      "name": "d2_unknown_network",
+      "findings": 1
     },
     {
-      "name": "nav2_bringup",
-      "findings": 2
+      "name": "d2_unknown_subprocess",
+      "findings": 1
     },
     {
-      "name": "nav2_amcl",
-      "findings": 2
-    },
-    {
-      "name": "numpy",
+      "name": "d2_unknown_obfuscation",
       "findings": 1
     }
   ],
@@ -104,9 +100,9 @@
     "msgInterfaces": 68
   },
   "reachability": {
-    "reachable": 2,
-    "verifiedNotReachable": 5,
-    "evidenceMissing": 1,
+    "reachable": 0,
+    "verifiedNotReachable": 3,
+    "evidenceMissing": 0,
     "interfaces": [
       "/cmd_vel",
       "/initialpose",

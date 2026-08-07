@@ -90,7 +90,11 @@ try {
   await page.keyboard.press("Control+k");
   check(await page.locator(".cmdk").isVisible(), "⌘K 팔레트 열림");
   await page.fill(".cmdk input", "bt_navigator");
-  const items = await page.locator(".cmdk-item").count();
+  // 팔레트 첫 오픈 시 데이터 소스(fetch)가 비동기 로딩되므로 결과 렌더를 대기
+  const items = await page
+    .waitForSelector(".cmdk-item", { timeout: 3000 })
+    .then(() => page.locator(".cmdk-item").count())
+    .catch(() => 0);
   check(items >= 1, `팔레트 검색 결과 (${items}건)`);
   await page.keyboard.press("Escape");
 

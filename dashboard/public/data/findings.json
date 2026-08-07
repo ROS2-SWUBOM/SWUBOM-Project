@@ -1,110 +1,85 @@
 {
-  "cve": [
-    {
-      "severity": "crit", "id": "F-0231", "cve": "CVE-2020-14343", "cvss": "9.8",
-      "pkg": "PyYAML 5.3.1", "confidence": 94,
-      "status": { "cls": "crit", "label": { "en": "Reachable → /cmd_vel", "ko": "Reachable → /cmd_vel" } },
-      "fix": { "en": "Fixed in 5.4", "ko": "5.4에서 수정" },
-      "file": { "en": "nav2_bringup/launch/bringup_launch.py", "ko": "nav2_bringup/launch/bringup_launch.py" },
-      "title": { "en": "PyYAML 5.3.1 — unsafe deserialization", "ko": "PyYAML 5.3.1 — 안전하지 않은 역직렬화" },
-      "desc": {
-        "en": "yaml.load() without SafeLoader allows arbitrary code execution when parsing attacker-supplied parameter files. The parse result feeds bt_navigator parameter loading.",
-        "ko": "SafeLoader 없는 yaml.load() 호출로, 조작된 파라미터 파일 파싱 시 임의 코드 실행이 가능합니다. 파싱 결과가 bt_navigator 파라미터 로딩에 그대로 유입됩니다."
-      }
-    },
-    {
-      "severity": "high", "id": "F-0244", "cve": "CVE-2021-34141", "cvss": "7.4",
-      "pkg": "numpy 1.21.5", "confidence": 71,
-      "status": { "cls": "crit", "label": { "en": "Reachable → /cmd_vel", "ko": "Reachable → /cmd_vel" } },
-      "fix": { "en": "Fixed in 1.22", "ko": "1.22에서 수정" },
-      "file": { "en": "nav2_simple_commander/costmap_2d.py", "ko": "nav2_simple_commander/costmap_2d.py" },
-      "title": { "en": "numpy 1.21.5 — buffer over-read in array parsing", "ko": "numpy 1.21.5 — 배열 파싱 버퍼 초과 읽기" },
-      "desc": {
-        "en": "Incomplete string comparison in array-parsing path. Costmap ingestion consumes external map data before velocity command generation.",
-        "ko": "배열 파싱 경로의 불완전한 문자열 비교 결함. 속도 명령 생성 전 단계에서 costmap이 외부 지도 데이터를 수신합니다."
-      }
-    },
-    {
-      "severity": "med", "id": "F-0198", "cve": "CVE-2022-40897", "cvss": "5.9",
-      "pkg": "setuptools 59.6.0", "confidence": 88,
-      "status": { "cls": "ok", "label": { "en": "Verified not reachable", "ko": "Verified Not Reachable" } },
-      "fix": { "en": "Fixed in 65.5.1", "ko": "65.5.1에서 수정" },
-      "file": { "en": "build-time only · not in runtime closure", "ko": "빌드 타임 전용 · 런타임 클로저에 없음" },
-      "title": { "en": "setuptools 59.6.0 — ReDoS in package_index", "ko": "setuptools 59.6.0 — package_index ReDoS" },
-      "desc": {
-        "en": "Regular-expression denial of service. Runtime evidence confirms the vulnerable module is never imported by any deployed executable.",
-        "ko": "정규식 서비스 거부(ReDoS) 취약점. 런타임 증거상 취약 모듈이 어떤 배포 실행파일에서도 import되지 않음이 확인되었습니다."
-      }
-    },
-    {
-      "severity": "med", "id": "F-0205", "cve": "CVE-2023-31578", "cvss": "5.5",
-      "pkg": "libyaml-cpp0.7", "confidence": 62,
-      "status": { "cls": "med", "label": { "en": "Needs evidence", "ko": "Needs Evidence" } },
-      "fix": { "en": "Patched in 0.8", "ko": "0.8에서 패치" },
-      "file": { "en": "nav2_amcl parameter parsing", "ko": "nav2_amcl 파라미터 파싱" },
-      "title": { "en": "libyaml-cpp 0.7.0 — uncontrolled recursion", "ko": "libyaml-cpp 0.7.0 — 무제한 재귀" },
-      "desc": {
-        "en": "Deeply nested YAML can exhaust the stack. Static linkage confirmed; runtime trace for the parse entrypoint not yet collected.",
-        "ko": "깊게 중첩된 YAML이 스택을 고갈시킬 수 있습니다. 정적 링크는 확인됐으나 파싱 진입점의 런타임 추적은 미수집 상태입니다."
-      }
-    }
-  ],
+  "cve": [],
   "config": [
     {
-      "severity": "high", "id": "B-004", "confidence": 87,
-      "status": { "cls": "med", "label": { "en": "Observed at runtime", "ko": "Runtime Observed" } },
-      "pkg": "nav2_velocity_smoother",
-      "file": { "en": "src/velocity_smoother.cpp:214", "ko": "src/velocity_smoother.cpp:214" },
-      "title": { "en": "Undeclared topic publisher observed", "ko": "미선언 토픽 퍼블리셔 관측" },
+      "severity": "med",
+      "id": "S4-001",
+      "pkg": "d2_unknown_network",
+      "confidence": 75,
+      "status": {
+        "cls": "med",
+        "label": {
+          "en": "suspicious network behavior",
+          "ko": "suspicious network behavior"
+        }
+      },
+      "file": {
+        "en": "experiments/d2/fixtures/network.py",
+        "ko": "experiments/d2/fixtures/network.py"
+      },
+      "title": {
+        "en": "d2_unknown_network — suspicious network behavior",
+        "ko": "d2_unknown_network — suspicious network behavior"
+      },
       "desc": {
-        "en": "Publishes /cmd_vel_raw at runtime, but the interface is absent from static extraction and the package manifest. Undeclared behavior lowers Behavior Trust.",
-        "ko": "런타임에 /cmd_vel_raw를 발행하지만 정적 추출 결과와 매니페스트에는 없는 인터페이스입니다. 미선언 행동은 행동 신뢰 점수를 낮춥니다."
+        "en": "Network-related API usage was detected multiple times.",
+        "ko": "Network-related API usage was detected multiple times."
       }
     },
     {
-      "severity": "med", "id": "B-002", "confidence": 76,
-      "status": { "cls": "med", "label": { "en": "Needs review", "ko": "Needs Review" } },
-      "pkg": "nav2_controller",
-      "file": { "en": "params/nav2_params.yaml ↔ declare_parameter()", "ko": "params/nav2_params.yaml ↔ declare_parameter()" },
-      "title": { "en": "Parameter default drift", "ko": "파라미터 기본값 불일치" },
+      "severity": "med",
+      "id": "S4-002",
+      "pkg": "d2_unknown_subprocess",
+      "confidence": 75,
+      "status": {
+        "cls": "med",
+        "label": {
+          "en": "suspicious subprocess behavior",
+          "ko": "suspicious subprocess behavior"
+        }
+      },
+      "file": {
+        "en": "experiments/d2/fixtures/subprocess.py",
+        "ko": "experiments/d2/fixtures/subprocess.py"
+      },
+      "title": {
+        "en": "d2_unknown_subprocess — suspicious subprocess behavior",
+        "ko": "d2_unknown_subprocess — suspicious subprocess behavior"
+      },
       "desc": {
-        "en": "declare_parameter default (0.25) differs from the launch-provided value (0.4) for max_vel_x. Runtime behavior diverges from documented defaults.",
-        "ko": "max_vel_x의 declare_parameter 기본값(0.25)이 런치 제공값(0.4)과 다릅니다. 실제 런타임 동작이 문서화된 기본값과 어긋납니다."
+        "en": "Subprocess or shell execution behavior was detected.",
+        "ko": "Subprocess or shell execution behavior was detected."
       }
     },
     {
-      "severity": "med", "id": "C-011", "confidence": 91,
-      "status": { "cls": "high", "label": { "en": "Broken reference", "ko": "Broken Reference" } },
-      "pkg": "nav2_bringup",
-      "file": { "en": "launch/navigation_launch.py", "ko": "launch/navigation_launch.py" },
-      "title": { "en": "Launch references missing plugin library", "ko": "런치가 없는 플러그인 라이브러리 참조" },
+      "severity": "high",
+      "id": "S4-003",
+      "pkg": "d2_unknown_obfuscation",
+      "confidence": 90,
+      "status": {
+        "cls": "high",
+        "label": {
+          "en": "suspicious obfuscation behavior",
+          "ko": "suspicious obfuscation behavior"
+        }
+      },
+      "file": {
+        "en": "experiments/d2/fixtures/obfuscation.py",
+        "ko": "experiments/d2/fixtures/obfuscation.py"
+      },
+      "title": {
+        "en": "d2_unknown_obfuscation — suspicious obfuscation behavior",
+        "ko": "d2_unknown_obfuscation — suspicious obfuscation behavior"
+      },
       "desc": {
-        "en": "pluginlib entry nav2_rotation_shim_controller::RotationShimController is referenced but the resolved .so is not present in install/.",
-        "ko": "pluginlib 항목 nav2_rotation_shim_controller::RotationShimController가 참조되지만 해당 .so가 install/에 존재하지 않습니다."
-      }
-    },
-    {
-      "severity": "low", "id": "B-001", "confidence": 83,
-      "status": { "cls": "ok", "label": { "en": "Informational", "ko": "Informational" } },
-      "pkg": "nav2_planner",
-      "file": { "en": "package.xml", "ko": "package.xml" },
-      "title": { "en": "Declared dependency never linked", "ko": "선언됐지만 링크되지 않는 의존성" },
-      "desc": {
-        "en": "Build-depend on nav2_msgs declared but no symbol, include, or runtime edge found. Candidate for manifest cleanup — inflates the SBOM surface.",
-        "ko": "nav2_msgs build-depend가 선언됐으나 심볼·include·런타임 엣지가 발견되지 않았습니다. SBOM 표면을 부풀리는 항목으로 매니페스트 정리 후보입니다."
-      }
-    },
-    {
-      "severity": "low", "id": "B-005", "confidence": 68,
-      "status": { "cls": "med", "label": { "en": "Needs evidence", "ko": "Needs Evidence" } },
-      "pkg": "nav2_amcl",
-      "file": { "en": "/scan subscription", "ko": "/scan 구독" },
-      "title": { "en": "QoS mismatch on subscribed topic", "ko": "구독 토픽 QoS 불일치" },
-      "desc": {
-        "en": "Subscriber requests RELIABLE while the observed publisher offers BEST_EFFORT; messages may silently drop under load.",
-        "ko": "구독자는 RELIABLE을 요구하지만 관측된 퍼블리셔는 BEST_EFFORT를 제공합니다. 부하 시 메시지가 조용히 유실될 수 있습니다."
+        "en": "Decode-to-execute behavior was detected.",
+        "ko": "Decode-to-execute behavior was detected."
       }
     }
   ],
-  "triage": { "verifiedNotReachable": 3, "reachable": 2, "needsEvidence": 4 }
+  "triage": {
+    "reachable": 0,
+    "verifiedNotReachable": 3,
+    "needsEvidence": 0
+  }
 }
