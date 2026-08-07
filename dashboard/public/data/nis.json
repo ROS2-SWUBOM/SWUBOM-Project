@@ -1,13 +1,13 @@
 {
   "standard": "NIS-SBOM 기본항목 v1.0 — 국가정보원 『SW 공급망 보안 가이드라인』(2024-05) 표 35",
-  "generated_at": "2026-08-07T08:47:50+00:00",
+  "generated_at": "2026-08-07T09:01:27+00:00",
   "component_count": 40,
   "summary": {
-    "ok": 18,
+    "ok": 17,
     "part": 1,
-    "miss": 0,
+    "miss": 1,
     "na": 1,
-    "score_pct": 99.7
+    "score_pct": 94.5
   },
   "items": [
     {
@@ -32,7 +32,7 @@
       "field_ko": "CycloneDX 번호",
       "status": "ok",
       "coverage_pct": 100.0,
-      "detail": "urn:uuid:babaf4bb-88dd-4a22-9b0c-8236f7e85c70"
+      "detail": "urn:uuid:8c5046be-abfd-4abc-878a-b33a80d51247"
     },
     {
       "n": 4,
@@ -48,7 +48,7 @@
       "field_ko": "SBOM 문서번호",
       "status": "ok",
       "coverage_pct": 100.0,
-      "detail": "SWUBOM-20260807-000004"
+      "detail": "SWUBOM-20260807-000005"
     },
     {
       "n": 6,
@@ -144,7 +144,7 @@
       "field_ko": "SBOM 생성일시",
       "status": "ok",
       "coverage_pct": 100.0,
-      "detail": "2026-08-07T08:47:50+00:00"
+      "detail": "2026-08-07T09:01:27+00:00"
     },
     {
       "n": 18,
@@ -166,9 +166,9 @@
       "n": 20,
       "field": "Vul. Info",
       "field_ko": "보안취약점 정보",
-      "status": "ok",
-      "coverage_pct": 100.0,
-      "detail": "CVE 스캔 40개 패키지, 매칭 0건"
+      "status": "miss",
+      "coverage_pct": 0.0,
+      "detail": "취약점 연동 결과 없음"
     }
   ]
 }
