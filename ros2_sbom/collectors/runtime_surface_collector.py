@@ -38,7 +38,9 @@ def collect_runtime_surface(install_dir: str | Path, pkg_name: str) -> RuntimeSu
     package_root = _resolve_package_root(install_dir, pkg_name)
     install_root = Path(install_dir).expanduser().resolve()
 
-    plugin_xml_abs = collect_plugin_xml(package_root, install_root)
+    # install_root 전체를 훑으면 다른 패키지의 plugins.xml까지 수집된다.
+    # 해당 패키지 디렉토리로 한정한다.
+    plugin_xml_abs = collect_plugin_xml(package_root, package_root)
 
     return RuntimeSurface(
         executables=collect_executables(package_root, pkg_name),
@@ -199,10 +201,28 @@ def _safe_relative(path: Path, root: Path) -> str:
     """
     Prevent runtime crash when install/src/build paths mismatch.
     """
+    # resolve()는 symlink를 따라가 build/ 경로를 만든다.
+    # colcon --symlink-install 환경에서 install 기준을 유지하려면
+    # symlink를 풀지 않은 절대경로로 먼저 시도한다.
+    try:
+        return path.absolute().relative_to(root.absolute()).as_posix()
+    except Exception:
+        pass
     try:
         return path.resolve().relative_to(root.resolve()).as_posix()
     except Exception:
-        return str(path.resolve())
+        pass
+    # colcon --symlink-install 환경에서는 install 안의 파일이 build/ 또는 src/
+    # 를 가리키는 symlink다. 그 대상 경로를 그대로 쓰면 재빌드 때마다 키가
+    # 달라지므로, install 기준으로 잘라낼 수 있으면 그것을 우선한다.
+    try:
+        text = path.absolute().as_posix()
+        marker = root.absolute().as_posix() + "/"
+        if marker in text:
+            return text.split(marker, 1)[1]
+    except Exception:
+        pass
+    return path.absolute().as_posix()
 
 
 def _resolve_package_root(install_dir: str | Path, pkg_name: str) -> Path:
@@ -212,7 +232,11 @@ def _resolve_package_root(install_dir: str | Path, pkg_name: str) -> Path:
     if nested.exists() and (nested / "share").exists():
         return nested
 
-    return root
+    if (root / "share" / pkg_name).exists():
+        return root
+
+    # 루트 폴백은 워크스페이스 전체 파일을 그 패키지 것으로 오인 수집한다
+    return root / "__not_installed__" / pkg_name
 
 
 def _iter_files(root: Path) -> Iterable[Path]:

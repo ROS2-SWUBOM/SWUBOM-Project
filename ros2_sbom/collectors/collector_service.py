@@ -55,6 +55,7 @@ class CollectorService:
         hash_collector: Any | None = None,
         security_enricher: SecurityStatusEnricher | None = None,
         llm_client: Any | None = None,
+        write_baseline: bool = False,
     ) -> None:
         self.workspace_src = Path(workspace_src).expanduser() if workspace_src is not None else None
         self.install_dir = Path(install_dir).expanduser() if install_dir is not None else None
@@ -248,14 +249,46 @@ class CollectorService:
             pkg_obj.file_hashes = []
             return
 
+        # baseline을 실제로 조회해 넘긴다. 기존에는 None이 하드코딩되어
+        # load_apt_baseline을 고쳐도 전달되지 않았다.
+        baseline_hashes = None
+        baseline_source = None
+        if self.baseline_collector is not None:
+            loader = getattr(self.baseline_collector, "load_baseline_hashes", None)
+            if callable(loader):
+                try:
+                    baseline_hashes = loader(pkg_obj.name)
+                except Exception as exc:
+                    logger.warning("baseline load failed: %s (%s)", pkg_obj.name, exc)
+            if baseline_hashes:
+                baseline_source = self.baseline_collector.determine_baseline_source(
+                    {"ecosystem": getattr(pkg_obj, "ecosystem", "unknown")}
+                )
+
         try:
             module = importlib.import_module("ros2_sbom.collectors.hash_collector")
             fn = getattr(module, "collect_file_hashes", None)
             if callable(fn):
-                pkg_obj.file_hashes = fn(self.install_dir, pkg_obj.runtime_surface, None, None) or []
+                pkg_obj.file_hashes = fn(
+                    self.install_dir,
+                    pkg_obj.runtime_surface,
+                    baseline_hashes,
+                    baseline_source,
+                    package_name=pkg_obj.name,
+                ) or []
         except Exception as exc:
             logger.warning("file hash failed: %s (%s)", pkg_obj.name, exc)
             pkg_obj.file_hashes = []
+
+        if getattr(self, "write_baseline", False) and pkg_obj.file_hashes:
+            try:
+                self.baseline_collector.save_baseline(
+                    pkg_name=pkg_obj.name,
+                    file_hashes=pkg_obj.file_hashes,
+                    install_dir=self.install_dir,
+                )
+            except Exception as exc:
+                logger.warning("baseline save failed: %s (%s)", pkg_obj.name, exc)
 
     def _load_default_collector(self, module_name: str, class_name: str) -> Any | None:
         try:

@@ -44,9 +44,19 @@ def collect_file_hashes(
     runtime_surface: RuntimeSurface,
     baseline_hashes: BaselineHashes | None = None,
     baseline_source: str | None = None,
+    package_name: str | None = None,
 ) -> list[FileHashEntry]:
 
     root = Path(install_dir).expanduser().resolve()
+
+    # runtime_surface의 경로는 package_root(install/<pkg>) 기준 상대경로다.
+    # install 루트를 그대로 쓰면 패키지 이름이 빠져 파일을 못 찾고 전부
+    # 건너뛰게 되므로, 패키지 디렉토리를 탐색 후보에 넣는다.
+    roots = [root]
+    if package_name:
+        nested = root / package_name
+        if nested.exists():
+            roots.insert(0, nested)
 
     targets = _hash_targets(runtime_surface)
 
@@ -59,9 +69,14 @@ def collect_file_hashes(
             continue
         seen.add(relative_path)
 
-        absolute_path = _resolve_path(root, relative_path)
+        absolute_path = None
+        for candidate_root in roots:
+            candidate = _resolve_path(candidate_root, relative_path)
+            if candidate.exists() and candidate.is_file():
+                absolute_path = candidate
+                break
 
-        if not absolute_path.exists() or not absolute_path.is_file():
+        if absolute_path is None:
             continue
 
         sha256 = compute_sha256(absolute_path)
@@ -159,10 +174,21 @@ def _lookup_baseline(
     default_source: str | None,
 ) -> tuple[str | None, str | None]:
 
-    if not baseline_hashes or relative_path not in baseline_hashes:
+    if not baseline_hashes:
         return None, default_source
 
-    entry = baseline_hashes[relative_path]
+    entry = baseline_hashes.get(relative_path)
+
+    if entry is None:
+        # baseline은 상대경로로 저장되는데 현재 스캔이 절대경로를 낼 수 있다
+        tail = Path(relative_path).as_posix()
+        for key in baseline_hashes:
+            if tail.endswith(key) or key.endswith(tail):
+                entry = baseline_hashes[key]
+                break
+
+    if entry is None:
+        return None, default_source
 
     if isinstance(entry, str):
         return entry, default_source
