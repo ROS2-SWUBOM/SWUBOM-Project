@@ -1,0 +1,87 @@
+{
+  "generated_at": "2026-08-13T19:35:58",
+  "note": "LLM 분류 적용 전 기준선. 재희 LLM 완성 후 재측정하여 비교.",
+  "datasets": [
+    {
+      "dataset": "nav2",
+      "package_count": 40,
+      "packages": [
+        "nav2_amcl",
+        "nav2_behavior_tree",
+        "nav2_behaviors",
+        "nav2_bringup",
+        "nav2_bt_navigator",
+        "nav2_collision_monitor",
+        "nav2_common",
+        "nav2_constrained_smoother",
+        "nav2_controller",
+        "nav2_core",
+        "nav2_costmap_2d",
+        "costmap_queue",
+        "dwb_core",
+        "dwb_critics",
+        "dwb_msgs",
+        "dwb_plugins",
+        "nav2_dwb_controller",
+        "nav_2d_msgs",
+        "nav_2d_utils",
+        "nav2_graceful_controller",
+        "nav2_lifecycle_manager",
+        "nav2_map_server",
+        "nav2_mppi_controller",
+        "nav2_msgs",
+        "nav2_navfn_planner",
+        "nav2_planner",
+        "nav2_regulated_pure_pursuit_controller",
+        "nav2_rotation_shim_controller",
+        "nav2_route",
+        "nav2_rviz_plugins",
+        "nav2_simple_commander",
+        "nav2_smac_planner",
+        "nav2_smoother",
+        "nav2_system_tests",
+        "nav2_theta_star_planner",
+        "nav2_util",
+        "nav2_velocity_smoother",
+        "nav2_voxel_grid",
+        "nav2_waypoint_follower",
+        "navigation2"
+      ],
+      "dependency_ecosystem": {
+        "apt": 658,
+        "ros": 627
+      },
+      "unknown_keys": {},
+      "files_collected": 14
+    },
+    {
+      "dataset": "linorobot2",
+      "package_count": 6,
+      "packages": [
+        "linorobot2",
+        "linorobot2_base",
+        "linorobot2_bringup",
+        "linorobot2_description",
+        "linorobot2_gazebo",
+        "linorobot2_navigation"
+      ],
+      "dependency_ecosystem": {
+        "apt": 33,
+        "ros": 28,
+        "unknown": 3
+      },
+      "unknown_keys": {
+        "micro_ros_agent": [
+          "linorobot2_bringup"
+        ],
+        "python3-pycollada": [
+          "linorobot2_gazebo"
+        ],
+        "python3-opencv-contrib-python": [
+          "linorobot2_gazebo"
+        ]
+      },
+      "files_collected": 0
+    }
+  ]
+}
