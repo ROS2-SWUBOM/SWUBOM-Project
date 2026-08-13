@@ -1,0 +1,64 @@
+{
+  "llm_source": "llm_results_v2.json",
+  "stats": {
+    "total": 3,
+    "rule_only": 1,
+    "llm_used": 2,
+    "correct": 3,
+    "wrong": 0,
+    "no_truth": 0,
+    "rule_would_be_wrong": 1,
+    "llm_corrected": 1,
+    "accuracy": 1.0
+  },
+  "results": [
+    {
+      "key": "micro_ros_agent",
+      "dataset": "linorobot2",
+      "rule_ecosystem": "ros",
+      "rule_confidence": 0.55,
+      "final_ecosystem": "ros",
+      "final_name": "micro_ros_agent",
+      "final_confidence": 1.0,
+      "method": "llm",
+      "prompt_version": "v2",
+      "reason": "The name 'micro_ros_agent' is a valid ROS package name and is commonly used in ROS 2 projects.",
+      "truth_ecosystem": "ros",
+      "truth_name": "micro_ros_agent",
+      "truth_note": "rosdistro Humble 미등록. micro-ROS 별도 저장소에서 배포",
+      "correct": true
+    },
+    {
+      "key": "python3-opencv-contrib-python",
+      "dataset": "linorobot2",
+      "rule_ecosystem": "pip",
+      "rule_confidence": 0.8,
+      "final_ecosystem": "pip",
+      "final_name": "opencv-contrib-python",
+      "final_confidence": 0.8,
+      "method": "rule",
+      "prompt_version": null,
+      "reason": "PyPI 배포명이 키에 그대로 포함됨",
+      "truth_ecosystem": "pip",
+      "truth_name": "opencv-contrib-python",
+      "truth_note": "실제 rosdep 키는 python-opencv-contrib-pip",
+      "correct": true
+    },
+    {
+      "key": "python3-pycollada",
+      "dataset": "linorobot2",
+      "rule_ecosystem": "apt",
+      "rule_confidence": 0.6,
+      "final_ecosystem": "pip",
+      "final_name": "pycollada",
+      "final_confidence": 0.9,
+      "method": "llm",
+      "prompt_version": "v2",
+      "reason": "The rosdep key 'python3-pycollada' refers to the PyPI distribution 'pycollada'. The actual package name without the 'python3-' prefix is 'pycollada'.",
+      "truth_ecosystem": "pip",
+      "truth_name": "pycollada",
+      "truth_note": "실제 rosdep 키는 python3-collada / python3-collada-pip",
+      "correct": true
+    }
+  ]
+}
