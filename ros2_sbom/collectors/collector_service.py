@@ -77,6 +77,7 @@ class CollectorService:
         )
         self.security_enricher = security_enricher or SecurityStatusEnricher()
         self.llm_client = llm_client
+        self.write_baseline = write_baseline
 
     def collect_all_metadata(self) -> dict[str, Any]:
         if self.workspace_src is None:
