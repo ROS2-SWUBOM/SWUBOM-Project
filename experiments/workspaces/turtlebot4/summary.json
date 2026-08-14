@@ -1,0 +1,84 @@
+{
+  "workspace": "turtlebot4",
+  "exported_at": "2026-08-14T16:54:32",
+  "git_commit": "900485e",
+  "source_dir": "output/turtlebot4",
+  "stage1_2": {
+    "packages": 15,
+    "files_collected": 12,
+    "ecosystems": {
+      "ros": 15
+    },
+    "dependency_ecosystems": {
+      "apt": 132,
+      "ros": 126
+    }
+  },
+  "stage3_sbom": {
+    "components": 15,
+    "with_purl": 15,
+    "with_version": 15,
+    "dependencies": 16
+  },
+  "nis": {
+    "ok": 18,
+    "part": 1,
+    "miss": 0,
+    "na": 1,
+    "score_pct": 98.9
+  },
+  "stage4_findings": {
+    "total": 3,
+    "by_id": {
+      "unverified_known_package": 3
+    },
+    "by_severity": {
+      "medium": 3
+    },
+    "detail": [
+      {
+        "package": "turtlebot4_desktop",
+        "finding": "unverified_known_package",
+        "severity": "medium",
+        "confidence": 0.75
+      },
+      {
+        "package": "turtlebot4_robot",
+        "finding": "unverified_known_package",
+        "severity": "medium",
+        "confidence": 0.75
+      },
+      {
+        "package": "turtlebot4_simulator",
+        "finding": "unverified_known_package",
+        "severity": "medium",
+        "confidence": 0.75
+      }
+    ]
+  },
+  "stage5_impact": {
+    "coverage": {
+      "total_findings": 3,
+      "findings_mapped_to_file": 0,
+      "findings_mapped_to_package_only": 3,
+      "packages_in_graph": 15,
+      "runtime_nodes_observed": 0,
+      "explicit_interface_edges": 0,
+      "inferred_interface_edges": 14,
+      "source_call_interface_edges": 0,
+      "type_inferred_interface_edges": 0,
+      "unresolved_type_only_interfaces": 0,
+      "unresolved_param_default_topics": 0
+    },
+    "graph_summary": {
+      "node_count": 127,
+      "edge_count": 245
+    },
+    "package_classification": {
+      "analyzed_packages": 3,
+      "reachable_packages": 3,
+      "unreachable_packages": 0,
+      "unknown_packages": 0
+    }
+  }
+}
