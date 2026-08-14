@@ -1,0 +1,45 @@
+{
+  "recorded_at": "2026-08-14T17:50:36",
+  "workspace": "smart_diffbot",
+  "title": "README 전용 pip 의존성의 SBOM 수집 사각지대",
+  "finding": {
+    "source": "README.md:34",
+    "command": "pip3 install transforms3d opencv-contrib-python==4.6.0.66",
+    "declared_in_package_xml": false,
+    "detected_by_pipeline": false,
+    "rosdep_check_result": "All system dependencies have been satisfied"
+  },
+  "osv_query": [
+    {
+      "purl": "pkg:pypi/opencv-contrib-python@4.6.0.66",
+      "vulns": 2,
+      "ids": [
+        "GHSA-cxjf-x6jp-p7mc",
+        "PYSEC-2023-181"
+      ],
+      "summary": "wheel에 번들된 libwebp 바이너리 취약점 (CVE-2023-4863 계열)"
+    },
+    {
+      "purl": "pkg:pypi/transforms3d@0.4.1",
+      "vulns": 0
+    }
+  ],
+  "significance": "본 파이프라인은 requirements.txt와 package.xml의 pip 의존성을 모두 수집한다. 그러나 SMART DiffBot은 requirements.txt 없이 README 설치 절차에만 pip 의존성을 기재했다. 표준 매니페스트가 아닌 산문 문서의 의존성은 자동 추출이 근본적으로 어렵다. 또한 nav2의 requirements.txt는 '>=' 범위 지정이라 정확 버전 매칭이 불가능해 조회 대상에서 제외된다 — 오탐 방지를 위한 의도적 처리다.",
+  "contrast_with_nav2": {
+    "nav2": "ROS 패키지 40개 OSV 조회 → 0건 (취약점 DB 미등록)",
+    "smart_diffbot": "README pip 의존성 1개 → CVE 2건 (수집 범위 밖)",
+    "implication": "CVE 기반 도구는 ROS 생태계를 커버하지 못하고, package.xml 기반 수집은 비선언 의존성을 놓친다. 양쪽 모두 실측으로 확인된 한계."
+  },
+  "future_work": [
+    "설치된 실제 버전(importlib.metadata / pip freeze) 기반 조회로 '>=' 의존성 커버",
+    "setup.py install_requires 추출",
+    "워크스페이스 내 requirements.txt 자동 탐색 (현재는 --requirements 수동 지정)"
+  ],
+  "collection_scope_verified": {
+    "requirements.txt (== 핀 고정)": "지원 — matcher.parse_requirements()",
+    "requirements.txt (>= 범위)": "수집하나 정확 매칭 제외 (버전 불확정, 오탐 방지)",
+    "package.xml의 pip 의존성": "지원 — matcher.extract_pip_from_stage2()",
+    "README 설치 절차": "미지원 — 비정형 산문",
+    "setup.py install_requires": "미확인"
+  }
+}
