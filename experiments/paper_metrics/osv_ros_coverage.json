@@ -1,0 +1,209 @@
+{
+  "queried_at": "2026-08-14T15:06:54",
+  "source": "output/ros2_sbom.enriched.cdx.json",
+  "packages_queried": 40,
+  "total_vulns_found": 0,
+  "note": "ROS 패키지는 OSV에 등록되어 있지 않아 조회 결과 0건. CVE 기반 SBOM 도구가 ROS 생태계를 커버하지 못함을 실측.",
+  "results": [
+    {
+      "name": "nav2_amcl",
+      "purl": "pkg:deb/nav2_amcl@1.1.20",
+      "vulns": 0
+    },
+    {
+      "name": "nav2_behavior_tree",
+      "purl": "pkg:deb/nav2_behavior_tree@1.1.20",
+      "vulns": 0
+    },
+    {
+      "name": "nav2_behaviors",
+      "purl": "pkg:deb/nav2_behaviors@1.1.20",
+      "vulns": 0
+    },
+    {
+      "name": "nav2_bringup",
+      "purl": "pkg:deb/nav2_bringup@1.1.20",
+      "vulns": 0
+    },
+    {
+      "name": "nav2_bt_navigator",
+      "purl": "pkg:deb/nav2_bt_navigator@1.1.20",
+      "vulns": 0
+    },
+    {
+      "name": "nav2_collision_monitor",
+      "purl": "pkg:deb/nav2_collision_monitor@1.1.20",
+      "vulns": 0
+    },
+    {
+      "name": "nav2_common",
+      "purl": "pkg:deb/nav2_common@1.1.20",
+      "vulns": 0
+    },
+    {
+      "name": "nav2_constrained_smoother",
+      "purl": "pkg:deb/nav2_constrained_smoother@1.1.20",
+      "vulns": 0
+    },
+    {
+      "name": "nav2_controller",
+      "purl": "pkg:deb/nav2_controller@1.1.20",
+      "vulns": 0
+    },
+    {
+      "name": "nav2_core",
+      "purl": "pkg:deb/nav2_core@1.1.20",
+      "vulns": 0
+    },
+    {
+      "name": "nav2_costmap_2d",
+      "purl": "pkg:deb/nav2_costmap_2d@1.1.20",
+      "vulns": 0
+    },
+    {
+      "name": "costmap_queue",
+      "purl": "pkg:deb/costmap_queue@1.1.20",
+      "vulns": 0
+    },
+    {
+      "name": "dwb_core",
+      "purl": "pkg:deb/dwb_core@1.1.20",
+      "vulns": 0
+    },
+    {
+      "name": "dwb_critics",
+      "purl": "pkg:deb/dwb_critics@1.1.20",
+      "vulns": 0
+    },
+    {
+      "name": "dwb_msgs",
+      "purl": "pkg:deb/dwb_msgs@1.1.20",
+      "vulns": 0
+    },
+    {
+      "name": "dwb_plugins",
+      "purl": "pkg:deb/dwb_plugins@1.1.20",
+      "vulns": 0
+    },
+    {
+      "name": "nav2_dwb_controller",
+      "purl": "pkg:deb/nav2_dwb_controller@1.1.20",
+      "vulns": 0
+    },
+    {
+      "name": "nav_2d_msgs",
+      "purl": "pkg:deb/nav_2d_msgs@1.1.20",
+      "vulns": 0
+    },
+    {
+      "name": "nav_2d_utils",
+      "purl": "pkg:deb/nav_2d_utils@1.1.20",
+      "vulns": 0
+    },
+    {
+      "name": "nav2_graceful_controller",
+      "purl": "pkg:deb/nav2_graceful_controller@1.1.20",
+      "vulns": 0
+    },
+    {
+      "name": "nav2_lifecycle_manager",
+      "purl": "pkg:deb/nav2_lifecycle_manager@1.1.20",
+      "vulns": 0
+    },
+    {
+      "name": "nav2_map_server",
+      "purl": "pkg:deb/nav2_map_server@1.1.20",
+      "vulns": 0
+    },
+    {
+      "name": "nav2_mppi_controller",
+      "purl": "pkg:deb/nav2_mppi_controller@1.1.20",
+      "vulns": 0
+    },
+    {
+      "name": "nav2_msgs",
+      "purl": "pkg:deb/nav2_msgs@1.1.20",
+      "vulns": 0
+    },
+    {
+      "name": "nav2_navfn_planner",
+      "purl": "pkg:deb/nav2_navfn_planner@1.1.20",
+      "vulns": 0
+    },
+    {
+      "name": "nav2_planner",
+      "purl": "pkg:deb/nav2_planner@1.1.20",
+      "vulns": 0
+    },
+    {
+      "name": "nav2_regulated_pure_pursuit_controller",
+      "purl": "pkg:deb/nav2_regulated_pure_pursuit_controller@1.1.20",
+      "vulns": 0
+    },
+    {
+      "name": "nav2_rotation_shim_controller",
+      "purl": "pkg:deb/nav2_rotation_shim_controller@1.1.20",
+      "vulns": 0
+    },
+    {
+      "name": "nav2_route",
+      "purl": "pkg:deb/nav2_route@1.1.20",
+      "vulns": 0
+    },
+    {
+      "name": "nav2_rviz_plugins",
+      "purl": "pkg:deb/nav2_rviz_plugins@1.1.20",
+      "vulns": 0
+    },
+    {
+      "name": "nav2_simple_commander",
+      "purl": "pkg:deb/nav2_simple_commander@1.1.20",
+      "vulns": 0
+    },
+    {
+      "name": "nav2_smac_planner",
+      "purl": "pkg:deb/nav2_smac_planner@1.1.20",
+      "vulns": 0
+    },
+    {
+      "name": "nav2_smoother",
+      "purl": "pkg:deb/nav2_smoother@1.1.20",
+      "vulns": 0
+    },
+    {
+      "name": "nav2_system_tests",
+      "purl": "pkg:deb/nav2_system_tests@1.1.20",
+      "vulns": 0
+    },
+    {
+      "name": "nav2_theta_star_planner",
+      "purl": "pkg:deb/nav2_theta_star_planner@1.1.20",
+      "vulns": 0
+    },
+    {
+      "name": "nav2_util",
+      "purl": "pkg:deb/nav2_util@1.1.20",
+      "vulns": 0
+    },
+    {
+      "name": "nav2_velocity_smoother",
+      "purl": "pkg:deb/nav2_velocity_smoother@1.1.20",
+      "vulns": 0
+    },
+    {
+      "name": "nav2_voxel_grid",
+      "purl": "pkg:deb/nav2_voxel_grid@1.1.20",
+      "vulns": 0
+    },
+    {
+      "name": "nav2_waypoint_follower",
+      "purl": "pkg:deb/nav2_waypoint_follower@1.1.20",
+      "vulns": 0
+    },
+    {
+      "name": "navigation2",
+      "purl": "pkg:deb/navigation2@1.1.20",
+      "vulns": 0
+    }
+  ]
+}

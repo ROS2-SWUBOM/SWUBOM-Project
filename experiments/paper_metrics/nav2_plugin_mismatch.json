@@ -1,0 +1,24 @@
+{
+  "found_at": "2026-08-14T15:11:22",
+  "finding_id": "plugin_library_mismatch",
+  "package": "dwb_plugins",
+  "severity": "high",
+  "confidence": 0.85,
+  "type": "true_positive",
+  "summary": "dwb_plugins/plugins.xml이 선언한 플러그인 라이브러리 2개가 해당 패키지 빌드 산출물에 없음",
+  "declared_in_plugins_xml": [
+    "simple_goal_checker",
+    "standard_traj_generator",
+    "stopped_goal_checker"
+  ],
+  "built_by_cmakelists": [
+    "standard_traj_generator"
+  ],
+  "actual_location": {
+    "libsimple_goal_checker.so": "install/nav2_controller/lib/",
+    "libstopped_goal_checker.so": "install/nav2_controller/lib/"
+  },
+  "analysis": "goal checker 플러그인이 nav2_controller로 이동했으나 dwb_plugins/plugins.xml 미갱신. pluginlib이 해당 선언으로 로드 시도 시 라이브러리를 찾지 못한다.",
+  "significance": "실제 오픈소스 프로젝트(nav2 humble)에서 탐지된 선언-구현 불일치. 기존 SBOM 도구는 구성요소 목록만 제공하므로 검출 불가.",
+  "evidence_source": "output/stage4_findings.json"
+}
