@@ -1,0 +1,79 @@
+{
+  "workspace": "ros2_control_demos",
+  "exported_at": "2026-08-14T17:24:08",
+  "git_commit": "18ccc36",
+  "source_dir": "output/ros2_control_demos",
+  "stage1_2": {
+    "packages": 18,
+    "files_collected": 16,
+    "ecosystems": {
+      "ros": 18
+    },
+    "dependency_ecosystems": {
+      "apt": 348,
+      "ros": 332,
+      "unknown": 34
+    }
+  },
+  "stage3_sbom": {
+    "components": 18,
+    "with_purl": 18,
+    "with_version": 18,
+    "dependencies": 19
+  },
+  "nis": {
+    "ok": 18,
+    "part": 1,
+    "miss": 0,
+    "na": 1,
+    "score_pct": 99.4
+  },
+  "stage4_findings": {
+    "total": 2,
+    "by_id": {
+      "unverified_known_package": 2
+    },
+    "by_severity": {
+      "medium": 2
+    },
+    "detail": [
+      {
+        "package": "ros2_control_demo_description",
+        "finding": "unverified_known_package",
+        "severity": "medium",
+        "confidence": 0.75
+      },
+      {
+        "package": "ros2_control_demos",
+        "finding": "unverified_known_package",
+        "severity": "medium",
+        "confidence": 0.75
+      }
+    ]
+  },
+  "stage5_impact": {
+    "coverage": {
+      "total_findings": 2,
+      "findings_mapped_to_file": 0,
+      "findings_mapped_to_package_only": 2,
+      "packages_in_graph": 18,
+      "runtime_nodes_observed": 0,
+      "explicit_interface_edges": 0,
+      "inferred_interface_edges": 50,
+      "source_call_interface_edges": 0,
+      "type_inferred_interface_edges": 0,
+      "unresolved_type_only_interfaces": 0,
+      "unresolved_param_default_topics": 0
+    },
+    "graph_summary": {
+      "node_count": 200,
+      "edge_count": 714
+    },
+    "package_classification": {
+      "analyzed_packages": 2,
+      "reachable_packages": 2,
+      "unreachable_packages": 0,
+      "unknown_packages": 0
+    }
+  }
+}
