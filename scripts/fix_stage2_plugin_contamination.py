@@ -32,7 +32,7 @@ from pathlib import Path
 from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parents[1]
-TARGET = ROOT / "output" / "stage2_metadata.json"
+DEFAULT_TARGET = ROOT / "output" / "stage2_metadata.json"
 
 
 def parse_plugin_library_paths(xml_path: str) -> list[str]:
@@ -139,7 +139,8 @@ def fix_package(pkg: dict) -> dict:
     return pkg, old_status, new_status
 
 
-def main(dry_run: bool = False) -> None:
+def main(dry_run: bool = False, target: Path | None = None) -> None:
+    TARGET = target or DEFAULT_TARGET
     if not TARGET.exists():
         print(f"[ERROR] {TARGET} not found")
         return
@@ -151,6 +152,7 @@ def main(dry_run: bool = False) -> None:
     changed_status = {}
 
     for pkg in packages:
+        before_xml = len((pkg.get("runtime_surface") or {}).get("plugin_xml_files") or [])
         pkg, old_status, new_status = fix_package(pkg)
         rs = pkg["runtime_surface"]
 
@@ -158,8 +160,10 @@ def main(dry_run: bool = False) -> None:
             changed_status[f"{old_status} → {new_status}"] = \
                 changed_status.get(f"{old_status} → {new_status}", 0) + 1
 
-        original_xml_count = 4  # 워크스페이스 전체: 4개 공유
-        if len(rs["plugin_xml_files"]) < original_xml_count:
+        # 실제로 항목이 줄어든 패키지만 센다.
+        # (이전 버전은 original_xml_count=4 상수와 비교해, 오염이 없는
+        #  데이터에서도 전 패키지를 '축소됨'으로 오집계했다)
+        if len(rs["plugin_xml_files"]) < before_xml:
             changed_plugin += 1
 
     # derived_label / provenance 변경 통계
@@ -194,7 +198,11 @@ def main(dry_run: bool = False) -> None:
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser()
+    parser = argparse.ArgumentParser(
+        description="stage2_metadata.json 데이터 품질 교정")
+    parser.add_argument("--target", default=None,
+                        help=f"교정 대상 stage2 경로 (기본: {DEFAULT_TARGET})")
     parser.add_argument("--dry-run", action="store_true", help="변경 사항만 출력, 파일 수정 없음")
     args = parser.parse_args()
-    main(dry_run=args.dry_run)
+    main(dry_run=args.dry_run,
+         target=Path(args.target).expanduser() if args.target else None)
