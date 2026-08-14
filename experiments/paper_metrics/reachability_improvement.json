@@ -1,0 +1,36 @@
+{
+  "measured_at": "2026-08-14T15:18:12",
+  "purpose": "도달성 키워드 추론 오탐 개선 효과 측정",
+  "stages": {
+    "2026-07-10 (수집 오염 상태)": {
+      "keyword_edges": 97,
+      "cmd_vel_linked_packages": 27,
+      "cmd_vel_ratio": "68%",
+      "note": "runtime_surface 오염으로 26개 패키지가 타 패키지 파일 보유"
+    },
+    "2026-08-14 before (오염 수정 후)": {
+      "keyword_edges": 21,
+      "cmd_vel_linked_packages": 5,
+      "cmd_vel_ratio": "12%",
+      "note": "수집 오염 수정(eeece8e) + nav2 40개 전체 빌드"
+    },
+    "2026-08-14 after (C++ 인터페이스 병합)": {
+      "keyword_edges": 18,
+      "cmd_vel_linked_packages": 2,
+      "cmd_vel_ratio": "5%",
+      "note": "extract_static_interfaces.py로 C++ 23노드 73인터페이스 추출 후 병합"
+    }
+  },
+  "stage5_coverage_after": {
+    "explicit_interface_edges": 0,
+    "inferred_interface_edges": 18,
+    "source_call_interface_edges": 9,
+    "unresolved_type_only_interfaces": 39,
+    "unresolved_param_default_topics": 16
+  },
+  "limitations": [
+    "measure_real_nav2.py가 source_call 엣지를 집계하지 않아 리포트상 'keyword 100%'로 표기됨. 실제로는 Stage 5에서 source_call 9건 확인",
+    "토픽 이름을 정적으로 해석하지 못한 인터페이스 55건(type_only 39 + param_default 16) 존재",
+    "Python 소스 추출 0건 — nav2는 C++ 중심"
+  ]
+}
