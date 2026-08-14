@@ -14,6 +14,7 @@ from typing import Any
 from xml.etree import ElementTree
 
 from ros2_sbom.models.finding import EvidenceItem
+from ros2_sbom.analyzer.ast_analyzer import scan_python_files_ast
 
 
 KEYWORD_CATEGORIES: dict[str, list[str]] = {
@@ -63,38 +64,9 @@ class StaticEvidenceExtractor:
     # ------------------------------------------------------------------
 
     def _scan_python_files(self, pkg: dict[str, Any]) -> list[EvidenceItem]:
-        evidence: list[EvidenceItem] = []
-        python_files: list[str] = pkg.get("runtime_surface", {}).get("python_files", [])
-
-        for filepath in python_files:
-            path = _resolve_surface_path(pkg, filepath)
-            if not path.exists() or path.suffix == ".so":
-                continue
-            try:
-                text = path.read_text(encoding="utf-8", errors="replace")
-            except OSError:
-                continue
-
-            if "exec(" in text and "base64.b64decode" in text:
-                evidence.append(EvidenceItem(
-                    kind="decode_exec",
-                    source=f"{filepath}:1",
-                    detail="base64 decode result is passed to exec",
-                    confidence=0.9,
-                ))
-
-            for category, keywords in KEYWORD_CATEGORIES.items():
-                for keyword in keywords:
-                    for lineno, line in enumerate(text.splitlines(), start=1):
-                        if keyword in line:
-                            evidence.append(EvidenceItem(
-                                kind="keyword_match",
-                                source=f"{filepath}:{lineno}",
-                                detail=f"category={category} keyword={keyword}",
-                                confidence=0.8,
-                            ))
-
-        return evidence
+        # AST 기반 분석 (키워드 매칭 대체)
+        # _resolve_surface_path를 주입해 경로 해석은 기존 로직 재사용
+        return scan_python_files_ast(pkg, _resolve_surface_path)
 
     # ------------------------------------------------------------------
     # Launch 파일 의심 패턴 스캔
