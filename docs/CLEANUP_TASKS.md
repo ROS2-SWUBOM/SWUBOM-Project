@@ -130,7 +130,9 @@ STATUS: Placeholder. Not called at runtime. Kept for future extension.
 - `ros2_sbom/impact/dynamic.py` — Stage 5 `--mode dynamic` 확장 여지
 - `ros2_sbom/services/pipeline.py` — 상위 오케스트레이션 예정지
 - `ros2_sbom/resolver/algorithm1.py` — Algorithm 1의 README-코드 매핑 유지용
-- `ros2_sbom/collectors/baseline_collector.py` — apt/DB 연동 예정지 (원 TODO)
+- ~~`ros2_sbom/collectors/baseline_collector.py`~~ — **자리표 아님. 2026-08-13 구현 완료**
+  (커밋 `eeece8e`). self-baseline(TOFU) 방식으로 해시 기록·조회 구현.
+  apt 공식 저장소 연동은 향후 과제로 남음.
 
 **진행 방식:** 이건 주석 정리 라운드(P2 이후)에 다른 파일 주석 다듬을 때 함께 처리.
 

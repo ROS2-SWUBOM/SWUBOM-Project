@@ -71,6 +71,15 @@ rosdep update
 rosdep install --from-paths src --ignore-src -r -y
 
 # 빌드 (메모리 4GB+ 권장)
+# 주의: --packages-up-to 로 일부만 빌드하면 나머지 패키지는 install 에
+#       산출물이 없어 runtime_surface·무결성·행위 분석이 수행되지 않는다.
+#       파이프라인 결과에는 '파일 0개'로 정직하게 표시된다.
+#       전체 분석이 필요하면 --packages-up-to 없이 40개 전체를 빌드한다.
+#
+# (a) 전체 빌드 — 권장. 메모리 4GB 환경 기준 약 1시간 30분
+colcon build --symlink-install --executor sequential --parallel-workers 1
+
+# (b) 최소 빌드 — 빠른 확인용
 colcon build --symlink-install --executor sequential \
   --packages-up-to \
     nav2_amcl nav2_planner nav2_controller \
@@ -259,7 +268,7 @@ output/
 pytest -q
 ```
 
-**기대 결과:** 102 passed.
+**기대 결과:** 112 passed.
 
 Stage 5 시나리오 평가만 별도 실행:
 
@@ -282,6 +291,26 @@ pytest tests/evaluation/ -v
 ### OSV.dev 응답 지연
 
 첫 실행 시 CVE 조회로 시간이 걸릴 수 있음. `ros2_sbom/vulns/osv_client.py`에 캐시가 있어 두 번째부터는 빠르다. 오프라인 시연 시 `output/_cache/osv/` 아래 캐시를 유지.
+
+### `ModuleNotFoundError: No module named 'em'` (colcon 빌드 시)
+
+프로젝트 가상환경(`.venv`)이 활성화된 상태로 `colcon build` 를 실행하면
+ROS 메시지 생성기가 시스템 `empy` 를 찾지 못해 실패한다. direnv 가
+저장소 진입 시 자동 활성화하므로 주의.
+
+```bash
+cd ~/ros2_ws
+deactivate 2>/dev/null
+unset VIRTUAL_ENV
+which python3   # /usr/bin/python3 여야 함
+```
+
+파이프라인 스크립트(`run_stage*.py`)는 반대로 `.venv` 안에서 실행해야 한다.
+
+### `--symlink-install` 로 빌드한 경우 `build/` 삭제 금지
+
+`install/` 의 파일이 `build/` 를 가리키는 심볼릭 링크이므로,
+용량 확보 목적으로 `build/` 를 지우면 `install/` 이 통째로 깨진다.
 
 ### colcon 빌드 메모리 부족
 
