@@ -1,0 +1,41 @@
+{
+  "recorded_at": "2026-08-14T17:37:54",
+  "workspace": "tortoisebot (ros2-humble)",
+  "rosdep_check": "All system dependencies have been satisfied (미해석 0건)",
+  "build_result": {
+    "total": 10,
+    "success": 9,
+    "failed": 1
+  },
+  "failure": {
+    "package": "ydlidar_ros2_driver",
+    "error": "CMake Error: Could not find package configuration file for 'ydlidar_sdk'",
+    "root_cause": "저장소가 YDLidar-SDK를 소스째 벤더링(src/tortoisebot/YDLidar-SDK/)하고 있으나 package.xml이 없어 colcon이 빌드 대상으로 인식하지 못한다. 따라서 ydlidar_sdkConfig.cmake가 생성되지 않고 의존 패키지가 실패한다.",
+    "workaround": "YDLidar-SDK를 CMake로 별도 빌드·설치하거나, README 권장대로 --packages-ignore로 제외"
+  },
+  "vendored_third_party": [
+    {
+      "name": "YDLidar-SDK",
+      "type": "순수 CMake 프로젝트 (package.xml 없음)",
+      "detected_by_pipeline": false,
+      "note": "rosdep 키가 아니므로 의존성 목록·unknown 어디에도 나타나지 않는다"
+    },
+    {
+      "name": "v4l2_camera",
+      "type": "ROS 패키지 (벤더링)",
+      "detected_by_pipeline": true,
+      "note": "package.xml 존재, 빌드 성공(4분 29초)"
+    },
+    {
+      "name": "ydlidar_ros2_driver",
+      "type": "ROS 패키지 (벤더링)",
+      "detected_by_pipeline": true,
+      "note": "빌드 실패"
+    }
+  ],
+  "significance": "rosdep check는 '모든 의존성 충족'을 보고했으나 실제 빌드는 실패했다. 벤더링된 서드파티는 rosdep 키가 아니어서 의존성 분석의 사각지대에 있으며, 'unknown 0건'이 '의존성이 깨끗함'을 의미하지 않는다는 반례.",
+  "comparison": {
+    "Linorobot2": "rosdep 미해석 2건 → 설치 실패 (선언은 했으나 키가 없음)",
+    "TortoiseBot": "rosdep 미해석 0건 → 빌드 실패 (선언 자체가 없음, 소스 벤더링)"
+  }
+}

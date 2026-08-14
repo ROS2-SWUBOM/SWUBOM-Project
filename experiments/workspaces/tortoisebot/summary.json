@@ -1,0 +1,79 @@
+{
+  "workspace": "tortoisebot",
+  "exported_at": "2026-08-14T17:39:10",
+  "git_commit": "b7e43ae",
+  "source_dir": "output/tortoisebot",
+  "stage1_2": {
+    "packages": 10,
+    "files_collected": 9,
+    "ecosystems": {
+      "ros": 10
+    },
+    "dependency_ecosystems": {
+      "apt": 46,
+      "ros": 45
+    }
+  },
+  "stage3_sbom": {
+    "components": 10,
+    "with_purl": 10,
+    "with_version": 10,
+    "dependencies": 11
+  },
+  "nis": {
+    "ok": 18,
+    "part": 1,
+    "miss": 0,
+    "na": 1,
+    "score_pct": 99.5
+  },
+  "stage4_findings": {
+    "total": 2,
+    "by_id": {
+      "suspicious_launch_behavior": 1,
+      "unverified_known_package": 1
+    },
+    "by_severity": {
+      "medium": 2
+    },
+    "detail": [
+      {
+        "package": "tortoisebot_gazebo",
+        "finding": "suspicious_launch_behavior",
+        "severity": "medium",
+        "confidence": 0.725
+      },
+      {
+        "package": "ydlidar_ros2_driver",
+        "finding": "unverified_known_package",
+        "severity": "medium",
+        "confidence": 0.75
+      }
+    ]
+  },
+  "stage5_impact": {
+    "coverage": {
+      "total_findings": 2,
+      "findings_mapped_to_file": 1,
+      "findings_mapped_to_package_only": 1,
+      "packages_in_graph": 10,
+      "runtime_nodes_observed": 0,
+      "explicit_interface_edges": 0,
+      "inferred_interface_edges": 2,
+      "source_call_interface_edges": 0,
+      "type_inferred_interface_edges": 0,
+      "unresolved_type_only_interfaces": 0,
+      "unresolved_param_default_topics": 0
+    },
+    "graph_summary": {
+      "node_count": 61,
+      "edge_count": 67
+    },
+    "package_classification": {
+      "analyzed_packages": 2,
+      "reachable_packages": 1,
+      "unreachable_packages": 1,
+      "unknown_packages": 0
+    }
+  }
+}
