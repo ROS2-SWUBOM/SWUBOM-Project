@@ -1,0 +1,799 @@
+{
+  "coverage": {
+    "packages_total": 40,
+    "packages_source_located": 40,
+    "packages_source_missing": 0,
+    "files_scanned": 583,
+    "files_test_skipped": 213
+  },
+  "literal_topic_funnel": {
+    "raw_occurrences": 92,
+    "unique_after_dedup": 63,
+    "unique_production_non_test": 63,
+    "clean_valid_topic_syntax": 57,
+    "noise_filtered": 6
+  },
+  "extraction_honest": {
+    "clean_production_topics": 57,
+    "type_only_unique_types": 20,
+    "unique_message_types": 53,
+    "generic_template_types_excluded": 3,
+    "generic_type_examples": [
+      "ActionT",
+      "ServiceT",
+      "SrvT"
+    ],
+    "tier3_param_recovered_topics": [
+      "binary_state",
+      "cmd_vel_raw",
+      "scan",
+      "speed_limit"
+    ],
+    "tier3_param_recovered_count": 4
+  },
+  "node_attribution": {
+    "packages_with_node": 12,
+    "plugin_no_own_node": 7,
+    "library_no_own_node": 0,
+    "genuine_attribution_failure": 0,
+    "packages_without_interfaces": 21,
+    "detail": {
+      "plugin_no_own_node": [
+        "dwb_core",
+        "nav2_behavior_tree",
+        "nav2_graceful_controller",
+        "nav2_mppi_controller",
+        "nav2_regulated_pure_pursuit_controller",
+        "nav2_rviz_plugins",
+        "nav2_smac_planner"
+      ]
+    },
+    "_files_interface_without_node": 59,
+    "_note": "_files_interface_without_node 는 파일 단위 참고값이다. 추출기는 패키지 단위로 노드명을 해소하므로 이 값을 '실패'로 읽으면 안 된다."
+  },
+  "before_after": {
+    "before_explicit_interface_edges": 0,
+    "before_keyword_ratio": "100%",
+    "after_source_derived_topics": 57
+  },
+  "honest_caveats": [
+    "clean_valid_topic_syntax 는 '문법 통과'지 '정답' 아님 — frame_id/param 이 섞일 수 있어 수동 라벨 필요.",
+    "node=None 인 패키지는 대부분 pluginlib 플러그인/노드 라이브러리로, 호스트가 node 를 주입하므로 자기 노드를 소유하지 않는 것이 정상이다(귀속 실패 아님). 인터페이스는 패키지 단위로 귀속한다(제안2). merge_cpp_into_stage2 는 node_name 을 쓰지 않아 도달성에 영향 없음.",
+    "unique_message_types 는 template<typename ActionT> 같은 제네릭 파라미터를 제외한 값이다. using 별칭(using ClientT = nav2_msgs::action::NavigateToPose)은 실제 타입으로 해소한다.",
+    "type_only 는 토픽 미해소(파라미터화) — Tier3 별도 스프린트.",
+    "진짜 recall 은 runtime GT 부재로 미측정."
+  ],
+  "noise_examples": [
+    "/",
+    "_raw",
+    "_updates",
+    "clear_around_",
+    "clear_entirely_",
+    "clear_except_"
+  ],
+  "clean_topic_examples": [
+    "/is_active",
+    "/manage_nodes",
+    "/set_route_graph",
+    "/toggle_filter",
+    "/trajectories",
+    "amcl_pose",
+    "assisted_teleop",
+    "backup",
+    "behavior_tree_log",
+    "clearing_endpoints",
+    "cmd_vel",
+    "cmd_vel_smoothed",
+    "cmd_vel_teleop",
+    "cost_cloud",
+    "drive_on_heading",
+    "evaluation",
+    "follow_waypoints",
+    "footprint",
+    "get_costmap",
+    "goal_pose"
+  ],
+  "per_package": [
+    {
+      "package": "nav2_amcl",
+      "node": "amcl",
+      "node_ownership": "has_node",
+      "is_plugin": true,
+      "has_standalone_main": true,
+      "unique_topics": [
+        "amcl_pose",
+        "initialpose",
+        "particle_cloud",
+        "reinitialize_global_localization",
+        "request_nomotion_update",
+        "set_initial_pose"
+      ],
+      "clean_topics": [
+        "amcl_pose",
+        "initialpose",
+        "particle_cloud",
+        "reinitialize_global_localization",
+        "request_nomotion_update",
+        "set_initial_pose"
+      ],
+      "message_types": [
+        "geometry_msgs::msg::PoseWithCovarianceStamped",
+        "nav2_msgs::msg::ParticleCloud",
+        "nav2_msgs::srv::SetInitialPose",
+        "nav_msgs::msg::OccupancyGrid",
+        "std_srvs::srv::Empty"
+      ]
+    },
+    {
+      "package": "nav2_behavior_tree",
+      "node": null,
+      "node_ownership": "plugin_no_own_node",
+      "is_plugin": true,
+      "has_standalone_main": false,
+      "unique_topics": [
+        "behavior_tree_log",
+        "is_path_valid",
+        "odom"
+      ],
+      "clean_topics": [
+        "behavior_tree_log",
+        "is_path_valid",
+        "odom"
+      ],
+      "message_types": [
+        "geometry_msgs::msg::PoseStamped",
+        "nav2_msgs::msg::BehaviorTreeLog",
+        "nav2_msgs::srv::IsPathValid",
+        "nav_msgs::msg::Odometry",
+        "sensor_msgs::msg::BatteryState",
+        "std_msgs::msg::String"
+      ]
+    },
+    {
+      "package": "nav2_behaviors",
+      "node": "behavior_server",
+      "node_ownership": "has_node",
+      "is_plugin": true,
+      "has_standalone_main": true,
+      "unique_topics": [
+        "cmd_vel",
+        "preempt_teleop"
+      ],
+      "clean_topics": [
+        "cmd_vel",
+        "preempt_teleop"
+      ],
+      "message_types": [
+        "geometry_msgs::msg::Twist",
+        "std_msgs::msg::Empty"
+      ]
+    },
+    {
+      "package": "nav2_bringup",
+      "node": null,
+      "node_ownership": "no_interfaces",
+      "is_plugin": false,
+      "has_standalone_main": false,
+      "unique_topics": [],
+      "clean_topics": [],
+      "message_types": []
+    },
+    {
+      "package": "nav2_bt_navigator",
+      "node": "bt_navigator",
+      "node_ownership": "has_node",
+      "is_plugin": false,
+      "has_standalone_main": true,
+      "unique_topics": [
+        "goal_pose"
+      ],
+      "clean_topics": [
+        "goal_pose"
+      ],
+      "message_types": [
+        "geometry_msgs::msg::PoseStamped",
+        "nav2_msgs::action::NavigateToPose"
+      ]
+    },
+    {
+      "package": "nav2_collision_monitor",
+      "node": "collision_monitor",
+      "node_ownership": "no_interfaces",
+      "is_plugin": false,
+      "has_standalone_main": true,
+      "unique_topics": [],
+      "clean_topics": [],
+      "message_types": [
+        "geometry_msgs::msg::PolygonStamped",
+        "geometry_msgs::msg::Twist",
+        "sensor_msgs::msg::LaserScan",
+        "sensor_msgs::msg::PointCloud2",
+        "sensor_msgs::msg::Range"
+      ]
+    },
+    {
+      "package": "nav2_common",
+      "node": null,
+      "node_ownership": "no_interfaces",
+      "is_plugin": false,
+      "has_standalone_main": false,
+      "unique_topics": [],
+      "clean_topics": [],
+      "message_types": []
+    },
+    {
+      "package": "nav2_constrained_smoother",
+      "node": null,
+      "node_ownership": "no_interfaces",
+      "is_plugin": true,
+      "has_standalone_main": false,
+      "unique_topics": [],
+      "clean_topics": [],
+      "message_types": []
+    },
+    {
+      "package": "nav2_controller",
+      "node": "controller_server",
+      "node_ownership": "has_node",
+      "is_plugin": true,
+      "has_standalone_main": true,
+      "unique_topics": [
+        "cmd_vel"
+      ],
+      "clean_topics": [
+        "cmd_vel"
+      ],
+      "message_types": [
+        "geometry_msgs::msg::Twist",
+        "nav2_msgs::msg::SpeedLimit"
+      ]
+    },
+    {
+      "package": "nav2_core",
+      "node": null,
+      "node_ownership": "no_interfaces",
+      "is_plugin": false,
+      "has_standalone_main": false,
+      "unique_topics": [],
+      "clean_topics": [],
+      "message_types": []
+    },
+    {
+      "package": "nav2_costmap_2d",
+      "node": "costmap",
+      "node_ownership": "has_node",
+      "is_plugin": true,
+      "has_standalone_main": true,
+      "unique_topics": [
+        "/toggle_filter",
+        "_raw",
+        "_updates",
+        "clear_around_",
+        "clear_entirely_",
+        "clear_except_",
+        "clearing_endpoints",
+        "footprint",
+        "get_costmap",
+        "published_footprint",
+        "visualization_marker",
+        "voxel_grid",
+        "voxel_marked_cloud",
+        "voxel_unknown_cloud"
+      ],
+      "clean_topics": [
+        "/toggle_filter",
+        "clearing_endpoints",
+        "footprint",
+        "get_costmap",
+        "published_footprint",
+        "visualization_marker",
+        "voxel_grid",
+        "voxel_marked_cloud",
+        "voxel_unknown_cloud"
+      ],
+      "message_types": [
+        "geometry_msgs::msg::Polygon",
+        "geometry_msgs::msg::PolygonStamped",
+        "map_msgs::msg::OccupancyGridUpdate",
+        "nav2_msgs::msg::Costmap",
+        "nav2_msgs::msg::CostmapFilterInfo",
+        "nav2_msgs::msg::SpeedLimit",
+        "nav2_msgs::msg::VoxelGrid",
+        "nav2_msgs::srv::ClearCostmapAroundRobot",
+        "nav2_msgs::srv::ClearCostmapExceptRegion",
+        "nav2_msgs::srv::ClearEntireCostmap",
+        "nav2_msgs::srv::GetCostmap",
+        "nav_msgs::msg::OccupancyGrid",
+        "sensor_msgs::msg::PointCloud2",
+        "sensor_msgs::msg::Range",
+        "std_msgs::msg::Bool",
+        "std_srvs::srv::SetBool",
+        "visualization_msgs::msg::Marker"
+      ]
+    },
+    {
+      "package": "costmap_queue",
+      "node": null,
+      "node_ownership": "no_interfaces",
+      "is_plugin": false,
+      "has_standalone_main": false,
+      "unique_topics": [],
+      "clean_topics": [],
+      "message_types": []
+    },
+    {
+      "package": "dwb_core",
+      "node": null,
+      "node_ownership": "plugin_no_own_node",
+      "is_plugin": true,
+      "has_standalone_main": false,
+      "unique_topics": [
+        "cost_cloud",
+        "evaluation",
+        "local_plan",
+        "marker",
+        "received_global_plan",
+        "transformed_global_plan"
+      ],
+      "clean_topics": [
+        "cost_cloud",
+        "evaluation",
+        "local_plan",
+        "marker",
+        "received_global_plan",
+        "transformed_global_plan"
+      ],
+      "message_types": [
+        "dwb_msgs::msg::LocalPlanEvaluation",
+        "nav_msgs::msg::Path",
+        "sensor_msgs::msg::PointCloud2",
+        "visualization_msgs::msg::MarkerArray"
+      ]
+    },
+    {
+      "package": "dwb_critics",
+      "node": null,
+      "node_ownership": "no_interfaces",
+      "is_plugin": true,
+      "has_standalone_main": false,
+      "unique_topics": [],
+      "clean_topics": [],
+      "message_types": []
+    },
+    {
+      "package": "dwb_msgs",
+      "node": null,
+      "node_ownership": "no_interfaces",
+      "is_plugin": false,
+      "has_standalone_main": false,
+      "unique_topics": [],
+      "clean_topics": [],
+      "message_types": []
+    },
+    {
+      "package": "dwb_plugins",
+      "node": null,
+      "node_ownership": "no_interfaces",
+      "is_plugin": true,
+      "has_standalone_main": false,
+      "unique_topics": [],
+      "clean_topics": [],
+      "message_types": []
+    },
+    {
+      "package": "nav2_dwb_controller",
+      "node": null,
+      "node_ownership": "no_interfaces",
+      "is_plugin": false,
+      "has_standalone_main": false,
+      "unique_topics": [],
+      "clean_topics": [],
+      "message_types": []
+    },
+    {
+      "package": "nav_2d_msgs",
+      "node": null,
+      "node_ownership": "no_interfaces",
+      "is_plugin": false,
+      "has_standalone_main": false,
+      "unique_topics": [],
+      "clean_topics": [],
+      "message_types": []
+    },
+    {
+      "package": "nav_2d_utils",
+      "node": null,
+      "node_ownership": "no_interfaces",
+      "is_plugin": false,
+      "has_standalone_main": false,
+      "unique_topics": [],
+      "clean_topics": [],
+      "message_types": [
+        "nav_msgs::msg::Odometry"
+      ]
+    },
+    {
+      "package": "nav2_graceful_controller",
+      "node": null,
+      "node_ownership": "plugin_no_own_node",
+      "is_plugin": true,
+      "has_standalone_main": false,
+      "unique_topics": [
+        "local_plan",
+        "motion_target",
+        "slowdown",
+        "transformed_global_plan"
+      ],
+      "clean_topics": [
+        "local_plan",
+        "motion_target",
+        "slowdown",
+        "transformed_global_plan"
+      ],
+      "message_types": [
+        "geometry_msgs::msg::PointStamped",
+        "nav_msgs::msg::Path",
+        "visualization_msgs::msg::Marker"
+      ]
+    },
+    {
+      "package": "nav2_lifecycle_manager",
+      "node": "lifecycle_manager",
+      "node_ownership": "has_node",
+      "is_plugin": false,
+      "has_standalone_main": true,
+      "unique_topics": [
+        "/is_active",
+        "/manage_nodes"
+      ],
+      "clean_topics": [
+        "/is_active",
+        "/manage_nodes"
+      ],
+      "message_types": [
+        "nav2_msgs::srv::ManageLifecycleNodes",
+        "std_srvs::srv::Trigger"
+      ]
+    },
+    {
+      "package": "nav2_map_server",
+      "node": "map_server",
+      "node_ownership": "no_interfaces",
+      "is_plugin": false,
+      "has_standalone_main": true,
+      "unique_topics": [],
+      "clean_topics": [],
+      "message_types": [
+        "nav2_msgs::msg::CostmapFilterInfo",
+        "nav2_msgs::srv::LoadMap",
+        "nav2_msgs::srv::SaveMap",
+        "nav_msgs::msg::OccupancyGrid",
+        "nav_msgs::srv::GetMap"
+      ]
+    },
+    {
+      "package": "nav2_mppi_controller",
+      "node": null,
+      "node_ownership": "plugin_no_own_node",
+      "is_plugin": true,
+      "has_standalone_main": false,
+      "unique_topics": [
+        "/trajectories",
+        "transformed_global_plan"
+      ],
+      "clean_topics": [
+        "/trajectories",
+        "transformed_global_plan"
+      ],
+      "message_types": [
+        "nav_msgs::msg::Path",
+        "visualization_msgs::msg::MarkerArray"
+      ]
+    },
+    {
+      "package": "nav2_msgs",
+      "node": null,
+      "node_ownership": "no_interfaces",
+      "is_plugin": false,
+      "has_standalone_main": false,
+      "unique_topics": [],
+      "clean_topics": [],
+      "message_types": []
+    },
+    {
+      "package": "nav2_navfn_planner",
+      "node": null,
+      "node_ownership": "no_interfaces",
+      "is_plugin": true,
+      "has_standalone_main": false,
+      "unique_topics": [],
+      "clean_topics": [],
+      "message_types": []
+    },
+    {
+      "package": "nav2_planner",
+      "node": "planner_server",
+      "node_ownership": "has_node",
+      "is_plugin": false,
+      "has_standalone_main": true,
+      "unique_topics": [
+        "is_path_valid",
+        "plan"
+      ],
+      "clean_topics": [
+        "is_path_valid",
+        "plan"
+      ],
+      "message_types": [
+        "nav2_msgs::srv::IsPathValid",
+        "nav_msgs::msg::Path"
+      ]
+    },
+    {
+      "package": "nav2_regulated_pure_pursuit_controller",
+      "node": null,
+      "node_ownership": "plugin_no_own_node",
+      "is_plugin": true,
+      "has_standalone_main": false,
+      "unique_topics": [
+        "lookahead_collision_arc",
+        "lookahead_point",
+        "received_global_plan"
+      ],
+      "clean_topics": [
+        "lookahead_collision_arc",
+        "lookahead_point",
+        "received_global_plan"
+      ],
+      "message_types": [
+        "geometry_msgs::msg::PointStamped",
+        "nav_msgs::msg::Path"
+      ]
+    },
+    {
+      "package": "nav2_rotation_shim_controller",
+      "node": null,
+      "node_ownership": "no_interfaces",
+      "is_plugin": true,
+      "has_standalone_main": false,
+      "unique_topics": [],
+      "clean_topics": [],
+      "message_types": []
+    },
+    {
+      "package": "nav2_route",
+      "node": "route_server",
+      "node_ownership": "has_node",
+      "is_plugin": true,
+      "has_standalone_main": true,
+      "unique_topics": [
+        "/",
+        "/set_route_graph",
+        "plan",
+        "route_graph"
+      ],
+      "clean_topics": [
+        "/set_route_graph",
+        "plan",
+        "route_graph"
+      ],
+      "message_types": [
+        "nav2_msgs::msg::SpeedLimit",
+        "nav2_msgs::srv::DynamicEdges",
+        "nav2_msgs::srv::SetRouteGraph",
+        "nav_msgs::msg::Path",
+        "std_srvs::srv::Trigger",
+        "visualization_msgs::msg::MarkerArray"
+      ]
+    },
+    {
+      "package": "nav2_rviz_plugins",
+      "node": null,
+      "node_ownership": "plugin_no_own_node",
+      "is_plugin": true,
+      "has_standalone_main": false,
+      "unique_topics": [
+        "follow_waypoints",
+        "navigate_through_poses",
+        "navigate_through_poses/_action/feedback",
+        "navigate_through_poses/_action/status",
+        "navigate_to_pose",
+        "navigate_to_pose/_action/feedback",
+        "navigate_to_pose/_action/status",
+        "waypoints"
+      ],
+      "clean_topics": [
+        "follow_waypoints",
+        "navigate_through_poses",
+        "navigate_through_poses/_action/feedback",
+        "navigate_through_poses/_action/status",
+        "navigate_to_pose",
+        "navigate_to_pose/_action/feedback",
+        "navigate_to_pose/_action/status",
+        "waypoints"
+      ],
+      "message_types": [
+        "action_msgs::msg::GoalStatusArray",
+        "nav2_msgs::action::FollowWaypoints",
+        "nav2_msgs::action::NavigateThroughPoses",
+        "nav2_msgs::action::NavigateThroughPoses::Impl::FeedbackMessage",
+        "nav2_msgs::action::NavigateToPose",
+        "nav2_msgs::action::NavigateToPose::Impl::FeedbackMessage",
+        "visualization_msgs::msg::MarkerArray"
+      ]
+    },
+    {
+      "package": "nav2_simple_commander",
+      "node": null,
+      "node_ownership": "no_interfaces",
+      "is_plugin": false,
+      "has_standalone_main": false,
+      "unique_topics": [],
+      "clean_topics": [],
+      "message_types": []
+    },
+    {
+      "package": "nav2_smac_planner",
+      "node": null,
+      "node_ownership": "plugin_no_own_node",
+      "is_plugin": true,
+      "has_standalone_main": false,
+      "unique_topics": [
+        "unsmoothed_plan"
+      ],
+      "clean_topics": [
+        "unsmoothed_plan"
+      ],
+      "message_types": [
+        "nav_msgs::msg::Path"
+      ]
+    },
+    {
+      "package": "nav2_smoother",
+      "node": "smoother_server",
+      "node_ownership": "has_node",
+      "is_plugin": true,
+      "has_standalone_main": true,
+      "unique_topics": [
+        "plan_smoothed"
+      ],
+      "clean_topics": [
+        "plan_smoothed"
+      ],
+      "message_types": [
+        "nav_msgs::msg::Path"
+      ]
+    },
+    {
+      "package": "nav2_system_tests",
+      "node": "DummyController",
+      "node_ownership": "has_node",
+      "is_plugin": false,
+      "has_standalone_main": true,
+      "unique_topics": [
+        "amcl_pose",
+        "assisted_teleop",
+        "backup",
+        "cmd_vel",
+        "cmd_vel_teleop",
+        "drive_on_heading",
+        "initialpose",
+        "is_path_valid",
+        "local_costmap/costmap_raw",
+        "local_costmap/published_footprint",
+        "map",
+        "preempt_teleop",
+        "spin",
+        "wait"
+      ],
+      "clean_topics": [
+        "amcl_pose",
+        "assisted_teleop",
+        "backup",
+        "cmd_vel",
+        "cmd_vel_teleop",
+        "drive_on_heading",
+        "initialpose",
+        "is_path_valid",
+        "local_costmap/costmap_raw",
+        "local_costmap/published_footprint",
+        "map",
+        "preempt_teleop",
+        "spin",
+        "wait"
+      ],
+      "message_types": [
+        "geometry_msgs::msg::PolygonStamped",
+        "geometry_msgs::msg::PoseWithCovarianceStamped",
+        "geometry_msgs::msg::Twist",
+        "nav2_msgs::action::AssistedTeleop",
+        "nav2_msgs::action::BackUp",
+        "nav2_msgs::action::DriveOnHeading",
+        "nav2_msgs::action::Spin",
+        "nav2_msgs::action::Wait",
+        "nav2_msgs::msg::Costmap",
+        "nav2_msgs::srv::IsPathValid",
+        "nav_msgs::msg::OccupancyGrid",
+        "std_msgs::msg::Empty"
+      ]
+    },
+    {
+      "package": "nav2_theta_star_planner",
+      "node": null,
+      "node_ownership": "no_interfaces",
+      "is_plugin": true,
+      "has_standalone_main": false,
+      "unique_topics": [],
+      "clean_topics": [],
+      "message_types": []
+    },
+    {
+      "package": "nav2_util",
+      "node": null,
+      "node_ownership": "no_interfaces",
+      "is_plugin": false,
+      "has_standalone_main": true,
+      "unique_topics": [],
+      "clean_topics": [],
+      "message_types": [
+        "nav_msgs::msg::Odometry"
+      ]
+    },
+    {
+      "package": "nav2_velocity_smoother",
+      "node": "velocity_smoother",
+      "node_ownership": "has_node",
+      "is_plugin": false,
+      "has_standalone_main": true,
+      "unique_topics": [
+        "cmd_vel",
+        "cmd_vel_smoothed"
+      ],
+      "clean_topics": [
+        "cmd_vel",
+        "cmd_vel_smoothed"
+      ],
+      "message_types": [
+        "geometry_msgs::msg::Twist"
+      ]
+    },
+    {
+      "package": "nav2_voxel_grid",
+      "node": null,
+      "node_ownership": "no_interfaces",
+      "is_plugin": false,
+      "has_standalone_main": false,
+      "unique_topics": [],
+      "clean_topics": [],
+      "message_types": []
+    },
+    {
+      "package": "nav2_waypoint_follower",
+      "node": "waypoint_follower",
+      "node_ownership": "has_node",
+      "is_plugin": true,
+      "has_standalone_main": true,
+      "unique_topics": [
+        "navigate_to_pose"
+      ],
+      "clean_topics": [
+        "navigate_to_pose"
+      ],
+      "message_types": [
+        "nav2_msgs::action::NavigateToPose",
+        "sensor_msgs::msg::Image",
+        "std_msgs::msg::Empty"
+      ]
+    },
+    {
+      "package": "navigation2",
+      "node": null,
+      "node_ownership": "no_interfaces",
+      "is_plugin": false,
+      "has_standalone_main": false,
+      "unique_topics": [],
+      "clean_topics": [],
+      "message_types": []
+    }
+  ]
+}
