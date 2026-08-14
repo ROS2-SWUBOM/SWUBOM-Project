@@ -1,0 +1,92 @@
+{
+  "workspace": "nav2",
+  "exported_at": "2026-08-14T16:47:19",
+  "git_commit": "38ba05d",
+  "source_dir": "/home/swubom/ros2_sbom_project/output",
+  "stage1_2": {
+    "packages": 40,
+    "files_collected": 37,
+    "ecosystems": {
+      "ros": 40
+    },
+    "dependency_ecosystems": {
+      "apt": 658,
+      "ros": 627
+    }
+  },
+  "stage3_sbom": {
+    "components": 40,
+    "with_purl": 40,
+    "with_version": 40,
+    "dependencies": 41
+  },
+  "nis": {
+    "ok": 17,
+    "part": 1,
+    "miss": 1,
+    "na": 1,
+    "score_pct": 94.3
+  },
+  "stage4_findings": {
+    "total": 4,
+    "by_id": {
+      "unverified_known_package": 3,
+      "plugin_library_mismatch": 1
+    },
+    "by_severity": {
+      "medium": 3,
+      "high": 1
+    },
+    "detail": [
+      {
+        "package": "nav2_core",
+        "finding": "unverified_known_package",
+        "severity": "medium",
+        "confidence": 0.75
+      },
+      {
+        "package": "dwb_plugins",
+        "finding": "plugin_library_mismatch",
+        "severity": "high",
+        "confidence": 0.85
+      },
+      {
+        "package": "nav2_dwb_controller",
+        "finding": "unverified_known_package",
+        "severity": "medium",
+        "confidence": 0.75
+      },
+      {
+        "package": "navigation2",
+        "finding": "unverified_known_package",
+        "severity": "medium",
+        "confidence": 0.75
+      }
+    ]
+  },
+  "stage5_impact": {
+    "coverage": {
+      "total_findings": 4,
+      "findings_mapped_to_file": 1,
+      "findings_mapped_to_package_only": 3,
+      "packages_in_graph": 40,
+      "runtime_nodes_observed": 0,
+      "explicit_interface_edges": 0,
+      "inferred_interface_edges": 18,
+      "source_call_interface_edges": 9,
+      "type_inferred_interface_edges": 0,
+      "unresolved_type_only_interfaces": 39,
+      "unresolved_param_default_topics": 16
+    },
+    "graph_summary": {
+      "node_count": 348,
+      "edge_count": 1211
+    },
+    "package_classification": {
+      "analyzed_packages": 4,
+      "reachable_packages": 4,
+      "unreachable_packages": 0,
+      "unknown_packages": 0
+    }
+  }
+}

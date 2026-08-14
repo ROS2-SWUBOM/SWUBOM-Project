@@ -1,0 +1,86 @@
+{
+  "workspace": "linorobot2",
+  "exported_at": "2026-08-14T16:47:19",
+  "git_commit": "38ba05d",
+  "source_dir": "output/linorobot2",
+  "stage1_2": {
+    "packages": 6,
+    "files_collected": 4,
+    "ecosystems": {
+      "ros": 6
+    },
+    "dependency_ecosystems": {
+      "apt": 33,
+      "ros": 28,
+      "unknown": 3
+    }
+  },
+  "stage3_sbom": {
+    "components": 6,
+    "with_purl": 6,
+    "with_version": 6,
+    "dependencies": 7
+  },
+  "nis": {
+    "ok": 18,
+    "part": 1,
+    "miss": 0,
+    "na": 1,
+    "score_pct": 98.2
+  },
+  "stage4_findings": {
+    "total": 3,
+    "by_id": {
+      "unverified_known_package": 2,
+      "suspicious_launch_behavior": 1
+    },
+    "by_severity": {
+      "medium": 3
+    },
+    "detail": [
+      {
+        "package": "linorobot2",
+        "finding": "unverified_known_package",
+        "severity": "medium",
+        "confidence": 0.75
+      },
+      {
+        "package": "linorobot2_base",
+        "finding": "unverified_known_package",
+        "severity": "medium",
+        "confidence": 0.75
+      },
+      {
+        "package": "linorobot2_gazebo",
+        "finding": "suspicious_launch_behavior",
+        "severity": "medium",
+        "confidence": 0.725
+      }
+    ]
+  },
+  "stage5_impact": {
+    "coverage": {
+      "total_findings": 3,
+      "findings_mapped_to_file": 1,
+      "findings_mapped_to_package_only": 2,
+      "packages_in_graph": 6,
+      "runtime_nodes_observed": 0,
+      "explicit_interface_edges": 0,
+      "inferred_interface_edges": 8,
+      "source_call_interface_edges": 0,
+      "type_inferred_interface_edges": 0,
+      "unresolved_type_only_interfaces": 0,
+      "unresolved_param_default_topics": 0
+    },
+    "graph_summary": {
+      "node_count": 62,
+      "edge_count": 94
+    },
+    "package_classification": {
+      "analyzed_packages": 3,
+      "reachable_packages": 1,
+      "unreachable_packages": 2,
+      "unknown_packages": 0
+    }
+  }
+}
