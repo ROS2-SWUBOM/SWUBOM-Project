@@ -34,12 +34,15 @@ class TestScanPythonFiles:
 
     def test_obfuscation_base64(self, extractor, tmp_path):
         py = tmp_path / "loader.py"
-        py.write_text("import base64\nbase64.b64decode('abc')\n")
+        py.write_text("import base64\nexec(base64.b64decode('abc'))\n")
         pkg = _pkg(python_files=[str(py)])
 
         evidence = extractor.extract(pkg)
-        details = [e.detail for e in evidence if e.kind == "keyword_match"]
-        assert any("obfuscation" in d for d in details)
+        # AST는 decode→exec 데이터 흐름을 kind="decode_exec"로 기록한다
+        # (b64decode 단독은 정상 코드에도 흔해 의도적으로 미탐지)
+        kinds = [e.kind for e in evidence]
+        details = [e.detail for e in evidence]
+        assert "decode_exec" in kinds or any("obfuscation" in d for d in details)
 
     def test_subprocess_keyword(self, extractor, tmp_path):
         py = tmp_path / "runner.py"
@@ -66,7 +69,7 @@ class TestScanPythonFiles:
 
     def test_source_includes_line_number(self, extractor, tmp_path):
         py = tmp_path / "node.py"
-        py.write_text("x = 1\nimport socket\n")
+        py.write_text("import socket\nsocket.socket()\n")
         pkg = _pkg(python_files=[str(py)])
 
         evidence = extractor.extract(pkg)
@@ -76,7 +79,7 @@ class TestScanPythonFiles:
     def test_relative_python_file_resolves_from_install_path(self, extractor, tmp_path):
         py = tmp_path / "lib" / "test_package" / "node.py"
         py.parent.mkdir(parents=True)
-        py.write_text("import socket\n")
+        py.write_text("import socket\nsocket.socket()\n")
         pkg = _pkg(python_files=["lib/test_package/node.py"])
         pkg["install_metadata"] = {"install_path": str(tmp_path)}
 
