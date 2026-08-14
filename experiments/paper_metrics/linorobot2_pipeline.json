@@ -1,0 +1,47 @@
+{
+  "measured_at": "2026-08-14T16:21:14",
+  "workspace": "linorobot2 (humble)",
+  "pipeline": "Stage 1~5 완주",
+  "packages": 6,
+  "files_collected": 4,
+  "baselines_recorded": 4,
+  "findings": {
+    "total": 3,
+    "detail": [
+      "linorobot2: unverified_known_package",
+      "linorobot2_base: unverified_known_package",
+      "linorobot2_gazebo: suspicious_launch_behavior"
+    ]
+  },
+  "nis_score": {
+    "ok": 18,
+    "part": 1,
+    "miss": 0,
+    "na": 1,
+    "score_pct": 98.2
+  },
+  "stage5_coverage": {
+    "total_findings": 3,
+    "findings_mapped_to_file": 1,
+    "findings_mapped_to_package_only": 2,
+    "packages_in_graph": 6,
+    "runtime_nodes_observed": 0,
+    "explicit_interface_edges": 0,
+    "inferred_interface_edges": 8,
+    "source_call_interface_edges": 0,
+    "type_inferred_interface_edges": 0,
+    "unresolved_type_only_interfaces": 0,
+    "unresolved_param_default_topics": 0
+  },
+  "stage5_classification": {
+    "analyzed_packages": 3,
+    "reachable_packages": 1,
+    "unreachable_packages": 2,
+    "unknown_packages": 0
+  },
+  "notes": [
+    "suspicious_launch_behavior(linorobot2_gazebo)는 Gazebo 시뮬레이터 기동용 ExecuteProcess로 오탐 가능성 높음",
+    "unverified_known_package 2건은 메타패키지(linorobot2)와 launch 전용(linorobot2_base)으로 실행 아티팩트 부재",
+    "rosdep 미해석 키 2건(micro_ros_agent, python3-opencv-contrib-python)으로 rosdep install 실패, 수동 pip 설치 필요"
+  ]
+}

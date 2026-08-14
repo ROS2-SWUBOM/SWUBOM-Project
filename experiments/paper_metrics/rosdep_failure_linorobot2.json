@@ -1,0 +1,47 @@
+{
+  "measured_at": "2026-08-14T15:22:18",
+  "workspace": "linorobot2 (humble)",
+  "command": "rosdep check --from-paths src --ignore-src -r",
+  "unresolvable_keys": [
+    {
+      "key": "micro_ros_agent",
+      "required_by": "linorobot2_bringup",
+      "error": "Cannot locate rosdep definition",
+      "our_classification": "ros",
+      "our_confidence": 1.0,
+      "note": "micro-ROS 별도 저장소 배포, rosdistro Humble 미등록"
+    },
+    {
+      "key": "python3-opencv-contrib-python",
+      "required_by": "linorobot2_gazebo",
+      "error": "Cannot locate rosdep definition",
+      "our_classification": "pip",
+      "our_normalized": "opencv-contrib-python",
+      "our_confidence": 0.8,
+      "note": "실제 rosdep 키는 python-opencv-contrib-pip"
+    },
+    {
+      "key": "python3-pycollada",
+      "required_by": "linorobot2_gazebo",
+      "error": "이번 실행에서는 미검출 (시스템에 이미 설치된 것으로 추정)",
+      "our_classification": "pip",
+      "our_normalized": "pycollada",
+      "our_confidence": 0.9,
+      "note": "실제 rosdep 키는 python3-collada / python3-collada-pip"
+    }
+  ],
+  "unsatisfied_but_resolvable": [
+    "ros-humble-joint-state-publisher",
+    "ros-humble-xacro",
+    "ros-humble-nav2-bringup",
+    "ros-humble-imu-tools",
+    "ros-humble-robot-localization",
+    "ros-humble-joy-linux",
+    "ros-humble-laser-filters",
+    "ros-humble-image-proc",
+    "ros-humble-depth-image-proc",
+    "python3-networkx",
+    "trimesh(pip)"
+  ],
+  "significance": "본 도구가 unknown으로 분류한 의존성 키가 실제 rosdep install을 실패시킴을 확인. 분류 결과는 추상적 지표가 아니라 빌드 가능성에 직접 영향을 준다. 생태계 분류(pip/ros)와 정규화된 이름을 제시하면 수동 해결 경로를 안내할 수 있다."
+}

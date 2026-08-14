@@ -1,0 +1,33 @@
+{
+  "recorded_at": "2026-08-14T16:22:57",
+  "finding_id": "suspicious_launch_behavior",
+  "pattern": "ExecuteProcess\\s*\\(",
+  "verdict": "false_positive (시뮬레이션 패키지 공통)",
+  "occurrences": [
+    {
+      "workspace": "linorobot2",
+      "package": "linorobot2_gazebo",
+      "file": "launch/gazebo.launch.py:89",
+      "cmd": "gazebo --verbose -s libgazebo_ros_factory.so -s libgazebo_ros_init.so"
+    },
+    {
+      "workspace": "smart_diffbot",
+      "package": "ign_ros2_control_demos",
+      "file": "launch/*.launch.py (6개 파일 13곳)",
+      "cmd": "Ignition Gazebo 예제 기동",
+      "measured": "2026-08-03 은아"
+    }
+  ],
+  "root_cause": "ExecuteProcess는 ROS 2 launch의 표준 액션으로 시뮬레이터·외부 도구 기동에 정상적으로 사용된다. 현재 규칙은 호출 자체만 탐지하고 cmd 인자를 보지 않는다.",
+  "current_allowlist": [
+    "nav2_bringup",
+    "launch_ros"
+  ],
+  "improvement_options": [
+    "① allowlist에 Gazebo 계열 추가 — 간단하나 패키지마다 누적, allowlist 비대화 시 진짜 악성 누락 위험",
+    "② cmd 인자 분석 — gazebo/rviz2 등 알려진 실행파일은 저위험, curl/wget/sh -c는 고위험으로 차등 (권장)",
+    "③ 현 상태 유지하고 한계로 서술"
+  ],
+  "decision": "③ (오늘 기준). ②는 향후 과제.",
+  "impact_on_metrics": "시뮬레이션 패키지를 포함한 워크스페이스에서 FPR 상승 요인"
+}
