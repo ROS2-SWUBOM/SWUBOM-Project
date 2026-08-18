@@ -1,0 +1,913 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-08-18T12:17:11.453150+00:00",
+  "analysis_mode": "static",
+  "input_provenance": {
+    "stage2_sha256": "ca329bf36483c446cdc6fd90d9148173e17ff84f82d68d7b11d5fbf9842790ee",
+    "stage4_sha256": "6b475da40cfb3a6f192400b926672a7ad0b0523d2e51b0c2941b3b8a77b83bc0",
+    "critical_config_sha256": "da73a5af7e78ec8d5eb312a97aa66d81004bc6e0c2f3d2c49e052a5e426df039",
+    "runtime_graph_sha256": null,
+    "runtime_capture": null
+  },
+  "coverage": {
+    "total_findings": 14,
+    "findings_mapped_to_file": 11,
+    "findings_mapped_to_package_only": 3,
+    "packages_in_graph": 48,
+    "runtime_nodes_observed": 0,
+    "explicit_interface_edges": 0,
+    "inferred_interface_edges": 21,
+    "source_call_interface_edges": 0,
+    "type_inferred_interface_edges": 0,
+    "unresolved_type_only_interfaces": 0,
+    "unresolved_param_default_topics": 0
+  },
+  "graph_summary": {
+    "node_count": 306,
+    "edge_count": 1129
+  },
+  "analysis_limitations": [
+    "static analysis cannot observe runtime-generated interfaces"
+  ],
+  "package_classification": {
+    "analyzed_packages": 10,
+    "reachable_packages": 3,
+    "unreachable_packages": 7,
+    "unknown_packages": 0
+  },
+  "packages": {
+    "nav2_core": [
+      {
+        "report_id": "nav2_core:unverified_known_package",
+        "finding_id": "unverified_known_package",
+        "package_name": "nav2_core",
+        "severity": "medium",
+        "finding_confidence": 0.75,
+        "impact_status": "critical_interface_reachable",
+        "impact_score": 0.0077,
+        "risk_band": "low",
+        "factor": {
+          "severity_weight": 0.5,
+          "finding_confidence": 0.75,
+          "criticality_weight": 1.0,
+          "path_confidence": 0.123,
+          "distance": 6,
+          "distance_decay": 0.1667,
+          "impact_score": 0.0077
+        },
+        "best_path": {
+          "target_interface": "/cmd_vel",
+          "interface_kind": "topic",
+          "nodes": [
+            "finding:nav2_core:unverified_known_package",
+            "pkg:nav2_core",
+            "dep:nav2_common",
+            "pkg:nav2_waypoint_follower",
+            "dep:tf2_ros",
+            "pkg:nav2_mppi_controller",
+            "topic:/cmd_vel"
+          ],
+          "edges": [
+            {
+              "src": "finding:nav2_core:unverified_known_package",
+              "dst": "pkg:nav2_core",
+              "kind": "finding_affects_package",
+              "confidence": 0.75,
+              "evidence_source": "stage4_finding",
+              "inference_method": "explicit"
+            },
+            {
+              "src": "pkg:nav2_core",
+              "dst": "dep:nav2_common",
+              "kind": "package_depends_on",
+              "confidence": 0.9,
+              "evidence_source": "stage2_dependencies",
+              "inference_method": "explicit"
+            },
+            {
+              "src": "dep:nav2_common",
+              "dst": "pkg:nav2_waypoint_follower",
+              "kind": "dependency_used_by",
+              "confidence": 0.9,
+              "evidence_source": "stage2_dependencies",
+              "inference_method": "explicit"
+            },
+            {
+              "src": "pkg:nav2_waypoint_follower",
+              "dst": "dep:tf2_ros",
+              "kind": "package_depends_on",
+              "confidence": 0.9,
+              "evidence_source": "stage2_dependencies",
+              "inference_method": "explicit"
+            },
+            {
+              "src": "dep:tf2_ros",
+              "dst": "pkg:nav2_mppi_controller",
+              "kind": "dependency_used_by",
+              "confidence": 0.9,
+              "evidence_source": "stage2_dependencies",
+              "inference_method": "explicit"
+            },
+            {
+              "src": "pkg:nav2_mppi_controller",
+              "dst": "topic:/cmd_vel",
+              "kind": "node_publishes_topic",
+              "confidence": 0.25,
+              "evidence_source": "keyword",
+              "inference_method": "keyword"
+            }
+          ],
+          "path_confidence": 0.123,
+          "distance": 6,
+          "inferred_only": true
+        },
+        "alternative_paths": [
+          {
+            "target_interface": "/cmd_vel",
+            "interface_kind": "topic",
+            "nodes": [
+              "finding:nav2_core:unverified_known_package",
+              "pkg:nav2_core",
+              "dep:nav2_common",
+              "pkg:nav2_waypoint_follower",
+              "dep:tf2_ros",
+              "pkg:nav2_behavior_tree",
+              "topic:/cmd_vel"
+            ],
+            "edges": [
+              {
+                "src": "finding:nav2_core:unverified_known_package",
+                "dst": "pkg:nav2_core",
+                "kind": "finding_affects_package",
+                "confidence": 0.75,
+                "evidence_source": "stage4_finding",
+                "inference_method": "explicit"
+              },
+              {
+                "src": "pkg:nav2_core",
+                "dst": "dep:nav2_common",
+                "kind": "package_depends_on",
+                "confidence": 0.9,
+                "evidence_source": "stage2_dependencies",
+                "inference_method": "explicit"
+              },
+              {
+                "src": "dep:nav2_common",
+                "dst": "pkg:nav2_waypoint_follower",
+                "kind": "dependency_used_by",
+                "confidence": 0.9,
+                "evidence_source": "stage2_dependencies",
+                "inference_method": "explicit"
+              },
+              {
+                "src": "pkg:nav2_waypoint_follower",
+                "dst": "dep:tf2_ros",
+                "kind": "package_depends_on",
+                "confidence": 0.9,
+                "evidence_source": "stage2_dependencies",
+                "inference_method": "explicit"
+              },
+              {
+                "src": "dep:tf2_ros",
+                "dst": "pkg:nav2_behavior_tree",
+                "kind": "dependency_used_by",
+                "confidence": 0.9,
+                "evidence_source": "stage2_dependencies",
+                "inference_method": "explicit"
+              },
+              {
+                "src": "pkg:nav2_behavior_tree",
+                "dst": "topic:/cmd_vel",
+                "kind": "node_publishes_topic",
+                "confidence": 0.25,
+                "evidence_source": "keyword",
+                "inference_method": "keyword"
+              }
+            ],
+            "path_confidence": 0.123,
+            "distance": 6,
+            "inferred_only": true
+          },
+          {
+            "target_interface": "/drive",
+            "interface_kind": "topic",
+            "nodes": [
+              "finding:nav2_core:unverified_known_package",
+              "pkg:nav2_core",
+              "dep:nav2_common",
+              "pkg:nav2_waypoint_follower",
+              "dep:tf2_ros",
+              "pkg:nav2_behavior_tree",
+              "topic:/drive"
+            ],
+            "edges": [
+              {
+                "src": "finding:nav2_core:unverified_known_package",
+                "dst": "pkg:nav2_core",
+                "kind": "finding_affects_package",
+                "confidence": 0.75,
+                "evidence_source": "stage4_finding",
+                "inference_method": "explicit"
+              },
+              {
+                "src": "pkg:nav2_core",
+                "dst": "dep:nav2_common",
+                "kind": "package_depends_on",
+                "confidence": 0.9,
+                "evidence_source": "stage2_dependencies",
+                "inference_method": "explicit"
+              },
+              {
+                "src": "dep:nav2_common",
+                "dst": "pkg:nav2_waypoint_follower",
+                "kind": "dependency_used_by",
+                "confidence": 0.9,
+                "evidence_source": "stage2_dependencies",
+                "inference_method": "explicit"
+              },
+              {
+                "src": "pkg:nav2_waypoint_follower",
+                "dst": "dep:tf2_ros",
+                "kind": "package_depends_on",
+                "confidence": 0.9,
+                "evidence_source": "stage2_dependencies",
+                "inference_method": "explicit"
+              },
+              {
+                "src": "dep:tf2_ros",
+                "dst": "pkg:nav2_behavior_tree",
+                "kind": "dependency_used_by",
+                "confidence": 0.9,
+                "evidence_source": "stage2_dependencies",
+                "inference_method": "explicit"
+              },
+              {
+                "src": "pkg:nav2_behavior_tree",
+                "dst": "topic:/drive",
+                "kind": "node_publishes_topic",
+                "confidence": 0.25,
+                "evidence_source": "keyword",
+                "inference_method": "keyword"
+              }
+            ],
+            "path_confidence": 0.123,
+            "distance": 6,
+            "inferred_only": true
+          }
+        ],
+        "analysis_limitations": []
+      }
+    ],
+    "nav2_dwb_controller": [
+      {
+        "report_id": "nav2_dwb_controller:unverified_known_package",
+        "finding_id": "unverified_known_package",
+        "package_name": "nav2_dwb_controller",
+        "severity": "medium",
+        "finding_confidence": 0.75,
+        "impact_status": "critical_interface_reachable",
+        "impact_score": 0.0352,
+        "risk_band": "low",
+        "factor": {
+          "severity_weight": 0.5,
+          "finding_confidence": 0.75,
+          "criticality_weight": 1.0,
+          "path_confidence": 0.1875,
+          "distance": 2,
+          "distance_decay": 0.5,
+          "impact_score": 0.0352
+        },
+        "best_path": {
+          "target_interface": "/cmd_vel",
+          "interface_kind": "topic",
+          "nodes": [
+            "finding:nav2_dwb_controller:unverified_known_package",
+            "pkg:nav2_dwb_controller",
+            "topic:/cmd_vel"
+          ],
+          "edges": [
+            {
+              "src": "finding:nav2_dwb_controller:unverified_known_package",
+              "dst": "pkg:nav2_dwb_controller",
+              "kind": "finding_affects_package",
+              "confidence": 0.75,
+              "evidence_source": "stage4_finding",
+              "inference_method": "explicit"
+            },
+            {
+              "src": "pkg:nav2_dwb_controller",
+              "dst": "topic:/cmd_vel",
+              "kind": "node_publishes_topic",
+              "confidence": 0.25,
+              "evidence_source": "keyword",
+              "inference_method": "keyword"
+            }
+          ],
+          "path_confidence": 0.1875,
+          "distance": 2,
+          "inferred_only": true
+        },
+        "alternative_paths": [
+          {
+            "target_interface": "/cmd_vel",
+            "interface_kind": "topic",
+            "nodes": [
+              "finding:nav2_dwb_controller:unverified_known_package",
+              "pkg:nav2_dwb_controller",
+              "dep:nav_2d_utils",
+              "pkg:nav2_smoother",
+              "dep:nav2_common",
+              "pkg:nav2_rotation_shim_controller",
+              "topic:/cmd_vel"
+            ],
+            "edges": [
+              {
+                "src": "finding:nav2_dwb_controller:unverified_known_package",
+                "dst": "pkg:nav2_dwb_controller",
+                "kind": "finding_affects_package",
+                "confidence": 0.75,
+                "evidence_source": "stage4_finding",
+                "inference_method": "explicit"
+              },
+              {
+                "src": "pkg:nav2_dwb_controller",
+                "dst": "dep:nav_2d_utils",
+                "kind": "package_depends_on",
+                "confidence": 0.9,
+                "evidence_source": "stage2_dependencies",
+                "inference_method": "explicit"
+              },
+              {
+                "src": "dep:nav_2d_utils",
+                "dst": "pkg:nav2_smoother",
+                "kind": "dependency_used_by",
+                "confidence": 0.9,
+                "evidence_source": "stage2_dependencies",
+                "inference_method": "explicit"
+              },
+              {
+                "src": "pkg:nav2_smoother",
+                "dst": "dep:nav2_common",
+                "kind": "package_depends_on",
+                "confidence": 0.9,
+                "evidence_source": "stage2_dependencies",
+                "inference_method": "explicit"
+              },
+              {
+                "src": "dep:nav2_common",
+                "dst": "pkg:nav2_rotation_shim_controller",
+                "kind": "dependency_used_by",
+                "confidence": 0.9,
+                "evidence_source": "stage2_dependencies",
+                "inference_method": "explicit"
+              },
+              {
+                "src": "pkg:nav2_rotation_shim_controller",
+                "dst": "topic:/cmd_vel",
+                "kind": "node_publishes_topic",
+                "confidence": 0.25,
+                "evidence_source": "keyword",
+                "inference_method": "keyword"
+              }
+            ],
+            "path_confidence": 0.123,
+            "distance": 6,
+            "inferred_only": true
+          },
+          {
+            "target_interface": "/cmd_vel",
+            "interface_kind": "topic",
+            "nodes": [
+              "finding:nav2_dwb_controller:unverified_known_package",
+              "pkg:nav2_dwb_controller",
+              "dep:nav_2d_utils",
+              "pkg:nav2_smoother",
+              "dep:nav2_common",
+              "pkg:nav2_regulated_pure_pursuit_controller",
+              "topic:/cmd_vel"
+            ],
+            "edges": [
+              {
+                "src": "finding:nav2_dwb_controller:unverified_known_package",
+                "dst": "pkg:nav2_dwb_controller",
+                "kind": "finding_affects_package",
+                "confidence": 0.75,
+                "evidence_source": "stage4_finding",
+                "inference_method": "explicit"
+              },
+              {
+                "src": "pkg:nav2_dwb_controller",
+                "dst": "dep:nav_2d_utils",
+                "kind": "package_depends_on",
+                "confidence": 0.9,
+                "evidence_source": "stage2_dependencies",
+                "inference_method": "explicit"
+              },
+              {
+                "src": "dep:nav_2d_utils",
+                "dst": "pkg:nav2_smoother",
+                "kind": "dependency_used_by",
+                "confidence": 0.9,
+                "evidence_source": "stage2_dependencies",
+                "inference_method": "explicit"
+              },
+              {
+                "src": "pkg:nav2_smoother",
+                "dst": "dep:nav2_common",
+                "kind": "package_depends_on",
+                "confidence": 0.9,
+                "evidence_source": "stage2_dependencies",
+                "inference_method": "explicit"
+              },
+              {
+                "src": "dep:nav2_common",
+                "dst": "pkg:nav2_regulated_pure_pursuit_controller",
+                "kind": "dependency_used_by",
+                "confidence": 0.9,
+                "evidence_source": "stage2_dependencies",
+                "inference_method": "explicit"
+              },
+              {
+                "src": "pkg:nav2_regulated_pure_pursuit_controller",
+                "dst": "topic:/cmd_vel",
+                "kind": "node_publishes_topic",
+                "confidence": 0.25,
+                "evidence_source": "keyword",
+                "inference_method": "keyword"
+              }
+            ],
+            "path_confidence": 0.123,
+            "distance": 6,
+            "inferred_only": true
+          }
+        ],
+        "analysis_limitations": []
+      }
+    ],
+    "navigation2": [
+      {
+        "report_id": "navigation2:unverified_known_package",
+        "finding_id": "unverified_known_package",
+        "package_name": "navigation2",
+        "severity": "medium",
+        "finding_confidence": 0.75,
+        "impact_status": "critical_interface_reachable",
+        "impact_score": 0.0352,
+        "risk_band": "low",
+        "factor": {
+          "severity_weight": 0.5,
+          "finding_confidence": 0.75,
+          "criticality_weight": 1.0,
+          "path_confidence": 0.1875,
+          "distance": 2,
+          "distance_decay": 0.5,
+          "impact_score": 0.0352
+        },
+        "best_path": {
+          "target_interface": "/cmd_vel",
+          "interface_kind": "topic",
+          "nodes": [
+            "finding:navigation2:unverified_known_package",
+            "pkg:navigation2",
+            "topic:/cmd_vel"
+          ],
+          "edges": [
+            {
+              "src": "finding:navigation2:unverified_known_package",
+              "dst": "pkg:navigation2",
+              "kind": "finding_affects_package",
+              "confidence": 0.75,
+              "evidence_source": "stage4_finding",
+              "inference_method": "explicit"
+            },
+            {
+              "src": "pkg:navigation2",
+              "dst": "topic:/cmd_vel",
+              "kind": "node_publishes_topic",
+              "confidence": 0.25,
+              "evidence_source": "keyword",
+              "inference_method": "keyword"
+            }
+          ],
+          "path_confidence": 0.1875,
+          "distance": 2,
+          "inferred_only": true
+        },
+        "alternative_paths": [
+          {
+            "target_interface": "/cmd_vel",
+            "interface_kind": "topic",
+            "nodes": [
+              "finding:navigation2:unverified_known_package",
+              "pkg:navigation2",
+              "dep:nav2_voxel_grid",
+              "pkg:nav2_costmap_2d",
+              "dep:nav2_common",
+              "pkg:nav2_rotation_shim_controller",
+              "topic:/cmd_vel"
+            ],
+            "edges": [
+              {
+                "src": "finding:navigation2:unverified_known_package",
+                "dst": "pkg:navigation2",
+                "kind": "finding_affects_package",
+                "confidence": 0.75,
+                "evidence_source": "stage4_finding",
+                "inference_method": "explicit"
+              },
+              {
+                "src": "pkg:navigation2",
+                "dst": "dep:nav2_voxel_grid",
+                "kind": "package_depends_on",
+                "confidence": 0.9,
+                "evidence_source": "stage2_dependencies",
+                "inference_method": "explicit"
+              },
+              {
+                "src": "dep:nav2_voxel_grid",
+                "dst": "pkg:nav2_costmap_2d",
+                "kind": "dependency_used_by",
+                "confidence": 0.9,
+                "evidence_source": "stage2_dependencies",
+                "inference_method": "explicit"
+              },
+              {
+                "src": "pkg:nav2_costmap_2d",
+                "dst": "dep:nav2_common",
+                "kind": "package_depends_on",
+                "confidence": 0.9,
+                "evidence_source": "stage2_dependencies",
+                "inference_method": "explicit"
+              },
+              {
+                "src": "dep:nav2_common",
+                "dst": "pkg:nav2_rotation_shim_controller",
+                "kind": "dependency_used_by",
+                "confidence": 0.9,
+                "evidence_source": "stage2_dependencies",
+                "inference_method": "explicit"
+              },
+              {
+                "src": "pkg:nav2_rotation_shim_controller",
+                "dst": "topic:/cmd_vel",
+                "kind": "node_publishes_topic",
+                "confidence": 0.25,
+                "evidence_source": "keyword",
+                "inference_method": "keyword"
+              }
+            ],
+            "path_confidence": 0.123,
+            "distance": 6,
+            "inferred_only": true
+          },
+          {
+            "target_interface": "/cmd_vel",
+            "interface_kind": "topic",
+            "nodes": [
+              "finding:navigation2:unverified_known_package",
+              "pkg:navigation2",
+              "dep:nav2_voxel_grid",
+              "pkg:nav2_costmap_2d",
+              "dep:nav2_common",
+              "pkg:nav2_regulated_pure_pursuit_controller",
+              "topic:/cmd_vel"
+            ],
+            "edges": [
+              {
+                "src": "finding:navigation2:unverified_known_package",
+                "dst": "pkg:navigation2",
+                "kind": "finding_affects_package",
+                "confidence": 0.75,
+                "evidence_source": "stage4_finding",
+                "inference_method": "explicit"
+              },
+              {
+                "src": "pkg:navigation2",
+                "dst": "dep:nav2_voxel_grid",
+                "kind": "package_depends_on",
+                "confidence": 0.9,
+                "evidence_source": "stage2_dependencies",
+                "inference_method": "explicit"
+              },
+              {
+                "src": "dep:nav2_voxel_grid",
+                "dst": "pkg:nav2_costmap_2d",
+                "kind": "dependency_used_by",
+                "confidence": 0.9,
+                "evidence_source": "stage2_dependencies",
+                "inference_method": "explicit"
+              },
+              {
+                "src": "pkg:nav2_costmap_2d",
+                "dst": "dep:nav2_common",
+                "kind": "package_depends_on",
+                "confidence": 0.9,
+                "evidence_source": "stage2_dependencies",
+                "inference_method": "explicit"
+              },
+              {
+                "src": "dep:nav2_common",
+                "dst": "pkg:nav2_regulated_pure_pursuit_controller",
+                "kind": "dependency_used_by",
+                "confidence": 0.9,
+                "evidence_source": "stage2_dependencies",
+                "inference_method": "explicit"
+              },
+              {
+                "src": "pkg:nav2_regulated_pure_pursuit_controller",
+                "dst": "topic:/cmd_vel",
+                "kind": "node_publishes_topic",
+                "confidence": 0.25,
+                "evidence_source": "keyword",
+                "inference_method": "keyword"
+              }
+            ],
+            "path_confidence": 0.123,
+            "distance": 6,
+            "inferred_only": true
+          }
+        ],
+        "analysis_limitations": []
+      }
+    ],
+    "bkc_djanga": [
+      {
+        "report_id": "bkc_djanga:suspicious_network_behavior@776a86",
+        "finding_id": "suspicious_network_behavior",
+        "package_name": "bkc_djanga",
+        "severity": "medium",
+        "finding_confidence": 0.75,
+        "impact_status": "verified_not_reachable",
+        "impact_score": 0.0,
+        "risk_band": "none",
+        "factor": {
+          "severity_weight": 0.5,
+          "finding_confidence": 0.75,
+          "criticality_weight": 0.0,
+          "path_confidence": 0.0,
+          "distance": 0,
+          "distance_decay": 1.0,
+          "impact_score": 0.0
+        },
+        "best_path": null,
+        "alternative_paths": [],
+        "analysis_limitations": [
+          "graph contains critical interface evidence but no path from finding"
+        ]
+      },
+      {
+        "report_id": "bkc_djanga:suspicious_filesystem_behavior@52d574",
+        "finding_id": "suspicious_filesystem_behavior",
+        "package_name": "bkc_djanga",
+        "severity": "medium",
+        "finding_confidence": 0.725,
+        "impact_status": "verified_not_reachable",
+        "impact_score": 0.0,
+        "risk_band": "none",
+        "factor": {
+          "severity_weight": 0.5,
+          "finding_confidence": 0.725,
+          "criticality_weight": 0.0,
+          "path_confidence": 0.0,
+          "distance": 0,
+          "distance_decay": 1.0,
+          "impact_score": 0.0
+        },
+        "best_path": null,
+        "alternative_paths": [],
+        "analysis_limitations": [
+          "graph contains critical interface evidence but no path from finding"
+        ]
+      }
+    ],
+    "bkc_aiohttp_proxies": [
+      {
+        "report_id": "bkc_aiohttp_proxies:oversized_python_source@6f2208",
+        "finding_id": "oversized_python_source",
+        "package_name": "bkc_aiohttp_proxies",
+        "severity": "medium",
+        "finding_confidence": 0.6,
+        "impact_status": "verified_not_reachable",
+        "impact_score": 0.0,
+        "risk_band": "none",
+        "factor": {
+          "severity_weight": 0.5,
+          "finding_confidence": 0.6,
+          "criticality_weight": 0.0,
+          "path_confidence": 0.0,
+          "distance": 0,
+          "distance_decay": 1.0,
+          "impact_score": 0.0
+        },
+        "best_path": null,
+        "alternative_paths": [],
+        "analysis_limitations": [
+          "graph contains critical interface evidence but no path from finding"
+        ]
+      }
+    ],
+    "bkc_colorslib": [
+      {
+        "report_id": "bkc_colorslib:suspicious_network_behavior@13c7e6",
+        "finding_id": "suspicious_network_behavior",
+        "package_name": "bkc_colorslib",
+        "severity": "medium",
+        "finding_confidence": 0.725,
+        "impact_status": "verified_not_reachable",
+        "impact_score": 0.0,
+        "risk_band": "none",
+        "factor": {
+          "severity_weight": 0.5,
+          "finding_confidence": 0.725,
+          "criticality_weight": 0.0,
+          "path_confidence": 0.0,
+          "distance": 0,
+          "distance_decay": 1.0,
+          "impact_score": 0.0
+        },
+        "best_path": null,
+        "alternative_paths": [],
+        "analysis_limitations": [
+          "graph contains critical interface evidence but no path from finding"
+        ]
+      },
+      {
+        "report_id": "bkc_colorslib:suspicious_subprocess_behavior@13c7e6",
+        "finding_id": "suspicious_subprocess_behavior",
+        "package_name": "bkc_colorslib",
+        "severity": "medium",
+        "finding_confidence": 0.7417,
+        "impact_status": "verified_not_reachable",
+        "impact_score": 0.0,
+        "risk_band": "none",
+        "factor": {
+          "severity_weight": 0.5,
+          "finding_confidence": 0.7417,
+          "criticality_weight": 0.0,
+          "path_confidence": 0.0,
+          "distance": 0,
+          "distance_decay": 1.0,
+          "impact_score": 0.0
+        },
+        "best_path": null,
+        "alternative_paths": [],
+        "analysis_limitations": [
+          "graph contains critical interface evidence but no path from finding"
+        ]
+      }
+    ],
+    "bkc_importantpackage": [
+      {
+        "report_id": "bkc_importantpackage:suspicious_subprocess_behavior@e4fd62",
+        "finding_id": "suspicious_subprocess_behavior",
+        "package_name": "bkc_importantpackage",
+        "severity": "medium",
+        "finding_confidence": 0.75,
+        "impact_status": "verified_not_reachable",
+        "impact_score": 0.0,
+        "risk_band": "none",
+        "factor": {
+          "severity_weight": 0.5,
+          "finding_confidence": 0.75,
+          "criticality_weight": 0.0,
+          "path_confidence": 0.0,
+          "distance": 0,
+          "distance_decay": 1.0,
+          "impact_score": 0.0
+        },
+        "best_path": null,
+        "alternative_paths": [],
+        "analysis_limitations": [
+          "graph contains critical interface evidence but no path from finding"
+        ]
+      }
+    ],
+    "bkc_fakessh": [
+      {
+        "report_id": "bkc_fakessh:suspicious_network_behavior@81f678",
+        "finding_id": "suspicious_network_behavior",
+        "package_name": "bkc_fakessh",
+        "severity": "medium",
+        "finding_confidence": 0.7438,
+        "impact_status": "verified_not_reachable",
+        "impact_score": 0.0,
+        "risk_band": "none",
+        "factor": {
+          "severity_weight": 0.5,
+          "finding_confidence": 0.7438,
+          "criticality_weight": 0.0,
+          "path_confidence": 0.0,
+          "distance": 0,
+          "distance_decay": 1.0,
+          "impact_score": 0.0
+        },
+        "best_path": null,
+        "alternative_paths": [],
+        "analysis_limitations": [
+          "graph contains critical interface evidence but no path from finding"
+        ]
+      },
+      {
+        "report_id": "bkc_fakessh:suspicious_subprocess_behavior@d407f0",
+        "finding_id": "suspicious_subprocess_behavior",
+        "package_name": "bkc_fakessh",
+        "severity": "medium",
+        "finding_confidence": 0.7375,
+        "impact_status": "verified_not_reachable",
+        "impact_score": 0.0,
+        "risk_band": "none",
+        "factor": {
+          "severity_weight": 0.5,
+          "finding_confidence": 0.7375,
+          "criticality_weight": 0.0,
+          "path_confidence": 0.0,
+          "distance": 0,
+          "distance_decay": 1.0,
+          "impact_score": 0.0
+        },
+        "best_path": null,
+        "alternative_paths": [],
+        "analysis_limitations": [
+          "graph contains critical interface evidence but no path from finding"
+        ]
+      }
+    ],
+    "bkc_bs4tools": [
+      {
+        "report_id": "bkc_bs4tools:suspicious_subprocess_behavior@832bc0",
+        "finding_id": "suspicious_subprocess_behavior",
+        "package_name": "bkc_bs4tools",
+        "severity": "medium",
+        "finding_confidence": 0.8,
+        "impact_status": "verified_not_reachable",
+        "impact_score": 0.0,
+        "risk_band": "none",
+        "factor": {
+          "severity_weight": 0.5,
+          "finding_confidence": 0.8,
+          "criticality_weight": 0.0,
+          "path_confidence": 0.0,
+          "distance": 0,
+          "distance_decay": 1.0,
+          "impact_score": 0.0
+        },
+        "best_path": null,
+        "alternative_paths": [],
+        "analysis_limitations": [
+          "graph contains critical interface evidence but no path from finding"
+        ]
+      }
+    ],
+    "bkc_aiotoolbox": [
+      {
+        "report_id": "bkc_aiotoolbox:suspicious_network_behavior@20daf7",
+        "finding_id": "suspicious_network_behavior",
+        "package_name": "bkc_aiotoolbox",
+        "severity": "medium",
+        "finding_confidence": 0.75,
+        "impact_status": "verified_not_reachable",
+        "impact_score": 0.0,
+        "risk_band": "none",
+        "factor": {
+          "severity_weight": 0.5,
+          "finding_confidence": 0.75,
+          "criticality_weight": 0.0,
+          "path_confidence": 0.0,
+          "distance": 0,
+          "distance_decay": 1.0,
+          "impact_score": 0.0
+        },
+        "best_path": null,
+        "alternative_paths": [],
+        "analysis_limitations": [
+          "graph contains critical interface evidence but no path from finding"
+        ]
+      },
+      {
+        "report_id": "bkc_aiotoolbox:suspicious_subprocess_behavior@20daf7",
+        "finding_id": "suspicious_subprocess_behavior",
+        "package_name": "bkc_aiotoolbox",
+        "severity": "medium",
+        "finding_confidence": 0.75,
+        "impact_status": "verified_not_reachable",
+        "impact_score": 0.0,
+        "risk_band": "none",
+        "factor": {
+          "severity_weight": 0.5,
+          "finding_confidence": 0.75,
+          "criticality_weight": 0.0,
+          "path_confidence": 0.0,
+          "distance": 0,
+          "distance_decay": 1.0,
+          "impact_score": 0.0
+        },
+        "best_path": null,
+        "alternative_paths": [],
+        "analysis_limitations": [
+          "graph contains critical interface evidence but no path from finding"
+        ]
+      }
+    ]
+  },
+  "unmapped_findings": []
+}

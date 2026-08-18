@@ -229,8 +229,21 @@ def main() -> int:
     #   Negative = 실제 nav2 패키지 + clean fixture (finding 0 이어야 함)
     # finding-id 단위(tp/fp/fn)는 유형 일치까지 보지만 nav2 negative 를 포함하지
     # 못해 FPR 을 낼 수 없다. 그래서 패키지 단위로 TN 까지 세어 F1/FPR 을 산출한다.
-    malicious_pkgs = {f["name"] for f in fixtures if f.get("expected_finding_ids")}
-    clean_pkgs = {f["name"] for f in fixtures if not f.get("expected_finding_ids")}
+    # scoring_class 로 명시 분류. 미지정 시 expected 유무로 추론(하위호환).
+    #   malicious          : finding 이 나와야 하는 악성 샘플
+    #   clean              : finding 이 0 이어야 하는 대조군
+    #   known_undetectable : 악성이나 관찰 가능한 신호가 없는 사례.
+    #                        clean 으로 세면 탐지 실패가 TN 이 되어 지표가 왜곡되므로
+    #                        confusion matrix 에서 제외하고 별도 보고한다.
+    def _cls(f: dict) -> str:
+        explicit = f.get("scoring_class")
+        if explicit:
+            return explicit
+        return "malicious" if f.get("expected_finding_ids") else "clean"
+
+    malicious_pkgs = {f["name"] for f in fixtures if _cls(f) == "malicious"}
+    clean_pkgs = {f["name"] for f in fixtures if _cls(f) == "clean"}
+    undetectable_pkgs = {f["name"] for f in fixtures if _cls(f) == "known_undetectable"}
     negative_pkgs = set(nav2_names) | clean_pkgs  # 안 잡혀야 하는 샘플 전체
 
     tp_pkg, fp_pkg, fn_pkg, tn_pkg = calculate_package_confusion(
@@ -258,6 +271,9 @@ def main() -> int:
 
     print(f"\n[축 1 지표] — 패키지 단위 탐지 성능 (표본 {total_pkg}개)")
     print(f"    Positive(악성 fixture)  : {len(malicious_pkgs)}")
+    if undetectable_pkgs:
+        print(f"    제외(탐지불가 확인)     : {len(undetectable_pkgs)} "
+              f"→ {sorted(undetectable_pkgs)}")
     print(f"    Negative(nav2+clean)    : {len(negative_pkgs)}")
     print(f"    Confusion TP/FP/FN/TN   : {tp_pkg} / {fp_pkg} / {fn_pkg} / {tn_pkg}")
     print(f"    Precision = TP/(TP+FP)  : {tp_pkg}/{tp_pkg + fp_pkg} = {precision:.3f}")
@@ -281,6 +297,7 @@ def main() -> int:
             "nav2_packages": original_count,
             "fixtures_total": len(fixtures),
             "positives_malicious": sorted(malicious_pkgs),
+            "excluded_undetectable": sorted(undetectable_pkgs),
             "negatives": {"nav2": original_count, "clean_fixture": len(clean_pkgs)},
             "total_samples": total_pkg,
         },

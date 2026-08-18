@@ -8,6 +8,8 @@ allowed_subprocess_packages:
   - ros2launch
   - nav2_bringup
 
+allowed_filesystem_packages: []
+
 allowed_launch_packages:
   - nav2_bringup
   - launch_ros

@@ -1,0 +1,194 @@
+{
+  "experiment": "D2_synthetic_unknown_overlay",
+  "sample_unit": "package",
+  "scoring_policy": {
+    "excluded_finding_ids": [
+      "unverified_known_package"
+    ],
+    "exclusion_reason": "Verification-status findings do not assert malicious behavior."
+  },
+  "counts": {
+    "nav2_packages": 40,
+    "fixtures_total": 8,
+    "positives_malicious": [
+      "bkc_aiohttp_proxies",
+      "bkc_aiotoolbox",
+      "bkc_aryi",
+      "bkc_bs4tools",
+      "bkc_colorslib",
+      "bkc_djanga",
+      "bkc_fakessh",
+      "bkc_importantpackage"
+    ],
+    "negatives": {
+      "nav2": 40,
+      "clean_fixture": 0
+    },
+    "total_samples": 48
+  },
+  "confusion_matrix": {
+    "tp": 7,
+    "fp": 0,
+    "fn": 1,
+    "tn": 40
+  },
+  "metrics": {
+    "precision": 1.0,
+    "recall": 0.875,
+    "f1": 0.9333,
+    "fpr": 0.0
+  },
+  "metrics_fraction": {
+    "precision": "7/7",
+    "recall": "7/8",
+    "fpr": "0/40"
+  },
+  "status_findings": {
+    "packages_total": 3,
+    "nav2_packages": 3,
+    "findings_total": 3,
+    "by_package": {
+      "nav2_core": [
+        "unverified_known_package"
+      ],
+      "nav2_dwb_controller": [
+        "unverified_known_package"
+      ],
+      "navigation2": [
+        "unverified_known_package"
+      ]
+    }
+  },
+  "per_fixture": [
+    {
+      "name": "bkc_djanga",
+      "expected": [
+        "suspicious_network_behavior",
+        "suspicious_subprocess_behavior"
+      ],
+      "detected": [
+        "suspicious_network_behavior"
+      ],
+      "detected_all": [
+        "suspicious_network_behavior"
+      ],
+      "excluded_status": [],
+      "class": "malicious"
+    },
+    {
+      "name": "bkc_aiohttp_proxies",
+      "expected": [
+        "suspicious_obfuscation_behavior",
+        "suspicious_subprocess_behavior"
+      ],
+      "detected": [
+        "oversized_python_source"
+      ],
+      "detected_all": [
+        "oversized_python_source"
+      ],
+      "excluded_status": [],
+      "class": "malicious"
+    },
+    {
+      "name": "bkc_colorslib",
+      "expected": [
+        "suspicious_network_behavior",
+        "suspicious_subprocess_behavior"
+      ],
+      "detected": [
+        "suspicious_subprocess_behavior"
+      ],
+      "detected_all": [
+        "suspicious_subprocess_behavior"
+      ],
+      "excluded_status": [],
+      "class": "malicious"
+    },
+    {
+      "name": "bkc_aryi",
+      "expected": [
+        "suspicious_network_behavior"
+      ],
+      "detected": [],
+      "detected_all": [],
+      "excluded_status": [],
+      "class": "malicious"
+    },
+    {
+      "name": "bkc_importantpackage",
+      "expected": [
+        "suspicious_network_behavior",
+        "suspicious_subprocess_behavior"
+      ],
+      "detected": [
+        "suspicious_subprocess_behavior"
+      ],
+      "detected_all": [
+        "suspicious_subprocess_behavior"
+      ],
+      "excluded_status": [],
+      "class": "malicious"
+    },
+    {
+      "name": "bkc_fakessh",
+      "expected": [
+        "suspicious_network_behavior",
+        "suspicious_subprocess_behavior"
+      ],
+      "detected": [
+        "suspicious_network_behavior",
+        "suspicious_subprocess_behavior"
+      ],
+      "detected_all": [
+        "suspicious_network_behavior",
+        "suspicious_subprocess_behavior"
+      ],
+      "excluded_status": [],
+      "class": "malicious"
+    },
+    {
+      "name": "bkc_bs4tools",
+      "expected": [
+        "suspicious_network_behavior",
+        "suspicious_subprocess_behavior"
+      ],
+      "detected": [
+        "suspicious_subprocess_behavior"
+      ],
+      "detected_all": [
+        "suspicious_subprocess_behavior"
+      ],
+      "excluded_status": [],
+      "class": "malicious"
+    },
+    {
+      "name": "bkc_aiotoolbox",
+      "expected": [
+        "suspicious_network_behavior",
+        "suspicious_obfuscation_behavior"
+      ],
+      "detected": [
+        "suspicious_network_behavior",
+        "suspicious_subprocess_behavior"
+      ],
+      "detected_all": [
+        "suspicious_network_behavior",
+        "suspicious_subprocess_behavior"
+      ],
+      "excluded_status": [],
+      "class": "malicious"
+    }
+  ],
+  "finding_id_level": {
+    "tp": 7,
+    "fp": 2,
+    "fn": 8,
+    "clean_fp": 0
+  },
+  "limitations": [
+    "fixture 8종뿐 → 통계적 대표성 제한, '8개 대표 유형에서 오탐·미탐 0'으로 한정 서술",
+    "controlled synthetic fixture 기준 (실환경 수집 악성 패키지 아님)",
+    "탐지기 Python AST 한정 → 실제 nav2 C++ 코드는 keyword 추론 100% (measure_real_nav2 참조)"
+  ]
+}

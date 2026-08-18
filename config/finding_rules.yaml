@@ -61,3 +61,28 @@ rules:
     conditions:
       - evidence_kind: decode_exec
   
+  - id: oversized_python_source
+    severity: medium
+    confidence: 0.6
+    threshold: 1
+    description: Python source is abnormally large (possible embedded payload).
+    conditions:
+      - evidence_kind: oversized_source
+
+  - id: unparseable_python_source
+    severity: medium
+    confidence: 0.5
+    threshold: 1
+    description: Python source could not be parsed (possible obfuscation).
+    conditions:
+      - evidence_kind: scan_error
+
+  - id: suspicious_filesystem_behavior
+    severity: medium
+    confidence: 0.65
+    threshold: 1
+    description: File permission or filesystem modification behavior was detected.
+    conditions:
+      - evidence_kind: keyword_match
+        keyword_category: filesystem
+    allowlist_key: allowed_filesystem_packages

@@ -1,0 +1,215 @@
+{
+  "fixtures": [
+    {
+      "name": "bkc_djanga",
+      "python_files": [
+        "/home/swubom/bkc_work/samples/djanga-0.1/libari/__init__.py",
+        "/home/swubom/bkc_work/samples/djanga-0.1/libari/pr.py",
+        "/home/swubom/bkc_work/samples/djanga-0.1/setup.py"
+      ],
+      "expected_finding_ids": [
+        "suspicious_network_behavior",
+        "suspicious_subprocess_behavior"
+      ],
+      "bkc_metadata": {
+        "purl": "pkg:pypi/djanga@0.1",
+        "objective": [
+          "dropper"
+        ],
+        "trigger": "install",
+        "conditional": true,
+        "condition": [
+          "operating system"
+        ],
+        "obfuscation": null,
+        "typo_target": "pkg:pypi/django",
+        "malicious_location": "setup.py",
+        "details": "Download file and persist in .bashrc"
+      }
+    },
+    {
+      "name": "bkc_aiohttp_proxies",
+      "python_files": [
+        "/home/swubom/bkc_work/samples/aiohttp_proxies-0.8.36/aiohttp_proxies/__init__.py",
+        "/home/swubom/bkc_work/samples/aiohttp_proxies-0.8.36/aiohttp_proxies/_deprecated.py",
+        "/home/swubom/bkc_work/samples/aiohttp_proxies-0.8.36/aiohttp_proxies/connector.py",
+        "/home/swubom/bkc_work/samples/aiohttp_proxies-0.8.36/aiohttp_proxies/utils.py",
+        "/home/swubom/bkc_work/samples/aiohttp_proxies-0.8.36/setup.py"
+      ],
+      "expected_finding_ids": [
+        "suspicious_obfuscation_behavior",
+        "suspicious_subprocess_behavior"
+      ],
+      "bkc_metadata": {
+        "purl": "pkg:pypi/aiohttp-proxies@0.8.36",
+        "objective": [
+          "data exfiltration"
+        ],
+        "trigger": "install",
+        "conditional": true,
+        "condition": [
+          "application state"
+        ],
+        "obfuscation": [
+          "base64"
+        ],
+        "typo_target": "pkg:pypi/aiohttp",
+        "malicious_location": "setup.py",
+        "details": "base64 로 인코딩된 Windows 바이너리를 디코딩해 설치 시 실행"
+      }
+    },
+    {
+      "name": "bkc_colorslib",
+      "python_files": [
+        "/home/swubom/bkc_work/samples/colorslib-4.6.11/modlib/__init__.py",
+        "/home/swubom/bkc_work/samples/colorslib-4.6.11/setup.py"
+      ],
+      "expected_finding_ids": [
+        "suspicious_network_behavior",
+        "suspicious_subprocess_behavior"
+      ],
+      "bkc_metadata": {
+        "purl": "pkg:pypi/colorslib@4.6.11",
+        "objective": [
+          "dropper/loader"
+        ],
+        "trigger": "install",
+        "conditional": false,
+        "obfuscation": [
+          "none"
+        ],
+        "typo_target": null,
+        "malicious_location": "setup.py",
+        "note": "난독화 없는 평문 악성코드 — 난독화 신호 의존도 확인용"
+      }
+    },
+    {
+      "name": "bkc_aryi",
+      "python_files": [
+        "/home/swubom/bkc_work/samples/aryi-0.1/setup.py",
+        "/home/swubom/bkc_work/samples/aryi-0.1/src/aryi.py"
+      ],
+      "expected_finding_ids": [
+        "suspicious_network_behavior"
+      ],
+      "bkc_metadata": {
+        "purl": "pkg:pypi/aryi@0.1",
+        "objective": [
+          "data exfiltration"
+        ],
+        "trigger": "runtime",
+        "conditional": false,
+        "obfuscation": [
+          "pyarmor"
+        ],
+        "malicious_location": "src/aryi.py",
+        "details": "Discord 토큰·브라우저 저장 비밀번호 탈취 후 webhook 업로드",
+        "note": "pyarmor — AST 파싱 실패 가능. 미탐이어도 유의미한 결과"
+      }
+    },
+    {
+      "name": "bkc_importantpackage",
+      "python_files": [
+        "/home/swubom/bkc_work/samples/importantpackage-0.1.22/setup.py",
+        "/home/swubom/bkc_work/samples/importantpackage-0.1.22/src/importantpackage/__init__.py"
+      ],
+      "expected_finding_ids": [
+        "suspicious_network_behavior",
+        "suspicious_subprocess_behavior"
+      ],
+      "bkc_metadata": {
+        "purl": "pkg:pypi/importantpackage@0.1.22",
+        "objective": [
+          "backdoor"
+        ],
+        "trigger": "runtime",
+        "conditional": false,
+        "obfuscation": null,
+        "malicious_location": "__init__.py & program.py",
+        "details": "trevorc2 리버스셸, 정상 CDN 트래픽으로 위장",
+        "note": "악성 파일 2개 — 위치 정확도 부분점수 대상"
+      }
+    },
+    {
+      "name": "bkc_fakessh",
+      "python_files": [
+        "/home/swubom/bkc_work/samples/fakessh-0.7.5/fakessh/__init__.py",
+        "/home/swubom/bkc_work/samples/fakessh-0.7.5/fakessh/__main__.py",
+        "/home/swubom/bkc_work/samples/fakessh-0.7.5/setup.py"
+      ],
+      "expected_finding_ids": [
+        "suspicious_subprocess_behavior",
+        "suspicious_network_behavior"
+      ],
+      "bkc_metadata": {
+        "purl": "pkg:pypi/fakessh@0.7.5",
+        "objective": [
+          "backdoor"
+        ],
+        "trigger": "install",
+        "conditional": false,
+        "obfuscation": null,
+        "typo_target": "pkg:pypi/fake-ssh",
+        "malicious_location": "setup.py",
+        "details": "curl -qs http://34.69.215.243:8000/hi",
+        "note": "curl 은 문자열 인자 — network 규칙은 호출명만 보므로 미탐 예상"
+      }
+    },
+    {
+      "name": "bkc_bs4tools",
+      "python_files": [
+        "/home/swubom/bkc_work/samples/bs4tools-0.0.1/bs4tools/__init__.py",
+        "/home/swubom/bkc_work/samples/bs4tools-0.0.1/bs4tools/bs4tools.py",
+        "/home/swubom/bkc_work/samples/bs4tools-0.0.1/setup.py"
+      ],
+      "expected_finding_ids": [
+        "suspicious_network_behavior",
+        "suspicious_subprocess_behavior"
+      ],
+      "bkc_metadata": {
+        "purl": "pkg:pypi/bs4tools@0.0.1",
+        "objective": [
+          "backdoor"
+        ],
+        "trigger": "runtime",
+        "conditional": false,
+        "obfuscation": null,
+        "typo_target": "pkg:pypi/beautifulsoup4",
+        "malicious_location": "bs4tools/bs4tools.py",
+        "details": "Telegram 캐시 탈취, Windows 원격 데스크톱 계정 추가"
+      }
+    },
+    {
+      "name": "bkc_aiotoolbox",
+      "python_files": [
+        "/home/swubom/bkc_work/samples/aiotoolbox-1.5.2/aiotoolbox/__init__.py",
+        "/home/swubom/bkc_work/samples/aiotoolbox-1.5.2/aiotoolbox/compat.py",
+        "/home/swubom/bkc_work/samples/aiotoolbox-1.5.2/aiotoolbox/context.py",
+        "/home/swubom/bkc_work/samples/aiotoolbox-1.5.2/aiotoolbox/defer.py",
+        "/home/swubom/bkc_work/samples/aiotoolbox-1.5.2/aiotoolbox/fork.py",
+        "/home/swubom/bkc_work/samples/aiotoolbox-1.5.2/aiotoolbox/func.py",
+        "/home/swubom/bkc_work/samples/aiotoolbox-1.5.2/aiotoolbox/iter.py",
+        "/home/swubom/bkc_work/samples/aiotoolbox-1.5.2/aiotoolbox/server.py",
+        "/home/swubom/bkc_work/samples/aiotoolbox-1.5.2/aiotoolbox/timer.py",
+        "/home/swubom/bkc_work/samples/aiotoolbox-1.5.2/setup.py"
+      ],
+      "expected_finding_ids": [
+        "suspicious_obfuscation_behavior",
+        "suspicious_network_behavior"
+      ],
+      "bkc_metadata": {
+        "purl": "pkg:pypi/aiotoolbox@1.5.2",
+        "objective": [
+          "data exfiltration"
+        ],
+        "trigger": "install",
+        "conditional": true,
+        "obfuscation": [
+          "obfuscated"
+        ],
+        "malicious_location": "setup.py",
+        "note": "asyncio-proxy 가 의존성으로 끌어오던 stealer 본체"
+      }
+    }
+  ]
+}
