@@ -1,10 +1,14 @@
+import { useState } from "react";
 import { getNis } from "../api/client";
 import type { LocalizedText, NisReportItem, NisStatus } from "../api/types";
 import { useI18n } from "../i18n/I18nContext";
 import { useApi } from "../api/useApi";
+import { Drawer } from "./Drawer";
+import { Tap } from "./Tap";
+import { Num } from "./Num";
 
-/* 국가정보원 『SW 공급망 보안 가이드라인』(2024.05) 표 35 — NIS-SBOM 기본항목 v1.0.
-   백엔드 적합성 리포트(public/data/nis.json — nis_validator.py 산출)를 소비해
+/* 국가정보원 『SW 공급망 보안 가이드라인』(2024.05) 표 35, NIS-SBOM 기본항목 v1.0.
+   백엔드 적합성 리포트(public/data/nis.json, nis_validator.py 산출)를 소비해
    20개 항목의 실측 충족 상태를 표시한다. 리포트가 없으면 설계 기준 표로 폴백. */
 
 interface StaticItem {
@@ -17,9 +21,9 @@ interface StaticItem {
 /* 항목별 SWUBOM 커버 방식 설명 (실측 detail 옆에 함께 표시) + 폴백용 설계 기준 */
 const ITEMS: StaticItem[] = [
   { n: 1, field: "SBOM Standard", status: "ok", how: { ko: "NIS-SBOM 1.0 / CycloneDX 1.6", en: "NIS-SBOM 1.0 / CycloneDX 1.6" } },
-  { n: 2, field: "SBOM Type", status: "ok", how: { ko: "Analyzed — colcon build 후 분석", en: "Analyzed — post colcon build" } },
+  { n: 2, field: "SBOM Type", status: "ok", how: { ko: "Analyzed · colcon build 후 분석", en: "Analyzed · post colcon build" } },
   { n: 3, field: "CycloneDX No.", status: "ok", how: { ko: "serialNumber (urn:uuid)", en: "serialNumber (urn:uuid)" } },
-  { n: 4, field: "SPDX Doc. ID", status: "na", how: { ko: "CycloneDX 채택으로 해당없음", en: "N/A — CycloneDX adopted" } },
+  { n: 4, field: "SPDX Doc. ID", status: "na", how: { ko: "CycloneDX 채택으로 해당없음", en: "N/A, CycloneDX adopted" } },
   { n: 5, field: "SBOM ID", status: "ok", how: { ko: "기업명-생성일-일련번호 6자리", en: "org-date-serial(6) document ID" } },
   { n: 6, field: "Product Name", status: "ok", how: { ko: "Nav2 Navigation Stack", en: "Nav2 Navigation Stack" } },
   { n: 7, field: "Product Version", status: "ok", how: { ko: "ROS 2 Humble", en: "ROS 2 Humble" } },
@@ -55,11 +59,12 @@ interface Row {
   title: string;
 }
 
-export function NisCompliance() {
-  const { t, lang } = useI18n();
+/* 실측 리포트가 있으면 그 값으로, 없으면 설계 기준으로 행·집계를 만든다 */
+function useNisRows() {
+  const { lang } = useI18n();
   const { data } = useApi(getNis);
-
   const measured = data !== null;
+
   const rows: Row[] = measured
     ? data.items.map((item: NisReportItem) => {
         const how = HOW_BY_N.get(item.n);
@@ -69,7 +74,7 @@ export function NisCompliance() {
           field: item.field,
           status: item.status,
           text,
-          title: how ? `${how[lang]} — ${item.detail} (${item.coverage_pct}%)` : item.detail,
+          title: how ? `${how[lang]} · ${item.detail} (${item.coverage_pct}%)` : item.detail,
         };
       })
     : ITEMS.map((item) => ({
@@ -84,24 +89,48 @@ export function NisCompliance() {
     (acc, row) => { acc[row.status]++; return acc; },
     { ok: 0, part: 0, miss: 0, na: 0 } as Record<NisStatus, number>,
   );
-  const total = rows.length;
+  return { rows, counts, measured, data };
+}
+
+/* Hero tile — big met/total number; click opens the 20-row table in a drawer (L1). */
+export function NisTile() {
+  const { t, lang } = useI18n();
+  const [open, setOpen] = useState(false);
+  const { counts, measured, data } = useNisRows();
+  const applicable = 20 - counts.na;
 
   return (
-    <div className="card span-12">
-      <div className="card-head">
-        <h2>{t("nisT")}</h2>
-        <span className="hint">{t("nisH")}</span>
-      </div>
-      <div className="nis-sum">
-        <span className="badge ok">{t("nisOk")} {counts.ok} / {total}</span>
-        <span className="badge med">{t("nisPart")} {counts.part}</span>
-        {counts.miss > 0 && <span className="badge crit">{t("nisMiss")} {counts.miss}</span>}
-        <span className="badge neutral plain">{t("nisNa")} {counts.na}</span>
-        {measured && (
-          <span className="badge neutral plain">{t("nisScore")} {data.summary.score_pct}%</span>
-        )}
-      </div>
-      <div className="nis-grid">
+    <>
+      <Tap className="nis-tile" onClick={() => setOpen(true)} hint={lang === "ko" ? "20항목 보기" : "all 20 fields"} label={t("nisT")}>
+        <div className="hero-lab">{t("sbNisTile")}</div>
+        <div className="hero-num">
+          <Num value={counts.ok} /><small>/ {applicable} {t("sbNisMet")}</small>
+        </div>
+        <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+          <span className="badge ok">{t("nisOk")} {counts.ok}</span>
+          <span className="badge med">{t("nisPart")} {counts.part}</span>
+          {counts.miss > 0 && <span className="badge crit">{t("nisMiss")} {counts.miss}</span>}
+          <span className="badge neutral plain">{t("nisNa")} {counts.na}</span>
+          {measured && data && (
+            <span className="badge neutral plain">{t("nisScore")} {data.summary.score_pct}%</span>
+          )}
+        </div>
+        <p className="hero-note" style={{ fontSize: 11.5, color: "var(--ink-3)" }}>{t("nisH")}</p>
+      </Tap>
+      <Drawer open={open} onClose={() => setOpen(false)} eyebrow="NIS-SBOM v1.0 · Table 35" title={t("nisT")} width={520}>
+        <NisBody />
+      </Drawer>
+    </>
+  );
+}
+
+export function NisBody() {
+  const { t, lang } = useI18n();
+  const { rows, measured, data } = useNisRows();
+
+  return (
+    <>
+      <div className="nis-grid" style={{ gridTemplateColumns: "1fr" }}>
         {rows.map((row) => {
           const badge = STATUS_BADGE[row.status];
           return (
@@ -115,12 +144,37 @@ export function NisCompliance() {
         })}
       </div>
       <p className="nis-foot">
-        {measured
+        {measured && data
           ? (lang === "ko"
-              ? `실측 기준 — ${data.component_count}개 컴포넌트, ${new Date(data.generated_at).toLocaleString("ko-KR")} 생성 (nis_compliance_report.json)`
-              : `Measured — ${data.component_count} components, generated ${new Date(data.generated_at).toLocaleString("en-US")} (nis_compliance_report.json)`)
+              ? `실측 기준: ${data.component_count}개 컴포넌트, ${new Date(data.generated_at).toLocaleString("ko-KR")} 생성 (nis_compliance_report.json)`
+              : `Measured: ${data.component_count} components, generated ${new Date(data.generated_at).toLocaleString("en-US")} (nis_compliance_report.json)`)
           : t("nisStatic")}
       </p>
+    </>
+  );
+}
+
+/* 전체 폭 카드 버전 (필요 시 페이지에 직접 배치) */
+export function NisCompliance() {
+  const { t } = useI18n();
+  const { counts, measured, data } = useNisRows();
+
+  return (
+    <div className="card span-12">
+      <div className="card-head">
+        <h2>{t("nisT")}</h2>
+        <span className="hint">{t("nisH")}</span>
+      </div>
+      <div className="nis-sum">
+        <span className="badge ok">{t("nisOk")} {counts.ok} / 20</span>
+        <span className="badge med">{t("nisPart")} {counts.part}</span>
+        {counts.miss > 0 && <span className="badge crit">{t("nisMiss")} {counts.miss}</span>}
+        <span className="badge neutral plain">{t("nisNa")} {counts.na}</span>
+        {measured && data && (
+          <span className="badge neutral plain">{t("nisScore")} {data.summary.score_pct}%</span>
+        )}
+      </div>
+      <NisBody />
     </div>
   );
 }

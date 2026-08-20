@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
 import { useI18n } from "../i18n/I18nContext";
 import type { Ecosystem, SbomPackage } from "../api/types";
@@ -33,7 +34,7 @@ const pathOf = (p: SbomPackage): string | null => {
 };
 /* 컴포넌트 해시(⑫)는 무결성 검증 상태에서 파생 */
 const HASH_STATE: Record<SbomPackage["integrity"], { cls: string; en: string; ko: string }> = {
-  verified: { cls: "ok", en: "SHA-256 match — verified", ko: "SHA-256 일치 — 검증됨" },
+  verified: { cls: "ok", en: "SHA-256 match, verified", ko: "SHA-256 일치, 검증됨" },
   unsigned: { cls: "med", en: "hash not verified", ko: "해시 미검증" },
   missing: { cls: "crit", en: "not collected", ko: "미수집" },
 };
@@ -54,9 +55,10 @@ export function Slideover({ pkg, onClose }: Props) {
 
   const integ = pkg ? INTEG_BADGE[pkg.integrity] : null;
 
-  return (
+  return createPortal(
     <>
       <div className={"scrim" + (pkg ? " on" : "")} onClick={onClose} />
+      <div className="drawer-host">
       <aside className={"slideover" + (pkg ? " open" : "")} aria-label="Package details">
         {pkg && integ && (
           <>
@@ -104,7 +106,7 @@ export function Slideover({ pkg, onClose }: Props) {
                 <dd>
                   {pkg.vulnerable ? (
                     <span className="badge crit plain">
-                      {lang === "ko" ? "CVE 매칭 — 진단 결과 참조" : "CVE matched — see Findings"}
+                      {lang === "ko" ? "CVE 매칭, 진단 결과 참조" : "CVE matched, see Findings"}
                     </span>
                   ) : (
                     <span className="badge ok plain">{lang === "ko" ? "매칭 없음" : "none matched"}</span>
@@ -162,6 +164,8 @@ export function Slideover({ pkg, onClose }: Props) {
           </>
         )}
       </aside>
-    </>
+      </div>
+    </>,
+    document.body,
   );
 }

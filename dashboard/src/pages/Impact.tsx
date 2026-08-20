@@ -1,6 +1,8 @@
 import { useMemo, useState } from "react";
 import { useApi } from "../api/useApi";
-import { getImpact } from "../api/client";
+import { getImpact, getSummary } from "../api/client";
+import { Drawer } from "../components/Drawer";
+import { Num } from "../components/Num";
 import { useI18n } from "../i18n/I18nContext";
 import { PageHead } from "../components/PageHead";
 import { PageError, PageLoading } from "../components/DataState";
@@ -23,12 +25,14 @@ function chipW(s: string): number {
   return Math.max(68, Math.round(u * 7.1 + 30));
 }
 
+const SX = 1200 / 880, SY = 560 / 470; // scale mockup coordinates to the larger hero canvas
+
 function ReachGraph({ data, sel }: { data: ImpactData["graph"]; sel: number }) {
   const { t } = useI18n();
   const [tip, setTip] = useState<TipState | null>(null);
 
   const { byId, onPath } = useMemo(() => {
-    const byId = Object.fromEntries(data.nodes.map((n) => [n.id, { ...n, w: chipW(n.label) }]));
+    const byId = Object.fromEntries(data.nodes.map((n) => [n.id, { ...n, x: n.x * SX, y: n.y * SY, w: chipW(n.label) + 10 }]));
     const onPath = new Set<string>();
     data.edges.forEach((e) => {
       if (e.paths.includes(sel)) { onPath.add(e.from); onPath.add(e.to); }
@@ -38,9 +42,9 @@ function ReachGraph({ data, sel }: { data: ImpactData["graph"]; sel: number }) {
 
   return (
     <>
-      <svg className="graph-svg" viewBox="0 0 880 470" role="img" aria-label="Dependency reachability graph">
+      <svg className="graph-svg" viewBox="0 0 1200 560" role="img" aria-label="Dependency reachability graph">
         {data.layers.map((L) => (
-          <text key={L.label} x={L.x} y={32} className="g-layer" textAnchor="middle">{L.label}</text>
+          <text key={L.label} x={L.x * SX} y={34} className="g-layer" textAnchor="middle">{L.label}</text>
         ))}
         {data.edges.map((e, i) => {
           const a = byId[e.from], b = byId[e.to];
@@ -50,13 +54,15 @@ function ReachGraph({ data, sel }: { data: ImpactData["graph"]; sel: number }) {
               key={i}
               d={`M${sx},${a.y} C${mx},${a.y} ${mx},${b.y} ${tx},${b.y}`}
               className={"g-edge" + (e.paths.includes(sel) ? " hl" : "")}
+              pathLength={e.paths.includes(sel) ? undefined : 1}
+              style={e.paths.includes(sel) ? undefined : { animation: "drawPath 1s ease forwards", strokeDasharray: 1, strokeDashoffset: 1, animationDelay: `${(i % 7) * 60}ms` }}
             />
           );
         })}
         {data.nodes.map((n0) => {
           const n = byId[n0.id];
           const hl = onPath.has(n.id);
-          const w = n.w, h = 30, x = n.x - w / 2, y = n.y - h / 2;
+          const w = n.w, h = 34, x = n.x - w / 2, y = n.y - h / 2;
           return (
             <g
               key={n.id}
@@ -87,8 +93,8 @@ function ReachGraph({ data, sel }: { data: ImpactData["graph"]; sel: number }) {
                 stroke={hl ? "var(--accent)" : n.type === "crit" ? "var(--crit)" : "var(--border-strong)"}
                 strokeWidth={hl ? 1.6 : n.type === "crit" ? 1.4 : 1}
               />
-              <rect x={x + 9} y={n.y - 4} width={8} height={8} fill={TCOL[n.type]} />
-              <text x={x + 23} y={n.y + 4} textAnchor="start">{n.label}</text>
+              <rect x={x + 10} y={n.y - 4} width={8} height={8} fill={TCOL[n.type]} />
+              <text x={x + 25} y={n.y + 4} textAnchor="start">{n.label}</text>
               {n.sub && (
                 <text x={n.x} y={y + h + 14} textAnchor="middle" fill="var(--ink-3)" style={{ fontSize: 10.5 }}>
                   {n.sub}
@@ -106,13 +112,16 @@ function ReachGraph({ data, sel }: { data: ImpactData["graph"]; sel: number }) {
 export function Impact() {
   const { t, lang } = useI18n();
   const { data, error, loading, refetch } = useApi(getImpact);
+  const summary = useApi(getSummary);
   const [sel, setSel] = useState(1);
   const [mode, setMode] = useState<"vuln" | "full">("vuln");
+  const [chainOpen, setChainOpen] = useState(false);
 
   if (loading) return <PageLoading />;
   if (error || !data) return <PageError error={error} onRetry={refetch} />;
 
   const selPath = data.paths.find((p) => p.k === sel) ?? data.paths[0];
+  const reach = summary.data?.reachability;
 
   return (
     <>
@@ -128,67 +137,94 @@ export function Impact() {
         }
       />
 
-      <div className="stat-strip">
-        <div className="stat-cell"><b>{data.stats.nodes}</b><span>{t("imNodes")}</span></div>
-        <div className="stat-cell"><b>{data.stats.edges}</b><span>{t("imEdges")}</span></div>
-        <div className="stat-cell"><b>{(data.stats.coverage * 100).toFixed(1)}%</b><span>{t("imCov")}</span></div>
-        <div className="stat-cell">
-          <b>{data.stats.candidatePaths}</b>
-          <span>{t("imPaths")} <span className="mono">{data.stats.target}</span></span>
-        </div>
+      <div className="inline-stats">
+        {reach && (
+          <>
+            <span><b style={{ color: "var(--crit)" }}><Num value={reach.reachable} /></b>{t("imReach")}</span>
+            <span><b style={{ color: "var(--good)" }}><Num value={reach.verifiedNotReachable} /></b>{t("imNotReach")}</span>
+            <span><b style={{ color: "var(--med)" }}><Num value={reach.evidenceMissing} /></b>{t("imNeeds")}</span>
+            <span className="sep" />
+          </>
+        )}
+        <span><b><Num value={data.stats.nodes} /></b>{t("imNodes")}</span>
+        <span><b><Num value={data.stats.edges} /></b>{t("imEdges")}</span>
+        <span><b><Num value={data.stats.coverage * 100} decimals={1} suffix="%" /></b>{t("imCov")}</span>
+        <span><b>{data.stats.candidatePaths}</b>{t("imPaths")} <span className="mono">{data.stats.target}</span></span>
       </div>
 
       <div className="grid">
-        <div className="card span-8">
-          <div className="card-head">
-            <h2>{t("imGraphT")}</h2>
-            <span className="hint">{data.focus.pkg} · {data.focus.cve}</span>
-          </div>
-          <div className="graph-wrap">
-            {/* full 모드는 경로 하이라이트 없이 전체 그래프를 동일 강조로 표시 */}
-            <ReachGraph data={data.graph} sel={mode === "vuln" ? sel : 0} />
-          </div>
-          <div className="legend">
-            <span><i style={{ background: "var(--c-apt)" }} />{t("lgComp")}</span>
-            <span><i style={{ background: "var(--c-ros)" }} />{t("lgExe")}</span>
-            <span><i style={{ background: "var(--accent)" }} />{t("lgNode")}</span>
-            <span><i style={{ background: "var(--c-pip)" }} />{t("lgTopic")}</span>
-            <span><i style={{ background: "var(--crit)" }} />{t("lgCrit")}</span>
-          </div>
-        </div>
-
-        <div className="card span-4">
-          <div className="card-head"><h2>{t("imCandT")}</h2><span className="hint">{t("imCandH")}</span></div>
-          <div>
-            {data.paths.map((p) => (
-              <button
-                key={p.k}
-                className="path-item"
-                aria-pressed={mode === "vuln" && p.k === sel}
-                onClick={() => { setSel(p.k); setMode("vuln"); }}
-              >
-                <span className="rt">
-                  <span className={`badge ${p.verdict.cls} plain`}>{p.verdict.label[lang]}</span>
-                  Path P-{p.k}
-                  <span className="cf">{p.confidence.toFixed(2)}</span>
-                </span>
-                <span className="steps">{p.route}</span>
-              </button>
-            ))}
-          </div>
-          <div className="step-detail">
-            <div className="sec-lab" style={{ marginTop: 0 }}>
-              {lang === "ko" ? `경로 P-${selPath.k} · 증거 체인` : `Path P-${selPath.k} · evidence chain`}
+        <section className="hero single" style={{ padding: "20px 22px" }}>
+          <div className="hero-col">
+            <div className="hero-lab">
+              {t("imGraphT")}
+              <span style={{ color: "var(--ink-3)", fontWeight: 500, letterSpacing: 0, textTransform: "none" }}>{data.focus.pkg} · {data.focus.cve}</span>
             </div>
-            {selPath.steps[lang].map((s, i) => (
-              <div className="step" key={i}>
-                <span className="step-n">{i + 1}</span>
-                <div><b>{s[0]}</b><span>{s[1]}</span></div>
-              </div>
-            ))}
+            <div className="path-chips" role="group" aria-label={t("imPathsT")}>
+              <span className="hero-lab" style={{ color: "var(--ink-3)" }}>{t("imPathsT")}</span>
+              {data.paths.map((p) => (
+                <button
+                  key={p.k}
+                  className="path-item"
+                  aria-pressed={mode === "vuln" && p.k === sel}
+                  onClick={() => { setSel(p.k); setMode("vuln"); }}
+                  title={p.route}
+                >
+                  <span className="rt">
+                    <span className={`badge ${p.verdict.cls} plain`}>{p.verdict.label[lang]}</span>
+                    P-{p.k}
+                    <span className="cf">{p.confidence.toFixed(2)}</span>
+                  </span>
+                </button>
+              ))}
+              <button className="btn" style={{ marginLeft: "auto", padding: "6px 12px", fontSize: 12 }} onClick={() => setChainOpen(true)}>
+                {t("imChainBtn")} · P-{selPath.k} ▸
+              </button>
+            </div>
+            <div className="graph-wrap">
+              {/* full 모드는 경로 하이라이트 없이 전체 그래프를 동일 강조로 표시 */}
+              <ReachGraph data={data.graph} sel={mode === "vuln" ? sel : 0} />
+            </div>
+            <div className="legend">
+              <span><i style={{ background: "var(--c-apt)" }} />{t("lgComp")}</span>
+              <span><i style={{ background: "var(--c-ros)" }} />{t("lgExe")}</span>
+              <span><i style={{ background: "var(--accent)" }} />{t("lgNode")}</span>
+              <span><i style={{ background: "var(--c-pip)" }} />{t("lgTopic")}</span>
+              <span><i style={{ background: "var(--crit)" }} />{t("lgCrit")}</span>
+              <span style={{ marginLeft: "auto", color: "var(--ink-3)" }} className="mono">{selPath.route}</span>
+            </div>
           </div>
-        </div>
+        </section>
       </div>
+
+      <Drawer
+        open={chainOpen}
+        onClose={() => setChainOpen(false)}
+        eyebrow={`Path P-${selPath.k} · ${selPath.verdict.label[lang]} · ${selPath.confidence.toFixed(2)}`}
+        title={lang === "ko" ? "증거 체인" : "Evidence chain"}
+      >
+        <p className="mono" style={{ color: "var(--ink-3)", wordBreak: "break-all" }}>{selPath.route}</p>
+        <div className="step-detail" style={{ borderTop: "none", marginTop: 0, paddingTop: 0 }}>
+          {selPath.steps[lang].map((st, i) => (
+            <div className="step" key={i}>
+              <span className="step-n">{i + 1}</span>
+              <div><b>{st[0]}</b><span>{st[1]}</span></div>
+            </div>
+          ))}
+        </div>
+        <div className="sec-lab">{t("imPathsT")}</div>
+        <div>
+          {data.paths.map((p) => (
+            <button key={p.k} className="path-item" aria-pressed={p.k === sel} onClick={() => { setSel(p.k); setMode("vuln"); }}>
+              <span className="rt">
+                <span className={`badge ${p.verdict.cls} plain`}>{p.verdict.label[lang]}</span>
+                Path P-{p.k}
+                <span className="cf">{p.confidence.toFixed(2)}</span>
+              </span>
+              <span className="steps">{p.route}</span>
+            </button>
+          ))}
+        </div>
+      </Drawer>
     </>
   );
 }

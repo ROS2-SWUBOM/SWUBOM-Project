@@ -1,11 +1,13 @@
 import { useMemo, useState } from "react";
 import { useApi } from "../api/useApi";
-import { getPackages } from "../api/client";
+import { getPackages, getSummary } from "../api/client";
 import { useI18n } from "../i18n/I18nContext";
 import { PageHead } from "../components/PageHead";
 import { PageError, PageLoading } from "../components/DataState";
 import { Slideover } from "../components/Slideover";
-import { NisCompliance } from "../components/NisCompliance";
+import { NisTile } from "../components/NisCompliance";
+import { StackedBar } from "../components/charts/StackedBar";
+import { Num } from "../components/Num";
 import { IconDownload, IconSearch } from "../components/icons";
 import { downloadSbom } from "../utils/exportSbom";
 import type { Ecosystem, SbomPackage } from "../api/types";
@@ -35,7 +37,9 @@ function compare(a: SbomPackage, b: SbomPackage, key: SortKey): number {
 export function Sbom() {
   const { t, lang } = useI18n();
   const { data, error, loading, refetch } = useApi(getPackages);
+  const summary = useApi(getSummary);
   const [eco, setEco] = useState<Ecosystem | null>(null);
+  const [licOpen, setLicOpen] = useState(false);
   const [lic, setLic] = useState<string | null>(null); // 라이선스명 또는 "copyleft"
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<{ key: SortKey; dir: 1 | -1 }>({ key: "name", dir: 1 });
@@ -53,6 +57,16 @@ export function Sbom() {
     return [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 4);
   }, [pkgs]);
   const copyleftCount = useMemo(() => pkgs.filter((p) => COPYLEFT.test(p.license)).length, [pkgs]);
+  const ecoCounts = useMemo(() => {
+    const c: Record<Ecosystem, number> = { ros: 0, apt: 0, pip: 0, unknown: 0 };
+    pkgs.forEach((p) => c[p.ecosystem]++);
+    return c;
+  }, [pkgs]);
+  const integCounts = useMemo(() => {
+    const c = { verified: 0, unsigned: 0, missing: 0 };
+    pkgs.forEach((p) => c[p.integrity]++);
+    return c;
+  }, [pkgs]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -105,6 +119,50 @@ export function Sbom() {
         }
       />
 
+      {/* HERO — composition · integrity · runtime surface · NIS tile */}
+      <div className="grid" style={{ marginBottom: 16 }}>
+        <section className="hero cols-8" style={{ minHeight: 0 }}>
+          <div className="hero-col">
+            <div className="hero-lab">
+              {t("sbHeroT")} · {summary.data
+                ? `${summary.data.ecosystems.ros + summary.data.ecosystems.apt + summary.data.ecosystems.pip + summary.data.ecosystems.unknown} ${t("ecoH")}`
+                : pkgs.length}
+            </div>
+            <StackedBar
+              label={t("ecoT")}
+              height={52}
+              segments={(Object.keys(ECO_LABEL) as Ecosystem[]).map((e) => ({
+                name: e === "unknown" ? t("unknown") : ECO_LABEL[e],
+                value: summary.data ? summary.data.ecosystems[e] : ecoCounts[e],
+                color: ECO_COLOR[e],
+              })).filter((s) => s.value > 0)}
+            />
+            <div className="hero-lab" style={{ marginTop: 6 }}>{t("sbIntegT")}</div>
+            <StackedBar
+              label={t("sbIntegT")}
+              height={40}
+              segments={[
+                { name: "Verified", value: integCounts.verified, color: "var(--good)" },
+                { name: "Unsigned", value: integCounts.unsigned, color: "var(--med)" },
+                { name: "No Evidence", value: integCounts.missing, color: "var(--crit)" },
+              ].filter((s) => s.value > 0)}
+            />
+            {summary.data && (
+              <div className="hero-sub" style={{ marginTop: 6 }}>
+                <div><b><Num value={summary.data.runtimeSurface.executables} /></b><span>{t("rtExe")}</span></div>
+                <div><b><Num value={summary.data.runtimeSurface.libraries} format={(v) => Math.round(v).toLocaleString()} /></b><span>{t("rtLib")}</span></div>
+                <div><b><Num value={summary.data.runtimeSurface.launchFiles} /></b><span>{t("rtLaunch")}</span></div>
+                <div><b><Num value={summary.data.runtimeSurface.pluginLibs} /></b><span>{t("rtPlugin")}</span></div>
+                <div><b><Num value={summary.data.runtimeSurface.msgInterfaces} /></b><span>{t("rtMsg")}</span></div>
+              </div>
+            )}
+          </div>
+          <div className="hero-col split">
+            <NisTile />
+          </div>
+        </section>
+      </div>
+
       <div className="chips" role="group" aria-label="Filters">
         <button className="chip" aria-pressed={eco === null && lic === null}
           onClick={() => setFilter(() => { setEco(null); setLic(null); })}>
@@ -114,21 +172,28 @@ export function Sbom() {
           <button key={e} className="chip" aria-pressed={eco === e}
             onClick={() => setFilter(() => setEco(eco === e ? null : e))}>
             <i style={{ background: ECO_COLOR[e] }} />
-            {e === "unknown" ? t("unknown") : ECO_LABEL[e]}
+            {e === "unknown" ? t("unknown") : ECO_LABEL[e]} · {ecoCounts[e]}
           </button>
         ))}
-        {licenseChips.length > 0 && <span style={{ width: 1, background: "var(--border)", margin: "2px 4px" }} />}
-        {licenseChips.map(([name, count]) => (
-          <button key={name} className="chip" aria-pressed={lic === name}
-            onClick={() => setFilter(() => setLic(lic === name ? null : name))}>
-            {name} · {count}
-          </button>
-        ))}
-        {copyleftCount > 0 && (
-          <button className="chip" aria-pressed={lic === "copyleft"}
-            onClick={() => setFilter(() => setLic(lic === "copyleft" ? null : "copyleft"))}>
-            {t("fCopyleft")} · {copyleftCount}
-          </button>
+        <span style={{ width: 1, background: "var(--border)", margin: "2px 4px" }} />
+        <button className="chip" aria-pressed={lic !== null || licOpen} aria-expanded={licOpen} onClick={() => setLicOpen(!licOpen)}>
+          {t("sbLicMore")}{lic ? ` · ${lic === "copyleft" ? t("fCopyleft") : lic}` : ""} {licOpen ? "▴" : "▾"}
+        </button>
+        {licOpen && (
+          <>
+            {licenseChips.map(([name, count]) => (
+              <button key={name} className="chip" aria-pressed={lic === name}
+                onClick={() => setFilter(() => setLic(lic === name ? null : name))}>
+                {name} · {count}
+              </button>
+            ))}
+            {copyleftCount > 0 && (
+              <button className="chip" aria-pressed={lic === "copyleft"}
+                onClick={() => setFilter(() => setLic(lic === "copyleft" ? null : "copyleft"))}>
+                {t("fCopyleft")} · {copyleftCount}
+              </button>
+            )}
+          </>
         )}
       </div>
 
@@ -204,10 +269,6 @@ export function Sbom() {
             </tbody>
           </table>
         </div>
-      </div>
-
-      <div className="grid" style={{ marginTop: 16 }}>
-        <NisCompliance />
       </div>
 
       <Slideover pkg={selected} onClose={() => setSelected(null)} />

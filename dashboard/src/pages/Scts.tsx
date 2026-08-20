@@ -4,17 +4,21 @@ import { useI18n } from "../i18n/I18nContext";
 import { PageHead } from "../components/PageHead";
 import { PageError, PageLoading } from "../components/DataState";
 import { LineChart } from "../components/charts/LineChart";
+import { Gauge } from "../components/charts/Gauge";
+import { Disclosure } from "../components/Disclosure";
+import { Num } from "../components/Num";
+import { useCountUp } from "../hooks/useCountUp";
 import type { EvidenceMetric } from "../api/types";
 import type { DictKey } from "../i18n/dict";
 
-function EvidenceTable({ metrics }: { metrics: EvidenceMetric[] }) {
+function EvidenceTable({ metrics, title, color }: { metrics: EvidenceMetric[]; title: string; color: string }) {
   const { t } = useI18n();
   return (
-    <div className="tbl-wrap">
+    <div className="tbl-wrap" style={{ margin: 0, padding: 0 }}>
       <table className="tbl evid-table">
         <thead>
           <tr>
-            <th>{t("thMetric")}</th>
+            <th><i style={{ display: "inline-block", width: 8, height: 8, background: color, marginRight: 7, verticalAlign: 0 }} />{title}</th>
             <th className="num">{t("thVal")}</th>
             <th className="num">{t("thW")}</th>
             <th className="num">{t("thContrib")}</th>
@@ -35,74 +39,146 @@ function EvidenceTable({ metrics }: { metrics: EvidenceMetric[] }) {
   );
 }
 
+/* value strings like "0.932", "5 / 5", "−0.30" → 0..1 ratio for the meter */
+function ratioOf(v: string): number {
+  const frac = v.match(/^(\d+)\s*\/\s*(\d+)$/);
+  if (frac) return Number(frac[1]) / Math.max(1, Number(frac[2]));
+  const n = parseFloat(v.replace("−", "-"));
+  return Number.isFinite(n) ? Math.max(0, Math.min(1, Math.abs(n))) : 0;
+}
+
 export function Scts() {
   const { t, lang } = useI18n();
   const { data, error, loading, refetch } = useApi(getSummary);
+  const sctsAnim = useCountUp(data?.trust.scts ?? 0, 1100, 2);
 
   if (loading) return <PageLoading />;
   if (error || !data) return <PageError error={error} onRetry={refetch} />;
 
-  const { trust, sctsEvidence, trend, reachability } = data;
+  const { trust, sctsEvidence, trend, reachability, scan, kpi, runtimeSurface } = data;
+  const evaluatedAt = scan.scannedAt.replace("T", " ").slice(0, 16);
+  const ifaceTotal = reachability.interfaces.length;
+  const withVerdict = sctsEvidence.impact.find((m) => m.labelKey === "im1")?.value ?? `${ifaceTotal} / ${ifaceTotal}`;
+
+  /* evidence coverage rows: what SCTS actually measured in this scan */
+  const coverage: { key: string; label: string; value: string; ratio: number; color: string }[] = [
+    { key: "rt", label: t("scCovRuntime"), value: `${(scan.evidenceCoverage * 100).toFixed(1)}%`, ratio: scan.evidenceCoverage, color: "var(--accent)" },
+    { key: "if", label: t("scCovIfaces"), value: withVerdict, ratio: ratioOf(withVerdict), color: "var(--accent)" },
+    ...sctsEvidence.behavior.filter((m) => !m.negative).map((m) => ({
+      key: m.labelKey, label: t(m.labelKey as DictKey), value: m.value, ratio: ratioOf(m.value), color: "var(--c-apt)",
+    })),
+    ...sctsEvidence.impact.filter((m) => m.labelKey !== "im1").map((m) => ({
+      key: m.labelKey, label: t(m.labelKey as DictKey), value: m.value, ratio: ratioOf(m.value), color: "var(--accent)",
+    })),
+  ];
 
   return (
     <>
-      <PageHead code="SC·05" title={t("scTitle")} sub={t("scSub")} />
+      <PageHead
+        code="SC·05"
+        title={t("scTitle")}
+        sub={<>{t("scSub")} · {t("scLastEval")} <span className="mono">#{scan.scanId} · {evaluatedAt} KST</span></>}
+      />
 
       <div className="grid">
+        {/* HERO: score + breakdown | method */}
+        <section className="hero">
+          <div className="hero-col">
+            <div className="hero-lab">Supply-Chain Trust Score</div>
+            <div style={{ display: "flex", alignItems: "center", gap: 28, flexWrap: "wrap" }}>
+              <div className="hero-gauge">
+                <Gauge value={trust.scts} size={220} thick={16} />
+                <div className="scts-final-num">
+                  <b>{sctsAnim.toFixed(2)}</b>
+                  <span>SCTS · <span style={{ color: "var(--good)", fontWeight: 750 }}>{t("good")}</span></span>
+                </div>
+              </div>
+              <div style={{ flex: 1, minWidth: 260, display: "flex", flexDirection: "column", gap: 16 }}>
+                <div className="tm-row">
+                  <span>{t("behavior")}<small>weight × {trust.behaviorWeight}</small></span>
+                  <div className="tm-track"><i className="grow-x" style={{ width: `${trust.behavior * 100}%`, background: "var(--c-apt)" }} /></div>
+                  <b><Num value={trust.behavior} decimals={2} /></b>
+                </div>
+                <div className="tm-row">
+                  <span>{t("impactT")}<small>weight × {trust.impactWeight}</small></span>
+                  <div className="tm-track"><i className="grow-x" style={{ width: `${trust.impact * 100}%`, background: "var(--accent)", animationDelay: "120ms" }} /></div>
+                  <b><Num value={trust.impact} decimals={2} /></b>
+                </div>
+                <div className="scale-row" style={{ marginTop: -6 }}>
+                  <span>{t("scaleLo")}</span><span className="hi">{t("scaleHi")}</span>
+                </div>
+              </div>
+            </div>
+            <Disclosure label={t("scCalc")}>
+              <p className="hero-note" style={{ marginBottom: 10 }}>
+                <span className="mono" style={{ fontSize: 12.5, color: "var(--ink)" }}>
+                  {t("scFormula").replace("{bw}", String(trust.behaviorWeight)).replace("{iw}", String(trust.impactWeight))}
+                  {" = "}{trust.behaviorWeight} × {trust.behavior.toFixed(2)} + {trust.impactWeight} × {trust.impact.toFixed(2)} = <b>{trust.scts.toFixed(2)}</b>
+                </span>
+              </p>
+              <div style={{ display: "grid", gridTemplateColumns: "1fr", gap: 14 }} className="evid-cols">
+                <EvidenceTable metrics={sctsEvidence.behavior} title={t("behavior")} color="var(--c-apt)" />
+                <EvidenceTable metrics={sctsEvidence.impact} title={t("impactT")} color="var(--accent)" />
+              </div>
+            </Disclosure>
+          </div>
+
+          <div className="hero-col split">
+            <div className="hero-lab">{t("scMethodT")}</div>
+            <dl className="method">
+              <dt><i style={{ background: "var(--c-apt)" }} />{t("behavior")} <small>× {trust.behaviorWeight}</small></dt>
+              <dd>{t("scMethodBeh")}</dd>
+              <dt><i style={{ background: "var(--accent)" }} />{t("impactT")} <small>× {trust.impactWeight}</small></dt>
+              <dd>
+                {t("scMethodImp")}
+                <span className="method-ifaces">
+                  {reachability.interfaces.map((i) => <code key={i}>{i}</code>)}
+                </span>
+              </dd>
+            </dl>
+            <dl className="kv method-kv">
+              <dt>{t("scScale")}</dt><dd>{t("scScaleP")}</dd>
+              <dt>{t("scGrade")}</dt><dd><span className="badge ok plain">{t("good")}</span></dd>
+              <dt>{t("scScope")}</dt>
+              <dd>{scan.workspace} · {kpi.packages} {lang === "ko" ? "패키지" : "packages"} · {ifaceTotal} {lang === "ko" ? "핵심 인터페이스" : "critical interfaces"}</dd>
+              <dt>{t("scLastEval")}</dt><dd className="mono">#{scan.scanId} · {evaluatedAt} KST</dd>
+            </dl>
+            <div className="iso-line">
+              <span>
+                {lang === "ko"
+                  ? `격리 ${reachability.verifiedNotReachable}건 검증(미도달) → Impact 감점 완화 · 도달 ${reachability.reachable} / 증거 부족 ${reachability.evidenceMissing}`
+                  : `${reachability.verifiedNotReachable} isolated (verified not reachable) → Impact deduction relief · ${reachability.reachable} reachable / ${reachability.evidenceMissing} evidence missing`}
+              </span>
+            </div>
+          </div>
+        </section>
+
+        {/* Evidence coverage */}
         <div className="card span-6">
           <div className="card-head">
-            <h2 style={{ display: "flex", alignItems: "center", gap: 8 }}>
-              <i style={{ width: 9, height: 9, borderRadius: 8, background: "var(--c-apt)" }} />
-              <span>{t("behavior")}</span>
-            </h2>
-            <span className="hint">weight × {trust.behaviorWeight}</span>
+            <h2>{t("scCovT")}</h2>
+            <span className="hint">{t("scCovH")}</span>
           </div>
-          <div className="big-score">
-            <b>{trust.behavior.toFixed(2)}</b>
-            <span>/ 1.00 · <b style={{ color: "var(--c-apt)", fontSize: 12 }}>{t("scNeedsEv")}</b></span>
+          <div className="cov-list">
+            {coverage.map((c, i) => (
+              <div className="cov-row" key={c.key} style={{ "--i": i } as React.CSSProperties}>
+                <span className="cov-lab">{c.label}</span>
+                <span className="cov-track"><i className="grow-x" style={{ width: `${c.ratio * 100}%`, background: c.color, animationDelay: `${i * 70}ms` }} /></span>
+                <b className="cov-val">{c.value}</b>
+              </div>
+            ))}
           </div>
-          <div className="trust-meter" style={{ marginTop: 10 }}>
-            <i style={{ width: `${trust.behavior * 100}%`, background: "var(--c-apt)" }} />
+          <div className="sec-lab" style={{ marginTop: 16 }}>{t("scCovSurface")}</div>
+          <div className="hero-sub" style={{ gap: 22 }}>
+            <div><b style={{ fontSize: 24 }}><Num value={runtimeSurface.executables} /></b><span>{t("rtExe")}</span></div>
+            <div><b style={{ fontSize: 24 }}><Num value={runtimeSurface.launchFiles} /></b><span>{t("rtLaunch")}</span></div>
+            <div><b style={{ fontSize: 24 }}><Num value={runtimeSurface.pluginLibs} /></b><span>{t("rtPlugin")}</span></div>
+            <div><b style={{ fontSize: 24 }}><Num value={runtimeSurface.msgInterfaces} /></b><span>{t("rtMsg")}</span></div>
           </div>
-          <div className="scale-row">
-            <span>{t("scaleLo")}</span>
-            <span className="hi">{t("scaleHi")}</span>
-          </div>
-          <p className="trust-note" style={{ margin: "8px 0 14px" }}>{t("behaviorNote")}</p>
-          <EvidenceTable metrics={sctsEvidence.behavior} />
         </div>
 
+        {/* Trend */}
         <div className="card span-6">
-          <div className="card-head">
-            <h2 style={{ display: "flex", alignItems: "center", gap: 8 }}>
-              <i style={{ width: 9, height: 9, borderRadius: 8, background: "var(--accent)" }} />
-              <span>{t("impactT")}</span>
-            </h2>
-            <span className="hint">weight × {trust.impactWeight}</span>
-          </div>
-          <div className="big-score">
-            <b>{trust.impact.toFixed(2)}</b>
-            <span>/ 1.00 · <b style={{ color: "var(--good)", fontSize: 12 }}>{t("scComplete")}</b></span>
-          </div>
-          <div className="trust-meter" style={{ marginTop: 10 }}>
-            <i style={{ width: `${trust.impact * 100}%`, background: "linear-gradient(90deg,var(--accent),var(--accent-2))" }} />
-          </div>
-          <div className="scale-row">
-            <span>{t("scaleLo")}</span>
-            <span className="hi">{t("scaleHi")}</span>
-          </div>
-          <p className="trust-note" style={{ margin: "8px 0 10px" }}>{t("impactNote")}</p>
-          <div className="iso-line" style={{ marginBottom: 14 }}>
-            <span>
-              {lang === "ko"
-                ? `격리 ${reachability.verifiedNotReachable}건 검증(미도달) → 감점 완화 적용 · 도달 ${reachability.reachable} / 증거부족 ${reachability.evidenceMissing}`
-                : `${reachability.verifiedNotReachable} isolated (verified not reachable) → deduction relief · ${reachability.reachable} reachable / ${reachability.evidenceMissing} evidence missing`}
-            </span>
-          </div>
-          <EvidenceTable metrics={sctsEvidence.impact} />
-        </div>
-
-        <div className="card span-12">
           <div className="card-head">
             <h2>{t("scTrendT")}</h2>
             <span className="hint">{t("scTrendH")}</span>
@@ -111,6 +187,7 @@ export function Scts() {
             label="SCTS trend"
             labels={trend.labels}
             max={1.05}
+            height={270}
             fmt={(v) => v.toFixed(2)}
             series={[
               { name: "SCTS", data: trend.scts, color: "var(--accent)", area: true },

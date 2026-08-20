@@ -21,9 +21,9 @@ export function Sparkline({ data, color = "var(--accent)" }: Props) {
   return (
     <span className="kpi-spark">
       <svg viewBox={`0 0 ${W} ${H}`} width={W} height={H} aria-hidden="true">
-        <path d={`${line} L${X(last).toFixed(1)},${H - 2} L2,${H - 2} Z`} fill={color} opacity=".13" />
-        <path d={line} fill="none" stroke={color} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
-        <circle cx={X(last)} cy={Y(data[last])} r={3} fill={color} />
+        <path className="spark-area" d={`${line} L${X(last).toFixed(1)},${H - 2} L2,${H - 2} Z`} fill={color} opacity=".13" />
+        <path className="spark-line" pathLength={1} d={line} fill="none" stroke={color} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
+        <circle className="spark-dot" cx={X(last)} cy={Y(data[last])} r={3} fill={color} />
       </svg>
     </span>
   );

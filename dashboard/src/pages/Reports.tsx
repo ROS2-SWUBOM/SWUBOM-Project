@@ -33,8 +33,7 @@ export function Reports() {
     <>
       <PageHead code="RP·06" title={t("rpTitle")} sub={t("rpSub")} />
       <div className="grid">
-        <div className="card span-4">
-          <div className="card-head"><h2>{t("rpOptT")}</h2></div>
+        <div className="card span-12 rp-bar">
           <div className="form-row">
             <label htmlFor="rWs">{t("rpWs")}</label>
             <select className="select" id="rWs">
@@ -61,25 +60,26 @@ export function Reports() {
             </select>
           </div>
           <div className="form-row">
-            <label>{t("rpInc")}</label>
-            <label className="check"><input type="checkbox" defaultChecked /> <span>{t("rpI1")}</span></label>
-            <label className="check"><input type="checkbox" defaultChecked /> <span>{t("rpI2")}</span></label>
-            <label className="check"><input type="checkbox" defaultChecked /> <span>{t("rpI3")}</span></label>
-            <label className="check"><input type="checkbox" /> <span>{t("rpI4")}</span></label>
-          </div>
-          <div className="form-row">
             <label htmlFor="rDetail">{t("rpDetail")}</label>
             <input type="range" className="range" id="rDetail" min={1} max={3} defaultValue={2} />
             <div className="range-labs"><span>{t("rpD1")}</span><span>{t("rpD2")}</span><span>{t("rpD3")}</span></div>
           </div>
-          <button className="btn primary block"><IconDownload />{t("rpGen")}</button>
-        </div>
-
-        <div className="span-8">
-          <div style={{ display: "flex", gap: 10, justifyContent: "flex-end", marginBottom: 12 }}>
+          <details className="rp-inc">
+            <summary>{t("rpInc")} ▾</summary>
+            <div>
+              <label className="check"><input type="checkbox" defaultChecked /> <span>{t("rpI1")}</span></label>
+              <label className="check"><input type="checkbox" defaultChecked /> <span>{t("rpI2")}</span></label>
+              <label className="check"><input type="checkbox" defaultChecked /> <span>{t("rpI3")}</span></label>
+              <label className="check"><input type="checkbox" /> <span>{t("rpI4")}</span></label>
+            </div>
+          </details>
+          <div className="rp-actions">
             <button className="btn" onClick={() => downloadSbom()}>{t("sbExport")}</button>
             <button className="btn primary"><IconDownload />{t("rpPdf")}</button>
           </div>
+        </div>
+
+        <div className="span-12">
           <div className="paper">
             <div className="paper-head">
               <div>

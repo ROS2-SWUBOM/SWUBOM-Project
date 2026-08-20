@@ -152,7 +152,7 @@ def build_findings(stage4: dict | None, cve: dict | None, impact: dict | None) -
             "confidence": round(confidence * 100) if confidence <= 1 else round(confidence),
             "status": {"cls": sev, "label": _loc(finding_id)},
             "file": _loc(files[0] if files else "—"),
-            "title": _loc(f"{f.get('package_name', '')} — {finding_id}"),
+            "title": _loc(f"{f.get('package_name', '')}: {finding_id}"),
             "desc": _loc(f.get("description", "")),
         })
 
@@ -168,7 +168,7 @@ def build_findings(stage4: dict | None, cve: dict | None, impact: dict | None) -
             "confidence": 100,
             "status": {"cls": sev, "label": _loc(cve_id)},
             "file": _loc(m.get("purl", "—")),
-            "title": _loc(f"{m.get('package') or m.get('package_name', '')} — {cve_id}"),
+            "title": _loc(f"{m.get('package') or m.get('package_name', '')}: {cve_id}"),
             "desc": _loc(m.get("summary") or m.get("description", "")),
             "cve": cve_id,
             "cvss": str(m.get("cvss_score") or m.get("cvss") or ""),
@@ -202,7 +202,7 @@ def build_actions(findings: dict) -> list[dict]:
         if row.get("cve"):
             fix = row.get("fix", {}).get("en", "")
             title = {"en": f"Upgrade {row['pkg']}", "ko": f"{row['pkg']} 업그레이드"}
-            desc = _loc(f"{row['cve']} — {row['desc']['en'][:120]}")
+            desc = _loc(f"{row['cve']}: {row['desc']['en'][:120]}")
             effect = _loc(fix if fix != "—" else row["cve"])
         else:
             title = {
@@ -427,6 +427,17 @@ def update_summary(
         round(summary["trust"]["scts"] - prev_scts, 2) if prev_scts is not None else 0.0
     )
     updated.append("scan.scanId/trend/sparks/trust.delta")
+
+    # 정합성 검사: im1(도달성 판정 완료 핵심 인터페이스)의 분모는
+    # 등록된 핵심 인터페이스 수(reachability.interfaces)와 일치해야 한다.
+    n_ifaces = len(summary.get("reachability", {}).get("interfaces", []))
+    for m in summary.get("sctsEvidence", {}).get("impact", []):
+        if m.get("labelKey") != "im1":
+            continue
+        denom = str(m.get("value", "")).split("/")[-1].strip()
+        if denom.isdigit() and int(denom) != n_ifaces:
+            print(f"[경고] sctsEvidence.im1 분모({denom}) ≠ 핵심 인터페이스 수({n_ifaces}) "
+                  f"— summary.json의 두 값을 같은 기준으로 맞추세요")
 
     with open(path, "w") as f:
         json.dump(summary, f, ensure_ascii=False, indent=2)

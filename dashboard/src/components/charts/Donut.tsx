@@ -20,7 +20,7 @@ export function Donut({ segments, total, size, subLabel }: Props) {
   const [tip, setTip] = useState<TipState | null>(null);
   const [hover, setHover] = useState<number | null>(null);
 
-  const thick = 25;
+  const thick = Math.max(22, Math.round(size * 0.11));
   const r = (size - thick) / 2 - 10;
   const cx = size / 2, cy = size / 2;
   const sum = segments.reduce((a, s) => a + s.value, 0);
@@ -57,7 +57,9 @@ export function Donut({ segments, total, size, subLabel }: Props) {
             fill="none"
             stroke={s.color}
             strokeWidth={hover === i ? thick + 4 : thick}
-            style={{ cursor: "pointer", filter: hover === i ? "drop-shadow(0 0 6px rgba(120,160,255,.45))" : undefined }}
+            pathLength={1}
+            className="draw-path"
+            style={{ cursor: "pointer", animationDelay: `${i * 110}ms`, transition: "stroke-width .15s" }}
             onMouseMove={(e) =>
               setTip({
                 x: e.clientX,
@@ -78,7 +80,7 @@ export function Donut({ segments, total, size, subLabel }: Props) {
           />
         ))}
         <text x={cx} y={cy - 1} textAnchor="middle" fill="var(--ink)"
-          style={{ fontSize: 36, fontWeight: 800, letterSpacing: "-.03em", fontFamily: "var(--mono)" }}>
+          style={{ fontSize: Math.round(size * 0.17), fontWeight: 800, letterSpacing: "-.03em", fontFamily: "var(--display)" }}>
           {total}
         </text>
         <text x={cx} y={cy + 21} textAnchor="middle" fill="var(--ink-3)" style={{ fontSize: 11 }}>

@@ -18,8 +18,8 @@
         "ko": "experiments/d2/fixtures/network.py"
       },
       "title": {
-        "en": "d2_unknown_network — suspicious network behavior",
-        "ko": "d2_unknown_network — suspicious network behavior"
+        "en": "d2_unknown_network: suspicious network behavior",
+        "ko": "d2_unknown_network: suspicious network behavior"
       },
       "desc": {
         "en": "Network-related API usage was detected multiple times.",
@@ -43,8 +43,8 @@
         "ko": "experiments/d2/fixtures/subprocess.py"
       },
       "title": {
-        "en": "d2_unknown_subprocess — suspicious subprocess behavior",
-        "ko": "d2_unknown_subprocess — suspicious subprocess behavior"
+        "en": "d2_unknown_subprocess: suspicious subprocess behavior",
+        "ko": "d2_unknown_subprocess: suspicious subprocess behavior"
       },
       "desc": {
         "en": "Subprocess or shell execution behavior was detected.",
@@ -68,8 +68,8 @@
         "ko": "experiments/d2/fixtures/obfuscation.py"
       },
       "title": {
-        "en": "d2_unknown_obfuscation — suspicious obfuscation behavior",
-        "ko": "d2_unknown_obfuscation — suspicious obfuscation behavior"
+        "en": "d2_unknown_obfuscation: suspicious obfuscation behavior",
+        "ko": "d2_unknown_obfuscation: suspicious obfuscation behavior"
       },
       "desc": {
         "en": "Decode-to-execute behavior was detected.",
