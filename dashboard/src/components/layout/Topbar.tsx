@@ -77,7 +77,6 @@ export function Topbar({ onSearchOpen }: Props) {
         <button className="icon-btn" aria-label="Toggle theme" onClick={toggle}>
           <IconMoon />
         </button>
-        <button className="avatar" aria-label="Account">SY</button>
       </div>
     </header>
   );

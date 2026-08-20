@@ -5,7 +5,7 @@ import { useI18n } from "../../i18n/I18nContext";
 import type { DictKey } from "../../i18n/dict";
 import type { Summary } from "../../api/types";
 import {
-  IconChat, IconChevronDown, IconCube, IconDoc, IconGauge, IconGear, IconGraph, IconGrid, IconWarn,
+  IconChat, IconCube, IconDoc, IconGauge, IconGear, IconGraph, IconGrid, IconWarn,
 } from "../icons";
 import type { ReactNode } from "react";
 
@@ -97,11 +97,12 @@ export function Sidebar() {
           </div>
           <div className="side-meter"><i style={{ width: `${(scts ?? 0) * 100}%` }} /></div>
         </div>
-        <div className="side-user">
-          <span className="avatar">SY</span>
-          <div className="grow"><b>seyeon</b><span>Administrator</span></div>
-          <span className="chev"><IconChevronDown /></span>
-        </div>
+        {data && (
+          <div className="side-scan">
+            <span>SCAN #{data.scan.scanId}</span>
+            <span>{data.scan.scannedAt.slice(0, 10)}</span>
+          </div>
+        )}
       </div>
     </aside>
   );

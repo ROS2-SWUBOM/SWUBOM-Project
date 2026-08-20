@@ -52,15 +52,15 @@
         "en": [
           ["Parameter load", "bringup_launch.py parses nav2_params.yaml via yaml.load()"],
           ["Process spawn", "bt_navigator executable links the parsed config"],
-          ["Runtime node", "/bt_navigator active — evidence: ros2 node info trace"],
-          ["Publishes", "/cmd_vel (geometry_msgs/Twist) — observed at 20 Hz"],
+          ["Runtime node", "/bt_navigator active, evidence: ros2 node info trace"],
+          ["Publishes", "/cmd_vel (geometry_msgs/Twist), observed at 20 Hz"],
           ["Critical sink", "base motion controller consumes /cmd_vel"]
         ],
         "ko": [
           ["파라미터 로드", "bringup_launch.py가 yaml.load()로 nav2_params.yaml 파싱"],
           ["프로세스 기동", "bt_navigator 실행파일이 파싱된 설정을 링크"],
-          ["런타임 노드", "/bt_navigator 활성 — 증거: ros2 node info 추적"],
-          ["발행", "/cmd_vel (geometry_msgs/Twist) — 20 Hz 관측"],
+          ["런타임 노드", "/bt_navigator 활성, 증거: ros2 node info 추적"],
+          ["발행", "/cmd_vel (geometry_msgs/Twist), 20 Hz 관측"],
           ["핵심 종착점", "주행 구동 컨트롤러가 /cmd_vel 소비"]
         ]
       }
@@ -94,13 +94,13 @@
         "en": [
           ["Static link", "planner_server links libyaml-cpp.so"],
           ["Runtime node", "/planner_server active"],
-          ["Publishes", "/plan — consumed by controller, no direct /cmd_vel edge"],
+          ["Publishes", "/plan, consumed by controller, no direct /cmd_vel edge"],
           ["Verdict", "two runtime perturbation runs failed to reproduce influence"]
         ],
         "ko": [
           ["정적 링크", "planner_server가 libyaml-cpp.so 링크"],
           ["런타임 노드", "/planner_server 활성"],
-          ["발행", "/plan — controller가 소비, /cmd_vel 직접 엣지 없음"],
+          ["발행", "/plan, controller가 소비, /cmd_vel 직접 엣지 없음"],
           ["판정", "런타임 교란 2회에서 영향 재현 실패"]
         ]
       }

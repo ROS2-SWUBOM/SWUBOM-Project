@@ -18,15 +18,16 @@ interface Props {
   ticks?: number;
   xEvery?: number;
   fmt?: (v: number) => string;
+  height?: number; // viewBox height (default 308)
 }
 
-export function LineChart({ series, labels, label, max, ticks = 4, xEvery = 2, fmt }: Props) {
+export function LineChart({ series, labels, label, max, ticks = 4, xEvery = 2, fmt, height = 308 }: Props) {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
   const svgRef = useRef<SVGSVGElement>(null);
   const [tip, setTip] = useState<TipState | null>(null);
   const [crossX, setCrossX] = useState<number | null>(null);
 
-  const W = 720, H = 308, padL = 44, padR = 18, padT = 18, padB = 32;
+  const W = 720, H = height, padL = 44, padR = 18, padT = 18, padB = 32;
   const maxV = max ?? Math.max(...series.flatMap((s) => s.data)) * 1.15;
   const X = (i: number) => padL + (i * (W - padL - padR)) / (labels.length - 1);
   const Y = (v: number) => H - padB - (v / maxV) * (H - padT - padB);
@@ -92,13 +93,16 @@ export function LineChart({ series, labels, label, max, ticks = 4, xEvery = 2, f
           return (
             <g key={s.name}>
               {s.area && (
-                <path d={`${line} L${X(li).toFixed(1)},${H - padB} L${X(0).toFixed(1)},${H - padB} Z`} fill={`url(#ar${uid}${si})`} />
+                <path className="fade-in" style={{ animationDelay: ".6s" }} d={`${line} L${X(li).toFixed(1)},${H - padB} L${X(0).toFixed(1)},${H - padB} Z`} fill={`url(#ar${uid}${si})`} />
               )}
-              <path d={line} fill="none" stroke={s.color} strokeWidth={si === 0 ? 3 : 2.2} strokeLinejoin="round" strokeLinecap="round" />
-              <circle cx={X(li)} cy={Y(s.data[li])} r={si === 0 ? 6 : 4.5} fill={s.color} stroke="var(--surface)" strokeWidth={2.5} />
+              <path d={line} fill="none" stroke={s.color} strokeWidth={si === 0 ? 3 : 2.2} strokeLinejoin="round" strokeLinecap="round"
+                pathLength={1} className="draw-line" style={{ animationDelay: `${si * 150}ms` }} />
+              <circle cx={X(li)} cy={Y(s.data[li])} r={si === 0 ? 6 : 4.5} fill={s.color} stroke="var(--surface)" strokeWidth={2.5}
+                className="pop-in" style={{ animationDelay: `${900 + si * 150}ms` }} />
+              {si === 0 && <circle cx={X(li)} cy={Y(s.data[li])} r={6} fill="none" stroke={s.color} className="ring-pulse" />}
               {si === 0 && (
                 <text x={X(li) - 10} y={Y(s.data[li]) - 13} textAnchor="end" fill="var(--ink)"
-                  style={{ fontSize: 15, fontWeight: 800, fontFamily: "var(--mono)" }}>
+                  style={{ fontSize: 15, fontWeight: 800, fontFamily: "var(--display)" }}>
                   {format(s.data[li])}
                 </text>
               )}

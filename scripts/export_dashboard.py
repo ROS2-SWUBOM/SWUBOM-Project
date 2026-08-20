@@ -6,14 +6,14 @@
 Stage 산출물이 바뀌면 여기만 고치면 된다.
 
 입력 (output/):
-  stage2_metadata.enriched.json   필수 — 패키지 인벤토리·runtime surface·보안 상태
-  cve_findings.json               선택 — vulnerable 플래그
-  stage5_impact.json              선택 — 그래프 노드/엣지 수
-  final_reports_clean/scts_scores.json  선택 — SCTS (behavior/impact 모두 있을 때만 반영)
+  stage2_metadata.enriched.json   필수, 패키지 인벤토리·runtime surface·보안 상태
+  cve_findings.json               선택, vulnerable 플래그
+  stage5_impact.json              선택, 그래프 노드/엣지 수
+  final_reports_clean/scts_scores.json  선택, SCTS (behavior/impact 모두 있을 때만 반영)
 
 출력 (dashboard/public/data/):
-  sbom.json                       항상 — SBOM 탐색기 실데이터
-  summary.json                    --summary 시 — 실측 가능한 필드만 갱신, 나머지(진단·추이 등)는 기존 값 유지
+  sbom.json                       항상, SBOM 탐색기 실데이터
+  summary.json                    --summary 시, 실측 가능한 필드만 갱신, 나머지(진단·추이 등)는 기존 값 유지
 
 사용:
   python scripts/export_dashboard.py            # sbom.json만
@@ -116,7 +116,7 @@ def build_sbom(stage2: dict, cve: dict | None, licenses: dict[str, str]) -> list
 
 
 def aggregate_runtime_surface(stage2: dict) -> dict:
-    """워크스페이스 전체 runtime surface — 패키지 간 중복(전역 오염) 제거를 위해
+    """워크스페이스 전체 runtime surface, 패키지 간 중복(전역 오염) 제거를 위해
     고유 경로 기준으로 집계한다."""
     key_map = {
         "executables": "executables",
@@ -199,6 +199,18 @@ def update_summary(stage2: dict, impact: dict | None, scts: dict | None) -> list
         )
         updated.append("trust")
 
+    # 정합성 검사: im1(도달성 판정 완료 핵심 인터페이스)의 분모는
+    # 등록된 핵심 인터페이스 수(reachability.interfaces)와 일치해야 한다.
+    # (과거에 취약 구성요소 판정 수 8을 인터페이스 수로 잘못 적은 사례가 있음)
+    n_ifaces = len(summary.get("reachability", {}).get("interfaces", []))
+    for m in summary.get("sctsEvidence", {}).get("impact", []):
+        if m.get("labelKey") != "im1":
+            continue
+        denom = str(m.get("value", "")).split("/")[-1].strip()
+        if denom.isdigit() and int(denom) != n_ifaces:
+            print(f"[경고] sctsEvidence.im1 분모({denom}) ≠ 핵심 인터페이스 수({n_ifaces}) "
+                  f"— summary.json의 두 값을 같은 기준으로 맞추세요")
+
     with open(path, "w") as f:
         json.dump(summary, f, ensure_ascii=False, indent=2)
         f.write("\n")
@@ -239,7 +251,7 @@ def main() -> None:
         print(f"[summary.json] 실측 갱신: {', '.join(updated)}")
         print("[summary.json] 목데이터 유지: severity, topAffected, reachability, trend"
               + ("" if "trust" in updated else ", trust(SCTS partial)"))
-    print("완료 — dashboard/public/data/ 갱신됨")
+    print("완료, dashboard/public/data/ 갱신됨")
 
 
 if __name__ == "__main__":

@@ -13,7 +13,7 @@ export function Gauge({ value, size, thick, showNum = false }: Props) {
   const gid = useId().replace(/[^a-zA-Z0-9]/g, "");
   const r = (size - thick) / 2 - 2;
   const cx = size / 2, cy = size / 2;
-  const start = -Math.PI * 0.75;
+  const start = Math.PI * 0.75; // opens at the bottom: lower-left → top → lower-right
   const span = Math.PI * 1.5;
 
   const ticks = Array.from({ length: 11 }, (_, i) => {
@@ -38,11 +38,25 @@ export function Gauge({ value, size, thick, showNum = false }: Props) {
       {ticks.map((t, i) => (
         <line key={i} {...t} stroke="var(--axis)" strokeWidth={1} />
       ))}
-      <path d={arcPath(cx, cy, r, start, start + span * value)} fill="none" stroke={`url(#${gid})`} strokeWidth={thick} />
+      <path
+        d={arcPath(cx, cy, r, start, start + span * Math.max(value, 0.001))}
+        fill="none" stroke={`url(#${gid})`} strokeWidth={thick} strokeLinecap="butt"
+        pathLength={1} className="draw-path"
+      />
+      {(() => {
+        const a = start + span * value;
+        const ex = cx + r * Math.cos(a), ey = cy + r * Math.sin(a);
+        return (
+          <>
+            <circle cx={ex} cy={ey} r={thick * 0.42} fill="var(--accent-2)" className="pop-in" style={{ animationDelay: "1s" }} />
+            <circle cx={ex} cy={ey} r={thick * 0.42} fill="none" stroke="var(--accent-2)" strokeWidth={1.5} className="gauge-end" />
+          </>
+        );
+      })()}
       {showNum && (
         <text
           x={cx} y={cy + 1} textAnchor="middle" dominantBaseline="middle" fill="var(--ink)"
-          style={{ fontSize: 15, fontWeight: 800, fontFamily: "var(--mono)" }}
+          style={{ fontSize: 15, fontWeight: 800, fontFamily: "var(--display)" }}
         >
           {value.toFixed(2)}
         </text>

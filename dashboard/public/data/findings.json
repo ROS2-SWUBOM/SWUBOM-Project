@@ -6,7 +6,7 @@
       "status": { "cls": "crit", "label": { "en": "Reachable → /cmd_vel", "ko": "Reachable → /cmd_vel" } },
       "fix": { "en": "Fixed in 5.4", "ko": "5.4에서 수정" },
       "file": { "en": "nav2_bringup/launch/bringup_launch.py", "ko": "nav2_bringup/launch/bringup_launch.py" },
-      "title": { "en": "PyYAML 5.3.1 — unsafe deserialization", "ko": "PyYAML 5.3.1 — 안전하지 않은 역직렬화" },
+      "title": { "en": "PyYAML 5.3.1: unsafe deserialization", "ko": "PyYAML 5.3.1: 안전하지 않은 역직렬화" },
       "desc": {
         "en": "yaml.load() without SafeLoader allows arbitrary code execution when parsing attacker-supplied parameter files. The parse result feeds bt_navigator parameter loading.",
         "ko": "SafeLoader 없는 yaml.load() 호출로, 조작된 파라미터 파일 파싱 시 임의 코드 실행이 가능합니다. 파싱 결과가 bt_navigator 파라미터 로딩에 그대로 유입됩니다."
@@ -18,7 +18,7 @@
       "status": { "cls": "crit", "label": { "en": "Reachable → /cmd_vel", "ko": "Reachable → /cmd_vel" } },
       "fix": { "en": "Fixed in 1.22", "ko": "1.22에서 수정" },
       "file": { "en": "nav2_simple_commander/costmap_2d.py", "ko": "nav2_simple_commander/costmap_2d.py" },
-      "title": { "en": "numpy 1.21.5 — buffer over-read in array parsing", "ko": "numpy 1.21.5 — 배열 파싱 버퍼 초과 읽기" },
+      "title": { "en": "numpy 1.21.5: buffer over-read in array parsing", "ko": "numpy 1.21.5: 배열 파싱 버퍼 초과 읽기" },
       "desc": {
         "en": "Incomplete string comparison in array-parsing path. Costmap ingestion consumes external map data before velocity command generation.",
         "ko": "배열 파싱 경로의 불완전한 문자열 비교 결함. 속도 명령 생성 전 단계에서 costmap이 외부 지도 데이터를 수신합니다."
@@ -30,7 +30,7 @@
       "status": { "cls": "ok", "label": { "en": "Verified not reachable", "ko": "Verified Not Reachable" } },
       "fix": { "en": "Fixed in 65.5.1", "ko": "65.5.1에서 수정" },
       "file": { "en": "build-time only · not in runtime closure", "ko": "빌드 타임 전용 · 런타임 클로저에 없음" },
-      "title": { "en": "setuptools 59.6.0 — ReDoS in package_index", "ko": "setuptools 59.6.0 — package_index ReDoS" },
+      "title": { "en": "setuptools 59.6.0: ReDoS in package_index", "ko": "setuptools 59.6.0: package_index ReDoS" },
       "desc": {
         "en": "Regular-expression denial of service. Runtime evidence confirms the vulnerable module is never imported by any deployed executable.",
         "ko": "정규식 서비스 거부(ReDoS) 취약점. 런타임 증거상 취약 모듈이 어떤 배포 실행파일에서도 import되지 않음이 확인되었습니다."
@@ -42,7 +42,7 @@
       "status": { "cls": "med", "label": { "en": "Needs evidence", "ko": "Needs Evidence" } },
       "fix": { "en": "Patched in 0.8", "ko": "0.8에서 패치" },
       "file": { "en": "nav2_amcl parameter parsing", "ko": "nav2_amcl 파라미터 파싱" },
-      "title": { "en": "libyaml-cpp 0.7.0 — uncontrolled recursion", "ko": "libyaml-cpp 0.7.0 — 무제한 재귀" },
+      "title": { "en": "libyaml-cpp 0.7.0: uncontrolled recursion", "ko": "libyaml-cpp 0.7.0: 무제한 재귀" },
       "desc": {
         "en": "Deeply nested YAML can exhaust the stack. Static linkage confirmed; runtime trace for the parse entrypoint not yet collected.",
         "ko": "깊게 중첩된 YAML이 스택을 고갈시킬 수 있습니다. 정적 링크는 확인됐으나 파싱 진입점의 런타임 추적은 미수집 상태입니다."
@@ -90,7 +90,7 @@
       "file": { "en": "package.xml", "ko": "package.xml" },
       "title": { "en": "Declared dependency never linked", "ko": "선언됐지만 링크되지 않는 의존성" },
       "desc": {
-        "en": "Build-depend on nav2_msgs declared but no symbol, include, or runtime edge found. Candidate for manifest cleanup — inflates the SBOM surface.",
+        "en": "Build-depend on nav2_msgs declared but no symbol, include, or runtime edge found. Candidate for manifest cleanup, inflates the SBOM surface.",
         "ko": "nav2_msgs build-depend가 선언됐으나 심볼·include·런타임 엣지가 발견되지 않았습니다. SBOM 표면을 부풀리는 항목으로 매니페스트 정리 후보입니다."
       }
     },

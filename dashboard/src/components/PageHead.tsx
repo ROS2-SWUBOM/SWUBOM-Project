@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 interface Props {
   code: string;
-  title: string;
+  title: ReactNode;
   sub?: ReactNode;
   actions?: ReactNode;
 }

@@ -176,3 +176,4 @@ export interface SbomPackage {
   vulnerable?: boolean;
   links: string[];
 }
+

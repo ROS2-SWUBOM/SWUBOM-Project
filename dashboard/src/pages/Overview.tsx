@@ -5,31 +5,33 @@ import { getSummary } from "../api/client";
 import { useI18n } from "../i18n/I18nContext";
 import { PageHead } from "../components/PageHead";
 import { PageError, PageLoading } from "../components/DataState";
-import { Ticker } from "../components/Ticker";
 import { Sparkline } from "../components/charts/Sparkline";
 import { Gauge } from "../components/charts/Gauge";
-import { Donut } from "../components/charts/Donut";
 import { LineChart } from "../components/charts/LineChart";
-import {
-  IconArrowRight, IconCheck, IconCheckCircle, IconCube, IconGauge, IconInfo, IconWarn,
-} from "../components/icons";
+import { Drawer } from "../components/Drawer";
+import { Tap } from "../components/Tap";
+import { useCountUp } from "../hooks/useCountUp";
+import { Num } from "../components/Num";
+import { IconCheck, IconCheckCircle, IconCube, IconGauge, IconWarn } from "../components/icons";
 import type { DictKey } from "../i18n/dict";
 
-const ACTIONS: {
+interface Action {
   stripe: string;
   titleKey: DictKey; descKey: DictKey; effectKey: DictKey; effect2Key: DictKey;
   to: string;
-}[] = [
-  { stripe: "var(--crit)", titleKey: "ac1T", descKey: "ac1D", effectKey: "ac1E", effect2Key: "ac1E2", to: "/assistant" },
-  { stripe: "var(--high)", titleKey: "ac2T", descKey: "ac2D", effectKey: "ac2E", effect2Key: "ac2E2", to: "/findings" },
-  { stripe: "var(--med)", titleKey: "ac3T", descKey: "ac3D", effectKey: "ac3E", effect2Key: "ac3E2", to: "/sbom" },
+  meta: string;
+}
+
+const ACTIONS: Action[] = [
+  { stripe: "var(--crit)", titleKey: "ac1T", descKey: "ac1D", effectKey: "ac1E", effect2Key: "ac1E2", to: "/assistant", meta: "CVE-2020-14343 · nav2_bt_navigator · /cmd_vel" },
+  { stripe: "var(--high)", titleKey: "ac2T", descKey: "ac2D", effectKey: "ac2E", effect2Key: "ac2E2", to: "/findings", meta: "CVE-2021-34141 · nav2_controller" },
+  { stripe: "var(--med)", titleKey: "ac3T", descKey: "ac3D", effectKey: "ac3E", effect2Key: "ac3E2", to: "/sbom", meta: "vendor_slam_driver · provenance" },
 ];
 
 /* 주 단위 스캔 데이터이므로 7d≈최근 2회, 30d≈최근 5회, 90d≈12회 스캔으로 매핑 */
 const RANGE_POINTS = { "7d": 2, "30d": 5, "90d": 12 } as const;
 type Range = keyof typeof RANGE_POINTS;
 
-/* 스파크라인 마지막 두 점의 차 = 직전 스캔 대비 증감 */
 const sparkDelta = (spark: number[]): number =>
   spark.length >= 2 ? spark[spark.length - 1] - spark[spark.length - 2] : 0;
 
@@ -46,19 +48,16 @@ export function Overview() {
   const { t, lang } = useI18n();
   const { data, error, loading, refetch } = useApi(getSummary);
   const [range, setRange] = useState<Range>("30d");
+  const [detail, setDetail] = useState<Action | null>(null);
+  const sctsAnim = useCountUp(data?.trust.scts ?? 0, 1100, 2);
 
   if (loading) return <PageLoading />;
   if (error || !data) return <PageError error={error} onRetry={refetch} />;
 
-  const { kpi, trust, severity, topAffected, ecosystems, runtimeSurface, reachability, trend, scan } = data;
-  const sevTotal = severity.critical + severity.high + severity.medium + severity.low;
-  const ecoTotal = ecosystems.ros + ecosystems.apt + ecosystems.pip + ecosystems.unknown;
-  const maxAffected = Math.max(...topAffected.map((p) => p.findings));
-  /* KPI 서브텍스트 — 전부 스캔 데이터에서 파생 (DB 연동 시 자동 갱신) */
+  const { kpi, trust, trend, scan, reachability } = data;
   const pkgDelta = sparkDelta(kpi.packagesSpark);
   const findDelta = sparkDelta(kpi.findingsSpark);
   const sctsDelta = trust.delta;
-  const reachTotal = reachability.reachable + reachability.verifiedNotReachable + reachability.evidenceMissing;
   const arrow = (d: number) => (d > 0 ? "▲" : d < 0 ? "▼" : "·");
 
   return (
@@ -76,259 +75,157 @@ export function Overview() {
         }
       />
 
-      <Ticker />
-
       <div className="grid">
-        {/* KPI row */}
-        <div className="card kpi">
-          <div className="kpi-top">
-            <div className="kpi-ic"><IconCube size={16} /></div>
-            <span className="kpi-lab">{t("kPkgs")}</span>
-          </div>
-          <div className="kpi-row">
-            <span className="kpi-val">{kpi.packages}</span>
-            <Sparkline data={kpi.packagesSpark} />
-          </div>
-          <span className={`kpi-delta ${pkgDelta > 0 ? "up" : pkgDelta < 0 ? "down" : "flat"}`}>
-            {lang === "ko"
-              ? `${arrow(pkgDelta)} 직전 스캔 대비 ${pkgDelta > 0 ? "+" : ""}${pkgDelta || "±0"}`
-              : `${arrow(pkgDelta)} ${pkgDelta > 0 ? "+" : ""}${pkgDelta || "±0"} vs last scan`}
-          </span>
-        </div>
-
-        <div className="card kpi">
-          <div className="kpi-top">
-            <div className="kpi-ic"><IconCheckCircle /></div>
-            <span className="kpi-lab">{t("kComp")}</span>
-          </div>
-          <div className="kpi-row">
-            <span className="kpi-val">{kpi.components}</span>
-            <Sparkline data={kpi.componentsSpark} color="var(--accent-2)" />
-          </div>
-          <span className="kpi-delta flat">
-            {lang === "ko"
-              ? `증거 커버리지 ${(scan.evidenceCoverage * 100).toFixed(1)}%`
-              : `${(scan.evidenceCoverage * 100).toFixed(1)}% evidence coverage`}
-          </span>
-        </div>
-
-        <div className="card kpi warn">
-          <div className="kpi-top">
-            <div className="kpi-ic"><IconWarn size={16} /></div>
-            <span className="kpi-lab">{t("kFind")}</span>
-          </div>
-          <div className="kpi-row">
-            <span className="kpi-val">
-              {kpi.openFindings}{" "}
-              <small><span className="badge crit" style={{ verticalAlign: 3 }}>Critical {kpi.criticalFindings}</span></small>
-            </span>
-            <Sparkline data={kpi.findingsSpark} color="var(--crit)" />
-          </div>
-          <span className={`kpi-delta ${findDelta < 0 ? "down" : findDelta > 0 ? "up" : "flat"}`}>
-            {lang === "ko"
-              ? findDelta < 0 ? `▼ 직전 스캔 대비 ${-findDelta}건 해결` : findDelta > 0 ? `▲ 직전 스캔 대비 +${findDelta}건` : "· 직전 스캔과 동일"
-              : findDelta < 0 ? `▼ ${-findDelta} resolved vs last scan` : findDelta > 0 ? `▲ +${findDelta} vs last scan` : "· unchanged vs last scan"}
-          </span>
-        </div>
-
-        <div className="card kpi">
-          <div className="kpi-top">
-            <div className="kpi-ic"><IconGauge size={16} /></div>
-            <span className="kpi-lab">{t("kScts")}</span>
-          </div>
-          <div className="kpi-row">
-            <span className="kpi-val">{trust.scts.toFixed(2)} <small>/ 1.00</small></span>
-            <span className="kpi-gauge"><Gauge value={trust.scts} size={66} thick={7} showNum /></span>
-          </div>
-          <span className={`kpi-delta ${sctsDelta > 0 ? "up" : sctsDelta < 0 ? "down" : "flat"}`}>
-            {lang === "ko"
-              ? `${arrow(sctsDelta)} 직전 스캔 대비 ${sctsDelta > 0 ? "+" : ""}${sctsDelta.toFixed(2)}`
-              : `${arrow(sctsDelta)} ${sctsDelta > 0 ? "+" : ""}${sctsDelta.toFixed(2)} vs last scan`}
-          </span>
-        </div>
-
-        {/* Action center */}
-        <div className="card scts-panel">
-          <div className="card-head">
-            <h2>{t("acT")}</h2>
-            <span className="hint">{t("acH")}</span>
-            <Link className="more" to="/findings">{t("allFind")}</Link>
-          </div>
-          {ACTIONS.map((a) => (
-            <div className="action" key={a.titleKey} style={{ borderLeft: `3px solid ${a.stripe}` }}>
-              <div className="a-body">
-                <b>{t(a.titleKey)}</b>
-                <span>{t(a.descKey)}</span>
-              </div>
-              <div className="a-eff">
-                <i>{t("effect")}</i>
-                <b>{t(a.effectKey)}</b>
-                <span>{t(a.effect2Key)}</span>
-              </div>
-              <Link className="btn" to={a.to}>{t("acBtn")}</Link>
+        {/* HERO — action required + SCTS */}
+        <section className="hero">
+          <div className="hero-col">
+            <div className="hero-lab">
+              {t("ovActionsT")} · {ACTIONS.length}
+              <span style={{ color: "var(--ink-3)", fontWeight: 500, letterSpacing: 0, textTransform: "none" }}>{t("acH")}</span>
+              <Link className="more" to="/findings">{t("allFind")}</Link>
             </div>
-          ))}
-          <div className="trust-strip">
-            <div className="ts-gauge">
-              <Gauge value={trust.scts} size={126} thick={12} />
-              <div className="scts-final-num">
-                <b>{trust.scts.toFixed(2)}</b>
-                <span>SCTS · <span style={{ color: "var(--good)", fontWeight: 750 }}>{t("good")}</span></span>
-              </div>
-            </div>
-            <div className="ts-meters">
-              <div className="ts-row">
-                <span>{t("behavior")}</span>
-                <div className="trust-meter"><i style={{ width: `${trust.behavior * 100}%`, background: "var(--c-apt)" }} /></div>
-                <b>{trust.behavior.toFixed(2)}</b>
-              </div>
-              <div className="ts-row">
-                <span>{t("impactT")}</span>
-                <div className="trust-meter"><i style={{ width: `${trust.impact * 100}%`, background: "var(--accent)" }} /></div>
-                <b>{trust.impact.toFixed(2)}</b>
-              </div>
-              <div className="iso-line" style={{ marginBottom: 8 }}>
-                <IconCheck />
-                <span>
-                  {lang === "ko"
-                    ? `격리 ${reachability.verifiedNotReachable}건 검증(미도달) → Impact 감점 완화 적용`
-                    : `${reachability.verifiedNotReachable} isolated (verified not reachable) → Impact deduction relief applied`}
+            {ACTIONS.map((a, i) => (
+              <Tap key={a.titleKey} className="act-row" style={{ borderLeftColor: a.stripe, "--i": i } as React.CSSProperties} onClick={() => setDetail(a)} hint={t("ovDetail")} label={t(a.titleKey)}>
+                <span className="a-n" style={{ color: a.stripe }}>{String(i + 1).padStart(2, "0")}</span>
+                <span className="a-t">
+                  {t(a.titleKey)}
+                  <small>{a.meta}</small>
                 </span>
-              </div>
-              <p className="ts-foot">
-                <span className="scale-hint">{t("scaleHint")}</span>
-                <span className="mono">
-                  SCTS = {trust.behaviorWeight} × Behavior + {trust.impactWeight} × Impact
+                <span className="a-eff">
+                  <b>{t(a.effectKey)}</b>
+                  <span>{t(a.effect2Key)}</span>
                 </span>
-                <Link className="more" to="/scts">{t("tsCalc")}</Link>
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* Severity distribution */}
-        <div className="card span-5">
-          <div className="card-head">
-            <h2>{t("sevDistT")}</h2>
-            <Link className="more" to="/findings">{t("allFind")}</Link>
-          </div>
-          <div style={{ display: "flex", alignItems: "center", gap: 20, flexWrap: "wrap" }}>
-            <div style={{ flex: "0 0 220px" }}>
-              <Donut
-                segments={[
-                  { name: t("sevC"), value: severity.critical, color: "var(--crit)" },
-                  { name: t("sevH"), value: severity.high, color: "var(--high)" },
-                  { name: t("sevM"), value: severity.medium, color: "var(--med)" },
-                  { name: t("sevL"), value: severity.low, color: "var(--low)" },
-                ]}
-                total={sevTotal}
-                size={210}
-                subLabel={lang === "ko" ? "미해결 진단" : "open findings"}
-              />
-            </div>
-            <div className="sev-summary" style={{ flex: 1, minWidth: 170 }}>
-              {([
-                ["sevC", severity.critical, "var(--crit)"],
-                ["sevH", severity.high, "var(--high)"],
-                ["sevM", severity.medium, "var(--med)"],
-                ["sevL", severity.low, "var(--low)"],
-              ] as [DictKey, number, string][]).map(([k, v, c]) => (
-                <div className="sev-line" key={k}>
-                  <i style={{ background: c }} />
-                  <span>{t(k)}</span>
-                  <span className="track"><i style={{ width: `${Math.round((v / sevTotal) * 100)}%`, background: c }} /></span>
-                  <b>{v}</b>
-                </div>
-              ))}
-            </div>
-          </div>
-          <div className="sec-lab">{t("topAffT")}</div>
-          <div className="top-pkgs">
-            {topAffected.map((p) => (
-              <div className="top-pkg" key={p.name}>
-                <span className="mono">{p.name}</span>
-                <span className="track"><i style={{ width: `${Math.round((p.findings / maxAffected) * 100)}%` }} /></span>
-                <b>{p.findings}</b>
-              </div>
+              </Tap>
             ))}
+          </div>
+
+          <div className="hero-col split">
+            <div className="hero-lab">
+              SCTS · Supply-Chain Trust Score
+              <Link className="more" to="/scts">{t("ovSctsMore")}</Link>
+            </div>
+            <div style={{ display: "flex", alignItems: "center", gap: 22 }}>
+              <div className="hero-gauge">
+                <Gauge value={trust.scts} size={220} thick={16} />
+                <div className="scts-final-num">
+                  <b>{sctsAnim.toFixed(2)}</b>
+                  <span>SCTS · <span style={{ color: "var(--good)", fontWeight: 750 }}>{t("good")}</span></span>
+                </div>
+              </div>
+              <div style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 12 }}>
+                <span className={`kpi-delta ${sctsDelta > 0 ? "up" : sctsDelta < 0 ? "down" : "flat"}`} style={{ fontSize: 14 }}>
+                  {lang === "ko"
+                    ? `${arrow(sctsDelta)} 직전 스캔 대비 ${sctsDelta > 0 ? "+" : ""}${sctsDelta.toFixed(2)}`
+                    : `${arrow(sctsDelta)} ${sctsDelta > 0 ? "+" : ""}${sctsDelta.toFixed(2)} vs last scan`}
+                </span>
+                <p className="hero-note" style={{ margin: 0 }}>
+                  {lang === "ko"
+                    ? <>{t("behavior")} × {trust.behaviorWeight} + {t("impactT")} × {trust.impactWeight} · 마지막 평가 스캔 <span className="mono">#{scan.scanId}</span></>
+                    : <>{t("behavior")} × {trust.behaviorWeight} + {t("impactT")} × {trust.impactWeight} · last evaluated at scan <span className="mono">#{scan.scanId}</span></>}
+                </p>
+                <div className="iso-line">
+                  <IconCheck />
+                  <span>
+                    {lang === "ko"
+                      ? `격리 ${reachability.verifiedNotReachable}건 검증 → Impact 감점 완화`
+                      : `${reachability.verifiedNotReachable} isolated verified → Impact relief`}
+                  </span>
+                </div>
+              </div>
+            </div>
+            <div className="tm-row">
+              <span>{t("behavior")}<small>weight × {trust.behaviorWeight}</small></span>
+              <div className="tm-track" style={{ height: 14 }}><i className="grow-x" style={{ width: `${trust.behavior * 100}%`, background: "var(--c-apt)" }} /></div>
+              <b><Num value={trust.behavior} decimals={2} /></b>
+            </div>
+            <div className="tm-row">
+              <span>{t("impactT")}<small>weight × {trust.impactWeight}</small></span>
+              <div className="tm-track" style={{ height: 14 }}><i className="grow-x" style={{ width: `${trust.impact * 100}%`, background: "var(--accent)", animationDelay: "120ms" }} /></div>
+              <b><Num value={trust.impact} decimals={2} /></b>
+            </div>
+          </div>
+        </section>
+
+        {/* KPI row */}
+        <div className="kpi-row-grid">
+          <div className="card kpi">
+            <div className="kpi-top"><div className="kpi-ic"><IconCube size={16} /></div><span className="kpi-lab">{t("kPkgs")}</span></div>
+            <div className="kpi-row"><span className="kpi-val"><Num value={kpi.packages} /></span><Sparkline data={kpi.packagesSpark} /></div>
+            <span className={`kpi-delta ${pkgDelta > 0 ? "up" : pkgDelta < 0 ? "down" : "flat"}`}>
+              {lang === "ko" ? `${arrow(pkgDelta)} 직전 스캔 대비 ${pkgDelta > 0 ? "+" : ""}${pkgDelta || "±0"}` : `${arrow(pkgDelta)} ${pkgDelta > 0 ? "+" : ""}${pkgDelta || "±0"} vs last scan`}
+            </span>
+          </div>
+          <div className="card kpi">
+            <div className="kpi-top"><div className="kpi-ic"><IconCheckCircle /></div><span className="kpi-lab">{t("kComp")}</span></div>
+            <div className="kpi-row"><span className="kpi-val"><Num value={kpi.components} format={(v) => Math.round(v).toLocaleString()} /></span><Sparkline data={kpi.componentsSpark} color="var(--accent-2)" /></div>
+            <span className="kpi-delta flat">
+              {lang === "ko" ? `증거 커버리지 ${(scan.evidenceCoverage * 100).toFixed(1)}%` : `${(scan.evidenceCoverage * 100).toFixed(1)}% evidence coverage`}
+            </span>
+          </div>
+          <div className="card kpi warn">
+            <div className="kpi-top"><div className="kpi-ic"><IconWarn size={16} /></div><span className="kpi-lab">{t("kFind")}</span></div>
+            <div className="kpi-row">
+              <span className="kpi-val"><Num value={kpi.openFindings} /> <small><span className="badge crit" style={{ verticalAlign: 3 }}>Critical {kpi.criticalFindings}</span></small></span>
+              <Sparkline data={kpi.findingsSpark} color="var(--crit)" />
+            </div>
+            <span className={`kpi-delta ${findDelta < 0 ? "down" : findDelta > 0 ? "up" : "flat"}`}>
+              {lang === "ko"
+                ? findDelta < 0 ? `▼ 직전 스캔 대비 ${-findDelta}건 해결` : findDelta > 0 ? `▲ 직전 스캔 대비 +${findDelta}건` : "· 직전 스캔과 동일"
+                : findDelta < 0 ? `▼ ${-findDelta} resolved vs last scan` : findDelta > 0 ? `▲ +${findDelta} vs last scan` : "· unchanged vs last scan"}
+            </span>
+          </div>
+          <div className="card kpi">
+            <div className="kpi-top"><div className="kpi-ic"><IconGauge size={16} /></div><span className="kpi-lab">{t("kScts")}</span></div>
+            <div className="kpi-row">
+              <span className="kpi-val"><Num value={trust.scts} decimals={2} duration={1100} /></span>
+              <span className="kpi-gauge"><Gauge value={trust.scts} size={56} thick={6} /></span>
+            </div>
+            <span className={`kpi-delta ${sctsDelta > 0 ? "up" : sctsDelta < 0 ? "down" : "flat"}`}>
+              {lang === "ko" ? `${arrow(sctsDelta)} 직전 스캔 대비 ${sctsDelta > 0 ? "+" : ""}${sctsDelta.toFixed(2)}` : `${arrow(sctsDelta)} ${sctsDelta > 0 ? "+" : ""}${sctsDelta.toFixed(2)} vs last scan`}
+            </span>
           </div>
         </div>
 
         {/* Findings over time */}
-        <div className="card span-7">
+        <div className="card span-12">
           <div className="card-head">
             <h2>{t("fotT")}</h2>
             <span className="hint">{t("fotH")}</span>
+            <Link className="more" to="/findings">{t("allFind")}</Link>
           </div>
           <LineChart
             label="Findings over time"
             labels={trend.labels.slice(-RANGE_POINTS[range])}
             max={190}
+            height={215}
             xEvery={range === "90d" ? 2 : 1}
             series={[
               { name: "Open", data: trend.openFindings.slice(-RANGE_POINTS[range]), color: "var(--accent)", area: true },
               { name: "Critical", data: trend.criticalFindings.slice(-RANGE_POINTS[range]), color: "var(--crit)" },
             ]}
           />
-        </div>
-
-        {/* Ecosystem breakdown */}
-        <div className="card span-5">
-          <div className="card-head">
-            <h2>{t("ecoT")}</h2>
-            <span className="hint">{ecoTotal}{lang === "ko" ? "" : " "}{t("ecoH")}</span>
-          </div>
-          <div className="eco-bar" role="img" aria-label={`ROS ${ecosystems.ros}, apt ${ecosystems.apt}, pip ${ecosystems.pip}, unknown ${ecosystems.unknown}`}>
-            <i style={{ width: `${(ecosystems.ros / ecoTotal) * 100}%`, background: "var(--c-ros)" }} />
-            <i style={{ width: `${(ecosystems.apt / ecoTotal) * 100}%`, background: "var(--c-apt)" }} />
-            <i style={{ width: `${(ecosystems.pip / ecoTotal) * 100}%`, background: "var(--c-pip)" }} />
-            <i style={{ width: `${(ecosystems.unknown / ecoTotal) * 100}%`, background: "var(--c-unk)" }} />
-          </div>
           <div className="legend">
-            <span><i style={{ background: "var(--c-ros)" }} />ROS · {ecosystems.ros}</span>
-            <span><i style={{ background: "var(--c-apt)" }} />apt · {ecosystems.apt}</span>
-            <span><i style={{ background: "var(--c-pip)" }} />pip · {ecosystems.pip}</span>
-            <span><i style={{ background: "var(--c-unk)" }} />{t("unknown")} · {ecosystems.unknown}</span>
-          </div>
-          <div className="sec-lab" style={{ marginTop: 18 }}>{t("rtT")}</div>
-          <div className="rt-strip">
-            <div className="rt-cell"><b>{runtimeSurface.executables}</b><span>{t("rtExe")}</span></div>
-            <div className="rt-cell"><b>{runtimeSurface.libraries}</b><span>{t("rtLib")}</span></div>
-            <div className="rt-cell"><b>{runtimeSurface.launchFiles}</b><span>{t("rtLaunch")}</span></div>
-            <div className="rt-cell"><b>{runtimeSurface.pluginLibs}</b><span>{t("rtPlugin")}</span></div>
-            <div className="rt-cell"><b>{runtimeSurface.msgInterfaces}</b><span>{t("rtMsg")}</span></div>
-          </div>
-        </div>
-
-        {/* Reachability */}
-        <div className="card span-12">
-          <div className="card-head">
-            <h2>{t("reachT")}</h2>
-            <span className="hint">
-              {lang === "ko" ? `등록된 제어 인터페이스 ${reachTotal}개` : `${reachTotal} registered control interfaces`}
-              {" · "}<span className="mono">{reachability.interfaces.slice(0, 3).join(" · ")} …</span>
-            </span>
-            <Link className="more" to="/impact">{t("toImpact")}</Link>
-          </div>
-          <div className="reach-row">
-            <div className="reach-card">
-              <div className="reach-ic" style={{ background: "var(--crit-wash)", color: "var(--crit)" }}><IconArrowRight /></div>
-              <div><b>{reachability.reachable}</b><span>{t("reach1")}</span></div>
-              <span className="badge crit plain" style={{ marginLeft: "auto" }}>{t("reach1B")}</span>
-            </div>
-            <div className="reach-card">
-              <div className="reach-ic" style={{ background: "var(--low-wash)", color: "var(--good)" }}><IconCheck /></div>
-              <div><b>{reachability.verifiedNotReachable}</b><span>{t("reach2")}</span></div>
-              <span className="badge ok plain" style={{ marginLeft: "auto" }}>{t("reach2B")}</span>
-            </div>
-            <div className="reach-card">
-              <div className="reach-ic" style={{ background: "var(--med-wash)", color: "var(--med)" }}><IconInfo /></div>
-              <div><b>{reachability.evidenceMissing}</b><span>{t("reach3")}</span></div>
-              <span className="badge med plain" style={{ marginLeft: "auto" }}>{t("reach3B")}</span>
-            </div>
+            <span><i style={{ background: "var(--accent)" }} />Open</span>
+            <span><i style={{ background: "var(--crit)" }} />Critical</span>
           </div>
         </div>
       </div>
+
+      <Drawer open={detail != null} onClose={() => setDetail(null)} eyebrow={t("ovActionsT")} title={detail ? t(detail.titleKey) : ""}>
+        {detail && (
+          <>
+            <div className="hero-sub" style={{ marginBottom: 16 }}>
+              <div><b style={{ color: "var(--accent-ink)", fontSize: 26 }}>{t(detail.effectKey)}</b><span>{t("effect")}</span></div>
+              <div><b style={{ fontSize: 26 }}>{t(detail.effect2Key)}</b><span>&nbsp;</span></div>
+            </div>
+            <p>{t(detail.descKey)}</p>
+            <div className="sec-lab">{lang === "ko" ? "관련 항목" : "Related"}</div>
+            <div className="link-item"><span className="mono">{detail.meta}</span></div>
+            <div className="sec-lab">{lang === "ko" ? "바로가기" : "Go to"}</div>
+            <Link className="btn primary block" to={detail.to} onClick={() => setDetail(null)}>{t("acBtn")}</Link>
+          </>
+        )}
+      </Drawer>
     </>
   );
 }
