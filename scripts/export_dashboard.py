@@ -481,6 +481,7 @@ def build_workspaces() -> list[dict]:
             "ecosystems": s12.get("ecosystems") or {},
             "findings": s4.get("total", 0),
             "findingsBySeverity": s4.get("by_severity") or {},
+            "findingsDetail": s4.get("detail") or [],
             "nisScore": (d.get("nis") or {}).get("score_pct"),
             "graphNodes": gs.get("node_count", 0),
             "graphEdges": gs.get("edge_count", 0),

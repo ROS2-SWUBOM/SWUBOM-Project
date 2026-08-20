@@ -14,6 +14,32 @@
       "medium": 3,
       "high": 1
     },
+    "findingsDetail": [
+      {
+        "package": "nav2_core",
+        "finding": "unverified_known_package",
+        "severity": "medium",
+        "confidence": 0.75
+      },
+      {
+        "package": "dwb_plugins",
+        "finding": "plugin_library_mismatch",
+        "severity": "high",
+        "confidence": 0.85
+      },
+      {
+        "package": "nav2_dwb_controller",
+        "finding": "unverified_known_package",
+        "severity": "medium",
+        "confidence": 0.75
+      },
+      {
+        "package": "navigation2",
+        "finding": "unverified_known_package",
+        "severity": "medium",
+        "confidence": 0.75
+      }
+    ],
     "nisScore": 94.3,
     "graphNodes": 348,
     "graphEdges": 1211,
@@ -33,6 +59,20 @@
     "findingsBySeverity": {
       "medium": 2
     },
+    "findingsDetail": [
+      {
+        "package": "ros2_control_demo_description",
+        "finding": "unverified_known_package",
+        "severity": "medium",
+        "confidence": 0.75
+      },
+      {
+        "package": "ros2_control_demos",
+        "finding": "unverified_known_package",
+        "severity": "medium",
+        "confidence": 0.75
+      }
+    ],
     "nisScore": 99.4,
     "graphNodes": 200,
     "graphEdges": 714,
@@ -52,6 +92,14 @@
     "findingsBySeverity": {
       "medium": 1
     },
+    "findingsDetail": [
+      {
+        "package": "ign_ros2_control_demos",
+        "finding": "suspicious_launch_behavior",
+        "severity": "medium",
+        "confidence": 0.725
+      }
+    ],
     "nisScore": 100.0,
     "graphNodes": 155,
     "graphEdges": 317,
@@ -71,6 +119,26 @@
     "findingsBySeverity": {
       "medium": 3
     },
+    "findingsDetail": [
+      {
+        "package": "turtlebot4_desktop",
+        "finding": "unverified_known_package",
+        "severity": "medium",
+        "confidence": 0.75
+      },
+      {
+        "package": "turtlebot4_robot",
+        "finding": "unverified_known_package",
+        "severity": "medium",
+        "confidence": 0.75
+      },
+      {
+        "package": "turtlebot4_simulator",
+        "finding": "unverified_known_package",
+        "severity": "medium",
+        "confidence": 0.75
+      }
+    ],
     "nisScore": 98.9,
     "graphNodes": 127,
     "graphEdges": 245,
@@ -90,6 +158,20 @@
     "findingsBySeverity": {
       "medium": 2
     },
+    "findingsDetail": [
+      {
+        "package": "tortoisebot_gazebo",
+        "finding": "suspicious_launch_behavior",
+        "severity": "medium",
+        "confidence": 0.725
+      },
+      {
+        "package": "ydlidar_ros2_driver",
+        "finding": "unverified_known_package",
+        "severity": "medium",
+        "confidence": 0.75
+      }
+    ],
     "nisScore": 99.5,
     "graphNodes": 61,
     "graphEdges": 67,
@@ -109,6 +191,26 @@
     "findingsBySeverity": {
       "medium": 3
     },
+    "findingsDetail": [
+      {
+        "package": "linorobot2",
+        "finding": "unverified_known_package",
+        "severity": "medium",
+        "confidence": 0.75
+      },
+      {
+        "package": "linorobot2_base",
+        "finding": "unverified_known_package",
+        "severity": "medium",
+        "confidence": 0.75
+      },
+      {
+        "package": "linorobot2_gazebo",
+        "finding": "suspicious_launch_behavior",
+        "severity": "medium",
+        "confidence": 0.725
+      }
+    ],
     "nisScore": 98.2,
     "graphNodes": 62,
     "graphEdges": 94,

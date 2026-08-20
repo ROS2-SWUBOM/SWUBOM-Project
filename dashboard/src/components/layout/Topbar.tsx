@@ -5,7 +5,8 @@ import { useI18n } from "../../i18n/I18nContext";
 import { useTheme } from "../../theme/ThemeContext";
 import { IconBell, IconChevronDown, IconMoon, IconSearch } from "../icons";
 import { buildTicks } from "../Ticker";
-import type { Summary } from "../../api/types";
+import type { Summary, WorkspaceSummary } from "../../api/types";
+import { WorkspaceDrawer } from "../WorkspaceDrawer";
 
 function NotifBell({ summary }: { summary: Summary | null }) {
   const { lang } = useI18n();
@@ -55,6 +56,7 @@ function WsSelect() {
   const { data } = useApi(getSummary);
   const fleet = useApi(getWorkspaces);
   const [open, setOpen] = useState(false);
+  const [sel, setSel] = useState<WorkspaceSummary | null>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -89,7 +91,11 @@ function WsSelect() {
           {(fleet.data ?? []).map((w) => {
             const active = w.name === current;
             return (
-              <div className={"ws-row" + (active ? " active" : "")} key={w.id}>
+              <button
+                className={"ws-row" + (active ? " active" : "")}
+                key={w.id}
+                onClick={() => { setOpen(false); setSel(w); }}
+              >
                 <span className="ws-dot" style={active ? undefined : { background: "var(--ink-3)", boxShadow: "none" }} />
                 <div className="ws-row-main">
                   <b>{w.name}</b>
@@ -100,7 +106,8 @@ function WsSelect() {
                   <span><b>{w.findings}</b>{lang === "ko" ? "진단" : "findings"}</span>
                   {w.nisScore != null && <span><b>{w.nisScore}%</b>NIS</span>}
                 </div>
-              </div>
+                <span className="chev" aria-hidden="true">▸</span>
+              </button>
             );
           })}
           <div className="ws-pop-foot">
@@ -110,6 +117,7 @@ function WsSelect() {
           </div>
         </div>
       )}
+      <WorkspaceDrawer ws={sel} onClose={() => setSel(null)} />
     </div>
   );
 }

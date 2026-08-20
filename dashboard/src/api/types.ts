@@ -222,6 +222,7 @@ export interface WorkspaceSummary {
   ecosystems: Record<string, number>;
   findings: number;
   findingsBySeverity: Record<string, number>;
+  findingsDetail: { package: string; finding: string; severity: string; confidence: number }[];
   nisScore: number | null;
   graphNodes: number;
   graphEdges: number;

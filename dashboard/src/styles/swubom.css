@@ -1022,3 +1022,9 @@ body::before{animation:gridDrift 90s linear infinite}
 .ws-row-stats span{font-size:10px;color:var(--ink-3);text-align:right}
 .ws-row-stats b{display:block;font:800 13px var(--display);color:var(--ink);letter-spacing:-.01em}
 .ws-pop-foot{padding:8px 14px;font-size:10.5px;color:var(--ink-3);background:var(--surface-2);border-top:1px solid var(--border)}
+.ws-row{width:100%;text-align:left;cursor:pointer;transition:background .12s}
+.ws-row:hover{background:var(--surface-2)}
+.ws-row.active:hover{background:var(--accent-wash-2)}
+.ws-row .chev{color:var(--ink-3);font-size:12px;opacity:0;transition:opacity .12s}
+.ws-row:hover .chev,.ws-row:focus-visible .chev{opacity:1}
+.set-row.tap{border-radius:6px;padding-left:8px;padding-right:8px;margin:0 -8px;border-bottom:1px solid var(--border)}

@@ -3,6 +3,8 @@ import { useApi } from "../api/useApi";
 import { getSummary, getWorkspaces } from "../api/client";
 import { useI18n } from "../i18n/I18nContext";
 import { useTheme } from "../theme/ThemeContext";
+import { WorkspaceDrawer } from "../components/WorkspaceDrawer";
+import type { WorkspaceSummary } from "../api/types";
 import { PageHead } from "../components/PageHead";
 
 function Toggle({ pressed, onClick, label }: { pressed: boolean; onClick?: () => void; label: string }) {
@@ -16,6 +18,7 @@ export function Settings() {
   const summary = useApi(getSummary);
   const current = summary.data?.scan.workspace;
   const [autoRescan, setAutoRescan] = useState(true);
+  const [selWs, setSelWs] = useState<WorkspaceSummary | null>(null);
   const [runtimeCapture, setRuntimeCapture] = useState(true);
 
   return (
@@ -27,7 +30,14 @@ export function Settings() {
           {(fleet.data ?? []).map((w) => {
             const active = w.name === current;
             return (
-              <div className="set-row" key={w.id}>
+              <div
+                className="set-row tap"
+                key={w.id}
+                role="button"
+                tabIndex={0}
+                onClick={() => setSelWs(w)}
+                onKeyDown={(e) => { if (e.key === "Enter") setSelWs(w); }}
+              >
                 <span className="ws-dot" style={active ? undefined : { background: "var(--ink-3)", boxShadow: "none" }} />
                 <div className="grow">
                   <b>{w.name}</b>
@@ -113,6 +123,7 @@ export function Settings() {
           </div>
         </div>
       </div>
+      <WorkspaceDrawer ws={selWs} onClose={() => setSelWs(null)} />
     </>
   );
 }
