@@ -1,5 +1,5 @@
 import { useApi } from "../api/useApi";
-import { getFindings, getSummary } from "../api/client";
+import { getFindings, getSummary, getWorkspaces } from "../api/client";
 import { useI18n } from "../i18n/I18nContext";
 import { PageHead } from "../components/PageHead";
 import { PageError, PageLoading } from "../components/DataState";
@@ -19,6 +19,7 @@ export function Reports() {
   const { t, lang } = useI18n();
   const summaryApi = useApi(getSummary);
   const findingsApi = useApi(getFindings);
+  const fleetApi = useApi(getWorkspaces);
 
   if (summaryApi.loading || findingsApi.loading) return <PageLoading />;
   if (summaryApi.error || !summaryApi.data) return <PageError error={summaryApi.error} onRetry={summaryApi.refetch} />;
@@ -37,8 +38,10 @@ export function Reports() {
           <div className="form-row">
             <label htmlFor="rWs">{t("rpWs")}</label>
             <select className="select" id="rWs">
-              <option>Nav2 Navigation Stack (~/ros2_ws)</option>
-              <option>TurtleBot3 Simulation</option>
+              {(fleetApi.data?.length
+                ? fleetApi.data.map((w) => `${w.name} (${w.id})`)
+                : [summaryApi.data?.scan.workspace ?? "Nav2 Navigation Stack"]
+              ).map((n) => <option key={n}>{n}</option>)}
             </select>
           </div>
           <div className="form-row">

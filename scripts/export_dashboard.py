@@ -17,6 +17,7 @@ Stage 산출물이 바뀌면 여기만 고치면 된다.
   sbom.json                       항상 — SBOM 탐색기 실데이터
   summary.json                    --summary 시 — 실측 가능한 필드만 갱신, 나머지(추이 등)는 기존 값 유지
   findings.json                   --findings 시 — stage4/CVE 실측 진단으로 교체
+  workspaces.json                 --workspaces 시 — experiments/workspaces/*/summary.json 집계 (일반화 실험 6종)
 
 사용:
   python scripts/export_dashboard.py            # sbom.json만
@@ -38,6 +39,17 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 OUTPUT_DIR = PROJECT_ROOT / "output"
 DATA_DIR = PROJECT_ROOT / "dashboard" / "public" / "data"
+WORKSPACES_DIR = PROJECT_ROOT / "experiments" / "workspaces"
+
+# 일반화 실험 워크스페이스 표시명 (id → 제품형 이름)
+WS_DISPLAY = {
+    "nav2": "Nav2 Navigation Stack",
+    "linorobot2": "Linorobot2",
+    "ros2_control_demos": "ros2_control Demos",
+    "smart_diffbot": "SMART DiffBot",
+    "tortoisebot": "TortoiseBot",
+    "turtlebot4": "TurtleBot4",
+}
 
 # 파이프라인 integrity_status → 대시보드 3버킷
 INTEGRITY_MAP = {
@@ -445,9 +457,45 @@ def update_summary(
     return updated
 
 
+def build_workspaces() -> list[dict]:
+    """experiments/workspaces/*/summary.json(일반화 실험 산출물) → 대시보드 플릿 요약."""
+    rows = []
+    for path in sorted(WORKSPACES_DIR.glob("*/summary.json")):
+        d = load_json(path)
+        if not d:
+            continue
+        ws_id = d.get("workspace") or path.parent.name
+        s12 = d.get("stage1_2") or {}
+        s3 = d.get("stage3_sbom") or {}
+        s4 = d.get("stage4_findings") or {}
+        s5 = d.get("stage5_impact") or {}
+        gs = s5.get("graph_summary") or {}
+        pc = s5.get("package_classification") or {}
+        rows.append({
+            "id": ws_id,
+            "name": WS_DISPLAY.get(ws_id, ws_id),
+            "exportedAt": d.get("exported_at"),
+            "gitCommit": d.get("git_commit"),
+            "packages": s12.get("packages", 0),
+            "components": s3.get("components", s12.get("packages", 0)),
+            "ecosystems": s12.get("ecosystems") or {},
+            "findings": s4.get("total", 0),
+            "findingsBySeverity": s4.get("by_severity") or {},
+            "nisScore": (d.get("nis") or {}).get("score_pct"),
+            "graphNodes": gs.get("node_count", 0),
+            "graphEdges": gs.get("edge_count", 0),
+            "reachable": pc.get("reachable_packages", 0),
+        })
+    # 패키지 수 내림차순 — 대표 워크스페이스(Nav2)가 위로
+    rows.sort(key=lambda r: -r["packages"])
+    return rows
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--summary", action="store_true", help="summary.json의 실측 필드도 갱신")
+    ap.add_argument("--workspaces", action="store_true",
+                    help="experiments/workspaces 요약을 workspaces.json으로 집계")
     ap.add_argument("--findings", action="store_true",
                     help="findings.json을 stage4/CVE 실측 진단으로 교체 (+--summary 시 심각도·도달성 갱신)")
     ap.add_argument("--stage4", type=Path, default=None,
@@ -512,6 +560,12 @@ def main() -> None:
         if "trust" not in updated:
             mocks.append("trust(SCTS impact 미산출 — --scts-file 지정 검토)")
         print(f"[summary.json] 목데이터 유지: {', '.join(mocks)}")
+    if args.workspaces:
+        ws_rows = build_workspaces()
+        with open(args.output_dir / "workspaces.json", "w") as f:
+            json.dump(ws_rows, f, ensure_ascii=False, indent=2)
+            f.write("\n")
+        print(f"[workspaces.json] 일반화 실험 {len(ws_rows)}개 워크스페이스 집계")
     print("완료 — dashboard/public/data/ 갱신됨")
 
 

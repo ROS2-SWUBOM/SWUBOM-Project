@@ -209,3 +209,21 @@ export interface ActionItem {
   effect2: LocalizedText;
   to: string;
 }
+
+/* 일반화 실험 플릿 요약 — experiments/workspaces/<ws>/summary.json
+   (생성: scripts/export_workspace_summary.py → export_dashboard --workspaces) */
+export interface WorkspaceSummary {
+  id: string;
+  name: string;
+  exportedAt: string;
+  gitCommit?: string;
+  packages: number;
+  components: number;
+  ecosystems: Record<string, number>;
+  findings: number;
+  findingsBySeverity: Record<string, number>;
+  nisScore: number | null;
+  graphNodes: number;
+  graphEdges: number;
+  reachable: number;
+}

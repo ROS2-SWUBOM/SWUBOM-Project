@@ -1,0 +1,117 @@
+[
+  {
+    "id": "nav2",
+    "name": "Nav2 Navigation Stack",
+    "exportedAt": "2026-08-14T16:47:19",
+    "gitCommit": "38ba05d",
+    "packages": 40,
+    "components": 40,
+    "ecosystems": {
+      "ros": 40
+    },
+    "findings": 4,
+    "findingsBySeverity": {
+      "medium": 3,
+      "high": 1
+    },
+    "nisScore": 94.3,
+    "graphNodes": 348,
+    "graphEdges": 1211,
+    "reachable": 4
+  },
+  {
+    "id": "ros2_control_demos",
+    "name": "ros2_control Demos",
+    "exportedAt": "2026-08-14T17:24:08",
+    "gitCommit": "18ccc36",
+    "packages": 18,
+    "components": 18,
+    "ecosystems": {
+      "ros": 18
+    },
+    "findings": 2,
+    "findingsBySeverity": {
+      "medium": 2
+    },
+    "nisScore": 99.4,
+    "graphNodes": 200,
+    "graphEdges": 714,
+    "reachable": 2
+  },
+  {
+    "id": "smart_diffbot",
+    "name": "SMART DiffBot",
+    "exportedAt": "2026-08-14T18:41:33",
+    "gitCommit": "86ff1c4",
+    "packages": 15,
+    "components": 15,
+    "ecosystems": {
+      "ros": 15
+    },
+    "findings": 1,
+    "findingsBySeverity": {
+      "medium": 1
+    },
+    "nisScore": 100.0,
+    "graphNodes": 155,
+    "graphEdges": 317,
+    "reachable": 1
+  },
+  {
+    "id": "turtlebot4",
+    "name": "TurtleBot4",
+    "exportedAt": "2026-08-14T16:54:32",
+    "gitCommit": "900485e",
+    "packages": 15,
+    "components": 15,
+    "ecosystems": {
+      "ros": 15
+    },
+    "findings": 3,
+    "findingsBySeverity": {
+      "medium": 3
+    },
+    "nisScore": 98.9,
+    "graphNodes": 127,
+    "graphEdges": 245,
+    "reachable": 3
+  },
+  {
+    "id": "tortoisebot",
+    "name": "TortoiseBot",
+    "exportedAt": "2026-08-14T17:39:10",
+    "gitCommit": "b7e43ae",
+    "packages": 10,
+    "components": 10,
+    "ecosystems": {
+      "ros": 10
+    },
+    "findings": 2,
+    "findingsBySeverity": {
+      "medium": 2
+    },
+    "nisScore": 99.5,
+    "graphNodes": 61,
+    "graphEdges": 67,
+    "reachable": 1
+  },
+  {
+    "id": "linorobot2",
+    "name": "Linorobot2",
+    "exportedAt": "2026-08-14T16:47:19",
+    "gitCommit": "38ba05d",
+    "packages": 6,
+    "components": 6,
+    "ecosystems": {
+      "ros": 6
+    },
+    "findings": 3,
+    "findingsBySeverity": {
+      "medium": 3
+    },
+    "nisScore": 98.2,
+    "graphNodes": 62,
+    "graphEdges": 94,
+    "reachable": 1
+  }
+]
