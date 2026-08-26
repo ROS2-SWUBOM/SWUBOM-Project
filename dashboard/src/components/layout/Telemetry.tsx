@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { useApi } from "../../api/useApi";
+import { useWsApi } from "../../api/WorkspaceContext";
 import { getSummary } from "../../api/client";
 import { useI18n } from "../../i18n/I18nContext";
 
@@ -7,7 +7,7 @@ import { useI18n } from "../../i18n/I18nContext";
    Every value comes from the current scan (summary.json ← scripts/export_dashboard.py);
    nothing here is hard-coded. The band is duplicated once so the loop is seamless. */
 export function Telemetry() {
-  const { data } = useApi(getSummary);
+  const { data } = useWsApi(getSummary);
   const { lang } = useI18n();
   const trackRef = useRef<HTMLDivElement>(null);
   const [duration, setDuration] = useState(40);

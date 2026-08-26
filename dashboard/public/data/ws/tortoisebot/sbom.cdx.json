@@ -1,0 +1,1160 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "tools": [
+      {
+        "vendor": "ros2_sbom_project",
+        "name": "ros2-sbom",
+        "version": "0.1.0"
+      }
+    ],
+    "properties": [
+      {
+        "name": "ros2_sbom:source_stage",
+        "value": "stage2_metadata"
+      },
+      {
+        "name": "nis:sbom_standard",
+        "value": "NIS-SBOM 1.0 / CycloneDX 1.6"
+      },
+      {
+        "name": "nis:sbom_type",
+        "value": "Analyzed"
+      },
+      {
+        "name": "nis:sbom_id",
+        "value": "SWUBOM-20260825-000002"
+      },
+      {
+        "name": "nis:vul_db",
+        "value": "OSV, NVD(CVE)"
+      }
+    ],
+    "timestamp": "2026-08-25T04:09:49+00:00",
+    "authors": [
+      {
+        "name": "SWUBOM pipeline"
+      }
+    ],
+    "component": {
+      "type": "application",
+      "bom-ref": "product:tortoisebot",
+      "name": "TortoiseBot",
+      "version": "ROS 2 Humble"
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "name": "tortoisebot_bringup",
+      "version": "0.0.0",
+      "purl": "pkg:deb/tortoisebot_bringup@0.0.0",
+      "bom-ref": "pkg:deb/tortoisebot_bringup@0.0.0",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[\"share/tortoisebot_bringup/launch/autobringup.launch.py\", \"share/tortoisebot_bringup/launch/bringup.launch.py\"]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "false"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"ament_cmake\", \"ament_lint_auto\", \"ament_lint_common\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "matched"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "unchanged"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unmodified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "self_baseline"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ws/tortoisebot/install/tortoisebot_bringup"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-tortoisebot-bringup\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "2"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "TODO: License declaration"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Shubham",
+        "contact": [
+          {
+            "name": "Shubham",
+            "email": "shubhamnandi@rigbetellabs.com"
+          },
+          {
+            "name": "Vinayak",
+            "email": "vinayaknayak@rigbetellabs.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b175d79233bdce3e5591be1a632b58ee962ac9f6ad84d3d1d49e46ca02b0e552"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "tortoisebot_control",
+      "version": "0.0.0",
+      "purl": "pkg:deb/tortoisebot_control@0.0.0",
+      "bom-ref": "pkg:deb/tortoisebot_control@0.0.0",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[\"lib/tortoisebot_control/teleop_twist_keyboard\"]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "false"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"ament_copyright\", \"ament_flake8\", \"ament_pep257\", \"python3-pytest\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "matched"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "unchanged"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unmodified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "self_baseline"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ws/tortoisebot/install/tortoisebot_control"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-tortoisebot-control\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "1"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "TODO: License declaration"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Shubham",
+        "contact": [
+          {
+            "name": "Shubham",
+            "email": "shubhamnandi@rigbetellabs.com"
+          },
+          {
+            "name": "Vinayak",
+            "email": "vinayaknayak@rigbetellabs.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4f3fbc4e0f74873f66326071cce74c134b167107c7217c26abbee2f7659c8750"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "tortoisebot_description",
+      "version": "0.0.0",
+      "purl": "pkg:deb/tortoisebot_description@0.0.0",
+      "bom-ref": "pkg:deb/tortoisebot_description@0.0.0",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[\"share/tortoisebot_description/launch/display.launch.py\", \"share/tortoisebot_description/launch/rviz.launch.py\", \"share/tortoisebot_description/launch/state_publisher.launch.py\"]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "false"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"ament_cmake\", \"ament_lint_auto\", \"ament_lint_common\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "matched"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "unchanged"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unmodified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "self_baseline"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ws/tortoisebot/install/tortoisebot_description"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-tortoisebot-description\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "3"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "TODO: License declaration"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "sub22",
+        "contact": [
+          {
+            "name": "sub22",
+            "email": "shubhamnandi12@gmail.com"
+          },
+          {
+            "name": "Vinayak",
+            "email": "vinayaknayak@rigbetellabs.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8abdabd008887b381fcaa22f03923b412abc2b080fddf6490b8f690bb8473d55"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "tortoisebot_firmware",
+      "version": "0.0.0",
+      "purl": "pkg:deb/tortoisebot_firmware@0.0.0",
+      "bom-ref": "pkg:deb/tortoisebot_firmware@0.0.0",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[\"differential.py\"]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "false"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"rclcpp\", \"rclpy\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "matched"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "unchanged"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unmodified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "self_baseline"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ws/tortoisebot/install/tortoisebot_firmware"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-tortoisebot-firmware\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "2"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "TODO: License declaration"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Shubham",
+        "contact": [
+          {
+            "name": "Shubham",
+            "email": "shubhamnandi@rigbetellabs.com"
+          },
+          {
+            "name": "Vinayak",
+            "email": "vinayaknayak@rigbetellabs.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "48afa52600cf61742325953fab063b4836b687449035d4efcf3e517a8db4cebc"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "tortoisebot_gazebo",
+      "version": "0.0.0",
+      "purl": "pkg:deb/tortoisebot_gazebo@0.0.0",
+      "bom-ref": "pkg:deb/tortoisebot_gazebo@0.0.0",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[\"share/tortoisebot_gazebo/launch/gazebo.launch.py\", \"share/tortoisebot_gazebo/launch/ignition_sim.launch.py\"]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "false"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"ament_cmake\", \"ament_lint_auto\", \"ament_lint_common\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "matched"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "unchanged"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unmodified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "self_baseline"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ws/tortoisebot/install/tortoisebot_gazebo"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-tortoisebot-gazebo\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "2"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "TODO: License declaration"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Shubham",
+        "contact": [
+          {
+            "name": "Shubham",
+            "email": "shubhamnandi@rigbetellabs.com"
+          },
+          {
+            "name": "Vinayak",
+            "email": "vinayaknayak@rigbetellabs.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "32dae8ab98ca91dc7600a54eb9338fe141527fbfa9d281a56823033f3ee001bc"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "tortoisebot_imu",
+      "version": "0.0.0",
+      "purl": "pkg:deb/tortoisebot_imu@0.0.0",
+      "bom-ref": "pkg:deb/tortoisebot_imu@0.0.0",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[\"imu_node.py\"]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "false"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"ament_cmake\", \"ament_lint_auto\", \"ament_lint_common\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "matched"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "unchanged"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unmodified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "self_baseline"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ws/tortoisebot/install/tortoisebot_imu"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-tortoisebot-imu\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "1"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "TODO: License declaration"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Shubham",
+        "contact": [
+          {
+            "name": "Shubham",
+            "email": "shubhamnandi@rigbetellabs.com"
+          },
+          {
+            "name": "Vinayak",
+            "email": "vinayaknayak@rigbetellabs.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0a6ee18d9a1246cf8ed40caeb2f1dee5b03b2d0d9109387f9362fdaa35b8a415"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "tortoisebot_navigation",
+      "version": "0.0.0",
+      "purl": "pkg:deb/tortoisebot_navigation@0.0.0",
+      "bom-ref": "pkg:deb/tortoisebot_navigation@0.0.0",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[\"share/tortoisebot_navigation/launch/navigation.launch.py\", \"share/tortoisebot_navigation/launch/navigation_mapbased.launch.py\", \"share/tortoisebot_navigation/launch/navigation_slam.launch.py\", \"share/tortoisebot_navigation/launch/save_map.launch.py\"]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "false"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"ament_cmake\", \"ament_lint_auto\", \"ament_lint_common\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "matched"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "unchanged"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unmodified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "self_baseline"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ws/tortoisebot/install/tortoisebot_navigation"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-tortoisebot-navigation\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "4"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "TODO: License declaration"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Shubham",
+        "contact": [
+          {
+            "name": "Shubham",
+            "email": "shubhamnandi@rigbetellabs.com"
+          },
+          {
+            "name": "Vinayak",
+            "email": "vinayaknayak@rigbetellabs.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "cc2dbb7f7cd2be67b179c7b9df3a40a528813911f08a61da7a576f838c9caa43"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "tortoisebot_slam",
+      "version": "0.0.0",
+      "purl": "pkg:deb/tortoisebot_slam@0.0.0",
+      "bom-ref": "pkg:deb/tortoisebot_slam@0.0.0",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[\"share/tortoisebot_slam/launch/cartographer.launch.py\"]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "false"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"ament_cmake\", \"ament_lint_auto\", \"ament_lint_common\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "matched"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "unchanged"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unmodified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "self_baseline"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ws/tortoisebot/install/tortoisebot_slam"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-tortoisebot-slam\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "1"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "TODO: License declaration"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Shubham",
+        "contact": [
+          {
+            "name": "Shubham",
+            "email": "shubhamnandi@rigbetellabs.com"
+          },
+          {
+            "name": "Vinayak",
+            "email": "vinayaknayak@rigbetellabs.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "bcfa914ebd122e6ccb95680ecd57fab0a510630b911a6d5dff7384de8ce378bb"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "v4l2_camera",
+      "version": "0.6.2",
+      "purl": "pkg:deb/v4l2_camera@0.6.2",
+      "bom-ref": "pkg:deb/v4l2_camera@0.6.2",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[\"lib/v4l2_camera/v4l2_camera_compose_test\", \"lib/v4l2_camera/v4l2_camera_node\"]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[\"lib/libv4l2_camera.so\"]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "false"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"rclcpp\", \"rclcpp_components\", \"sensor_msgs\", \"camera_info_manager\", \"cv_bridge\", \"image_transport\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "matched"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "unchanged"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unmodified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "self_baseline"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ws/tortoisebot/install/v4l2_camera"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-v4l2-camera\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "3"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache License 2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Sander G. van Dijk",
+        "contact": [
+          {
+            "name": "Sander G. van Dijk",
+            "email": "sgvandijk@gmail.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ce4adfc4c42b806849870a16479a750240ae17c089ffe6c59272bf56f587ac35"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "ydlidar_ros2_driver",
+      "version": "1.0.1",
+      "purl": "pkg:deb/ros-humble-ydlidar-ros2-driver@1.0.1",
+      "bom-ref": "pkg:deb/ros-humble-ydlidar-ros2-driver@1.0.1",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "false"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"rclcpp\", \"sensor_msgs\", \"visualization_msgs\", \"geometry_msgs\", \"std_srvs\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "no_baseline"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unverified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ws/tortoisebot/install/ydlidar_ros2_driver"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-ydlidar-ros2-driver\"]"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Tony",
+        "contact": [
+          {
+            "name": "Tony",
+            "email": "support@ydlidar.com"
+          }
+        ]
+      }
+    }
+  ],
+  "serialNumber": "urn:uuid:79bb458d-5755-41a8-bfc6-e73da35dbcc4",
+  "dependencies": [
+    {
+      "ref": "product:tortoisebot",
+      "dependsOn": [
+        "pkg:deb/ros-humble-ydlidar-ros2-driver@1.0.1",
+        "pkg:deb/tortoisebot_bringup@0.0.0",
+        "pkg:deb/tortoisebot_control@0.0.0",
+        "pkg:deb/tortoisebot_description@0.0.0",
+        "pkg:deb/tortoisebot_firmware@0.0.0",
+        "pkg:deb/tortoisebot_gazebo@0.0.0",
+        "pkg:deb/tortoisebot_imu@0.0.0",
+        "pkg:deb/tortoisebot_navigation@0.0.0",
+        "pkg:deb/tortoisebot_slam@0.0.0",
+        "pkg:deb/v4l2_camera@0.6.2"
+      ]
+    },
+    {
+      "ref": "pkg:deb/tortoisebot_bringup@0.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:deb/tortoisebot_control@0.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:deb/tortoisebot_description@0.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:deb/tortoisebot_firmware@0.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:deb/tortoisebot_gazebo@0.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:deb/tortoisebot_imu@0.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:deb/tortoisebot_navigation@0.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:deb/tortoisebot_slam@0.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:deb/v4l2_camera@0.6.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:deb/ros-humble-ydlidar-ros2-driver@1.0.1",
+      "dependsOn": []
+    }
+  ]
+}

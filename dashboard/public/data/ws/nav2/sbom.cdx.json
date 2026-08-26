@@ -1,0 +1,4635 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "tools": [
+      {
+        "vendor": "ros2_sbom_project",
+        "name": "ros2-sbom",
+        "version": "0.1.0"
+      }
+    ],
+    "properties": [
+      {
+        "name": "ros2_sbom:source_stage",
+        "value": "stage2_metadata"
+      },
+      {
+        "name": "nis:sbom_standard",
+        "value": "NIS-SBOM 1.0 / CycloneDX 1.6"
+      },
+      {
+        "name": "nis:sbom_type",
+        "value": "Analyzed"
+      },
+      {
+        "name": "nis:sbom_id",
+        "value": "SWUBOM-20260825-000001"
+      },
+      {
+        "name": "nis:vul_db",
+        "value": "OSV, NVD(CVE)"
+      }
+    ],
+    "timestamp": "2026-08-25T04:09:49+00:00",
+    "authors": [
+      {
+        "name": "SWUBOM pipeline"
+      }
+    ],
+    "component": {
+      "type": "application",
+      "bom-ref": "product:nav2-navigation-stack",
+      "name": "Nav2 Navigation Stack",
+      "version": "ROS 2 Humble"
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "name": "nav2_amcl",
+      "version": "1.1.20",
+      "purl": "pkg:deb/nav2_amcl@1.1.20",
+      "bom-ref": "pkg:deb/nav2_amcl@1.1.20",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[\"lib/nav2_amcl/amcl\"]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[\"lib/libamcl_core.so\", \"lib/libmap_lib.so\", \"lib/libmotions_lib.so\", \"lib/libpf_lib.so\", \"lib/libsensors_lib.so\"]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[\"/home/swubom/ros2_ws/src/navigation2/nav2_amcl/plugins.xml\"]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "true"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[\"lib/libmotions_lib.so\"]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"rclcpp\", \"tf2_geometry_msgs\", \"geometry_msgs\", \"message_filters\", \"nav_msgs\", \"sensor_msgs\", \"std_srvs\", \"tf2_ros\", \"tf2\", \"nav2_util\", \"nav2_msgs\", \"launch_ros\", \"launch_testing\", \"pluginlib\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "matched"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "unchanged"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unmodified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "self_baseline"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ros2_ws/install/nav2_amcl"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-nav2-amcl\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "7"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "LGPL-2.1-or-later"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Mohammad Haghighipanah",
+        "contact": [
+          {
+            "name": "Mohammad Haghighipanah",
+            "email": "mohammad.haghighipanah@intel.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e376e36456b6443b4b05c6f52b41d46a25047aece3d3e66c6e5d18446012048f"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "nav2_behavior_tree",
+      "version": "1.1.20",
+      "purl": "pkg:deb/nav2_behavior_tree@1.1.20",
+      "bom-ref": "pkg:deb/nav2_behavior_tree@1.1.20",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[\"lib/libnav2_assisted_teleop_action_bt_node.so\", \"lib/libnav2_assisted_teleop_cancel_bt_node.so\", \"lib/libnav2_back_up_action_bt_node.so\", \"lib/libnav2_back_up_cancel_bt_node.so\", \"lib/libnav2_behavior_tree.so\", \"lib/libnav2_clear_costmap_service_bt_node.so\", \"lib/libnav2_compute_and_track_route_bt_node.so\", \"lib/libnav2_compute_path_through_poses_action_bt_node.so\", \"lib/libnav2_compute_path_to_pose_action_bt_node.so\", \"lib/libnav2_compute_route_bt_node.so\", \"lib/libnav2_controller_cancel_bt_node.so\", \"lib/libnav2_controller_selector_bt_node.so\", \"lib/libnav2_distance_controller_bt_node.so\", \"lib/libnav2_distance_traveled_condition_bt_node.so\", \"lib/libnav2_drive_on_heading_bt_node.so\", \"lib/libnav2_drive_on_heading_cancel_bt_node.so\", \"lib/libnav2_follow_path_action_bt_node.so\", \"lib/libnav2_get_pose_from_path_action_bt_node.so\", \"lib/libnav2_globally_updated_goal_condition_bt_node.so\", \"lib/libnav2_goal_checker_selector_bt_node.so\", \"lib/libnav2_goal_reached_condition_bt_node.so\", \"lib/libnav2_goal_updated_condition_bt_node.so\", \"lib/libnav2_goal_updated_controller_bt_node.so\", \"lib/libnav2_goal_updater_node_bt_node.so\", \"lib/libnav2_initial_pose_received_condition_bt_node.so\", \"lib/libnav2_is_battery_charging_condition_bt_node.so\", \"lib/libnav2_is_battery_low_condition_bt_node.so\", \"lib/libnav2_is_path_valid_condition_bt_node.so\", \"lib/libnav2_is_stuck_condition_bt_node.so\", \"lib/libnav2_navigate_through_poses_action_bt_node.so\", \"lib/libnav2_navigate_to_pose_action_bt_node.so\", \"lib/libnav2_path_expiring_timer_condition.so\", \"lib/libnav2_path_longer_on_approach_bt_node.so\", \"lib/libnav2_pipeline_sequence_bt_node.so\", \"lib/libnav2_planner_selector_bt_node.so\", \"lib/libnav2_progress_checker_selector_bt_node.so\", \"lib/libnav2_rate_controller_bt_node.so\", \"lib/libnav2_recovery_node_bt_node.so\", \"lib/libnav2_reinitialize_global_localization_service_bt_node.so\", \"lib/libnav2_remove_passed_goals_action_bt_node.so\", \"lib/libnav2_round_robin_node_bt_node.so\", \"lib/libnav2_single_trigger_bt_node.so\", \"lib/libnav2_smooth_path_action_bt_node.so\", \"lib/libnav2_smoother_selector_bt_node.so\", \"lib/libnav2_speed_controller_bt_node.so\", \"lib/libnav2_spin_action_bt_node.so\", \"lib/libnav2_spin_cancel_bt_node.so\", \"lib/libnav2_time_expired_condition_bt_node.so\", \"lib/libnav2_transform_available_condition_bt_node.so\", \"lib/libnav2_truncate_path_action_bt_node.so\", \"lib/libnav2_truncate_path_local_action_bt_node.so\", \"lib/libnav2_wait_action_bt_node.so\", \"lib/libnav2_wait_cancel_bt_node.so\"]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "false"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"rclcpp\", \"rclcpp_action\", \"rclcpp_lifecycle\", \"std_msgs\", \"behaviortree_cpp_v3\", \"builtin_interfaces\", \"geometry_msgs\", \"sensor_msgs\", \"nav2_msgs\", \"nav_msgs\", \"tf2\", \"tf2_ros\", \"tf2_geometry_msgs\", \"nav2_util\", \"lifecycle_msgs\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "matched"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "unchanged"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unmodified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "self_baseline"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ros2_ws/install/nav2_behavior_tree"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-nav2-behavior-tree\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "53"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Michael Jeronimo",
+        "contact": [
+          {
+            "name": "Michael Jeronimo",
+            "email": "michael.jeronimo@intel.com"
+          },
+          {
+            "name": "Carlos Orduno",
+            "email": "carlos.a.orduno@intel.com"
+          },
+          {
+            "name": "Carlos Orduno",
+            "email": "mohammad.haghighipanah@intel.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4b1ffadcd16a696ba0a73c95c6494af38912cd1297351eb8e4cd775b075c8351"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "nav2_behaviors",
+      "version": "1.1.20",
+      "purl": "pkg:deb/nav2_behaviors@1.1.20",
+      "bom-ref": "pkg:deb/nav2_behaviors@1.1.20",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[\"lib/nav2_behaviors/behavior_server\"]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[\"lib/libbehavior_server_core.so\", \"lib/libnav2_assisted_teleop_behavior.so\", \"lib/libnav2_back_up_behavior.so\", \"lib/libnav2_drive_on_heading_behavior.so\", \"lib/libnav2_spin_behavior.so\", \"lib/libnav2_wait_behavior.so\"]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[\"share/nav2_behaviors/behavior_plugin.xml\"]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "true"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[\"lib/libnav2_assisted_teleop_behavior.so\", \"lib/libnav2_back_up_behavior.so\", \"lib/libnav2_drive_on_heading_behavior.so\", \"lib/libnav2_spin_behavior.so\", \"lib/libnav2_wait_behavior.so\"]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"rclcpp\", \"rclcpp_action\", \"rclcpp_lifecycle\", \"nav2_behavior_tree\", \"nav2_util\", \"nav2_msgs\", \"nav_msgs\", \"geometry_msgs\", \"nav2_costmap_2d\", \"nav2_core\", \"pluginlib\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "matched"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "unchanged"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unmodified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "self_baseline"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ros2_ws/install/nav2_behaviors"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-nav2-behaviors\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "8"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Carlos Orduno",
+        "contact": [
+          {
+            "name": "Carlos Orduno",
+            "email": "carlos.a.orduno@intel.com"
+          },
+          {
+            "name": "Steve Macenski",
+            "email": "stevenmacenski@gmail.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a8d293e414abcaffe5ee655a83ae262032422eba74f86371e5e19f2015d4b611"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "nav2_bringup",
+      "version": "1.1.20",
+      "purl": "pkg:deb/nav2_bringup@1.1.20",
+      "bom-ref": "pkg:deb/nav2_bringup@1.1.20",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "false"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"launch_ros\", \"navigation2\", \"nav2_common\", \"slam_toolbox\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "matched"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "unchanged"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unmodified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "self_baseline"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ros2_ws/install/nav2_bringup"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-nav2-bringup\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "8"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Michael Jeronimo",
+        "contact": [
+          {
+            "name": "Michael Jeronimo",
+            "email": "michael.jeronimo@intel.com"
+          },
+          {
+            "name": "Steve Macenski",
+            "email": "stevenmacenski@gmail.com"
+          },
+          {
+            "name": "Carlos Orduno",
+            "email": "carlos.a.orduno@intel.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6eb82d1d0ec3e0374900501d4f1a9bc676412bfafe70e8f1ce8b1b053f5e6eab"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "nav2_bt_navigator",
+      "version": "1.1.20",
+      "purl": "pkg:deb/nav2_bt_navigator@1.1.20",
+      "bom-ref": "pkg:deb/nav2_bt_navigator@1.1.20",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[\"lib/nav2_bt_navigator/bt_navigator\"]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[\"lib/libbt_navigator_core.so\"]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "false"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"behaviortree_cpp_v3\", \"rclcpp\", \"rclcpp_action\", \"rclcpp_lifecycle\", \"nav2_behavior_tree\", \"nav_msgs\", \"nav2_msgs\", \"std_msgs\", \"nav2_util\", \"geometry_msgs\", \"nav2_core\", \"tf2_ros\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "matched"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "unchanged"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unmodified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "self_baseline"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ros2_ws/install/nav2_bt_navigator"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-nav2-bt-navigator\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "2"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Michael Jeronimo",
+        "contact": [
+          {
+            "name": "Michael Jeronimo",
+            "email": "michael.jeronimo@intel.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "943391fea5930f1c6072b5e0040e3b7a1125a663f66b6fb6866ec3ef38cd87c1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "nav2_collision_monitor",
+      "version": "1.1.20",
+      "purl": "pkg:deb/nav2_collision_monitor@1.1.20",
+      "bom-ref": "pkg:deb/nav2_collision_monitor@1.1.20",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[\"lib/nav2_collision_monitor/collision_monitor\"]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[\"lib/libcollision_monitor_core.so\"]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[\"share/nav2_collision_monitor/launch/collision_monitor_node.launch.py\"]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "false"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"rclcpp\", \"rclcpp_components\", \"tf2\", \"tf2_ros\", \"tf2_geometry_msgs\", \"sensor_msgs\", \"geometry_msgs\", \"nav2_common\", \"nav2_util\", \"nav2_costmap_2d\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "matched"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "unchanged"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unmodified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "self_baseline"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ros2_ws/install/nav2_collision_monitor"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-nav2-collision-monitor\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "3"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Alexey Merzlyakov",
+        "contact": [
+          {
+            "name": "Alexey Merzlyakov",
+            "email": "alexey.merzlyakov@samsung.com"
+          },
+          {
+            "name": "Steve Macenski",
+            "email": "stevenmacenski@gmail.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d07e35b1149ae34b0f1faeb152855d46a729df31a6533c3b4a6cd82cf8e5a446"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "nav2_common",
+      "version": "1.1.20",
+      "purl": "pkg:deb/nav2_common@1.1.20",
+      "bom-ref": "pkg:deb/nav2_common@1.1.20",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "false"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"launch\", \"launch_ros\", \"osrf_pycommon\", \"rclpy\", \"python3-yaml\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "matched"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "unchanged"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unmodified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "self_baseline"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ros2_ws/install/nav2_common"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-nav2-common\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "6"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Carl Delsey",
+        "contact": [
+          {
+            "name": "Carl Delsey",
+            "email": "carl.r.delsey@intel.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c662669773885361e9b896d0ea5c937356666bb4d28fd31afe151227d3406ad1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "nav2_constrained_smoother",
+      "version": "1.1.20",
+      "purl": "pkg:deb/nav2_constrained_smoother@1.1.20",
+      "bom-ref": "pkg:deb/nav2_constrained_smoother@1.1.20",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[\"lib/libnav2_constrained_smoother.so\"]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[\"share/nav2_constrained_smoother/nav2_constrained_smoother.xml\"]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "true"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[\"lib/libnav2_constrained_smoother.so\"]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"nav2_common\", \"angles\", \"rclcpp\", \"nav2_util\", \"nav2_msgs\", \"nav2_costmap_2d\", \"nav2_core\", \"pluginlib\", \"libceres-dev\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "matched"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "unchanged"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unmodified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "self_baseline"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ros2_ws/install/nav2_constrained_smoother"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-nav2-constrained-smoother\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "2"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Matej Vargovcik",
+        "contact": [
+          {
+            "name": "Matej Vargovcik",
+            "email": "vargovcik@robotechvision.com"
+          },
+          {
+            "name": "Steve Macenski",
+            "email": "stevenmacenski@gmail.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f38d8741f95032aa9d8e55d3c9cf88298b3a80451389565dcf0ec571d27b78d2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "nav2_controller",
+      "version": "1.1.20",
+      "purl": "pkg:deb/nav2_controller@1.1.20",
+      "bom-ref": "pkg:deb/nav2_controller@1.1.20",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[\"lib/nav2_controller/controller_server\"]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[\"lib/libcontroller_server_core.so\", \"lib/libpose_progress_checker.so\", \"lib/libposition_goal_checker.so\", \"lib/libsimple_goal_checker.so\", \"lib/libsimple_progress_checker.so\", \"lib/libstopped_goal_checker.so\"]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[\"/home/swubom/ros2_ws/src/navigation2/nav2_controller/plugins.xml\"]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "true"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[\"lib/libpose_progress_checker.so\", \"lib/libposition_goal_checker.so\", \"lib/libsimple_goal_checker.so\", \"lib/libsimple_progress_checker.so\", \"lib/libstopped_goal_checker.so\"]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"angles\", \"rclcpp\", \"rclcpp_action\", \"std_msgs\", \"nav2_util\", \"nav2_msgs\", \"nav_2d_utils\", \"nav_2d_msgs\", \"nav2_core\", \"pluginlib\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "matched"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "unchanged"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unmodified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "self_baseline"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ros2_ws/install/nav2_controller"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-nav2-controller\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "8"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Carl Delsey",
+        "contact": [
+          {
+            "name": "Carl Delsey",
+            "email": "carl.r.delsey@intel.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f4153a4bd836fe33be425c9e1304ea4ce635a80b760c67e2a7b67cca7bcdfe62"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "nav2_core",
+      "version": "1.1.20",
+      "purl": "pkg:deb/nav2_core@1.1.20",
+      "bom-ref": "pkg:deb/nav2_core@1.1.20",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "false"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"rclcpp\", \"rclcpp_lifecycle\", \"std_msgs\", \"geometry_msgs\", \"nav2_costmap_2d\", \"pluginlib\", \"nav_msgs\", \"tf2_ros\", \"nav2_util\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "no_baseline"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unverified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ros2_ws/install/nav2_core"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-nav2-core\"]"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Steve Macenski",
+        "contact": [
+          {
+            "name": "Steve Macenski",
+            "email": "stevenmacenski@gmail.com"
+          },
+          {
+            "name": "Carl Delsey",
+            "email": "carl.r.delsey@intel.com"
+          }
+        ]
+      }
+    },
+    {
+      "type": "library",
+      "name": "nav2_costmap_2d",
+      "version": "1.1.20",
+      "purl": "pkg:deb/nav2_costmap_2d@1.1.20",
+      "bom-ref": "pkg:deb/nav2_costmap_2d@1.1.20",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[\"lib/nav2_costmap_2d/nav2_costmap_2d\", \"lib/nav2_costmap_2d/nav2_costmap_2d_cloud\", \"lib/nav2_costmap_2d/nav2_costmap_2d_markers\"]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[\"lib/libfilters.so\", \"lib/liblayers.so\", \"lib/libnav2_costmap_2d_client.so\", \"lib/libnav2_costmap_2d_core.so\", \"lib/liborder_layer.so\"]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[\"/home/swubom/ros2_ws/src/navigation2/nav2_costmap_2d/costmap_plugins.xml\", \"/home/swubom/ros2_ws/src/navigation2/nav2_costmap_2d/test/regression/order_layer.xml\"]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "true"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[\"lib/libfilters.so\", \"lib/liblayers.so\", \"lib/liborder_layer.so\"]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"geometry_msgs\", \"laser_geometry\", \"map_msgs\", \"message_filters\", \"nav2_msgs\", \"nav2_util\", \"nav2_voxel_grid\", \"nav_msgs\", \"pluginlib\", \"rclcpp\", \"rclcpp_lifecycle\", \"sensor_msgs\", \"std_msgs\", \"std_srvs\", \"tf2\", \"tf2_geometry_msgs\", \"tf2_ros\", \"tf2_sensor_msgs\", \"visualization_msgs\", \"angles\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "matched"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "unchanged"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unmodified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "self_baseline"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ros2_ws/install/nav2_costmap_2d"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-nav2-costmap-2d\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "10"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-3-Clause"
+          }
+        },
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Steve Macenski",
+        "contact": [
+          {
+            "name": "Steve Macenski",
+            "email": "stevenmacenski@gmail.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7bee28f9ec36741ba2ea0d731d3f4e3f32df1781d8d26ea38788972c963044f1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "costmap_queue",
+      "version": "1.1.20",
+      "purl": "pkg:deb/costmap_queue@1.1.20",
+      "bom-ref": "pkg:deb/costmap_queue@1.1.20",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[\"lib/libcostmap_queue.so\"]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "false"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"nav2_costmap_2d\", \"rclcpp\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "matched"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "unchanged"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unmodified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "self_baseline"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ros2_ws/install/costmap_queue"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-costmap-queue\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "1"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-3-Clause"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "David V. Lu!!",
+        "contact": [
+          {
+            "name": "David V. Lu!!",
+            "email": "davidvlu@gmail.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "57dee1f7e357f11e623fc98fd9dfcd4113720787645437c13653a23798cae673"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "dwb_core",
+      "version": "1.1.20",
+      "purl": "pkg:deb/dwb_core@1.1.20",
+      "bom-ref": "pkg:deb/dwb_core@1.1.20",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[\"lib/libdwb_core.so\"]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[\"share/dwb_core/local_planner_plugin.xml\"]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "true"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[\"lib/libdwb_core.so\"]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"rclcpp\", \"std_msgs\", \"geometry_msgs\", \"dwb_msgs\", \"nav2_costmap_2d\", \"nav_2d_utils\", \"pluginlib\", \"nav_msgs\", \"tf2_ros\", \"nav2_util\", \"nav2_core\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "matched"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "unchanged"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unmodified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "self_baseline"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ros2_ws/install/dwb_core"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-dwb-core\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "2"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-3-Clause"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Carl Delsey",
+        "contact": [
+          {
+            "name": "Carl Delsey",
+            "email": "carl.r.delsey@intel.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "88c1192dbf8ef6b6b7a74b023daf9a005e094394e74cc71f148c1e3ff6fbbac5"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "dwb_critics",
+      "version": "1.1.20",
+      "purl": "pkg:deb/dwb_critics@1.1.20",
+      "bom-ref": "pkg:deb/dwb_critics@1.1.20",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[\"lib/libdwb_critics.so\"]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[\"share/dwb_critics/default_critics.xml\"]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "true"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[\"lib/libdwb_critics.so\"]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"angles\", \"nav2_costmap_2d\", \"nav2_util\", \"costmap_queue\", \"dwb_core\", \"geometry_msgs\", \"nav_2d_msgs\", \"nav_2d_utils\", \"pluginlib\", \"rclcpp\", \"sensor_msgs\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "matched"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "unchanged"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unmodified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "self_baseline"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ros2_ws/install/dwb_critics"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-dwb-critics\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "2"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-3-Clause"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "David V. Lu!!",
+        "contact": [
+          {
+            "name": "David V. Lu!!",
+            "email": "davidvlu@gmail.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "13c5a78b1cb3a5b39bdb4e8f69bf18ef4aa0de4f4df7839899ec203a7e82188f"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "dwb_msgs",
+      "version": "1.1.20",
+      "purl": "pkg:deb/dwb_msgs@1.1.20",
+      "bom-ref": "pkg:deb/dwb_msgs@1.1.20",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[\"lib/libdwb_msgs__rosidl_generator_c.so\", \"lib/libdwb_msgs__rosidl_generator_py.so\", \"lib/libdwb_msgs__rosidl_typesupport_c.so\", \"lib/libdwb_msgs__rosidl_typesupport_cpp.so\", \"lib/libdwb_msgs__rosidl_typesupport_fastrtps_c.so\", \"lib/libdwb_msgs__rosidl_typesupport_fastrtps_cpp.so\", \"lib/libdwb_msgs__rosidl_typesupport_introspection_c.so\", \"lib/libdwb_msgs__rosidl_typesupport_introspection_cpp.so\", \"local/lib/python3.10/dist-packages/dwb_msgs/dwb_msgs_s__rosidl_typesupport_c.cpython-310-x86_64-linux-gnu.so\", \"local/lib/python3.10/dist-packages/dwb_msgs/dwb_msgs_s__rosidl_typesupport_fastrtps_c.cpython-310-x86_64-linux-gnu.so\", \"local/lib/python3.10/dist-packages/dwb_msgs/dwb_msgs_s__rosidl_typesupport_introspection_c.cpython-310-x86_64-linux-gnu.so\", \"local/lib/python3.10/dist-packages/dwb_msgs/libdwb_msgs__rosidl_generator_py.so\"]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "false"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "true"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"builtin_interfaces\", \"geometry_msgs\", \"nav_2d_msgs\", \"std_msgs\", \"nav_msgs\", \"rosidl_default_runtime\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "matched"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "unchanged"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unmodified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "self_baseline"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ros2_ws/install/dwb_msgs"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-dwb-msgs\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "43"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-3-Clause"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "David V. Lu!!",
+        "contact": [
+          {
+            "name": "David V. Lu!!",
+            "email": "davidvlu@gmail.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "47f96ec086c4e3d3136df574722a33251ab8813ab6e8c6f0806fd9d142948fc2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "dwb_plugins",
+      "version": "1.1.20",
+      "purl": "pkg:deb/dwb_plugins@1.1.20",
+      "bom-ref": "pkg:deb/dwb_plugins@1.1.20",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[\"lib/libstandard_traj_generator.so\"]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[\"share/dwb_plugins/plugins.xml\"]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "true"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[\"lib/libstandard_traj_generator.so\", \"simple_goal_checker\", \"stopped_goal_checker\"]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"angles\", \"dwb_core\", \"nav_2d_msgs\", \"nav_2d_utils\", \"pluginlib\", \"rclcpp\", \"nav2_util\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "matched"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "unchanged"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unmodified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "self_baseline"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ros2_ws/install/dwb_plugins"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-dwb-plugins\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "2"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-3-Clause"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "David V. Lu!!",
+        "contact": [
+          {
+            "name": "David V. Lu!!",
+            "email": "davidvlu@gmail.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8184f5d35fe39e78db9a38b87c19e94b25f6935e0d1a5de0522955e84ee93bc7"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "nav2_dwb_controller",
+      "version": "1.1.20",
+      "purl": "pkg:deb/nav2_dwb_controller@1.1.20",
+      "bom-ref": "pkg:deb/nav2_dwb_controller@1.1.20",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "false"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"costmap_queue\", \"dwb_core\", \"dwb_critics\", \"dwb_msgs\", \"dwb_plugins\", \"nav_2d_msgs\", \"nav_2d_utils\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "no_baseline"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unverified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ros2_ws/install/nav2_dwb_controller"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-nav2-dwb-controller\"]"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Carl Delsey",
+        "contact": [
+          {
+            "name": "Carl Delsey",
+            "email": "carl.r.delsey@intel.com"
+          },
+          {
+            "name": "Steve Macenski",
+            "email": "stevenmacenski@gmail.com"
+          }
+        ]
+      }
+    },
+    {
+      "type": "library",
+      "name": "nav_2d_msgs",
+      "version": "1.1.20",
+      "purl": "pkg:deb/nav_2d_msgs@1.1.20",
+      "bom-ref": "pkg:deb/nav_2d_msgs@1.1.20",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[\"lib/libnav_2d_msgs__rosidl_generator_c.so\", \"lib/libnav_2d_msgs__rosidl_generator_py.so\", \"lib/libnav_2d_msgs__rosidl_typesupport_c.so\", \"lib/libnav_2d_msgs__rosidl_typesupport_cpp.so\", \"lib/libnav_2d_msgs__rosidl_typesupport_fastrtps_c.so\", \"lib/libnav_2d_msgs__rosidl_typesupport_fastrtps_cpp.so\", \"lib/libnav_2d_msgs__rosidl_typesupport_introspection_c.so\", \"lib/libnav_2d_msgs__rosidl_typesupport_introspection_cpp.so\", \"local/lib/python3.10/dist-packages/nav_2d_msgs/libnav_2d_msgs__rosidl_generator_py.so\", \"local/lib/python3.10/dist-packages/nav_2d_msgs/nav_2d_msgs_s__rosidl_typesupport_c.cpython-310-x86_64-linux-gnu.so\", \"local/lib/python3.10/dist-packages/nav_2d_msgs/nav_2d_msgs_s__rosidl_typesupport_fastrtps_c.cpython-310-x86_64-linux-gnu.so\", \"local/lib/python3.10/dist-packages/nav_2d_msgs/nav_2d_msgs_s__rosidl_typesupport_introspection_c.cpython-310-x86_64-linux-gnu.so\"]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "false"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "true"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"geometry_msgs\", \"std_msgs\", \"rosidl_default_generators\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "matched"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "unchanged"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unmodified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "self_baseline"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ros2_ws/install/nav_2d_msgs"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-nav-2d-msgs\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "26"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-3-Clause"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "David V. Lu!!",
+        "contact": [
+          {
+            "name": "David V. Lu!!",
+            "email": "davidvlu@gmail.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b52272f0c324f9c13f4a09da85d2af4b3802370822ccafda54c299bd3f3dd8f1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "nav_2d_utils",
+      "version": "1.1.20",
+      "purl": "pkg:deb/nav_2d_utils@1.1.20",
+      "bom-ref": "pkg:deb/nav_2d_utils@1.1.20",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[\"lib/libconversions.so\", \"lib/libpath_ops.so\", \"lib/libtf_help.so\"]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "false"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"geometry_msgs\", \"nav_2d_msgs\", \"nav_msgs\", \"std_msgs\", \"tf2\", \"tf2_geometry_msgs\", \"nav2_msgs\", \"nav2_util\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "matched"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "unchanged"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unmodified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "self_baseline"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ros2_ws/install/nav_2d_utils"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-nav-2d-utils\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "3"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-3-Clause"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "David V. Lu!!",
+        "contact": [
+          {
+            "name": "David V. Lu!!",
+            "email": "davidvlu@gmail.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6cce014dfdde0e6497f1bcf37dc3786e69edbcf8ff629c6e2e03b3f0a4d5f310"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "nav2_graceful_controller",
+      "version": "1.1.20",
+      "purl": "pkg:deb/ros-humble-nav2-graceful-controller@1.1.20",
+      "bom-ref": "pkg:deb/ros-humble-nav2-graceful-controller@1.1.20",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "false"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"nav2_common\", \"nav2_core\", \"nav2_util\", \"nav2_costmap_2d\", \"rclcpp\", \"geometry_msgs\", \"nav2_msgs\", \"pluginlib\", \"tf2\", \"tf2_geometry_msgs\", \"nav_2d_utils\", \"angles\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "no_baseline"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unverified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-nav2-graceful-controller\"]"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Alberto Tudela",
+        "contact": [
+          {
+            "name": "Alberto Tudela",
+            "email": "ajtudela@gmail.com"
+          }
+        ]
+      }
+    },
+    {
+      "type": "library",
+      "name": "nav2_lifecycle_manager",
+      "version": "1.1.20",
+      "purl": "pkg:deb/nav2_lifecycle_manager@1.1.20",
+      "bom-ref": "pkg:deb/nav2_lifecycle_manager@1.1.20",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[\"lib/nav2_lifecycle_manager/lifecycle_manager\"]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[\"lib/libnav2_lifecycle_manager_core.so\"]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "false"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"geometry_msgs\", \"lifecycle_msgs\", \"nav2_msgs\", \"nav2_util\", \"rclcpp_action\", \"rclcpp_lifecycle\", \"std_msgs\", \"std_srvs\", \"bondcpp\", \"tf2_geometry_msgs\", \"diagnostic_updater\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "matched"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "unchanged"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unmodified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "self_baseline"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ros2_ws/install/nav2_lifecycle_manager"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-nav2-lifecycle-manager\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "2"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Michael Jeronimo",
+        "contact": [
+          {
+            "name": "Michael Jeronimo",
+            "email": "michael.jeronimo@intel.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0f8f977326e07a151b41d37dcbcc539aa8851d3b1539ed390e0ce9f49d830a65"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "nav2_map_server",
+      "version": "1.1.20",
+      "purl": "pkg:deb/nav2_map_server@1.1.20",
+      "bom-ref": "pkg:deb/nav2_map_server@1.1.20",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[\"lib/nav2_map_server/costmap_filter_info_server\", \"lib/nav2_map_server/map_saver_cli\", \"lib/nav2_map_server/map_saver_server\", \"lib/nav2_map_server/map_server\"]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[\"lib/libmap_io.so\", \"lib/libmap_server_core.so\"]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[\"share/nav2_map_server/launch/map_saver_server.launch.py\"]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "false"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"rclcpp_lifecycle\", \"nav_msgs\", \"std_msgs\", \"rclcpp\", \"yaml_cpp_vendor\", \"launch_ros\", \"launch_testing\", \"tf2\", \"nav2_msgs\", \"nav2_util\", \"graphicsmagick\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "matched"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "unchanged"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unmodified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "self_baseline"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ros2_ws/install/nav2_map_server"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-nav2-map-server\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "7"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        },
+        {
+          "license": {
+            "name": "BSD-3-Clause"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Brian Wilcox",
+        "contact": [
+          {
+            "name": "Brian Wilcox",
+            "email": "brian.wilcox@intel.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d83d1fffc1411c182cfd43dbabc01b24924d91c5ca287a34b2ba8398838036ff"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "nav2_mppi_controller",
+      "version": "1.1.20",
+      "purl": "pkg:deb/nav2_mppi_controller@1.1.20",
+      "bom-ref": "pkg:deb/nav2_mppi_controller@1.1.20",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[\"lib/libmppi_controller.so\", \"lib/libmppi_critics.so\"]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[\"share/nav2_mppi_controller/critics.xml\", \"share/nav2_mppi_controller/mppic.xml\"]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "true"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[\"lib/libmppi_controller.so\", \"lib/libmppi_critics.so\"]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"rclcpp\", \"nav2_common\", \"nav2_core\", \"nav2_util\", \"nav2_costmap_2d\", \"geometry_msgs\", \"visualization_msgs\", \"nav2_msgs\", \"pluginlib\", \"tf2_geometry_msgs\", \"tf2\", \"tf2_eigen\", \"tf2_ros\", \"std_msgs\", \"xtensor\", \"libomp-dev\", \"benchmark\", \"xsimd\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "matched"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "unchanged"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unmodified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "self_baseline"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ros2_ws/install/nav2_mppi_controller"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-nav2-mppi-controller\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "4"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Steve Macenski",
+        "contact": [
+          {
+            "name": "Steve Macenski",
+            "email": "stevenmacenski@gmail.com"
+          },
+          {
+            "name": "Aleksei Budyakov",
+            "email": "budyakov.aleksei@gmail.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8dcb37d73016c06621458a110b9453302de86ca18181fc2d2474f596141ed24e"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "nav2_msgs",
+      "version": "1.1.20",
+      "purl": "pkg:deb/nav2_msgs@1.1.20",
+      "bom-ref": "pkg:deb/nav2_msgs@1.1.20",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[\"lib/libnav2_msgs__rosidl_generator_c.so\", \"lib/libnav2_msgs__rosidl_generator_py.so\", \"lib/libnav2_msgs__rosidl_typesupport_c.so\", \"lib/libnav2_msgs__rosidl_typesupport_cpp.so\", \"lib/libnav2_msgs__rosidl_typesupport_fastrtps_c.so\", \"lib/libnav2_msgs__rosidl_typesupport_fastrtps_cpp.so\", \"lib/libnav2_msgs__rosidl_typesupport_introspection_c.so\", \"lib/libnav2_msgs__rosidl_typesupport_introspection_cpp.so\", \"local/lib/python3.10/dist-packages/nav2_msgs/libnav2_msgs__rosidl_generator_py.so\", \"local/lib/python3.10/dist-packages/nav2_msgs/nav2_msgs_s__rosidl_typesupport_c.cpython-310-x86_64-linux-gnu.so\", \"local/lib/python3.10/dist-packages/nav2_msgs/nav2_msgs_s__rosidl_typesupport_fastrtps_c.cpython-310-x86_64-linux-gnu.so\", \"local/lib/python3.10/dist-packages/nav2_msgs/nav2_msgs_s__rosidl_typesupport_introspection_c.cpython-310-x86_64-linux-gnu.so\"]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "false"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "true"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"rclcpp\", \"std_msgs\", \"builtin_interfaces\", \"rosidl_default_generators\", \"geometry_msgs\", \"action_msgs\", \"nav_msgs\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "matched"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "unchanged"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unmodified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "self_baseline"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ros2_ws/install/nav2_msgs"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-nav2-msgs\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "118"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Michael Jeronimo",
+        "contact": [
+          {
+            "name": "Michael Jeronimo",
+            "email": "michael.jeronimo@intel.com"
+          },
+          {
+            "name": "Steve Macenski",
+            "email": "stevenmacenski@gmail.com"
+          },
+          {
+            "name": "Carlos Orduno",
+            "email": "carlos.a.orduno@intel.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "940b8ed30754b95bdf2bd68e009303a3dc0bb0f075c5bd6ac96413e6d93de369"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "nav2_navfn_planner",
+      "version": "1.1.20",
+      "purl": "pkg:deb/nav2_navfn_planner@1.1.20",
+      "bom-ref": "pkg:deb/nav2_navfn_planner@1.1.20",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[\"lib/libnav2_navfn_planner.so\"]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[\"share/nav2_navfn_planner/global_planner_plugin.xml\"]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "true"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[\"lib/libnav2_navfn_planner.so\"]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"rclcpp\", \"rclcpp_action\", \"rclcpp_lifecycle\", \"visualization_msgs\", \"nav2_util\", \"nav2_msgs\", \"nav_msgs\", \"geometry_msgs\", \"builtin_interfaces\", \"nav2_common\", \"tf2_ros\", \"nav2_costmap_2d\", \"nav2_core\", \"pluginlib\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "matched"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "unchanged"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unmodified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "self_baseline"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ros2_ws/install/nav2_navfn_planner"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-nav2-navfn-planner\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "2"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        },
+        {
+          "license": {
+            "name": "BSD-3-Clause"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Steve Macenski",
+        "contact": [
+          {
+            "name": "Steve Macenski",
+            "email": "stevenmacenski@gmail.com"
+          },
+          {
+            "name": "Carlos Orduno",
+            "email": "carlos.a.orduno@intel.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8de7102835af5096241a421509dee8fe45a07b159210fdbe2fb3459e451a170e"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "nav2_planner",
+      "version": "1.1.20",
+      "purl": "pkg:deb/nav2_planner@1.1.20",
+      "bom-ref": "pkg:deb/nav2_planner@1.1.20",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[\"lib/nav2_planner/planner_server\"]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[\"lib/libplanner_server_core.so\"]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "false"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"rclcpp\", \"rclcpp_action\", \"rclcpp_lifecycle\", \"visualization_msgs\", \"nav2_util\", \"nav2_msgs\", \"nav_msgs\", \"geometry_msgs\", \"builtin_interfaces\", \"nav2_common\", \"tf2_ros\", \"nav2_costmap_2d\", \"pluginlib\", \"nav2_core\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "matched"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "unchanged"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unmodified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "self_baseline"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ros2_ws/install/nav2_planner"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-nav2-planner\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "2"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Steve Macenski",
+        "contact": [
+          {
+            "name": "Steve Macenski",
+            "email": "stevenmacenski@gmail.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ce038f72b55bb5d4ae59c164c217e6f03dd64fd0c503ff10b08543af569ff683"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "nav2_regulated_pure_pursuit_controller",
+      "version": "1.1.20",
+      "purl": "pkg:deb/nav2_regulated_pure_pursuit_controller@1.1.20",
+      "bom-ref": "pkg:deb/nav2_regulated_pure_pursuit_controller@1.1.20",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[\"lib/libnav2_regulated_pure_pursuit_controller.so\"]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[\"share/nav2_regulated_pure_pursuit_controller/nav2_regulated_pure_pursuit_controller.xml\"]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "true"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[\"lib/libnav2_regulated_pure_pursuit_controller.so\"]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"nav2_common\", \"nav2_core\", \"nav2_util\", \"nav2_costmap_2d\", \"rclcpp\", \"geometry_msgs\", \"nav2_msgs\", \"pluginlib\", \"tf2\", \"tf2_geometry_msgs\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "matched"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "unchanged"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unmodified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "self_baseline"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ros2_ws/install/nav2_regulated_pure_pursuit_controller"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-nav2-regulated-pure-pursuit-controller\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "2"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Steve Macenski",
+        "contact": [
+          {
+            "name": "Steve Macenski",
+            "email": "stevenmacenski@gmail.com"
+          },
+          {
+            "name": "Shrijit Singh",
+            "email": "shrijitsingh99@gmail.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a617b2e18a4883f431486019add3c2b199593740468c65f35e7ace99e36b0eac"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "nav2_rotation_shim_controller",
+      "version": "1.1.20",
+      "purl": "pkg:deb/nav2_rotation_shim_controller@1.1.20",
+      "bom-ref": "pkg:deb/nav2_rotation_shim_controller@1.1.20",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[\"lib/libnav2_rotation_shim_controller.so\"]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[\"share/nav2_rotation_shim_controller/nav2_rotation_shim_controller.xml\"]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "true"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[\"lib/libnav2_rotation_shim_controller.so\"]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"nav2_common\", \"nav2_core\", \"nav2_util\", \"nav2_costmap_2d\", \"rclcpp\", \"geometry_msgs\", \"nav2_msgs\", \"nav2_controller\", \"angles\", \"pluginlib\", \"tf2\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "matched"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "unchanged"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unmodified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "self_baseline"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ros2_ws/install/nav2_rotation_shim_controller"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-nav2-rotation-shim-controller\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "2"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Steve Macenski",
+        "contact": [
+          {
+            "name": "Steve Macenski",
+            "email": "stevenmacenski@gmail.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0572bfd71dfeaf1baa0a06bd1719ecd6066912b806a0d72cdc17eb888940fefc"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "nav2_route",
+      "version": "1.1.20",
+      "purl": "pkg:deb/nav2_route@1.1.20",
+      "bom-ref": "pkg:deb/nav2_route@1.1.20",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[\"lib/nav2_route/performance_benchmarking\", \"lib/nav2_route/route_server\"]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[\"lib/libedge_scorers.so\", \"lib/libgraph_file_loaders.so\", \"lib/libgraph_file_savers.so\", \"lib/libroute_operations.so\", \"lib/libroute_server_core.so\"]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[\"share/nav2_route/plugins.xml\"]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "true"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[\"lib/libedge_scorers.so\", \"lib/libgraph_file_loaders.so\", \"lib/libgraph_file_savers.so\", \"lib/libroute_operations.so\"]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"rclcpp\", \"rclcpp_lifecycle\", \"std_msgs\", \"geometry_msgs\", \"nav2_costmap_2d\", \"pluginlib\", \"visualization_msgs\", \"nav2_msgs\", \"nav_msgs\", \"tf2_ros\", \"nav2_util\", \"nav2_core\", \"angles\", \"libnanoflann-dev\", \"nlohmann-json-dev\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "matched"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "unchanged"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unmodified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "self_baseline"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ros2_ws/install/nav2_route"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-nav2-route\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "9"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Steve Macenski",
+        "contact": [
+          {
+            "name": "Steve Macenski",
+            "email": "stevenmacenski@gmail.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3165a8c20168cb7907760882551888fbd1a8d41fbf1ee6b3dd5dc469326744aa"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "nav2_rviz_plugins",
+      "version": "1.1.20",
+      "purl": "pkg:deb/nav2_rviz_plugins@1.1.20",
+      "bom-ref": "pkg:deb/nav2_rviz_plugins@1.1.20",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[\"lib/libnav2_rviz_plugins.so\"]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[\"share/nav2_rviz_plugins/plugins_description.xml\"]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "true"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[\"lib/libnav2_rviz_plugins.so\"]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"libqt5-core\", \"libqt5-gui\", \"libqt5-opengl\", \"libqt5-widgets\", \"geometry_msgs\", \"nav2_util\", \"nav2_lifecycle_manager\", \"nav2_msgs\", \"nav_msgs\", \"pluginlib\", \"rclcpp\", \"rclcpp_lifecycle\", \"resource_retriever\", \"rviz_common\", \"rviz_default_plugins\", \"rviz_ogre_vendor\", \"rviz_rendering\", \"std_msgs\", \"tf2_geometry_msgs\", \"visualization_msgs\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "matched"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "unchanged"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unmodified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "self_baseline"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ros2_ws/install/nav2_rviz_plugins"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-nav2-rviz-plugins\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "2"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Michael Jeronimo",
+        "contact": [
+          {
+            "name": "Michael Jeronimo",
+            "email": "michael.jeronimo@intel.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4168c6d3bfe0a417136fb740bb1016ef90d084fa413966e2202395788b79fc61"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "nav2_simple_commander",
+      "version": "1.1.20",
+      "purl": "pkg:deb/nav2_simple_commander@1.1.20",
+      "bom-ref": "pkg:deb/nav2_simple_commander@1.1.20",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[\"lib/nav2_simple_commander/demo_inspection\", \"lib/nav2_simple_commander/demo_picking\", \"lib/nav2_simple_commander/demo_recoveries\", \"lib/nav2_simple_commander/demo_security\", \"lib/nav2_simple_commander/example_assisted_teleop\", \"lib/nav2_simple_commander/example_follow_path\", \"lib/nav2_simple_commander/example_nav_through_poses\", \"lib/nav2_simple_commander/example_nav_to_pose\", \"lib/nav2_simple_commander/example_waypoint_follower\"]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "false"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"rclpy\", \"geometry_msgs\", \"nav2_msgs\", \"action_msgs\", \"lifecycle_msgs\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "matched"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "unchanged"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unmodified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "self_baseline"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ros2_ws/install/nav2_simple_commander"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-nav2-simple-commander\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "32"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "steve",
+        "contact": [
+          {
+            "name": "steve",
+            "email": "stevenmacenski@gmail.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e322af5f1949606e50f8d1162e2c2c162cb5decf6665b4905c4a3e7bb3024823"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "nav2_smac_planner",
+      "version": "1.1.20",
+      "purl": "pkg:deb/nav2_smac_planner@1.1.20",
+      "bom-ref": "pkg:deb/nav2_smac_planner@1.1.20",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[\"lib/libnav2_smac_planner.so\", \"lib/libnav2_smac_planner_2d.so\", \"lib/libnav2_smac_planner_lattice.so\"]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[\"share/nav2_smac_planner/smac_plugin_2d.xml\", \"share/nav2_smac_planner/smac_plugin_hybrid.xml\", \"share/nav2_smac_planner/smac_plugin_lattice.xml\"]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "true"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[\"lib/libnav2_smac_planner.so\", \"lib/libnav2_smac_planner_2d.so\", \"lib/libnav2_smac_planner_lattice.so\"]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"rclcpp\", \"rclcpp_action\", \"rclcpp_lifecycle\", \"visualization_msgs\", \"nav2_util\", \"nav2_msgs\", \"nav_msgs\", \"geometry_msgs\", \"builtin_interfaces\", \"nav2_common\", \"tf2_ros\", \"nav2_costmap_2d\", \"nav2_core\", \"pluginlib\", \"eigen3_cmake_module\", \"eigen\", \"ompl\", \"nlohmann-json-dev\", \"angles\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "matched"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "unchanged"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unmodified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "self_baseline"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ros2_ws/install/nav2_smac_planner"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-nav2-smac-planner\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "6"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Steve Macenski",
+        "contact": [
+          {
+            "name": "Steve Macenski",
+            "email": "stevenmacenski@gmail.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "72834373b55d861b5d66083df02bb3e3dcce24122eb8d02546683612c6315b45"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "nav2_smoother",
+      "version": "1.1.20",
+      "purl": "pkg:deb/nav2_smoother@1.1.20",
+      "bom-ref": "pkg:deb/nav2_smoother@1.1.20",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[\"lib/nav2_smoother/smoother_server\"]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[\"lib/libsavitzky_golay_smoother.so\", \"lib/libsimple_smoother.so\", \"lib/libsmoother_server_core.so\"]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[\"share/nav2_smoother/plugins.xml\"]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "true"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[\"lib/libsavitzky_golay_smoother.so\", \"lib/libsimple_smoother.so\"]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"angles\", \"rclcpp\", \"rclcpp_components\", \"rclcpp_action\", \"std_msgs\", \"nav2_util\", \"nav2_msgs\", \"nav_2d_utils\", \"nav_2d_msgs\", \"nav2_core\", \"pluginlib\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "matched"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "unchanged"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unmodified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "self_baseline"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ros2_ws/install/nav2_smoother"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-nav2-smoother\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "5"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Matej Vargovcik",
+        "contact": [
+          {
+            "name": "Matej Vargovcik",
+            "email": "vargovcik@robotechvision.com"
+          },
+          {
+            "name": "Steve Macenski",
+            "email": "stevenmacenski@gmail.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5b0e9ed55d5265be874249e9b655e1006f1f67c5d9a3452b7f9580a0a407b7f2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "nav2_system_tests",
+      "version": "1.1.20",
+      "purl": "pkg:deb/ros-humble-nav2-system-tests@1.1.20",
+      "bom-ref": "pkg:deb/ros-humble-nav2-system-tests@1.1.20",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "false"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"launch_ros\", \"launch_testing\", \"rclcpp\", \"rclpy\", \"nav2_bringup\", \"nav2_util\", \"nav2_map_server\", \"nav2_msgs\", \"nav2_lifecycle_manager\", \"nav2_navfn_planner\", \"nav2_behavior_tree\", \"nav_msgs\", \"visualization_msgs\", \"geometry_msgs\", \"nav2_amcl\", \"std_msgs\", \"tf2_geometry_msgs\", \"gazebo_ros_pkgs\", \"navigation2\", \"lcov\", \"robot_state_publisher\", \"nav2_planner\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "no_baseline"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unverified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-nav2-system-tests\"]"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Carlos Orduno",
+        "contact": [
+          {
+            "name": "Carlos Orduno",
+            "email": "carlos.a.orduno@intel.com"
+          }
+        ]
+      }
+    },
+    {
+      "type": "library",
+      "name": "nav2_theta_star_planner",
+      "version": "1.1.20",
+      "purl": "pkg:deb/nav2_theta_star_planner@1.1.20",
+      "bom-ref": "pkg:deb/nav2_theta_star_planner@1.1.20",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[\"lib/libnav2_theta_star_planner.so\"]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[\"share/nav2_theta_star_planner/theta_star_planner.xml\"]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "true"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[\"lib/libnav2_theta_star_planner.so\"]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"builtin_interfaces\", \"nav2_common\", \"nav2_core\", \"nav2_costmap_2d\", \"nav2_msgs\", \"nav2_util\", \"pluginlib\", \"rclcpp\", \"rclcpp_action\", \"rclcpp_lifecycle\", \"tf2_ros\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "matched"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "unchanged"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unmodified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "self_baseline"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ros2_ws/install/nav2_theta_star_planner"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-nav2-theta-star-planner\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "2"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Steve Macenski",
+        "contact": [
+          {
+            "name": "Steve Macenski",
+            "email": "stevenmacenski@gmail.com"
+          },
+          {
+            "name": "Anshumaan Singh",
+            "email": "anshumaan567@gmail.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "79c0b91244d541078543b05f42ae51be7df40db4405e019b5c65d972234b469c"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "nav2_util",
+      "version": "1.1.20",
+      "purl": "pkg:deb/nav2_util@1.1.20",
+      "bom-ref": "pkg:deb/nav2_util@1.1.20",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[\"lib/nav2_util/lifecycle_bringup\"]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[\"lib/libnav2_util_core.so\"]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "false"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"libboost-program-options\", \"nav2_common\", \"geometry_msgs\", \"rclcpp\", \"nav2_msgs\", \"nav_msgs\", \"tf2\", \"tf2_ros\", \"tf2_geometry_msgs\", \"lifecycle_msgs\", \"bondcpp\", \"bond\", \"rclcpp_action\", \"rclcpp_lifecycle\", \"launch\", \"launch_testing_ament_cmake\", \"action_msgs\", \"rcl_interfaces\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "matched"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "unchanged"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unmodified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "self_baseline"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ros2_ws/install/nav2_util"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-nav2-util\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "2"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        },
+        {
+          "license": {
+            "name": "BSD-3-Clause"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Michael Jeronimo",
+        "contact": [
+          {
+            "name": "Michael Jeronimo",
+            "email": "michael.jeronimo@intel.com"
+          },
+          {
+            "name": "Mohammad Haghighipanah",
+            "email": "mohammad.haghighipanah@intel.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "83b128d8628535a1d1d9102d84269f4b407e3bc1ff14e3f1cd5411800f5f5425"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "nav2_velocity_smoother",
+      "version": "1.1.20",
+      "purl": "pkg:deb/nav2_velocity_smoother@1.1.20",
+      "bom-ref": "pkg:deb/nav2_velocity_smoother@1.1.20",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[\"lib/nav2_velocity_smoother/velocity_smoother\"]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[\"lib/libvelocity_smoother_core.so\"]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "false"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"rclcpp\", \"rclcpp_components\", \"geometry_msgs\", \"nav2_util\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "matched"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "unchanged"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unmodified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "self_baseline"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ros2_ws/install/nav2_velocity_smoother"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-nav2-velocity-smoother\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "2"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Steve Macenski",
+        "contact": [
+          {
+            "name": "Steve Macenski",
+            "email": "stevenmacenski@gmail.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c0316486c7383d29ab64910e3a1f940df4f79de294bef9501c6de85a01b6c23d"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "nav2_voxel_grid",
+      "version": "1.1.20",
+      "purl": "pkg:deb/nav2_voxel_grid@1.1.20",
+      "bom-ref": "pkg:deb/nav2_voxel_grid@1.1.20",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[\"lib/libvoxel_grid.so\"]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "false"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"rclcpp\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "matched"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "unchanged"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unmodified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "self_baseline"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ros2_ws/install/nav2_voxel_grid"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-nav2-voxel-grid\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "1"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-3-Clause"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Carl Delsey",
+        "contact": [
+          {
+            "name": "Carl Delsey",
+            "email": "carl.r.delsey@intel.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "42d10ec438561cac47ce23a84593c6734838b9683764afb4495dbe37b6809cd7"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "nav2_waypoint_follower",
+      "version": "1.1.20",
+      "purl": "pkg:deb/nav2_waypoint_follower@1.1.20",
+      "bom-ref": "pkg:deb/nav2_waypoint_follower@1.1.20",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[\"lib/nav2_waypoint_follower/waypoint_follower\"]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[\"lib/libinput_at_waypoint.so\", \"lib/libphoto_at_waypoint.so\", \"lib/libwait_at_waypoint.so\", \"lib/libwaypoint_follower_core.so\"]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[\"share/nav2_waypoint_follower/plugins.xml\"]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "true"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[\"lib/libinput_at_waypoint.so\", \"lib/libphoto_at_waypoint.so\", \"lib/libwait_at_waypoint.so\"]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"nav2_common\", \"cv_bridge\", \"pluginlib\", \"image_transport\", \"rclcpp\", \"rclcpp_action\", \"rclcpp_lifecycle\", \"nav_msgs\", \"nav2_msgs\", \"nav2_util\", \"nav2_core\", \"tf2_ros\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "matched"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "unchanged"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unmodified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "self_baseline"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ros2_ws/install/nav2_waypoint_follower"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-nav2-waypoint-follower\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "6"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Steve Macenski",
+        "contact": [
+          {
+            "name": "Steve Macenski",
+            "email": "stevenmacenski@gmail.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "38c74d0e72943d14e361c3ff15fe76e62122c9e28615eef375e95a679edda4ff"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "navigation2",
+      "version": "1.1.20",
+      "purl": "pkg:deb/navigation2@1.1.20",
+      "bom-ref": "pkg:deb/navigation2@1.1.20",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "false"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"nav2_amcl\", \"nav2_behavior_tree\", \"nav2_bt_navigator\", \"nav2_collision_monitor\", \"nav2_constrained_smoother\", \"nav2_controller\", \"nav2_core\", \"nav2_costmap_2d\", \"nav2_dwb_controller\", \"nav2_lifecycle_manager\", \"nav2_map_server\", \"nav2_msgs\", \"nav2_mppi_controller\", \"nav2_navfn_planner\", \"nav2_planner\", \"nav2_behaviors\", \"nav2_smoother\", \"nav2_regulated_pure_pursuit_controller\", \"nav2_rotation_shim_controller\", \"nav2_route\", \"nav2_rviz_plugins\", \"nav2_simple_commander\", \"nav2_smac_planner\", \"nav2_theta_star_planner\", \"nav2_util\", \"nav2_velocity_smoother\", \"nav2_voxel_grid\", \"nav2_waypoint_follower\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "no_baseline"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unverified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ros2_ws/install/navigation2"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-navigation2\"]"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Steve Macenski",
+        "contact": [
+          {
+            "name": "Steve Macenski",
+            "email": "stevenmacenski@gmail.com"
+          },
+          {
+            "name": "Carl Delsey",
+            "email": "carl.r.delsey@intel.com"
+          }
+        ]
+      }
+    }
+  ],
+  "serialNumber": "urn:uuid:1c71dc64-c431-410b-87ba-bf7c44fe973e",
+  "dependencies": [
+    {
+      "ref": "product:nav2-navigation-stack",
+      "dependsOn": [
+        "pkg:deb/costmap_queue@1.1.20",
+        "pkg:deb/dwb_core@1.1.20",
+        "pkg:deb/dwb_critics@1.1.20",
+        "pkg:deb/dwb_msgs@1.1.20",
+        "pkg:deb/dwb_plugins@1.1.20",
+        "pkg:deb/nav2_amcl@1.1.20",
+        "pkg:deb/nav2_behavior_tree@1.1.20",
+        "pkg:deb/nav2_behaviors@1.1.20",
+        "pkg:deb/nav2_bringup@1.1.20",
+        "pkg:deb/nav2_bt_navigator@1.1.20",
+        "pkg:deb/nav2_collision_monitor@1.1.20",
+        "pkg:deb/nav2_common@1.1.20",
+        "pkg:deb/nav2_constrained_smoother@1.1.20",
+        "pkg:deb/nav2_controller@1.1.20",
+        "pkg:deb/nav2_core@1.1.20",
+        "pkg:deb/nav2_costmap_2d@1.1.20",
+        "pkg:deb/nav2_dwb_controller@1.1.20",
+        "pkg:deb/nav2_lifecycle_manager@1.1.20",
+        "pkg:deb/nav2_map_server@1.1.20",
+        "pkg:deb/nav2_mppi_controller@1.1.20",
+        "pkg:deb/nav2_msgs@1.1.20",
+        "pkg:deb/nav2_navfn_planner@1.1.20",
+        "pkg:deb/nav2_planner@1.1.20",
+        "pkg:deb/nav2_regulated_pure_pursuit_controller@1.1.20",
+        "pkg:deb/nav2_rotation_shim_controller@1.1.20",
+        "pkg:deb/nav2_route@1.1.20",
+        "pkg:deb/nav2_rviz_plugins@1.1.20",
+        "pkg:deb/nav2_simple_commander@1.1.20",
+        "pkg:deb/nav2_smac_planner@1.1.20",
+        "pkg:deb/nav2_smoother@1.1.20",
+        "pkg:deb/nav2_theta_star_planner@1.1.20",
+        "pkg:deb/nav2_util@1.1.20",
+        "pkg:deb/nav2_velocity_smoother@1.1.20",
+        "pkg:deb/nav2_voxel_grid@1.1.20",
+        "pkg:deb/nav2_waypoint_follower@1.1.20",
+        "pkg:deb/nav_2d_msgs@1.1.20",
+        "pkg:deb/nav_2d_utils@1.1.20",
+        "pkg:deb/navigation2@1.1.20",
+        "pkg:deb/ros-humble-nav2-graceful-controller@1.1.20",
+        "pkg:deb/ros-humble-nav2-system-tests@1.1.20"
+      ]
+    },
+    {
+      "ref": "pkg:deb/nav2_amcl@1.1.20",
+      "dependsOn": [
+        "pkg:deb/nav2_common@1.1.20",
+        "pkg:deb/nav2_msgs@1.1.20",
+        "pkg:deb/nav2_util@1.1.20"
+      ]
+    },
+    {
+      "ref": "pkg:deb/nav2_behavior_tree@1.1.20",
+      "dependsOn": [
+        "pkg:deb/nav2_common@1.1.20",
+        "pkg:deb/nav2_msgs@1.1.20",
+        "pkg:deb/nav2_util@1.1.20"
+      ]
+    },
+    {
+      "ref": "pkg:deb/nav2_behaviors@1.1.20",
+      "dependsOn": [
+        "pkg:deb/nav2_behavior_tree@1.1.20",
+        "pkg:deb/nav2_common@1.1.20",
+        "pkg:deb/nav2_core@1.1.20",
+        "pkg:deb/nav2_costmap_2d@1.1.20",
+        "pkg:deb/nav2_msgs@1.1.20",
+        "pkg:deb/nav2_util@1.1.20"
+      ]
+    },
+    {
+      "ref": "pkg:deb/nav2_bringup@1.1.20",
+      "dependsOn": [
+        "pkg:deb/nav2_common@1.1.20",
+        "pkg:deb/navigation2@1.1.20"
+      ]
+    },
+    {
+      "ref": "pkg:deb/nav2_bt_navigator@1.1.20",
+      "dependsOn": [
+        "pkg:deb/nav2_behavior_tree@1.1.20",
+        "pkg:deb/nav2_common@1.1.20",
+        "pkg:deb/nav2_core@1.1.20",
+        "pkg:deb/nav2_msgs@1.1.20",
+        "pkg:deb/nav2_util@1.1.20"
+      ]
+    },
+    {
+      "ref": "pkg:deb/nav2_collision_monitor@1.1.20",
+      "dependsOn": [
+        "pkg:deb/nav2_common@1.1.20",
+        "pkg:deb/nav2_costmap_2d@1.1.20",
+        "pkg:deb/nav2_util@1.1.20"
+      ]
+    },
+    {
+      "ref": "pkg:deb/nav2_common@1.1.20",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:deb/nav2_constrained_smoother@1.1.20",
+      "dependsOn": [
+        "pkg:deb/nav2_common@1.1.20",
+        "pkg:deb/nav2_core@1.1.20",
+        "pkg:deb/nav2_costmap_2d@1.1.20",
+        "pkg:deb/nav2_msgs@1.1.20",
+        "pkg:deb/nav2_util@1.1.20"
+      ]
+    },
+    {
+      "ref": "pkg:deb/nav2_controller@1.1.20",
+      "dependsOn": [
+        "pkg:deb/nav2_common@1.1.20",
+        "pkg:deb/nav2_core@1.1.20",
+        "pkg:deb/nav2_msgs@1.1.20",
+        "pkg:deb/nav2_util@1.1.20",
+        "pkg:deb/nav_2d_msgs@1.1.20",
+        "pkg:deb/nav_2d_utils@1.1.20"
+      ]
+    },
+    {
+      "ref": "pkg:deb/nav2_core@1.1.20",
+      "dependsOn": [
+        "pkg:deb/nav2_common@1.1.20",
+        "pkg:deb/nav2_costmap_2d@1.1.20",
+        "pkg:deb/nav2_util@1.1.20"
+      ]
+    },
+    {
+      "ref": "pkg:deb/nav2_costmap_2d@1.1.20",
+      "dependsOn": [
+        "pkg:deb/nav2_common@1.1.20",
+        "pkg:deb/nav2_msgs@1.1.20",
+        "pkg:deb/nav2_util@1.1.20",
+        "pkg:deb/nav2_voxel_grid@1.1.20"
+      ]
+    },
+    {
+      "ref": "pkg:deb/costmap_queue@1.1.20",
+      "dependsOn": [
+        "pkg:deb/nav2_common@1.1.20",
+        "pkg:deb/nav2_costmap_2d@1.1.20"
+      ]
+    },
+    {
+      "ref": "pkg:deb/dwb_core@1.1.20",
+      "dependsOn": [
+        "pkg:deb/dwb_msgs@1.1.20",
+        "pkg:deb/nav2_common@1.1.20",
+        "pkg:deb/nav2_core@1.1.20",
+        "pkg:deb/nav2_costmap_2d@1.1.20",
+        "pkg:deb/nav2_util@1.1.20",
+        "pkg:deb/nav_2d_msgs@1.1.20",
+        "pkg:deb/nav_2d_utils@1.1.20"
+      ]
+    },
+    {
+      "ref": "pkg:deb/dwb_critics@1.1.20",
+      "dependsOn": [
+        "pkg:deb/costmap_queue@1.1.20",
+        "pkg:deb/dwb_core@1.1.20",
+        "pkg:deb/nav2_common@1.1.20",
+        "pkg:deb/nav2_costmap_2d@1.1.20",
+        "pkg:deb/nav2_util@1.1.20",
+        "pkg:deb/nav_2d_msgs@1.1.20",
+        "pkg:deb/nav_2d_utils@1.1.20"
+      ]
+    },
+    {
+      "ref": "pkg:deb/dwb_msgs@1.1.20",
+      "dependsOn": [
+        "pkg:deb/nav_2d_msgs@1.1.20"
+      ]
+    },
+    {
+      "ref": "pkg:deb/dwb_plugins@1.1.20",
+      "dependsOn": [
+        "pkg:deb/dwb_core@1.1.20",
+        "pkg:deb/nav2_common@1.1.20",
+        "pkg:deb/nav2_util@1.1.20",
+        "pkg:deb/nav_2d_msgs@1.1.20",
+        "pkg:deb/nav_2d_utils@1.1.20"
+      ]
+    },
+    {
+      "ref": "pkg:deb/nav2_dwb_controller@1.1.20",
+      "dependsOn": [
+        "pkg:deb/costmap_queue@1.1.20",
+        "pkg:deb/dwb_core@1.1.20",
+        "pkg:deb/dwb_critics@1.1.20",
+        "pkg:deb/dwb_msgs@1.1.20",
+        "pkg:deb/dwb_plugins@1.1.20",
+        "pkg:deb/nav_2d_msgs@1.1.20",
+        "pkg:deb/nav_2d_utils@1.1.20"
+      ]
+    },
+    {
+      "ref": "pkg:deb/nav_2d_msgs@1.1.20",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:deb/nav_2d_utils@1.1.20",
+      "dependsOn": [
+        "pkg:deb/nav2_common@1.1.20",
+        "pkg:deb/nav2_msgs@1.1.20",
+        "pkg:deb/nav2_util@1.1.20",
+        "pkg:deb/nav_2d_msgs@1.1.20"
+      ]
+    },
+    {
+      "ref": "pkg:deb/ros-humble-nav2-graceful-controller@1.1.20",
+      "dependsOn": [
+        "pkg:deb/nav2_common@1.1.20",
+        "pkg:deb/nav2_core@1.1.20",
+        "pkg:deb/nav2_costmap_2d@1.1.20",
+        "pkg:deb/nav2_msgs@1.1.20",
+        "pkg:deb/nav2_util@1.1.20",
+        "pkg:deb/nav_2d_utils@1.1.20"
+      ]
+    },
+    {
+      "ref": "pkg:deb/nav2_lifecycle_manager@1.1.20",
+      "dependsOn": [
+        "pkg:deb/nav2_common@1.1.20",
+        "pkg:deb/nav2_msgs@1.1.20",
+        "pkg:deb/nav2_util@1.1.20"
+      ]
+    },
+    {
+      "ref": "pkg:deb/nav2_map_server@1.1.20",
+      "dependsOn": [
+        "pkg:deb/nav2_common@1.1.20",
+        "pkg:deb/nav2_msgs@1.1.20",
+        "pkg:deb/nav2_util@1.1.20"
+      ]
+    },
+    {
+      "ref": "pkg:deb/nav2_mppi_controller@1.1.20",
+      "dependsOn": [
+        "pkg:deb/nav2_common@1.1.20",
+        "pkg:deb/nav2_core@1.1.20",
+        "pkg:deb/nav2_costmap_2d@1.1.20",
+        "pkg:deb/nav2_msgs@1.1.20",
+        "pkg:deb/nav2_util@1.1.20"
+      ]
+    },
+    {
+      "ref": "pkg:deb/nav2_msgs@1.1.20",
+      "dependsOn": [
+        "pkg:deb/nav2_common@1.1.20"
+      ]
+    },
+    {
+      "ref": "pkg:deb/nav2_navfn_planner@1.1.20",
+      "dependsOn": [
+        "pkg:deb/nav2_common@1.1.20",
+        "pkg:deb/nav2_core@1.1.20",
+        "pkg:deb/nav2_costmap_2d@1.1.20",
+        "pkg:deb/nav2_msgs@1.1.20",
+        "pkg:deb/nav2_util@1.1.20"
+      ]
+    },
+    {
+      "ref": "pkg:deb/nav2_planner@1.1.20",
+      "dependsOn": [
+        "pkg:deb/nav2_common@1.1.20",
+        "pkg:deb/nav2_core@1.1.20",
+        "pkg:deb/nav2_costmap_2d@1.1.20",
+        "pkg:deb/nav2_msgs@1.1.20",
+        "pkg:deb/nav2_util@1.1.20"
+      ]
+    },
+    {
+      "ref": "pkg:deb/nav2_regulated_pure_pursuit_controller@1.1.20",
+      "dependsOn": [
+        "pkg:deb/nav2_common@1.1.20",
+        "pkg:deb/nav2_core@1.1.20",
+        "pkg:deb/nav2_costmap_2d@1.1.20",
+        "pkg:deb/nav2_msgs@1.1.20",
+        "pkg:deb/nav2_util@1.1.20"
+      ]
+    },
+    {
+      "ref": "pkg:deb/nav2_rotation_shim_controller@1.1.20",
+      "dependsOn": [
+        "pkg:deb/nav2_common@1.1.20",
+        "pkg:deb/nav2_controller@1.1.20",
+        "pkg:deb/nav2_core@1.1.20",
+        "pkg:deb/nav2_costmap_2d@1.1.20",
+        "pkg:deb/nav2_msgs@1.1.20",
+        "pkg:deb/nav2_util@1.1.20"
+      ]
+    },
+    {
+      "ref": "pkg:deb/nav2_route@1.1.20",
+      "dependsOn": [
+        "pkg:deb/nav2_common@1.1.20",
+        "pkg:deb/nav2_core@1.1.20",
+        "pkg:deb/nav2_costmap_2d@1.1.20",
+        "pkg:deb/nav2_msgs@1.1.20",
+        "pkg:deb/nav2_util@1.1.20"
+      ]
+    },
+    {
+      "ref": "pkg:deb/nav2_rviz_plugins@1.1.20",
+      "dependsOn": [
+        "pkg:deb/nav2_lifecycle_manager@1.1.20",
+        "pkg:deb/nav2_msgs@1.1.20",
+        "pkg:deb/nav2_util@1.1.20"
+      ]
+    },
+    {
+      "ref": "pkg:deb/nav2_simple_commander@1.1.20",
+      "dependsOn": [
+        "pkg:deb/nav2_msgs@1.1.20"
+      ]
+    },
+    {
+      "ref": "pkg:deb/nav2_smac_planner@1.1.20",
+      "dependsOn": [
+        "pkg:deb/nav2_common@1.1.20",
+        "pkg:deb/nav2_core@1.1.20",
+        "pkg:deb/nav2_costmap_2d@1.1.20",
+        "pkg:deb/nav2_msgs@1.1.20",
+        "pkg:deb/nav2_util@1.1.20"
+      ]
+    },
+    {
+      "ref": "pkg:deb/nav2_smoother@1.1.20",
+      "dependsOn": [
+        "pkg:deb/nav2_common@1.1.20",
+        "pkg:deb/nav2_core@1.1.20",
+        "pkg:deb/nav2_msgs@1.1.20",
+        "pkg:deb/nav2_util@1.1.20",
+        "pkg:deb/nav_2d_msgs@1.1.20",
+        "pkg:deb/nav_2d_utils@1.1.20"
+      ]
+    },
+    {
+      "ref": "pkg:deb/ros-humble-nav2-system-tests@1.1.20",
+      "dependsOn": [
+        "pkg:deb/nav2_amcl@1.1.20",
+        "pkg:deb/nav2_behavior_tree@1.1.20",
+        "pkg:deb/nav2_bringup@1.1.20",
+        "pkg:deb/nav2_common@1.1.20",
+        "pkg:deb/nav2_lifecycle_manager@1.1.20",
+        "pkg:deb/nav2_map_server@1.1.20",
+        "pkg:deb/nav2_msgs@1.1.20",
+        "pkg:deb/nav2_navfn_planner@1.1.20",
+        "pkg:deb/nav2_planner@1.1.20",
+        "pkg:deb/nav2_util@1.1.20",
+        "pkg:deb/navigation2@1.1.20"
+      ]
+    },
+    {
+      "ref": "pkg:deb/nav2_theta_star_planner@1.1.20",
+      "dependsOn": [
+        "pkg:deb/nav2_common@1.1.20",
+        "pkg:deb/nav2_core@1.1.20",
+        "pkg:deb/nav2_costmap_2d@1.1.20",
+        "pkg:deb/nav2_msgs@1.1.20",
+        "pkg:deb/nav2_util@1.1.20"
+      ]
+    },
+    {
+      "ref": "pkg:deb/nav2_util@1.1.20",
+      "dependsOn": [
+        "pkg:deb/nav2_common@1.1.20",
+        "pkg:deb/nav2_msgs@1.1.20"
+      ]
+    },
+    {
+      "ref": "pkg:deb/nav2_velocity_smoother@1.1.20",
+      "dependsOn": [
+        "pkg:deb/nav2_common@1.1.20",
+        "pkg:deb/nav2_util@1.1.20"
+      ]
+    },
+    {
+      "ref": "pkg:deb/nav2_voxel_grid@1.1.20",
+      "dependsOn": [
+        "pkg:deb/nav2_common@1.1.20"
+      ]
+    },
+    {
+      "ref": "pkg:deb/nav2_waypoint_follower@1.1.20",
+      "dependsOn": [
+        "pkg:deb/nav2_common@1.1.20",
+        "pkg:deb/nav2_core@1.1.20",
+        "pkg:deb/nav2_msgs@1.1.20",
+        "pkg:deb/nav2_util@1.1.20"
+      ]
+    },
+    {
+      "ref": "pkg:deb/navigation2@1.1.20",
+      "dependsOn": [
+        "pkg:deb/nav2_amcl@1.1.20",
+        "pkg:deb/nav2_behavior_tree@1.1.20",
+        "pkg:deb/nav2_behaviors@1.1.20",
+        "pkg:deb/nav2_bt_navigator@1.1.20",
+        "pkg:deb/nav2_collision_monitor@1.1.20",
+        "pkg:deb/nav2_constrained_smoother@1.1.20",
+        "pkg:deb/nav2_controller@1.1.20",
+        "pkg:deb/nav2_core@1.1.20",
+        "pkg:deb/nav2_costmap_2d@1.1.20",
+        "pkg:deb/nav2_dwb_controller@1.1.20",
+        "pkg:deb/nav2_lifecycle_manager@1.1.20",
+        "pkg:deb/nav2_map_server@1.1.20",
+        "pkg:deb/nav2_mppi_controller@1.1.20",
+        "pkg:deb/nav2_msgs@1.1.20",
+        "pkg:deb/nav2_navfn_planner@1.1.20",
+        "pkg:deb/nav2_planner@1.1.20",
+        "pkg:deb/nav2_regulated_pure_pursuit_controller@1.1.20",
+        "pkg:deb/nav2_rotation_shim_controller@1.1.20",
+        "pkg:deb/nav2_route@1.1.20",
+        "pkg:deb/nav2_rviz_plugins@1.1.20",
+        "pkg:deb/nav2_simple_commander@1.1.20",
+        "pkg:deb/nav2_smac_planner@1.1.20",
+        "pkg:deb/nav2_smoother@1.1.20",
+        "pkg:deb/nav2_theta_star_planner@1.1.20",
+        "pkg:deb/nav2_util@1.1.20",
+        "pkg:deb/nav2_velocity_smoother@1.1.20",
+        "pkg:deb/nav2_voxel_grid@1.1.20",
+        "pkg:deb/nav2_waypoint_follower@1.1.20"
+      ]
+    }
+  ]
+}

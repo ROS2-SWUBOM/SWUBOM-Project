@@ -1,0 +1,2235 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "tools": [
+      {
+        "vendor": "ros2_sbom_project",
+        "name": "ros2-sbom",
+        "version": "0.1.0"
+      }
+    ],
+    "properties": [
+      {
+        "name": "ros2_sbom:source_stage",
+        "value": "stage2_metadata"
+      },
+      {
+        "name": "nis:sbom_standard",
+        "value": "NIS-SBOM 1.0 / CycloneDX 1.6"
+      },
+      {
+        "name": "nis:sbom_type",
+        "value": "Analyzed"
+      },
+      {
+        "name": "nis:sbom_id",
+        "value": "SWUBOM-20260825-000004"
+      },
+      {
+        "name": "nis:vul_db",
+        "value": "OSV, NVD(CVE)"
+      }
+    ],
+    "timestamp": "2026-08-25T04:09:50+00:00",
+    "authors": [
+      {
+        "name": "SWUBOM pipeline"
+      }
+    ],
+    "component": {
+      "type": "application",
+      "bom-ref": "product:ros2-control-demos",
+      "name": "ros2_control Demos",
+      "version": "ROS 2 Humble"
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "name": "ros2_control_demo_example_1",
+      "version": "0.0.0",
+      "purl": "pkg:deb/ros2_control_demo_example_1@0.0.0",
+      "bom-ref": "pkg:deb/ros2_control_demo_example_1@0.0.0",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[\"lib/libros2_control_demo_example_1.so\"]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[\"share/ros2_control_demo_example_1/launch/rrbot.launch.py\", \"share/ros2_control_demo_example_1/launch/test_forward_position_controller.launch.py\", \"share/ros2_control_demo_example_1/launch/test_joint_trajectory_controller.launch.py\", \"share/ros2_control_demo_example_1/launch/view_robot.launch.py\"]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[\"/home/swubom/ws/ros2_control_demos/src/ros2_control_demos/example_1/ros2_control_demo_example_1.xml\"]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "true"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[\"lib/libros2_control_demo_example_1.so\"]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"controller_manager\", \"forward_command_controller\", \"joint_state_broadcaster\", \"joint_state_publisher_gui\", \"joint_trajectory_controller\", \"robot_state_publisher\", \"ros2_control_demo_description\", \"ros2_controllers_test_nodes\", \"ros2controlcli\", \"ros2launch\", \"rqt_joint_trajectory_controller\", \"rviz2\", \"xacro\", \"backward_ros\", \"hardware_interface\", \"pluginlib\", \"rclcpp\", \"rclcpp_lifecycle\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "matched"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "unchanged"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unmodified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "self_baseline"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ws/ros2_control_demos/install/ros2_control_demo_example_1"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-ros2-control-demo-example-1\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "6"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Dr.-Ing. Denis Štogl",
+        "contact": [
+          {
+            "name": "Dr.-Ing. Denis Štogl",
+            "email": "denis.stogl@stoglrobotics.de"
+          },
+          {
+            "name": "Bence Magyar",
+            "email": "bence.magyar.robotics@gmail.com"
+          },
+          {
+            "name": "Christoph Froehlich",
+            "email": "christoph.froehlich@ait.ac.at"
+          },
+          {
+            "name": "Sai Kishor Kothakota",
+            "email": "sai.kishor@pal-robotics.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a50d8516012f0ae58f33a27aa6d16ad0291087789e748467558d299a7746a560"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "ros2_control_demo_example_10",
+      "version": "0.0.0",
+      "purl": "pkg:deb/ros2_control_demo_example_10@0.0.0",
+      "bom-ref": "pkg:deb/ros2_control_demo_example_10@0.0.0",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[\"lib/libros2_control_demo_example_10.so\"]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[\"share/ros2_control_demo_example_10/launch/rrbot.launch.py\", \"share/ros2_control_demo_example_10/launch/test_forward_position_controller.launch.py\", \"share/ros2_control_demo_example_10/launch/view_robot.launch.py\"]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[\"/home/swubom/ws/ros2_control_demos/src/ros2_control_demos/example_10/ros2_control_demo_example_10.xml\"]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "true"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[\"lib/libros2_control_demo_example_10.so\"]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"controller_manager\", \"forward_command_controller\", \"gpio_controllers\", \"joint_state_broadcaster\", \"joint_state_publisher_gui\", \"robot_state_publisher\", \"ros2_control_demo_description\", \"ros2_controllers_test_nodes\", \"ros2controlcli\", \"ros2launch\", \"rviz2\", \"xacro\", \"backward_ros\", \"hardware_interface\", \"pluginlib\", \"rclcpp\", \"rclcpp_lifecycle\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "matched"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "unchanged"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unmodified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "self_baseline"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ws/ros2_control_demos/install/ros2_control_demo_example_10"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-ros2-control-demo-example-10\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "5"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Dr.-Ing. Denis Štogl",
+        "contact": [
+          {
+            "name": "Dr.-Ing. Denis Štogl",
+            "email": "denis.stogl@stoglrobotics.de"
+          },
+          {
+            "name": "Bence Magyar",
+            "email": "bence.magyar.robotics@gmail.com"
+          },
+          {
+            "name": "Christoph Froehlich",
+            "email": "christoph.froehlich@ait.ac.at"
+          },
+          {
+            "name": "Sai Kishor Kothakota",
+            "email": "sai.kishor@pal-robotics.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9ac6bdc77b3e7972c172c2899a57e1351c30da44076c51ebe1c7817e6fc37faa"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "ros2_control_demo_example_11",
+      "version": "0.0.0",
+      "purl": "pkg:deb/ros2_control_demo_example_11@0.0.0",
+      "bom-ref": "pkg:deb/ros2_control_demo_example_11@0.0.0",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[\"lib/libros2_control_demo_example_11.so\"]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[\"share/ros2_control_demo_example_11/launch/carlikebot.launch.py\", \"share/ros2_control_demo_example_11/launch/view_robot.launch.py\"]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[\"/home/swubom/ws/ros2_control_demos/src/ros2_control_demos/example_11/ros2_control_demo_example_11.xml\"]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "true"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[\"lib/libros2_control_demo_example_11.so\"]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"bicycle_steering_controller\", \"controller_manager\", \"joint_state_broadcaster\", \"joint_state_publisher_gui\", \"robot_state_publisher\", \"ros2_control_demo_description\", \"ros2controlcli\", \"ros2launch\", \"rviz2\", \"xacro\", \"backward_ros\", \"hardware_interface\", \"pluginlib\", \"rclcpp\", \"rclcpp_lifecycle\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "matched"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "unchanged"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unmodified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "self_baseline"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ws/ros2_control_demos/install/ros2_control_demo_example_11"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-ros2-control-demo-example-11\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "4"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Dr.-Ing. Denis Štogl",
+        "contact": [
+          {
+            "name": "Dr.-Ing. Denis Štogl",
+            "email": "denis.stogl@stoglrobotics.de"
+          },
+          {
+            "name": "Bence Magyar",
+            "email": "bence.magyar.robotics@gmail.com"
+          },
+          {
+            "name": "Christoph Froehlich",
+            "email": "christoph.froehlich@ait.ac.at"
+          },
+          {
+            "name": "Sai Kishor Kothakota",
+            "email": "sai.kishor@pal-robotics.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2aa15cd9a9a86677d6fc10e461077d719e14246937bafcf1e179310cdbb68a31"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "ros2_control_demo_example_12",
+      "version": "0.0.0",
+      "purl": "pkg:deb/ros2_control_demo_example_12@0.0.0",
+      "bom-ref": "pkg:deb/ros2_control_demo_example_12@0.0.0",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[\"lib/libpassthrough_controller.so\", \"lib/libros2_control_demo_example_12.so\"]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[\"share/ros2_control_demo_example_12/launch/launch_chained_controllers.launch.py\", \"share/ros2_control_demo_example_12/launch/rrbot.launch.py\", \"share/ros2_control_demo_example_12/launch/view_robot.launch.py\"]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[\"/home/swubom/ws/ros2_control_demos/src/ros2_control_demos/example_12/passthrough_controller.xml\", \"/home/swubom/ws/ros2_control_demos/src/ros2_control_demos/example_12/ros2_control_demo_example_12.xml\"]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "true"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[\"lib/libpassthrough_controller.so\", \"lib/libros2_control_demo_example_12.so\"]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"controller_manager\", \"forward_command_controller\", \"joint_state_broadcaster\", \"joint_state_publisher_gui\", \"joint_trajectory_controller\", \"robot_state_publisher\", \"ros2_control_demo_description\", \"ros2_controllers_test_nodes\", \"ros2controlcli\", \"rviz2\", \"xacro\", \"backward_ros\", \"hardware_interface\", \"pluginlib\", \"rclcpp\", \"rclcpp_lifecycle\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "matched"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "unchanged"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unmodified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "self_baseline"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ws/ros2_control_demos/install/ros2_control_demo_example_12"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-ros2-control-demo-example-12\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "7"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Dr.-Ing. Denis Štogl",
+        "contact": [
+          {
+            "name": "Dr.-Ing. Denis Štogl",
+            "email": "denis.stogl@stoglrobotics.de"
+          },
+          {
+            "name": "Bence Magyar",
+            "email": "bence.magyar.robotics@gmail.com"
+          },
+          {
+            "name": "Christoph Froehlich",
+            "email": "christoph.froehlich@ait.ac.at"
+          },
+          {
+            "name": "Sai Kishor Kothakota",
+            "email": "sai.kishor@pal-robotics.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "86492c37dfa5b7eb96e4b93c5bf7fb5816be0b5920af373480034692b9841dcf"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "ros2_control_demo_example_13",
+      "version": "0.0.0",
+      "purl": "pkg:deb/ros2_control_demo_example_13@0.0.0",
+      "bom-ref": "pkg:deb/ros2_control_demo_example_13@0.0.0",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[\"share/ros2_control_demo_example_13/launch/three_robots.launch.py\"]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "false"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"controller_manager\", \"force_torque_sensor_broadcaster\", \"forward_command_controller\", \"joint_state_broadcaster\", \"robot_state_publisher\", \"ros2_control_demo_description\", \"ros2_control_demo_example_4\", \"ros2_control_demo_example_5\", \"ros2_controllers_test_nodes\", \"rqt_controller_manager\", \"ros2controlcli\", \"ros2launch\", \"rviz2\", \"xacro\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "matched"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "unchanged"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unmodified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "self_baseline"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ws/ros2_control_demos/install/ros2_control_demo_example_13"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-ros2-control-demo-example-13\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "1"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Dr.-Ing. Denis Štogl",
+        "contact": [
+          {
+            "name": "Dr.-Ing. Denis Štogl",
+            "email": "denis.stogl@stoglrobotics.de"
+          },
+          {
+            "name": "Bence Magyar",
+            "email": "bence.magyar.robotics@gmail.com"
+          },
+          {
+            "name": "Christoph Froehlich",
+            "email": "christoph.froehlich@ait.ac.at"
+          },
+          {
+            "name": "Sai Kishor Kothakota",
+            "email": "sai.kishor@pal-robotics.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2a0c6bb505346f59e02a44da2ebd9110730538e84b86c7cb4675888775391909"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "ros2_control_demo_example_14",
+      "version": "0.0.0",
+      "purl": "pkg:deb/ros2_control_demo_example_14@0.0.0",
+      "bom-ref": "pkg:deb/ros2_control_demo_example_14@0.0.0",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[\"lib/libros2_control_demo_example_14.so\"]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[\"share/ros2_control_demo_example_14/launch/rrbot_modular_actuators_without_feedback_sensors_for_position_feedback.launch.py\", \"share/ros2_control_demo_example_14/launch/view_robot.launch.py\"]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[\"/home/swubom/ws/ros2_control_demos/src/ros2_control_demos/example_14/ros2_control_demo_example_14.xml\"]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "true"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[\"lib/libros2_control_demo_example_14.so\"]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"controller_manager\", \"forward_command_controller\", \"joint_state_broadcaster\", \"joint_state_publisher_gui\", \"robot_state_publisher\", \"ros2_control_demo_description\", \"ros2_controllers_test_nodes\", \"ros2controlcli\", \"ros2launch\", \"rviz2\", \"xacro\", \"hardware_interface\", \"pluginlib\", \"rclcpp\", \"rclcpp_lifecycle\", \"realtime_tools\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "matched"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "unchanged"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unmodified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "self_baseline"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ws/ros2_control_demos/install/ros2_control_demo_example_14"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-ros2-control-demo-example-14\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "4"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Denis Štogl",
+        "contact": [
+          {
+            "name": "Denis Štogl",
+            "email": "denis@stogl.de"
+          },
+          {
+            "name": "Bence Magyar",
+            "email": "bence.magyar.robotics@gmail.com"
+          },
+          {
+            "name": "Christoph Froehlich",
+            "email": "christoph.froehlich@ait.ac.at"
+          },
+          {
+            "name": "Sai Kishor Kothakota",
+            "email": "sai.kishor@pal-robotics.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "61d9e40ca031356644a9608491c4c3a6906e4b0082381a2cd60993212f7ea58e"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "ros2_control_demo_example_15",
+      "version": "0.0.0",
+      "purl": "pkg:deb/ros2_control_demo_example_15@0.0.0",
+      "bom-ref": "pkg:deb/ros2_control_demo_example_15@0.0.0",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[\"share/ros2_control_demo_example_15/launch/multi_controller_manager_example_two_rrbots.launch.py\", \"share/ros2_control_demo_example_15/launch/rrbot_base.launch.py\", \"share/ros2_control_demo_example_15/launch/rrbot_namespace.launch.py\", \"share/ros2_control_demo_example_15/launch/test_forward_position_controller.launch.py\", \"share/ros2_control_demo_example_15/launch/test_joint_trajectory_controller.launch.py\", \"share/ros2_control_demo_example_15/launch/test_multi_controller_manager_forward_position_controller.launch.py\", \"share/ros2_control_demo_example_15/launch/test_multi_controller_manager_joint_trajectory_controller.launch.py\"]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "false"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"controller_manager\", \"forward_command_controller\", \"joint_state_broadcaster\", \"joint_trajectory_controller\", \"robot_state_publisher\", \"ros2_control_demo_example_1\", \"ros2_control_demo_example_5\", \"ros2_controllers_test_nodes\", \"ros2controlcli\", \"ros2launch\", \"rviz2\", \"xacro\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "matched"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "unchanged"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unmodified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "self_baseline"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ws/ros2_control_demos/install/ros2_control_demo_example_15"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-ros2-control-demo-example-15\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "7"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Dr.-Ing. Denis Štogl",
+        "contact": [
+          {
+            "name": "Dr.-Ing. Denis Štogl",
+            "email": "denis.stogl@stoglrobotics.de"
+          },
+          {
+            "name": "Bence Magyar",
+            "email": "bence.magyar.robotics@gmail.com"
+          },
+          {
+            "name": "Christoph Froehlich",
+            "email": "christoph.froehlich@ait.ac.at"
+          },
+          {
+            "name": "Sai Kishor Kothakota",
+            "email": "sai.kishor@pal-robotics.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a3bccd9149e6a2642f68018947423e9fb448426f8923ef87de2f045b0f671d5e"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "ros2_control_demo_example_2",
+      "version": "0.0.0",
+      "purl": "pkg:deb/ros2_control_demo_example_2@0.0.0",
+      "bom-ref": "pkg:deb/ros2_control_demo_example_2@0.0.0",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[\"lib/libros2_control_demo_example_2.so\"]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[\"share/ros2_control_demo_example_2/launch/diffbot.launch.py\", \"share/ros2_control_demo_example_2/launch/view_robot.launch.py\"]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[\"/home/swubom/ws/ros2_control_demos/src/ros2_control_demos/example_2/ros2_control_demo_example_2.xml\"]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "true"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[\"lib/libros2_control_demo_example_2.so\"]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"controller_manager\", \"diff_drive_controller\", \"joint_state_broadcaster\", \"joint_state_publisher_gui\", \"robot_state_publisher\", \"ros2_control_demo_description\", \"ros2_controllers_test_nodes\", \"ros2controlcli\", \"ros2launch\", \"rviz2\", \"xacro\", \"backward_ros\", \"hardware_interface\", \"pluginlib\", \"rclcpp\", \"rclcpp_lifecycle\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "matched"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "unchanged"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unmodified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "self_baseline"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ws/ros2_control_demos/install/ros2_control_demo_example_2"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-ros2-control-demo-example-2\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "4"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Dr.-Ing. Denis Štogl",
+        "contact": [
+          {
+            "name": "Dr.-Ing. Denis Štogl",
+            "email": "denis.stogl@stoglrobotics.de"
+          },
+          {
+            "name": "Bence Magyar",
+            "email": "bence.magyar.robotics@gmail.com"
+          },
+          {
+            "name": "Christoph Froehlich",
+            "email": "christoph.froehlich@ait.ac.at"
+          },
+          {
+            "name": "Sai Kishor Kothakota",
+            "email": "sai.kishor@pal-robotics.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ba2624a13b8619111a04332bfe66329164832375aef4f8887d9073849ac4d2e0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "ros2_control_demo_example_3",
+      "version": "0.0.0",
+      "purl": "pkg:deb/ros2_control_demo_example_3@0.0.0",
+      "bom-ref": "pkg:deb/ros2_control_demo_example_3@0.0.0",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[\"lib/libros2_control_demo_example_3.so\"]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[\"share/ros2_control_demo_example_3/launch/rrbot_system_multi_interface.launch.py\", \"share/ros2_control_demo_example_3/launch/test_forward_position_controller.launch.py\", \"share/ros2_control_demo_example_3/launch/view_robot.launch.py\"]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[\"/home/swubom/ws/ros2_control_demos/src/ros2_control_demos/example_3/ros2_control_demo_example_3.xml\"]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "true"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[\"lib/libros2_control_demo_example_3.so\"]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"controller_manager\", \"forward_command_controller\", \"joint_state_broadcaster\", \"joint_state_publisher_gui\", \"position_controllers\", \"robot_state_publisher\", \"ros2_control_demo_description\", \"ros2_controllers_test_nodes\", \"ros2controlcli\", \"ros2launch\", \"rviz2\", \"velocity_controllers\", \"xacro\", \"backward_ros\", \"hardware_interface\", \"pluginlib\", \"rclcpp\", \"rclcpp_lifecycle\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "matched"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "unchanged"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unmodified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "self_baseline"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ws/ros2_control_demos/install/ros2_control_demo_example_3"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-ros2-control-demo-example-3\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "5"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Denis Štogl",
+        "contact": [
+          {
+            "name": "Denis Štogl",
+            "email": "denis@stogl.de"
+          },
+          {
+            "name": "Bence Magyar",
+            "email": "bence.magyar.robotics@gmail.com"
+          },
+          {
+            "name": "Christoph Froehlich",
+            "email": "christoph.froehlich@ait.ac.at"
+          },
+          {
+            "name": "Sai Kishor Kothakota",
+            "email": "sai.kishor@pal-robotics.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5955c640d1cde886d7a7d29ff1668d4abfbd205fea24491feac99f478168f1ea"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "ros2_control_demo_example_4",
+      "version": "0.0.0",
+      "purl": "pkg:deb/ros2_control_demo_example_4@0.0.0",
+      "bom-ref": "pkg:deb/ros2_control_demo_example_4@0.0.0",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[\"lib/libros2_control_demo_example_4.so\"]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[\"share/ros2_control_demo_example_4/launch/rrbot_system_with_sensor.launch.py\", \"share/ros2_control_demo_example_4/launch/test_forward_position_controller.launch.py\", \"share/ros2_control_demo_example_4/launch/view_robot.launch.py\"]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[\"/home/swubom/ws/ros2_control_demos/src/ros2_control_demos/example_4/ros2_control_demo_example_4.xml\"]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "true"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[\"lib/libros2_control_demo_example_4.so\"]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"controller_manager\", \"force_torque_sensor_broadcaster\", \"forward_command_controller\", \"joint_state_broadcaster\", \"joint_state_publisher_gui\", \"robot_state_publisher\", \"ros2_control_demo_description\", \"ros2_controllers_test_nodes\", \"ros2controlcli\", \"ros2launch\", \"rviz2\", \"xacro\", \"backward_ros\", \"hardware_interface\", \"pluginlib\", \"rclcpp\", \"rclcpp_lifecycle\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "matched"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "unchanged"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unmodified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "self_baseline"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ws/ros2_control_demos/install/ros2_control_demo_example_4"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-ros2-control-demo-example-4\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "5"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Denis Štogl",
+        "contact": [
+          {
+            "name": "Denis Štogl",
+            "email": "denis@stogl.de"
+          },
+          {
+            "name": "Bence Magyar",
+            "email": "bence.magyar.robotics@gmail.com"
+          },
+          {
+            "name": "Christoph Froehlich",
+            "email": "christoph.froehlich@ait.ac.at"
+          },
+          {
+            "name": "Sai Kishor Kothakota",
+            "email": "sai.kishor@pal-robotics.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "bc67ba8166f79bba2fbb5994cb6975f9784160ba497a322f8a6dca0b1ea9746f"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "ros2_control_demo_example_5",
+      "version": "0.0.0",
+      "purl": "pkg:deb/ros2_control_demo_example_5@0.0.0",
+      "bom-ref": "pkg:deb/ros2_control_demo_example_5@0.0.0",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[\"lib/libros2_control_demo_example_5.so\"]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[\"share/ros2_control_demo_example_5/launch/rrbot_system_with_external_sensor.launch.py\", \"share/ros2_control_demo_example_5/launch/test_forward_position_controller.launch.py\", \"share/ros2_control_demo_example_5/launch/view_robot.launch.py\"]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[\"/home/swubom/ws/ros2_control_demos/src/ros2_control_demos/example_5/ros2_control_demo_example_5.xml\"]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "true"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[\"lib/libros2_control_demo_example_5.so\"]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"controller_manager\", \"force_torque_sensor_broadcaster\", \"forward_command_controller\", \"joint_state_broadcaster\", \"joint_state_publisher_gui\", \"robot_state_publisher\", \"ros2_control_demo_description\", \"ros2_controllers_test_nodes\", \"ros2controlcli\", \"ros2launch\", \"rviz2\", \"xacro\", \"backward_ros\", \"hardware_interface\", \"pluginlib\", \"rclcpp\", \"rclcpp_lifecycle\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "matched"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "unchanged"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unmodified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "self_baseline"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ws/ros2_control_demos/install/ros2_control_demo_example_5"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-ros2-control-demo-example-5\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "5"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Denis Štogl",
+        "contact": [
+          {
+            "name": "Denis Štogl",
+            "email": "denis@stogl.de"
+          },
+          {
+            "name": "Bence Magyar",
+            "email": "bence.magyar.robotics@gmail.com"
+          },
+          {
+            "name": "Christoph Froehlich",
+            "email": "christoph.froehlich@ait.ac.at"
+          },
+          {
+            "name": "Sai Kishor Kothakota",
+            "email": "sai.kishor@pal-robotics.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "86ee16ef4a0011e7e7a40804e821e1bab43c713ca8cf9e251d0184774261105f"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "ros2_control_demo_example_6",
+      "version": "0.0.0",
+      "purl": "pkg:deb/ros2_control_demo_example_6@0.0.0",
+      "bom-ref": "pkg:deb/ros2_control_demo_example_6@0.0.0",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[\"lib/libros2_control_demo_example_6.so\"]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[\"share/ros2_control_demo_example_6/launch/rrbot_modular_actuators.launch.py\", \"share/ros2_control_demo_example_6/launch/test_forward_position_controller.launch.py\", \"share/ros2_control_demo_example_6/launch/view_robot.launch.py\"]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[\"/home/swubom/ws/ros2_control_demos/src/ros2_control_demos/example_6/ros2_control_demo_example_6.xml\"]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "true"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[\"lib/libros2_control_demo_example_6.so\"]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"controller_manager\", \"forward_command_controller\", \"joint_state_broadcaster\", \"joint_state_publisher_gui\", \"robot_state_publisher\", \"ros2_control_demo_description\", \"ros2_controllers_test_nodes\", \"ros2controlcli\", \"ros2launch\", \"rviz2\", \"xacro\", \"backward_ros\", \"hardware_interface\", \"pluginlib\", \"rclcpp\", \"rclcpp_lifecycle\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "matched"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "unchanged"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unmodified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "self_baseline"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ws/ros2_control_demos/install/ros2_control_demo_example_6"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-ros2-control-demo-example-6\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "5"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Denis Štogl",
+        "contact": [
+          {
+            "name": "Denis Štogl",
+            "email": "denis@stogl.de"
+          },
+          {
+            "name": "Bence Magyar",
+            "email": "bence.magyar.robotics@gmail.com"
+          },
+          {
+            "name": "Christoph Froehlich",
+            "email": "christoph.froehlich@ait.ac.at"
+          },
+          {
+            "name": "Sai Kishor Kothakota",
+            "email": "sai.kishor@pal-robotics.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1dad2eed2b1413949bfac4c638fd28c64f8fc811d932b08a3f3a107efd53f65d"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "ros2_control_demo_example_7",
+      "version": "0.0.0",
+      "purl": "pkg:deb/ros2_control_demo_example_7@0.0.0",
+      "bom-ref": "pkg:deb/ros2_control_demo_example_7@0.0.0",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[\"lib/libros2_control_demo_example_7.so\"]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[\"share/ros2_control_demo_example_7/launch/r6bot_controller.launch.py\", \"share/ros2_control_demo_example_7/launch/send_trajectory.launch.py\", \"share/ros2_control_demo_example_7/launch/view_r6bot.launch.py\"]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[\"/home/swubom/ws/ros2_control_demos/src/ros2_control_demos/example_7/ros2_control_demo_example_7.xml\"]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "true"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[\"lib/ros2_control_demo_example_7\"]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"controller_manager\", \"joint_state_broadcaster\", \"joint_state_publisher_gui\", \"launch_ros\", \"launch\", \"robot_state_publisher\", \"ros2_control_demo_description\", \"ros2controlcli\", \"ros2launch\", \"rviz2\", \"urdf\", \"xacro\", \"backward_ros\", \"control_msgs\", \"controller_interface\", \"hardware_interface\", \"kdl_parser\", \"pluginlib\", \"rclcpp_lifecycle\", \"rclcpp\", \"rcpputils\", \"realtime_tools\", \"trajectory_msgs\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "matched"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "unchanged"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unmodified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "self_baseline"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ws/ros2_control_demos/install/ros2_control_demo_example_7"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-ros2-control-demo-example-7\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "5"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Dr.-Ing. Denis Štogl",
+        "contact": [
+          {
+            "name": "Dr.-Ing. Denis Štogl",
+            "email": "denis.stogl@stoglrobotics.de"
+          },
+          {
+            "name": "Bence Magyar",
+            "email": "bence.magyar.robotics@gmail.com"
+          },
+          {
+            "name": "Christoph Froehlich",
+            "email": "christoph.froehlich@ait.ac.at"
+          },
+          {
+            "name": "Sai Kishor Kothakota",
+            "email": "sai.kishor@pal-robotics.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7ac5800c7b2f9e6d76b19aabaad69a4a5b3e0b092ff407988fd24d98058b5e56"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "ros2_control_demo_example_8",
+      "version": "0.0.0",
+      "purl": "pkg:deb/ros2_control_demo_example_8@0.0.0",
+      "bom-ref": "pkg:deb/ros2_control_demo_example_8@0.0.0",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[\"lib/libros2_control_demo_example_8.so\"]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[\"share/ros2_control_demo_example_8/launch/rrbot_transmissions_system_position_only.launch.py\", \"share/ros2_control_demo_example_8/launch/test_forward_position_controller.launch.py\", \"share/ros2_control_demo_example_8/launch/view_robot.launch.py\"]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[\"/home/swubom/ws/ros2_control_demos/src/ros2_control_demos/example_8/ros2_control_demo_example_8.xml\"]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "true"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[\"lib/libros2_control_demo_example_8.so\"]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"controller_manager\", \"forward_command_controller\", \"joint_state_broadcaster\", \"joint_state_publisher_gui\", \"robot_state_publisher\", \"ros2_control_demo_description\", \"ros2_controllers_test_nodes\", \"ros2controlcli\", \"ros2launch\", \"rviz2\", \"xacro\", \"backward_ros\", \"hardware_interface\", \"pluginlib\", \"rclcpp\", \"rclcpp_lifecycle\", \"transmission_interface\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "matched"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "unchanged"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unmodified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "self_baseline"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ws/ros2_control_demos/install/ros2_control_demo_example_8"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-ros2-control-demo-example-8\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "5"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Dr.-Ing. Denis Štogl",
+        "contact": [
+          {
+            "name": "Dr.-Ing. Denis Štogl",
+            "email": "denis.stogl@stoglrobotics.de"
+          },
+          {
+            "name": "Bence Magyar",
+            "email": "bence.magyar.robotics@gmail.com"
+          },
+          {
+            "name": "Christoph Froehlich",
+            "email": "christoph.froehlich@ait.ac.at"
+          },
+          {
+            "name": "Sai Kishor Kothakota",
+            "email": "sai.kishor@pal-robotics.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "00ee58a71609d57d980b85363a2660a457ee00f766f444dc910b26e768a6fb71"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "ros2_control_demo_example_9",
+      "version": "0.0.0",
+      "purl": "pkg:deb/ros2_control_demo_example_9@0.0.0",
+      "bom-ref": "pkg:deb/ros2_control_demo_example_9@0.0.0",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[\"lib/libros2_control_demo_example_9.so\"]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[\"share/ros2_control_demo_example_9/launch/rrbot.launch.py\", \"share/ros2_control_demo_example_9/launch/rrbot_gazebo.launch.py\", \"share/ros2_control_demo_example_9/launch/test_forward_position_controller.launch.py\", \"share/ros2_control_demo_example_9/launch/view_robot.launch.py\"]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[\"/home/swubom/ws/ros2_control_demos/src/ros2_control_demos/example_9/ros2_control_demo_example_9.xml\"]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "true"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[\"lib/libros2_control_demo_example_9.so\"]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"controller_manager\", \"forward_command_controller\", \"ros_gz_bridge\", \"ros_gz_sim\", \"gz_ros2_control\", \"joint_state_broadcaster\", \"joint_state_publisher_gui\", \"joint_trajectory_controller\", \"robot_state_publisher\", \"ros2_control_demo_description\", \"ros2_controllers_test_nodes\", \"ros2controlcli\", \"rviz2\", \"xacro\", \"backward_ros\", \"hardware_interface\", \"pluginlib\", \"rclcpp\", \"rclcpp_lifecycle\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "matched"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "unchanged"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unmodified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "self_baseline"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ws/ros2_control_demos/install/ros2_control_demo_example_9"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-ros2-control-demo-example-9\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "6"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Dr.-Ing. Denis Štogl",
+        "contact": [
+          {
+            "name": "Dr.-Ing. Denis Štogl",
+            "email": "denis.stogl@stoglrobotics.de"
+          },
+          {
+            "name": "Bence Magyar",
+            "email": "bence.magyar.robotics@gmail.com"
+          },
+          {
+            "name": "Christoph Froehlich",
+            "email": "christoph.froehlich@ait.ac.at"
+          },
+          {
+            "name": "Sai Kishor Kothakota",
+            "email": "sai.kishor@pal-robotics.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c814c098e9a6694dcc05aa67ef7b359050d213438ec6f3c0fa9bedab5f89a143"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "ros2_control_demo_description",
+      "version": "0.0.0",
+      "purl": "pkg:deb/ros2_control_demo_description@0.0.0",
+      "bom-ref": "pkg:deb/ros2_control_demo_description@0.0.0",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "false"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"rviz2\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "no_baseline"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unverified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ws/ros2_control_demos/install/ros2_control_demo_description"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-ros2-control-demo-description\"]"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Denis Štogl",
+        "contact": [
+          {
+            "name": "Denis Štogl",
+            "email": "denis@stogl.de"
+          },
+          {
+            "name": "Christoph Fröhlich",
+            "email": "christoph.froehlich@ait.ac.at"
+          }
+        ]
+      }
+    },
+    {
+      "type": "library",
+      "name": "ros2_control_demo_test_utils",
+      "version": "0.0.0",
+      "purl": "pkg:deb/ros-humble-ros2-control-demo-test-utils@0.0.0",
+      "bom-ref": "pkg:deb/ros-humble-ros2-control-demo-test-utils@0.0.0",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[\"lib/ros2_control_demo_test_utils/test_forward_command\"]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "false"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"rclpy\", \"std_msgs\", \"sensor_msgs\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "matched"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "unchanged"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unmodified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "self_baseline"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ws/ros2_control_demos/install/ros2_control_demo_test_utils"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-ros2-control-demo-test-utils\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "1"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Dr.-Ing. Denis Štogl",
+        "contact": [
+          {
+            "name": "Dr.-Ing. Denis Štogl",
+            "email": "denis.stogl@stoglrobotics.de"
+          },
+          {
+            "name": "Bence Magyar",
+            "email": "bence.magyar.robotics@gmail.com"
+          },
+          {
+            "name": "Christoph Froehlich",
+            "email": "christoph.froehlich@ait.ac.at"
+          },
+          {
+            "name": "Sai Kishor Kothakota",
+            "email": "sai.kishor@pal-robotics.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f54fd346b4a2dd152ecabe0db3b47a2dd9b6039ca680edc496543d1a8464365a"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "ros2_control_demos",
+      "version": "0.0.0",
+      "purl": "pkg:deb/ros2_control_demos@0.0.0",
+      "bom-ref": "pkg:deb/ros2_control_demos@0.0.0",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "false"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"ros2_control_demo_example_1\", \"ros2_control_demo_example_2\", \"ros2_control_demo_example_3\", \"ros2_control_demo_example_4\", \"ros2_control_demo_example_5\", \"ros2_control_demo_example_6\", \"ros2_control_demo_example_7\", \"ros2_control_demo_example_8\", \"ros2_control_demo_example_9\", \"ros2_control_demo_example_10\", \"ros2_control_demo_example_11\", \"ros2_control_demo_example_12\", \"ros2_control_demo_example_13\", \"ros2_control_demo_example_14\", \"ros2_control_demo_example_15\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "no_baseline"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unverified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ws/ros2_control_demos/install/ros2_control_demos"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-ros2-control-demos\"]"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Denis Štogl",
+        "contact": [
+          {
+            "name": "Denis Štogl",
+            "email": "denis@stogl.de"
+          },
+          {
+            "name": "Bence Magyar",
+            "email": "bence.magyar.robotics@gmail.com"
+          },
+          {
+            "name": "Christoph Froehlich",
+            "email": "christoph.froehlich@ait.ac.at"
+          }
+        ]
+      }
+    }
+  ],
+  "serialNumber": "urn:uuid:ebbf449b-bce0-45a5-8bc3-148506e29501",
+  "dependencies": [
+    {
+      "ref": "product:ros2-control-demos",
+      "dependsOn": [
+        "pkg:deb/ros-humble-ros2-control-demo-test-utils@0.0.0",
+        "pkg:deb/ros2_control_demo_description@0.0.0",
+        "pkg:deb/ros2_control_demo_example_10@0.0.0",
+        "pkg:deb/ros2_control_demo_example_11@0.0.0",
+        "pkg:deb/ros2_control_demo_example_12@0.0.0",
+        "pkg:deb/ros2_control_demo_example_13@0.0.0",
+        "pkg:deb/ros2_control_demo_example_14@0.0.0",
+        "pkg:deb/ros2_control_demo_example_15@0.0.0",
+        "pkg:deb/ros2_control_demo_example_1@0.0.0",
+        "pkg:deb/ros2_control_demo_example_2@0.0.0",
+        "pkg:deb/ros2_control_demo_example_3@0.0.0",
+        "pkg:deb/ros2_control_demo_example_4@0.0.0",
+        "pkg:deb/ros2_control_demo_example_5@0.0.0",
+        "pkg:deb/ros2_control_demo_example_6@0.0.0",
+        "pkg:deb/ros2_control_demo_example_7@0.0.0",
+        "pkg:deb/ros2_control_demo_example_8@0.0.0",
+        "pkg:deb/ros2_control_demo_example_9@0.0.0",
+        "pkg:deb/ros2_control_demos@0.0.0"
+      ]
+    },
+    {
+      "ref": "pkg:deb/ros2_control_demo_example_1@0.0.0",
+      "dependsOn": [
+        "pkg:deb/ros2_control_demo_description@0.0.0"
+      ]
+    },
+    {
+      "ref": "pkg:deb/ros2_control_demo_example_10@0.0.0",
+      "dependsOn": [
+        "pkg:deb/ros2_control_demo_description@0.0.0"
+      ]
+    },
+    {
+      "ref": "pkg:deb/ros2_control_demo_example_11@0.0.0",
+      "dependsOn": [
+        "pkg:deb/ros2_control_demo_description@0.0.0"
+      ]
+    },
+    {
+      "ref": "pkg:deb/ros2_control_demo_example_12@0.0.0",
+      "dependsOn": [
+        "pkg:deb/ros2_control_demo_description@0.0.0"
+      ]
+    },
+    {
+      "ref": "pkg:deb/ros2_control_demo_example_13@0.0.0",
+      "dependsOn": [
+        "pkg:deb/ros2_control_demo_description@0.0.0",
+        "pkg:deb/ros2_control_demo_example_4@0.0.0",
+        "pkg:deb/ros2_control_demo_example_5@0.0.0"
+      ]
+    },
+    {
+      "ref": "pkg:deb/ros2_control_demo_example_14@0.0.0",
+      "dependsOn": [
+        "pkg:deb/ros2_control_demo_description@0.0.0"
+      ]
+    },
+    {
+      "ref": "pkg:deb/ros2_control_demo_example_15@0.0.0",
+      "dependsOn": [
+        "pkg:deb/ros2_control_demo_example_1@0.0.0",
+        "pkg:deb/ros2_control_demo_example_5@0.0.0"
+      ]
+    },
+    {
+      "ref": "pkg:deb/ros2_control_demo_example_2@0.0.0",
+      "dependsOn": [
+        "pkg:deb/ros2_control_demo_description@0.0.0"
+      ]
+    },
+    {
+      "ref": "pkg:deb/ros2_control_demo_example_3@0.0.0",
+      "dependsOn": [
+        "pkg:deb/ros2_control_demo_description@0.0.0"
+      ]
+    },
+    {
+      "ref": "pkg:deb/ros2_control_demo_example_4@0.0.0",
+      "dependsOn": [
+        "pkg:deb/ros2_control_demo_description@0.0.0"
+      ]
+    },
+    {
+      "ref": "pkg:deb/ros2_control_demo_example_5@0.0.0",
+      "dependsOn": [
+        "pkg:deb/ros2_control_demo_description@0.0.0"
+      ]
+    },
+    {
+      "ref": "pkg:deb/ros2_control_demo_example_6@0.0.0",
+      "dependsOn": [
+        "pkg:deb/ros2_control_demo_description@0.0.0"
+      ]
+    },
+    {
+      "ref": "pkg:deb/ros2_control_demo_example_7@0.0.0",
+      "dependsOn": [
+        "pkg:deb/ros2_control_demo_description@0.0.0"
+      ]
+    },
+    {
+      "ref": "pkg:deb/ros2_control_demo_example_8@0.0.0",
+      "dependsOn": [
+        "pkg:deb/ros2_control_demo_description@0.0.0"
+      ]
+    },
+    {
+      "ref": "pkg:deb/ros2_control_demo_example_9@0.0.0",
+      "dependsOn": [
+        "pkg:deb/ros2_control_demo_description@0.0.0"
+      ]
+    },
+    {
+      "ref": "pkg:deb/ros2_control_demo_description@0.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:deb/ros-humble-ros2-control-demo-test-utils@0.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:deb/ros2_control_demos@0.0.0",
+      "dependsOn": [
+        "pkg:deb/ros2_control_demo_example_10@0.0.0",
+        "pkg:deb/ros2_control_demo_example_11@0.0.0",
+        "pkg:deb/ros2_control_demo_example_12@0.0.0",
+        "pkg:deb/ros2_control_demo_example_13@0.0.0",
+        "pkg:deb/ros2_control_demo_example_14@0.0.0",
+        "pkg:deb/ros2_control_demo_example_15@0.0.0",
+        "pkg:deb/ros2_control_demo_example_1@0.0.0",
+        "pkg:deb/ros2_control_demo_example_2@0.0.0",
+        "pkg:deb/ros2_control_demo_example_3@0.0.0",
+        "pkg:deb/ros2_control_demo_example_4@0.0.0",
+        "pkg:deb/ros2_control_demo_example_5@0.0.0",
+        "pkg:deb/ros2_control_demo_example_6@0.0.0",
+        "pkg:deb/ros2_control_demo_example_7@0.0.0",
+        "pkg:deb/ros2_control_demo_example_8@0.0.0",
+        "pkg:deb/ros2_control_demo_example_9@0.0.0"
+      ]
+    }
+  ]
+}

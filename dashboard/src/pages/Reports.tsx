@@ -1,11 +1,21 @@
-import { useApi } from "../api/useApi";
-import { getFindings, getSummary, getWorkspaces } from "../api/client";
+import { useState } from "react";
+import { useWorkspace, useWsApi } from "../api/WorkspaceContext";
+import { getFindings, getReports, getSummary, reportPdfUrl } from "../api/client";
 import { useI18n } from "../i18n/I18nContext";
 import { PageHead } from "../components/PageHead";
 import { PageError, PageLoading } from "../components/DataState";
 import { IconDownload } from "../components/icons";
 import { downloadSbom } from "../utils/exportSbom";
-import type { SeverityKey } from "../api/types";
+import type { ReportKind, SeverityKey } from "../api/types";
+
+/* 리포트 유형 셀렉트 → PDF 종류 (업계 표준 3축: SBOM 인벤토리 · 취약점/VEX · 라이선스 고지) */
+const REPORT_TYPES = [
+  { key: "rpT1", kind: "nis-sbom" },
+  { key: "rpT2", kind: "security" },
+  { key: "rpT3", kind: "license" },
+] as const;
+type ReportTypeKey = (typeof REPORT_TYPES)[number]["key"];
+const REPORT_TYPE_KIND: Record<ReportTypeKey, ReportKind> = { rpT1: "nis-sbom", rpT2: "security", rpT3: "license" };
 
 /* 보고서 지면(밝은 종이)용 심각도 배지 팔레트 — 다크 토큰과 분리 */
 const P_BADGE: Record<SeverityKey, { bg: string; c: string; label: string }> = {
@@ -17,9 +27,14 @@ const P_BADGE: Record<SeverityKey, { bg: string; c: string; label: string }> = {
 
 export function Reports() {
   const { t, lang } = useI18n();
-  const summaryApi = useApi(getSummary);
-  const findingsApi = useApi(getFindings);
-  const fleetApi = useApi(getWorkspaces);
+  const { ws, fleet, setWs } = useWorkspace();
+  const summaryApi = useWsApi(getSummary);
+  const findingsApi = useWsApi(getFindings);
+  const reportsApi = useWsApi(getReports);
+  const [reportType, setReportType] = useState<ReportTypeKey>("rpT1");
+  const [detail, setDetail] = useState(2);
+  const [inc, setInc] = useState({ appendix: true, recs: true, paths: true, lictext: false });
+  const [gen, setGen] = useState<{ busy: boolean; msg: string | null; err: boolean }>({ busy: false, msg: null, err: false });
 
   if (summaryApi.loading || findingsApi.loading) return <PageLoading />;
   if (summaryApi.error || !summaryApi.data) return <PageError error={summaryApi.error} onRetry={summaryApi.refetch} />;
@@ -29,6 +44,36 @@ export function Reports() {
   const sevMax = Math.max(severity.critical, severity.high, severity.medium, severity.low, 1);
   const topCve = findingsApi.data.cve.slice(0, 3);
   const genAt = scan.scannedAt.replace("T", " ").slice(0, 16);
+  const pdfKind = REPORT_TYPE_KIND[reportType];
+  const pdf = reportsApi.data?.reports.find((r) => r.kind === pdfKind) ?? null;
+  const pdfTitle = !pdf ? t("rpPdfNA") : `${pdf.title[lang]} · ${pdf.pages}p · ${(pdf.bytes / 1024 / 1024).toFixed(1)} MB`;
+
+  /* PDF 는 요청 시점에 API 가 파이프라인 산출물(output/<ws>/)로 즉석 렌더링한다.
+     API 가 꺼져 있으면 export 시점에 만들어 둔 정적 PDF 로 폴백. */
+  const generatePdf = async () => {
+    const q = new URLSearchParams({ detail: String(detail), appendix: inc.appendix ? "1" : "0", recs: inc.recs ? "1" : "0", paths: inc.paths ? "1" : "0", lictext: inc.lictext ? "1" : "0" });
+    setGen({ busy: true, msg: null, err: false });
+    const t0 = performance.now();
+    try {
+      const res = await fetch(`/api/reports/${encodeURIComponent(ws)}/${pdfKind}.pdf?${q}`);
+      if (!res.ok) throw new Error(`API ${res.status}`);
+      const blob = await res.blob();
+      const cd = res.headers.get("Content-Disposition") ?? "";
+      const m = /filename\*=UTF-8''([^;]+)/.exec(cd) ?? /filename="([^"]+)"/.exec(cd);
+      const name = m ? decodeURIComponent(m[1]) : `${ws}_${pdfKind}.pdf`;
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a"); a.href = url; a.download = name; a.click(); URL.revokeObjectURL(url);
+      const pages = res.headers.get("X-Report-Pages"); const ms = Math.round(performance.now() - t0);
+      setGen({ busy: false, msg: lang === "ko" ? `실시간 생성 완료 · ${pages}p · ${ms}ms` : `Generated live · ${pages}p · ${ms}ms`, err: false });
+    } catch {
+      if (pdf) {
+        const a = document.createElement("a"); a.href = reportPdfUrl(ws, pdf.file); a.download = pdf.file; a.click();
+        setGen({ busy: false, msg: lang === "ko" ? "API 미실행 — export 시점의 정적 PDF로 대체" : "API offline — served static PDF from last export", err: true });
+      } else {
+        setGen({ busy: false, msg: lang === "ko" ? "API 미실행 · 정적 PDF 없음 (npm run api)" : "API offline and no static PDF (npm run api)", err: true });
+      }
+    }
+  };
 
   return (
     <>
@@ -37,48 +82,36 @@ export function Reports() {
         <div className="card span-12 rp-bar">
           <div className="form-row">
             <label htmlFor="rWs">{t("rpWs")}</label>
-            <select className="select" id="rWs">
-              {(fleetApi.data?.length
-                ? fleetApi.data.map((w) => `${w.name} (${w.id})`)
-                : [summaryApi.data?.scan.workspace ?? "Nav2 Navigation Stack"]
-              ).map((n) => <option key={n}>{n}</option>)}
+            <select className="select" id="rWs" value={ws} onChange={(e) => setWs(e.target.value)}>
+              {fleet.map((w) => <option key={w.id} value={w.id}>{`${w.name} (${w.id})`}</option>)}
             </select>
           </div>
           <div className="form-row">
             <label htmlFor="rType">{t("rpType")}</label>
-            <select className="select" id="rType">
-              <option>{t("rpT1")}</option>
-              <option>{t("rpT2")}</option>
-              <option>{t("rpT3")}</option>
-              <option>{t("rpT4")}</option>
-              <option>{t("rpT5")}</option>
-            </select>
-          </div>
-          <div className="form-row">
-            <label htmlFor="rRange">{t("rpRange")}</label>
-            <select className="select" id="rRange">
-              <option>{t("rpR1")}</option>
-              <option>{t("rpR2")}</option>
-              <option>{t("rpR3")}</option>
+            <select className="select" id="rType" value={reportType} onChange={(e) => setReportType(e.target.value as ReportTypeKey)}>
+              {REPORT_TYPES.map((r) => <option key={r.key} value={r.key}>{t(r.key)}</option>)}
             </select>
           </div>
           <div className="form-row">
             <label htmlFor="rDetail">{t("rpDetail")}</label>
-            <input type="range" className="range" id="rDetail" min={1} max={3} defaultValue={2} />
+            <input type="range" className="range" id="rDetail" min={1} max={3} value={detail} onChange={(e) => setDetail(Number(e.target.value))} />
             <div className="range-labs"><span>{t("rpD1")}</span><span>{t("rpD2")}</span><span>{t("rpD3")}</span></div>
           </div>
           <details className="rp-inc">
             <summary>{t("rpInc")} ▾</summary>
             <div>
-              <label className="check"><input type="checkbox" defaultChecked /> <span>{t("rpI1")}</span></label>
-              <label className="check"><input type="checkbox" defaultChecked /> <span>{t("rpI2")}</span></label>
-              <label className="check"><input type="checkbox" defaultChecked /> <span>{t("rpI3")}</span></label>
-              <label className="check"><input type="checkbox" /> <span>{t("rpI4")}</span></label>
+              <label className="check"><input type="checkbox" checked={inc.appendix} onChange={(e) => setInc({ ...inc, appendix: e.target.checked })} /> <span>{t("rpI1")}</span></label>
+              <label className="check"><input type="checkbox" checked={inc.recs} onChange={(e) => setInc({ ...inc, recs: e.target.checked })} /> <span>{t("rpI2")}</span></label>
+              <label className="check"><input type="checkbox" checked={inc.paths} onChange={(e) => setInc({ ...inc, paths: e.target.checked })} /> <span>{t("rpI3")}</span></label>
+              <label className="check"><input type="checkbox" checked={inc.lictext} onChange={(e) => setInc({ ...inc, lictext: e.target.checked })} /> <span>{t("rpI4")}</span></label>
             </div>
           </details>
           <div className="rp-actions">
-            <button className="btn" onClick={() => downloadSbom()}>{t("sbExport")}</button>
-            <button className="btn primary"><IconDownload />{t("rpPdf")}</button>
+            <button className="btn" onClick={() => downloadSbom(ws)}>{t("sbExport")}</button>
+            <button className="btn primary" onClick={generatePdf} disabled={gen.busy} title={pdf ? pdfTitle : undefined} aria-busy={gen.busy}>
+              <IconDownload />{gen.busy ? (lang === "ko" ? "생성 중…" : "Generating…") : t("rpGen")}
+            </button>
+            {gen.msg && <span className={"rp-status" + (gen.err ? " err" : "")} role="status">{gen.msg}</span>}
           </div>
         </div>
 

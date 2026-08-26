@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useApi } from "../api/useApi";
+import { useWsApi } from "../api/WorkspaceContext";
 import { getSummary } from "../api/client";
 import { useI18n } from "../i18n/I18nContext";
 import type { Lang } from "../i18n/dict";
@@ -30,7 +30,7 @@ export function buildTicks(s: Summary, lang: Lang): string[] {
 
 export function Ticker() {
   const { lang } = useI18n();
-  const { data } = useApi(getSummary);
+  const { data } = useWsApi(getSummary);
   const [idx, setIdx] = useState(0);
   const [visible, setVisible] = useState(true);
   const count = data ? buildTicks(data, lang).length : 0;

@@ -1,4 +1,4 @@
-import { getPackages } from "../api/client";
+import { getPackages, sbomCdxUrl } from "../api/client";
 import type { SbomPackage } from "../api/types";
 
 function triggerDownload(blob: Blob, filename: string) {
@@ -12,18 +12,19 @@ function triggerDownload(blob: Blob, filename: string) {
 
 /* 파이프라인이 생성한 CycloneDX 문서를 우선 제공하고,
    없으면 로드된 패키지 목록으로 최소 CycloneDX 1.5를 조립한다. */
-export async function downloadSbom(pkgs?: SbomPackage[]): Promise<void> {
+export async function downloadSbom(ws?: string, pkgs?: SbomPackage[]): Promise<void> {
+  const fname = ws ? `${ws}_sbom.cdx.json` : "ros2_sbom.cdx.json";
   try {
-    const res = await fetch("/data/sbom.cdx.json");
+    const res = await fetch(sbomCdxUrl(ws));
     if (res.ok) {
-      triggerDownload(await res.blob(), "ros2_sbom.cdx.json");
+      triggerDownload(await res.blob(), fname);
       return;
     }
   } catch {
     /* fall through to client-side assembly */
   }
 
-  pkgs = pkgs ?? (await getPackages());
+  pkgs = pkgs ?? (await getPackages(ws));
 
   const bom = {
     bomFormat: "CycloneDX",
@@ -46,6 +47,6 @@ export async function downloadSbom(pkgs?: SbomPackage[]): Promise<void> {
   };
   triggerDownload(
     new Blob([JSON.stringify(bom, null, 2)], { type: "application/json" }),
-    "ros2_sbom.cdx.json",
+    fname,
   );
 }

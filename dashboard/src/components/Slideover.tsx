@@ -1,3 +1,5 @@
+import { useWsApi } from "../api/WorkspaceContext";
+import { getSummary } from "../api/client";
 import { useEffect } from "react";
 import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
@@ -45,6 +47,7 @@ interface Props {
 }
 
 export function Slideover({ pkg, onClose }: Props) {
+  const productName = useWsApi(getSummary).data?.scan.workspace ?? "";
   const { lang } = useI18n();
 
   useEffect(() => {
@@ -99,7 +102,7 @@ export function Slideover({ pkg, onClose }: Props) {
                 <dt><i className="no">⑮</i>{lang === "ko" ? "고유 식별자" : "Unique ID"}</dt>
                 <dd className="mono">{pkg.purl}</dd>
                 <dt><i className="no">⑯</i>{lang === "ko" ? "종속 관계" : "Dependency"}</dt>
-                <dd>Nav2 Navigation Stack ⊃ <span className="mono">{pkg.name}</span></dd>
+                <dd>{productName} ⊃ <span className="mono">{pkg.name}</span></dd>
                 <dt><i className="no">⑱</i>{lang === "ko" ? "라이선스" : "License"}</dt>
                 <dd>{pkg.license}</dd>
                 <dt><i className="no">⑳</i>{lang === "ko" ? "취약점" : "Vul. Info"}</dt>

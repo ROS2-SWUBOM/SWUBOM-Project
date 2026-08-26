@@ -1,0 +1,60 @@
+{
+  "cve": [],
+  "config": [
+    {
+      "severity": "med",
+      "id": "S4-001",
+      "pkg": "ros2_control_demo_description",
+      "confidence": 75,
+      "status": {
+        "cls": "med",
+        "label": {
+          "en": "unverified known package",
+          "ko": "unverified known package"
+        }
+      },
+      "file": {
+        "en": "—",
+        "ko": "—"
+      },
+      "title": {
+        "en": "ros2_control_demo_description: unverified known package",
+        "ko": "ros2_control_demo_description: unverified known package"
+      },
+      "desc": {
+        "en": "Package 'ros2_control_demo_description' is a known package (ecosystem: ros) but has no integrity baseline recorded. Cannot verify file integrity.",
+        "ko": "Package 'ros2_control_demo_description' is a known package (ecosystem: ros) but has no integrity baseline recorded. Cannot verify file integrity."
+      }
+    },
+    {
+      "severity": "med",
+      "id": "S4-002",
+      "pkg": "ros2_control_demos",
+      "confidence": 75,
+      "status": {
+        "cls": "med",
+        "label": {
+          "en": "unverified known package",
+          "ko": "unverified known package"
+        }
+      },
+      "file": {
+        "en": "—",
+        "ko": "—"
+      },
+      "title": {
+        "en": "ros2_control_demos: unverified known package",
+        "ko": "ros2_control_demos: unverified known package"
+      },
+      "desc": {
+        "en": "Package 'ros2_control_demos' is a known package (ecosystem: ros) but has no integrity baseline recorded. Cannot verify file integrity.",
+        "ko": "Package 'ros2_control_demos' is a known package (ecosystem: ros) but has no integrity baseline recorded. Cannot verify file integrity."
+      }
+    }
+  ],
+  "triage": {
+    "reachable": 2,
+    "verifiedNotReachable": 0,
+    "needsEvidence": 0
+  }
+}

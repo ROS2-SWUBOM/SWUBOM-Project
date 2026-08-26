@@ -1,0 +1,97 @@
+[
+  {
+    "name": "tortoisebot_bringup",
+    "version": "0.0.0",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/tortoisebot_bringup@0.0.0",
+    "license": "TODO: License declaration",
+    "integrity": "verified",
+    "links": []
+  },
+  {
+    "name": "tortoisebot_control",
+    "version": "0.0.0",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/tortoisebot_control@0.0.0",
+    "license": "TODO: License declaration",
+    "integrity": "verified",
+    "links": [
+      "lib/tortoisebot_control/teleop_twist_keyboard"
+    ]
+  },
+  {
+    "name": "tortoisebot_description",
+    "version": "0.0.0",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/tortoisebot_description@0.0.0",
+    "license": "TODO: License declaration",
+    "integrity": "verified",
+    "links": []
+  },
+  {
+    "name": "tortoisebot_firmware",
+    "version": "0.0.0",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/tortoisebot_firmware@0.0.0",
+    "license": "TODO: License declaration",
+    "integrity": "verified",
+    "links": []
+  },
+  {
+    "name": "tortoisebot_gazebo",
+    "version": "0.0.0",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/tortoisebot_gazebo@0.0.0",
+    "license": "TODO: License declaration",
+    "integrity": "verified",
+    "links": []
+  },
+  {
+    "name": "tortoisebot_imu",
+    "version": "0.0.0",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/tortoisebot_imu@0.0.0",
+    "license": "TODO: License declaration",
+    "integrity": "verified",
+    "links": []
+  },
+  {
+    "name": "tortoisebot_navigation",
+    "version": "0.0.0",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/tortoisebot_navigation@0.0.0",
+    "license": "TODO: License declaration",
+    "integrity": "verified",
+    "links": []
+  },
+  {
+    "name": "tortoisebot_slam",
+    "version": "0.0.0",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/tortoisebot_slam@0.0.0",
+    "license": "TODO: License declaration",
+    "integrity": "verified",
+    "links": []
+  },
+  {
+    "name": "v4l2_camera",
+    "version": "0.6.2",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/v4l2_camera@0.6.2",
+    "license": "Apache License 2.0",
+    "integrity": "verified",
+    "links": [
+      "lib/v4l2_camera/v4l2_camera_compose_test",
+      "lib/v4l2_camera/v4l2_camera_node"
+    ]
+  },
+  {
+    "name": "ydlidar_ros2_driver",
+    "version": "1.0.1",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/ros-humble-ydlidar-ros2-driver@1.0.1",
+    "license": "MIT",
+    "integrity": "missing",
+    "links": []
+  }
+]

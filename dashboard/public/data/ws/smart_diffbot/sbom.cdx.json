@@ -1,0 +1,1675 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "tools": [
+      {
+        "vendor": "ros2_sbom_project",
+        "name": "ros2-sbom",
+        "version": "0.1.0"
+      }
+    ],
+    "properties": [
+      {
+        "name": "ros2_sbom:source_stage",
+        "value": "stage2_metadata"
+      },
+      {
+        "name": "nis:sbom_standard",
+        "value": "NIS-SBOM 1.0 / CycloneDX 1.6"
+      },
+      {
+        "name": "nis:sbom_type",
+        "value": "Analyzed"
+      },
+      {
+        "name": "nis:sbom_id",
+        "value": "SWUBOM-20260825-000005"
+      },
+      {
+        "name": "nis:vul_db",
+        "value": "OSV, NVD(CVE)"
+      }
+    ],
+    "timestamp": "2026-08-25T04:09:50+00:00",
+    "authors": [
+      {
+        "name": "SWUBOM pipeline"
+      }
+    ],
+    "component": {
+      "type": "application",
+      "bom-ref": "product:smart-diffbot",
+      "name": "SMART DiffBot",
+      "version": "ROS 2 Humble"
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "name": "gz_ros2_control_tests",
+      "version": "0.7.5",
+      "purl": "pkg:deb/gz_ros2_control_tests@0.7.5",
+      "bom-ref": "pkg:deb/gz_ros2_control_tests@0.7.5",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "false"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"ament_index_python\", \"control_msgs\", \"geometry_msgs\", \"hardware_interface\", \"ign_ros2_control\", \"joint_state_broadcaster\", \"joint_trajectory_controller\", \"launch\", \"launch_ros\", \"launch_testing_ament_cmake\", \"python3-psutil\", \"python3-pytest\", \"ros2launch\", \"rclcpp\", \"robot_state_publisher\", \"ros_ign_gazebo\", \"ros_gz_sim\", \"ros2controlcli\", \"xacro\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "no_baseline"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unverified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ws/smart_diffbot/install/gz_ros2_control_tests"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-gz-ros2-control-tests\"]"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache License 2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Alejandro Hernández",
+        "contact": [
+          {
+            "name": "Alejandro Hernández",
+            "email": "alejandro@openrobotics.org"
+          }
+        ]
+      }
+    },
+    {
+      "type": "library",
+      "name": "ign_ros2_control",
+      "version": "0.7.5",
+      "purl": "pkg:deb/ign_ros2_control@0.7.5",
+      "bom-ref": "pkg:deb/ign_ros2_control@0.7.5",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[\"/home/swubom/ws/smart_diffbot/src/smart_diffbot/gz_ros2_control/ign_ros2_control/ign_hardware_plugins.xml\"]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "true"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[\"ign_hardware_plugins\"]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"ament_index_cpp\", \"ignition-gazebo6\", \"ignition-gazebo3\", \"ignition-gazebo5\", \"ignition-plugin\", \"pluginlib\", \"rclcpp\", \"yaml_cpp_vendor\", \"rclcpp_lifecycle\", \"hardware_interface\", \"controller_manager\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "matched"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "unchanged"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unmodified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "self_baseline"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ws/smart_diffbot/install/ign_ros2_control"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-ign-ros2-control\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "1"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache 2"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Alejandro Hernández",
+        "contact": [
+          {
+            "name": "Alejandro Hernández",
+            "email": "alejandro@openrobotics.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "802e93f8a4b8606aeee0be00e9bbc7f79b0e3ce49b775f21c6cf40c2d450136b"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "ign_ros2_control_demos",
+      "version": "0.7.5",
+      "purl": "pkg:deb/ign_ros2_control_demos@0.7.5",
+      "bom-ref": "pkg:deb/ign_ros2_control_demos@0.7.5",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[\"share/ign_ros2_control_demos/launch/cart_example_effort.launch.py\", \"share/ign_ros2_control_demos/launch/cart_example_position.launch.py\", \"share/ign_ros2_control_demos/launch/cart_example_velocity.launch.py\", \"share/ign_ros2_control_demos/launch/diff_drive_example.launch.py\", \"share/ign_ros2_control_demos/launch/gripper_mimic_joint_example.launch.py\", \"share/ign_ros2_control_demos/launch/tricycle_drive_example.launch.py\"]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "false"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"ament_index_python\", \"control_msgs\", \"effort_controllers\", \"geometry_msgs\", \"hardware_interface\", \"ign_ros2_control\", \"imu_sensor_broadcaster\", \"joint_state_broadcaster\", \"joint_trajectory_controller\", \"launch\", \"launch_ros\", \"ros2launch\", \"rclcpp\", \"robot_state_publisher\", \"ros_ign_gazebo\", \"ros2controlcli\", \"std_msgs\", \"velocity_controllers\", \"diff_drive_controller\", \"tricycle_controller\", \"xacro\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "matched"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "unchanged"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unmodified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "self_baseline"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ws/smart_diffbot/install/ign_ros2_control_demos"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-ign-ros2-control-demos\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "6"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache License 2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Alejandro Hernandez",
+        "contact": [
+          {
+            "name": "Alejandro Hernandez",
+            "email": "ahcorde@osrfoundation.org"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "879dd6d0f5134656094baa7b5a7244b5a066df98c4937d2f1a4cce97b9cc3fc0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "ros2_aruco",
+      "version": "0.1.0",
+      "purl": "pkg:deb/ros-humble-ros2-aruco@0.1.0",
+      "bom-ref": "pkg:deb/ros-humble-ros2-aruco@0.1.0",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[\"lib/ros2_aruco/aruco_generate_marker\", \"lib/ros2_aruco/aruco_node\"]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "false"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"ament_copyright\", \"ament_flake8\", \"ament_pep257\", \"python3-pytest\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "matched"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "unchanged"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unmodified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "self_baseline"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ws/smart_diffbot/install/ros2_aruco"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-ros2-aruco\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "2"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "TODO: License declaration"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Nathan Sprague",
+        "contact": [
+          {
+            "name": "Nathan Sprague",
+            "email": "nathan.r.sprague@gmail.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4f2a0b105d0ee5aaa0e6ea6e37a593e05eefe446f6331f45c88171bf915194f2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "ros2_aruco_interfaces",
+      "version": "0.1.0",
+      "purl": "pkg:deb/ros2_aruco_interfaces@0.1.0",
+      "bom-ref": "pkg:deb/ros2_aruco_interfaces@0.1.0",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[\"lib/libros2_aruco_interfaces__rosidl_generator_c.so\", \"lib/libros2_aruco_interfaces__rosidl_generator_py.so\", \"lib/libros2_aruco_interfaces__rosidl_typesupport_c.so\", \"lib/libros2_aruco_interfaces__rosidl_typesupport_cpp.so\", \"lib/libros2_aruco_interfaces__rosidl_typesupport_fastrtps_c.so\", \"lib/libros2_aruco_interfaces__rosidl_typesupport_fastrtps_cpp.so\", \"lib/libros2_aruco_interfaces__rosidl_typesupport_introspection_c.so\", \"lib/libros2_aruco_interfaces__rosidl_typesupport_introspection_cpp.so\"]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "false"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "true"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"rosidl_default_runtime\", \"geometry_msgs\", \"std_msgs\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "matched"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "unchanged"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unmodified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "self_baseline"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ws/smart_diffbot/install/ros2_aruco_interfaces"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-ros2-aruco-interfaces\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "9"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "TODO: License declaration"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Nathan Sprague",
+        "contact": [
+          {
+            "name": "Nathan Sprague",
+            "email": "nathan.r.sprague@gmail.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a5754a933ae2afebcade01a071d205e5bde34f728c182aa312e54ab8bd6bf609"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "rviz_satellite",
+      "version": "3.0.2",
+      "purl": "pkg:deb/rviz_satellite@3.0.2",
+      "bom-ref": "pkg:deb/rviz_satellite@3.0.2",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[\"/home/swubom/ws/smart_diffbot/src/smart_diffbot/rviz_satellite/plugin_description.xml\"]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "true"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[\"rviz_satellite\"]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"rclcpp\", \"rviz_common\", \"rviz_default_plugins\", \"nav_msgs\", \"sensor_msgs\", \"tf2_ros\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "matched"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "unchanged"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unmodified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "self_baseline"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ws/smart_diffbot/install/rviz_satellite"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-rviz-satellite\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "1"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache 2"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Andre Schröder",
+        "contact": [
+          {
+            "name": "Andre Schröder",
+            "email": "andre.schroeder@tomtom.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ed62a8284719495fb8d5ac8f277e20e72d5db4ef4af4e701d627c6d158c51c5b"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "smart_diffbot_bringup",
+      "version": "1.0.0",
+      "purl": "pkg:deb/smart_diffbot_bringup@1.0.0",
+      "bom-ref": "pkg:deb/smart_diffbot_bringup@1.0.0",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[\"share/smart_diffbot_bringup/launch/examples/multi_robot_sim_example.launch.py\", \"share/smart_diffbot_bringup/launch/examples/single_robot_sim_example.launch.py\", \"share/smart_diffbot_bringup/launch/gazebo_world.launch.py\", \"share/smart_diffbot_bringup/launch/hardware.launch.py\", \"share/smart_diffbot_bringup/launch/main.launch.py\", \"share/smart_diffbot_bringup/launch/simulation.launch.py\"]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "false"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"ros2launch\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "matched"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "unchanged"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unmodified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "self_baseline"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ws/smart_diffbot/install/smart_diffbot_bringup"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-smart-diffbot-bringup\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "6"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache License 2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Kees van Teeffelen",
+        "contact": [
+          {
+            "name": "Kees van Teeffelen",
+            "email": "k.j.vanteeffelen@saxion.nl"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "797ef844b4338506a510a1d82e413f702ce4f11030bcecaa9c37db16b0618ff9"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "smart_diffbot_clients",
+      "version": "1.0.0",
+      "purl": "pkg:deb/ros-humble-smart-diffbot-clients@1.0.0",
+      "bom-ref": "pkg:deb/ros-humble-smart-diffbot-clients@1.0.0",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[\"lib/smart_diffbot_clients/docking_client\", \"lib/smart_diffbot_clients/line_follow_client\"]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "false"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"geometry_msgs\", \"nav2_msgs\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "matched"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "unchanged"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unmodified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "self_baseline"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ws/smart_diffbot/install/smart_diffbot_clients"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-smart-diffbot-clients\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "2"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache License 2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Kees van Teeffelen",
+        "contact": [
+          {
+            "name": "Kees van Teeffelen",
+            "email": "k.j.vanteeffelen@saxion.nl"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0d78a288e99dd4a689f355a541cf0e22a4d04299155cd226d3642dd044597b97"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "smart_diffbot_control",
+      "version": "1.0.0",
+      "purl": "pkg:deb/smart_diffbot_control@1.0.0",
+      "bom-ref": "pkg:deb/smart_diffbot_control@1.0.0",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[\"share/smart_diffbot_control/launch/control.launch.py\", \"share/smart_diffbot_control/launch/rviz.launch.py\"]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "false"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"ros2launch\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "matched"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "unchanged"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unmodified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "self_baseline"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ws/smart_diffbot/install/smart_diffbot_control"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-smart-diffbot-control\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "2"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache License 2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Kees van Teeffelen",
+        "contact": [
+          {
+            "name": "Kees van Teeffelen",
+            "email": "k.j.vanteeffelen@saxion.nl"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c1207b1881ef9d44d82ec47f86e0526f1b7cc652683d42110871ce6af8cb7da6"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "smart_diffbot_description",
+      "version": "1.0.0",
+      "purl": "pkg:deb/smart_diffbot_description@1.0.0",
+      "bom-ref": "pkg:deb/smart_diffbot_description@1.0.0",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[\"share/smart_diffbot_description/launch/rviz.launch.py\"]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "false"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"ros2launch\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "matched"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "unchanged"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unmodified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "self_baseline"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ws/smart_diffbot/install/smart_diffbot_description"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-smart-diffbot-description\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "1"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache License 2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Kees van Teeffelen",
+        "contact": [
+          {
+            "name": "Kees van Teeffelen",
+            "email": "k.j.vanteeffelen@saxion.nl"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4f4f67b332cf478b689f552eaba8d0f076d9aed20ab94cce80a1aba677d5b87d"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "smart_diffbot_hardware",
+      "version": "1.0.0",
+      "purl": "pkg:deb/smart_diffbot_hardware@1.0.0",
+      "bom-ref": "pkg:deb/smart_diffbot_hardware@1.0.0",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[\"/home/swubom/ws/smart_diffbot/src/smart_diffbot/smart_diffbot_hardware/hardware_plugins.xml\"]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "true"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[\"smart_diffbot_hardware\"]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"hardware_interface\", \"pluginlib\", \"rclcpp\", \"rclcpp_lifecycle\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "matched"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "unchanged"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unmodified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "self_baseline"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ws/smart_diffbot/install/smart_diffbot_hardware"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-smart-diffbot-hardware\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "1"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache License 2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Kees van Teeffelen",
+        "contact": [
+          {
+            "name": "Kees van Teeffelen",
+            "email": "k.j.vanteeffelen@saxion.nl"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "02356b8cf0eee4e606c5e7223f70a85a4dec6245ff758dd8b005a60c136d50f3"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "smart_diffbot_localization",
+      "version": "1.0.0",
+      "purl": "pkg:deb/smart_diffbot_localization@1.0.0",
+      "bom-ref": "pkg:deb/smart_diffbot_localization@1.0.0",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[\"share/smart_diffbot_localization/launch/localization.launch.py\", \"share/smart_diffbot_localization/launch/rviz.launch.py\"]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "false"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"ros2launch\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "matched"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "unchanged"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unmodified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "self_baseline"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ws/smart_diffbot/install/smart_diffbot_localization"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-smart-diffbot-localization\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "2"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache License 2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Kees van Teeffelen",
+        "contact": [
+          {
+            "name": "Kees van Teeffelen",
+            "email": "k.j.vanteeffelen@saxion.nl"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a3a90d18ce2757fe8b1338c8e9680319297593457ebf0d39890bdcee27ca5dc3"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "smart_diffbot_msgs",
+      "version": "1.0.0",
+      "purl": "pkg:deb/smart_diffbot_msgs@1.0.0",
+      "bom-ref": "pkg:deb/smart_diffbot_msgs@1.0.0",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[\"lib/libsmart_diffbot_msgs__rosidl_generator_c.so\", \"lib/libsmart_diffbot_msgs__rosidl_generator_py.so\", \"lib/libsmart_diffbot_msgs__rosidl_typesupport_c.so\", \"lib/libsmart_diffbot_msgs__rosidl_typesupport_cpp.so\", \"lib/libsmart_diffbot_msgs__rosidl_typesupport_fastrtps_c.so\", \"lib/libsmart_diffbot_msgs__rosidl_typesupport_fastrtps_cpp.so\", \"lib/libsmart_diffbot_msgs__rosidl_typesupport_introspection_c.so\", \"lib/libsmart_diffbot_msgs__rosidl_typesupport_introspection_cpp.so\"]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "false"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "true"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"rclcpp\", \"std_msgs\", \"builtin_interfaces\", \"rosidl_default_generators\", \"geometry_msgs\", \"action_msgs\", \"nav_msgs\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "matched"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "unchanged"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unmodified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "self_baseline"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ws/smart_diffbot/install/smart_diffbot_msgs"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-smart-diffbot-msgs\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "11"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache License 2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Kees van Teeffelen",
+        "contact": [
+          {
+            "name": "Kees van Teeffelen",
+            "email": "k.j.vanteeffelen@saxion.nl"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "139591e3085fb1f6c99ba9c5ac3caec34f087dd19d646338e5677e6229830f27"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "smart_diffbot_navigation",
+      "version": "1.0.0",
+      "purl": "pkg:deb/smart_diffbot_navigation@1.0.0",
+      "bom-ref": "pkg:deb/smart_diffbot_navigation@1.0.0",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[\"share/smart_diffbot_navigation/launch/navigation.launch.py\", \"share/smart_diffbot_navigation/launch/rviz.launch.py\"]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[\"/home/swubom/ws/smart_diffbot/src/smart_diffbot/smart_diffbot_navigation/behavior_plugins.xml\", \"/home/swubom/ws/smart_diffbot/src/smart_diffbot/smart_diffbot_navigation/planner_plugins.xml\"]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "true"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[\"smart_diffbot_navigation_plugin\"]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"rclcpp\", \"rclcpp_action\", \"rclcpp_lifecycle\", \"std_msgs\", \"visualization_msgs\", \"nav2_util\", \"nav2_msgs\", \"nav_msgs\", \"geometry_msgs\", \"builtin_interfaces\", \"tf2_ros\", \"nav2_costmap_2d\", \"nav2_core\", \"nav2_common\", \"behaviortree_cpp_v3\", \"std_srvs\", \"nav2_behavior_tree\", \"nav2_behaviors\", \"pluginlib\", \"smart_diffbot_msgs\", \"ros2_aruco_interfaces\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "matched"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "unchanged"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unmodified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "self_baseline"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ws/smart_diffbot/install/smart_diffbot_navigation"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-smart-diffbot-navigation\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "4"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache License 2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Kees van Teeffelen",
+        "contact": [
+          {
+            "name": "Kees van Teeffelen",
+            "email": "k.j.vanteeffelen@saxion.nl"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "cbb453b0c35d50d7c90a37d36cae28a843b0b47a2578c675c10969edfead40b9"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "smart_diffbot_scripts",
+      "version": "1.0.0",
+      "purl": "pkg:deb/ros-humble-smart-diffbot-scripts@1.0.0",
+      "bom-ref": "pkg:deb/ros-humble-smart-diffbot-scripts@1.0.0",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[\"lib/smart_diffbot_scripts/line_detection\"]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "false"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"ament_copyright\", \"ament_flake8\", \"ament_pep257\", \"python3-pytest\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "matched"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "unchanged"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unmodified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "self_baseline"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ws/smart_diffbot/install/smart_diffbot_scripts"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-smart-diffbot-scripts\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "1"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache License 2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Kees van Teeffelen",
+        "contact": [
+          {
+            "name": "Kees van Teeffelen",
+            "email": "k.j.vanteeffelen@saxion.nl"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "81ed03e6b9b334608a5b471620e4815bec7fc1968c89ebc04be59b7190d9359c"
+        }
+      ]
+    }
+  ],
+  "serialNumber": "urn:uuid:fac07bb3-f077-486f-8fc6-b108f21efcda",
+  "dependencies": [
+    {
+      "ref": "product:smart-diffbot",
+      "dependsOn": [
+        "pkg:deb/gz_ros2_control_tests@0.7.5",
+        "pkg:deb/ign_ros2_control@0.7.5",
+        "pkg:deb/ign_ros2_control_demos@0.7.5",
+        "pkg:deb/ros-humble-ros2-aruco@0.1.0",
+        "pkg:deb/ros-humble-smart-diffbot-clients@1.0.0",
+        "pkg:deb/ros-humble-smart-diffbot-scripts@1.0.0",
+        "pkg:deb/ros2_aruco_interfaces@0.1.0",
+        "pkg:deb/rviz_satellite@3.0.2",
+        "pkg:deb/smart_diffbot_bringup@1.0.0",
+        "pkg:deb/smart_diffbot_control@1.0.0",
+        "pkg:deb/smart_diffbot_description@1.0.0",
+        "pkg:deb/smart_diffbot_hardware@1.0.0",
+        "pkg:deb/smart_diffbot_localization@1.0.0",
+        "pkg:deb/smart_diffbot_msgs@1.0.0",
+        "pkg:deb/smart_diffbot_navigation@1.0.0"
+      ]
+    },
+    {
+      "ref": "pkg:deb/gz_ros2_control_tests@0.7.5",
+      "dependsOn": [
+        "pkg:deb/ign_ros2_control@0.7.5"
+      ]
+    },
+    {
+      "ref": "pkg:deb/ign_ros2_control@0.7.5",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:deb/ign_ros2_control_demos@0.7.5",
+      "dependsOn": [
+        "pkg:deb/ign_ros2_control@0.7.5"
+      ]
+    },
+    {
+      "ref": "pkg:deb/ros-humble-ros2-aruco@0.1.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:deb/ros2_aruco_interfaces@0.1.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:deb/rviz_satellite@3.0.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:deb/smart_diffbot_bringup@1.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:deb/ros-humble-smart-diffbot-clients@1.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:deb/smart_diffbot_control@1.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:deb/smart_diffbot_description@1.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:deb/smart_diffbot_hardware@1.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:deb/smart_diffbot_localization@1.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:deb/smart_diffbot_msgs@1.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:deb/smart_diffbot_navigation@1.0.0",
+      "dependsOn": [
+        "pkg:deb/ros2_aruco_interfaces@0.1.0",
+        "pkg:deb/smart_diffbot_msgs@1.0.0"
+      ]
+    },
+    {
+      "ref": "pkg:deb/ros-humble-smart-diffbot-scripts@1.0.0",
+      "dependsOn": []
+    }
+  ]
+}

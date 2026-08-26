@@ -1,5 +1,5 @@
 import { NavLink } from "react-router-dom";
-import { useApi } from "../../api/useApi";
+import { useWorkspace, useWsApi } from "../../api/WorkspaceContext";
 import { getSummary } from "../../api/client";
 import { useI18n } from "../../i18n/I18nContext";
 import type { DictKey } from "../../i18n/dict";
@@ -62,7 +62,8 @@ function NavItem({ entry }: { entry: NavEntry }) {
 
 export function Sidebar() {
   const { t } = useI18n();
-  const { data } = useApi(getSummary);
+  const { data } = useWsApi(getSummary);
+  const { ws } = useWorkspace();
 
   const analyze: NavEntry[] = [
     { to: "/", labelKey: "mOverview", icon: <IconGrid /> },
@@ -91,7 +92,7 @@ export function Sidebar() {
       <ChainMini data={data} />
       <div className="side-foot">
         <div className="side-score">
-          <div className="side-score-lab">{t("sideScore")}</div>
+          <div className="side-score-lab">{`${t("sideScore")} · ${ws.toUpperCase()}`}</div>
           <div className="side-score-num">
             {scts != null ? scts.toFixed(2) : "—"} <small>{t("sideGood")}</small>
           </div>

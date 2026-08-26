@@ -1,0 +1,160 @@
+{
+  "cve": [],
+  "config": [
+    {
+      "severity": "med",
+      "id": "S4-001",
+      "pkg": "nav2_core",
+      "confidence": 75,
+      "status": {
+        "cls": "med",
+        "label": {
+          "en": "unverified known package",
+          "ko": "unverified known package"
+        }
+      },
+      "file": {
+        "en": "—",
+        "ko": "—"
+      },
+      "title": {
+        "en": "nav2_core: unverified known package",
+        "ko": "nav2_core: unverified known package"
+      },
+      "desc": {
+        "en": "Package 'nav2_core' is a known package (ecosystem: ros) but has no integrity baseline recorded. Cannot verify file integrity.",
+        "ko": "Package 'nav2_core' is a known package (ecosystem: ros) but has no integrity baseline recorded. Cannot verify file integrity."
+      }
+    },
+    {
+      "severity": "high",
+      "id": "S4-002",
+      "pkg": "dwb_plugins",
+      "confidence": 85,
+      "status": {
+        "cls": "high",
+        "label": {
+          "en": "plugin library mismatch",
+          "ko": "plugin library mismatch"
+        }
+      },
+      "file": {
+        "en": "share/dwb_plugins/plugins.xml",
+        "ko": "share/dwb_plugins/plugins.xml"
+      },
+      "title": {
+        "en": "dwb_plugins: plugin library mismatch",
+        "ko": "dwb_plugins: plugin library mismatch"
+      },
+      "desc": {
+        "en": "Plugin XML library path does not match observed runtime libraries.",
+        "ko": "Plugin XML library path does not match observed runtime libraries."
+      }
+    },
+    {
+      "severity": "med",
+      "id": "S4-003",
+      "pkg": "nav2_dwb_controller",
+      "confidence": 75,
+      "status": {
+        "cls": "med",
+        "label": {
+          "en": "unverified known package",
+          "ko": "unverified known package"
+        }
+      },
+      "file": {
+        "en": "—",
+        "ko": "—"
+      },
+      "title": {
+        "en": "nav2_dwb_controller: unverified known package",
+        "ko": "nav2_dwb_controller: unverified known package"
+      },
+      "desc": {
+        "en": "Package 'nav2_dwb_controller' is a known package (ecosystem: ros) but has no integrity baseline recorded. Cannot verify file integrity.",
+        "ko": "Package 'nav2_dwb_controller' is a known package (ecosystem: ros) but has no integrity baseline recorded. Cannot verify file integrity."
+      }
+    },
+    {
+      "severity": "med",
+      "id": "S4-004",
+      "pkg": "nav2_graceful_controller",
+      "confidence": 75,
+      "status": {
+        "cls": "med",
+        "label": {
+          "en": "unverified known package",
+          "ko": "unverified known package"
+        }
+      },
+      "file": {
+        "en": "—",
+        "ko": "—"
+      },
+      "title": {
+        "en": "nav2_graceful_controller: unverified known package",
+        "ko": "nav2_graceful_controller: unverified known package"
+      },
+      "desc": {
+        "en": "Package 'nav2_graceful_controller' is a known package (ecosystem: ros) but has no integrity baseline recorded. Cannot verify file integrity.",
+        "ko": "Package 'nav2_graceful_controller' is a known package (ecosystem: ros) but has no integrity baseline recorded. Cannot verify file integrity."
+      }
+    },
+    {
+      "severity": "med",
+      "id": "S4-005",
+      "pkg": "nav2_system_tests",
+      "confidence": 75,
+      "status": {
+        "cls": "med",
+        "label": {
+          "en": "unverified known package",
+          "ko": "unverified known package"
+        }
+      },
+      "file": {
+        "en": "—",
+        "ko": "—"
+      },
+      "title": {
+        "en": "nav2_system_tests: unverified known package",
+        "ko": "nav2_system_tests: unverified known package"
+      },
+      "desc": {
+        "en": "Package 'nav2_system_tests' is a known package (ecosystem: ros) but has no integrity baseline recorded. Cannot verify file integrity.",
+        "ko": "Package 'nav2_system_tests' is a known package (ecosystem: ros) but has no integrity baseline recorded. Cannot verify file integrity."
+      }
+    },
+    {
+      "severity": "med",
+      "id": "S4-006",
+      "pkg": "navigation2",
+      "confidence": 75,
+      "status": {
+        "cls": "med",
+        "label": {
+          "en": "unverified known package",
+          "ko": "unverified known package"
+        }
+      },
+      "file": {
+        "en": "—",
+        "ko": "—"
+      },
+      "title": {
+        "en": "navigation2: unverified known package",
+        "ko": "navigation2: unverified known package"
+      },
+      "desc": {
+        "en": "Package 'navigation2' is a known package (ecosystem: ros) but has no integrity baseline recorded. Cannot verify file integrity.",
+        "ko": "Package 'navigation2' is a known package (ecosystem: ros) but has no integrity baseline recorded. Cannot verify file integrity."
+      }
+    }
+  ],
+  "triage": {
+    "reachable": 6,
+    "verifiedNotReachable": 0,
+    "needsEvidence": 0
+  }
+}

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useApi } from "../api/useApi";
+import { useWorkspace, useWsApi } from "../api/WorkspaceContext";
 import { getSummary, getWorkspaces } from "../api/client";
 import { useI18n } from "../i18n/I18nContext";
 import { useTheme } from "../theme/ThemeContext";
@@ -15,8 +16,9 @@ export function Settings() {
   const { t, lang } = useI18n();
   const { theme, toggle } = useTheme();
   const fleet = useApi(getWorkspaces);
-  const summary = useApi(getSummary);
-  const current = summary.data?.scan.workspace;
+  const summary = useWsApi(getSummary);
+  const { ws, setWs } = useWorkspace();
+  void summary;
   const [autoRescan, setAutoRescan] = useState(true);
   const [selWs, setSelWs] = useState<WorkspaceSummary | null>(null);
   const [runtimeCapture, setRuntimeCapture] = useState(true);
@@ -28,15 +30,15 @@ export function Settings() {
         <div className="card span-6">
           <div className="card-head"><h2>{t("stWsT")}</h2><button className="more">{t("stWsAdd")}</button></div>
           {(fleet.data ?? []).map((w) => {
-            const active = w.name === current;
+            const active = w.id === ws;
             return (
               <div
                 className="set-row tap"
                 key={w.id}
                 role="button"
                 tabIndex={0}
-                onClick={() => setSelWs(w)}
-                onKeyDown={(e) => { if (e.key === "Enter") setSelWs(w); }}
+                onClick={() => { if (w.hasDetail === false) setSelWs(w); else setWs(w.id); }}
+                onKeyDown={(e) => { if (e.key !== "Enter") return; if (w.hasDetail === false) setSelWs(w); else setWs(w.id); }}
               >
                 <span className="ws-dot" style={active ? undefined : { background: "var(--ink-3)", boxShadow: "none" }} />
                 <div className="grow">

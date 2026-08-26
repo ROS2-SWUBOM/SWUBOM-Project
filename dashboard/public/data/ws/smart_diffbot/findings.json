@@ -1,0 +1,160 @@
+{
+  "cve": [],
+  "config": [
+    {
+      "severity": "med",
+      "id": "S4-001",
+      "pkg": "gz_ros2_control_tests",
+      "confidence": 75,
+      "status": {
+        "cls": "med",
+        "label": {
+          "en": "unverified known package",
+          "ko": "unverified known package"
+        }
+      },
+      "file": {
+        "en": "—",
+        "ko": "—"
+      },
+      "title": {
+        "en": "gz_ros2_control_tests: unverified known package",
+        "ko": "gz_ros2_control_tests: unverified known package"
+      },
+      "desc": {
+        "en": "Package 'gz_ros2_control_tests' is a known package (ecosystem: ros) but has no integrity baseline recorded. Cannot verify file integrity.",
+        "ko": "Package 'gz_ros2_control_tests' is a known package (ecosystem: ros) but has no integrity baseline recorded. Cannot verify file integrity."
+      }
+    },
+    {
+      "severity": "high",
+      "id": "S4-002",
+      "pkg": "ign_ros2_control",
+      "confidence": 85,
+      "status": {
+        "cls": "high",
+        "label": {
+          "en": "plugin library mismatch",
+          "ko": "plugin library mismatch"
+        }
+      },
+      "file": {
+        "en": "/home/swubom/ws/smart_diffbot/src/smart_diffbot/gz_ros2_control/ign_ros2_control/ign_hardware_plugins.xml",
+        "ko": "/home/swubom/ws/smart_diffbot/src/smart_diffbot/gz_ros2_control/ign_ros2_control/ign_hardware_plugins.xml"
+      },
+      "title": {
+        "en": "ign_ros2_control: plugin library mismatch",
+        "ko": "ign_ros2_control: plugin library mismatch"
+      },
+      "desc": {
+        "en": "Plugin XML library path does not match observed runtime libraries.",
+        "ko": "Plugin XML library path does not match observed runtime libraries."
+      }
+    },
+    {
+      "severity": "med",
+      "id": "S4-003",
+      "pkg": "ign_ros2_control_demos",
+      "confidence": 72,
+      "status": {
+        "cls": "med",
+        "label": {
+          "en": "suspicious launch behavior",
+          "ko": "suspicious launch behavior"
+        }
+      },
+      "file": {
+        "en": "share/ign_ros2_control_demos/launch/cart_example_effort.launch.py",
+        "ko": "share/ign_ros2_control_demos/launch/cart_example_effort.launch.py"
+      },
+      "title": {
+        "en": "ign_ros2_control_demos: suspicious launch behavior",
+        "ko": "ign_ros2_control_demos: suspicious launch behavior"
+      },
+      "desc": {
+        "en": "Suspicious launch pattern was detected.",
+        "ko": "Suspicious launch pattern was detected."
+      }
+    },
+    {
+      "severity": "high",
+      "id": "S4-004",
+      "pkg": "rviz_satellite",
+      "confidence": 85,
+      "status": {
+        "cls": "high",
+        "label": {
+          "en": "plugin library mismatch",
+          "ko": "plugin library mismatch"
+        }
+      },
+      "file": {
+        "en": "/home/swubom/ws/smart_diffbot/src/smart_diffbot/rviz_satellite/plugin_description.xml",
+        "ko": "/home/swubom/ws/smart_diffbot/src/smart_diffbot/rviz_satellite/plugin_description.xml"
+      },
+      "title": {
+        "en": "rviz_satellite: plugin library mismatch",
+        "ko": "rviz_satellite: plugin library mismatch"
+      },
+      "desc": {
+        "en": "Plugin XML library path does not match observed runtime libraries.",
+        "ko": "Plugin XML library path does not match observed runtime libraries."
+      }
+    },
+    {
+      "severity": "high",
+      "id": "S4-005",
+      "pkg": "smart_diffbot_hardware",
+      "confidence": 85,
+      "status": {
+        "cls": "high",
+        "label": {
+          "en": "plugin library mismatch",
+          "ko": "plugin library mismatch"
+        }
+      },
+      "file": {
+        "en": "/home/swubom/ws/smart_diffbot/src/smart_diffbot/smart_diffbot_hardware/hardware_plugins.xml",
+        "ko": "/home/swubom/ws/smart_diffbot/src/smart_diffbot/smart_diffbot_hardware/hardware_plugins.xml"
+      },
+      "title": {
+        "en": "smart_diffbot_hardware: plugin library mismatch",
+        "ko": "smart_diffbot_hardware: plugin library mismatch"
+      },
+      "desc": {
+        "en": "Plugin XML library path does not match observed runtime libraries.",
+        "ko": "Plugin XML library path does not match observed runtime libraries."
+      }
+    },
+    {
+      "severity": "high",
+      "id": "S4-006",
+      "pkg": "smart_diffbot_navigation",
+      "confidence": 85,
+      "status": {
+        "cls": "high",
+        "label": {
+          "en": "plugin library mismatch",
+          "ko": "plugin library mismatch"
+        }
+      },
+      "file": {
+        "en": "/home/swubom/ws/smart_diffbot/src/smart_diffbot/smart_diffbot_navigation/behavior_plugins.xml",
+        "ko": "/home/swubom/ws/smart_diffbot/src/smart_diffbot/smart_diffbot_navigation/behavior_plugins.xml"
+      },
+      "title": {
+        "en": "smart_diffbot_navigation: plugin library mismatch",
+        "ko": "smart_diffbot_navigation: plugin library mismatch"
+      },
+      "desc": {
+        "en": "Plugin XML library path does not match observed runtime libraries.",
+        "ko": "Plugin XML library path does not match observed runtime libraries."
+      }
+    }
+  ],
+  "triage": {
+    "reachable": 6,
+    "verifiedNotReachable": 0,
+    "needsEvidence": 0
+  }
+}

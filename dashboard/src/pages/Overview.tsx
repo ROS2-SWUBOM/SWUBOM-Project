@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { useApi } from "../api/useApi";
+import { useWsApi } from "../api/WorkspaceContext";
 import { getSummary } from "../api/client";
 import { useI18n } from "../i18n/I18nContext";
 import { PageHead } from "../components/PageHead";
@@ -62,7 +62,7 @@ function timeAgo(iso: string, lang: "ko" | "en"): string {
 
 export function Overview() {
   const { t, lang } = useI18n();
-  const { data, error, loading, refetch } = useApi(getSummary);
+  const { data, error, loading, refetch } = useWsApi(getSummary);
   const [range, setRange] = useState<Range>("30d");
   const [detail, setDetail] = useState<ActionRow | null>(null);
   const sctsAnim = useCountUp(data?.trust.scts ?? 0, 1100, 2);

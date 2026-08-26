@@ -1,0 +1,260 @@
+{
+  "scan": {
+    "scanId": 6,
+    "workspace": "Linorobot2",
+    "workspacePath": "~/linorobot2",
+    "rosDistro": "HUMBLE",
+    "os": "UBUNTU 22.04",
+    "scannedAt": "2026-08-25T16:58:16+09:00",
+    "graphNodes": 91,
+    "graphEdges": 168,
+    "evidenceCoverage": 0.333
+  },
+  "kpi": {
+    "packages": 6,
+    "packagesSpark": [
+      6,
+      6,
+      6,
+      6,
+      6,
+      6
+    ],
+    "components": 51,
+    "componentsSpark": [
+      51,
+      51,
+      51,
+      51,
+      51,
+      51
+    ],
+    "openFindings": 3,
+    "criticalFindings": 0,
+    "findingsSpark": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ]
+  },
+  "trust": {
+    "scts": 0.82444,
+    "behavior": 0.625,
+    "impact": 0.9574,
+    "behaviorWeight": 0.4,
+    "impactWeight": 0.6,
+    "delta": 0.0
+  },
+  "severity": {
+    "critical": 0,
+    "high": 0,
+    "medium": 3,
+    "low": 0
+  },
+  "topAffected": [
+    {
+      "name": "linorobot2",
+      "findings": 1
+    },
+    {
+      "name": "linorobot2_base",
+      "findings": 1
+    },
+    {
+      "name": "linorobot2_gazebo",
+      "findings": 1
+    }
+  ],
+  "ecosystems": {
+    "ros": 26,
+    "apt": 25,
+    "pip": 0,
+    "unknown": 0
+  },
+  "runtimeSurface": {
+    "executables": 0,
+    "libraries": 0,
+    "launchFiles": 12,
+    "pluginLibs": 0,
+    "msgInterfaces": 0
+  },
+  "reachability": {
+    "reachable": 3,
+    "verifiedNotReachable": 0,
+    "evidenceMissing": 0,
+    "interfaces": [
+      "/cmd_vel",
+      "/cmd_vel_nav",
+      "/ackermann_cmd",
+      "/drive",
+      "/steering",
+      "/throttle",
+      "/brake",
+      "/reset_controller"
+    ]
+  },
+  "sctsEvidence": {
+    "behavior": [
+      {
+        "labelKey": "bm1",
+        "value": "0.932",
+        "weight": 0.35,
+        "contrib": "0.326"
+      },
+      {
+        "labelKey": "bm2",
+        "value": "0.41",
+        "weight": 0.35,
+        "contrib": "0.144"
+      },
+      {
+        "labelKey": "bm3",
+        "value": "0.76",
+        "weight": 0.15,
+        "contrib": "0.114"
+      },
+      {
+        "labelKey": "bm4",
+        "value": "−0.30",
+        "weight": 0.15,
+        "contrib": "−0.045",
+        "negative": true
+      }
+    ],
+    "impact": [
+      {
+        "labelKey": "im1",
+        "value": "8 / 8",
+        "weight": 0.5,
+        "contrib": "0.500"
+      },
+      {
+        "labelKey": "im2",
+        "value": "1.00",
+        "weight": 0.3,
+        "contrib": "0.300"
+      },
+      {
+        "labelKey": "im3",
+        "value": "1.00",
+        "weight": 0.2,
+        "contrib": "0.200"
+      }
+    ]
+  },
+  "trend": {
+    "labels": [
+      "08-25",
+      "08-25",
+      "08-25",
+      "08-25",
+      "08-25",
+      "08-25"
+    ],
+    "openFindings": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "criticalFindings": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "scts": [
+      0.82444,
+      0.82444,
+      0.82444,
+      0.82444,
+      0.82444,
+      0.82444
+    ],
+    "behavior": [
+      0.625,
+      0.625,
+      0.625,
+      0.625,
+      0.625,
+      0.625
+    ],
+    "impact": [
+      0.9574,
+      0.9574,
+      0.9574,
+      0.9574,
+      0.9574,
+      0.9574
+    ]
+  },
+  "actions": [
+    {
+      "severity": "med",
+      "title": {
+        "en": "Quarantine linorobot2 & verify provenance",
+        "ko": "linorobot2 격리 및 출처 증빙 확인"
+      },
+      "desc": {
+        "en": "Behavior-based detection (unverified known package, confidence 75%). Verify the package origin or remove it from the workspace.",
+        "ko": "행동 기반 탐지(unverified known package, 신뢰도 75%). 패키지 출처를 증빙하거나 워크스페이스에서 제거하세요."
+      },
+      "effect": {
+        "en": "Open findings −1",
+        "ko": "미해결 진단 −1"
+      },
+      "effect2": {
+        "en": "MED · S4-001",
+        "ko": "MED · S4-001"
+      },
+      "to": "/findings"
+    },
+    {
+      "severity": "med",
+      "title": {
+        "en": "Quarantine linorobot2_base & verify provenance",
+        "ko": "linorobot2_base 격리 및 출처 증빙 확인"
+      },
+      "desc": {
+        "en": "Behavior-based detection (unverified known package, confidence 75%). Verify the package origin or remove it from the workspace.",
+        "ko": "행동 기반 탐지(unverified known package, 신뢰도 75%). 패키지 출처를 증빙하거나 워크스페이스에서 제거하세요."
+      },
+      "effect": {
+        "en": "Open findings −1",
+        "ko": "미해결 진단 −1"
+      },
+      "effect2": {
+        "en": "MED · S4-002",
+        "ko": "MED · S4-002"
+      },
+      "to": "/findings"
+    },
+    {
+      "severity": "med",
+      "title": {
+        "en": "Quarantine linorobot2_gazebo & verify provenance",
+        "ko": "linorobot2_gazebo 격리 및 출처 증빙 확인"
+      },
+      "desc": {
+        "en": "Behavior-based detection (suspicious launch behavior, confidence 72%). Verify the package origin or remove it from the workspace.",
+        "ko": "행동 기반 탐지(suspicious launch behavior, 신뢰도 72%). 패키지 출처를 증빙하거나 워크스페이스에서 제거하세요."
+      },
+      "effect": {
+        "en": "Open findings −1",
+        "ko": "미해결 진단 −1"
+      },
+      "effect2": {
+        "en": "MED · S4-003",
+        "ko": "MED · S4-003"
+      },
+      "to": "/findings"
+    }
+  ]
+}

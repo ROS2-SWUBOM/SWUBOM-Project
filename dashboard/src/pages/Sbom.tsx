@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { useApi } from "../api/useApi";
+import { useWorkspace, useWsApi } from "../api/WorkspaceContext";
 import { getPackages, getSummary } from "../api/client";
 import { useI18n } from "../i18n/I18nContext";
 import { PageHead } from "../components/PageHead";
@@ -36,8 +36,9 @@ function compare(a: SbomPackage, b: SbomPackage, key: SortKey): number {
 
 export function Sbom() {
   const { t, lang } = useI18n();
-  const { data, error, loading, refetch } = useApi(getPackages);
-  const summary = useApi(getSummary);
+  const { ws } = useWorkspace();
+  const { data, error, loading, refetch } = useWsApi(getPackages);
+  const summary = useWsApi(getSummary);
   const [eco, setEco] = useState<Ecosystem | null>(null);
   const [licOpen, setLicOpen] = useState(false);
   const [lic, setLic] = useState<string | null>(null); // 라이선스명 또는 "copyleft"
@@ -113,7 +114,7 @@ export function Sbom() {
           </>
         }
         actions={
-          <button className="btn" onClick={() => downloadSbom(pkgs)}>
+          <button className="btn" onClick={() => downloadSbom(ws, pkgs)}>
             <IconDownload />{t("sbExport")}
           </button>
         }

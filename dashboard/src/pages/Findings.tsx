@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { useApi } from "../api/useApi";
+import { useWsApi } from "../api/WorkspaceContext";
 import { getFindings, getSummary } from "../api/client";
 import { useI18n } from "../i18n/I18nContext";
 import { PageHead } from "../components/PageHead";
@@ -23,8 +23,8 @@ function countBy(list: Finding[]): Record<SeverityKey, number> {
 
 export function Findings() {
   const { t, lang } = useI18n();
-  const { data, error, loading, refetch } = useApi(getFindings);
-  const summary = useApi(getSummary);
+  const { data, error, loading, refetch } = useWsApi(getFindings);
+  const summary = useWsApi(getSummary);
   const [tab, setTab] = useState<"cve" | "cfg">("cve");
   const [sev, setSev] = useState<SeverityKey | null>(null);
   const [sel, setSel] = useState<{ f: Finding; isCve: boolean } | null>(null);

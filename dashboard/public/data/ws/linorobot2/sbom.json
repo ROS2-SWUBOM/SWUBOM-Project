@@ -1,0 +1,56 @@
+[
+  {
+    "name": "linorobot2",
+    "version": "0.0.0",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/linorobot2@0.0.0",
+    "license": "Apache 2.0",
+    "integrity": "missing",
+    "links": []
+  },
+  {
+    "name": "linorobot2_base",
+    "version": "0.0.0",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/linorobot2_base@0.0.0",
+    "license": "Apache 2.0",
+    "integrity": "missing",
+    "links": []
+  },
+  {
+    "name": "linorobot2_bringup",
+    "version": "0.0.0",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/linorobot2_bringup@0.0.0",
+    "license": "Apache 2.0",
+    "integrity": "verified",
+    "links": []
+  },
+  {
+    "name": "linorobot2_description",
+    "version": "0.0.0",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/linorobot2_description@0.0.0",
+    "license": "Apache 2.0",
+    "integrity": "verified",
+    "links": []
+  },
+  {
+    "name": "linorobot2_gazebo",
+    "version": "0.0.0",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/linorobot2_gazebo@0.0.0",
+    "license": "Apache 2.0",
+    "integrity": "verified",
+    "links": []
+  },
+  {
+    "name": "linorobot2_navigation",
+    "version": "0.0.0",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/linorobot2_navigation@0.0.0",
+    "license": "Apache 2.0",
+    "integrity": "verified",
+    "links": []
+  }
+]

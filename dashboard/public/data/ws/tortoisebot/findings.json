@@ -1,0 +1,60 @@
+{
+  "cve": [],
+  "config": [
+    {
+      "severity": "med",
+      "id": "S4-001",
+      "pkg": "tortoisebot_gazebo",
+      "confidence": 72,
+      "status": {
+        "cls": "med",
+        "label": {
+          "en": "suspicious launch behavior",
+          "ko": "suspicious launch behavior"
+        }
+      },
+      "file": {
+        "en": "share/tortoisebot_gazebo/launch/gazebo.launch.py",
+        "ko": "share/tortoisebot_gazebo/launch/gazebo.launch.py"
+      },
+      "title": {
+        "en": "tortoisebot_gazebo: suspicious launch behavior",
+        "ko": "tortoisebot_gazebo: suspicious launch behavior"
+      },
+      "desc": {
+        "en": "Suspicious launch pattern was detected.",
+        "ko": "Suspicious launch pattern was detected."
+      }
+    },
+    {
+      "severity": "med",
+      "id": "S4-002",
+      "pkg": "ydlidar_ros2_driver",
+      "confidence": 75,
+      "status": {
+        "cls": "med",
+        "label": {
+          "en": "unverified known package",
+          "ko": "unverified known package"
+        }
+      },
+      "file": {
+        "en": "—",
+        "ko": "—"
+      },
+      "title": {
+        "en": "ydlidar_ros2_driver: unverified known package",
+        "ko": "ydlidar_ros2_driver: unverified known package"
+      },
+      "desc": {
+        "en": "Package 'ydlidar_ros2_driver' is a known package (ecosystem: ros) but has no integrity baseline recorded. Cannot verify file integrity.",
+        "ko": "Package 'ydlidar_ros2_driver' is a known package (ecosystem: ros) but has no integrity baseline recorded. Cannot verify file integrity."
+      }
+    }
+  ],
+  "triage": {
+    "reachable": 2,
+    "verifiedNotReachable": 0,
+    "needsEvidence": 0
+  }
+}

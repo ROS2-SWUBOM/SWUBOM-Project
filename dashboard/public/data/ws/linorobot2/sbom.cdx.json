@@ -1,0 +1,686 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "tools": [
+      {
+        "vendor": "ros2_sbom_project",
+        "name": "ros2-sbom",
+        "version": "0.1.0"
+      }
+    ],
+    "properties": [
+      {
+        "name": "ros2_sbom:source_stage",
+        "value": "stage2_metadata"
+      },
+      {
+        "name": "nis:sbom_standard",
+        "value": "NIS-SBOM 1.0 / CycloneDX 1.6"
+      },
+      {
+        "name": "nis:sbom_type",
+        "value": "Analyzed"
+      },
+      {
+        "name": "nis:sbom_id",
+        "value": "SWUBOM-20260825-000006"
+      },
+      {
+        "name": "nis:vul_db",
+        "value": "OSV, NVD(CVE)"
+      }
+    ],
+    "timestamp": "2026-08-25T04:09:50+00:00",
+    "authors": [
+      {
+        "name": "SWUBOM pipeline"
+      }
+    ],
+    "component": {
+      "type": "application",
+      "bom-ref": "product:linorobot2",
+      "name": "Linorobot2",
+      "version": "ROS 2 Humble"
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "name": "linorobot2",
+      "version": "0.0.0",
+      "purl": "pkg:deb/linorobot2@0.0.0",
+      "bom-ref": "pkg:deb/linorobot2@0.0.0",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "false"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"ament_cmake\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "no_baseline"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unverified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ws/linorobot2/install/linorobot2"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-linorobot2\"]"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache 2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Juan Miguel Jimeno",
+        "contact": [
+          {
+            "name": "Juan Miguel Jimeno",
+            "email": "jimenojmm@gmail.com"
+          }
+        ]
+      }
+    },
+    {
+      "type": "library",
+      "name": "linorobot2_base",
+      "version": "0.0.0",
+      "purl": "pkg:deb/linorobot2_base@0.0.0",
+      "bom-ref": "pkg:deb/linorobot2_base@0.0.0",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "false"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"ament_cmake\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "no_baseline"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unverified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ws/linorobot2/install/linorobot2_base"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-linorobot2-base\"]"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache 2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Juan Miguel Jimeno",
+        "contact": [
+          {
+            "name": "Juan Miguel Jimeno",
+            "email": "jimenojmm@gmail.com"
+          }
+        ]
+      }
+    },
+    {
+      "type": "library",
+      "name": "linorobot2_bringup",
+      "version": "0.0.0",
+      "purl": "pkg:deb/linorobot2_bringup@0.0.0",
+      "bom-ref": "pkg:deb/linorobot2_bringup@0.0.0",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[\"share/linorobot2_bringup/launch/bringup.launch.py\", \"share/linorobot2_bringup/launch/custom_robot.launch.py\", \"share/linorobot2_bringup/launch/default_robot.launch.py\", \"share/linorobot2_bringup/launch/depth.launch.py\", \"share/linorobot2_bringup/launch/extra.launch.py\", \"share/linorobot2_bringup/launch/joy_teleop.launch.py\", \"share/linorobot2_bringup/launch/lasers.launch.py\", \"share/linorobot2_bringup/launch/sensors.launch.py\"]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "false"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"imu_tools\", \"robot_localization\", \"joy_linux\", \"teleop_twist_joy\", \"teleop_twist_keyboard\", \"micro_ros_agent\", \"depthimage_to_laserscan\", \"laser_filters\", \"rqt_image_view\", \"image_proc\", \"depth_image_proc\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "matched"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "unchanged"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unmodified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "self_baseline"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ws/linorobot2/install/linorobot2_bringup"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-linorobot2-bringup\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "8"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache 2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Juan Miguel Jimeno",
+        "contact": [
+          {
+            "name": "Juan Miguel Jimeno",
+            "email": "jimenojmm@gmail.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "14f79b669370ec4f333fb08493377341d7406c3e563132da41ba31c31f133c1b"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "linorobot2_description",
+      "version": "0.0.0",
+      "purl": "pkg:deb/linorobot2_description@0.0.0",
+      "bom-ref": "pkg:deb/linorobot2_description@0.0.0",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[\"share/linorobot2_description/launch/description.launch.py\"]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "false"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"joint_state_publisher\", \"robot_state_publisher\", \"rviz2\", \"xacro\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "matched"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "unchanged"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unmodified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "self_baseline"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ws/linorobot2/install/linorobot2_description"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-linorobot2-description\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "1"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache 2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Juan Miguel Jimeno",
+        "contact": [
+          {
+            "name": "Juan Miguel Jimeno",
+            "email": "jimenojmm@gmail.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9f00306be857584b5fd70a36a228ac02ae61f9580928df9de9c2e263f5f3d084"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "linorobot2_gazebo",
+      "version": "0.0.0",
+      "purl": "pkg:deb/linorobot2_gazebo@0.0.0",
+      "bom-ref": "pkg:deb/linorobot2_gazebo@0.0.0",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[\"share/linorobot2_gazebo/launch/gazebo.launch.py\"]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "false"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"robot_localization\", \"gazebo_ros_pkgs\", \"rclpy\", \"geometry_msgs\", \"image_proc\", \"depth_image_proc\", \"python-trimesh-pip\", \"python3-numpy\", \"python3-pycollada\", \"python3-scipy\", \"python3-networkx\", \"python3-opencv-contrib-python\", \"python3-matplotlib\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "matched"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "unchanged"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unmodified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "self_baseline"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ws/linorobot2/install/linorobot2_gazebo"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-linorobot2-gazebo\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "2"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache 2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Juan Miguel Jimeno",
+        "contact": [
+          {
+            "name": "Juan Miguel Jimeno",
+            "email": "jimenojmm@gmail.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3f2d5a0a5cb28c7331bae2f4cd3257a60d21f2be35fd410ece56a8d1b401ec20"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "linorobot2_navigation",
+      "version": "0.0.0",
+      "purl": "pkg:deb/linorobot2_navigation@0.0.0",
+      "bom-ref": "pkg:deb/linorobot2_navigation@0.0.0",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[\"share/linorobot2_navigation/launch/navigation.launch.py\", \"share/linorobot2_navigation/launch/slam.launch.py\"]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "false"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"nav2_bringup\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "matched"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "unchanged"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unmodified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "self_baseline"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ws/linorobot2/install/linorobot2_navigation"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-linorobot2-navigation\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "2"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache 2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Juan Miguel Jimeno",
+        "contact": [
+          {
+            "name": "Juan Miguel Jimeno",
+            "email": "jimenojmm@gmail.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5ed0f68b755762ec02639c4a4c7a4fcb2945f0ae5e577ad08dae1bcde6391f5b"
+        }
+      ]
+    }
+  ],
+  "serialNumber": "urn:uuid:be3f2667-51b5-4d5c-8d0d-5d258e9bc81c",
+  "dependencies": [
+    {
+      "ref": "product:linorobot2",
+      "dependsOn": [
+        "pkg:deb/linorobot2@0.0.0",
+        "pkg:deb/linorobot2_base@0.0.0",
+        "pkg:deb/linorobot2_bringup@0.0.0",
+        "pkg:deb/linorobot2_description@0.0.0",
+        "pkg:deb/linorobot2_gazebo@0.0.0",
+        "pkg:deb/linorobot2_navigation@0.0.0"
+      ]
+    },
+    {
+      "ref": "pkg:deb/linorobot2@0.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:deb/linorobot2_base@0.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:deb/linorobot2_bringup@0.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:deb/linorobot2_description@0.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:deb/linorobot2_gazebo@0.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:deb/linorobot2_navigation@0.0.0",
+      "dependsOn": []
+    }
+  ]
+}

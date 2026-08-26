@@ -1,0 +1,1642 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "tools": [
+      {
+        "vendor": "ros2_sbom_project",
+        "name": "ros2-sbom",
+        "version": "0.1.0"
+      }
+    ],
+    "properties": [
+      {
+        "name": "ros2_sbom:source_stage",
+        "value": "stage2_metadata"
+      },
+      {
+        "name": "nis:sbom_standard",
+        "value": "NIS-SBOM 1.0 / CycloneDX 1.6"
+      },
+      {
+        "name": "nis:sbom_type",
+        "value": "Analyzed"
+      },
+      {
+        "name": "nis:sbom_id",
+        "value": "SWUBOM-20260825-000003"
+      },
+      {
+        "name": "nis:vul_db",
+        "value": "OSV, NVD(CVE)"
+      }
+    ],
+    "timestamp": "2026-08-25T04:09:50+00:00",
+    "authors": [
+      {
+        "name": "SWUBOM pipeline"
+      }
+    ],
+    "component": {
+      "type": "application",
+      "bom-ref": "product:turtlebot4",
+      "name": "TurtleBot4",
+      "version": "ROS 2 Humble"
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "name": "turtlebot4_description",
+      "version": "1.0.5",
+      "purl": "pkg:deb/turtlebot4_description@1.0.5",
+      "bom-ref": "pkg:deb/turtlebot4_description@1.0.5",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[\"share/turtlebot4_description/launch/robot_description.launch.py\"]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "false"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"irobot_create_description\", \"joint_state_publisher\", \"robot_state_publisher\", \"urdf\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "matched"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "unchanged"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unmodified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "self_baseline"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ws/turtlebot4/install/turtlebot4_description"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-turtlebot4-description\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "1"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache 2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "rkreinin",
+        "contact": [
+          {
+            "name": "rkreinin",
+            "email": "rkreinin@clearpathrobotics.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "17d63dd4ae4044ad48d040a861a1dbb2d6a52de65c5e98288a6a601545af2bf7"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "turtlebot4_msgs",
+      "version": "1.0.5",
+      "purl": "pkg:deb/turtlebot4_msgs@1.0.5",
+      "bom-ref": "pkg:deb/turtlebot4_msgs@1.0.5",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[\"lib/libturtlebot4_msgs__rosidl_generator_c.so\", \"lib/libturtlebot4_msgs__rosidl_generator_py.so\", \"lib/libturtlebot4_msgs__rosidl_typesupport_c.so\", \"lib/libturtlebot4_msgs__rosidl_typesupport_cpp.so\", \"lib/libturtlebot4_msgs__rosidl_typesupport_fastrtps_c.so\", \"lib/libturtlebot4_msgs__rosidl_typesupport_fastrtps_cpp.so\", \"lib/libturtlebot4_msgs__rosidl_typesupport_introspection_c.so\", \"lib/libturtlebot4_msgs__rosidl_typesupport_introspection_cpp.so\"]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "false"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "true"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"rosidl_default_runtime\", \"std_msgs\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "matched"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "unchanged"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unmodified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "self_baseline"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ws/turtlebot4/install/turtlebot4_msgs"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-turtlebot4-msgs\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "11"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache 2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "rkreinin",
+        "contact": [
+          {
+            "name": "rkreinin",
+            "email": "rkreinin@clearpathrobotics.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a0a1d713ffebd36e6f4dc8df62d9ee243ba96c89bbcbd56f11d2e200d8b4e778"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "turtlebot4_navigation",
+      "version": "1.0.5",
+      "purl": "pkg:deb/turtlebot4_navigation@1.0.5",
+      "bom-ref": "pkg:deb/turtlebot4_navigation@1.0.5",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[\"share/turtlebot4_navigation/launch/localization.launch.py\", \"share/turtlebot4_navigation/launch/nav2.launch.py\", \"share/turtlebot4_navigation/launch/slam.launch.py\"]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "false"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"slam_toolbox\", \"nav2_bringup\", \"nav2_simple_commander\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "matched"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "unchanged"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unmodified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "self_baseline"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ws/turtlebot4/install/turtlebot4_navigation"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-turtlebot4-navigation\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "6"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache 2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "rkreinin",
+        "contact": [
+          {
+            "name": "rkreinin",
+            "email": "rkreinin@clearpathrobotics.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8d2bacde8bfbd5e334368077220d6f1b42f2e50ab6e8bf81df9b3a16e928e69a"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "turtlebot4_node",
+      "version": "1.0.5",
+      "purl": "pkg:deb/turtlebot4_node@1.0.5",
+      "bom-ref": "pkg:deb/turtlebot4_node@1.0.5",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "false"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"rclcpp\", \"rclcpp_action\", \"rcutils\", \"std_msgs\", \"std_srvs\", \"sensor_msgs\", \"turtlebot4_msgs\", \"irobot_create_msgs\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "no_baseline"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unverified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ws/turtlebot4/install/turtlebot4_node"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-turtlebot4-node\"]"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache 2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "rkreinin",
+        "contact": [
+          {
+            "name": "rkreinin",
+            "email": "rkreinin@clearpathrobotics.com"
+          }
+        ]
+      }
+    },
+    {
+      "type": "library",
+      "name": "turtlebot4_desktop",
+      "version": "1.0.0",
+      "purl": "pkg:deb/turtlebot4_desktop@1.0.0",
+      "bom-ref": "pkg:deb/turtlebot4_desktop@1.0.0",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "false"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"turtlebot4_viz\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "no_baseline"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unverified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ws/turtlebot4/install/turtlebot4_desktop"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-turtlebot4-desktop\"]"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache 2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "rkreinin",
+        "contact": [
+          {
+            "name": "rkreinin",
+            "email": "rkreinin@clearpathrobotics.com"
+          }
+        ]
+      }
+    },
+    {
+      "type": "library",
+      "name": "turtlebot4_viz",
+      "version": "1.0.0",
+      "purl": "pkg:deb/turtlebot4_viz@1.0.0",
+      "bom-ref": "pkg:deb/turtlebot4_viz@1.0.0",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[\"share/turtlebot4_viz/launch/view_diagnostics.launch.py\", \"share/turtlebot4_viz/launch/view_model.launch.py\", \"share/turtlebot4_viz/launch/view_robot.launch.py\"]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "false"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"rviz2\", \"rqt_robot_monitor\", \"turtlebot4_description\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "matched"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "unchanged"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unmodified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "self_baseline"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ws/turtlebot4/install/turtlebot4_viz"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-turtlebot4-viz\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "3"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache 2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "rkreinin",
+        "contact": [
+          {
+            "name": "rkreinin",
+            "email": "rkreinin@clearpathrobotics.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b3647259c88ba5c5e9f204ffed864acc188756bcecbd90046b137129b277a7db"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "turtlebot4_base",
+      "version": "1.0.3",
+      "purl": "pkg:deb/turtlebot4_base@1.0.3",
+      "bom-ref": "pkg:deb/turtlebot4_base@1.0.3",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "false"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"irobot_create_msgs\", \"libgpiod-dev\", \"rclcpp\", \"rclcpp_action\", \"rcutils\", \"sensor_msgs\", \"std_msgs\", \"turtlebot4_msgs\", \"turtlebot4_node\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "no_baseline"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unverified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ws/turtlebot4/install/turtlebot4_base"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-turtlebot4-base\"]"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache 2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "rkreinin",
+        "contact": [
+          {
+            "name": "rkreinin",
+            "email": "rkreinin@clearpathrobotics.com"
+          }
+        ]
+      }
+    },
+    {
+      "type": "library",
+      "name": "turtlebot4_bringup",
+      "version": "1.0.3",
+      "purl": "pkg:deb/turtlebot4_bringup@1.0.3",
+      "bom-ref": "pkg:deb/turtlebot4_bringup@1.0.3",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[\"share/turtlebot4_bringup/launch/joy_teleop.launch.py\", \"share/turtlebot4_bringup/launch/lite.launch.py\", \"share/turtlebot4_bringup/launch/oakd.launch.py\", \"share/turtlebot4_bringup/launch/oakd_example.launch.py\", \"share/turtlebot4_bringup/launch/robot.launch.py\", \"share/turtlebot4_bringup/launch/rplidar.launch.py\", \"share/turtlebot4_bringup/launch/standard.launch.py\"]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "false"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"turtlebot4_node\", \"turtlebot4_description\", \"turtlebot4_diagnostics\", \"rplidar_ros\", \"depthai_bridge\", \"depthai_examples\", \"depthai_ros_driver\", \"depthai_ros_msgs\", \"joy_linux\", \"nav2_common\", \"teleop_twist_joy\", \"tf2_ros\", \"create3_republisher\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "matched"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "unchanged"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unmodified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "self_baseline"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ws/turtlebot4/install/turtlebot4_bringup"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-turtlebot4-bringup\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "7"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache 2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "rkreinin",
+        "contact": [
+          {
+            "name": "rkreinin",
+            "email": "rkreinin@clearpathrobotics.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ffe04fce45688ce6b114e13622bc689ea16242f94a16290ab6c8b5a7da25bf2e"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "turtlebot4_diagnostics",
+      "version": "1.0.3",
+      "purl": "pkg:deb/ros-humble-turtlebot4-diagnostics@1.0.3",
+      "bom-ref": "pkg:deb/ros-humble-turtlebot4-diagnostics@1.0.3",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[\"lib/turtlebot4_diagnostics/diagnostics_updater\"]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "false"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"diagnostic_updater\", \"diagnostic_aggregator\", \"diagnostic_msgs\", \"irobot_create_msgs\", \"sensor_msgs\", \"rclpy\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "matched"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "unchanged"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unmodified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "self_baseline"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ws/turtlebot4/install/turtlebot4_diagnostics"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-turtlebot4-diagnostics\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "1"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache 2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "rkreinin",
+        "contact": [
+          {
+            "name": "rkreinin",
+            "email": "rkreinin@clearpathrobotics.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e5ccd6fa2c319749119c605652e9067d52bd3af68148d2c3f530f19f1e286ea6"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "turtlebot4_robot",
+      "version": "1.0.3",
+      "purl": "pkg:deb/turtlebot4_robot@1.0.3",
+      "bom-ref": "pkg:deb/turtlebot4_robot@1.0.3",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "false"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"turtlebot4_bringup\", \"turtlebot4_diagnostics\", \"turtlebot4_base\", \"turtlebot4_tests\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "no_baseline"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unverified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ws/turtlebot4/install/turtlebot4_robot"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-turtlebot4-robot\"]"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache 2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "rkreinin",
+        "contact": [
+          {
+            "name": "rkreinin",
+            "email": "rkreinin@clearpathrobotics.com"
+          }
+        ]
+      }
+    },
+    {
+      "type": "library",
+      "name": "turtlebot4_tests",
+      "version": "1.0.3",
+      "purl": "pkg:deb/ros-humble-turtlebot4-tests@1.0.3",
+      "bom-ref": "pkg:deb/ros-humble-turtlebot4-tests@1.0.3",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[\"lib/turtlebot4_tests/ros_tests\"]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "false"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"irobot_create_msgs\", \"turtlebot4_msgs\", \"std_msgs\", \"sensor_msgs\", \"python3-psutil\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "matched"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "unchanged"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unmodified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "self_baseline"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ws/turtlebot4/install/turtlebot4_tests"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-turtlebot4-tests\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "1"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache 2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "rkreinin",
+        "contact": [
+          {
+            "name": "rkreinin",
+            "email": "rkreinin@clearpathrobotics.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a9b432c286e54688a2f9c1f8f7f73c6c5d3afc92b655eca0904f9127b7e207b2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "turtlebot4_ignition_bringup",
+      "version": "1.0.3",
+      "purl": "pkg:deb/turtlebot4_ignition_bringup@1.0.3",
+      "bom-ref": "pkg:deb/turtlebot4_ignition_bringup@1.0.3",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[\"share/turtlebot4_ignition_bringup/launch/ignition.launch.py\", \"share/turtlebot4_ignition_bringup/launch/ros_ign_bridge.launch.py\", \"share/turtlebot4_ignition_bringup/launch/turtlebot4_ignition.launch.py\", \"share/turtlebot4_ignition_bringup/launch/turtlebot4_nodes.launch.py\", \"share/turtlebot4_ignition_bringup/launch/turtlebot4_spawn.launch.py\"]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "false"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"turtlebot4_description\", \"turtlebot4_msgs\", \"turtlebot4_navigation\", \"turtlebot4_node\", \"turtlebot4_viz\", \"turtlebot4_ignition_gui_plugins\", \"turtlebot4_ignition_toolbox\", \"irobot_create_description\", \"irobot_create_common_bringup\", \"irobot_create_nodes\", \"irobot_create_toolbox\", \"irobot_create_ignition_bringup\", \"irobot_create_ignition_toolbox\", \"ros_ign_interfaces\", \"ros_ign_gazebo\", \"ros_ign_bridge\", \"std_msgs\", \"geometry_msgs\", \"irobot_create_msgs\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "matched"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "unchanged"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unmodified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "self_baseline"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ws/turtlebot4/install/turtlebot4_ignition_bringup"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-turtlebot4-ignition-bringup\"]"
+        },
+        {
+          "name": "nis:file_hash_count",
+          "value": "5"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache 2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "rkreinin",
+        "contact": [
+          {
+            "name": "rkreinin",
+            "email": "rkreinin@clearpathrobotics.com"
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "060852c362fdc7fe794ea481b051480131c148b9bca592e267ba66015054fade"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "turtlebot4_ignition_gui_plugins",
+      "version": "1.0.3",
+      "purl": "pkg:deb/turtlebot4_ignition_gui_plugins@1.0.3",
+      "bom-ref": "pkg:deb/turtlebot4_ignition_gui_plugins@1.0.3",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "false"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"qml-module-qtquick-extras\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "no_baseline"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unverified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ws/turtlebot4/install/turtlebot4_ignition_gui_plugins"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-turtlebot4-ignition-gui-plugins\"]"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache 2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "rkreinin",
+        "contact": [
+          {
+            "name": "rkreinin",
+            "email": "rkreinin@clearpathrobotics.com"
+          }
+        ]
+      }
+    },
+    {
+      "type": "library",
+      "name": "turtlebot4_ignition_toolbox",
+      "version": "1.0.3",
+      "purl": "pkg:deb/turtlebot4_ignition_toolbox@1.0.3",
+      "bom-ref": "pkg:deb/turtlebot4_ignition_toolbox@1.0.3",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "false"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"rclcpp\", \"rclcpp_action\", \"rcutils\", \"std_msgs\", \"sensor_msgs\", \"turtlebot4_msgs\", \"ros_ign_interfaces\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "no_baseline"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unverified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ws/turtlebot4/install/turtlebot4_ignition_toolbox"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-turtlebot4-ignition-toolbox\"]"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache 2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "rkreinin",
+        "contact": [
+          {
+            "name": "rkreinin",
+            "email": "rkreinin@clearpathrobotics.com"
+          }
+        ]
+      }
+    },
+    {
+      "type": "library",
+      "name": "turtlebot4_simulator",
+      "version": "1.0.3",
+      "purl": "pkg:deb/turtlebot4_simulator@1.0.3",
+      "bom-ref": "pkg:deb/turtlebot4_simulator@1.0.3",
+      "properties": [
+        {
+          "name": "ros2:executables",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:launch_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugin_xml_files",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:plugins",
+          "value": "false"
+        },
+        {
+          "name": "ros2:plugin_libraries",
+          "value": "[]"
+        },
+        {
+          "name": "ros2:message_interfaces",
+          "value": "false"
+        },
+        {
+          "name": "ros2:runtime_dependencies",
+          "value": "[\"turtlebot4_ignition_bringup\", \"turtlebot4_ignition_gui_plugins\", \"turtlebot4_ignition_toolbox\"]"
+        },
+        {
+          "name": "supply_chain:provenance_status",
+          "value": "unknown"
+        },
+        {
+          "name": "supply_chain:integrity_status",
+          "value": "no_baseline"
+        },
+        {
+          "name": "supply_chain:runtime_surface_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:behavior_evidence_status",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:derived_label",
+          "value": "known_unverified_package"
+        },
+        {
+          "name": "supply_chain:baseline_source",
+          "value": "none"
+        },
+        {
+          "name": "supply_chain:baseline_trust",
+          "value": "unknown"
+        },
+        {
+          "name": "nis:component_path",
+          "value": "/home/swubom/ws/turtlebot4/install/turtlebot4_simulator"
+        },
+        {
+          "name": "nis:component_alias",
+          "value": "[\"ros-humble-turtlebot4-simulator\"]"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache 2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "rkreinin",
+        "contact": [
+          {
+            "name": "rkreinin",
+            "email": "rkreinin@clearpathrobotics.com"
+          }
+        ]
+      }
+    }
+  ],
+  "serialNumber": "urn:uuid:85a957eb-f533-47ff-a856-c332675c107e",
+  "dependencies": [
+    {
+      "ref": "product:turtlebot4",
+      "dependsOn": [
+        "pkg:deb/ros-humble-turtlebot4-diagnostics@1.0.3",
+        "pkg:deb/ros-humble-turtlebot4-tests@1.0.3",
+        "pkg:deb/turtlebot4_base@1.0.3",
+        "pkg:deb/turtlebot4_bringup@1.0.3",
+        "pkg:deb/turtlebot4_description@1.0.5",
+        "pkg:deb/turtlebot4_desktop@1.0.0",
+        "pkg:deb/turtlebot4_ignition_bringup@1.0.3",
+        "pkg:deb/turtlebot4_ignition_gui_plugins@1.0.3",
+        "pkg:deb/turtlebot4_ignition_toolbox@1.0.3",
+        "pkg:deb/turtlebot4_msgs@1.0.5",
+        "pkg:deb/turtlebot4_navigation@1.0.5",
+        "pkg:deb/turtlebot4_node@1.0.5",
+        "pkg:deb/turtlebot4_robot@1.0.3",
+        "pkg:deb/turtlebot4_simulator@1.0.3",
+        "pkg:deb/turtlebot4_viz@1.0.0"
+      ]
+    },
+    {
+      "ref": "pkg:deb/turtlebot4_description@1.0.5",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:deb/turtlebot4_msgs@1.0.5",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:deb/turtlebot4_navigation@1.0.5",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:deb/turtlebot4_node@1.0.5",
+      "dependsOn": [
+        "pkg:deb/turtlebot4_msgs@1.0.5"
+      ]
+    },
+    {
+      "ref": "pkg:deb/turtlebot4_desktop@1.0.0",
+      "dependsOn": [
+        "pkg:deb/turtlebot4_viz@1.0.0"
+      ]
+    },
+    {
+      "ref": "pkg:deb/turtlebot4_viz@1.0.0",
+      "dependsOn": [
+        "pkg:deb/turtlebot4_description@1.0.5"
+      ]
+    },
+    {
+      "ref": "pkg:deb/turtlebot4_base@1.0.3",
+      "dependsOn": [
+        "pkg:deb/turtlebot4_msgs@1.0.5",
+        "pkg:deb/turtlebot4_node@1.0.5"
+      ]
+    },
+    {
+      "ref": "pkg:deb/turtlebot4_bringup@1.0.3",
+      "dependsOn": [
+        "pkg:deb/ros-humble-turtlebot4-diagnostics@1.0.3",
+        "pkg:deb/turtlebot4_description@1.0.5",
+        "pkg:deb/turtlebot4_node@1.0.5"
+      ]
+    },
+    {
+      "ref": "pkg:deb/ros-humble-turtlebot4-diagnostics@1.0.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:deb/turtlebot4_robot@1.0.3",
+      "dependsOn": [
+        "pkg:deb/ros-humble-turtlebot4-diagnostics@1.0.3",
+        "pkg:deb/ros-humble-turtlebot4-tests@1.0.3",
+        "pkg:deb/turtlebot4_base@1.0.3",
+        "pkg:deb/turtlebot4_bringup@1.0.3"
+      ]
+    },
+    {
+      "ref": "pkg:deb/ros-humble-turtlebot4-tests@1.0.3",
+      "dependsOn": [
+        "pkg:deb/turtlebot4_msgs@1.0.5"
+      ]
+    },
+    {
+      "ref": "pkg:deb/turtlebot4_ignition_bringup@1.0.3",
+      "dependsOn": [
+        "pkg:deb/turtlebot4_description@1.0.5",
+        "pkg:deb/turtlebot4_ignition_gui_plugins@1.0.3",
+        "pkg:deb/turtlebot4_ignition_toolbox@1.0.3",
+        "pkg:deb/turtlebot4_msgs@1.0.5",
+        "pkg:deb/turtlebot4_navigation@1.0.5",
+        "pkg:deb/turtlebot4_node@1.0.5",
+        "pkg:deb/turtlebot4_viz@1.0.0"
+      ]
+    },
+    {
+      "ref": "pkg:deb/turtlebot4_ignition_gui_plugins@1.0.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:deb/turtlebot4_ignition_toolbox@1.0.3",
+      "dependsOn": [
+        "pkg:deb/turtlebot4_msgs@1.0.5"
+      ]
+    },
+    {
+      "ref": "pkg:deb/turtlebot4_simulator@1.0.3",
+      "dependsOn": [
+        "pkg:deb/turtlebot4_ignition_bringup@1.0.3",
+        "pkg:deb/turtlebot4_ignition_gui_plugins@1.0.3",
+        "pkg:deb/turtlebot4_ignition_toolbox@1.0.3"
+      ]
+    }
+  ]
+}

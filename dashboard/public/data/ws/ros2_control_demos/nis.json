@@ -1,0 +1,174 @@
+{
+  "standard": "NIS-SBOM 기본항목 v1.0 — 국가정보원 『SW 공급망 보안 가이드라인』(2024-05) 표 35",
+  "generated_at": "2026-08-25T04:09:50+00:00",
+  "component_count": 18,
+  "summary": {
+    "ok": 18,
+    "part": 1,
+    "miss": 0,
+    "na": 1,
+    "score_pct": 99.4
+  },
+  "items": [
+    {
+      "n": 1,
+      "field": "SBOM Standard",
+      "field_ko": "SBOM 표준",
+      "status": "ok",
+      "coverage_pct": 100.0,
+      "detail": "NIS-SBOM 1.0 / CycloneDX 1.6"
+    },
+    {
+      "n": 2,
+      "field": "SBOM Type",
+      "field_ko": "SBOM 생성단계",
+      "status": "ok",
+      "coverage_pct": 100.0,
+      "detail": "Analyzed"
+    },
+    {
+      "n": 3,
+      "field": "CycloneDX No.",
+      "field_ko": "CycloneDX 번호",
+      "status": "ok",
+      "coverage_pct": 100.0,
+      "detail": "urn:uuid:ebbf449b-bce0-45a5-8bc3-148506e29501"
+    },
+    {
+      "n": 4,
+      "field": "SPDX Doc. ID",
+      "field_ko": "SPDX 문서번호",
+      "status": "na",
+      "coverage_pct": 0,
+      "detail": "CycloneDX 채택으로 해당 없음"
+    },
+    {
+      "n": 5,
+      "field": "SBOM ID",
+      "field_ko": "SBOM 문서번호",
+      "status": "ok",
+      "coverage_pct": 100.0,
+      "detail": "SWUBOM-20260825-000004"
+    },
+    {
+      "n": 6,
+      "field": "Product Name",
+      "field_ko": "제품 이름",
+      "status": "ok",
+      "coverage_pct": 100.0,
+      "detail": "ros2_control Demos"
+    },
+    {
+      "n": 7,
+      "field": "Product Version",
+      "field_ko": "제품 버전",
+      "status": "ok",
+      "coverage_pct": 100.0,
+      "detail": "ROS 2 Humble"
+    },
+    {
+      "n": 8,
+      "field": "Component Name",
+      "field_ko": "컴포넌트 이름",
+      "status": "ok",
+      "coverage_pct": 100.0,
+      "detail": "18/18 컴포넌트"
+    },
+    {
+      "n": 9,
+      "field": "Component Alias",
+      "field_ko": "컴포넌트 별칭",
+      "status": "ok",
+      "coverage_pct": 100.0,
+      "detail": "18/18 컴포넌트"
+    },
+    {
+      "n": 10,
+      "field": "Component Version",
+      "field_ko": "컴포넌트 버전",
+      "status": "ok",
+      "coverage_pct": 100.0,
+      "detail": "18/18 컴포넌트"
+    },
+    {
+      "n": 11,
+      "field": "Component Supplier Name",
+      "field_ko": "컴포넌트 공급자 이름",
+      "status": "ok",
+      "coverage_pct": 100.0,
+      "detail": "18/18 컴포넌트"
+    },
+    {
+      "n": 12,
+      "field": "Component Hash",
+      "field_ko": "컴포넌트 해시",
+      "status": "part",
+      "coverage_pct": 88.9,
+      "detail": "16/18 컴포넌트"
+    },
+    {
+      "n": 13,
+      "field": "Component Path",
+      "field_ko": "컴포넌트 경로",
+      "status": "ok",
+      "coverage_pct": 100.0,
+      "detail": "18/18 컴포넌트"
+    },
+    {
+      "n": 14,
+      "field": "SBOM Author Name",
+      "field_ko": "SBOM 작성자",
+      "status": "ok",
+      "coverage_pct": 100.0,
+      "detail": "SWUBOM pipeline"
+    },
+    {
+      "n": 15,
+      "field": "Unique Identifier",
+      "field_ko": "고유 식별자",
+      "status": "ok",
+      "coverage_pct": 100.0,
+      "detail": "18/18 컴포넌트"
+    },
+    {
+      "n": 16,
+      "field": "Dependency Relationship",
+      "field_ko": "종속성 관계",
+      "status": "ok",
+      "coverage_pct": 100.0,
+      "detail": "18/18 컴포넌트, edge 51건"
+    },
+    {
+      "n": 17,
+      "field": "Timestamp",
+      "field_ko": "SBOM 생성일시",
+      "status": "ok",
+      "coverage_pct": 100.0,
+      "detail": "2026-08-25T04:09:50+00:00"
+    },
+    {
+      "n": 18,
+      "field": "License Name·Version",
+      "field_ko": "라이선스 이름·버전",
+      "status": "ok",
+      "coverage_pct": 100.0,
+      "detail": "18/18 컴포넌트"
+    },
+    {
+      "n": 19,
+      "field": "Vul. DB",
+      "field_ko": "보안취약점 DB",
+      "status": "ok",
+      "coverage_pct": 100.0,
+      "detail": "OSV, NVD(CVE)"
+    },
+    {
+      "n": 20,
+      "field": "Vul. Info",
+      "field_ko": "보안취약점 정보",
+      "status": "ok",
+      "coverage_pct": 100.0,
+      "detail": "CVE 스캔 18개 패키지, 매칭 0건"
+    }
+  ]
+}

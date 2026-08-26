@@ -1,0 +1,38 @@
+{
+  "generated_at": "2026-08-25T07:58:20+00:00",
+  "sbom_id": "SWUBOM-20260825-000001",
+  "sbom_serial": "urn:uuid:1c71dc64-c431-410b-87ba-bf7c44fe973e",
+  "source_sha256": "b396721f65ee7cb5a38cf2058c0a7b59948c294544eeadae27846881eb62b84f",
+  "reports": [
+    {
+      "kind": "nis-sbom",
+      "title": {
+        "ko": "소프트웨어 자재명세서 (NIS-SBOM)",
+        "en": "Software Bill of Materials (NIS-SBOM)"
+      },
+      "file": "SWUBOM-20260825-000001_NIS-SBOM.pdf",
+      "pages": 11,
+      "bytes": 463510
+    },
+    {
+      "kind": "security",
+      "title": {
+        "ko": "보안 진단 보고서",
+        "en": "Vulnerability & Impact Report"
+      },
+      "file": "SWUBOM-20260825-000001_Security-Report.pdf",
+      "pages": 6,
+      "bytes": 303847
+    },
+    {
+      "kind": "license",
+      "title": {
+        "ko": "라이선스 고지문",
+        "en": "License Notices (Attribution)"
+      },
+      "file": "SWUBOM-20260825-000001_License-Notices.pdf",
+      "pages": 7,
+      "bytes": 275923
+    }
+  ]
+}

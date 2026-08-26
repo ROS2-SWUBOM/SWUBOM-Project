@@ -1,0 +1,185 @@
+{
+  "cve": [],
+  "config": [
+    {
+      "severity": "med",
+      "id": "S4-001",
+      "pkg": "turtlebot4_node",
+      "confidence": 75,
+      "status": {
+        "cls": "med",
+        "label": {
+          "en": "unverified known package",
+          "ko": "unverified known package"
+        }
+      },
+      "file": {
+        "en": "—",
+        "ko": "—"
+      },
+      "title": {
+        "en": "turtlebot4_node: unverified known package",
+        "ko": "turtlebot4_node: unverified known package"
+      },
+      "desc": {
+        "en": "Package 'turtlebot4_node' is a known package (ecosystem: ros) but has no integrity baseline recorded. Cannot verify file integrity.",
+        "ko": "Package 'turtlebot4_node' is a known package (ecosystem: ros) but has no integrity baseline recorded. Cannot verify file integrity."
+      }
+    },
+    {
+      "severity": "med",
+      "id": "S4-002",
+      "pkg": "turtlebot4_desktop",
+      "confidence": 75,
+      "status": {
+        "cls": "med",
+        "label": {
+          "en": "unverified known package",
+          "ko": "unverified known package"
+        }
+      },
+      "file": {
+        "en": "—",
+        "ko": "—"
+      },
+      "title": {
+        "en": "turtlebot4_desktop: unverified known package",
+        "ko": "turtlebot4_desktop: unverified known package"
+      },
+      "desc": {
+        "en": "Package 'turtlebot4_desktop' is a known package (ecosystem: ros) but has no integrity baseline recorded. Cannot verify file integrity.",
+        "ko": "Package 'turtlebot4_desktop' is a known package (ecosystem: ros) but has no integrity baseline recorded. Cannot verify file integrity."
+      }
+    },
+    {
+      "severity": "med",
+      "id": "S4-003",
+      "pkg": "turtlebot4_base",
+      "confidence": 75,
+      "status": {
+        "cls": "med",
+        "label": {
+          "en": "unverified known package",
+          "ko": "unverified known package"
+        }
+      },
+      "file": {
+        "en": "—",
+        "ko": "—"
+      },
+      "title": {
+        "en": "turtlebot4_base: unverified known package",
+        "ko": "turtlebot4_base: unverified known package"
+      },
+      "desc": {
+        "en": "Package 'turtlebot4_base' is a known package (ecosystem: ros) but has no integrity baseline recorded. Cannot verify file integrity.",
+        "ko": "Package 'turtlebot4_base' is a known package (ecosystem: ros) but has no integrity baseline recorded. Cannot verify file integrity."
+      }
+    },
+    {
+      "severity": "med",
+      "id": "S4-004",
+      "pkg": "turtlebot4_robot",
+      "confidence": 75,
+      "status": {
+        "cls": "med",
+        "label": {
+          "en": "unverified known package",
+          "ko": "unverified known package"
+        }
+      },
+      "file": {
+        "en": "—",
+        "ko": "—"
+      },
+      "title": {
+        "en": "turtlebot4_robot: unverified known package",
+        "ko": "turtlebot4_robot: unverified known package"
+      },
+      "desc": {
+        "en": "Package 'turtlebot4_robot' is a known package (ecosystem: ros) but has no integrity baseline recorded. Cannot verify file integrity.",
+        "ko": "Package 'turtlebot4_robot' is a known package (ecosystem: ros) but has no integrity baseline recorded. Cannot verify file integrity."
+      }
+    },
+    {
+      "severity": "med",
+      "id": "S4-005",
+      "pkg": "turtlebot4_ignition_gui_plugins",
+      "confidence": 75,
+      "status": {
+        "cls": "med",
+        "label": {
+          "en": "unverified known package",
+          "ko": "unverified known package"
+        }
+      },
+      "file": {
+        "en": "—",
+        "ko": "—"
+      },
+      "title": {
+        "en": "turtlebot4_ignition_gui_plugins: unverified known package",
+        "ko": "turtlebot4_ignition_gui_plugins: unverified known package"
+      },
+      "desc": {
+        "en": "Package 'turtlebot4_ignition_gui_plugins' is a known package (ecosystem: ros) but has no integrity baseline recorded. Cannot verify file integrity.",
+        "ko": "Package 'turtlebot4_ignition_gui_plugins' is a known package (ecosystem: ros) but has no integrity baseline recorded. Cannot verify file integrity."
+      }
+    },
+    {
+      "severity": "med",
+      "id": "S4-006",
+      "pkg": "turtlebot4_ignition_toolbox",
+      "confidence": 75,
+      "status": {
+        "cls": "med",
+        "label": {
+          "en": "unverified known package",
+          "ko": "unverified known package"
+        }
+      },
+      "file": {
+        "en": "—",
+        "ko": "—"
+      },
+      "title": {
+        "en": "turtlebot4_ignition_toolbox: unverified known package",
+        "ko": "turtlebot4_ignition_toolbox: unverified known package"
+      },
+      "desc": {
+        "en": "Package 'turtlebot4_ignition_toolbox' is a known package (ecosystem: ros) but has no integrity baseline recorded. Cannot verify file integrity.",
+        "ko": "Package 'turtlebot4_ignition_toolbox' is a known package (ecosystem: ros) but has no integrity baseline recorded. Cannot verify file integrity."
+      }
+    },
+    {
+      "severity": "med",
+      "id": "S4-007",
+      "pkg": "turtlebot4_simulator",
+      "confidence": 75,
+      "status": {
+        "cls": "med",
+        "label": {
+          "en": "unverified known package",
+          "ko": "unverified known package"
+        }
+      },
+      "file": {
+        "en": "—",
+        "ko": "—"
+      },
+      "title": {
+        "en": "turtlebot4_simulator: unverified known package",
+        "ko": "turtlebot4_simulator: unverified known package"
+      },
+      "desc": {
+        "en": "Package 'turtlebot4_simulator' is a known package (ecosystem: ros) but has no integrity baseline recorded. Cannot verify file integrity.",
+        "ko": "Package 'turtlebot4_simulator' is a known package (ecosystem: ros) but has no integrity baseline recorded. Cannot verify file integrity."
+      }
+    }
+  ],
+  "triage": {
+    "reachable": 7,
+    "verifiedNotReachable": 0,
+    "needsEvidence": 0
+  }
+}

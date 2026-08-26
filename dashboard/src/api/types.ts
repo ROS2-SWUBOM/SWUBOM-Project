@@ -227,4 +227,26 @@ export interface WorkspaceSummary {
   graphNodes: number;
   graphEdges: number;
   reachable: number;
+  /** /data/ws/<id>/ 상세 데이터 존재 여부 (없으면 요약만 표시) */
+  hasDetail?: boolean;
+  productName?: string;
+}
+
+/* PDF 리포트 매니페스트 — dashboard/public/data/reports.json (export_dashboard.py --pdf) */
+export type ReportKind = "nis-sbom" | "security" | "license";
+
+export interface ReportFile {
+  kind: ReportKind;
+  title: { ko: string; en: string };
+  file: string;
+  pages: number;
+  bytes: number;
+}
+
+export interface ReportManifest {
+  generated_at: string;
+  sbom_id: string;
+  sbom_serial: string | null;
+  source_sha256: string;
+  reports: ReportFile[];
 }

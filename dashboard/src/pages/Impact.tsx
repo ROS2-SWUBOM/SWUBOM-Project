@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { useApi } from "../api/useApi";
+import { useWsApi } from "../api/WorkspaceContext";
 import { getImpact, getSummary } from "../api/client";
 import { Drawer } from "../components/Drawer";
 import { Num } from "../components/Num";
@@ -111,8 +111,8 @@ function ReachGraph({ data, sel }: { data: ImpactData["graph"]; sel: number }) {
 
 export function Impact() {
   const { t, lang } = useI18n();
-  const { data, error, loading, refetch } = useApi(getImpact);
-  const summary = useApi(getSummary);
+  const { data, error, loading, refetch } = useWsApi(getImpact);
+  const summary = useWsApi(getSummary);
   const [sel, setSel] = useState(1);
   const [mode, setMode] = useState<"vuln" | "full">("vuln");
   const [chainOpen, setChainOpen] = useState(false);

@@ -1,0 +1,418 @@
+[
+  {
+    "name": "costmap_queue",
+    "version": "1.1.20",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/costmap_queue@1.1.20",
+    "license": "BSD-3-Clause",
+    "integrity": "verified",
+    "links": []
+  },
+  {
+    "name": "dwb_core",
+    "version": "1.1.20",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/dwb_core@1.1.20",
+    "license": "BSD-3-Clause",
+    "integrity": "verified",
+    "links": []
+  },
+  {
+    "name": "dwb_critics",
+    "version": "1.1.20",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/dwb_critics@1.1.20",
+    "license": "BSD-3-Clause",
+    "integrity": "verified",
+    "links": []
+  },
+  {
+    "name": "dwb_msgs",
+    "version": "1.1.20",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/dwb_msgs@1.1.20",
+    "license": "BSD-3-Clause",
+    "integrity": "verified",
+    "links": [
+      "local/lib/python3.10/dist-packages/dwb_msgs/dwb_msgs_s__rosidl_typesupport_c.cpython-310-x86_64-linux-gnu.so",
+      "local/lib/python3.10/dist-packages/dwb_msgs/dwb_msgs_s__rosidl_typesupport_fastrtps_c.cpython-310-x86_64-linux-gnu.so",
+      "local/lib/python3.10/dist-packages/dwb_msgs/dwb_msgs_s__rosidl_typesupport_introspection_c.cpython-310-x86_64-linux-gnu.so",
+      "local/lib/python3.10/dist-packages/dwb_msgs/libdwb_msgs__rosidl_generator_py.so"
+    ]
+  },
+  {
+    "name": "dwb_plugins",
+    "version": "1.1.20",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/dwb_plugins@1.1.20",
+    "license": "BSD-3-Clause",
+    "integrity": "verified",
+    "links": []
+  },
+  {
+    "name": "nav2_amcl",
+    "version": "1.1.20",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/nav2_amcl@1.1.20",
+    "license": "LGPL-2.1-or-later",
+    "integrity": "verified",
+    "links": [
+      "lib/nav2_amcl/amcl"
+    ]
+  },
+  {
+    "name": "nav2_behavior_tree",
+    "version": "1.1.20",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/nav2_behavior_tree@1.1.20",
+    "license": "Apache-2.0",
+    "integrity": "verified",
+    "links": []
+  },
+  {
+    "name": "nav2_behaviors",
+    "version": "1.1.20",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/nav2_behaviors@1.1.20",
+    "license": "Apache-2.0",
+    "integrity": "verified",
+    "links": [
+      "lib/nav2_behaviors/behavior_server"
+    ]
+  },
+  {
+    "name": "nav2_bringup",
+    "version": "1.1.20",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/nav2_bringup@1.1.20",
+    "license": "Apache-2.0",
+    "integrity": "verified",
+    "links": []
+  },
+  {
+    "name": "nav2_bt_navigator",
+    "version": "1.1.20",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/nav2_bt_navigator@1.1.20",
+    "license": "Apache-2.0",
+    "integrity": "verified",
+    "links": [
+      "lib/nav2_bt_navigator/bt_navigator"
+    ]
+  },
+  {
+    "name": "nav2_collision_monitor",
+    "version": "1.1.20",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/nav2_collision_monitor@1.1.20",
+    "license": "Apache-2.0",
+    "integrity": "verified",
+    "links": [
+      "lib/nav2_collision_monitor/collision_monitor"
+    ]
+  },
+  {
+    "name": "nav2_common",
+    "version": "1.1.20",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/nav2_common@1.1.20",
+    "license": "Apache-2.0",
+    "integrity": "verified",
+    "links": []
+  },
+  {
+    "name": "nav2_constrained_smoother",
+    "version": "1.1.20",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/nav2_constrained_smoother@1.1.20",
+    "license": "Apache-2.0",
+    "integrity": "verified",
+    "links": []
+  },
+  {
+    "name": "nav2_controller",
+    "version": "1.1.20",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/nav2_controller@1.1.20",
+    "license": "Apache-2.0",
+    "integrity": "verified",
+    "links": [
+      "lib/nav2_controller/controller_server"
+    ]
+  },
+  {
+    "name": "nav2_core",
+    "version": "1.1.20",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/nav2_core@1.1.20",
+    "license": "Apache-2.0",
+    "integrity": "missing",
+    "links": []
+  },
+  {
+    "name": "nav2_costmap_2d",
+    "version": "1.1.20",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/nav2_costmap_2d@1.1.20",
+    "license": "BSD-3-Clause / Apache-2.0",
+    "integrity": "verified",
+    "links": [
+      "lib/nav2_costmap_2d/nav2_costmap_2d",
+      "lib/nav2_costmap_2d/nav2_costmap_2d_cloud",
+      "lib/nav2_costmap_2d/nav2_costmap_2d_markers"
+    ]
+  },
+  {
+    "name": "nav2_dwb_controller",
+    "version": "1.1.20",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/nav2_dwb_controller@1.1.20",
+    "license": "Apache-2.0",
+    "integrity": "missing",
+    "links": []
+  },
+  {
+    "name": "nav2_graceful_controller",
+    "version": "1.1.20",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/ros-humble-nav2-graceful-controller@1.1.20",
+    "license": "Apache-2.0",
+    "integrity": "missing",
+    "links": []
+  },
+  {
+    "name": "nav2_lifecycle_manager",
+    "version": "1.1.20",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/nav2_lifecycle_manager@1.1.20",
+    "license": "Apache-2.0",
+    "integrity": "verified",
+    "links": [
+      "lib/nav2_lifecycle_manager/lifecycle_manager"
+    ]
+  },
+  {
+    "name": "nav2_map_server",
+    "version": "1.1.20",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/nav2_map_server@1.1.20",
+    "license": "Apache-2.0 / BSD-3-Clause",
+    "integrity": "verified",
+    "links": [
+      "lib/nav2_map_server/costmap_filter_info_server",
+      "lib/nav2_map_server/map_saver_cli",
+      "lib/nav2_map_server/map_saver_server",
+      "lib/nav2_map_server/map_server"
+    ]
+  },
+  {
+    "name": "nav2_mppi_controller",
+    "version": "1.1.20",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/nav2_mppi_controller@1.1.20",
+    "license": "MIT",
+    "integrity": "verified",
+    "links": []
+  },
+  {
+    "name": "nav2_msgs",
+    "version": "1.1.20",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/nav2_msgs@1.1.20",
+    "license": "Apache-2.0",
+    "integrity": "verified",
+    "links": [
+      "local/lib/python3.10/dist-packages/nav2_msgs/libnav2_msgs__rosidl_generator_py.so",
+      "local/lib/python3.10/dist-packages/nav2_msgs/nav2_msgs_s__rosidl_typesupport_c.cpython-310-x86_64-linux-gnu.so",
+      "local/lib/python3.10/dist-packages/nav2_msgs/nav2_msgs_s__rosidl_typesupport_fastrtps_c.cpython-310-x86_64-linux-gnu.so",
+      "local/lib/python3.10/dist-packages/nav2_msgs/nav2_msgs_s__rosidl_typesupport_introspection_c.cpython-310-x86_64-linux-gnu.so"
+    ]
+  },
+  {
+    "name": "nav2_navfn_planner",
+    "version": "1.1.20",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/nav2_navfn_planner@1.1.20",
+    "license": "Apache-2.0 / BSD-3-Clause",
+    "integrity": "verified",
+    "links": []
+  },
+  {
+    "name": "nav2_planner",
+    "version": "1.1.20",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/nav2_planner@1.1.20",
+    "license": "Apache-2.0",
+    "integrity": "verified",
+    "links": [
+      "lib/nav2_planner/planner_server"
+    ]
+  },
+  {
+    "name": "nav2_regulated_pure_pursuit_controller",
+    "version": "1.1.20",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/nav2_regulated_pure_pursuit_controller@1.1.20",
+    "license": "Apache-2.0",
+    "integrity": "verified",
+    "links": []
+  },
+  {
+    "name": "nav2_rotation_shim_controller",
+    "version": "1.1.20",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/nav2_rotation_shim_controller@1.1.20",
+    "license": "Apache-2.0",
+    "integrity": "verified",
+    "links": []
+  },
+  {
+    "name": "nav2_route",
+    "version": "1.1.20",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/nav2_route@1.1.20",
+    "license": "Apache-2.0",
+    "integrity": "verified",
+    "links": [
+      "lib/nav2_route/performance_benchmarking",
+      "lib/nav2_route/route_server"
+    ]
+  },
+  {
+    "name": "nav2_rviz_plugins",
+    "version": "1.1.20",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/nav2_rviz_plugins@1.1.20",
+    "license": "Apache-2.0",
+    "integrity": "verified",
+    "links": []
+  },
+  {
+    "name": "nav2_simple_commander",
+    "version": "1.1.20",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/nav2_simple_commander@1.1.20",
+    "license": "Apache-2.0",
+    "integrity": "verified",
+    "links": [
+      "lib/nav2_simple_commander/demo_inspection",
+      "lib/nav2_simple_commander/demo_picking",
+      "lib/nav2_simple_commander/demo_recoveries",
+      "lib/nav2_simple_commander/demo_security",
+      "lib/nav2_simple_commander/example_assisted_teleop",
+      "lib/nav2_simple_commander/example_follow_path"
+    ]
+  },
+  {
+    "name": "nav2_smac_planner",
+    "version": "1.1.20",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/nav2_smac_planner@1.1.20",
+    "license": "Apache-2.0",
+    "integrity": "verified",
+    "links": []
+  },
+  {
+    "name": "nav2_smoother",
+    "version": "1.1.20",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/nav2_smoother@1.1.20",
+    "license": "Apache-2.0",
+    "integrity": "verified",
+    "links": [
+      "lib/nav2_smoother/smoother_server"
+    ]
+  },
+  {
+    "name": "nav2_system_tests",
+    "version": "1.1.20",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/ros-humble-nav2-system-tests@1.1.20",
+    "license": "Apache-2.0",
+    "integrity": "missing",
+    "links": []
+  },
+  {
+    "name": "nav2_theta_star_planner",
+    "version": "1.1.20",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/nav2_theta_star_planner@1.1.20",
+    "license": "Apache-2.0",
+    "integrity": "verified",
+    "links": []
+  },
+  {
+    "name": "nav2_util",
+    "version": "1.1.20",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/nav2_util@1.1.20",
+    "license": "Apache-2.0 / BSD-3-Clause",
+    "integrity": "verified",
+    "links": [
+      "lib/nav2_util/lifecycle_bringup"
+    ]
+  },
+  {
+    "name": "nav2_velocity_smoother",
+    "version": "1.1.20",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/nav2_velocity_smoother@1.1.20",
+    "license": "Apache-2.0",
+    "integrity": "verified",
+    "links": [
+      "lib/nav2_velocity_smoother/velocity_smoother"
+    ]
+  },
+  {
+    "name": "nav2_voxel_grid",
+    "version": "1.1.20",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/nav2_voxel_grid@1.1.20",
+    "license": "BSD-3-Clause",
+    "integrity": "verified",
+    "links": []
+  },
+  {
+    "name": "nav2_waypoint_follower",
+    "version": "1.1.20",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/nav2_waypoint_follower@1.1.20",
+    "license": "Apache-2.0",
+    "integrity": "verified",
+    "links": [
+      "lib/nav2_waypoint_follower/waypoint_follower"
+    ]
+  },
+  {
+    "name": "nav_2d_msgs",
+    "version": "1.1.20",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/nav_2d_msgs@1.1.20",
+    "license": "BSD-3-Clause",
+    "integrity": "verified",
+    "links": [
+      "local/lib/python3.10/dist-packages/nav_2d_msgs/libnav_2d_msgs__rosidl_generator_py.so",
+      "local/lib/python3.10/dist-packages/nav_2d_msgs/nav_2d_msgs_s__rosidl_typesupport_c.cpython-310-x86_64-linux-gnu.so",
+      "local/lib/python3.10/dist-packages/nav_2d_msgs/nav_2d_msgs_s__rosidl_typesupport_fastrtps_c.cpython-310-x86_64-linux-gnu.so",
+      "local/lib/python3.10/dist-packages/nav_2d_msgs/nav_2d_msgs_s__rosidl_typesupport_introspection_c.cpython-310-x86_64-linux-gnu.so"
+    ]
+  },
+  {
+    "name": "nav_2d_utils",
+    "version": "1.1.20",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/nav_2d_utils@1.1.20",
+    "license": "BSD-3-Clause",
+    "integrity": "verified",
+    "links": []
+  },
+  {
+    "name": "navigation2",
+    "version": "1.1.20",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/navigation2@1.1.20",
+    "license": "Apache-2.0",
+    "integrity": "missing",
+    "links": []
+  }
+]

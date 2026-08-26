@@ -2,7 +2,7 @@ import { useState } from "react";
 import { getNis } from "../api/client";
 import type { LocalizedText, NisReportItem, NisStatus } from "../api/types";
 import { useI18n } from "../i18n/I18nContext";
-import { useApi } from "../api/useApi";
+import { useWsApi } from "../api/WorkspaceContext";
 import { Drawer } from "./Drawer";
 import { Tap } from "./Tap";
 import { Num } from "./Num";
@@ -25,7 +25,7 @@ const ITEMS: StaticItem[] = [
   { n: 3, field: "CycloneDX No.", status: "ok", how: { ko: "serialNumber (urn:uuid)", en: "serialNumber (urn:uuid)" } },
   { n: 4, field: "SPDX Doc. ID", status: "na", how: { ko: "CycloneDX 채택으로 해당없음", en: "N/A, CycloneDX adopted" } },
   { n: 5, field: "SBOM ID", status: "ok", how: { ko: "기업명-생성일-일련번호 6자리", en: "org-date-serial(6) document ID" } },
-  { n: 6, field: "Product Name", status: "ok", how: { ko: "Nav2 Navigation Stack", en: "Nav2 Navigation Stack" } },
+  { n: 6, field: "Product Name", status: "ok", how: { ko: "metadata.component.name (워크스페이스 제품명)", en: "metadata.component.name" } },
   { n: 7, field: "Product Version", status: "ok", how: { ko: "ROS 2 Humble", en: "ROS 2 Humble" } },
   { n: 8, field: "Component Name", status: "ok", how: { ko: "package.xml + colcon install/", en: "package.xml + colcon install/" } },
   { n: 9, field: "Component Alias", status: "ok", how: { ko: "ros-humble-* apt 별칭", en: "ros-humble-* apt alias" } },
@@ -62,7 +62,7 @@ interface Row {
 /* 실측 리포트가 있으면 그 값으로, 없으면 설계 기준으로 행·집계를 만든다 */
 function useNisRows() {
   const { lang } = useI18n();
-  const { data } = useApi(getNis);
+  const { data } = useWsApi(getNis);
   const measured = data !== null;
 
   const rows: Row[] = measured

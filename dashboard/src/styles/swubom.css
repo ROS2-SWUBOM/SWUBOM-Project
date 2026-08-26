@@ -376,6 +376,10 @@ svg text{font-family:inherit}
 .btn.primary{background:var(--accent);color:#FFFFFF;border-color:var(--accent)}
 .btn.primary:hover{filter:brightness(1.1)}
 .btn.block{width:100%}
+a.btn{text-decoration:none}
+.rp-status{font:600 12px var(--mono);color:var(--ok);align-self:center;margin-left:8px}
+.rp-status.err{color:var(--warn)}
+.btn[disabled],.btn[aria-disabled="true"]{opacity:.45;cursor:not-allowed;pointer-events:none}
 .paper{background:var(--paper);color:var(--paper-ink);border-radius:6px;padding:26px 28px;border:2px solid var(--border-strong);font-size:12px;line-height:1.55}
 .paper-head{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #182236;padding-bottom:12px;margin-bottom:16px;gap:14px}
 .paper h3{margin:0;font-size:16px;letter-spacing:-.01em}

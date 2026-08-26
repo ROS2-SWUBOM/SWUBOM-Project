@@ -1,4 +1,4 @@
-import { useApi } from "../api/useApi";
+import { useWsApi } from "../api/WorkspaceContext";
 import { getSummary } from "../api/client";
 import { useI18n } from "../i18n/I18nContext";
 import { PageHead } from "../components/PageHead";
@@ -49,7 +49,7 @@ function ratioOf(v: string): number {
 
 export function Scts() {
   const { t, lang } = useI18n();
-  const { data, error, loading, refetch } = useApi(getSummary);
+  const { data, error, loading, refetch } = useWsApi(getSummary);
   const sctsAnim = useCountUp(data?.trust.scts ?? 0, 1100, 2);
 
   if (loading) return <PageLoading />;

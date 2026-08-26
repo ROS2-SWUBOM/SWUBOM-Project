@@ -334,11 +334,27 @@ def update_summary(
     impact: dict | None,
     scts: dict | None,
     findings: dict | None = None,
+    *,
+    path: Path | None = None,
+    template: Path | None = None,
+    history_path: Path | None = None,
+    workspace_name: str | None = None,
 ) -> list[str]:
-    """summary.json의 실측 가능 필드만 갱신. 갱신한 필드 목록을 반환."""
-    path = DATA_DIR / "summary.json"
-    summary = load_json(path, required=True)
+    """summary.json의 실측 가능 필드만 갱신. 갱신한 필드 목록을 반환.
+
+    path: 갱신·저장할 summary.json (기본 DATA_DIR/summary.json)
+    template: path 가 없을 때 복제해 시작할 원본 (워크스페이스별 export 용)
+    history_path: 스캔 이력 (기본 OUTPUT_DIR/scan_history.json)
+    """
+    path = path or DATA_DIR / "summary.json"
+    if not path.exists() and template is not None:
+        summary = load_json(template, required=True)
+    else:
+        summary = load_json(path, required=True)
     updated: list[str] = []
+    if workspace_name:
+        summary["scan"]["workspace"] = workspace_name
+        updated.append("scan.workspace")
 
     n_pkgs = stage2["package_count"]
     n_comps, eco = count_components(stage2)
@@ -423,7 +439,7 @@ def update_summary(
     # 스캔 이력 → scanId·추이·스파크라인·SCTS delta
     # (trust 갱신 뒤에 실행해야 이력·delta가 최종 실측값을 기록한다)
     prev_scts = None
-    history_path = OUTPUT_DIR / "scan_history.json"
+    history_path = history_path or OUTPUT_DIR / "scan_history.json"
     prev_history = load_json(history_path) or []
     if prev_history:
         prev_scts = prev_history[-1].get("scts")
@@ -486,10 +502,79 @@ def build_workspaces() -> list[dict]:
             "graphNodes": gs.get("node_count", 0),
             "graphEdges": gs.get("edge_count", 0),
             "reachable": pc.get("reachable_packages", 0),
+            "hasDetail": (DATA_DIR / "ws" / ws_id / "summary.json").exists(),
+            "productName": _ws_meta(ws_id).get("product_name", WS_DISPLAY.get(ws_id, ws_id)),
         })
-    # 패키지 수 내림차순 — 대표 워크스페이스(Nav2)가 위로
-    rows.sort(key=lambda r: -r["packages"])
+    # 상세 데이터 있는 것 먼저, 그 안에서 패키지 수 내림차순 — 대표 워크스페이스(Nav2)가 위로
+    rows.sort(key=lambda r: (not r["hasDetail"], -r["packages"]))
     return rows
+
+
+def _ws_meta(ws_id: str) -> dict:
+    """run_workspace_pipeline.py 가 남긴 output/<id>/workspace_meta.json."""
+    return load_json(OUTPUT_DIR / ws_id / "workspace_meta.json") or {}
+
+
+def export_workspace(ws_id: str, *, pdf: bool = False, template_summary: Path | None = None) -> bool:
+    """output/<ws_id>/ 파이프라인 산출물 → dashboard/public/data/ws/<ws_id>/ + public/reports/<ws_id>/."""
+    src = OUTPUT_DIR / ws_id
+    stage2_path = src / "stage2_metadata.enriched.json"
+    if not stage2_path.exists():
+        stage2_path = src / "stage2_metadata.json"
+    if not stage2_path.exists():
+        print(f"[ws:{ws_id}] stage2 산출물 없음 — 건너뜀 ({src})")
+        return False
+    meta = _ws_meta(ws_id)
+    name = meta.get("product_name", WS_DISPLAY.get(ws_id, ws_id))
+    data_dir = DATA_DIR / "ws" / ws_id
+    data_dir.mkdir(parents=True, exist_ok=True)
+
+    stage2 = load_json(stage2_path, required=True)
+    cve = load_json(src / "cve_findings.json")
+    impact = load_json(src / "stage5_impact.json")
+    scts = load_json(src / "scts_scores.json")
+    stage4 = load_json(src / "stage4_findings.json")
+
+    findings_data = build_findings(stage4, cve, impact)
+    (data_dir / "findings.json").write_text(json.dumps(findings_data, ensure_ascii=False, indent=2) + "\n")
+
+    licenses = collect_licenses(Path(stage2.get("workspace", "")))
+    sbom = build_sbom(stage2, cve, licenses)
+    (data_dir / "sbom.json").write_text(json.dumps(sbom, ensure_ascii=False, indent=2) + "\n")
+
+    for candidate in ("ros2_sbom.nis.cdx.json", "ros2_sbom.enriched.cdx.json", "ros2_sbom.cdx.json"):
+        if (src / candidate).exists():
+            (data_dir / "sbom.cdx.json").write_bytes((src / candidate).read_bytes())
+            break
+    if (src / "nis_compliance_report.json").exists():
+        (data_dir / "nis.json").write_bytes((src / "nis_compliance_report.json").read_bytes())
+
+    # impact.json: 아직 그래프 뷰 계약 변환기가 없으므로 루트 데모 그래프를 복제 (TODO: stage5 → 그래프 뷰 변환)
+    if not (data_dir / "impact.json").exists() and (DATA_DIR / "impact.json").exists():
+        (data_dir / "impact.json").write_bytes((DATA_DIR / "impact.json").read_bytes())
+
+    updated = update_summary(
+        stage2, impact, scts, findings=findings_data,
+        path=data_dir / "summary.json",
+        template=template_summary or DATA_DIR / "summary.json",
+        history_path=src / "scan_history.json",
+        workspace_name=name,
+    )
+    n_f = len(findings_data["cve"]) + len(findings_data["config"])
+    print(f"[ws:{ws_id}] {name}: 패키지 {len(sbom)} · 진단 {n_f} · summary {len(updated)}필드 → {data_dir.relative_to(PROJECT_ROOT)}")
+
+    if pdf:
+        import subprocess
+        pdf_dir = DATA_DIR.parent / "reports" / ws_id
+        cmd = [sys.executable, str(PROJECT_ROOT / "scripts" / "render_pdf_reports.py"),
+               "--source-dir", str(src), "--out", str(pdf_dir)]
+        r = subprocess.run(cmd, capture_output=True, text=True)
+        if r.returncode != 0:
+            print(f"[ws:{ws_id}] PDF 렌더링 실패: {r.stderr.strip()[-600:]}")
+        else:
+            (data_dir / "reports.json").write_bytes((pdf_dir / "index.json").read_bytes())
+            print(f"[ws:{ws_id}] PDF {len(load_json(pdf_dir / 'index.json')['reports'])}종 → public/reports/{ws_id}/")
+    return True
 
 
 def main() -> None:
@@ -506,7 +591,31 @@ def main() -> None:
     ap.add_argument("--scts-file", type=Path, default=None,
                     help="SCTS scores 경로 재정의 (unknown 주입 테스트는 output/final_reports_with_unknown/scts_scores.json)")
     ap.add_argument("--output-dir", type=Path, default=DATA_DIR)
+    ap.add_argument("--all-workspaces", action="store_true",
+                    help="output/<id>/workspace_meta.json 이 있는 모든 워크스페이스를 data/ws/<id>/ 로 export (+ --pdf 시 PDF)")
+    ap.add_argument("--ws", action="append", default=[], help="특정 워크스페이스 id만 export (반복 가능)")
+    ap.add_argument("--pdf", action="store_true",
+                    help="scripts/render_pdf_reports.py로 PDF 2종을 dashboard/public/reports/에 렌더링하고 data/reports.json 매니페스트 생성")
     args = ap.parse_args()
+
+    # ── 워크스페이스별 export (신규 레이아웃) ──
+    ws_ids = list(args.ws)
+    if args.all_workspaces:
+        ws_ids += sorted(p.parent.name for p in OUTPUT_DIR.glob("*/workspace_meta.json") if p.parent.name not in ws_ids)
+    if ws_ids:
+        done = [w for w in ws_ids if export_workspace(w, pdf=args.pdf)]
+        ws_rows = build_workspaces()
+        args.output_dir.mkdir(parents=True, exist_ok=True)
+        with open(args.output_dir / "workspaces.json", "w") as f:
+            json.dump(ws_rows, f, ensure_ascii=False, indent=2)
+            f.write("\n")
+        print(f"[workspaces.json] {len(ws_rows)}개 (상세 {sum(1 for r in ws_rows if r['hasDetail'])}개) — export {done}")
+        if not args.summary and not args.findings and not args.workspaces and not args.pdf:
+            print("완료 — dashboard/public/data/ws/ 갱신됨")
+            return
+        if not (OUTPUT_DIR / "stage2_metadata.enriched.json").exists():
+            print("완료 — 루트(레거시) export 는 output/stage2_metadata.enriched.json 이 없어 생략")
+            return
 
     stage2 = load_json(OUTPUT_DIR / "stage2_metadata.enriched.json", required=True)
     cve = load_json(OUTPUT_DIR / "cve_findings.json")
@@ -567,6 +676,19 @@ def main() -> None:
             json.dump(ws_rows, f, ensure_ascii=False, indent=2)
             f.write("\n")
         print(f"[workspaces.json] 일반화 실험 {len(ws_rows)}개 워크스페이스 집계")
+    if args.pdf:
+        import subprocess
+        pdf_dir = args.output_dir.parent / "reports"
+        cmd = [sys.executable, str(PROJECT_ROOT / "scripts" / "render_pdf_reports.py"), "--out", str(pdf_dir)]
+        r = subprocess.run(cmd, capture_output=True, text=True)
+        if r.returncode != 0:
+            print(f"[reports] PDF 렌더링 실패:\n{r.stderr.strip()[-800:]}")
+        else:
+            (args.output_dir / "reports.json").write_bytes((pdf_dir / "index.json").read_bytes())
+            for line in r.stdout.strip().splitlines():
+                if line.startswith("wrote") and line.endswith(")"):
+                    print("[reports]", line.split("/")[-1])
+            print("[reports.json] PDF 매니페스트 동기화")
     print("완료 — dashboard/public/data/ 갱신됨")
 
 

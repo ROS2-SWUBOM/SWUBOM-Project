@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useApi } from "../../api/useApi";
+import { useWsApi } from "../../api/WorkspaceContext";
 import { getSummary, getWorkspaces } from "../../api/client";
 import { useI18n } from "../../i18n/I18nContext";
 import { useTheme } from "../../theme/ThemeContext";
@@ -7,6 +8,7 @@ import { IconBell, IconChevronDown, IconMoon, IconSearch } from "../icons";
 import { buildTicks } from "../Ticker";
 import type { Summary, WorkspaceSummary } from "../../api/types";
 import { WorkspaceDrawer } from "../WorkspaceDrawer";
+import { useWorkspace } from "../../api/WorkspaceContext";
 
 function NotifBell({ summary }: { summary: Summary | null }) {
   const { lang } = useI18n();
@@ -53,7 +55,8 @@ interface Props {
 
 function WsSelect() {
   const { lang } = useI18n();
-  const { data } = useApi(getSummary);
+  const { data } = useWsApi(getSummary);
+  const { ws, setWs, fleet: fleetRows } = useWorkspace();
   const fleet = useApi(getWorkspaces);
   const [open, setOpen] = useState(false);
   const [sel, setSel] = useState<WorkspaceSummary | null>(null);
@@ -73,7 +76,7 @@ function WsSelect() {
     };
   }, [open]);
 
-  const current = data?.scan.workspace ?? "…";
+  const current = fleetRows.find((w) => w.id === ws)?.name ?? data?.scan.workspace ?? "…";
 
   return (
     <div className="ws-wrap" ref={wrapRef}>
@@ -89,12 +92,14 @@ function WsSelect() {
             <span>{fleet.data?.length ?? 0}</span>
           </div>
           {(fleet.data ?? []).map((w) => {
-            const active = w.name === current;
+            const active = w.id === ws;
+            const selectable = w.hasDetail !== false;
             return (
               <button
                 className={"ws-row" + (active ? " active" : "")}
                 key={w.id}
-                onClick={() => { setOpen(false); setSel(w); }}
+                title={selectable ? undefined : (lang === "ko" ? "요약만 있음 — 상세 데이터 미생성" : "Summary only — no detail export")}
+                onClick={() => { setOpen(false); if (selectable) setWs(w.id); else setSel(w); }}
               >
                 <span className="ws-dot" style={active ? undefined : { background: "var(--ink-3)", boxShadow: "none" }} />
                 <div className="ws-row-main">
@@ -106,14 +111,21 @@ function WsSelect() {
                   <span><b>{w.findings}</b>{lang === "ko" ? "진단" : "findings"}</span>
                   {w.nisScore != null && <span><b>{w.nisScore}%</b>NIS</span>}
                 </div>
-                <span className="chev" aria-hidden="true">▸</span>
+                <span
+                  className="chev ws-info"
+                  role="button"
+                  tabIndex={0}
+                  aria-label="details"
+                  onClick={(e) => { e.stopPropagation(); setOpen(false); setSel(w); }}
+                  onKeyDown={(e) => { if (e.key === "Enter") { e.stopPropagation(); setOpen(false); setSel(w); } }}
+                >ⓘ</span>
               </button>
             );
           })}
           <div className="ws-pop-foot">
             {lang === "ko"
-              ? "일반화 실험 실측 요약 · 상세 화면은 현재 스캔 워크스페이스 기준"
-              : "Measured generalization runs · detail pages reflect the current scan"}
+              ? "행을 누르면 모든 화면이 해당 워크스페이스로 전환됩니다 · ⓘ 실측 요약"
+              : "Select a row to switch every page to that workspace · ⓘ measured summary"}
           </div>
         </div>
       )}
@@ -125,7 +137,7 @@ function WsSelect() {
 export function Topbar({ onSearchOpen }: Props) {
   const { lang, setLang, t } = useI18n();
   const { toggle } = useTheme();
-  const { data } = useApi(getSummary);
+  const { data } = useWsApi(getSummary);
 
   return (
     <header className="topbar">

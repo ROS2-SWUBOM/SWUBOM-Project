@@ -1,0 +1,141 @@
+[
+  {
+    "name": "turtlebot4_base",
+    "version": "1.0.3",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/turtlebot4_base@1.0.3",
+    "license": "Apache 2.0",
+    "integrity": "missing",
+    "links": []
+  },
+  {
+    "name": "turtlebot4_bringup",
+    "version": "1.0.3",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/turtlebot4_bringup@1.0.3",
+    "license": "Apache 2.0",
+    "integrity": "verified",
+    "links": []
+  },
+  {
+    "name": "turtlebot4_description",
+    "version": "1.0.5",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/turtlebot4_description@1.0.5",
+    "license": "Apache 2.0",
+    "integrity": "verified",
+    "links": []
+  },
+  {
+    "name": "turtlebot4_desktop",
+    "version": "1.0.0",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/turtlebot4_desktop@1.0.0",
+    "license": "Apache 2.0",
+    "integrity": "missing",
+    "links": []
+  },
+  {
+    "name": "turtlebot4_diagnostics",
+    "version": "1.0.3",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/ros-humble-turtlebot4-diagnostics@1.0.3",
+    "license": "Apache 2.0",
+    "integrity": "verified",
+    "links": [
+      "lib/turtlebot4_diagnostics/diagnostics_updater"
+    ]
+  },
+  {
+    "name": "turtlebot4_ignition_bringup",
+    "version": "1.0.3",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/turtlebot4_ignition_bringup@1.0.3",
+    "license": "Apache 2.0",
+    "integrity": "verified",
+    "links": []
+  },
+  {
+    "name": "turtlebot4_ignition_gui_plugins",
+    "version": "1.0.3",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/turtlebot4_ignition_gui_plugins@1.0.3",
+    "license": "Apache 2.0",
+    "integrity": "missing",
+    "links": []
+  },
+  {
+    "name": "turtlebot4_ignition_toolbox",
+    "version": "1.0.3",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/turtlebot4_ignition_toolbox@1.0.3",
+    "license": "Apache 2.0",
+    "integrity": "missing",
+    "links": []
+  },
+  {
+    "name": "turtlebot4_msgs",
+    "version": "1.0.5",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/turtlebot4_msgs@1.0.5",
+    "license": "Apache 2.0",
+    "integrity": "verified",
+    "links": []
+  },
+  {
+    "name": "turtlebot4_navigation",
+    "version": "1.0.5",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/turtlebot4_navigation@1.0.5",
+    "license": "Apache 2.0",
+    "integrity": "verified",
+    "links": []
+  },
+  {
+    "name": "turtlebot4_node",
+    "version": "1.0.5",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/turtlebot4_node@1.0.5",
+    "license": "Apache 2.0",
+    "integrity": "missing",
+    "links": []
+  },
+  {
+    "name": "turtlebot4_robot",
+    "version": "1.0.3",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/turtlebot4_robot@1.0.3",
+    "license": "Apache 2.0",
+    "integrity": "missing",
+    "links": []
+  },
+  {
+    "name": "turtlebot4_simulator",
+    "version": "1.0.3",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/turtlebot4_simulator@1.0.3",
+    "license": "Apache 2.0",
+    "integrity": "missing",
+    "links": []
+  },
+  {
+    "name": "turtlebot4_tests",
+    "version": "1.0.3",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/ros-humble-turtlebot4-tests@1.0.3",
+    "license": "Apache 2.0",
+    "integrity": "verified",
+    "links": [
+      "lib/turtlebot4_tests/ros_tests"
+    ]
+  },
+  {
+    "name": "turtlebot4_viz",
+    "version": "1.0.0",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/turtlebot4_viz@1.0.0",
+    "license": "Apache 2.0",
+    "integrity": "verified",
+    "links": []
+  }
+]

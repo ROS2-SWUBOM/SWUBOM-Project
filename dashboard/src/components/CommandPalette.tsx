@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { getFindings, getPackages, getSummary } from "../api/client";
+import { useWorkspace } from "../api/WorkspaceContext";
 import { useI18n } from "../i18n/I18nContext";
 import { IconSearch } from "./icons";
 import type { FindingsData, SbomPackage } from "../api/types";
@@ -43,20 +44,22 @@ export function CommandPalette({ open, onClose }: Props) {
   const [q, setQ] = useState("");
   const [idx, setIdx] = useState(0);
   const [sources, setSources] = useState<Sources | null>(null);
+  const { ws, ready } = useWorkspace();
+  useEffect(() => { setSources(null); }, [ws]);
 
   useEffect(() => {
     if (!open) return;
     setQ("");
     setIdx(0);
     setTimeout(() => inputRef.current?.focus(), 0);
-    if (!sources) {
-      Promise.all([getPackages(), getFindings(), getSummary()])
+    if (!sources && ready) {
+      Promise.all([getPackages(ws), getFindings(ws), getSummary(ws)])
         .then(([pkgs, findings, summary]) =>
           setSources({ pkgs, findings, interfaces: summary.reachability.interfaces }),
         )
         .catch(() => setSources({ pkgs: [], findings: { cve: [], config: [], triage: { verifiedNotReachable: 0, reachable: 0, needsEvidence: 0 } }, interfaces: [] }));
     }
-  }, [open, sources]);
+  }, [open, sources, ws, ready]);
 
   const items = useMemo<Item[]>(() => {
     const needle = q.trim().toLowerCase();
