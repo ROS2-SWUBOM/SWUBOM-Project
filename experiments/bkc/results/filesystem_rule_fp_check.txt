@@ -1,0 +1,11 @@
+# filesystem 규칙 오탐 검증 (2026-08-20)
+# 신규 규칙: suspicious_filesystem_behavior, oversized_python_source, unparseable_python_source
+
+linorobot2: 전체 3 | 신규규칙 0
+turtlebot4: 전체 3 | 신규규칙 0
+ros2_control_demos: 전체 2 | 신규규칙 0
+smart_diffbot: 전체 1 | 신규규칙 0
+tortoisebot: 전체 2 | 신규규칙 0
+
+nav2: 40패키지 오탐 0 (run_d2_overlay 측정)
+결론: 6개 프로젝트 전체 오탐 0
