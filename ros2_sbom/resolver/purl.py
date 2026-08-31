@@ -151,7 +151,12 @@ def _package_purl_name(pkg: dict[str, Any], ecosystem: str) -> str:
     resolved = _mapping(pkg.get("resolved"))
     install_metadata = _mapping(pkg.get("install_metadata"))
 
-    for key in ("package_name", "apt_name", "name"):
+    # package_name / apt_name 은 rosdep 이 해석한 데비안 패키지명이므로 그대로 신뢰한다.
+    # 반면 name 은 ROS 패키지명(예: nav2_amcl)이며 데비안 패키지명이 아니다.
+    # name 을 여기서 반환하면 아래 ros-humble-* 정규화가 실행되지 않아
+    # pkg:deb/nav2_amcl 처럼 실재하지 않는 purl 이 생성되고, OSV 조회 키로
+    # 무효해진다(ROS 패키지 CVE 미탐의 원인). 따라서 name 은 제외한다.
+    for key in ("package_name", "apt_name"):
         value = resolved.get(key) or install_metadata.get(key)
         if value:
             return str(value)

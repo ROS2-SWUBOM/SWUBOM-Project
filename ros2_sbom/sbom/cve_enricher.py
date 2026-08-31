@@ -37,7 +37,12 @@ logger = logging.getLogger(__name__)
 _PURL_ECOSYSTEM = {
     "pypi": "PyPI",
     # 필요 시 확장: "npm": "npm", "cargo": "crates.io", "gem": "RubyGems"
-    # pkg:deb 는 OSV 의 Debian 트랙이 있으나 ROS 패키지는 커버 안 됨 → 제외
+    # pkg:deb 제외 근거 (2026-08-20 실측, OSV /v1/query):
+    #   Debian / ros-humble-nav2-amcl     → 0건
+    #   Debian / ros-humble-nav2-bringup  → 0건
+    #   PyPI   / pyyaml                   → 8건 (조회 자체는 정상 동작)
+    # 올바른 데비안 패키지명으로 질의해도 ROS 배포 패키지는 OSV Debian
+    # 트랙에 등록되어 있지 않다. 이 공백은 Stage 4 행동 기반 탐지로 보완한다.
 }
 
 
