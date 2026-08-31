@@ -22,3 +22,9 @@ data/baselines/
 # 편집 전 임시 백업
 *.bak
 *.pre_*
+
+# PiCar 연동
+*.env
+!*.env.example
+install/
+log/
