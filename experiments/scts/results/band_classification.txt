@@ -1,0 +1,21 @@
+# SCTS 밴드 분류 검증 (BKC 규칙 적용 후 재측정)
+# 경계: Safe >= 0.80, Warning >= 0.50, Danger < 0.50
+
+clean 기준선            1.000  Safe
+linorobot2           0.837  Safe
+turtlebot4           0.836  Safe
+ros2_control_demos   0.836  Safe
+smart_diffbot        0.823  Safe
+tortoisebot          0.808  Safe
+--- 간극 0.728 ~ 0.808 ---
+nav2+fixture         0.728  Warning
+nav2+BKC8            0.691  Warning
+nav2 static          0.686  Warning
+nav2 hybrid          0.602  Warning
+
+결과: 정상 워크스페이스 6종 전부 Safe, 악성 주입·제어도달 4종 전부 Warning.
+      오분류 0건.
+
+한계:
+  - tortoisebot 0.808 은 경계에 근접. 탐지 규칙 추가 시 하향 가능.
+  - Danger 경계(0.50)는 관측 범위(최저 0.602) 밖이라 미검증.

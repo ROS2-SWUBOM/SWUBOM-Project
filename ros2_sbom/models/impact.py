@@ -221,12 +221,48 @@ class ImpactFactor:
             impact_score=float(d["impact_score"]),
         )
 
+    # 패키지 경계를 넘는 의존성 전파를 나타내는 엣지 종류.
+    # 나머지 엣지(finding_affects_file, file_belongs_to_package,
+    # package_runs_node, node_publishes_topic 등)는 동일 실체의 층위
+    # 표현이므로 위험이 "멀어진" 것이 아니다.
+    DEPENDENCY_EDGE_KINDS = frozenset({
+        "package_depends_on",
+        "dependency_used_by",
+    })
+
     @staticmethod
     def distance_decay_value(distance: int, gentle: bool = False) -> float:
-        """거리 감쇠 (#10). gentle=True 면 완만한 감쇠."""
+        """[deprecated] 그래프 거리 기반 감쇠.
+
+        VDGraph 경로는 finding→file→pkg→...→node→topic 형태로 구성되어
+        최단 경로도 5~6단계가 된다. 따라서 1/d 는 모든 finding 을 일괄
+        축소하면서 거리 간 변별력은 제공하지 못한다(실측 감쇠 범위
+        0.125~0.200). hop_decay_value 를 사용한다.
+        """
         if gentle:
             return 1.0 / (1.0 + 0.5 * max(distance, 0))
         return 1.0 / max(distance, 1)
+
+    @staticmethod
+    def dependency_hops(edges) -> int:
+        """경로에서 패키지 간 의존성 전파 횟수.
+
+        depends_on 과 used_by 가 쌍으로 나타나므로 2로 나눈다.
+        같은 패키지 내부에 머무르면 0 이 되어 감쇠가 발생하지 않는다.
+        """
+        count = 0
+        for edge in edges:
+            kind = getattr(edge, "kind", None)
+            if kind is None and isinstance(edge, dict):
+                kind = edge.get("kind")
+            if kind in ImpactFactor.DEPENDENCY_EDGE_KINDS:
+                count += 1
+        return count // 2
+
+    @staticmethod
+    def hop_decay_value(hops: int) -> float:
+        """의존성 홉 기반 감쇠. 홉 0 이면 감쇠 없음(1.0)."""
+        return 1.0 / (1.0 + max(hops, 0))
 
 
 # ---------------------------------------------------------------------------

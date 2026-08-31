@@ -242,7 +242,9 @@ class VDGraph:
 
             # admissible pruning: 이 분기 최선 상한 < 현재 top-k 하한이면 버림(결과 불변)
             if len(best_scores) == top_k:
-                bound = max_weight * path_confidence * ImpactFactor.distance_decay_value(len(edges))
+                bound = max_weight * path_confidence * ImpactFactor.hop_decay_value(
+                    ImpactFactor.dependency_hops(edges)
+                )
                 if bound < best_scores[0]:
                     continue
 
@@ -277,7 +279,12 @@ class VDGraph:
         return candidates[:top_k]
 
     def path_score(self, path: ImpactPath) -> float:
-        return self.critical_weight(path.target_interface, path.interface_kind) * path.path_confidence * ImpactFactor.distance_decay_value(path.distance)
+        hops = ImpactFactor.dependency_hops(path.edges)
+        return (
+            self.critical_weight(path.target_interface, path.interface_kind)
+            * path.path_confidence
+            * ImpactFactor.hop_decay_value(hops)
+        )
 
     def critical_weight(self, interface_name: str, interface_kind: str) -> float:
         interface = self._critical_by_node.get(f"{interface_kind}:{interface_name}")

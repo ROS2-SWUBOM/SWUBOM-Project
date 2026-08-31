@@ -116,7 +116,8 @@ def _analyze_finding(
 
     best_path = paths[0]
     criticality_weight = graph.critical_weight(best_path.target_interface, best_path.interface_kind)
-    distance_decay = ImpactFactor.distance_decay_value(best_path.distance)
+    hops = ImpactFactor.dependency_hops(best_path.edges)
+    distance_decay = ImpactFactor.hop_decay_value(hops)
     path_exposure = criticality_weight * best_path.path_confidence * distance_decay
     score = round(min(1.0, severity_weight * finding_confidence * path_exposure), 6)
     factor = _factor(
@@ -126,6 +127,7 @@ def _analyze_finding(
         best_path.path_confidence,
         best_path.distance,
         score,
+        hops,
     )
     return ImpactResult(
         report_id=report_id,
@@ -175,6 +177,7 @@ def _factor(
     path_confidence: float,
     distance: int,
     impact_score: float,
+    hops: int | None = None,
 ) -> ImpactFactor:
     return ImpactFactor(
         severity_weight=severity_weight,
@@ -182,7 +185,11 @@ def _factor(
         criticality_weight=criticality_weight,
         path_confidence=path_confidence,
         distance=distance,
-        distance_decay=ImpactFactor.distance_decay_value(distance),
+        distance_decay=(
+            ImpactFactor.hop_decay_value(hops)
+            if hops is not None
+            else ImpactFactor.distance_decay_value(distance)
+        ),
         impact_score=impact_score,
     )
 

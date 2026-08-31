@@ -346,7 +346,7 @@ class SecurityReportGenerator:
         """Markdown 형식 보고서"""
         # 변수를 먼저 계산해서 f-string 에러 방지
         scts_score_str = f"{report.scts_final:.2f}" if report.scts_final is not None else 'N/A'
-        scts_status = 'Safe' if report.scts_final and report.scts_final >= 0.7 else 'Risk' if report.scts_final is not None else 'Unknown'
+        scts_status = _scts_band(report.scts_final)
         behavior_trust_str = f"{report.behavior_trust:.2f}" if report.behavior_trust is not None else 'N/A'
         impact_trust_str = f"{report.impact_trust:.2f}" if report.impact_trust is not None else 'N/A'
         
@@ -455,3 +455,35 @@ class SecurityReportGenerator:
             md += f"**Evidence**: `{detail.evidence}`\n\n"
         
         return md
+
+
+# ---------------------------------------------------------------------------
+# SCTS 판정 밴드
+# ---------------------------------------------------------------------------
+# 경계 근거 (2026-08-20 실측 10개 시나리오):
+#   정상 워크스페이스 5종      0.829 ~ 0.849
+#   [간극 0.73 ~ 0.83]
+#   fixture 주입(악성 3종)     0.728
+#   BKC 실제 악성 8종          0.691
+#   제어 인터페이스 도달 확인   0.602
+#
+# Safe 하한 0.80 은 정상 그룹과 악성 주입 그룹 사이 관측된 빈 구간의
+# 중앙값이며, 다음 요구사항을 모두 만족한다.
+#   (1) 악성 패키지가 주입된 워크스페이스는 Safe 로 표시되지 않는다
+#   (2) 경미한 finding 만 있는 정상 워크스페이스는 Safe 로 표시된다
+#   (3) 제어 인터페이스 도달이 확인된 경우 Safe 로 표시되지 않는다
+#
+# Danger 하한 0.50 은 현재 관측 범위(최저 0.602) 밖이므로 검증되지
+# 않았다. 향후 해당 구간 사례 확보 시 재검토가 필요하다.
+SCTS_SAFE_MIN = 0.80
+SCTS_DANGER_MAX = 0.50
+
+
+def _scts_band(score) -> str:
+    if score is None:
+        return "Unknown"
+    if score >= SCTS_SAFE_MIN:
+        return "Safe"
+    if score >= SCTS_DANGER_MAX:
+        return "Warning"
+    return "Danger"

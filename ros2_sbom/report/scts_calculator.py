@@ -66,15 +66,29 @@ class SCTSCalculator:
         "none": (0.0, 0.0),
     }
     
-    def __init__(self, 
+    def __init__(self,
                  behavior_weight: float = 0.4,
                  impact_weight: float = 0.6,
-                 isolation_mitigation: float = 0.5):
+                 isolation_mitigation: float = 1.0):
         """
         Args:
-            behavior_weight: Stage 4 기여도 (기본 0.4)
-            impact_weight: Stage 5 기여도 (기본 0.6)
-            isolation_mitigation: 격리 시 감점 배율 (기본 0.5, 결정 b)
+            behavior_weight: Stage 4 기여도
+            impact_weight: Stage 5 기여도
+            isolation_mitigation: 격리 시 behavior 감점 배율.
+
+        isolation_mitigation 기본값 변경 (0.5 -> 1.0)
+        ------------------------------------------------
+        격리(verified_not_reachable) 사실이 behavior_trust 감점 완화와
+        impact_trust=1.0 양쪽에 반영되어 이중 계산이 발생했다. 그 결과
+        격리된 항목이 두 차원 모두에서 우세해져 behavior/impact 가중치를
+        0:1 ~ 1:0 전 구간에서 변경해도 패키지 간 순위가 바뀌지 않았다
+        (가중치가 지표에 아무 영향을 주지 못하는 상태).
+
+        격리 여부는 impact 차원의 고유 정보이므로 behavior 차원에서는
+        반영하지 않는다. 이로써 두 차원이 독립적인 정보를 담게 되어
+        가중치가 판정에 실제로 기여한다.
+
+        기존 동작이 필요하면 isolation_mitigation=0.5 로 명시 지정한다.
         """
         assert 0 < behavior_weight + impact_weight <= 1.0
         self.behavior_weight = behavior_weight
@@ -157,7 +171,10 @@ class SCTSCalculator:
                 max_impact_score = max(max_impact_score, impact_score)
         
         if not found_reachable:
-            return 0.0
+            # impact_score 가 전부 None = 도달성 판단 불가.
+            # 0.0(최악)을 반환하면 '모름'이 '최악'으로 단정되므로
+            # Honest Fallback 원칙에 따라 None 을 반환해 partial 로 처리한다.
+            return None
         
         impact_trust = 1.0 - max_impact_score
         return impact_trust
