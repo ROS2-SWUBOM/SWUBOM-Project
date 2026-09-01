@@ -1,0 +1,19 @@
+[
+  {
+    "key": "python3-picar-telemetry",
+    "dataset": "picar",
+    "required_by": [
+      "picar_b_bridge"
+    ],
+    "rule_guess": "apt",
+    "rule_confidence": 0.6,
+    "ecosystem": "apt",
+    "normalized_name": "python3-picar-telemetry",
+    "confidence": 0.8,
+    "method": "llm",
+    "reason": "The name suggests it is an apt package for Python3, as it includes 'python3-' prefix.",
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "quantization": "4bit-nf4",
+    "raw_response": "```json\n{\n  \"ecosystem\": \"apt\",\n  \"normalized_name\": \"python3-picar-telemetry\",\n  \"confidence\": 0.8,\n  \"reason\": \"The name suggests it is an apt package for Python3, as it includes 'python3-' prefix.\"\n}\n```"
+  }
+]

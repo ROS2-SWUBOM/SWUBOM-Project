@@ -1,0 +1,14 @@
+[
+  {
+    "key": "python3-picar-telemetry",
+    "ecosystem": "apt",
+    "normalized_name": "python3-picar-telemetry",
+    "confidence": 0.6,
+    "method": "rule_low_confidence",
+    "reason": "python3- 접두사는 통상 데비안 패키지명",
+    "required_by": [
+      "picar_b_bridge"
+    ],
+    "dataset": "picar"
+  }
+]

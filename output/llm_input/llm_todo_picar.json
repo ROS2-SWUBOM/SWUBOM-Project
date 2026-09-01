@@ -1,0 +1,11 @@
+[
+  {
+    "key": "python3-picar-telemetry",
+    "dataset": "picar",
+    "required_by": [
+      "picar_b_bridge"
+    ],
+    "rule_guess": "apt",
+    "rule_confidence": 0.6
+  }
+]

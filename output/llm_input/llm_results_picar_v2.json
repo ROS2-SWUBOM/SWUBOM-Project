@@ -1,0 +1,20 @@
+[
+  {
+    "key": "python3-picar-telemetry",
+    "dataset": "picar",
+    "required_by": [
+      "picar_b_bridge"
+    ],
+    "rule_guess": "apt",
+    "rule_confidence": 0.6,
+    "ecosystem": "unknown",
+    "normalized_name": "picar-telemetry",
+    "confidence": 0.5,
+    "method": "llm",
+    "prompt_version": "v2",
+    "reason": "The rosdep key 'python3-picar-telemetry' was guessed by the package author. The stripped name 'picar-telemetry' does not exist on PyPI, in Debian, or as a ROS package. Given the context, it might be a custom or experimental package.",
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "quantization": "4bit-nf4",
+    "raw_response": "```json\n{\n  \"ecosystem\": \"unknown\",\n  \"normalized_name\": \"picar-telemetry\",\n  \"confidence\": 0.5,\n  \"reason\": \"The rosdep key 'python3-picar-telemetry' was guessed by the package author. The stripped name 'picar-telemetry' does not exist on PyPI, in Debian, or as a ROS package. Given the context, it might be a custom or experimental package.\"\n}\n```"
+  }
+]
