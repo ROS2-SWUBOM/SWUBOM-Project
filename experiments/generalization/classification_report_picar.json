@@ -17,12 +17,12 @@
       "dataset": "picar",
       "rule_ecosystem": "apt",
       "rule_confidence": 0.6,
-      "final_ecosystem": "unknown",
+      "final_ecosystem": "pip",
       "final_name": "picar-telemetry",
-      "final_confidence": 0.5,
+      "final_confidence": 0.9,
       "method": "llm",
       "prompt_version": "v2",
-      "reason": "The rosdep key 'python3-picar-telemetry' was guessed by the package author. The stripped name 'picar-telemetry' does not exist on PyPI, in Debian, or as a ROS package. Given the context, it might be a custom or experimental package."
+      "reason": "The key 'python3-picar-telemetry' follows the pattern of a Python package name prefixed with 'python3-'. The stripped name 'picar-telemetry' exists on PyPI as a distribution for the Picar robot car telemetry library. It is not a standard ROS package name (which would typically be snake_case without the 'python3-' prefix) nor a common Debian apt package name in this context. The package author likely guessed the PyPI name directly."
     }
   ]
 }
