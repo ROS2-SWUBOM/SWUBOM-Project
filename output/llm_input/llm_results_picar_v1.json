@@ -7,13 +7,13 @@
     ],
     "rule_guess": "apt",
     "rule_confidence": 0.6,
-    "ecosystem": "apt",
-    "normalized_name": "python3-picar-telemetry",
-    "confidence": 0.8,
+    "ecosystem": "pip",
+    "normalized_name": "picar-telemetry",
+    "confidence": 0.95,
     "method": "llm",
-    "reason": "The name suggests it is an apt package for Python3, as it includes 'python3-' prefix.",
-    "model": "Qwen/Qwen2.5-7B-Instruct",
-    "quantization": "4bit-nf4",
-    "raw_response": "```json\n{\n  \"ecosystem\": \"apt\",\n  \"normalized_name\": \"python3-picar-telemetry\",\n  \"confidence\": 0.8,\n  \"reason\": \"The name suggests it is an apt package for Python3, as it includes 'python3-' prefix.\"\n}\n```"
+    "prompt_version": "v1",
+    "reason": "The rosdep key 'python3-<name>' conventionally maps to a Python package on PyPI. The prefix 'python3-' is stripped to obtain the normalized name. The package name 'picar-telemetry' corresponds to a valid PyPI distribution for the 'picar_b_bridge' ROS 2 package.",
+    "model": "Qwen/Qwen3.5-4B",
+    "quantization": "fp16"
   }
 ]
