@@ -1,0 +1,28 @@
+{
+  "llm_source": "llm_results_picar_v2.json",
+  "stats": {
+    "total": 1,
+    "rule_only": 0,
+    "llm_used": 1,
+    "correct": 0,
+    "wrong": 0,
+    "no_truth": 1,
+    "rule_would_be_wrong": 0,
+    "llm_corrected": 0,
+    "accuracy": null
+  },
+  "results": [
+    {
+      "key": "python3-picar-telemetry",
+      "dataset": "picar",
+      "rule_ecosystem": "apt",
+      "rule_confidence": 0.6,
+      "final_ecosystem": "unknown",
+      "final_name": "picar-telemetry",
+      "final_confidence": 0.5,
+      "method": "llm",
+      "prompt_version": "v2",
+      "reason": "The rosdep key 'python3-picar-telemetry' was guessed by the package author. The stripped name 'picar-telemetry' does not exist on PyPI, in Debian, or as a ROS package. Given the context, it might be a custom or experimental package."
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "package": "picar_b_bridge",
+  "baseline_source": "self_baseline",
+  "baseline_trust": "medium",
+  "provenance_status": "unknown",
+  "file_count": 4,
+  "file_hashes": {
+    "lib/picar_b_bridge/bridge": "e4b8896498a68b9d6c683d3701600da18a0e6e29677be165807ef9424985d05a",
+    "share/picar_b_bridge/launch/bridge.launch.py": "da5fd483f33aa257a406c56924e6f5b67519cda3442171e42dff2d7768add0aa",
+    "lib/python3.10/site-packages/picar_b_bridge/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "lib/python3.10/site-packages/picar_b_bridge/bridge.py": "ce6efb9a40cc8169f890a924b5979196c65d1d2ccc1d88177586f77270b1dd0d"
+  }
+}

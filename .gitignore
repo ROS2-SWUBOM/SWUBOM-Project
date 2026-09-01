@@ -28,3 +28,9 @@ data/baselines/
 !*.env.example
 install/
 log/
+
+# 시연용 baseline은 재현을 위해 커밋 (feat/picar-demo-attacks)
+!data/baselines/picar_b_bridge.json
+
+# 시연용 baseline은 재현을 위해 커밋 (feat/picar-demo-attacks)
+!data/baselines/picar_b_bridge.json
