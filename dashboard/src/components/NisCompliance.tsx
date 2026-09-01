@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { getNis } from "../api/client";
 import type { LocalizedText, NisReportItem, NisStatus } from "../api/types";
 import { useI18n } from "../i18n/I18nContext";
@@ -6,6 +7,7 @@ import { useWsApi } from "../api/WorkspaceContext";
 import { Drawer } from "./Drawer";
 import { Tap } from "./Tap";
 import { Num } from "./Num";
+import { IconDownload, IconShield } from "./icons";
 
 /* 국가정보원 『SW 공급망 보안 가이드라인』(2024.05) 표 35, NIS-SBOM 기본항목 v1.0.
    백엔드 적합성 리포트(public/data/nis.json, nis_validator.py 산출)를 소비해
@@ -116,6 +118,16 @@ export function NisTile() {
           )}
         </div>
         <p className="hero-note" style={{ fontSize: 11.5, color: "var(--ink-3)" }}>{t("nisH")}</p>
+        <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap", marginTop: 4 }}>
+          {counts.miss === 0 && (
+            <span className="badge ok" title={lang === "ko" ? "국가정보원 『SW 공급망 보안 가이드라인』 표 35 기준 미충족 항목 없음" : "No missing fields against the NIS Table 35 baseline"}>
+              <IconShield size={10} />{t("nisRegBadge")}
+            </span>
+          )}
+          <Link className="btn" to="/reports" style={{ padding: "6px 12px", fontSize: 11.5 }} onClick={(e) => e.stopPropagation()}>
+            <IconDownload size={12} />{t("nisRegBtn")}
+          </Link>
+        </div>
       </Tap>
       <Drawer open={open} onClose={() => setOpen(false)} eyebrow="NIS-SBOM v1.0 · Table 35" title={t("nisT")} width={520}>
         <NisBody />

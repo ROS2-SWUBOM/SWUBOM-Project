@@ -89,12 +89,12 @@ function ReachGraph({ data, sel }: { data: ImpactData["graph"]; sel: number }) {
               )}
               <rect
                 x={x} y={y} width={w} height={h} rx={2}
-                fill={hl ? "var(--accent-wash)" : "var(--surface-2)"}
-                stroke={hl ? "var(--accent)" : n.type === "crit" ? "var(--crit)" : "var(--border-strong)"}
-                strokeWidth={hl ? 1.6 : n.type === "crit" ? 1.4 : 1}
+                fill={hl ? "var(--accent-wash)" : n.type === "crit" ? "var(--crit-wash)" : "var(--surface-2)"}
+                stroke={n.type === "crit" ? "var(--crit)" : hl ? "var(--accent)" : "var(--border-strong)"}
+                strokeWidth={n.type === "crit" ? (hl ? 2.4 : 2) : hl ? 1.6 : 1}
               />
               <rect x={x + 10} y={n.y - 4} width={8} height={8} fill={TCOL[n.type]} />
-              <text x={x + 25} y={n.y + 4} textAnchor="start">{n.label}</text>
+              <text x={x + 25} y={n.y + 4} textAnchor="start" style={n.type === "crit" ? { fontWeight: 800, fill: "var(--crit)" } : undefined}>{n.label}</text>
               {n.sub && (
                 <text x={n.x} y={y + h + 14} textAnchor="middle" fill="var(--ink-3)" style={{ fontSize: 10.5 }}>
                   {n.sub}

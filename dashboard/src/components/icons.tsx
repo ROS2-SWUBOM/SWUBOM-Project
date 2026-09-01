@@ -122,6 +122,22 @@ export const IconDownload = ({ size = 14 }: IconProps) => (
   </svg>
 );
 
+export const IconList = ({ size = 17 }: IconProps) => (
+  <svg {...base(size)} strokeWidth={2}>
+    <circle cx="4.5" cy="6" r="1" fill="currentColor" stroke="none" />
+    <circle cx="4.5" cy="12" r="1" fill="currentColor" stroke="none" />
+    <circle cx="4.5" cy="18" r="1" fill="currentColor" stroke="none" />
+    <path d="M9 6h11M9 12h11M9 18h11" />
+  </svg>
+);
+
+export const IconShield = ({ size = 14 }: IconProps) => (
+  <svg {...base(size)} strokeWidth={2}>
+    <path d="M12 3l7 3v6c0 4.6-3 8.4-7 9-4-.6-7-4.4-7-9V6l7-3z" />
+    <path d="M9 12l2 2 4-4" />
+  </svg>
+);
+
 export const IconRobot = ({ size = 20 }: IconProps) => (
   <svg {...base(size)} strokeWidth={1.7}>
     <rect x="5" y="8.5" width="14" height="10" rx="3" />

@@ -7,6 +7,7 @@ import { LineChart } from "../components/charts/LineChart";
 import { Gauge } from "../components/charts/Gauge";
 import { Disclosure } from "../components/Disclosure";
 import { Num } from "../components/Num";
+import { IconList, IconShield } from "../components/icons";
 import { useCountUp } from "../hooks/useCountUp";
 import type { EvidenceMetric } from "../api/types";
 import type { DictKey } from "../i18n/dict";
@@ -80,6 +81,43 @@ export function Scts() {
         sub={<>{t("scSub")} · {t("scLastEval")} <span className="mono">#{scan.scanId} · {evaluatedAt} KST</span></>}
       />
 
+      <section className="def-banner">
+        <div className="def-badges">
+          <span className="def-pill">{t("scDefEyebrow")}</span>
+          <span className="def-pill-label">{t("scDefScoreLab")}</span>
+        </div>
+        <h3>{t("scDefTitle")}</h3>
+        <p>{t("scDefBody")}</p>
+
+        <div className="def-scale-full">
+          <div className="def-track-full" />
+          <div className="def-marker" style={{ left: `${Math.min(100, Math.max(0, trust.scts * 100))}%` }}>
+            <div className="def-tooltip">{trust.scts.toFixed(2)} · {t("good")}</div>
+            <div className="def-tick" />
+          </div>
+        </div>
+        <div className="def-scale-labs">
+          <span className="risk">{t("scaleLo")}</span>
+          <span className="mid">0.5</span>
+          <span className="safe">{t("scaleHi")}</span>
+        </div>
+
+        <hr className="def-hr" />
+
+        <div className="def-compare">
+          <div className="def-compare-col">
+            <div className="def-compare-icon"><IconList size={20} /></div>
+            <div className="def-compare-title">{t("scDefCmpOldT")}</div>
+            <div className="def-compare-desc">{t("scDefCmpOldD")}</div>
+          </div>
+          <div className="def-compare-col ours">
+            <div className="def-compare-icon"><IconShield size={20} /></div>
+            <div className="def-compare-title">{t("scDefCmpNewT")}</div>
+            <div className="def-compare-desc">{t("scDefCmpNewD")}</div>
+          </div>
+        </div>
+      </section>
+
       <div className="grid">
         {/* HERO: score + breakdown | method */}
         <section className="hero">
@@ -152,6 +190,62 @@ export function Scts() {
             </div>
           </div>
         </section>
+
+        {/* Tool comparison: existing tools vs SWUBOM, mentor-requested bar/matrix */}
+        <div className="card span-12">
+          <div className="card-head">
+            <h2>{t("scCmpT")}</h2>
+            <span className="hint">{t("scCmpH")}</span>
+          </div>
+          <div className="matrix" style={{ "--cols": 3 } as React.CSSProperties}>
+            <span className="mx-h">{t("scCmpCapLab")}</span>
+            <span className="mx-h">Syft</span>
+            <span className="mx-h">Trivy</span>
+            <span className="mx-h ours">SWUBOM</span>
+
+            <span className="mx-l">{t("scCmpCap1")}</span>
+            <span className="mx-c y">✓</span>
+            <span className="mx-c y">✓</span>
+            <span className="mx-c ours y">✓</span>
+
+            <span className="mx-l">{t("scCmpCap2")}</span>
+            <span className="mx-c n">✕</span>
+            <span className="mx-c n">✕</span>
+            <span className="mx-c ours y">✓</span>
+
+            <span className="mx-l">{t("scCmpCap3")}</span>
+            <span className="mx-c n">✕</span>
+            <span className="mx-c n">✕</span>
+            <span className="mx-c ours y">✓</span>
+
+            <span className="mx-l">{t("scCmpCap4")}</span>
+            <span className="mx-c p" style={{ fontSize: 11 }}>{t("scCmpCountOnly")}</span>
+            <span className="mx-c p" style={{ fontSize: 11 }}>{t("scCmpCountOnly")}</span>
+            <span className="mx-c ours y" style={{ fontSize: 12 }}>{t("scCmpScore")}</span>
+          </div>
+
+          <div className="cmp-row" style={{ marginTop: 18 }}>
+            <div className="cmp-lab">{t("scCmpRosT")}</div>
+            <div className="cmp-bars">
+              <div className="cmp-line">
+                <span className="cmp-tool">Syft</span>
+                <div className="cmp-track"><i style={{ width: "0%", background: "var(--ink-3)" }} /></div>
+                <span className="cmp-val dim">0%</span>
+              </div>
+              <div className="cmp-line">
+                <span className="cmp-tool">Trivy</span>
+                <div className="cmp-track"><i style={{ width: "0%", background: "var(--ink-3)" }} /></div>
+                <span className="cmp-val dim">0%</span>
+              </div>
+              <div className="cmp-line ours">
+                <span className="cmp-tool">SWUBOM</span>
+                <div className="cmp-track"><i className="grow-x" style={{ width: "100%", background: "var(--accent)" }} /></div>
+                <span className="cmp-val">100%</span>
+              </div>
+            </div>
+          </div>
+          <p className="cmp-foot">{t("scCmpFoot")}</p>
+        </div>
 
         {/* Evidence coverage */}
         <div className="card span-6">

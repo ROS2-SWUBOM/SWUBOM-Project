@@ -110,7 +110,8 @@ export function Sbom() {
         sub={
           <>
             {pkgs.length}{lang === "ko" ? "" : " "}{t("sbSub")}{" "}
-            <span className="mono">package.xml + rosdep + colcon install/</span>
+            <span className="mono">package.xml + rosdep + colcon install/</span>{" "}
+            <span className="badge ok plain" style={{ cursor: "help" }} title={t("sbAnalyzedTip")}>{t("sbAnalyzedBadge")}</span>
           </>
         }
         actions={

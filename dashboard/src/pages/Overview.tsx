@@ -114,6 +114,26 @@ export function Overview() {
         }
       />
 
+      {reachability.reachable > 0 ? (
+        <div className="ov-concl">
+          <span className="lab">{t("ovConclLab")}</span>
+          <span>
+            {lang === "ko"
+              ? <>진단 <b>{kpi.openFindings}</b>건 중 <b>{reachability.reachable}</b>{t("ovConclRisk")} · {reachability.interfaces[0]} 등 핵심 제어까지 검증된 경로가 있어 우선 조치가 필요합니다.</>
+              : <><b>{reachability.reachable}</b> of <b>{kpi.openFindings}</b> open findings {t("ovConclRisk")}. A verified path reaches {reachability.interfaces[0]} and others. Prioritize these first.</>}
+          </span>
+        </div>
+      ) : (
+        <div className="ov-concl safe">
+          <span className="lab">{t("ovConclLab")}</span>
+          <span>
+            {lang === "ko"
+              ? <>핵심 제어 인터페이스 <b>{reachability.interfaces.length}</b>개 중 실제 도달 가능한 위협 <b>0</b>건 · 격리 검증 <b>{reachability.verifiedNotReachable}</b>{t("ovConclSafe")}.</>
+              : <>Of <b>{reachability.interfaces.length}</b> critical control interfaces, <b>0</b> have a reachable threat. <b>{reachability.verifiedNotReachable}</b> {t("ovConclSafe")}.</>}
+          </span>
+        </div>
+      )}
+
       <div className="grid">
         {/* HERO — action required + SCTS */}
         <section className="hero">
