@@ -51,7 +51,6 @@ def main() -> int:
     ap.add_argument("--output-dir", default=None, help="기본 output/<ws_id>")
     ap.add_argument("--build", action="store_true", help="colcon build 를 먼저 수행 (실패 패키지는 건너뜀)")
     ap.add_argument("--write-baseline", action="store_true", help="Stage 1 을 2-pass 로: baseline 기록 후 다시 수집해 무결성 matched 판정 활성화")
-    ap.add_argument("--no-llm", action="store_true", default=True)
     ap.add_argument("--continue-on-error", action="store_true", help="단계 실패 시에도 다음 단계 시도")
     args = ap.parse_args()
 
@@ -89,12 +88,12 @@ def main() -> int:
         step("Stage 1 baseline 기록", cmd + ["--write-baseline"], env=env)
     step("Stage 1 수집", cmd, env=env)
 
-    # Stage 2 — 분류
+    # run_stage1.py가 Stage 1과 Stage 2 메타데이터를 함께 생성한다.
+    # 별도 run_stage2.py는 존재하지 않으므로 이 산출물을 다음 단계의 입력으로 사용한다.
     s1, s2 = out / "stage1_metadata.json", out / "stage2_metadata.json"
-    cmd = [PY, ROOT / "scripts/run_stage2.py", "--input", s1, "--output", s2]
-    if args.no_llm:
-        cmd.append("--no-llm")
-    step("Stage 2 분류", cmd, env=env)
+    if not s2.exists():
+        print(f"[중단] Stage 1이 Stage 2 산출물을 만들지 않았습니다: {s2}")
+        return 2
 
     # Stage 2.5 — 정적 인터페이스 추출 (stage2.enriched + 그래프)
     s2e, graph = out / "stage2_metadata.enriched.json", out / "static_interface_graph.json"
@@ -104,8 +103,7 @@ def main() -> int:
 
     # Stage 3 — SBOM + CVE + NIS
     cdx = out / "ros2_sbom.nis.cdx.json"
-    step("Stage 3 SBOM·NIS", [PY, ROOT / "scripts/run_stage3.py", "--input", stage2_for_sbom, "--output", cdx,
-                              "--product-name", product, "--product-version", args.product_version], env=env)
+    step("Stage 3 SBOM·NIS", [PY, ROOT / "scripts/run_stage3.py", "--input", stage2_for_sbom, "--output", cdx], env=env)
     if cdx.exists():
         shutil.copyfile(cdx, out / "ros2_sbom.enriched.cdx.json")   # export_workspace_summary 호환
 
