@@ -32,10 +32,15 @@ FINDING_IDS = Literal[
     "modified_known_package",
     "suspicious_launch_behavior",
     "suspicious_network_behavior",
+    "suspicious_subprocess_behavior",
+    "suspicious_obfuscation_behavior",
+    "suspicious_filesystem_behavior",
     "unexpected_native_extension",
     "plugin_library_mismatch",
     "runtime_surface_changed",
     "executable_surface_changed",
+    "oversized_python_source",
+    "unparseable_python_source",
 ]
 
 

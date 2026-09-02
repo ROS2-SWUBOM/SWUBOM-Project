@@ -145,6 +145,17 @@ class ContextRuleEngine:
                 "popen",
                 "shell",
             ),
+            "filesystem": (
+                "filesystem",
+                "os.chmod",
+                "os.chown",
+                "os.rename",
+                "os.remove",
+                "os.symlink",
+                "shutil.",
+                "write_text",
+                "write_bytes",
+            ),
             "obfuscation": (
                 "base64",
                 "eval(",

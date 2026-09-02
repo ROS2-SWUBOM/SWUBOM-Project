@@ -46,6 +46,17 @@ DANGEROUS_CALLS: dict[str, str] = {
     "os.execve": "subprocess",
     "os.spawnl": "subprocess",
     "pty.spawn": "subprocess",
+    # filesystem — 지속성 확보(persistence) 및 권한 조작 패턴
+    "os.chmod": "filesystem",
+    "os.chown": "filesystem",
+    "os.rename": "filesystem",
+    "os.remove": "filesystem",
+    "os.symlink": "filesystem",
+    "shutil.copy": "filesystem",
+    "shutil.copyfile": "filesystem",
+    "shutil.move": "filesystem",
+    "pathlib.Path.write_text": "filesystem",
+    "pathlib.Path.write_bytes": "filesystem",
 }
 
 # 모듈 접두사로 category 를 추정 (부분 매칭 폴백)
@@ -75,6 +86,13 @@ DECODE_FUNCS = {
     "zlib.decompress",
 }
 EXEC_FUNCS = {"exec", "eval", "compile"}
+
+# subprocess 계열 호출의 문자열 인자에서 탐지할 네트워크 도구.
+# os.system("curl http://...") 처럼 호출명만으로는 드러나지 않는 경로를 잡는다.
+NETWORK_CMD_MARKERS = (
+    "curl", "wget", "nc ", "netcat", "ssh ", "scp ",
+    "ftp ", "telnet", "http://", "https://",
+)
 
 MAX_EVIDENCE_PER_FILE = 25
 MAX_FILE_BYTES = 2_000_000
@@ -187,12 +205,43 @@ class _CallAnalyzer(ast.NodeVisitor):
                     node,
                 )
 
+            # 1-b) subprocess 인자 문자열에 네트워크 도구가 있으면 추가 증거
+            if category == "subprocess":
+                self._check_command_args(node, full)
+
             # 2) decode → exec 데이터 흐름
             if full in EXEC_FUNCS or full.split(".")[-1] in EXEC_FUNCS:
                 self._check_decode_exec(node, full)
 
             # 3) decode 결과를 변수에 담는 경우는 Assign 에서 추적됨
         self.generic_visit(node)
+
+    def _check_command_args(self, node: ast.Call, full: str) -> None:
+        """subprocess 호출의 문자열 인자에서 네트워크 도구 사용을 탐지."""
+        parts: list[str] = []
+        for arg in node.args:
+            if isinstance(arg, ast.Constant) and isinstance(arg.value, str):
+                parts.append(arg.value)
+            elif isinstance(arg, (ast.List, ast.Tuple)):
+                for elt in arg.elts:
+                    if isinstance(elt, ast.Constant) and isinstance(elt.value, str):
+                        parts.append(elt.value)
+            elif isinstance(arg, ast.JoinedStr):  # f-string
+                for v in arg.values:
+                    if isinstance(v, ast.Constant) and isinstance(v.value, str):
+                        parts.append(v.value)
+        if not parts:
+            return
+        blob = " ".join(parts).lower()
+        for marker in NETWORK_CMD_MARKERS:
+            if marker in blob:
+                self._add(
+                    "keyword_match",
+                    f"category=network call={full} cmd_marker={marker.strip()}",
+                    0.75,
+                    node,
+                )
+                return
 
     def _is_decode_call(self, node: ast.AST) -> bool:
         if not isinstance(node, ast.Call):
@@ -255,7 +304,17 @@ def scan_python_files_ast(pkg: dict[str, Any], resolve_path) -> list[EvidenceIte
         if path is None or not path.exists() or path.suffix == ".so":
             continue
         try:
-            if path.stat().st_size > MAX_FILE_BYTES:
+            size = path.stat().st_size
+            if size > MAX_FILE_BYTES:
+                evidence.append(EvidenceItem(
+                    kind="oversized_source",
+                    source=f"{filepath}:1",
+                    detail=(
+                        f"python source exceeds scan limit "
+                        f"({size} bytes > {MAX_FILE_BYTES})"
+                    ),
+                    confidence=0.6,
+                ))
                 continue
             text = path.read_text(encoding="utf-8", errors="replace")
         except OSError:

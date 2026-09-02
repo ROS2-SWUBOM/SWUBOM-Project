@@ -1,0 +1,281 @@
+{
+  "generated_at": "2026-08-18T09:35:17.581594+00:00",
+  "total_findings": 12,
+  "findings": [
+    {
+      "report_id": "nav2_core:unverified_known_package",
+      "finding_id": "unverified_known_package",
+      "package_name": "nav2_core",
+      "severity": "medium",
+      "confidence": 0.75,
+      "evidence": [
+        {
+          "kind": "hash_mismatch",
+          "source": "security_status.integrity_status",
+          "detail": "No hash baseline exists for known package 'nav2_core'",
+          "confidence": 0.75
+        }
+      ],
+      "description": "Package 'nav2_core' is a known package (ecosystem: ros) but has no integrity baseline recorded. Cannot verify file integrity.",
+      "affected_files": []
+    },
+    {
+      "report_id": "nav2_dwb_controller:unverified_known_package",
+      "finding_id": "unverified_known_package",
+      "package_name": "nav2_dwb_controller",
+      "severity": "medium",
+      "confidence": 0.75,
+      "evidence": [
+        {
+          "kind": "hash_mismatch",
+          "source": "security_status.integrity_status",
+          "detail": "No hash baseline exists for known package 'nav2_dwb_controller'",
+          "confidence": 0.75
+        }
+      ],
+      "description": "Package 'nav2_dwb_controller' is a known package (ecosystem: ros) but has no integrity baseline recorded. Cannot verify file integrity.",
+      "affected_files": []
+    },
+    {
+      "report_id": "navigation2:unverified_known_package",
+      "finding_id": "unverified_known_package",
+      "package_name": "navigation2",
+      "severity": "medium",
+      "confidence": 0.75,
+      "evidence": [
+        {
+          "kind": "hash_mismatch",
+          "source": "security_status.integrity_status",
+          "detail": "No hash baseline exists for known package 'navigation2'",
+          "confidence": 0.75
+        }
+      ],
+      "description": "Package 'navigation2' is a known package (ecosystem: ros) but has no integrity baseline recorded. Cannot verify file integrity.",
+      "affected_files": []
+    },
+    {
+      "report_id": "bkc_djanga:suspicious_network_behavior@776a86",
+      "finding_id": "suspicious_network_behavior",
+      "package_name": "bkc_djanga",
+      "severity": "medium",
+      "confidence": 0.75,
+      "evidence": [
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/samples/djanga-0.1/setup.py:25",
+          "detail": "category=network call=http.client.client.HTTPConnection",
+          "confidence": 0.8
+        }
+      ],
+      "description": "Network-related API usage was detected multiple times.",
+      "affected_files": [
+        "/home/swubom/bkc_work/samples/djanga-0.1/setup.py"
+      ],
+      "fp_controls": [
+        "allowlist_checked:allowed_network_packages",
+        "no_allowlist_match"
+      ]
+    },
+    {
+      "report_id": "bkc_aiohttp_proxies:oversized_python_source@6f2208",
+      "finding_id": "oversized_python_source",
+      "package_name": "bkc_aiohttp_proxies",
+      "severity": "medium",
+      "confidence": 0.6,
+      "evidence": [
+        {
+          "kind": "oversized_source",
+          "source": "/home/swubom/bkc_work/samples/aiohttp_proxies-0.8.36/setup.py:1",
+          "detail": "python source exceeds scan limit (2573359 bytes > 2000000)",
+          "confidence": 0.6
+        }
+      ],
+      "description": "Python source is abnormally large (possible embedded payload).",
+      "affected_files": [
+        "/home/swubom/bkc_work/samples/aiohttp_proxies-0.8.36/setup.py"
+      ],
+      "fp_controls": [
+        "no_allowlist_match"
+      ]
+    },
+    {
+      "report_id": "bkc_colorslib:suspicious_subprocess_behavior@13c7e6",
+      "finding_id": "suspicious_subprocess_behavior",
+      "package_name": "bkc_colorslib",
+      "severity": "medium",
+      "confidence": 0.75,
+      "evidence": [
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/samples/colorslib-4.6.11/setup.py:8",
+          "detail": "category=subprocess call=os.system",
+          "confidence": 0.8
+        },
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/samples/colorslib-4.6.11/setup.py:11",
+          "detail": "category=subprocess call=subprocess.run",
+          "confidence": 0.8
+        }
+      ],
+      "description": "Subprocess or shell execution behavior was detected.",
+      "affected_files": [
+        "/home/swubom/bkc_work/samples/colorslib-4.6.11/setup.py"
+      ],
+      "fp_controls": [
+        "allowlist_checked:allowed_subprocess_packages",
+        "no_allowlist_match"
+      ]
+    },
+    {
+      "report_id": "bkc_importantpackage:suspicious_subprocess_behavior@e4fd62",
+      "finding_id": "suspicious_subprocess_behavior",
+      "package_name": "bkc_importantpackage",
+      "severity": "medium",
+      "confidence": 0.75,
+      "evidence": [
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/samples/importantpackage-0.1.22/src/importantpackage/__init__.py:5",
+          "detail": "category=subprocess call=os.system",
+          "confidence": 0.8
+        }
+      ],
+      "description": "Subprocess or shell execution behavior was detected.",
+      "affected_files": [
+        "/home/swubom/bkc_work/samples/importantpackage-0.1.22/src/importantpackage/__init__.py"
+      ],
+      "fp_controls": [
+        "allowlist_checked:allowed_subprocess_packages",
+        "no_allowlist_match"
+      ]
+    },
+    {
+      "report_id": "bkc_fakessh:suspicious_network_behavior@6744aa",
+      "finding_id": "suspicious_network_behavior",
+      "package_name": "bkc_fakessh",
+      "severity": "medium",
+      "confidence": 0.75,
+      "evidence": [
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/samples/fakessh-0.7.5/fakessh/__init__.py:8",
+          "detail": "category=network call=paramiko.RSAKey.generate",
+          "confidence": 0.8
+        },
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/samples/fakessh-0.7.5/fakessh/__init__.py:41",
+          "detail": "category=network call=paramiko.Transport",
+          "confidence": 0.8
+        },
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/samples/fakessh-0.7.5/fakessh/__init__.py:101",
+          "detail": "category=network call=socket.socket",
+          "confidence": 0.8
+        }
+      ],
+      "description": "Network-related API usage was detected multiple times.",
+      "affected_files": [
+        "/home/swubom/bkc_work/samples/fakessh-0.7.5/fakessh/__init__.py"
+      ],
+      "fp_controls": [
+        "allowlist_checked:allowed_network_packages",
+        "no_allowlist_match"
+      ]
+    },
+    {
+      "report_id": "bkc_fakessh:suspicious_subprocess_behavior@d407f0",
+      "finding_id": "suspicious_subprocess_behavior",
+      "package_name": "bkc_fakessh",
+      "severity": "medium",
+      "confidence": 0.75,
+      "evidence": [
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/samples/fakessh-0.7.5/setup.py:8",
+          "detail": "category=subprocess call=os.system",
+          "confidence": 0.8
+        }
+      ],
+      "description": "Subprocess or shell execution behavior was detected.",
+      "affected_files": [
+        "/home/swubom/bkc_work/samples/fakessh-0.7.5/setup.py"
+      ],
+      "fp_controls": [
+        "allowlist_checked:allowed_subprocess_packages",
+        "no_allowlist_match"
+      ]
+    },
+    {
+      "report_id": "bkc_bs4tools:suspicious_subprocess_behavior@832bc0",
+      "finding_id": "suspicious_subprocess_behavior",
+      "package_name": "bkc_bs4tools",
+      "severity": "medium",
+      "confidence": 0.8,
+      "evidence": [
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/samples/bs4tools-0.0.1/bs4tools/bs4tools.py:12",
+          "detail": "category=subprocess call=subprocess.Popen",
+          "confidence": 0.9
+        }
+      ],
+      "description": "Subprocess or shell execution behavior was detected.",
+      "affected_files": [
+        "/home/swubom/bkc_work/samples/bs4tools-0.0.1/bs4tools/bs4tools.py"
+      ],
+      "fp_controls": [
+        "allowlist_checked:allowed_subprocess_packages",
+        "no_allowlist_match"
+      ]
+    },
+    {
+      "report_id": "bkc_aiotoolbox:suspicious_network_behavior@20daf7",
+      "finding_id": "suspicious_network_behavior",
+      "package_name": "bkc_aiotoolbox",
+      "severity": "medium",
+      "confidence": 0.75,
+      "evidence": [
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/samples/aiotoolbox-1.5.2/setup.py:60",
+          "detail": "category=network call=requests.get",
+          "confidence": 0.8
+        }
+      ],
+      "description": "Network-related API usage was detected multiple times.",
+      "affected_files": [
+        "/home/swubom/bkc_work/samples/aiotoolbox-1.5.2/setup.py"
+      ],
+      "fp_controls": [
+        "allowlist_checked:allowed_network_packages",
+        "no_allowlist_match"
+      ]
+    },
+    {
+      "report_id": "bkc_aiotoolbox:suspicious_subprocess_behavior@20daf7",
+      "finding_id": "suspicious_subprocess_behavior",
+      "package_name": "bkc_aiotoolbox",
+      "severity": "medium",
+      "confidence": 0.75,
+      "evidence": [
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/samples/aiotoolbox-1.5.2/setup.py:74",
+          "detail": "category=subprocess call=os.system",
+          "confidence": 0.8
+        }
+      ],
+      "description": "Subprocess or shell execution behavior was detected.",
+      "affected_files": [
+        "/home/swubom/bkc_work/samples/aiotoolbox-1.5.2/setup.py"
+      ],
+      "fp_controls": [
+        "allowlist_checked:allowed_subprocess_packages",
+        "no_allowlist_match"
+      ]
+    }
+  ]
+}
