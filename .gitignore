@@ -1,36 +1,31 @@
-.venv/
-output/
-__pycache__/
-*.pyc
-.ruff_cache/
-.pytest_cache/
-data/rosdep_cache/
-data/base.yaml
-data/python.yaml
-data/rosdep_manifest.json
-*.json.bak
-build.log
-syft_result.json
-trivy_result.json
-
-sbomqs
-sbomqs_*.tar.gz
-output/_audit/
-output/_cache/
-data/baselines/
 
 # 편집 전 임시 백업
 *.bak
-*.pre_*
-
-# PiCar 연동
+# 시연용 baseline은 재현을 위해 커밋 (feat/picar-demo-attacks)
+build.log
+data/baselines/
+!data/baselines/picar_b_bridge.json
+data/base.yaml
+data/python.yaml
+data/rosdep_cache/
+data/rosdep_manifest.json
 *.env
 !*.env.example
 install/
+*.json.bak
+keys/*.key
 log/
-
-# 시연용 baseline은 재현을 위해 커밋 (feat/picar-demo-attacks)
-!data/baselines/picar_b_bridge.json
-
-# 시연용 baseline은 재현을 위해 커밋 (feat/picar-demo-attacks)
-!data/baselines/picar_b_bridge.json
+output/
+output/_audit/
+output/_cache/
+# PiCar 연동
+*.pre_*
+*.pyc
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+sbomqs
+sbomqs_*.tar.gz
+syft_result.json
+trivy_result.json
+.venv/
