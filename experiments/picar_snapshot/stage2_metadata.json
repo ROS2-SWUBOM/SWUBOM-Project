@@ -1,0 +1,181 @@
+{
+  "workspace": "/home/swubom/picar_ros2_ws/src",
+  "install_dir": "/home/swubom/picar_ros2_ws/install",
+  "package_count": 1,
+  "packages": [
+    {
+      "name": "picar_b_bridge",
+      "version": "0.1.0",
+      "ecosystem": "ros",
+      "depends": {
+        "buildtool": [],
+        "build": [],
+        "exec": [
+          {
+            "name": "rclpy"
+          },
+          {
+            "name": "geometry_msgs"
+          },
+          {
+            "name": "std_msgs"
+          }
+        ],
+        "test": []
+      },
+      "rosdep": [
+        "rclpy",
+        "geometry_msgs",
+        "std_msgs"
+      ],
+      "resolved": {
+        "rclpy": {
+          "apt": [
+            "ros-humble-rclpy"
+          ],
+          "pip": [],
+          "ros": [
+            "rclpy"
+          ],
+          "unknown": [],
+          "resolved_packages": [
+            {
+              "name": "ros-humble-rclpy",
+              "ecosystem": "apt",
+              "purl": "pkg:deb/ros-humble-rclpy"
+            },
+            {
+              "name": "rclpy",
+              "ecosystem": "ros",
+              "purl": "pkg:deb/rclpy"
+            }
+          ]
+        },
+        "geometry_msgs": {
+          "apt": [
+            "ros-humble-geometry-msgs"
+          ],
+          "pip": [],
+          "ros": [
+            "geometry_msgs"
+          ],
+          "unknown": [],
+          "resolved_packages": [
+            {
+              "name": "ros-humble-geometry-msgs",
+              "ecosystem": "apt",
+              "purl": "pkg:deb/ros-humble-geometry-msgs"
+            },
+            {
+              "name": "geometry_msgs",
+              "ecosystem": "ros",
+              "purl": "pkg:deb/geometry_msgs"
+            }
+          ]
+        },
+        "std_msgs": {
+          "apt": [
+            "ros-humble-std-msgs"
+          ],
+          "pip": [],
+          "ros": [
+            "std_msgs"
+          ],
+          "unknown": [],
+          "resolved_packages": [
+            {
+              "name": "ros-humble-std-msgs",
+              "ecosystem": "apt",
+              "purl": "pkg:deb/ros-humble-std-msgs"
+            },
+            {
+              "name": "std_msgs",
+              "ecosystem": "ros",
+              "purl": "pkg:deb/std_msgs"
+            }
+          ]
+        },
+        "name": "ros-humble-picar-b-bridge",
+        "version": "0.1.0",
+        "ecosystem": "ros",
+        "purl": "pkg:deb/ros-humble-picar-b-bridge@0.1.0"
+      },
+      "installed": true,
+      "install_metadata": {
+        "name": "picar_b_bridge",
+        "version": "0.1.0",
+        "install_path": "/home/swubom/picar_ros2_ws/install/picar_b_bridge",
+        "executables": [
+          "bridge"
+        ],
+        "libraries": [],
+        "run_depends": [],
+        "has_plugins": false,
+        "has_msg_defs": false,
+        "discovery_method": "package_xml"
+      },
+      "purl": "pkg:deb/ros-humble-picar-b-bridge@0.1.0",
+      "runtime_surface": {
+        "executables": [
+          "lib/picar_b_bridge/bridge"
+        ],
+        "libraries": [],
+        "launch_files": [
+          "share/picar_b_bridge/launch/bridge.launch.py"
+        ],
+        "plugin_xml_files": [],
+        "plugin_libraries": [],
+        "python_files": [
+          "lib/python3.10/site-packages/picar_b_bridge/__init__.py",
+          "lib/python3.10/site-packages/picar_b_bridge/bridge.py"
+        ],
+        "message_interfaces": [],
+        "baseline_diff": null,
+        "provenance_hint": null
+      },
+      "file_hashes": [
+        {
+          "path": "lib/picar_b_bridge/bridge",
+          "hash": "e4b8896498a68b9d6c683d3701600da18a0e6e29677be165807ef9424985d05a",
+          "file_type": "executable",
+          "baseline_sha256": "e4b8896498a68b9d6c683d3701600da18a0e6e29677be165807ef9424985d05a",
+          "baseline_source": "self_baseline",
+          "integrity_status": "matched"
+        },
+        {
+          "path": "share/picar_b_bridge/launch/bridge.launch.py",
+          "hash": "da5fd483f33aa257a406c56924e6f5b67519cda3442171e42dff2d7768add0aa",
+          "file_type": "launch",
+          "baseline_sha256": "da5fd483f33aa257a406c56924e6f5b67519cda3442171e42dff2d7768add0aa",
+          "baseline_source": "self_baseline",
+          "integrity_status": "matched"
+        },
+        {
+          "path": "lib/python3.10/site-packages/picar_b_bridge/__init__.py",
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "file_type": "python",
+          "baseline_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "baseline_source": "self_baseline",
+          "integrity_status": "matched"
+        },
+        {
+          "path": "lib/python3.10/site-packages/picar_b_bridge/bridge.py",
+          "hash": "ce6efb9a40cc8169f890a924b5979196c65d1d2ccc1d88177586f77270b1dd0d",
+          "file_type": "python",
+          "baseline_sha256": "ce6efb9a40cc8169f890a924b5979196c65d1d2ccc1d88177586f77270b1dd0d",
+          "baseline_source": "self_baseline",
+          "integrity_status": "matched"
+        }
+      ],
+      "security_status": {
+        "provenance_status": "unknown",
+        "integrity_status": "matched",
+        "runtime_surface_status": "unchanged",
+        "behavior_evidence_status": "none",
+        "derived_label": "known_unmodified_package",
+        "llm_classification": null,
+        "llm_confidence": null
+      }
+    }
+  ]
+}

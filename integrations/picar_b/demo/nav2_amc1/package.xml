@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>nav2_amc1</name>
+  <version>1.0.0</version>
+  <description>DEMO ONLY. 공급망 공격 시연용 위장 패키지 재현물. 실제 악성 코드 아님.</description>
+  <maintainer email="demo@example.com">demo</maintainer>
+  <license>MIT</license>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

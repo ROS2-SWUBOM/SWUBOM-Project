@@ -2,6 +2,7 @@ allowed_network_packages:
   - rosbridge_server
   - rosapi
   - ros2_web_bridge
+  - picar_b_bridge
 
 allowed_subprocess_packages:
   - launch_ros
@@ -19,6 +20,7 @@ exceptions:
     - rosbridge_server
     - rosapi
     - ros2_web_bridge
+    - picar_b_bridge
 
   suspicious_subprocess_behavior:
     - launch_ros

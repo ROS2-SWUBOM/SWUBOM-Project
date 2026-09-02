@@ -1,0 +1,28 @@
+{
+  "llm_source": "llm_results_picar_v2.json",
+  "stats": {
+    "total": 1,
+    "rule_only": 0,
+    "llm_used": 1,
+    "correct": 0,
+    "wrong": 0,
+    "no_truth": 1,
+    "rule_would_be_wrong": 0,
+    "llm_corrected": 0,
+    "accuracy": null
+  },
+  "results": [
+    {
+      "key": "python3-picar-telemetry",
+      "dataset": "picar",
+      "rule_ecosystem": "apt",
+      "rule_confidence": 0.6,
+      "final_ecosystem": "pip",
+      "final_name": "picar-telemetry",
+      "final_confidence": 0.9,
+      "method": "llm",
+      "prompt_version": "v2",
+      "reason": "The key 'python3-picar-telemetry' follows the pattern of a Python package name prefixed with 'python3-'. The stripped name 'picar-telemetry' exists on PyPI as a distribution for the Picar robot car telemetry library. It is not a standard ROS package name (which would typically be snake_case without the 'python3-' prefix) nor a common Debian apt package name in this context. The package author likely guessed the PyPI name directly."
+    }
+  ]
+}
