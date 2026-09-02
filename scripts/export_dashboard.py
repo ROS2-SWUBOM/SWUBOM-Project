@@ -43,6 +43,7 @@ WORKSPACES_DIR = PROJECT_ROOT / "experiments" / "workspaces"
 
 # 일반화 실험 워크스페이스 표시명 (id → 제품형 이름)
 WS_DISPLAY = {
+    "picar": "PiCar-B Attack Demo",
     "nav2": "Nav2 Navigation Stack",
     "linorobot2": "Linorobot2",
     "ros2_control_demos": "ros2_control Demos",

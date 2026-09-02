@@ -1,17 +1,21 @@
-#!/bin/bash
-# 파이프라인 전체 실행 (브리지가 떠 있어야 런타임 그래프가 잡힌다)
-set -e
-cd "$HOME/ros2_sbom_project"
+#!/usr/bin/env bash
+# PiCar-B 변조 후 분석 결과를 대시보드의 독립 워크스페이스(picar)로 export한다.
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 WS="${PICAR_WS:-$HOME/picar_ros2_ws}"
 
-python3 scripts/run_stage1.py --workspace-src "$WS/src" --install-dir "$WS/install"
-python3 scripts/run_stage4.py
-python3 scripts/collect_runtime_graph.py \
-  --package-map config/picar_node_package_map.json \
-  --coverage partial --launch-profile picar_bridge \
-  --output output/runtime_graph.json
-python3 scripts/run_stage5.py --mode hybrid \
-  --runtime-graph output/runtime_graph.json \
-  --graph-output output/stage5_graph.json
-python3 scripts/run_stage4_5.py --impact output/stage5_impact.json
-python3 scripts/run_stage3.py
+if [[ ! -d "$WS/src" || ! -d "$WS/install" ]]; then
+  echo "PiCar 워크스페이스의 src/ 또는 install/ 경로가 없습니다: $WS" >&2
+  echo "먼저 PICAR_WS를 설정하고 colcon build를 완료하세요." >&2
+  exit 1
+fi
+
+cd "$ROOT"
+python3 scripts/run_workspace_pipeline.py \
+  --ws-id picar \
+  --workspace "$WS" \
+  --product-name "PiCar-B Attack Demo"
+python3 scripts/export_dashboard.py --ws picar
+
+echo "완료: 대시보드를 새로고침한 뒤 PiCar-B Attack Demo를 선택하세요."
