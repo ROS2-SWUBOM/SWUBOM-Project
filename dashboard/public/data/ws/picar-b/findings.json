@@ -1,0 +1,85 @@
+{
+  "cve": [],
+  "config": [
+    {
+      "severity": "med",
+      "id": "S4-001",
+      "pkg": "nav2_amc1",
+      "confidence": 75,
+      "status": {
+        "cls": "med",
+        "label": {
+          "en": "suspicious network behavior",
+          "ko": "suspicious network behavior"
+        }
+      },
+      "file": {
+        "en": "lib/python3.10/site-packages/nav2_amc1/localizer.py",
+        "ko": "lib/python3.10/site-packages/nav2_amc1/localizer.py"
+      },
+      "title": {
+        "en": "nav2_amc1: suspicious network behavior",
+        "ko": "nav2_amc1: suspicious network behavior"
+      },
+      "desc": {
+        "en": "Network-related API usage was detected multiple times.",
+        "ko": "Network-related API usage was detected multiple times."
+      }
+    },
+    {
+      "severity": "high",
+      "id": "S4-002",
+      "pkg": "picar_b_bridge",
+      "confidence": 95,
+      "status": {
+        "cls": "high",
+        "label": {
+          "en": "hash mismatch",
+          "ko": "hash mismatch"
+        }
+      },
+      "file": {
+        "en": "lib/picar_b_bridge/bridge",
+        "ko": "lib/picar_b_bridge/bridge"
+      },
+      "title": {
+        "en": "picar_b_bridge: hash mismatch",
+        "ko": "picar_b_bridge: hash mismatch"
+      },
+      "desc": {
+        "en": "Package 'picar_b_bridge' has a file hash mismatch. The installed binary differs from the recorded baseline, indicating possible tampering.",
+        "ko": "Package 'picar_b_bridge' has a file hash mismatch. The installed binary differs from the recorded baseline, indicating possible tampering."
+      }
+    },
+    {
+      "severity": "crit",
+      "id": "S4-003",
+      "pkg": "picar_b_bridge",
+      "confidence": 98,
+      "status": {
+        "cls": "crit",
+        "label": {
+          "en": "modified known package",
+          "ko": "modified known package"
+        }
+      },
+      "file": {
+        "en": "lib/picar_b_bridge/bridge",
+        "ko": "lib/picar_b_bridge/bridge"
+      },
+      "title": {
+        "en": "picar_b_bridge: modified known package",
+        "ko": "picar_b_bridge: modified known package"
+      },
+      "desc": {
+        "en": "Package 'picar_b_bridge' is a known package but its installed files differ from the official distribution. Possible supply chain compromise.",
+        "ko": "Package 'picar_b_bridge' is a known package but its installed files differ from the official distribution. Possible supply chain compromise."
+      }
+    }
+  ],
+  "triage": {
+    "reachable": 2,
+    "verifiedNotReachable": 0,
+    "needsEvidence": 0
+  }
+}

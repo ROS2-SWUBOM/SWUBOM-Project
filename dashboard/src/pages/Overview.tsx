@@ -13,6 +13,7 @@ import { Tap } from "../components/Tap";
 import { useCountUp } from "../hooks/useCountUp";
 import { Num } from "../components/Num";
 import { IconCheck, IconCheckCircle, IconCube, IconGauge, IconWarn } from "../components/icons";
+import { sctsGrade } from "../utils/sctsGrade";
 import type { DictKey } from "../i18n/dict";
 
 interface DemoAction {
@@ -71,9 +72,10 @@ export function Overview() {
   if (error || !data) return <PageError error={error} onRetry={refetch} />;
 
   const { kpi, trust, trend, scan, reachability } = data;
+  const grade = sctsGrade(trust.scts);
   /* 실측 Action Center(summary.actions — export_dashboard --findings 산출)가 있으면 우선,
      없으면 i18n 데모 카드로 폴백 */
-  const actionRows: ActionRow[] = data.actions?.length
+  const actionRows: ActionRow[] = data.actions
     ? data.actions.map((a, i) => ({
         key: `m-${i}`,
         stripe: SEV_STRIPE[a.severity],
@@ -143,6 +145,12 @@ export function Overview() {
               <span style={{ color: "var(--ink-3)", fontWeight: 500, letterSpacing: 0, textTransform: "none" }}>{t("acH")}</span>
               <Link className="more" to="/findings">{t("allFind")}</Link>
             </div>
+            {actionRows.length === 0 && (
+              <div className="iso-line" style={{ marginTop: 8 }}>
+                <IconCheck />
+                <span>{lang === "ko" ? "이번 스캔에서 조치가 필요한 진단이 없습니다" : "No findings require action in this scan"}</span>
+              </div>
+            )}
             {actionRows.map((a, i) => (
               <Tap key={a.key} className="act-row" style={{ borderLeftColor: a.stripe, "--i": i } as React.CSSProperties} onClick={() => setDetail(a)} hint={t("ovDetail")} label={a.title}>
                 <span className="a-n" style={{ color: a.stripe }}>{String(i + 1).padStart(2, "0")}</span>
@@ -168,7 +176,7 @@ export function Overview() {
                 <Gauge value={trust.scts} size={220} thick={16} />
                 <div className="scts-final-num">
                   <b>{sctsAnim.toFixed(2)}</b>
-                  <span>SCTS · <span style={{ color: "var(--good)", fontWeight: 750 }}>{t("good")}</span></span>
+                  <span>SCTS · <span style={{ color: grade.color, fontWeight: 750 }}>{grade.label}</span></span>
                 </div>
               </div>
               <div style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 12 }}>

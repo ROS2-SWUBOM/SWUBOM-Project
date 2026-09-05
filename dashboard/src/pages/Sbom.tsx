@@ -21,7 +21,8 @@ const ECO_COLOR: Record<Ecosystem, string> = {
 const INTEG_BADGE: Record<SbomPackage["integrity"], { cls: string; label: string; rank: number }> = {
   verified: { cls: "ok", label: "Verified", rank: 0 },
   unsigned: { cls: "med", label: "Unsigned", rank: 1 },
-  missing: { cls: "crit", label: "No Evidence", rank: 2 },
+  missing: { cls: "high", label: "No Evidence", rank: 2 },
+  tampered: { cls: "crit", label: "Tampered", rank: 3 },
 };
 
 const COPYLEFT = /GPL|LGPL|AGPL|MPL|EPL/i;
@@ -64,7 +65,7 @@ export function Sbom() {
     return c;
   }, [pkgs]);
   const integCounts = useMemo(() => {
-    const c = { verified: 0, unsigned: 0, missing: 0 };
+    const c = { verified: 0, unsigned: 0, missing: 0, tampered: 0 };
     pkgs.forEach((p) => c[p.integrity]++);
     return c;
   }, [pkgs]);
@@ -146,7 +147,8 @@ export function Sbom() {
               segments={[
                 { name: "Verified", value: integCounts.verified, color: "var(--good)" },
                 { name: "Unsigned", value: integCounts.unsigned, color: "var(--med)" },
-                { name: "No Evidence", value: integCounts.missing, color: "var(--crit)" },
+                { name: "No Evidence", value: integCounts.missing, color: "var(--high)" },
+                { name: "Tampered", value: integCounts.tampered, color: "var(--crit)" },
               ].filter((s) => s.value > 0)}
             />
             {summary.data && (

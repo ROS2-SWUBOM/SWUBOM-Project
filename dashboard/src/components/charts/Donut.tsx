@@ -37,7 +37,8 @@ export function Donut({ segments, total, size, subLabel }: Props) {
   });
 
   let angle = -Math.PI / 2;
-  const arcs = segments.map((s) => {
+  /* 합계 0 이면 호를 그리지 않는다 (0/0 → NaN 경로 방지) */
+  const arcs = (sum > 0 ? segments.filter((s) => s.value > 0) : []).map((s) => {
     const span = (s.value / sum) * Math.PI * 2;
     const d = arcPath(cx, cy, r, angle + gap / 2, angle + span - gap / 2);
     angle += span;
@@ -50,6 +51,7 @@ export function Donut({ segments, total, size, subLabel }: Props) {
         {outerTicks.map((t, i) => (
           <line key={i} {...t} stroke="var(--axis)" strokeWidth={1} />
         ))}
+        {sum === 0 && <circle cx={cx} cy={cy} r={r} fill="none" stroke="var(--border)" strokeWidth={thick} />}
         {arcs.map((s, i) => (
           <path
             key={s.name}

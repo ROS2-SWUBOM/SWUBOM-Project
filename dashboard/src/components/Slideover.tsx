@@ -19,7 +19,8 @@ const SRC: Record<Ecosystem, { en: string; ko: string }> = {
 const INTEG_BADGE: Record<SbomPackage["integrity"], { cls: string; label: string }> = {
   verified: { cls: "ok", label: "Verified" },
   unsigned: { cls: "med", label: "Unsigned" },
-  missing: { cls: "crit", label: "No Evidence" },
+  missing: { cls: "high", label: "No Evidence" },
+  tampered: { cls: "crit", label: "Tampered" },
 };
 
 /* NIS-SBOM 기본항목(표 35) 컴포넌트 레벨 필드 파생 —
@@ -38,7 +39,8 @@ const pathOf = (p: SbomPackage): string | null => {
 const HASH_STATE: Record<SbomPackage["integrity"], { cls: string; en: string; ko: string }> = {
   verified: { cls: "ok", en: "SHA-256 match, verified", ko: "SHA-256 일치, 검증됨" },
   unsigned: { cls: "med", en: "hash not verified", ko: "해시 미검증" },
-  missing: { cls: "crit", en: "not collected", ko: "미수집" },
+  missing: { cls: "high", en: "no baseline to compare", ko: "비교할 baseline 없음" },
+  tampered: { cls: "crit", en: "SHA-256 mismatch vs baseline — tampered", ko: "baseline 과 SHA-256 불일치 · 변조" },
 };
 
 interface Props {

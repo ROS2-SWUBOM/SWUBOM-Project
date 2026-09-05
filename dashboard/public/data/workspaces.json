@@ -294,5 +294,48 @@
     "reachable": 3,
     "hasDetail": true,
     "productName": "Linorobot2"
+  },
+  {
+    "id": "picar-b",
+    "name": "picar-b",
+    "exportedAt": "2026-09-05T18:55:51",
+    "gitCommit": "86a40ff",
+    "packages": 2,
+    "components": 2,
+    "ecosystems": {
+      "ros": 2
+    },
+    "findings": 3,
+    "findingsBySeverity": {
+      "medium": 1,
+      "high": 1,
+      "critical": 1
+    },
+    "findingsDetail": [
+      {
+        "package": "nav2_amc1",
+        "finding": "suspicious_network_behavior",
+        "severity": "medium",
+        "confidence": 0.75
+      },
+      {
+        "package": "picar_b_bridge",
+        "finding": "hash_mismatch",
+        "severity": "high",
+        "confidence": 0.95
+      },
+      {
+        "package": "picar_b_bridge",
+        "finding": "modified_known_package",
+        "severity": "critical",
+        "confidence": 0.98
+      }
+    ],
+    "nisScore": 100.0,
+    "graphNodes": 25,
+    "graphEdges": 38,
+    "reachable": 2,
+    "hasDetail": true,
+    "productName": "PiCar-B"
   }
 ]

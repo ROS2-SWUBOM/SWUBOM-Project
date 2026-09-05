@@ -25,13 +25,15 @@ export function Findings() {
   const { t, lang } = useI18n();
   const { data, error, loading, refetch } = useWsApi(getFindings);
   const summary = useWsApi(getSummary);
-  const [tab, setTab] = useState<"cve" | "cfg">("cve");
+  const [tabChoice, setTab] = useState<"cve" | "cfg" | null>(null);
   const [sev, setSev] = useState<SeverityKey | null>(null);
   const [sel, setSel] = useState<{ f: Finding; isCve: boolean } | null>(null);
 
   if (loading) return <PageLoading />;
   if (error || !data) return <PageError error={error} onRetry={refetch} />;
 
+  /* 사용자가 고르기 전에는 내용이 있는 탭을 기본으로 (CVE 0건·행동 기반 n건이면 구성 건전성) */
+  const tab = tabChoice ?? (data.cve.length === 0 && data.config.length > 0 ? "cfg" : "cve");
   const cveCounts = countBy(data.cve);
   const cfgCounts = countBy(data.config);
   const list = (tab === "cve" ? data.cve : data.config).filter((f) => !sev || f.severity === sev);

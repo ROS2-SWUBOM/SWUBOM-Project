@@ -1,0 +1,88 @@
+{
+  "workspace": "picar-b",
+  "exported_at": "2026-09-05T18:55:51",
+  "git_commit": "86a40ff",
+  "source_dir": "/home/swubom/ros2_sbom_project/output/picar-b",
+  "stage1_2": {
+    "packages": 2,
+    "files_collected": 2,
+    "ecosystems": {
+      "ros": 2
+    },
+    "dependency_ecosystems": {
+      "apt": 5,
+      "ros": 5
+    }
+  },
+  "stage3_sbom": {
+    "components": 2,
+    "with_purl": 2,
+    "with_version": 2,
+    "dependencies": 3
+  },
+  "nis": {
+    "ok": 19,
+    "part": 0,
+    "miss": 0,
+    "na": 1,
+    "score_pct": 100.0
+  },
+  "stage4_findings": {
+    "total": 3,
+    "by_id": {
+      "suspicious_network_behavior": 1,
+      "hash_mismatch": 1,
+      "modified_known_package": 1
+    },
+    "by_severity": {
+      "medium": 1,
+      "high": 1,
+      "critical": 1
+    },
+    "detail": [
+      {
+        "package": "nav2_amc1",
+        "finding": "suspicious_network_behavior",
+        "severity": "medium",
+        "confidence": 0.75
+      },
+      {
+        "package": "picar_b_bridge",
+        "finding": "hash_mismatch",
+        "severity": "high",
+        "confidence": 0.95
+      },
+      {
+        "package": "picar_b_bridge",
+        "finding": "modified_known_package",
+        "severity": "critical",
+        "confidence": 0.98
+      }
+    ]
+  },
+  "stage5_impact": {
+    "coverage": {
+      "total_findings": 3,
+      "findings_mapped_to_file": 3,
+      "findings_mapped_to_package_only": 0,
+      "packages_in_graph": 2,
+      "runtime_nodes_observed": 0,
+      "explicit_interface_edges": 0,
+      "inferred_interface_edges": 0,
+      "source_call_interface_edges": 1,
+      "type_inferred_interface_edges": 0,
+      "unresolved_type_only_interfaces": 0,
+      "unresolved_param_default_topics": 0
+    },
+    "graph_summary": {
+      "node_count": 25,
+      "edge_count": 38
+    },
+    "package_classification": {
+      "analyzed_packages": 2,
+      "reachable_packages": 2,
+      "unreachable_packages": 0,
+      "unknown_packages": 0
+    }
+  }
+}

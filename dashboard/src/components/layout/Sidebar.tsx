@@ -8,6 +8,7 @@ import {
   IconChat, IconCube, IconDoc, IconGauge, IconGear, IconGraph, IconGrid, IconWarn,
 } from "../icons";
 import type { ReactNode } from "react";
+import { sctsGrade } from "../../utils/sctsGrade";
 
 interface NavEntry {
   to: string;
@@ -94,9 +95,9 @@ export function Sidebar() {
         <div className="side-score">
           <div className="side-score-lab">{`${t("sideScore")} · ${ws.toUpperCase()}`}</div>
           <div className="side-score-num">
-            {scts != null ? scts.toFixed(2) : "—"} <small>{t("sideGood")}</small>
+            {scts != null ? scts.toFixed(2) : "—"} <small>/ 1.00 · {scts != null ? sctsGrade(scts).label : "—"}</small>
           </div>
-          <div className="side-meter"><i style={{ width: `${(scts ?? 0) * 100}%` }} /></div>
+          <div className="side-meter"><i style={{ width: `${(scts ?? 0) * 100}%`, background: scts != null ? sctsGrade(scts).color : undefined }} /></div>
         </div>
         {data && (
           <div className="side-scan">

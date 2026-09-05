@@ -11,6 +11,7 @@ import { IconList, IconShield } from "../components/icons";
 import { useCountUp } from "../hooks/useCountUp";
 import type { EvidenceMetric } from "../api/types";
 import type { DictKey } from "../i18n/dict";
+import { sctsGrade } from "../utils/sctsGrade";
 
 function EvidenceTable({ metrics, title, color }: { metrics: EvidenceMetric[]; title: string; color: string }) {
   const { t } = useI18n();
@@ -58,6 +59,7 @@ export function Scts() {
 
   const { trust, sctsEvidence, trend, reachability, scan, kpi, runtimeSurface } = data;
   const evaluatedAt = scan.scannedAt.replace("T", " ").slice(0, 16);
+  const grade = sctsGrade(trust.scts);
   const ifaceTotal = reachability.interfaces.length;
   const withVerdict = sctsEvidence.impact.find((m) => m.labelKey === "im1")?.value ?? `${ifaceTotal} / ${ifaceTotal}`;
 
@@ -92,7 +94,7 @@ export function Scts() {
         <div className="def-scale-full">
           <div className="def-track-full" />
           <div className="def-marker" style={{ left: `${Math.min(100, Math.max(0, trust.scts * 100))}%` }}>
-            <div className="def-tooltip">{trust.scts.toFixed(2)} · {t("good")}</div>
+            <div className="def-tooltip">{trust.scts.toFixed(2)} · {grade.label}</div>
             <div className="def-tick" />
           </div>
         </div>
@@ -128,7 +130,7 @@ export function Scts() {
                 <Gauge value={trust.scts} size={220} thick={16} />
                 <div className="scts-final-num">
                   <b>{sctsAnim.toFixed(2)}</b>
-                  <span>SCTS · <span style={{ color: "var(--good)", fontWeight: 750 }}>{t("good")}</span></span>
+                  <span>SCTS · <span style={{ color: grade.color, fontWeight: 750 }}>{grade.label}</span></span>
                 </div>
               </div>
               <div style={{ flex: 1, minWidth: 260, display: "flex", flexDirection: "column", gap: 16 }}>
@@ -176,7 +178,7 @@ export function Scts() {
             </dl>
             <dl className="kv method-kv">
               <dt>{t("scScale")}</dt><dd>{t("scScaleP")}</dd>
-              <dt>{t("scGrade")}</dt><dd><span className="badge ok plain">{t("good")}</span></dd>
+              <dt>{t("scGrade")}</dt><dd><span className={`badge ${grade.badge} plain`}>{grade.label}</span> <span style={{ color: "var(--ink-3)", fontSize: 11.5 }}>Good ≥ 0.80 · Fair ≥ 0.61 · Poor ≥ 0.31 · Critical ≤ 0.30</span></dd>
               <dt>{t("scScope")}</dt>
               <dd>{scan.workspace} · {kpi.packages} {lang === "ko" ? "패키지" : "packages"} · {ifaceTotal} {lang === "ko" ? "핵심 인터페이스" : "critical interfaces"}</dd>
               <dt>{t("scLastEval")}</dt><dd className="mono">#{scan.scanId} · {evaluatedAt} KST</dd>

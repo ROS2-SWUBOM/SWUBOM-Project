@@ -52,12 +52,12 @@ WS_DISPLAY = {
     "turtlebot4": "TurtleBot4",
 }
 
-# 파이프라인 integrity_status → 대시보드 3버킷
+# 파이프라인 integrity_status → 대시보드 4버킷 (mismatched 는 변조로 별도 표시)
 INTEGRITY_MAP = {
     "matched": "verified",
     "unverified": "unsigned",
     "no_baseline": "missing",
-    "mismatched": "missing",
+    "mismatched": "tampered",
 }
 
 
@@ -424,13 +424,17 @@ def update_summary(
         summary["actions"] = build_actions(findings)
         updated.append("severity/topAffected/kpi.findings/reachability/actions")
 
-    # SCTS는 behavior/impact 둘 다 산출됐을 때만 반영 (partial이면 목데이터 유지)
-    if scts and scts.get("behavior_trust") is not None and scts.get("impact_trust") is not None:
+    # SCTS 실측 반영. 진단 0건이면 impact_trust 가 null (partial) —
+    # 도달 가능 경로 없음 → impact_score 0 → impact_trust 1.0 으로 간주 (render_pdf_reports 와 동일 규칙)
+    if scts and scts.get("behavior_trust") is not None:
+        bw, iw = scts.get("behavior_weight", 0.4), scts.get("impact_weight", 0.6)
+        bt = scts["behavior_trust"]
+        it = scts["impact_trust"] if scts.get("impact_trust") is not None else 1.0
         summary["trust"].update(
             {
-                "scts": scts["final_scts"],
-                "behavior": scts["behavior_trust"],
-                "impact": scts["impact_trust"],
+                "scts": scts["final_scts"] if scts.get("final_scts") is not None else round(bw * bt + iw * it, 4),
+                "behavior": bt,
+                "impact": it,
                 "behaviorWeight": scts.get("behavior_weight", 0.4),
                 "impactWeight": scts.get("impact_weight", 0.6),
             }

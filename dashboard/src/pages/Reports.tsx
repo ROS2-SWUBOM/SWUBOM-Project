@@ -7,6 +7,7 @@ import { PageError, PageLoading } from "../components/DataState";
 import { IconDownload } from "../components/icons";
 import { downloadSbom } from "../utils/exportSbom";
 import type { ReportKind, SeverityKey } from "../api/types";
+import { sctsGrade } from "../utils/sctsGrade";
 
 /* 리포트 유형 셀렉트 → PDF 종류 (업계 표준 3축: SBOM 인벤토리 · 취약점/VEX · 라이선스 고지) */
 const REPORT_TYPES = [
@@ -137,7 +138,7 @@ export function Reports() {
               <div className="p-stat"><b>{kpi.packages}</b><span>{t("ppS1")}</span></div>
               <div className="p-stat"><b>{kpi.openFindings}</b><span>{t("ppS2")}</span></div>
               <div className="p-stat"><b>{reachability.reachable}</b><span>{t("ppS3")}</span></div>
-              <div className="p-stat"><b style={{ color: "#2563EB" }}>{trust.scts.toFixed(2)}</b><span>SCTS · {t("good")}</span></div>
+              <div className="p-stat"><b style={{ color: "#2563EB" }}>{trust.scts.toFixed(2)}</b><span>SCTS · {sctsGrade(trust.scts).label}</span></div>
             </div>
             <div className="p-sec">{t("ppBarsT")}</div>
             <div className="p-bars">

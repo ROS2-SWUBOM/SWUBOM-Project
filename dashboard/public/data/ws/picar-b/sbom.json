@@ -1,0 +1,24 @@
+[
+  {
+    "name": "nav2_amc1",
+    "version": "1.0.0",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/nav2_amc1@1.0.0",
+    "license": "MIT",
+    "integrity": "verified",
+    "links": [
+      "lib/nav2_amc1/localizer"
+    ]
+  },
+  {
+    "name": "picar_b_bridge",
+    "version": "0.1.0",
+    "ecosystem": "ros",
+    "purl": "pkg:deb/picar_b_bridge@0.1.0",
+    "license": "MIT",
+    "integrity": "tampered",
+    "links": [
+      "lib/picar_b_bridge/bridge"
+    ]
+  }
+]

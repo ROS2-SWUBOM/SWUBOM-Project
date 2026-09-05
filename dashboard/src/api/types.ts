@@ -173,7 +173,8 @@ export interface SbomPackage {
   ecosystem: Ecosystem;
   purl: string;
   license: string;
-  integrity: "verified" | "unsigned" | "missing";
+  /* verified: baseline 해시 일치 · unsigned: 해시 미검증 · missing: baseline 없음 · tampered: baseline 과 해시 불일치 */
+  integrity: "verified" | "unsigned" | "missing" | "tampered";
   vulnerable?: boolean;
   links: string[];
 }
