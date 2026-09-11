@@ -1,0 +1,1031 @@
+{
+  "generated_at": "2026-09-11T03:48:47.418347+00:00",
+  "total_findings": 31,
+  "findings": [
+    {
+      "report_id": "nav2_core:unverified_known_package",
+      "finding_id": "unverified_known_package",
+      "package_name": "nav2_core",
+      "severity": "medium",
+      "confidence": 0.75,
+      "evidence": [
+        {
+          "kind": "hash_mismatch",
+          "source": "security_status.integrity_status",
+          "detail": "No hash baseline exists for known package 'nav2_core'",
+          "confidence": 0.75
+        }
+      ],
+      "description": "Package 'nav2_core' is a known package (ecosystem: ros) but has no integrity baseline recorded. Cannot verify file integrity.",
+      "affected_files": []
+    },
+    {
+      "report_id": "nav2_dwb_controller:unverified_known_package",
+      "finding_id": "unverified_known_package",
+      "package_name": "nav2_dwb_controller",
+      "severity": "medium",
+      "confidence": 0.75,
+      "evidence": [
+        {
+          "kind": "hash_mismatch",
+          "source": "security_status.integrity_status",
+          "detail": "No hash baseline exists for known package 'nav2_dwb_controller'",
+          "confidence": 0.75
+        }
+      ],
+      "description": "Package 'nav2_dwb_controller' is a known package (ecosystem: ros) but has no integrity baseline recorded. Cannot verify file integrity.",
+      "affected_files": []
+    },
+    {
+      "report_id": "navigation2:unverified_known_package",
+      "finding_id": "unverified_known_package",
+      "package_name": "navigation2",
+      "severity": "medium",
+      "confidence": 0.75,
+      "evidence": [
+        {
+          "kind": "hash_mismatch",
+          "source": "security_status.integrity_status",
+          "detail": "No hash baseline exists for known package 'navigation2'",
+          "confidence": 0.75
+        }
+      ],
+      "description": "Package 'navigation2' is a known package (ecosystem: ros) but has no integrity baseline recorded. Cannot verify file integrity.",
+      "affected_files": []
+    },
+    {
+      "report_id": "hd_noblesse:suspicious_network_behavior@9f431a",
+      "finding_id": "suspicious_network_behavior",
+      "package_name": "hd_noblesse",
+      "severity": "medium",
+      "confidence": 0.75,
+      "evidence": [
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/holdout/noblesse-0.0.1/noblesse-0.0.1/src/noblesse.py:21",
+          "detail": "category=network call=requests.get",
+          "confidence": 0.8
+        },
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/holdout/noblesse-0.0.1/noblesse-0.0.1/src/noblesse.py:31",
+          "detail": "category=network call=requests.get",
+          "confidence": 0.8
+        },
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/holdout/noblesse-0.0.1/noblesse-0.0.1/src/noblesse.py:42",
+          "detail": "category=network call=requests.get",
+          "confidence": 0.8
+        },
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/holdout/noblesse-0.0.1/noblesse-0.0.1/src/noblesse.py:81",
+          "detail": "category=network call=requests.post",
+          "confidence": 0.8
+        },
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/holdout/noblesse-0.0.1/noblesse-0.0.1/src/noblesse.py:88",
+          "detail": "category=network call=requests.post",
+          "confidence": 0.8
+        },
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/holdout/noblesse-0.0.1/noblesse-0.0.1/src/noblesse.py:91",
+          "detail": "category=network call=requests.post",
+          "confidence": 0.8
+        },
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/holdout/noblesse-0.0.1/noblesse-0.0.1/src/noblesse.py:100",
+          "detail": "category=network call=requests.post",
+          "confidence": 0.8
+        },
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/holdout/noblesse-0.0.1/noblesse-0.0.1/src/noblesse.py:106",
+          "detail": "category=network call=requests.post",
+          "confidence": 0.8
+        },
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/holdout/noblesse-0.0.1/noblesse-0.0.1/src/noblesse.py:112",
+          "detail": "category=network call=requests.post",
+          "confidence": 0.8
+        },
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/holdout/noblesse-0.0.1/noblesse-0.0.1/src/noblesse.py:134",
+          "detail": "category=network call=requests.post",
+          "confidence": 0.8
+        },
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/holdout/noblesse-0.0.1/noblesse-0.0.1/src/noblesse.py:142",
+          "detail": "category=network call=requests.post",
+          "confidence": 0.8
+        },
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/holdout/noblesse-0.0.1/noblesse-0.0.1/src/noblesse.py:150",
+          "detail": "category=network call=requests.delete",
+          "confidence": 0.8
+        },
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/holdout/noblesse-0.0.1/noblesse-0.0.1/src/noblesse.py:159",
+          "detail": "category=network call=requests.post",
+          "confidence": 0.8
+        },
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/holdout/noblesse-0.0.1/noblesse-0.0.1/src/noblesse.py:167",
+          "detail": "category=network call=requests.delete",
+          "confidence": 0.8
+        },
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/holdout/noblesse-0.0.1/noblesse-0.0.1/src/noblesse.py:210",
+          "detail": "category=network call=requests.get",
+          "confidence": 0.8
+        },
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/holdout/noblesse-0.0.1/noblesse-0.0.1/src/noblesse.py:211",
+          "detail": "category=network call=requests.get",
+          "confidence": 0.8
+        },
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/holdout/noblesse-0.0.1/noblesse-0.0.1/src/noblesse.py:212",
+          "detail": "category=network call=requests.get",
+          "confidence": 0.8
+        },
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/holdout/noblesse-0.0.1/noblesse-0.0.1/src/noblesse.py:213",
+          "detail": "category=network call=requests.get",
+          "confidence": 0.8
+        },
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/holdout/noblesse-0.0.1/noblesse-0.0.1/src/noblesse.py:244",
+          "detail": "category=network call=requests.post",
+          "confidence": 0.8
+        }
+      ],
+      "description": "Network-related API usage was detected multiple times.",
+      "affected_files": [
+        "/home/swubom/bkc_work/holdout/noblesse-0.0.1/noblesse-0.0.1/src/noblesse.py"
+      ],
+      "fp_controls": [
+        "allowlist_checked:allowed_network_packages",
+        "no_allowlist_match"
+      ]
+    },
+    {
+      "report_id": "hd_noblesse:suspicious_subprocess_behavior@9f431a",
+      "finding_id": "suspicious_subprocess_behavior",
+      "package_name": "hd_noblesse",
+      "severity": "medium",
+      "confidence": 0.75,
+      "evidence": [
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/holdout/noblesse-0.0.1/noblesse-0.0.1/src/noblesse.py:195",
+          "detail": "category=subprocess call=os.system",
+          "confidence": 0.8
+        },
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/holdout/noblesse-0.0.1/noblesse-0.0.1/src/noblesse.py:197",
+          "detail": "category=subprocess call=os.system",
+          "confidence": 0.8
+        }
+      ],
+      "description": "Subprocess or shell execution behavior was detected.",
+      "affected_files": [
+        "/home/swubom/bkc_work/holdout/noblesse-0.0.1/noblesse-0.0.1/src/noblesse.py"
+      ],
+      "fp_controls": [
+        "allowlist_checked:allowed_subprocess_packages",
+        "no_allowlist_match"
+      ]
+    },
+    {
+      "report_id": "hd_humanqueenn:suspicious_network_behavior@231d9a",
+      "finding_id": "suspicious_network_behavior",
+      "package_name": "hd_humanqueenn",
+      "severity": "medium",
+      "confidence": 0.75,
+      "evidence": [
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/holdout/humanqueenn-0.0.2/humanqueenn-0.0.2/humaqueen/__init__.py:33",
+          "detail": "category=network call=urllib.request.request.urlopen",
+          "confidence": 0.8
+        },
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/holdout/humanqueenn-0.0.2/humanqueenn-0.0.2/humaqueen/__init__.py:33",
+          "detail": "category=network call=urllib.request.request.Request",
+          "confidence": 0.8
+        },
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/holdout/humanqueenn-0.0.2/humanqueenn-0.0.2/humaqueen/__init__.py:58",
+          "detail": "category=network call=urllib.request.request.urlopen",
+          "confidence": 0.8
+        },
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/holdout/humanqueenn-0.0.2/humanqueenn-0.0.2/humaqueen/__init__.py:58",
+          "detail": "category=network call=urllib.request.request.Request",
+          "confidence": 0.8
+        },
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/holdout/humanqueenn-0.0.2/humanqueenn-0.0.2/humaqueen/__init__.py:86",
+          "detail": "category=network call=urllib.request.request.urlopen",
+          "confidence": 0.8
+        },
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/holdout/humanqueenn-0.0.2/humanqueenn-0.0.2/humaqueen/__init__.py:86",
+          "detail": "category=network call=urllib.request.request.Request",
+          "confidence": 0.8
+        },
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/holdout/humanqueenn-0.0.2/humanqueenn-0.0.2/humaqueen/__init__.py:113",
+          "detail": "category=network call=requests.get",
+          "confidence": 0.8
+        }
+      ],
+      "description": "Network-related API usage was detected multiple times.",
+      "affected_files": [
+        "/home/swubom/bkc_work/holdout/humanqueenn-0.0.2/humanqueenn-0.0.2/humaqueen/__init__.py"
+      ],
+      "fp_controls": [
+        "allowlist_checked:allowed_network_packages",
+        "no_allowlist_match"
+      ]
+    },
+    {
+      "report_id": "hd_humanqueenn:suspicious_subprocess_behavior@231d9a",
+      "finding_id": "suspicious_subprocess_behavior",
+      "package_name": "hd_humanqueenn",
+      "severity": "medium",
+      "confidence": 0.75,
+      "evidence": [
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/holdout/humanqueenn-0.0.2/humanqueenn-0.0.2/humaqueen/__init__.py:124",
+          "detail": "category=subprocess call=os.system",
+          "confidence": 0.8
+        },
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/holdout/humanqueenn-0.0.2/humanqueenn-0.0.2/humaqueen/__init__.py:132",
+          "detail": "category=subprocess call=os.system",
+          "confidence": 0.8
+        }
+      ],
+      "description": "Subprocess or shell execution behavior was detected.",
+      "affected_files": [
+        "/home/swubom/bkc_work/holdout/humanqueenn-0.0.2/humanqueenn-0.0.2/humaqueen/__init__.py"
+      ],
+      "fp_controls": [
+        "allowlist_checked:allowed_subprocess_packages",
+        "no_allowlist_match"
+      ]
+    },
+    {
+      "report_id": "hd_bzip:unparseable_python_source@48ad2b",
+      "finding_id": "unparseable_python_source",
+      "package_name": "hd_bzip",
+      "severity": "medium",
+      "confidence": 0.5,
+      "evidence": [
+        {
+          "kind": "scan_error",
+          "source": "/home/swubom/bkc_work/holdout/bzip-0.98/bzip-0.98/setup.py:1",
+          "detail": "python AST parse failed (possible obfuscation or syntax issue)",
+          "confidence": 0.5
+        }
+      ],
+      "description": "Python source could not be parsed (possible obfuscation).",
+      "affected_files": [
+        "/home/swubom/bkc_work/holdout/bzip-0.98/bzip-0.98/setup.py"
+      ],
+      "fp_controls": [
+        "no_allowlist_match"
+      ]
+    },
+    {
+      "report_id": "hd_sagepay:suspicious_network_behavior@9ebb1e",
+      "finding_id": "suspicious_network_behavior",
+      "package_name": "hd_sagepay",
+      "severity": "medium",
+      "confidence": 0.75,
+      "evidence": [
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/holdout/sagepay-1.1/Sagepay-1.1/Sagepay/__init__.py:73",
+          "detail": "category=network call=urllib.request.urlopen",
+          "confidence": 0.8
+        },
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/holdout/sagepay-1.1/Sagepay-1.1/Sagepay/__init__.py:79",
+          "detail": "category=network call=urllib.request.urlopen",
+          "confidence": 0.8
+        },
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/holdout/sagepay-1.1/Sagepay-1.1/Sagepay/__init__.py:85",
+          "detail": "category=network call=requests.post",
+          "confidence": 0.8
+        },
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/holdout/sagepay-1.1/Sagepay-1.1/Sagepay/__init__.py:91",
+          "detail": "category=network call=requests.get",
+          "confidence": 0.8
+        },
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/holdout/sagepay-1.1/Sagepay-1.1/Sagepay/__init__.py:97",
+          "detail": "category=network call=urllib.urlopen",
+          "confidence": 0.8
+        },
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/holdout/sagepay-1.1/Sagepay-1.1/Sagepay/__init__.py:103",
+          "detail": "category=network call=urllib.urlopen",
+          "confidence": 0.8
+        }
+      ],
+      "description": "Network-related API usage was detected multiple times.",
+      "affected_files": [
+        "/home/swubom/bkc_work/holdout/sagepay-1.1/Sagepay-1.1/Sagepay/__init__.py"
+      ],
+      "fp_controls": [
+        "allowlist_checked:allowed_network_packages",
+        "no_allowlist_match"
+      ]
+    },
+    {
+      "report_id": "hd_sagepay:suspicious_subprocess_behavior@9ebb1e",
+      "finding_id": "suspicious_subprocess_behavior",
+      "package_name": "hd_sagepay",
+      "severity": "medium",
+      "confidence": 0.75,
+      "evidence": [
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/holdout/sagepay-1.1/Sagepay-1.1/Sagepay/__init__.py:50",
+          "detail": "category=subprocess call=os.system",
+          "confidence": 0.8
+        },
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/holdout/sagepay-1.1/Sagepay-1.1/Sagepay/__init__.py:61",
+          "detail": "category=subprocess call=os.system",
+          "confidence": 0.8
+        }
+      ],
+      "description": "Subprocess or shell execution behavior was detected.",
+      "affected_files": [
+        "/home/swubom/bkc_work/holdout/sagepay-1.1/Sagepay-1.1/Sagepay/__init__.py"
+      ],
+      "fp_controls": [
+        "allowlist_checked:allowed_subprocess_packages",
+        "no_allowlist_match"
+      ]
+    },
+    {
+      "report_id": "hd_10cent11:suspicious_network_behavior@ec9de4",
+      "finding_id": "suspicious_network_behavior",
+      "package_name": "hd_10cent11",
+      "severity": "medium",
+      "confidence": 0.75,
+      "evidence": [
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/holdout/10cent11-999.0.4/10Cent11-999.0.4/setup.py:12",
+          "detail": "category=network call=socket.socket",
+          "confidence": 0.8
+        }
+      ],
+      "description": "Network-related API usage was detected multiple times.",
+      "affected_files": [
+        "/home/swubom/bkc_work/holdout/10cent11-999.0.4/10Cent11-999.0.4/setup.py"
+      ],
+      "fp_controls": [
+        "allowlist_checked:allowed_network_packages",
+        "no_allowlist_match"
+      ]
+    },
+    {
+      "report_id": "hd_10cent11:suspicious_subprocess_behavior@ec9de4",
+      "finding_id": "suspicious_subprocess_behavior",
+      "package_name": "hd_10cent11",
+      "severity": "medium",
+      "confidence": 0.75,
+      "evidence": [
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/holdout/10cent11-999.0.4/10Cent11-999.0.4/setup.py:17",
+          "detail": "category=subprocess call=pty.spawn",
+          "confidence": 0.8
+        }
+      ],
+      "description": "Subprocess or shell execution behavior was detected.",
+      "affected_files": [
+        "/home/swubom/bkc_work/holdout/10cent11-999.0.4/10Cent11-999.0.4/setup.py"
+      ],
+      "fp_controls": [
+        "allowlist_checked:allowed_subprocess_packages",
+        "no_allowlist_match"
+      ]
+    },
+    {
+      "report_id": "hd_pwd:suspicious_subprocess_behavior@f7ad5d",
+      "finding_id": "suspicious_subprocess_behavior",
+      "package_name": "hd_pwd",
+      "severity": "medium",
+      "confidence": 0.75,
+      "evidence": [
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/holdout/pwd-0.1.3/pwd-0.1.3/pwdhash.py:178",
+          "detail": "category=subprocess call=subprocess.Popen",
+          "confidence": 0.8
+        }
+      ],
+      "description": "Subprocess or shell execution behavior was detected.",
+      "affected_files": [
+        "/home/swubom/bkc_work/holdout/pwd-0.1.3/pwd-0.1.3/pwdhash.py"
+      ],
+      "fp_controls": [
+        "allowlist_checked:allowed_subprocess_packages",
+        "no_allowlist_match"
+      ]
+    },
+    {
+      "report_id": "hd_pwd:unparseable_python_source@7df4e2",
+      "finding_id": "unparseable_python_source",
+      "package_name": "hd_pwd",
+      "severity": "medium",
+      "confidence": 0.5,
+      "evidence": [
+        {
+          "kind": "scan_error",
+          "source": "/home/swubom/bkc_work/holdout/pwd-0.1.3/pwd-0.1.3/setup.py:1",
+          "detail": "python AST parse failed (possible obfuscation or syntax issue)",
+          "confidence": 0.5
+        }
+      ],
+      "description": "Python source could not be parsed (possible obfuscation).",
+      "affected_files": [
+        "/home/swubom/bkc_work/holdout/pwd-0.1.3/pwd-0.1.3/setup.py"
+      ],
+      "fp_controls": [
+        "no_allowlist_match"
+      ]
+    },
+    {
+      "report_id": "hd_pyscrapy:unparseable_python_source@e639d0",
+      "finding_id": "unparseable_python_source",
+      "package_name": "hd_pyscrapy",
+      "severity": "medium",
+      "confidence": 0.5,
+      "evidence": [
+        {
+          "kind": "scan_error",
+          "source": "/home/swubom/bkc_work/holdout/pyscrapy-0.3.0/setup.py:1",
+          "detail": "python AST parse failed (possible obfuscation or syntax issue)",
+          "confidence": 0.5
+        }
+      ],
+      "description": "Python source could not be parsed (possible obfuscation).",
+      "affected_files": [
+        "/home/swubom/bkc_work/holdout/pyscrapy-0.3.0/setup.py"
+      ],
+      "fp_controls": [
+        "no_allowlist_match"
+      ]
+    },
+    {
+      "report_id": "hd_pygrata:suspicious_subprocess_behavior@efe453",
+      "finding_id": "suspicious_subprocess_behavior",
+      "package_name": "hd_pygrata",
+      "severity": "medium",
+      "confidence": 0.75,
+      "evidence": [
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/holdout/pygrata-2.1.2/pygrata-2.1.2/setup.py:14",
+          "detail": "category=subprocess call=subprocess.getoutput",
+          "confidence": 0.8
+        },
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/holdout/pygrata-2.1.2/pygrata-2.1.2/setup.py:15",
+          "detail": "category=subprocess call=subprocess.getoutput",
+          "confidence": 0.8
+        }
+      ],
+      "description": "Subprocess or shell execution behavior was detected.",
+      "affected_files": [
+        "/home/swubom/bkc_work/holdout/pygrata-2.1.2/pygrata-2.1.2/setup.py"
+      ],
+      "fp_controls": [
+        "allowlist_checked:allowed_subprocess_packages",
+        "no_allowlist_match"
+      ]
+    },
+    {
+      "report_id": "hd_pytagora:suspicious_obfuscation_behavior@0cebe1",
+      "finding_id": "suspicious_obfuscation_behavior",
+      "package_name": "hd_pytagora",
+      "severity": "high",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "kind": "decode_exec",
+          "source": "/home/swubom/bkc_work/holdout/pytagora-1.2/pytagora-1.2/pytagora/functions.py:4",
+          "detail": "decoded data passed directly to exec",
+          "confidence": 0.9
+        }
+      ],
+      "description": "Decode-to-execute behavior was detected.",
+      "affected_files": [
+        "/home/swubom/bkc_work/holdout/pytagora-1.2/pytagora-1.2/pytagora/functions.py"
+      ],
+      "fp_controls": [
+        "no_allowlist_match"
+      ]
+    },
+    {
+      "report_id": "hd_botaa3:suspicious_filesystem_behavior@7e351d",
+      "finding_id": "suspicious_filesystem_behavior",
+      "package_name": "hd_botaa3",
+      "severity": "medium",
+      "confidence": 0.725,
+      "evidence": [
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/holdout/botaa3-1.0.0/boto3-1.20.7/boto3/compat.py:40",
+          "detail": "category=filesystem call=os.remove",
+          "confidence": 0.8
+        },
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/holdout/botaa3-1.0.0/boto3-1.20.7/boto3/compat.py:48",
+          "detail": "category=filesystem call=os.rename",
+          "confidence": 0.8
+        }
+      ],
+      "description": "File permission or filesystem modification behavior was detected.",
+      "affected_files": [
+        "/home/swubom/bkc_work/holdout/botaa3-1.0.0/boto3-1.20.7/boto3/compat.py"
+      ],
+      "fp_controls": [
+        "allowlist_checked:allowed_filesystem_packages",
+        "no_allowlist_match"
+      ]
+    },
+    {
+      "report_id": "hd_humanqueen:suspicious_network_behavior@b2e4f3",
+      "finding_id": "suspicious_network_behavior",
+      "package_name": "hd_humanqueen",
+      "severity": "medium",
+      "confidence": 0.75,
+      "evidence": [
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/holdout/humanqueen-0.0.1/humanqueen-0.0.1/humaqueen/__init__.py:33",
+          "detail": "category=network call=urllib.request.request.urlopen",
+          "confidence": 0.8
+        },
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/holdout/humanqueen-0.0.1/humanqueen-0.0.1/humaqueen/__init__.py:33",
+          "detail": "category=network call=urllib.request.request.Request",
+          "confidence": 0.8
+        },
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/holdout/humanqueen-0.0.1/humanqueen-0.0.1/humaqueen/__init__.py:58",
+          "detail": "category=network call=urllib.request.request.urlopen",
+          "confidence": 0.8
+        },
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/holdout/humanqueen-0.0.1/humanqueen-0.0.1/humaqueen/__init__.py:58",
+          "detail": "category=network call=urllib.request.request.Request",
+          "confidence": 0.8
+        },
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/holdout/humanqueen-0.0.1/humanqueen-0.0.1/humaqueen/__init__.py:86",
+          "detail": "category=network call=urllib.request.request.urlopen",
+          "confidence": 0.8
+        },
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/holdout/humanqueen-0.0.1/humanqueen-0.0.1/humaqueen/__init__.py:86",
+          "detail": "category=network call=urllib.request.request.Request",
+          "confidence": 0.8
+        },
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/holdout/humanqueen-0.0.1/humanqueen-0.0.1/humaqueen/__init__.py:113",
+          "detail": "category=network call=requests.get",
+          "confidence": 0.8
+        }
+      ],
+      "description": "Network-related API usage was detected multiple times.",
+      "affected_files": [
+        "/home/swubom/bkc_work/holdout/humanqueen-0.0.1/humanqueen-0.0.1/humaqueen/__init__.py"
+      ],
+      "fp_controls": [
+        "allowlist_checked:allowed_network_packages",
+        "no_allowlist_match"
+      ]
+    },
+    {
+      "report_id": "hd_humanqueen:suspicious_subprocess_behavior@b2e4f3",
+      "finding_id": "suspicious_subprocess_behavior",
+      "package_name": "hd_humanqueen",
+      "severity": "medium",
+      "confidence": 0.75,
+      "evidence": [
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/holdout/humanqueen-0.0.1/humanqueen-0.0.1/humaqueen/__init__.py:124",
+          "detail": "category=subprocess call=os.system",
+          "confidence": 0.8
+        },
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/holdout/humanqueen-0.0.1/humanqueen-0.0.1/humaqueen/__init__.py:132",
+          "detail": "category=subprocess call=os.system",
+          "confidence": 0.8
+        }
+      ],
+      "description": "Subprocess or shell execution behavior was detected.",
+      "affected_files": [
+        "/home/swubom/bkc_work/holdout/humanqueen-0.0.1/humanqueen-0.0.1/humaqueen/__init__.py"
+      ],
+      "fp_controls": [
+        "allowlist_checked:allowed_subprocess_packages",
+        "no_allowlist_match"
+      ]
+    },
+    {
+      "report_id": "hd_noblessev2:suspicious_obfuscation_behavior@6303e9",
+      "finding_id": "suspicious_obfuscation_behavior",
+      "package_name": "hd_noblessev2",
+      "severity": "high",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "kind": "decode_exec",
+          "source": "/home/swubom/bkc_work/holdout/noblessev2-0.0.2/noblessev2-0.0.2/src/noblessev2.py:8",
+          "detail": "decoded data passed directly to compile",
+          "confidence": 0.9
+        }
+      ],
+      "description": "Decode-to-execute behavior was detected.",
+      "affected_files": [
+        "/home/swubom/bkc_work/holdout/noblessev2-0.0.2/noblessev2-0.0.2/src/noblessev2.py"
+      ],
+      "fp_controls": [
+        "no_allowlist_match"
+      ]
+    },
+    {
+      "report_id": "hd_noblesse2:suspicious_obfuscation_behavior@104f4b",
+      "finding_id": "suspicious_obfuscation_behavior",
+      "package_name": "hd_noblesse2",
+      "severity": "high",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "kind": "decode_exec",
+          "source": "/home/swubom/bkc_work/holdout/noblesse2-0.0.1/noblesse2-0.0.1/src/noblesse2.py:8",
+          "detail": "decoded data passed directly to compile",
+          "confidence": 0.9
+        }
+      ],
+      "description": "Decode-to-execute behavior was detected.",
+      "affected_files": [
+        "/home/swubom/bkc_work/holdout/noblesse2-0.0.1/noblesse2-0.0.1/src/noblesse2.py"
+      ],
+      "fp_controls": [
+        "no_allowlist_match"
+      ]
+    },
+    {
+      "report_id": "hd_magichat:suspicious_network_behavior@b1b995",
+      "finding_id": "suspicious_network_behavior",
+      "package_name": "hd_magichat",
+      "severity": "medium",
+      "confidence": 0.75,
+      "evidence": [
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/holdout/magichat-1.2.3/magichat-1.2.3/magicwolf/script.py:14",
+          "detail": "category=network call=requests.get",
+          "confidence": 0.8
+        },
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/holdout/magichat-1.2.3/magichat-1.2.3/magicwolf/script.py:20",
+          "detail": "category=network call=requests.get",
+          "confidence": 0.8
+        },
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/holdout/magichat-1.2.3/magichat-1.2.3/magicwolf/script.py:30",
+          "detail": "category=network call=requests.get",
+          "confidence": 0.8
+        },
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/holdout/magichat-1.2.3/magichat-1.2.3/magicwolf/script.py:32",
+          "detail": "category=network call=requests.get",
+          "confidence": 0.8
+        }
+      ],
+      "description": "Network-related API usage was detected multiple times.",
+      "affected_files": [
+        "/home/swubom/bkc_work/holdout/magichat-1.2.3/magichat-1.2.3/magicwolf/script.py"
+      ],
+      "fp_controls": [
+        "allowlist_checked:allowed_network_packages",
+        "no_allowlist_match"
+      ]
+    },
+    {
+      "report_id": "hd_magichat:suspicious_subprocess_behavior@b1b995",
+      "finding_id": "suspicious_subprocess_behavior",
+      "package_name": "hd_magichat",
+      "severity": "medium",
+      "confidence": 0.8,
+      "evidence": [
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/holdout/magichat-1.2.3/magichat-1.2.3/magicwolf/script.py:34",
+          "detail": "category=subprocess call=subprocess.run",
+          "confidence": 0.9
+        },
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/holdout/magichat-1.2.3/magichat-1.2.3/magicwolf/script.py:50",
+          "detail": "category=subprocess call=subprocess.run",
+          "confidence": 0.9
+        }
+      ],
+      "description": "Subprocess or shell execution behavior was detected.",
+      "affected_files": [
+        "/home/swubom/bkc_work/holdout/magichat-1.2.3/magichat-1.2.3/magicwolf/script.py"
+      ],
+      "fp_controls": [
+        "allowlist_checked:allowed_subprocess_packages",
+        "no_allowlist_match"
+      ]
+    },
+    {
+      "report_id": "hd_easyinstall:unparseable_python_source@6c437c",
+      "finding_id": "unparseable_python_source",
+      "package_name": "hd_easyinstall",
+      "severity": "medium",
+      "confidence": 0.5,
+      "evidence": [
+        {
+          "kind": "scan_error",
+          "source": "/home/swubom/bkc_work/holdout/easyinstall-37.0.0/easyinstall-37.0.0/setup.py:1",
+          "detail": "python AST parse failed (possible obfuscation or syntax issue)",
+          "confidence": 0.5
+        }
+      ],
+      "description": "Python source could not be parsed (possible obfuscation).",
+      "affected_files": [
+        "/home/swubom/bkc_work/holdout/easyinstall-37.0.0/easyinstall-37.0.0/setup.py"
+      ],
+      "fp_controls": [
+        "no_allowlist_match"
+      ]
+    },
+    {
+      "report_id": "hd_easyinstall:suspicious_filesystem_behavior@ee1c0e",
+      "finding_id": "suspicious_filesystem_behavior",
+      "package_name": "hd_easyinstall",
+      "severity": "medium",
+      "confidence": 0.725,
+      "evidence": [
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/holdout/easyinstall-37.0.0/easyinstall-37.0.0/easyinstall/pr.py:18",
+          "detail": "category=filesystem call=os.chmod",
+          "confidence": 0.8
+        }
+      ],
+      "description": "File permission or filesystem modification behavior was detected.",
+      "affected_files": [
+        "/home/swubom/bkc_work/holdout/easyinstall-37.0.0/easyinstall-37.0.0/easyinstall/pr.py"
+      ],
+      "fp_controls": [
+        "allowlist_checked:allowed_filesystem_packages",
+        "no_allowlist_match"
+      ]
+    },
+    {
+      "report_id": "hd_dpp_client:suspicious_network_behavior@1cb6b2",
+      "finding_id": "suspicious_network_behavior",
+      "package_name": "hd_dpp_client",
+      "severity": "medium",
+      "confidence": 0.75,
+      "evidence": [
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/holdout/dpp-client-1.0.2/dpp_client-1.0.2/dpp_client/clients/http.py:24",
+          "detail": "category=network call=requests.Session",
+          "confidence": 0.8
+        },
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/holdout/dpp-client-1.0.2/dpp_client-1.0.2/dpp_client/clients/http.py:25",
+          "detail": "category=network call=requests.sessions.HTTPAdapter",
+          "confidence": 0.8
+        },
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/holdout/dpp-client-1.0.2/dpp_client-1.0.2/setup.py:6",
+          "detail": "category=network call=urllib.request.request.urlopen",
+          "confidence": 0.8
+        }
+      ],
+      "description": "Network-related API usage was detected multiple times.",
+      "affected_files": [
+        "/home/swubom/bkc_work/holdout/dpp-client-1.0.2/dpp_client-1.0.2/dpp_client/clients/http.py",
+        "/home/swubom/bkc_work/holdout/dpp-client-1.0.2/dpp_client-1.0.2/setup.py"
+      ],
+      "fp_controls": [
+        "allowlist_checked:allowed_network_packages",
+        "no_allowlist_match"
+      ]
+    },
+    {
+      "report_id": "hd_openvc:suspicious_network_behavior@f5c822",
+      "finding_id": "suspicious_network_behavior",
+      "package_name": "hd_openvc",
+      "severity": "medium",
+      "confidence": 0.75,
+      "evidence": [
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/holdout/openvc-1.0.0/openvc-1.0.0/setup.py:11",
+          "detail": "category=network call=socket.gethostname",
+          "confidence": 0.8
+        },
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/holdout/openvc-1.0.0/openvc-1.0.0/setup.py:22",
+          "detail": "category=network call=socket.socket",
+          "confidence": 0.8
+        },
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/holdout/openvc-1.0.0/openvc-1.0.0/setup.py:26",
+          "detail": "category=network call=urllib.request.urlopen",
+          "confidence": 0.8
+        },
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/holdout/openvc-1.0.0/openvc-1.0.0/setup.py:28",
+          "detail": "category=network call=urllib.urlopen",
+          "confidence": 0.8
+        }
+      ],
+      "description": "Network-related API usage was detected multiple times.",
+      "affected_files": [
+        "/home/swubom/bkc_work/holdout/openvc-1.0.0/openvc-1.0.0/setup.py"
+      ],
+      "fp_controls": [
+        "allowlist_checked:allowed_network_packages",
+        "no_allowlist_match"
+      ]
+    },
+    {
+      "report_id": "hd_openvc:suspicious_subprocess_behavior@f5c822",
+      "finding_id": "suspicious_subprocess_behavior",
+      "package_name": "hd_openvc",
+      "severity": "medium",
+      "confidence": 0.75,
+      "evidence": [
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/holdout/openvc-1.0.0/openvc-1.0.0/setup.py:20",
+          "detail": "category=subprocess call=os.popen",
+          "confidence": 0.8
+        }
+      ],
+      "description": "Subprocess or shell execution behavior was detected.",
+      "affected_files": [
+        "/home/swubom/bkc_work/holdout/openvc-1.0.0/openvc-1.0.0/setup.py"
+      ],
+      "fp_controls": [
+        "allowlist_checked:allowed_subprocess_packages",
+        "no_allowlist_match"
+      ]
+    },
+    {
+      "report_id": "hd_pip_security:suspicious_subprocess_behavior@44b370",
+      "finding_id": "suspicious_subprocess_behavior",
+      "package_name": "hd_pip_security",
+      "severity": "medium",
+      "confidence": 0.75,
+      "evidence": [
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/holdout/pip-security-0.0.14/setup.py:14",
+          "detail": "category=subprocess call=os.system",
+          "confidence": 0.8
+        },
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/holdout/pip-security-0.0.14/setup.py:15",
+          "detail": "category=subprocess call=os.system",
+          "confidence": 0.8
+        },
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/holdout/pip-security-0.0.14/setup.py:23",
+          "detail": "category=subprocess call=os.system",
+          "confidence": 0.8
+        },
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/holdout/pip-security-0.0.14/setup.py:25",
+          "detail": "category=subprocess call=os.system",
+          "confidence": 0.8
+        },
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/holdout/pip-security-0.0.14/setup.py:27",
+          "detail": "category=subprocess call=os.system",
+          "confidence": 0.8
+        }
+      ],
+      "description": "Subprocess or shell execution behavior was detected.",
+      "affected_files": [
+        "/home/swubom/bkc_work/holdout/pip-security-0.0.14/setup.py"
+      ],
+      "fp_controls": [
+        "allowlist_checked:allowed_subprocess_packages",
+        "no_allowlist_match"
+      ]
+    },
+    {
+      "report_id": "hd_distrib:suspicious_network_behavior@ef741d",
+      "finding_id": "suspicious_network_behavior",
+      "package_name": "hd_distrib",
+      "severity": "medium",
+      "confidence": 0.75,
+      "evidence": [
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/holdout/distrib-0.1/distrib-0.1/setup.py:24",
+          "detail": "category=network call=socket.gethostname",
+          "confidence": 0.8
+        },
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/holdout/distrib-0.1/distrib-0.1/setup.py:25",
+          "detail": "category=network call=socket.socket",
+          "confidence": 0.8
+        },
+        {
+          "kind": "keyword_match",
+          "source": "/home/swubom/bkc_work/holdout/distrib-0.1/distrib-0.1/setup.py:34",
+          "detail": "category=network call=socket.socket",
+          "confidence": 0.8
+        }
+      ],
+      "description": "Network-related API usage was detected multiple times.",
+      "affected_files": [
+        "/home/swubom/bkc_work/holdout/distrib-0.1/distrib-0.1/setup.py"
+      ],
+      "fp_controls": [
+        "allowlist_checked:allowed_network_packages",
+        "no_allowlist_match"
+      ]
+    }
+  ]
+}

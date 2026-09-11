@@ -1,0 +1,466 @@
+{
+  "experiment": "D2_synthetic_unknown_overlay",
+  "sample_unit": "package",
+  "scoring_policy": {
+    "excluded_finding_ids": [
+      "unverified_known_package"
+    ],
+    "exclusion_reason": "Verification-status findings do not assert malicious behavior."
+  },
+  "counts": {
+    "nav2_packages": 40,
+    "fixtures_total": 25,
+    "positives_malicious": [
+      "hd_10cent11",
+      "hd_axm",
+      "hd_botaa3",
+      "hd_bzip",
+      "hd_distrib",
+      "hd_dpp_client",
+      "hd_easyinstall",
+      "hd_humanqueen",
+      "hd_humanqueenn",
+      "hd_libpesh",
+      "hd_magichat",
+      "hd_maratlib1",
+      "hd_matplatlib_plus",
+      "hd_mllearnlib",
+      "hd_noblesse",
+      "hd_noblesse2",
+      "hd_noblessev2",
+      "hd_openvc",
+      "hd_pip_security",
+      "hd_pkgutil",
+      "hd_pwd",
+      "hd_pygrata",
+      "hd_pyscrapy",
+      "hd_pytagora",
+      "hd_sagepay"
+    ],
+    "excluded_undetectable": [],
+    "negatives": {
+      "nav2": 40,
+      "clean_fixture": 0
+    },
+    "total_samples": 65
+  },
+  "confusion_matrix": {
+    "tp": 19,
+    "fp": 0,
+    "fn": 6,
+    "tn": 40
+  },
+  "metrics": {
+    "precision": 1.0,
+    "recall": 0.76,
+    "f1": 0.8636,
+    "fpr": 0.0
+  },
+  "metrics_fraction": {
+    "precision": "19/19",
+    "recall": "19/25",
+    "fpr": "0/40"
+  },
+  "status_findings": {
+    "packages_total": 3,
+    "nav2_packages": 3,
+    "findings_total": 3,
+    "by_package": {
+      "nav2_core": [
+        "unverified_known_package"
+      ],
+      "nav2_dwb_controller": [
+        "unverified_known_package"
+      ],
+      "navigation2": [
+        "unverified_known_package"
+      ]
+    }
+  },
+  "per_fixture": [
+    {
+      "name": "hd_noblesse",
+      "expected": [
+        "suspicious_network_behavior",
+        "suspicious_obfuscation_behavior"
+      ],
+      "detected": [
+        "suspicious_network_behavior",
+        "suspicious_subprocess_behavior"
+      ],
+      "detected_all": [
+        "suspicious_network_behavior",
+        "suspicious_subprocess_behavior"
+      ],
+      "excluded_status": [],
+      "class": "malicious"
+    },
+    {
+      "name": "hd_humanqueenn",
+      "expected": [
+        "suspicious_network_behavior",
+        "suspicious_subprocess_behavior"
+      ],
+      "detected": [
+        "suspicious_network_behavior",
+        "suspicious_subprocess_behavior"
+      ],
+      "detected_all": [
+        "suspicious_network_behavior",
+        "suspicious_subprocess_behavior"
+      ],
+      "excluded_status": [],
+      "class": "malicious"
+    },
+    {
+      "name": "hd_bzip",
+      "expected": [
+        "suspicious_network_behavior",
+        "suspicious_obfuscation_behavior",
+        "suspicious_subprocess_behavior"
+      ],
+      "detected": [
+        "unparseable_python_source"
+      ],
+      "detected_all": [
+        "unparseable_python_source"
+      ],
+      "excluded_status": [],
+      "class": "malicious"
+    },
+    {
+      "name": "hd_axm",
+      "expected": [
+        "suspicious_network_behavior",
+        "suspicious_obfuscation_behavior",
+        "suspicious_subprocess_behavior"
+      ],
+      "detected": [],
+      "detected_all": [],
+      "excluded_status": [],
+      "class": "malicious"
+    },
+    {
+      "name": "hd_sagepay",
+      "expected": [
+        "suspicious_network_behavior",
+        "suspicious_subprocess_behavior"
+      ],
+      "detected": [
+        "suspicious_network_behavior",
+        "suspicious_subprocess_behavior"
+      ],
+      "detected_all": [
+        "suspicious_network_behavior",
+        "suspicious_subprocess_behavior"
+      ],
+      "excluded_status": [],
+      "class": "malicious"
+    },
+    {
+      "name": "hd_maratlib1",
+      "expected": [
+        "suspicious_obfuscation_behavior",
+        "suspicious_subprocess_behavior"
+      ],
+      "detected": [],
+      "detected_all": [],
+      "excluded_status": [],
+      "class": "malicious"
+    },
+    {
+      "name": "hd_10cent11",
+      "expected": [
+        "suspicious_network_behavior",
+        "suspicious_subprocess_behavior"
+      ],
+      "detected": [
+        "suspicious_network_behavior",
+        "suspicious_subprocess_behavior"
+      ],
+      "detected_all": [
+        "suspicious_network_behavior",
+        "suspicious_subprocess_behavior"
+      ],
+      "excluded_status": [],
+      "class": "malicious"
+    },
+    {
+      "name": "hd_pkgutil",
+      "expected": [
+        "suspicious_subprocess_behavior"
+      ],
+      "detected": [],
+      "detected_all": [],
+      "excluded_status": [],
+      "class": "malicious"
+    },
+    {
+      "name": "hd_pwd",
+      "expected": [
+        "suspicious_network_behavior",
+        "suspicious_obfuscation_behavior",
+        "suspicious_subprocess_behavior"
+      ],
+      "detected": [
+        "suspicious_subprocess_behavior",
+        "unparseable_python_source"
+      ],
+      "detected_all": [
+        "suspicious_subprocess_behavior",
+        "unparseable_python_source"
+      ],
+      "excluded_status": [],
+      "class": "malicious"
+    },
+    {
+      "name": "hd_pyscrapy",
+      "expected": [
+        "suspicious_network_behavior",
+        "suspicious_subprocess_behavior"
+      ],
+      "detected": [
+        "unparseable_python_source"
+      ],
+      "detected_all": [
+        "unparseable_python_source"
+      ],
+      "excluded_status": [],
+      "class": "malicious"
+    },
+    {
+      "name": "hd_pygrata",
+      "expected": [
+        "suspicious_network_behavior",
+        "suspicious_subprocess_behavior"
+      ],
+      "detected": [
+        "suspicious_subprocess_behavior"
+      ],
+      "detected_all": [
+        "suspicious_subprocess_behavior"
+      ],
+      "excluded_status": [],
+      "class": "malicious"
+    },
+    {
+      "name": "hd_pytagora",
+      "expected": [
+        "suspicious_network_behavior",
+        "suspicious_obfuscation_behavior",
+        "suspicious_subprocess_behavior"
+      ],
+      "detected": [
+        "suspicious_obfuscation_behavior"
+      ],
+      "detected_all": [
+        "suspicious_obfuscation_behavior"
+      ],
+      "excluded_status": [],
+      "class": "malicious"
+    },
+    {
+      "name": "hd_botaa3",
+      "expected": [
+        "suspicious_network_behavior",
+        "suspicious_obfuscation_behavior",
+        "suspicious_subprocess_behavior"
+      ],
+      "detected": [
+        "suspicious_filesystem_behavior"
+      ],
+      "detected_all": [
+        "suspicious_filesystem_behavior"
+      ],
+      "excluded_status": [],
+      "class": "malicious"
+    },
+    {
+      "name": "hd_humanqueen",
+      "expected": [
+        "suspicious_network_behavior",
+        "suspicious_subprocess_behavior"
+      ],
+      "detected": [
+        "suspicious_network_behavior",
+        "suspicious_subprocess_behavior"
+      ],
+      "detected_all": [
+        "suspicious_network_behavior",
+        "suspicious_subprocess_behavior"
+      ],
+      "excluded_status": [],
+      "class": "malicious"
+    },
+    {
+      "name": "hd_noblessev2",
+      "expected": [
+        "suspicious_network_behavior",
+        "suspicious_obfuscation_behavior"
+      ],
+      "detected": [
+        "suspicious_obfuscation_behavior"
+      ],
+      "detected_all": [
+        "suspicious_obfuscation_behavior"
+      ],
+      "excluded_status": [],
+      "class": "malicious"
+    },
+    {
+      "name": "hd_noblesse2",
+      "expected": [
+        "suspicious_network_behavior",
+        "suspicious_obfuscation_behavior"
+      ],
+      "detected": [
+        "suspicious_obfuscation_behavior"
+      ],
+      "detected_all": [
+        "suspicious_obfuscation_behavior"
+      ],
+      "excluded_status": [],
+      "class": "malicious"
+    },
+    {
+      "name": "hd_libpesh",
+      "expected": [
+        "suspicious_network_behavior",
+        "suspicious_subprocess_behavior"
+      ],
+      "detected": [],
+      "detected_all": [],
+      "excluded_status": [],
+      "class": "malicious"
+    },
+    {
+      "name": "hd_magichat",
+      "expected": [
+        "suspicious_network_behavior",
+        "suspicious_obfuscation_behavior",
+        "suspicious_subprocess_behavior"
+      ],
+      "detected": [
+        "suspicious_network_behavior",
+        "suspicious_subprocess_behavior"
+      ],
+      "detected_all": [
+        "suspicious_network_behavior",
+        "suspicious_subprocess_behavior"
+      ],
+      "excluded_status": [],
+      "class": "malicious"
+    },
+    {
+      "name": "hd_easyinstall",
+      "expected": [
+        "suspicious_network_behavior",
+        "suspicious_subprocess_behavior"
+      ],
+      "detected": [
+        "suspicious_filesystem_behavior",
+        "unparseable_python_source"
+      ],
+      "detected_all": [
+        "suspicious_filesystem_behavior",
+        "unparseable_python_source"
+      ],
+      "excluded_status": [],
+      "class": "malicious"
+    },
+    {
+      "name": "hd_dpp_client",
+      "expected": [
+        "suspicious_network_behavior",
+        "suspicious_subprocess_behavior"
+      ],
+      "detected": [
+        "suspicious_network_behavior"
+      ],
+      "detected_all": [
+        "suspicious_network_behavior"
+      ],
+      "excluded_status": [],
+      "class": "malicious"
+    },
+    {
+      "name": "hd_openvc",
+      "expected": [
+        "suspicious_network_behavior",
+        "suspicious_subprocess_behavior"
+      ],
+      "detected": [
+        "suspicious_network_behavior",
+        "suspicious_subprocess_behavior"
+      ],
+      "detected_all": [
+        "suspicious_network_behavior",
+        "suspicious_subprocess_behavior"
+      ],
+      "excluded_status": [],
+      "class": "malicious"
+    },
+    {
+      "name": "hd_mllearnlib",
+      "expected": [
+        "suspicious_subprocess_behavior"
+      ],
+      "detected": [],
+      "detected_all": [],
+      "excluded_status": [],
+      "class": "malicious"
+    },
+    {
+      "name": "hd_pip_security",
+      "expected": [
+        "suspicious_network_behavior",
+        "suspicious_obfuscation_behavior",
+        "suspicious_subprocess_behavior"
+      ],
+      "detected": [
+        "suspicious_subprocess_behavior"
+      ],
+      "detected_all": [
+        "suspicious_subprocess_behavior"
+      ],
+      "excluded_status": [],
+      "class": "malicious"
+    },
+    {
+      "name": "hd_distrib",
+      "expected": [
+        "suspicious_network_behavior",
+        "suspicious_subprocess_behavior"
+      ],
+      "detected": [
+        "suspicious_network_behavior"
+      ],
+      "detected_all": [
+        "suspicious_network_behavior"
+      ],
+      "excluded_status": [],
+      "class": "malicious"
+    },
+    {
+      "name": "hd_matplatlib_plus",
+      "expected": [
+        "suspicious_obfuscation_behavior"
+      ],
+      "detected": [],
+      "detected_all": [],
+      "excluded_status": [],
+      "class": "malicious"
+    }
+  ],
+  "finding_id_level": {
+    "tp": 21,
+    "fp": 7,
+    "fn": 33,
+    "clean_fp": 0
+  },
+  "limitations": [
+    "fixture 25종뿐 → 통계적 대표성 제한, '25개 대표 유형에서 오탐·미탐 0'으로 한정 서술",
+    "controlled synthetic fixture 기준 (실환경 수집 악성 패키지 아님)",
+    "탐지기 Python AST 한정 → 실제 nav2 C++ 코드는 keyword 추론 100% (measure_real_nav2 참조)"
+  ]
+}

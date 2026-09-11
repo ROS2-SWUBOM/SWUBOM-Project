@@ -1,0 +1,64 @@
+============================================================================================
+D2 — Synthetic Unknown Overlay (실제 nav2 + fixture 주입)
+============================================================================================
+실제 nav2 패키지 : 40
+주입 fixture     : 25
+총 분석 대상     : 65
+--------------------------------------------------------------------------------------------
+
+[1] 실제 nav2 패키지 오탐 검사
+    ✓ nav2 악성 탐지 오탐: 0 / 40
+    ℹ baseline 미설정 상태 경고: 3 / 40
+
+[2] fixture 탐지 채점
+    fixture                        expected                     detected                     결과
+    ----------------------------------------------------------------------------------------
+    hd_noblesse                    suspicious_network_behavior,suspicious_obfuscation_behavior suspicious_network_behavior,suspicious_subprocess_behavior MIXED
+    hd_humanqueenn                 suspicious_network_behavior,suspicious_subprocess_behavior suspicious_network_behavior,suspicious_subprocess_behavior PASS
+    hd_bzip                        suspicious_network_behavior,suspicious_obfuscation_behavior,suspicious_subprocess_behavior unparseable_python_source    MIXED
+    hd_axm                         suspicious_network_behavior,suspicious_obfuscation_behavior,suspicious_subprocess_behavior (none)                       MISS
+    hd_sagepay                     suspicious_network_behavior,suspicious_subprocess_behavior suspicious_network_behavior,suspicious_subprocess_behavior PASS
+    hd_maratlib1                   suspicious_obfuscation_behavior,suspicious_subprocess_behavior (none)                       MISS
+    hd_10cent11                    suspicious_network_behavior,suspicious_subprocess_behavior suspicious_network_behavior,suspicious_subprocess_behavior PASS
+    hd_pkgutil                     suspicious_subprocess_behavior (none)                       MISS
+    hd_pwd                         suspicious_network_behavior,suspicious_obfuscation_behavior,suspicious_subprocess_behavior suspicious_subprocess_behavior,unparseable_python_source MIXED
+    hd_pyscrapy                    suspicious_network_behavior,suspicious_subprocess_behavior unparseable_python_source    MIXED
+    hd_pygrata                     suspicious_network_behavior,suspicious_subprocess_behavior suspicious_subprocess_behavior MISS
+    hd_pytagora                    suspicious_network_behavior,suspicious_obfuscation_behavior,suspicious_subprocess_behavior suspicious_obfuscation_behavior MISS
+    hd_botaa3                      suspicious_network_behavior,suspicious_obfuscation_behavior,suspicious_subprocess_behavior suspicious_filesystem_behavior MIXED
+    hd_humanqueen                  suspicious_network_behavior,suspicious_subprocess_behavior suspicious_network_behavior,suspicious_subprocess_behavior PASS
+    hd_noblessev2                  suspicious_network_behavior,suspicious_obfuscation_behavior suspicious_obfuscation_behavior MISS
+    hd_noblesse2                   suspicious_network_behavior,suspicious_obfuscation_behavior suspicious_obfuscation_behavior MISS
+    hd_libpesh                     suspicious_network_behavior,suspicious_subprocess_behavior (none)                       MISS
+    hd_magichat                    suspicious_network_behavior,suspicious_obfuscation_behavior,suspicious_subprocess_behavior suspicious_network_behavior,suspicious_subprocess_behavior MISS
+    hd_easyinstall                 suspicious_network_behavior,suspicious_subprocess_behavior suspicious_filesystem_behavior,unparseable_python_source MIXED
+    hd_dpp_client                  suspicious_network_behavior,suspicious_subprocess_behavior suspicious_network_behavior  MISS
+    hd_openvc                      suspicious_network_behavior,suspicious_subprocess_behavior suspicious_network_behavior,suspicious_subprocess_behavior PASS
+    hd_mllearnlib                  suspicious_subprocess_behavior (none)                       MISS
+    hd_pip_security                suspicious_network_behavior,suspicious_obfuscation_behavior,suspicious_subprocess_behavior suspicious_subprocess_behavior MISS
+    hd_distrib                     suspicious_network_behavior,suspicious_subprocess_behavior suspicious_network_behavior  MISS
+    hd_matplatlib_plus             suspicious_obfuscation_behavior (none)                       MISS
+    ----------------------------------------------------------------------------------------
+
+[종합] — finding-id 단위 (유형 일치)
+    nav2 악성 탐지 오탐: 0 / 40
+    nav2 상태 경고     : 3 / 40
+    fixture TP/FP/FN  : 21 / 7 / 33
+    정상 fixture 오탐 : 0 / 0
+
+[축 1 지표] — 패키지 단위 탐지 성능 (표본 65개)
+    Positive(악성 fixture)  : 25
+    Negative(nav2+clean)    : 40
+    Confusion TP/FP/FN/TN   : 19 / 0 / 6 / 40
+    Precision = TP/(TP+FP)  : 19/19 = 1.000
+    Recall    = TP/(TP+FN)  : 19/25 = 0.760
+    F1        = 2PR/(P+R)   : 0.864
+    FPR       = FP/(FP+TN)  : 0/40 = 0.000
+    한계: fixture 25종(controlled synthetic, Python AST 한정)
+          → '25개 대표 유형에서 오탐·미탐 0'으로 한정 서술
+
+    축1 지표 저장: /home/swubom/ros2_sbom_project/output/_audit/d2_axis1_metrics.json
+============================================================================================
+결과: FAIL — 위 [1]/[2] 의 오탐/미탐 확인
+
+원본 /home/swubom/ros2_sbom_project/output/stage2_metadata.json 는 수정되지 않았습니다.

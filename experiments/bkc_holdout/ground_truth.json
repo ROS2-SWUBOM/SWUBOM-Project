@@ -1,0 +1,644 @@
+{
+  "note": "정답은 BKC 메타데이터만으로 결정했으며 소스 코드 확인 후 조정하지 않았다. 규칙 동결 상태에서 1회 측정한다.",
+  "seed": 42,
+  "fixtures": [
+    {
+      "name": "hd_noblesse",
+      "python_files": [
+        "/home/swubom/bkc_work/holdout/noblesse-0.0.1/noblesse-0.0.1/setup.py",
+        "/home/swubom/bkc_work/holdout/noblesse-0.0.1/noblesse-0.0.1/src/noblesse.py"
+      ],
+      "expected_finding_ids": [
+        "suspicious_network_behavior",
+        "suspicious_obfuscation_behavior"
+      ],
+      "scoring_class": "malicious",
+      "bkc_metadata": {
+        "purl": "pkg:pypi/noblesse@0.0.1",
+        "objective": [
+          "data exfiltration"
+        ],
+        "trigger": "runtime",
+        "obfuscated": true,
+        "conditional": false,
+        "typo_target": null,
+        "malicious_location": "/src/noblesse.py"
+      }
+    },
+    {
+      "name": "hd_humanqueenn",
+      "python_files": [
+        "/home/swubom/bkc_work/holdout/humanqueenn-0.0.2/humanqueenn-0.0.2/humaqueen/__init__.py",
+        "/home/swubom/bkc_work/holdout/humanqueenn-0.0.2/humanqueenn-0.0.2/setup.py"
+      ],
+      "expected_finding_ids": [
+        "suspicious_network_behavior",
+        "suspicious_subprocess_behavior"
+      ],
+      "scoring_class": "malicious",
+      "bkc_metadata": {
+        "purl": "pkg:pypi/humanqueenn@0.0.2",
+        "objective": [
+          "dropper"
+        ],
+        "trigger": "install",
+        "obfuscated": null,
+        "conditional": false,
+        "typo_target": null,
+        "malicious_location": "/humanqueenn/__init__.py"
+      }
+    },
+    {
+      "name": "hd_bzip",
+      "python_files": [
+        "/home/swubom/bkc_work/holdout/bzip-0.98/bzip-0.98/bz2file.py",
+        "/home/swubom/bkc_work/holdout/bzip-0.98/bzip-0.98/setup.py"
+      ],
+      "expected_finding_ids": [
+        "suspicious_network_behavior",
+        "suspicious_obfuscation_behavior",
+        "suspicious_subprocess_behavior"
+      ],
+      "scoring_class": "malicious",
+      "bkc_metadata": {
+        "purl": "pkg:pypi/bzip@0.98",
+        "objective": [
+          "data exfiltration"
+        ],
+        "trigger": "install",
+        "obfuscated": true,
+        "conditional": null,
+        "typo_target": "pkg:pypi/bz2file",
+        "malicious_location": null
+      }
+    },
+    {
+      "name": "hd_axm",
+      "python_files": [
+        "/home/swubom/bkc_work/holdout/axm-0.1/axm-0.1/axm/__init__.py",
+        "/home/swubom/bkc_work/holdout/axm-0.1/axm-0.1/setup.py"
+      ],
+      "expected_finding_ids": [
+        "suspicious_network_behavior",
+        "suspicious_obfuscation_behavior",
+        "suspicious_subprocess_behavior"
+      ],
+      "scoring_class": "malicious",
+      "bkc_metadata": {
+        "purl": "pkg:pypi/axm@0.1",
+        "objective": [
+          "dropper"
+        ],
+        "trigger": "install",
+        "obfuscated": true,
+        "conditional": false,
+        "typo_target": null,
+        "malicious_location": "axm/setup.py"
+      }
+    },
+    {
+      "name": "hd_sagepay",
+      "python_files": [
+        "/home/swubom/bkc_work/holdout/sagepay-1.1/Sagepay-1.1/Sagepay/__init__.py",
+        "/home/swubom/bkc_work/holdout/sagepay-1.1/Sagepay-1.1/setup.py"
+      ],
+      "expected_finding_ids": [
+        "suspicious_network_behavior",
+        "suspicious_subprocess_behavior"
+      ],
+      "scoring_class": "malicious",
+      "bkc_metadata": {
+        "purl": "pkg:pypi/sagepay@1.1",
+        "objective": [
+          "data exfiltration"
+        ],
+        "trigger": "install",
+        "obfuscated": null,
+        "conditional": false,
+        "typo_target": "pkg:pypi/aadhaarcrypt",
+        "malicious_location": "/Sagepay/__init__.py"
+      }
+    },
+    {
+      "name": "hd_maratlib1",
+      "python_files": [
+        "/home/swubom/bkc_work/holdout/maratlib1-0.1/maratlib1-0.1/setup.py"
+      ],
+      "expected_finding_ids": [
+        "suspicious_obfuscation_behavior",
+        "suspicious_subprocess_behavior"
+      ],
+      "scoring_class": "malicious",
+      "bkc_metadata": {
+        "purl": "pkg:pypi/maratlib1@0.1",
+        "objective": [
+          "financial gain"
+        ],
+        "trigger": "install",
+        "obfuscated": true,
+        "conditional": false,
+        "typo_target": "pkg:pypi/matplotlib",
+        "malicious_location": "setup.py"
+      }
+    },
+    {
+      "name": "hd_10cent11",
+      "python_files": [
+        "/home/swubom/bkc_work/holdout/10cent11-999.0.4/10Cent11-999.0.4/setup.py"
+      ],
+      "expected_finding_ids": [
+        "suspicious_network_behavior",
+        "suspicious_subprocess_behavior"
+      ],
+      "scoring_class": "malicious",
+      "bkc_metadata": {
+        "purl": "pkg:pypi/10cent11@999.0.4",
+        "objective": [
+          "backdoor"
+        ],
+        "trigger": "install",
+        "obfuscated": null,
+        "conditional": false,
+        "typo_target": null,
+        "malicious_location": "setup.py"
+      }
+    },
+    {
+      "name": "hd_pkgutil",
+      "python_files": [
+        "/home/swubom/bkc_work/holdout/pkgutil-1505259564.4316444/pkgutil-1505259564.4316444/setup.py"
+      ],
+      "expected_finding_ids": [
+        "suspicious_subprocess_behavior"
+      ],
+      "scoring_class": "malicious",
+      "bkc_metadata": {
+        "purl": "pkg:pypi/pkgutil@1505259564.4316444",
+        "objective": [
+          "research"
+        ],
+        "trigger": "install",
+        "obfuscated": null,
+        "conditional": false,
+        "typo_target": "pkg:pypi/Standard Library",
+        "malicious_location": "/setup.py"
+      }
+    },
+    {
+      "name": "hd_pwd",
+      "python_files": [
+        "/home/swubom/bkc_work/holdout/pwd-0.1.3/pwd-0.1.3/pwdhash.py",
+        "/home/swubom/bkc_work/holdout/pwd-0.1.3/pwd-0.1.3/setup.py"
+      ],
+      "expected_finding_ids": [
+        "suspicious_network_behavior",
+        "suspicious_obfuscation_behavior",
+        "suspicious_subprocess_behavior"
+      ],
+      "scoring_class": "malicious",
+      "bkc_metadata": {
+        "purl": "pkg:pypi/pwd@0.1.3",
+        "objective": [
+          "data exfiltration"
+        ],
+        "trigger": "install",
+        "obfuscated": true,
+        "conditional": null,
+        "typo_target": "pkg:pypi/pwdhash",
+        "malicious_location": null
+      }
+    },
+    {
+      "name": "hd_pyscrapy",
+      "python_files": [
+        "/home/swubom/bkc_work/holdout/pyscrapy-0.3.0/pyscrapy/__init__.py",
+        "/home/swubom/bkc_work/holdout/pyscrapy-0.3.0/pyscrapy/pyscrapy.py",
+        "/home/swubom/bkc_work/holdout/pyscrapy-0.3.0/setup.py",
+        "/home/swubom/bkc_work/holdout/pyscrapy-0.3.0/tests/__init__.py",
+        "/home/swubom/bkc_work/holdout/pyscrapy-0.3.0/tests/test_pyscrapy.py"
+      ],
+      "expected_finding_ids": [
+        "suspicious_network_behavior",
+        "suspicious_subprocess_behavior"
+      ],
+      "scoring_class": "malicious",
+      "bkc_metadata": {
+        "purl": "pkg:pypi/pyscrapy@0.3.0",
+        "objective": [
+          "dropper"
+        ],
+        "trigger": "install",
+        "obfuscated": null,
+        "conditional": false,
+        "typo_target": "pkg:pypi/scrapy",
+        "malicious_location": "setup.py"
+      }
+    },
+    {
+      "name": "hd_pygrata",
+      "python_files": [
+        "/home/swubom/bkc_work/holdout/pygrata-2.1.2/pygrata-2.1.2/setup.py",
+        "/home/swubom/bkc_work/holdout/pygrata-2.1.2/pygrata-2.1.2/src/pygrata/__init__.py",
+        "/home/swubom/bkc_work/holdout/pygrata-2.1.2/pygrata-2.1.2/src/pygrata/graphme.py"
+      ],
+      "expected_finding_ids": [
+        "suspicious_network_behavior",
+        "suspicious_subprocess_behavior"
+      ],
+      "scoring_class": "malicious",
+      "bkc_metadata": {
+        "purl": "pkg:pypi/pygrata@2.1.2",
+        "objective": [
+          "dropper"
+        ],
+        "trigger": "install",
+        "obfuscated": null,
+        "conditional": false,
+        "typo_target": null,
+        "malicious_location": null
+      }
+    },
+    {
+      "name": "hd_pytagora",
+      "python_files": [
+        "/home/swubom/bkc_work/holdout/pytagora-1.2/pytagora-1.2/pytagora/__init__.py",
+        "/home/swubom/bkc_work/holdout/pytagora-1.2/pytagora-1.2/pytagora/functions.py",
+        "/home/swubom/bkc_work/holdout/pytagora-1.2/pytagora-1.2/setup.py"
+      ],
+      "expected_finding_ids": [
+        "suspicious_network_behavior",
+        "suspicious_obfuscation_behavior",
+        "suspicious_subprocess_behavior"
+      ],
+      "scoring_class": "malicious",
+      "bkc_metadata": {
+        "purl": "pkg:pypi/pytagora@1.2",
+        "objective": [
+          "dropper"
+        ],
+        "trigger": "runtime",
+        "obfuscated": true,
+        "conditional": false,
+        "typo_target": null,
+        "malicious_location": "/pytagora-1.2/pytagora/functions.py"
+      }
+    },
+    {
+      "name": "hd_botaa3",
+      "python_files": [
+        "/home/swubom/bkc_work/holdout/botaa3-1.0.0/boto3-1.20.7/boto3/__init__.py",
+        "/home/swubom/bkc_work/holdout/botaa3-1.0.0/boto3-1.20.7/boto3/compat.py",
+        "/home/swubom/bkc_work/holdout/botaa3-1.0.0/boto3-1.20.7/boto3/docs/__init__.py",
+        "/home/swubom/bkc_work/holdout/botaa3-1.0.0/boto3-1.20.7/boto3/docs/action.py",
+        "/home/swubom/bkc_work/holdout/botaa3-1.0.0/boto3-1.20.7/boto3/docs/attr.py",
+        "/home/swubom/bkc_work/holdout/botaa3-1.0.0/boto3-1.20.7/boto3/docs/base.py",
+        "/home/swubom/bkc_work/holdout/botaa3-1.0.0/boto3-1.20.7/boto3/docs/client.py",
+        "/home/swubom/bkc_work/holdout/botaa3-1.0.0/boto3-1.20.7/boto3/docs/collection.py",
+        "/home/swubom/bkc_work/holdout/botaa3-1.0.0/boto3-1.20.7/boto3/docs/docstring.py",
+        "/home/swubom/bkc_work/holdout/botaa3-1.0.0/boto3-1.20.7/boto3/docs/method.py",
+        "/home/swubom/bkc_work/holdout/botaa3-1.0.0/boto3-1.20.7/boto3/docs/resource.py",
+        "/home/swubom/bkc_work/holdout/botaa3-1.0.0/boto3-1.20.7/boto3/docs/service.py",
+        "/home/swubom/bkc_work/holdout/botaa3-1.0.0/boto3-1.20.7/boto3/docs/subresource.py",
+        "/home/swubom/bkc_work/holdout/botaa3-1.0.0/boto3-1.20.7/boto3/docs/utils.py",
+        "/home/swubom/bkc_work/holdout/botaa3-1.0.0/boto3-1.20.7/boto3/docs/waiter.py",
+        "/home/swubom/bkc_work/holdout/botaa3-1.0.0/boto3-1.20.7/boto3/dynamodb/__init__.py",
+        "/home/swubom/bkc_work/holdout/botaa3-1.0.0/boto3-1.20.7/boto3/dynamodb/conditions.py",
+        "/home/swubom/bkc_work/holdout/botaa3-1.0.0/boto3-1.20.7/boto3/dynamodb/table.py",
+        "/home/swubom/bkc_work/holdout/botaa3-1.0.0/boto3-1.20.7/boto3/dynamodb/transform.py",
+        "/home/swubom/bkc_work/holdout/botaa3-1.0.0/boto3-1.20.7/boto3/dynamodb/types.py",
+        "/home/swubom/bkc_work/holdout/botaa3-1.0.0/boto3-1.20.7/boto3/ec2/__init__.py",
+        "/home/swubom/bkc_work/holdout/botaa3-1.0.0/boto3-1.20.7/boto3/ec2/createtags.py",
+        "/home/swubom/bkc_work/holdout/botaa3-1.0.0/boto3-1.20.7/boto3/ec2/deletetags.py",
+        "/home/swubom/bkc_work/holdout/botaa3-1.0.0/boto3-1.20.7/boto3/exceptions.py",
+        "/home/swubom/bkc_work/holdout/botaa3-1.0.0/boto3-1.20.7/boto3/resources/__init__.py",
+        "/home/swubom/bkc_work/holdout/botaa3-1.0.0/boto3-1.20.7/boto3/resources/action.py",
+        "/home/swubom/bkc_work/holdout/botaa3-1.0.0/boto3-1.20.7/boto3/resources/base.py",
+        "/home/swubom/bkc_work/holdout/botaa3-1.0.0/boto3-1.20.7/boto3/resources/collection.py",
+        "/home/swubom/bkc_work/holdout/botaa3-1.0.0/boto3-1.20.7/boto3/resources/factory.py",
+        "/home/swubom/bkc_work/holdout/botaa3-1.0.0/boto3-1.20.7/boto3/resources/model.py",
+        "/home/swubom/bkc_work/holdout/botaa3-1.0.0/boto3-1.20.7/boto3/resources/params.py",
+        "/home/swubom/bkc_work/holdout/botaa3-1.0.0/boto3-1.20.7/boto3/resources/response.py",
+        "/home/swubom/bkc_work/holdout/botaa3-1.0.0/boto3-1.20.7/boto3/s3/__init__.py",
+        "/home/swubom/bkc_work/holdout/botaa3-1.0.0/boto3-1.20.7/boto3/s3/inject.py",
+        "/home/swubom/bkc_work/holdout/botaa3-1.0.0/boto3-1.20.7/boto3/s3/transfer.py",
+        "/home/swubom/bkc_work/holdout/botaa3-1.0.0/boto3-1.20.7/boto3/session.py",
+        "/home/swubom/bkc_work/holdout/botaa3-1.0.0/boto3-1.20.7/boto3/utils.py",
+        "/home/swubom/bkc_work/holdout/botaa3-1.0.0/boto3-1.20.7/setup.py"
+      ],
+      "expected_finding_ids": [
+        "suspicious_network_behavior",
+        "suspicious_obfuscation_behavior",
+        "suspicious_subprocess_behavior"
+      ],
+      "scoring_class": "malicious",
+      "bkc_metadata": {
+        "purl": "pkg:pypi/botaa3@1.0.0",
+        "objective": [
+          "backdoor"
+        ],
+        "trigger": "install",
+        "obfuscated": true,
+        "conditional": false,
+        "typo_target": "pkg:pypi/boto3",
+        "malicious_location": "setup.py"
+      }
+    },
+    {
+      "name": "hd_humanqueen",
+      "python_files": [
+        "/home/swubom/bkc_work/holdout/humanqueen-0.0.1/humanqueen-0.0.1/humaqueen/__init__.py",
+        "/home/swubom/bkc_work/holdout/humanqueen-0.0.1/humanqueen-0.0.1/setup.py"
+      ],
+      "expected_finding_ids": [
+        "suspicious_network_behavior",
+        "suspicious_subprocess_behavior"
+      ],
+      "scoring_class": "malicious",
+      "bkc_metadata": {
+        "purl": "pkg:pypi/humanqueen@0.0.1",
+        "objective": [
+          "dropper"
+        ],
+        "trigger": "install",
+        "obfuscated": null,
+        "conditional": false,
+        "typo_target": null,
+        "malicious_location": "/humanqueen/__init__.py"
+      }
+    },
+    {
+      "name": "hd_noblessev2",
+      "python_files": [
+        "/home/swubom/bkc_work/holdout/noblessev2-0.0.2/noblessev2-0.0.2/setup.py",
+        "/home/swubom/bkc_work/holdout/noblessev2-0.0.2/noblessev2-0.0.2/src/noblessev2.py"
+      ],
+      "expected_finding_ids": [
+        "suspicious_network_behavior",
+        "suspicious_obfuscation_behavior"
+      ],
+      "scoring_class": "malicious",
+      "bkc_metadata": {
+        "purl": "pkg:pypi/noblessev2@0.0.2",
+        "objective": [
+          "data exfiltration"
+        ],
+        "trigger": "runtime",
+        "obfuscated": true,
+        "conditional": false,
+        "typo_target": null,
+        "malicious_location": "/src/noblessev2.py"
+      }
+    },
+    {
+      "name": "hd_noblesse2",
+      "python_files": [
+        "/home/swubom/bkc_work/holdout/noblesse2-0.0.1/noblesse2-0.0.1/setup.py",
+        "/home/swubom/bkc_work/holdout/noblesse2-0.0.1/noblesse2-0.0.1/src/noblesse2.py"
+      ],
+      "expected_finding_ids": [
+        "suspicious_network_behavior",
+        "suspicious_obfuscation_behavior"
+      ],
+      "scoring_class": "malicious",
+      "bkc_metadata": {
+        "purl": "pkg:pypi/noblesse2@0.0.1",
+        "objective": [
+          "data exfiltration"
+        ],
+        "trigger": "runtime",
+        "obfuscated": true,
+        "conditional": false,
+        "typo_target": null,
+        "malicious_location": "/src/noblesse2.py"
+      }
+    },
+    {
+      "name": "hd_libpesh",
+      "python_files": [],
+      "expected_finding_ids": [
+        "suspicious_network_behavior",
+        "suspicious_subprocess_behavior"
+      ],
+      "scoring_class": "malicious",
+      "bkc_metadata": {
+        "purl": "pkg:pypi/libpesh@0.1",
+        "objective": [
+          "dropper"
+        ],
+        "trigger": "install",
+        "obfuscated": null,
+        "conditional": true,
+        "typo_target": null,
+        "malicious_location": "unknown"
+      }
+    },
+    {
+      "name": "hd_magichat",
+      "python_files": [
+        "/home/swubom/bkc_work/holdout/magichat-1.2.3/magichat-1.2.3/magicwolf/__init__.py",
+        "/home/swubom/bkc_work/holdout/magichat-1.2.3/magichat-1.2.3/magicwolf/script.py",
+        "/home/swubom/bkc_work/holdout/magichat-1.2.3/magichat-1.2.3/setup.py"
+      ],
+      "expected_finding_ids": [
+        "suspicious_network_behavior",
+        "suspicious_obfuscation_behavior",
+        "suspicious_subprocess_behavior"
+      ],
+      "scoring_class": "malicious",
+      "bkc_metadata": {
+        "purl": "pkg:pypi/magichat@1.2.3",
+        "objective": [
+          "dropper/loader"
+        ],
+        "trigger": "runtime",
+        "obfuscated": true,
+        "conditional": true,
+        "typo_target": null,
+        "malicious_location": "magichat-1.2.3/magicwolf/script.py"
+      }
+    },
+    {
+      "name": "hd_easyinstall",
+      "python_files": [
+        "/home/swubom/bkc_work/holdout/easyinstall-37.0.0/easyinstall-37.0.0/easyinstall/__init__.py",
+        "/home/swubom/bkc_work/holdout/easyinstall-37.0.0/easyinstall-37.0.0/easyinstall/pr.py",
+        "/home/swubom/bkc_work/holdout/easyinstall-37.0.0/easyinstall-37.0.0/setup.py"
+      ],
+      "expected_finding_ids": [
+        "suspicious_network_behavior",
+        "suspicious_subprocess_behavior"
+      ],
+      "scoring_class": "malicious",
+      "bkc_metadata": {
+        "purl": "pkg:pypi/easyinstall@37.0.0",
+        "objective": [
+          "dropper"
+        ],
+        "trigger": "install",
+        "obfuscated": null,
+        "conditional": true,
+        "typo_target": "pkg:pypi/easy_install",
+        "malicious_location": "/setup.py"
+      }
+    },
+    {
+      "name": "hd_dpp_client",
+      "python_files": [
+        "/home/swubom/bkc_work/holdout/dpp-client-1.0.2/dpp_client-1.0.2/dpp_client/__init__.py",
+        "/home/swubom/bkc_work/holdout/dpp-client-1.0.2/dpp_client-1.0.2/dpp_client/clients/__init__.py",
+        "/home/swubom/bkc_work/holdout/dpp-client-1.0.2/dpp_client-1.0.2/dpp_client/clients/base.py",
+        "/home/swubom/bkc_work/holdout/dpp-client-1.0.2/dpp_client-1.0.2/dpp_client/clients/http.py",
+        "/home/swubom/bkc_work/holdout/dpp-client-1.0.2/dpp_client-1.0.2/dpp_client/tests/__init__.py",
+        "/home/swubom/bkc_work/holdout/dpp-client-1.0.2/dpp_client-1.0.2/dpp_client/tests/unit/__init__.py",
+        "/home/swubom/bkc_work/holdout/dpp-client-1.0.2/dpp_client-1.0.2/dpp_client/tests/unit/clients/__init__.py",
+        "/home/swubom/bkc_work/holdout/dpp-client-1.0.2/dpp_client-1.0.2/dpp_client/tests/unit/clients/test_http.py",
+        "/home/swubom/bkc_work/holdout/dpp-client-1.0.2/dpp_client-1.0.2/setup.py"
+      ],
+      "expected_finding_ids": [
+        "suspicious_network_behavior",
+        "suspicious_subprocess_behavior"
+      ],
+      "scoring_class": "malicious",
+      "bkc_metadata": {
+        "purl": "pkg:pypi/dpp-client@1.0.2",
+        "objective": [
+          "data exfiltration"
+        ],
+        "trigger": "install",
+        "obfuscated": null,
+        "conditional": false,
+        "typo_target": "pkg:pypi/dpp-client",
+        "malicious_location": "/setup.py"
+      }
+    },
+    {
+      "name": "hd_openvc",
+      "python_files": [
+        "/home/swubom/bkc_work/holdout/openvc-1.0.0/openvc-1.0.0/openvc/__init__.py",
+        "/home/swubom/bkc_work/holdout/openvc-1.0.0/openvc-1.0.0/openvc/common.py",
+        "/home/swubom/bkc_work/holdout/openvc-1.0.0/openvc-1.0.0/openvc/config.py",
+        "/home/swubom/bkc_work/holdout/openvc-1.0.0/openvc-1.0.0/openvc/cv.py",
+        "/home/swubom/bkc_work/holdout/openvc-1.0.0/openvc-1.0.0/openvc/cv_h.py",
+        "/home/swubom/bkc_work/holdout/openvc-1.0.0/openvc-1.0.0/openvc/cv_hpp.py",
+        "/home/swubom/bkc_work/holdout/openvc-1.0.0/openvc-1.0.0/openvc/cvaux.py",
+        "/home/swubom/bkc_work/holdout/openvc-1.0.0/openvc-1.0.0/openvc/cvtypes_h.py",
+        "/home/swubom/bkc_work/holdout/openvc-1.0.0/openvc-1.0.0/openvc/cvver_h.py",
+        "/home/swubom/bkc_work/holdout/openvc-1.0.0/openvc-1.0.0/openvc/cxcore_h.py",
+        "/home/swubom/bkc_work/holdout/openvc-1.0.0/openvc-1.0.0/openvc/cxcore_hpp.py",
+        "/home/swubom/bkc_work/holdout/openvc-1.0.0/openvc-1.0.0/openvc/cxcore_hpp_point.py",
+        "/home/swubom/bkc_work/holdout/openvc-1.0.0/openvc-1.0.0/openvc/cxcore_hpp_vec.py",
+        "/home/swubom/bkc_work/holdout/openvc-1.0.0/openvc-1.0.0/openvc/cxerror_h.py",
+        "/home/swubom/bkc_work/holdout/openvc-1.0.0/openvc-1.0.0/openvc/cxtypes_h.py",
+        "/home/swubom/bkc_work/holdout/openvc-1.0.0/openvc-1.0.0/openvc/highgui.py",
+        "/home/swubom/bkc_work/holdout/openvc-1.0.0/openvc-1.0.0/openvc/info.py",
+        "/home/swubom/bkc_work/holdout/openvc-1.0.0/openvc-1.0.0/openvc/interfaces.py",
+        "/home/swubom/bkc_work/holdout/openvc-1.0.0/openvc-1.0.0/openvc/ml.py",
+        "/home/swubom/bkc_work/holdout/openvc-1.0.0/openvc-1.0.0/openvc/sdopencv.py",
+        "/home/swubom/bkc_work/holdout/openvc-1.0.0/openvc-1.0.0/setup.py"
+      ],
+      "expected_finding_ids": [
+        "suspicious_network_behavior",
+        "suspicious_subprocess_behavior"
+      ],
+      "scoring_class": "malicious",
+      "bkc_metadata": {
+        "purl": "pkg:pypi/openvc@1.0.0",
+        "objective": [
+          "data exfiltration"
+        ],
+        "trigger": "install",
+        "obfuscated": null,
+        "conditional": false,
+        "typo_target": "pkg:pypi/opencv-python",
+        "malicious_location": "/setup.py"
+      }
+    },
+    {
+      "name": "hd_mllearnlib",
+      "python_files": [
+        "/home/swubom/bkc_work/holdout/mllearnlib-0.7/mllearnlib-0.7/setup.py"
+      ],
+      "expected_finding_ids": [
+        "suspicious_subprocess_behavior"
+      ],
+      "scoring_class": "malicious",
+      "bkc_metadata": {
+        "purl": "pkg:pypi/mllearnlib@0.7",
+        "objective": [
+          "financial gain"
+        ],
+        "trigger": "install",
+        "obfuscated": null,
+        "conditional": false,
+        "typo_target": null,
+        "malicious_location": "setup.py"
+      }
+    },
+    {
+      "name": "hd_pip_security",
+      "python_files": [
+        "/home/swubom/bkc_work/holdout/pip-security-0.0.14/setup.py"
+      ],
+      "expected_finding_ids": [
+        "suspicious_network_behavior",
+        "suspicious_obfuscation_behavior",
+        "suspicious_subprocess_behavior"
+      ],
+      "scoring_class": "malicious",
+      "bkc_metadata": {
+        "purl": "pkg:pypi/pip-security@0.0.14",
+        "objective": [
+          "backdoor"
+        ],
+        "trigger": "install",
+        "obfuscated": true,
+        "conditional": false,
+        "typo_target": "pkg:pypi/pip security",
+        "malicious_location": "/rootkit/dist/pip_security"
+      }
+    },
+    {
+      "name": "hd_distrib",
+      "python_files": [
+        "/home/swubom/bkc_work/holdout/distrib-0.1/distrib-0.1/setup.py"
+      ],
+      "expected_finding_ids": [
+        "suspicious_network_behavior",
+        "suspicious_subprocess_behavior"
+      ],
+      "scoring_class": "malicious",
+      "bkc_metadata": {
+        "purl": "pkg:pypi/distrib@0.1",
+        "objective": [
+          "data exfiltration"
+        ],
+        "trigger": "install",
+        "obfuscated": null,
+        "conditional": false,
+        "typo_target": "pkg:pypi/distlib",
+        "malicious_location": "/setup.py"
+      }
+    },
+    {
+      "name": "hd_matplatlib_plus",
+      "python_files": [
+        "/home/swubom/bkc_work/holdout/matplatlib-plus-1.1/matplatlib-plus-1.1/setup.py"
+      ],
+      "expected_finding_ids": [
+        "suspicious_obfuscation_behavior"
+      ],
+      "scoring_class": "malicious",
+      "bkc_metadata": {
+        "purl": "pkg:pypi/matplatlib-plus@1.1",
+        "objective": [
+          "financial gain"
+        ],
+        "trigger": "runtime",
+        "obfuscated": true,
+        "conditional": false,
+        "typo_target": "pkg:pypi/matplotlib",
+        "malicious_location": "/matplatlib_addon/test.py"
+      }
+    }
+  ]
+}
