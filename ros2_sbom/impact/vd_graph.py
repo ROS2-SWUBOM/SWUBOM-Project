@@ -96,6 +96,12 @@ class VDGraph:
         self._adjacency: dict[str, list[VDEdge]] = {}
         self._edge_keys: set[tuple[str, str, str]] = set()
         self.critical_interfaces = _load_critical_interfaces(self.critical_config)
+        self.actuator_nodes = {
+            str(name).strip()
+            for name in _list_values(self.critical_config.get("actuator_nodes"))
+            if str(name).strip()
+        }
+        self._actuator_by_node: dict[str, CriticalInterface] = {}
         self._critical_by_node = {interface.node_id: interface for interface in self.critical_interfaces}
         self._critical_by_pair = {
             (interface.kind, interface.name): interface
@@ -141,11 +147,24 @@ class VDGraph:
 
             pkg_id = f"pkg:{package_name}"
             node_id = _runtime_node_id(node_name, package_name)
+            is_actuator = node_name in self.actuator_nodes
+            if is_actuator:
+                self._actuator_by_node[node_id] = CriticalInterface(
+                    name=node_name,
+                    kind="actuator",
+                    criticality="critical",
+                    weight=1.0,
+                )
             self.add_node(pkg_id, "package", {"name": package_name})
             self.add_node(
                 node_id,
                 "node",
-                {"name": node_name, "package": package_name, "runtime": source_method == InferenceMethod.EXPLICIT},
+                {
+                    "name": node_name,
+                    "package": package_name,
+                    "runtime": source_method == InferenceMethod.EXPLICIT,
+                    "actuator": is_actuator,
+                },
             )
             self.add_edge(pkg_id, node_id, "package_runs_node", 1.0, source, InferenceMethod.EXPLICIT)
 
@@ -163,6 +182,15 @@ class VDGraph:
                     interface_id = f"{kind}:{interface_name}"
                     self.add_node(interface_id, kind, {"name": interface_name, "runtime": True})
                     self.add_edge(node_id, interface_id, edge_kind, source_confidence, source, source_method)
+                    if edge_kind == "node_subscribes_topic":
+                        self.add_edge(
+                            interface_id,
+                            node_id,
+                            "topic_subscribed_by_node",
+                            source_confidence,
+                            source,
+                            source_method,
+                        )
                     self._connect_runtime_critical_alias(
                         observed_id=interface_id,
                         observed_name=interface_name,
@@ -224,10 +252,16 @@ class VDGraph:
         소형 그래프(top-k 미만 경로)에서는 pruning 이 발동하지 않아 결과가 기존과 동일하다.
         추가로 반복 상한(HARD_CAP)을 둬 병리적 그래프에서도 무한 탐색을 막는다.
         """
-        if start_id not in self.nodes or not self.critical_interfaces:
+        if start_id not in self.nodes or (
+            not self.critical_interfaces and not self.actuator_nodes
+        ):
             return []
 
-        max_weight = max((interface.weight for interface in self.critical_interfaces), default=0.0)
+        max_weight = max(
+            [interface.weight for interface in self.critical_interfaces]
+            + [actuator.weight for actuator in self._actuator_by_node.values()],
+            default=0.0,
+        )
         candidates: list[ImpactPath] = []
         best_scores: list[float] = []  # 현재 top-k 점수의 min-heap → best_scores[0] 이 하한
         stack: list[tuple[str, list[str], list[VDEdge], float]] = [(start_id, [start_id], [], 1.0)]
@@ -248,7 +282,10 @@ class VDGraph:
                 if bound < best_scores[0]:
                     continue
 
-            critical = self._critical_by_node.get(current)
+            critical = (
+                self._critical_by_node.get(current)
+                or self._actuator_by_node.get(current)
+            )
             if critical and edges:
                 path = ImpactPath(
                     target_interface=critical.name,
@@ -271,6 +308,10 @@ class VDGraph:
                 continue
 
             for edge in self._adjacency.get(current, []):
+                # Traverse only influence-bearing directions:
+                # dependency -> consumer, and never subscriber -> topic.
+                if edge.kind in {"package_depends_on", "node_subscribes_topic"}:
+                    continue
                 if edge.dst in nodes:
                     continue
                 stack.append((edge.dst, nodes + [edge.dst], edges + [edge], path_confidence * edge.confidence))
@@ -287,7 +328,12 @@ class VDGraph:
         )
 
     def critical_weight(self, interface_name: str, interface_kind: str) -> float:
-        interface = self._critical_by_node.get(f"{interface_kind}:{interface_name}")
+        if interface_kind == "actuator":
+            return 1.0 if interface_name in self.actuator_nodes else 0.0
+
+        interface = self._critical_by_node.get(
+            f"{interface_kind}:{interface_name}"
+        )
         return interface.weight if interface else 0.0
 
     def _is_inferred_only_path(self, edges: list[VDEdge]) -> bool:
@@ -832,4 +878,4 @@ def _confidence(value: dict[str, Any], default: float) -> float:
         return max(0.0, min(float(value.get("confidence", default)), 1.0))
     except (TypeError, ValueError):
         return default
- 
+

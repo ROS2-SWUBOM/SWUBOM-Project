@@ -27,6 +27,9 @@ remapping:
   # 예: /cmd_vel 가 /robot1/cmd_vel 로 remap 돼도 동일 critical 로 인정
   match_base_name: true
 
+actuator_nodes:
+  - /picar_b_bridge
+
 interfaces:
   # ── 직접 구동 제어 (가장 위험) ──
   - name: /cmd_vel

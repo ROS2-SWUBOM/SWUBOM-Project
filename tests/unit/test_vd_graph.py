@@ -275,4 +275,186 @@ def test_partial_runtime_absence_is_inconclusive():
 
     assert report.packages["utility_pkg"][0].impact_status == ImpactStatus.GRAPH_EVIDENCE_MISSING
     assert "runtime graph capture is partial" in report.analysis_limitations[0]
- 
+
+
+def test_shared_dependency_does_not_create_sibling_propagation_path():
+    graph = VDGraph(CRITICAL_CONFIG)
+    graph.build_from_stage2(
+        {
+            "packages": [
+                {
+                    "name": "source_pkg",
+                    "runtime_surface": {"executables": ["source_node"]},
+                    "depends": {"exec": [{"name": "geometry_msgs"}]},
+                },
+                {
+                    "name": "drive_pkg",
+                    "runtime_surface": {
+                        "executables": ["drive_node"],
+                        "published_topics": ["/cmd_vel"],
+                    },
+                    "depends": {"exec": [{"name": "geometry_msgs"}]},
+                },
+            ]
+        }
+    )
+    graph.add_findings(
+        [
+            {
+                "report_id": "d8-sibling",
+                "finding_id": "suspicious_network_behavior",
+                "package_name": "source_pkg",
+                "severity": "high",
+            }
+        ]
+    )
+
+    assert graph.top_k_paths("finding:d8-sibling") == []
+
+
+def test_subscriber_does_not_propagate_to_critical_topic():
+    graph = VDGraph(CRITICAL_CONFIG)
+    graph.build_from_stage2(
+        {
+            "packages": [
+                {
+                    "name": "logger_pkg",
+                    "runtime_surface": {"executables": ["logger_node"]},
+                }
+            ]
+        }
+    )
+    graph.add_runtime_graph(
+        {
+            "source": "runtime_ros_graph",
+            "nodes": [
+                {
+                    "package": "logger_pkg",
+                    "node": "/logger_node",
+                    "subscribers": ["/cmd_vel"],
+                }
+            ],
+        }
+    )
+    graph.add_findings(
+        [
+            {
+                "report_id": "d2-subscriber",
+                "finding_id": "logger_issue",
+                "package_name": "logger_pkg",
+                "severity": "high",
+            }
+        ]
+    )
+
+    assert graph.top_k_paths("finding:d2-subscriber") == []
+
+
+def test_configured_actuator_subscriber_is_reachable_as_node_terminal():
+    config = {
+        **CRITICAL_CONFIG,
+        "actuator_nodes": ["/picar_b_bridge"],
+    }
+    graph = VDGraph(config)
+    graph.build_from_stage2(
+        {
+            "packages": [
+                {
+                    "name": "picar_b_bridge",
+                    "runtime_surface": {"executables": ["bridge"]},
+                }
+            ]
+        }
+    )
+    graph.add_runtime_graph(
+        {
+            "source": "runtime_ros_graph",
+            "nodes": [
+                {
+                    "package": "picar_b_bridge",
+                    "node": "/picar_b_bridge",
+                    "subscribers": ["/cmd_vel", "/picar/estop"],
+                    "publishers": ["/picar/status"],
+                }
+            ],
+        }
+    )
+    graph.add_findings(
+        [
+            {
+                "report_id": "picar-actuator",
+                "finding_id": "hash_mismatch",
+                "package_name": "picar_b_bridge",
+                "severity": "high",
+            }
+        ]
+    )
+
+    paths = graph.top_k_paths("finding:picar-actuator")
+
+    assert paths
+    assert paths[0].target_interface == "/picar_b_bridge"
+    assert paths[0].interface_kind == "actuator"
+    assert all(
+        edge.kind != "node_subscribes_topic"
+        for edge in paths[0].edges
+    )
+
+
+def test_publisher_propagates_through_topic_to_actuator_subscriber():
+    config = {
+        **CRITICAL_CONFIG,
+        "actuator_nodes": ["/hardware_sink"],
+    }
+    graph = VDGraph(config)
+    graph.build_from_stage2(
+        {
+            "packages": [
+                {
+                    "name": "source_pkg",
+                    "runtime_surface": {"executables": ["source_node"]},
+                },
+                {
+                    "name": "sink_pkg",
+                    "runtime_surface": {"executables": ["sink_node"]},
+                },
+            ]
+        }
+    )
+    graph.add_runtime_graph(
+        {
+            "source": "runtime_ros_graph",
+            "nodes": [
+                {
+                    "package": "source_pkg",
+                    "node": "/source_node",
+                    "publishers": ["/relay_signal"],
+                },
+                {
+                    "package": "sink_pkg",
+                    "node": "/hardware_sink",
+                    "subscribers": ["/relay_signal"],
+                },
+            ],
+        }
+    )
+    graph.add_findings(
+        [
+            {
+                "report_id": "d2-publisher-flow",
+                "finding_id": "source_issue",
+                "package_name": "source_pkg",
+                "severity": "high",
+            }
+        ]
+    )
+
+    paths = graph.top_k_paths("finding:d2-publisher-flow")
+
+    assert paths
+    assert paths[0].target_interface == "/hardware_sink"
+    assert paths[0].interface_kind == "actuator"
+    assert any(
+        edge.kind == "topic_subscribed_by_node"
+        for edge in paths[0].edges
+    )
