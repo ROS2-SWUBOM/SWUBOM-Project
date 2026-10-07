@@ -1,0 +1,91 @@
+========================================================================
+report_id: costmap_queue:unverified_known_package
+before: critical_interface_reachable
+after: verified_not_reachable
+target: /cmd_vel
+path:
+  finding:costmap_queue:unverified_known_package -[finding_affects_package]-> pkg:costmap_queue
+  pkg:costmap_queue -[package_depends_on]-> dep:nav2_common
+  dep:nav2_common -[dependency_used_by]-> pkg:nav2_velocity_smoother
+  pkg:nav2_velocity_smoother -[node_publishes_topic]-> topic:/cmd_vel
+========================================================================
+report_id: dwb_msgs:unverified_known_package
+before: critical_interface_reachable
+after: verified_not_reachable
+target: /cmd_vel
+path:
+  finding:dwb_msgs:unverified_known_package -[finding_affects_package]-> pkg:dwb_msgs
+  pkg:dwb_msgs -[package_depends_on]-> dep:nav_msgs
+  dep:nav_msgs -[dependency_used_by]-> pkg:nav2_waypoint_follower
+  pkg:nav2_waypoint_follower -[package_depends_on]-> dep:tf2_ros
+  dep:tf2_ros -[dependency_used_by]-> pkg:nav2_mppi_controller
+  pkg:nav2_mppi_controller -[node_publishes_topic]-> topic:/cmd_vel
+========================================================================
+report_id: nav2_behaviors:unverified_known_package
+before: critical_interface_reachable
+after: verified_not_reachable
+target: /cmd_vel
+path:
+  finding:nav2_behaviors:unverified_known_package -[finding_affects_package]-> pkg:nav2_behaviors
+  pkg:nav2_behaviors -[package_depends_on]-> dep:tf2_geometry_msgs
+  dep:tf2_geometry_msgs -[dependency_used_by]-> pkg:nav2_util
+  pkg:nav2_util -[package_depends_on]-> dep:rclcpp_lifecycle
+  dep:rclcpp_lifecycle -[dependency_used_by]-> pkg:nav2_behavior_tree
+  pkg:nav2_behavior_tree -[node_publishes_topic]-> topic:/cmd_vel
+========================================================================
+report_id: nav2_collision_monitor:unverified_known_package
+before: critical_interface_reachable
+after: verified_not_reachable
+target: /cmd_vel
+path:
+  finding:nav2_collision_monitor:unverified_known_package -[finding_affects_package]-> pkg:nav2_collision_monitor
+  pkg:nav2_collision_monitor -[package_depends_on]-> dep:nav2_costmap_2d
+  dep:nav2_costmap_2d -[dependency_used_by]-> pkg:navigation2
+  pkg:navigation2 -[node_publishes_topic]-> topic:/cmd_vel
+========================================================================
+report_id: nav2_constrained_smoother:unverified_known_package
+before: critical_interface_reachable
+after: verified_not_reachable
+target: /cmd_vel
+path:
+  finding:nav2_constrained_smoother:unverified_known_package -[finding_affects_package]-> pkg:nav2_constrained_smoother
+  pkg:nav2_constrained_smoother -[package_depends_on]-> dep:pluginlib
+  dep:pluginlib -[dependency_used_by]-> pkg:nav2_waypoint_follower
+  pkg:nav2_waypoint_follower -[package_depends_on]-> dep:tf2_ros
+  dep:tf2_ros -[dependency_used_by]-> pkg:nav2_mppi_controller
+  pkg:nav2_mppi_controller -[node_publishes_topic]-> topic:/cmd_vel
+========================================================================
+report_id: nav2_planner:unverified_known_package
+before: critical_interface_reachable
+after: verified_not_reachable
+target: /cmd_vel
+path:
+  finding:nav2_planner:unverified_known_package -[finding_affects_package]-> pkg:nav2_planner
+  pkg:nav2_planner -[package_depends_on]-> dep:nav2_core
+  dep:nav2_core -[dependency_used_by]-> pkg:navigation2
+  pkg:navigation2 -[node_publishes_topic]-> topic:/cmd_vel
+========================================================================
+report_id: nav2_simple_commander:unverified_known_package
+before: critical_interface_reachable
+after: verified_not_reachable
+target: /cmd_vel
+path:
+  finding:nav2_simple_commander:unverified_known_package -[finding_affects_package]-> pkg:nav2_simple_commander
+  pkg:nav2_simple_commander -[package_depends_on]-> dep:lifecycle_msgs
+  dep:lifecycle_msgs -[dependency_used_by]-> pkg:nav2_util
+  pkg:nav2_util -[package_depends_on]-> dep:rclcpp_lifecycle
+  dep:rclcpp_lifecycle -[dependency_used_by]-> pkg:nav2_behavior_tree
+  pkg:nav2_behavior_tree -[node_publishes_topic]-> topic:/cmd_vel
+========================================================================
+report_id: nav_2d_msgs:unverified_known_package
+before: critical_interface_reachable
+after: verified_not_reachable
+target: /cmd_vel
+path:
+  finding:nav_2d_msgs:unverified_known_package -[finding_affects_package]-> pkg:nav_2d_msgs
+  pkg:nav_2d_msgs -[package_depends_on]-> dep:rosidl_default_generators
+  dep:rosidl_default_generators -[dependency_used_by]-> pkg:nav2_msgs
+  pkg:nav2_msgs -[package_depends_on]-> dep:nav2_common
+  dep:nav2_common -[dependency_used_by]-> pkg:nav2_velocity_smoother
+  pkg:nav2_velocity_smoother -[node_publishes_topic]-> topic:/cmd_vel
+========================================================================

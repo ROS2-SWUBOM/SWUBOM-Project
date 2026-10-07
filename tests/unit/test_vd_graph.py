@@ -458,3 +458,83 @@ def test_publisher_propagates_through_topic_to_actuator_subscriber():
         edge.kind == "topic_subscribed_by_node"
         for edge in paths[0].edges
     )
+
+
+def test_picar_three_finding_acceptance_fixture():
+    config = {
+        **CRITICAL_CONFIG,
+        "actuator_nodes": ["/picar_b_bridge"],
+    }
+    graph = VDGraph(config)
+    graph.build_from_stage2(
+        {
+            "packages": [
+                {
+                    "name": "nav2_amc1",
+                    "runtime_surface": {"executables": ["localizer"]},
+                    "depends": {"exec": [{"name": "geometry_msgs"}]},
+                },
+                {
+                    "name": "picar_b_bridge",
+                    "runtime_surface": {"executables": ["bridge"]},
+                    "depends": {"exec": [{"name": "geometry_msgs"}]},
+                },
+            ]
+        }
+    )
+    graph.add_runtime_graph(
+        {
+            "source": "runtime_ros_graph",
+            "nodes": [
+                {
+                    "package": "picar_b_bridge",
+                    "node": "/picar_b_bridge",
+                    "subscribers": ["/cmd_vel", "/picar/estop"],
+                    "publishers": ["/picar/status"],
+                }
+            ],
+        }
+    )
+    graph.add_findings(
+        [
+            {
+                "report_id": "nav2_amc1:suspicious_network_behavior",
+                "finding_id": "suspicious_network_behavior",
+                "package_name": "nav2_amc1",
+                "severity": "high",
+            },
+            {
+                "report_id": "picar_b_bridge:hash_mismatch",
+                "finding_id": "hash_mismatch",
+                "package_name": "picar_b_bridge",
+                "severity": "high",
+            },
+            {
+                "report_id": "picar_b_bridge:modified_known_package",
+                "finding_id": "modified_known_package",
+                "package_name": "picar_b_bridge",
+                "severity": "critical",
+            },
+        ]
+    )
+
+    nav2_paths = graph.top_k_paths(
+        "finding:nav2_amc1:suspicious_network_behavior"
+    )
+    hash_paths = graph.top_k_paths(
+        "finding:picar_b_bridge:hash_mismatch"
+    )
+    modified_paths = graph.top_k_paths(
+        "finding:picar_b_bridge:modified_known_package"
+    )
+
+    assert nav2_paths == []
+
+    for paths in (hash_paths, modified_paths):
+        assert paths
+        assert paths[0].target_interface == "/picar_b_bridge"
+        assert paths[0].interface_kind == "actuator"
+        assert all(
+            edge.kind != "node_subscribes_topic"
+            for edge in paths[0].edges
+        )

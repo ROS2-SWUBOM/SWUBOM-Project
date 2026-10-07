@@ -37,7 +37,7 @@
 
 ## 검증
 
-- 전체 단위 테스트: `100 passed`
+- 전체 단위 테스트: `101 passed`
 - D8 공통 의존성 회귀 테스트 통과
 - 일반 subscriber 비도달 테스트 통과
 - 승인 actuator 종단 도달 테스트 통과
@@ -65,3 +65,56 @@
 - 기존 PiCar Stage 5 결과 또는 `scts_scores.json`
 
 현재 저장소의 대시보드 finding은 표시용 데이터이므로 Stage 4 원본으로 사용하지 않았다.
+
+## 사라진 31건 표본 검사
+
+수정 전 도달했지만 수정 후 비도달로 변경된 finding은 31건이다.
+
+- 31건 모두 `package_depends_on`을 사용한 D8 경로였다.
+- 31건 모두 수정 전 보고된 모든 경로에 차단 대상 엣지가 있었다.
+- D2 경로 또는 설명되지 않는 감소는 0건이었다.
+- 의존성 유형이 다른 8건을 표본 검사했다.
+
+| 표본 | 잘못 건너간 공유 dependency | 연결된 형제 패키지 |
+| --- | --- | --- |
+| `costmap_queue` | `nav2_common` | `nav2_velocity_smoother` |
+| `dwb_msgs` | `nav_msgs` | `nav2_waypoint_follower` |
+| `nav2_behaviors` | `tf2_geometry_msgs` | `nav2_util` |
+| `nav2_collision_monitor` | `nav2_costmap_2d` | `navigation2` |
+| `nav2_constrained_smoother` | `pluginlib` | `nav2_waypoint_follower` |
+| `nav2_planner` | `nav2_core` | `navigation2` |
+| `nav2_simple_commander` | `lifecycle_msgs` | `nav2_util` |
+| `nav_2d_msgs` | `rosidl_default_generators` | `nav2_msgs` |
+
+8건 모두 다음 형태였다.
+
+`finding 패키지 → package_depends_on → 공유 dependency → dependency_used_by → 다른 패키지 → critical interface`
+
+실제 발행·호출 관계 없이 공유 dependency를 통해 형제 패키지로 이동한 경로이므로 제거가 타당하다. 표본에서 정상 영향 경로가 잘린 사례는 발견되지 않았다. 상세 경로는 `disappeared_sample_paths.txt`에 기록했다.
+
+## PiCar 3건 fixture 검증
+
+실데이터 원본을 기다리는 동안 1주차 PiCar 구조를 동일한 이름으로 재현한 회귀 테스트를 추가했다.
+
+| Finding | 기대 결과 | Fixture 결과 |
+| --- | --- | --- |
+| `nav2_amc1:suspicious_network_behavior` | 비도달 | 통과 |
+| `picar_b_bridge:hash_mismatch` | actuator 도달 유지 | 통과 |
+| `picar_b_bridge:modified_known_package` | actuator 도달 유지 | 통과 |
+
+Fixture에는 다음 구조가 포함된다.
+
+- `nav2_amc1`과 `picar_b_bridge`의 `geometry_msgs` 공유
+- `/picar_b_bridge`의 `/cmd_vel`, `/picar/estop` 구독
+- `/picar_b_bridge`의 `/picar/status` 발행
+- `/picar_b_bridge`의 수동 승인 actuator 종단
+
+따라서 D8·D2 로직 검증은 완료됐으며, 원본 artifact 수령 후 동일 3건을 실데이터로 재확인하는 단계만 남았다.
+
+## 인터페이스 엣지 수 구분
+
+- Stage 5 debug graph의 critical interface edge: `10 → 10`
+- 전체 정적 인터페이스 edge `98`: 별도 `static_interface_graph.json`이 현재 저장소에 없어 재검증 보류
+- 전체 CRG edge: `1047 → 1047`
+
+서로 다른 범위의 수치이므로 `10`, `98`, `1047`을 같은 엣지 수로 혼용하지 않는다.
