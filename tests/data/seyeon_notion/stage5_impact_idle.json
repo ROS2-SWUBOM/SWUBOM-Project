@@ -1,0 +1,408 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-10-01T12:32:51.366307+00:00",
+  "analysis_mode": "hybrid",
+  "input_provenance": {
+    "stage2_sha256": "5f2a4b414bf7e0636674b82ab7a2da90d4338c0736043e7fc896bd19c0d2b4ad",
+    "stage4_sha256": "80a21b5da1e093dc16f0b2ab5d2497ac39f851b625c6a9f555403393f055ea03",
+    "critical_config_sha256": "da73a5af7e78ec8d5eb312a97aa66d81004bc6e0c2f3d2c49e052a5e426df039",
+    "runtime_graph_sha256": "5a0451cb64f9d808d0e82130295797e7972f107f0991c347824a53baf97701f0",
+    "runtime_capture": {
+      "coverage": "partial",
+      "launch_profile": "picar_bridge_idle",
+      "missing_components": []
+    }
+  },
+  "coverage": {
+    "total_findings": 3,
+    "findings_mapped_to_file": 3,
+    "findings_mapped_to_package_only": 0,
+    "packages_in_graph": 2,
+    "runtime_nodes_observed": 1,
+    "explicit_interface_edges": 1,
+    "inferred_interface_edges": 0,
+    "source_call_interface_edges": 0,
+    "type_inferred_interface_edges": 0,
+    "unresolved_type_only_interfaces": 0,
+    "unresolved_param_default_topics": 0
+  },
+  "graph_summary": {
+    "node_count": 23,
+    "edge_count": 35
+  },
+  "analysis_limitations": [
+    "runtime graph capture is partial; absent paths are inconclusive"
+  ],
+  "package_classification": {
+    "analyzed_packages": 2,
+    "reachable_packages": 2,
+    "unreachable_packages": 0,
+    "unknown_packages": 0
+  },
+  "packages": {
+    "nav2_amc1": [
+      {
+        "report_id": "nav2_amc1:suspicious_network_behavior@9eac6c",
+        "finding_id": "suspicious_network_behavior",
+        "package_name": "nav2_amc1",
+        "severity": "medium",
+        "finding_confidence": 0.75,
+        "impact_status": "critical_interface_reachable",
+        "impact_score": 0.1139,
+        "risk_band": "low",
+        "factor": {
+          "severity_weight": 0.5,
+          "finding_confidence": 0.75,
+          "criticality_weight": 1.0,
+          "path_confidence": 0.6075,
+          "distance": 6,
+          "distance_decay": 0.5,
+          "impact_score": 0.1139
+        },
+        "best_path": {
+          "target_interface": "/cmd_vel",
+          "interface_kind": "topic",
+          "nodes": [
+            "finding:nav2_amc1:suspicious_network_behavior@9eac6c",
+            "file:nav2_amc1:lib/python3.10/site-packages/nav2_amc1/localizer.py",
+            "pkg:nav2_amc1",
+            "dep:pkg:deb/geometry_msgs",
+            "pkg:picar_b_bridge",
+            "node:/picar_b_bridge",
+            "topic:/cmd_vel"
+          ],
+          "edges": [
+            {
+              "src": "finding:nav2_amc1:suspicious_network_behavior@9eac6c",
+              "dst": "file:nav2_amc1:lib/python3.10/site-packages/nav2_amc1/localizer.py",
+              "kind": "finding_affects_file",
+              "confidence": 0.75,
+              "evidence_source": "stage4_affected_files",
+              "inference_method": "explicit"
+            },
+            {
+              "src": "file:nav2_amc1:lib/python3.10/site-packages/nav2_amc1/localizer.py",
+              "dst": "pkg:nav2_amc1",
+              "kind": "file_belongs_to_package",
+              "confidence": 1.0,
+              "evidence_source": "stage4_affected_files",
+              "inference_method": "explicit"
+            },
+            {
+              "src": "pkg:nav2_amc1",
+              "dst": "dep:pkg:deb/geometry_msgs",
+              "kind": "package_depends_on",
+              "confidence": 0.9,
+              "evidence_source": "stage2_dependencies",
+              "inference_method": "explicit"
+            },
+            {
+              "src": "dep:pkg:deb/geometry_msgs",
+              "dst": "pkg:picar_b_bridge",
+              "kind": "dependency_used_by",
+              "confidence": 0.9,
+              "evidence_source": "stage2_dependencies",
+              "inference_method": "explicit"
+            },
+            {
+              "src": "pkg:picar_b_bridge",
+              "dst": "node:/picar_b_bridge",
+              "kind": "package_runs_node",
+              "confidence": 1.0,
+              "evidence_source": "runtime_ros_graph",
+              "inference_method": "explicit"
+            },
+            {
+              "src": "node:/picar_b_bridge",
+              "dst": "topic:/cmd_vel",
+              "kind": "node_subscribes_topic",
+              "confidence": 1.0,
+              "evidence_source": "runtime_ros_graph",
+              "inference_method": "explicit"
+            }
+          ],
+          "path_confidence": 0.6075,
+          "distance": 6,
+          "inferred_only": false
+        },
+        "alternative_paths": [
+          {
+            "target_interface": "/cmd_vel",
+            "interface_kind": "topic",
+            "nodes": [
+              "finding:nav2_amc1:suspicious_network_behavior@9eac6c",
+              "file:nav2_amc1:lib/python3.10/site-packages/nav2_amc1/localizer.py",
+              "pkg:nav2_amc1",
+              "dep:pkg:deb/rclpy",
+              "pkg:picar_b_bridge",
+              "node:/picar_b_bridge",
+              "topic:/cmd_vel"
+            ],
+            "edges": [
+              {
+                "src": "finding:nav2_amc1:suspicious_network_behavior@9eac6c",
+                "dst": "file:nav2_amc1:lib/python3.10/site-packages/nav2_amc1/localizer.py",
+                "kind": "finding_affects_file",
+                "confidence": 0.75,
+                "evidence_source": "stage4_affected_files",
+                "inference_method": "explicit"
+              },
+              {
+                "src": "file:nav2_amc1:lib/python3.10/site-packages/nav2_amc1/localizer.py",
+                "dst": "pkg:nav2_amc1",
+                "kind": "file_belongs_to_package",
+                "confidence": 1.0,
+                "evidence_source": "stage4_affected_files",
+                "inference_method": "explicit"
+              },
+              {
+                "src": "pkg:nav2_amc1",
+                "dst": "dep:pkg:deb/rclpy",
+                "kind": "package_depends_on",
+                "confidence": 0.9,
+                "evidence_source": "stage2_dependencies",
+                "inference_method": "explicit"
+              },
+              {
+                "src": "dep:pkg:deb/rclpy",
+                "dst": "pkg:picar_b_bridge",
+                "kind": "dependency_used_by",
+                "confidence": 0.9,
+                "evidence_source": "stage2_dependencies",
+                "inference_method": "explicit"
+              },
+              {
+                "src": "pkg:picar_b_bridge",
+                "dst": "node:/picar_b_bridge",
+                "kind": "package_runs_node",
+                "confidence": 1.0,
+                "evidence_source": "runtime_ros_graph",
+                "inference_method": "explicit"
+              },
+              {
+                "src": "node:/picar_b_bridge",
+                "dst": "topic:/cmd_vel",
+                "kind": "node_subscribes_topic",
+                "confidence": 1.0,
+                "evidence_source": "runtime_ros_graph",
+                "inference_method": "explicit"
+              }
+            ],
+            "path_confidence": 0.6075,
+            "distance": 6,
+            "inferred_only": false
+          },
+          {
+            "target_interface": "/cmd_vel",
+            "interface_kind": "topic",
+            "nodes": [
+              "finding:nav2_amc1:suspicious_network_behavior@9eac6c",
+              "file:nav2_amc1:lib/python3.10/site-packages/nav2_amc1/localizer.py",
+              "pkg:nav2_amc1",
+              "dep:geometry_msgs",
+              "pkg:picar_b_bridge",
+              "node:/picar_b_bridge",
+              "topic:/cmd_vel"
+            ],
+            "edges": [
+              {
+                "src": "finding:nav2_amc1:suspicious_network_behavior@9eac6c",
+                "dst": "file:nav2_amc1:lib/python3.10/site-packages/nav2_amc1/localizer.py",
+                "kind": "finding_affects_file",
+                "confidence": 0.75,
+                "evidence_source": "stage4_affected_files",
+                "inference_method": "explicit"
+              },
+              {
+                "src": "file:nav2_amc1:lib/python3.10/site-packages/nav2_amc1/localizer.py",
+                "dst": "pkg:nav2_amc1",
+                "kind": "file_belongs_to_package",
+                "confidence": 1.0,
+                "evidence_source": "stage4_affected_files",
+                "inference_method": "explicit"
+              },
+              {
+                "src": "pkg:nav2_amc1",
+                "dst": "dep:geometry_msgs",
+                "kind": "package_depends_on",
+                "confidence": 0.9,
+                "evidence_source": "stage2_dependencies",
+                "inference_method": "explicit"
+              },
+              {
+                "src": "dep:geometry_msgs",
+                "dst": "pkg:picar_b_bridge",
+                "kind": "dependency_used_by",
+                "confidence": 0.9,
+                "evidence_source": "stage2_dependencies",
+                "inference_method": "explicit"
+              },
+              {
+                "src": "pkg:picar_b_bridge",
+                "dst": "node:/picar_b_bridge",
+                "kind": "package_runs_node",
+                "confidence": 1.0,
+                "evidence_source": "runtime_ros_graph",
+                "inference_method": "explicit"
+              },
+              {
+                "src": "node:/picar_b_bridge",
+                "dst": "topic:/cmd_vel",
+                "kind": "node_subscribes_topic",
+                "confidence": 1.0,
+                "evidence_source": "runtime_ros_graph",
+                "inference_method": "explicit"
+              }
+            ],
+            "path_confidence": 0.6075,
+            "distance": 6,
+            "inferred_only": false
+          }
+        ],
+        "analysis_limitations": []
+      }
+    ],
+    "picar_b_bridge": [
+      {
+        "report_id": "picar_b_bridge:hash_mismatch@02c991",
+        "finding_id": "hash_mismatch",
+        "package_name": "picar_b_bridge",
+        "severity": "high",
+        "finding_confidence": 0.95,
+        "impact_status": "critical_interface_reachable",
+        "impact_score": 0.722,
+        "risk_band": "critical",
+        "factor": {
+          "severity_weight": 0.8,
+          "finding_confidence": 0.95,
+          "criticality_weight": 1.0,
+          "path_confidence": 0.95,
+          "distance": 4,
+          "distance_decay": 1.0,
+          "impact_score": 0.722
+        },
+        "best_path": {
+          "target_interface": "/cmd_vel",
+          "interface_kind": "topic",
+          "nodes": [
+            "finding:picar_b_bridge:hash_mismatch@02c991",
+            "file:picar_b_bridge:lib/picar_b_bridge/bridge",
+            "pkg:picar_b_bridge",
+            "node:/picar_b_bridge",
+            "topic:/cmd_vel"
+          ],
+          "edges": [
+            {
+              "src": "finding:picar_b_bridge:hash_mismatch@02c991",
+              "dst": "file:picar_b_bridge:lib/picar_b_bridge/bridge",
+              "kind": "finding_affects_file",
+              "confidence": 0.95,
+              "evidence_source": "stage4_affected_files",
+              "inference_method": "explicit"
+            },
+            {
+              "src": "file:picar_b_bridge:lib/picar_b_bridge/bridge",
+              "dst": "pkg:picar_b_bridge",
+              "kind": "file_belongs_to_package",
+              "confidence": 1.0,
+              "evidence_source": "stage4_affected_files",
+              "inference_method": "explicit"
+            },
+            {
+              "src": "pkg:picar_b_bridge",
+              "dst": "node:/picar_b_bridge",
+              "kind": "package_runs_node",
+              "confidence": 1.0,
+              "evidence_source": "runtime_ros_graph",
+              "inference_method": "explicit"
+            },
+            {
+              "src": "node:/picar_b_bridge",
+              "dst": "topic:/cmd_vel",
+              "kind": "node_subscribes_topic",
+              "confidence": 1.0,
+              "evidence_source": "runtime_ros_graph",
+              "inference_method": "explicit"
+            }
+          ],
+          "path_confidence": 0.95,
+          "distance": 4,
+          "inferred_only": false
+        },
+        "alternative_paths": [],
+        "analysis_limitations": []
+      },
+      {
+        "report_id": "picar_b_bridge:modified_known_package@02c991",
+        "finding_id": "modified_known_package",
+        "package_name": "picar_b_bridge",
+        "severity": "critical",
+        "finding_confidence": 0.98,
+        "impact_status": "critical_interface_reachable",
+        "impact_score": 0.9604,
+        "risk_band": "critical",
+        "factor": {
+          "severity_weight": 1.0,
+          "finding_confidence": 0.98,
+          "criticality_weight": 1.0,
+          "path_confidence": 0.98,
+          "distance": 4,
+          "distance_decay": 1.0,
+          "impact_score": 0.9604
+        },
+        "best_path": {
+          "target_interface": "/cmd_vel",
+          "interface_kind": "topic",
+          "nodes": [
+            "finding:picar_b_bridge:modified_known_package@02c991",
+            "file:picar_b_bridge:lib/picar_b_bridge/bridge",
+            "pkg:picar_b_bridge",
+            "node:/picar_b_bridge",
+            "topic:/cmd_vel"
+          ],
+          "edges": [
+            {
+              "src": "finding:picar_b_bridge:modified_known_package@02c991",
+              "dst": "file:picar_b_bridge:lib/picar_b_bridge/bridge",
+              "kind": "finding_affects_file",
+              "confidence": 0.98,
+              "evidence_source": "stage4_affected_files",
+              "inference_method": "explicit"
+            },
+            {
+              "src": "file:picar_b_bridge:lib/picar_b_bridge/bridge",
+              "dst": "pkg:picar_b_bridge",
+              "kind": "file_belongs_to_package",
+              "confidence": 1.0,
+              "evidence_source": "stage4_affected_files",
+              "inference_method": "explicit"
+            },
+            {
+              "src": "pkg:picar_b_bridge",
+              "dst": "node:/picar_b_bridge",
+              "kind": "package_runs_node",
+              "confidence": 1.0,
+              "evidence_source": "runtime_ros_graph",
+              "inference_method": "explicit"
+            },
+            {
+              "src": "node:/picar_b_bridge",
+              "dst": "topic:/cmd_vel",
+              "kind": "node_subscribes_topic",
+              "confidence": 1.0,
+              "evidence_source": "runtime_ros_graph",
+              "inference_method": "explicit"
+            }
+          ],
+          "path_confidence": 0.98,
+          "distance": 4,
+          "inferred_only": false
+        },
+        "alternative_paths": [],
+        "analysis_limitations": []
+      }
+    ]
+  },
+  "unmapped_findings": []
+}
+

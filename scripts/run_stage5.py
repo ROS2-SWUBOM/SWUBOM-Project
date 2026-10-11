@@ -61,6 +61,17 @@ def main(argv: list[str] | None = None) -> int:
         "runtime_capture": runtime_graph.get("capture") if isinstance(runtime_graph, dict) else None,
     }
 
+    from scripts.analysis_mode import classify
+    from ros2_sbom.models.impact import AnalysisMode
+
+    observed_input = runtime_graph if args.mode in {"runtime", "hybrid"} else None
+    mode_check = classify(report.to_dict(), observed_input, _sha256(args.runtime_graph))
+    report.analysis_mode_legacy = report.analysis_mode.value
+    report.analysis_mode = AnalysisMode(mode_check["recommended_analysis_mode"])
+    report.analysis_mode_evidence = classify(
+        report.to_dict(), observed_input, _sha256(args.runtime_graph)
+    )
+
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(
         json.dumps(report.to_dict(), indent=2, ensure_ascii=False) + "\n",
@@ -99,4 +110,4 @@ def _sha256(path: Path | None) -> str | None:
 
 if __name__ == "__main__":
     raise SystemExit(main())
- 
+

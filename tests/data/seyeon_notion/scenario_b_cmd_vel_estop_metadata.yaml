@@ -1,0 +1,28 @@
+scenario: picar_bridge_cmd_vel_estop
+timestamp_started: "2026-10-01T21:33:10+09:00"
+timestamp_finished: "2026-10-01T21:34:09+09:00"
+observation_window_seconds: 59
+launch_command: "ros2 launch picar_b_bridge bridge.launch.py host:=127.0.0.1"
+ros_domain_id: 0
+hardware_connection: false
+estop_initial_state: active
+expected_nodes: [/picar_b_bridge]
+observed_nodes: [/picar_b_bridge]
+unstarted_nodes: []
+expected_interfaces: [/cmd_vel, /picar/estop, /picar/status]
+observed_interfaces: [/cmd_vel, /picar/estop, /picar/status]
+node_activation_coverage: 1.0
+interface_observation_coverage: 1.0
+scenario_coverage: 1.0
+assessment: partial
+interface_traffic_observed:
+  interface: /cmd_vel
+  observed: true
+  average_rate_hz: 2.0
+  attribution: interface_only
+  command: "ros2 topic pub -r 2 --times 10 /cmd_vel geometry_msgs/msg/Twist '{linear: {x: 0.0}, angular: {z: 0.0}}'"
+notes: "Zero-velocity traffic only; e-stop active; localhost bridge; not a motion or hardware validation."
+raw_evidence_dir: evidence/picar_bridge_cmd_vel_estop
+runtime_graph: output/picar_runtime_graph_cmd_vel_estop.json
+stage5_report: output/picar-b/stage5_impact_cmd_vel_estop.json
+

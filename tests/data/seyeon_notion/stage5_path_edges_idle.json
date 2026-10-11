@@ -1,0 +1,109 @@
+{
+ "_note": "세연 Stage5 결과(A)의 best/alternative path 엣지만 모은 부분 그래프. coverage상 정적 인터페이스 엣지(source_call/inferred/type_inferred)는 0건.",
+ "edges": [
+  {
+   "src": "finding:nav2_amc1:suspicious_network_behavior@9eac6c",
+   "dst": "file:nav2_amc1:lib/python3.10/site-packages/nav2_amc1/localizer.py",
+   "kind": "finding_affects_file",
+   "confidence": 0.75,
+   "evidence_source": "stage4_affected_files",
+   "inference_method": "explicit"
+  },
+  {
+   "src": "file:nav2_amc1:lib/python3.10/site-packages/nav2_amc1/localizer.py",
+   "dst": "pkg:nav2_amc1",
+   "kind": "file_belongs_to_package",
+   "confidence": 1.0,
+   "evidence_source": "stage4_affected_files",
+   "inference_method": "explicit"
+  },
+  {
+   "src": "pkg:nav2_amc1",
+   "dst": "dep:pkg:deb/geometry_msgs",
+   "kind": "package_depends_on",
+   "confidence": 0.9,
+   "evidence_source": "stage2_dependencies",
+   "inference_method": "explicit"
+  },
+  {
+   "src": "dep:pkg:deb/geometry_msgs",
+   "dst": "pkg:picar_b_bridge",
+   "kind": "dependency_used_by",
+   "confidence": 0.9,
+   "evidence_source": "stage2_dependencies",
+   "inference_method": "explicit"
+  },
+  {
+   "src": "pkg:picar_b_bridge",
+   "dst": "node:/picar_b_bridge",
+   "kind": "package_runs_node",
+   "confidence": 1.0,
+   "evidence_source": "runtime_ros_graph",
+   "inference_method": "explicit"
+  },
+  {
+   "src": "node:/picar_b_bridge",
+   "dst": "topic:/cmd_vel",
+   "kind": "node_subscribes_topic",
+   "confidence": 1.0,
+   "evidence_source": "runtime_ros_graph",
+   "inference_method": "explicit"
+  },
+  {
+   "src": "pkg:nav2_amc1",
+   "dst": "dep:pkg:deb/rclpy",
+   "kind": "package_depends_on",
+   "confidence": 0.9,
+   "evidence_source": "stage2_dependencies",
+   "inference_method": "explicit"
+  },
+  {
+   "src": "dep:pkg:deb/rclpy",
+   "dst": "pkg:picar_b_bridge",
+   "kind": "dependency_used_by",
+   "confidence": 0.9,
+   "evidence_source": "stage2_dependencies",
+   "inference_method": "explicit"
+  },
+  {
+   "src": "pkg:nav2_amc1",
+   "dst": "dep:geometry_msgs",
+   "kind": "package_depends_on",
+   "confidence": 0.9,
+   "evidence_source": "stage2_dependencies",
+   "inference_method": "explicit"
+  },
+  {
+   "src": "dep:geometry_msgs",
+   "dst": "pkg:picar_b_bridge",
+   "kind": "dependency_used_by",
+   "confidence": 0.9,
+   "evidence_source": "stage2_dependencies",
+   "inference_method": "explicit"
+  },
+  {
+   "src": "finding:picar_b_bridge:hash_mismatch@02c991",
+   "dst": "file:picar_b_bridge:lib/picar_b_bridge/bridge",
+   "kind": "finding_affects_file",
+   "confidence": 0.95,
+   "evidence_source": "stage4_affected_files",
+   "inference_method": "explicit"
+  },
+  {
+   "src": "file:picar_b_bridge:lib/picar_b_bridge/bridge",
+   "dst": "pkg:picar_b_bridge",
+   "kind": "file_belongs_to_package",
+   "confidence": 1.0,
+   "evidence_source": "stage4_affected_files",
+   "inference_method": "explicit"
+  },
+  {
+   "src": "finding:picar_b_bridge:modified_known_package@02c991",
+   "dst": "file:picar_b_bridge:lib/picar_b_bridge/bridge",
+   "kind": "finding_affects_file",
+   "confidence": 0.98,
+   "evidence_source": "stage4_affected_files",
+   "inference_method": "explicit"
+  }
+ ]
+}

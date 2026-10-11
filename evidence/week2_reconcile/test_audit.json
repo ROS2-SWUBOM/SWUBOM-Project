@@ -1,0 +1,30 @@
+{
+  "baseline_commit": "3c7b34c3c8ecfcb7aadf6085f7dc1a42e47ed95b",
+  "baseline": {
+    "tests": 117,
+    "passed": 114,
+    "skipped": 0,
+    "failures": {
+      "tests.evaluation.test_stage5_eval::test_all_scenarios_pass": "AssertionError: 실패 시나리오: ['S8']\nassert not ['S8']",
+      "tests.evaluation.test_stage5_eval::test_headline_metrics_are_perfect_on_golden_set": "assert 0.875 == 1.0",
+      "tests.evaluation.test_stage5_eval_negative::test_metrics_degrade_under_corruption": "assert 0.875 == 1.0"
+    }
+  },
+  "current": {
+    "tests": 171,
+    "passed": 168,
+    "skipped": 0,
+    "failures": {
+      "tests.evaluation.test_stage5_eval::test_all_scenarios_pass": "AssertionError: 실패 시나리오: ['S8']\nassert not ['S8']",
+      "tests.evaluation.test_stage5_eval::test_headline_metrics_are_perfect_on_golden_set": "assert 0.875 == 1.0",
+      "tests.evaluation.test_stage5_eval_negative::test_metrics_degrade_under_corruption": "assert 0.875 == 1.0"
+    }
+  },
+  "new_failures": [],
+  "unit_and_reconciliation_suite": {
+    "tests": 155,
+    "passed": 155,
+    "skipped": 0,
+    "failures": {}
+  }
+}

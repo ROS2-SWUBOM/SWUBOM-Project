@@ -1,0 +1,26 @@
+{
+  "nodes": [
+    {
+      "package": "picar_b_bridge",
+      "node": "/picar_b_bridge",
+      "subscribers": [
+        "/cmd_vel",
+        "/picar/estop"
+      ],
+      "publishers": [
+        "/picar/status"
+      ],
+      "services": [],
+      "service_clients": [],
+      "action_servers": [],
+      "action_clients": []
+    }
+  ],
+  "remappings": [],
+  "source": "runtime_ros_graph",
+  "capture": {
+    "coverage": "partial",
+    "launch_profile": "picar_bridge_cmd_vel_estop",
+    "missing_components": []
+  }
+}

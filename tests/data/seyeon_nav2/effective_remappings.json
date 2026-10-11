@@ -1,0 +1,25 @@
+{
+  "source": "reference/navigation_launch.py + live_processes.json",
+  "scope": "node-specific control-topic remappings; not a complete list of all remappings",
+  "entries": [
+    {
+      "node": "/controller_server",
+      "direction": "publish",
+      "declared": "/cmd_vel",
+      "effective": "/cmd_vel_nav"
+    },
+    {
+      "node": "/velocity_smoother",
+      "direction": "subscribe",
+      "declared": "/cmd_vel",
+      "effective": "/cmd_vel_nav"
+    },
+    {
+      "node": "/velocity_smoother",
+      "direction": "publish",
+      "declared": "/cmd_vel_smoothed",
+      "effective": "/cmd_vel"
+    }
+  ],
+  "global_remapping_is_invalid": true
+}

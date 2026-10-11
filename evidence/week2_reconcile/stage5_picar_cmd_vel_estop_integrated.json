@@ -1,0 +1,205 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-10-11T14:10:25.260035+00:00",
+  "analysis_mode": "runtime_observed_only",
+  "input_provenance": {
+    "stage2_sha256": "5f2a4b414bf7e0636674b82ab7a2da90d4338c0736043e7fc896bd19c0d2b4ad",
+    "stage4_sha256": "80a21b5da1e093dc16f0b2ab5d2497ac39f851b625c6a9f555403393f055ea03",
+    "critical_config_sha256": "e42f99ef373adb59cd7d12cb27df10d5ed54df78a2386b8f903ef001a1b484ca",
+    "runtime_graph_sha256": "e344bd22d3ece7d7bd1389f8d68cd47463eb56d8067ddabe183606758d2c2dc7",
+    "runtime_capture": {
+      "coverage": "partial",
+      "launch_profile": "picar_bridge_cmd_vel_estop",
+      "missing_components": []
+    }
+  },
+  "coverage": {
+    "total_findings": 3,
+    "findings_mapped_to_file": 3,
+    "findings_mapped_to_package_only": 0,
+    "packages_in_graph": 2,
+    "runtime_nodes_observed": 1,
+    "explicit_interface_edges": 1,
+    "inferred_interface_edges": 0,
+    "source_call_interface_edges": 0,
+    "type_inferred_interface_edges": 0,
+    "unresolved_type_only_interfaces": 0,
+    "unresolved_param_default_topics": 0
+  },
+  "graph_summary": {
+    "node_count": 23,
+    "edge_count": 37
+  },
+  "analysis_limitations": [
+    "runtime graph capture is partial; absent paths are inconclusive"
+  ],
+  "package_classification": {
+    "analyzed_packages": 2,
+    "reachable_packages": 1,
+    "unreachable_packages": 0,
+    "unknown_packages": 1
+  },
+  "packages": {
+    "nav2_amc1": [
+      {
+        "report_id": "nav2_amc1:suspicious_network_behavior@9eac6c",
+        "finding_id": "suspicious_network_behavior",
+        "package_name": "nav2_amc1",
+        "severity": "medium",
+        "finding_confidence": 0.75,
+        "impact_status": "graph_evidence_missing",
+        "impact_score": null,
+        "risk_band": "none",
+        "factor": {
+          "severity_weight": 0.5,
+          "finding_confidence": 0.75,
+          "criticality_weight": 0.0,
+          "path_confidence": 0.0,
+          "distance": 0,
+          "distance_decay": 1.0,
+          "impact_score": 0.0
+        },
+        "best_path": null,
+        "alternative_paths": [],
+        "analysis_limitations": [
+          "runtime graph capture is partial; absent path is inconclusive"
+        ]
+      }
+    ],
+    "picar_b_bridge": [
+      {
+        "report_id": "picar_b_bridge:hash_mismatch@02c991",
+        "finding_id": "hash_mismatch",
+        "package_name": "picar_b_bridge",
+        "severity": "high",
+        "finding_confidence": 0.95,
+        "impact_status": "critical_interface_reachable",
+        "impact_score": 0.722,
+        "risk_band": "critical",
+        "factor": {
+          "severity_weight": 0.8,
+          "finding_confidence": 0.95,
+          "criticality_weight": 1.0,
+          "path_confidence": 0.95,
+          "distance": 3,
+          "distance_decay": 1.0,
+          "impact_score": 0.722
+        },
+        "best_path": {
+          "target_interface": "/picar_b_bridge",
+          "interface_kind": "actuator",
+          "nodes": [
+            "finding:picar_b_bridge:hash_mismatch@02c991",
+            "file:picar_b_bridge:lib/picar_b_bridge/bridge",
+            "pkg:picar_b_bridge",
+            "node:/picar_b_bridge"
+          ],
+          "edges": [
+            {
+              "src": "finding:picar_b_bridge:hash_mismatch@02c991",
+              "dst": "file:picar_b_bridge:lib/picar_b_bridge/bridge",
+              "kind": "finding_affects_file",
+              "confidence": 0.95,
+              "evidence_source": "stage4_affected_files",
+              "inference_method": "explicit"
+            },
+            {
+              "src": "file:picar_b_bridge:lib/picar_b_bridge/bridge",
+              "dst": "pkg:picar_b_bridge",
+              "kind": "file_belongs_to_package",
+              "confidence": 1.0,
+              "evidence_source": "stage4_affected_files",
+              "inference_method": "explicit"
+            },
+            {
+              "src": "pkg:picar_b_bridge",
+              "dst": "node:/picar_b_bridge",
+              "kind": "package_runs_node",
+              "confidence": 1.0,
+              "evidence_source": "runtime_ros_graph",
+              "inference_method": "explicit"
+            }
+          ],
+          "path_confidence": 0.95,
+          "distance": 3,
+          "inferred_only": false
+        },
+        "alternative_paths": [],
+        "analysis_limitations": []
+      },
+      {
+        "report_id": "picar_b_bridge:modified_known_package@02c991",
+        "finding_id": "modified_known_package",
+        "package_name": "picar_b_bridge",
+        "severity": "critical",
+        "finding_confidence": 0.98,
+        "impact_status": "critical_interface_reachable",
+        "impact_score": 0.9604,
+        "risk_band": "critical",
+        "factor": {
+          "severity_weight": 1.0,
+          "finding_confidence": 0.98,
+          "criticality_weight": 1.0,
+          "path_confidence": 0.98,
+          "distance": 3,
+          "distance_decay": 1.0,
+          "impact_score": 0.9604
+        },
+        "best_path": {
+          "target_interface": "/picar_b_bridge",
+          "interface_kind": "actuator",
+          "nodes": [
+            "finding:picar_b_bridge:modified_known_package@02c991",
+            "file:picar_b_bridge:lib/picar_b_bridge/bridge",
+            "pkg:picar_b_bridge",
+            "node:/picar_b_bridge"
+          ],
+          "edges": [
+            {
+              "src": "finding:picar_b_bridge:modified_known_package@02c991",
+              "dst": "file:picar_b_bridge:lib/picar_b_bridge/bridge",
+              "kind": "finding_affects_file",
+              "confidence": 0.98,
+              "evidence_source": "stage4_affected_files",
+              "inference_method": "explicit"
+            },
+            {
+              "src": "file:picar_b_bridge:lib/picar_b_bridge/bridge",
+              "dst": "pkg:picar_b_bridge",
+              "kind": "file_belongs_to_package",
+              "confidence": 1.0,
+              "evidence_source": "stage4_affected_files",
+              "inference_method": "explicit"
+            },
+            {
+              "src": "pkg:picar_b_bridge",
+              "dst": "node:/picar_b_bridge",
+              "kind": "package_runs_node",
+              "confidence": 1.0,
+              "evidence_source": "runtime_ros_graph",
+              "inference_method": "explicit"
+            }
+          ],
+          "path_confidence": 0.98,
+          "distance": 3,
+          "inferred_only": false
+        },
+        "alternative_paths": [],
+        "analysis_limitations": []
+      }
+    ]
+  },
+  "unmapped_findings": [],
+  "analysis_mode_legacy": "hybrid",
+  "analysis_mode_evidence": {
+    "reported_analysis_mode": "runtime_observed_only",
+    "recommended_analysis_mode": "runtime_observed_only",
+    "consistent": true,
+    "runtime_nodes_observed": 1,
+    "static_interface_evidence_edges": 0,
+    "provenance_linked": true,
+    "reasons": [
+      "정적 인터페이스 근거 엣지 0 (source_call·inferred·type_inferred 모두 0) → hybrid 조건 ② 미충족"
+    ]
+  }
+}

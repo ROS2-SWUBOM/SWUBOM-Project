@@ -1,0 +1,21 @@
+scenario: picar_bridge_idle
+timestamp_started: "2026-10-01T21:32:19+09:00"
+timestamp_finished: "2026-10-01T21:32:51+09:00"
+observation_window_seconds: 32
+launch_command: "ros2 launch picar_b_bridge bridge.launch.py host:=127.0.0.1"
+ros_domain_id: 0
+hardware_connection: false
+estop_initial_state: active
+expected_nodes: [/picar_b_bridge]
+observed_nodes: [/picar_b_bridge]
+unstarted_nodes: []
+expected_interfaces: [/cmd_vel, /picar/estop, /picar/status]
+observed_interfaces: [/cmd_vel, /picar/estop, /picar/status]
+node_activation_coverage: 1.0
+interface_observation_coverage: 1.0
+scenario_coverage: 0.5
+assessment: partial
+notes: "Idle endpoint discovery only; no command traffic or physical PiCar connection."
+raw_evidence_dir: evidence/picar_bridge_idle
+runtime_graph: output/picar_runtime_graph_idle.json
+stage5_report: output/picar-b/stage5_impact_idle.json

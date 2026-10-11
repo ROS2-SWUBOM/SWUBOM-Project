@@ -78,6 +78,10 @@ class AnalysisMode(str, Enum):
     STATIC = "static"
     RUNTIME = "runtime"
     HYBRID = "hybrid"
+    STATIC_METADATA_ONLY = "static_metadata_only"
+    STATIC_SOURCE_ENRICHED = "static_source_enriched"
+    RUNTIME_OBSERVED_ONLY = "runtime_observed_only"
+    HYBRID_STATIC_RUNTIME = "hybrid_static_runtime"
 
 
 # confidence 기준값 (#9) — 추론 방식별 신뢰도
@@ -398,6 +402,8 @@ class ImpactReport:
     # 패키지 이름 → 그 패키지 finding 들의 ImpactResult 목록
     packages: dict[str, List[ImpactResult]] = field(default_factory=dict)
     unmapped_findings: List[dict] = field(default_factory=list)
+    analysis_mode_legacy: Optional[str] = None
+    analysis_mode_evidence: dict = field(default_factory=dict)
 
     def add_result(self, result: ImpactResult) -> None:
         self.packages.setdefault(result.package_name, []).append(result)
@@ -433,7 +439,7 @@ class ImpactReport:
         )
 
     def to_dict(self) -> dict:
-        return {
+        data = {
             "schema_version": self.schema_version,
             "generated_at": self.generated_at,
             "analysis_mode": self.analysis_mode.value,
@@ -453,6 +459,10 @@ class ImpactReport:
             },
             "unmapped_findings": self.unmapped_findings,
         }
+        if self.analysis_mode_legacy is not None:
+            data["analysis_mode_legacy"] = self.analysis_mode_legacy
+            data["analysis_mode_evidence"] = self.analysis_mode_evidence
+        return data
 
     @staticmethod
     def from_dict(d: dict) -> "ImpactReport":
@@ -465,8 +475,10 @@ class ImpactReport:
             graph_summary=GraphSummary.from_dict(d.get("graph_summary", {})),
             analysis_limitations=d.get("analysis_limitations", []),
             unmapped_findings=d.get("unmapped_findings", []),
+            analysis_mode_legacy=d.get("analysis_mode_legacy"),
+            analysis_mode_evidence=d.get("analysis_mode_evidence", {}),
         )
         for name, results in d.get("packages", {}).items():
             report.packages[name] = [ImpactResult.from_dict(r) for r in results]
         return report
- 
+

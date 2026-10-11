@@ -1,0 +1,142 @@
+{
+  "schema_version": "reconcile-1.2",
+  "scenario": "picar_bridge_idle",
+  "definition_doc": "PBL 은아 - 대조 판정 정의서 (2026-09-29)",
+  "provenance": {
+    "static_sha256": "e191750e5736b7d5b4a974c70bb1f463a270122d9866c4d1b983beaa17377486",
+    "runtime_sha256": "5a0451cb64f9d808d0e82130295797e7972f107f0991c347824a53baf97701f0",
+    "mapping_sha256": "2b5b7bd8597f0d05ee5edf8a206719f7b4b1256e023bfd488fa47fa7bf4ab8e5",
+    "scenario_sha256": "c69b2ca15dbefff55227b0af4af0c63b1c6a4d681fec62a49a94f67b4003156e",
+    "remappings_sha256": null,
+    "static_path": "/home/swubom/ros2_sbom_project/output/picar-b/static_interface_graph.json",
+    "runtime_path": "/home/swubom/ros2_sbom_project/output/picar_runtime_graph_idle.json"
+  },
+  "static_input": {
+    "format": "interface_graph",
+    "excluded_runtime_edges": 0,
+    "non_interface_edges": 0,
+    "duplicate_edges_dropped": 0,
+    "declared_packages": [
+      "nav2_amc1",
+      "picar_b_bridge"
+    ],
+    "runtime_only_scope_basis": "all declared CRG/interface-graph packages",
+    "interface_edges": 4,
+    "grades": {
+      "static_source_call+cpp": 4
+    }
+  },
+  "runtime_nodes_observed": 1,
+  "analysis_mode_if_combined": "hybrid_static_runtime",
+  "coverage": {
+    "expected_nodes": 1,
+    "observed_nodes": 1,
+    "node_activation_coverage": 1.0,
+    "expected_interfaces": 3,
+    "observed_interfaces": 3,
+    "interface_activation_coverage": 1.0,
+    "planned_scenarios": null,
+    "executed_scenarios": null,
+    "scenario_coverage": 0.5,
+    "observation_window_seconds": 32,
+    "assessment": "partial",
+    "unstarted_nodes": [],
+    "unexpected_runtime_nodes": []
+  },
+  "summary": {
+    "static_source_call+cpp": {
+      "static_edges": 4,
+      "in_scope": 3,
+      "decidable": 3,
+      "confirmed_strict": 3,
+      "confirmed_lenient": 3,
+      "not_observed": 0,
+      "confirmation_rate_strict": 1.0,
+      "confirmation_rate_lenient": 1.0,
+      "unknown_reasons": {
+        "out_of_scenario_scope": 1
+      },
+      "match_methods": {
+        "exact": 3
+      }
+    },
+    "계": {
+      "static_edges": 4,
+      "in_scope": 3,
+      "decidable": 3,
+      "confirmed_strict": 3,
+      "confirmed_lenient": 3,
+      "not_observed": 0,
+      "confirmation_rate_strict": 1.0,
+      "confirmation_rate_lenient": 1.0,
+      "unknown_reasons": {
+        "out_of_scenario_scope": 1
+      },
+      "match_methods": {
+        "exact": 3
+      }
+    }
+  },
+  "runtime_only": [],
+  "runtime_only_outside_static_packages": [],
+  "runtime_only_infra_skipped": 0,
+  "edges": [
+    {
+      "static_edge": "node:nav2_amc1:nav2_amc1_localizer -[node_publishes_topic]-> /cmd_vel",
+      "package": "nav2_amc1",
+      "static_node": "/nav2_amc1_localizer",
+      "kind": "node_publishes_topic",
+      "interface": "/cmd_vel",
+      "grade": "static_source_call+cpp",
+      "label": "UNKNOWN",
+      "reason": "out_of_scenario_scope",
+      "canonical_node": "/nav2_amc1_localizer",
+      "match_method": null,
+      "runtime_interface": null,
+      "note": null
+    },
+    {
+      "static_edge": "node:picar_b_bridge:picar_b_bridge -[node_publishes_topic]-> /picar/status",
+      "package": "picar_b_bridge",
+      "static_node": "/picar_b_bridge",
+      "kind": "node_publishes_topic",
+      "interface": "/picar/status",
+      "grade": "static_source_call+cpp",
+      "label": "CONFIRMED_ENDPOINT",
+      "reason": null,
+      "canonical_node": "/picar_b_bridge",
+      "match_method": "exact",
+      "runtime_interface": "/picar/status",
+      "note": null
+    },
+    {
+      "static_edge": "node:picar_b_bridge:picar_b_bridge -[node_subscribes_topic]-> /cmd_vel",
+      "package": "picar_b_bridge",
+      "static_node": "/picar_b_bridge",
+      "kind": "node_subscribes_topic",
+      "interface": "/cmd_vel",
+      "grade": "static_source_call+cpp",
+      "label": "CONFIRMED_ENDPOINT",
+      "reason": null,
+      "canonical_node": "/picar_b_bridge",
+      "match_method": "exact",
+      "runtime_interface": "/cmd_vel",
+      "note": null
+    },
+    {
+      "static_edge": "node:picar_b_bridge:picar_b_bridge -[node_subscribes_topic]-> /picar/estop",
+      "package": "picar_b_bridge",
+      "static_node": "/picar_b_bridge",
+      "kind": "node_subscribes_topic",
+      "interface": "/picar/estop",
+      "grade": "static_source_call+cpp",
+      "label": "CONFIRMED_ENDPOINT",
+      "reason": null,
+      "canonical_node": "/picar_b_bridge",
+      "match_method": "exact",
+      "runtime_interface": "/picar/estop",
+      "note": null
+    }
+  ],
+  "notes": []
+}

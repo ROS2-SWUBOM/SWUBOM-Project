@@ -1,0 +1,259 @@
+{
+  "completed_at": "2026-10-11T23:02:32.612583+09:00",
+  "reports": {
+    "nav2_prefix_nav2_idle": {
+      "summary": {
+        "keyword": {
+          "static_edges": 10,
+          "in_scope": 10,
+          "decidable": 4,
+          "confirmed_strict": 2,
+          "confirmed_lenient": 2,
+          "not_observed": 2,
+          "confirmation_rate_strict": 0.5,
+          "confirmation_rate_lenient": 0.5,
+          "unknown_reasons": {
+            "not_observed_in_partial_capture": 2,
+            "mapping_unresolved": 6
+          },
+          "match_methods": {
+            "remapping": 1,
+            "exact": 1
+          }
+        },
+        "계": {
+          "static_edges": 10,
+          "in_scope": 10,
+          "decidable": 4,
+          "confirmed_strict": 2,
+          "confirmed_lenient": 2,
+          "not_observed": 2,
+          "confirmation_rate_strict": 0.5,
+          "confirmation_rate_lenient": 0.5,
+          "unknown_reasons": {
+            "not_observed_in_partial_capture": 2,
+            "mapping_unresolved": 6
+          },
+          "match_methods": {
+            "remapping": 1,
+            "exact": 1
+          }
+        }
+      },
+      "runtime_only": 111,
+      "runtime_only_outside_static_packages": 18
+    },
+    "nav2_prefix_nav2_navigating": {
+      "summary": {
+        "keyword": {
+          "static_edges": 10,
+          "in_scope": 10,
+          "decidable": 4,
+          "confirmed_strict": 2,
+          "confirmed_lenient": 2,
+          "not_observed": 2,
+          "confirmation_rate_strict": 0.5,
+          "confirmation_rate_lenient": 0.5,
+          "unknown_reasons": {
+            "not_observed_in_partial_capture": 2,
+            "mapping_unresolved": 6
+          },
+          "match_methods": {
+            "remapping": 1,
+            "exact": 1
+          }
+        },
+        "계": {
+          "static_edges": 10,
+          "in_scope": 10,
+          "decidable": 4,
+          "confirmed_strict": 2,
+          "confirmed_lenient": 2,
+          "not_observed": 2,
+          "confirmation_rate_strict": 0.5,
+          "confirmation_rate_lenient": 0.5,
+          "unknown_reasons": {
+            "not_observed_in_partial_capture": 2,
+            "mapping_unresolved": 6
+          },
+          "match_methods": {
+            "remapping": 1,
+            "exact": 1
+          }
+        }
+      },
+      "runtime_only": 111,
+      "runtime_only_outside_static_packages": 18
+    },
+    "nav2_postfix_nav2_idle": {
+      "summary": {
+        "keyword": {
+          "static_edges": 10,
+          "in_scope": 10,
+          "decidable": 4,
+          "confirmed_strict": 2,
+          "confirmed_lenient": 2,
+          "not_observed": 2,
+          "confirmation_rate_strict": 0.5,
+          "confirmation_rate_lenient": 0.5,
+          "unknown_reasons": {
+            "not_observed_in_partial_capture": 2,
+            "mapping_unresolved": 6
+          },
+          "match_methods": {
+            "remapping": 1,
+            "exact": 1
+          }
+        },
+        "계": {
+          "static_edges": 10,
+          "in_scope": 10,
+          "decidable": 4,
+          "confirmed_strict": 2,
+          "confirmed_lenient": 2,
+          "not_observed": 2,
+          "confirmation_rate_strict": 0.5,
+          "confirmation_rate_lenient": 0.5,
+          "unknown_reasons": {
+            "not_observed_in_partial_capture": 2,
+            "mapping_unresolved": 6
+          },
+          "match_methods": {
+            "remapping": 1,
+            "exact": 1
+          }
+        }
+      },
+      "runtime_only": 111,
+      "runtime_only_outside_static_packages": 18
+    },
+    "nav2_postfix_nav2_navigating": {
+      "summary": {
+        "keyword": {
+          "static_edges": 10,
+          "in_scope": 10,
+          "decidable": 4,
+          "confirmed_strict": 2,
+          "confirmed_lenient": 2,
+          "not_observed": 2,
+          "confirmation_rate_strict": 0.5,
+          "confirmation_rate_lenient": 0.5,
+          "unknown_reasons": {
+            "not_observed_in_partial_capture": 2,
+            "mapping_unresolved": 6
+          },
+          "match_methods": {
+            "remapping": 1,
+            "exact": 1
+          }
+        },
+        "계": {
+          "static_edges": 10,
+          "in_scope": 10,
+          "decidable": 4,
+          "confirmed_strict": 2,
+          "confirmed_lenient": 2,
+          "not_observed": 2,
+          "confirmation_rate_strict": 0.5,
+          "confirmation_rate_lenient": 0.5,
+          "unknown_reasons": {
+            "not_observed_in_partial_capture": 2,
+            "mapping_unresolved": 6
+          },
+          "match_methods": {
+            "remapping": 1,
+            "exact": 1
+          }
+        }
+      },
+      "runtime_only": 111,
+      "runtime_only_outside_static_packages": 18
+    },
+    "picar_idle": {
+      "summary": {
+        "static_source_call+cpp": {
+          "static_edges": 4,
+          "in_scope": 3,
+          "decidable": 3,
+          "confirmed_strict": 3,
+          "confirmed_lenient": 3,
+          "not_observed": 0,
+          "confirmation_rate_strict": 1.0,
+          "confirmation_rate_lenient": 1.0,
+          "unknown_reasons": {
+            "out_of_scenario_scope": 1
+          },
+          "match_methods": {
+            "exact": 3
+          }
+        },
+        "계": {
+          "static_edges": 4,
+          "in_scope": 3,
+          "decidable": 3,
+          "confirmed_strict": 3,
+          "confirmed_lenient": 3,
+          "not_observed": 0,
+          "confirmation_rate_strict": 1.0,
+          "confirmation_rate_lenient": 1.0,
+          "unknown_reasons": {
+            "out_of_scenario_scope": 1
+          },
+          "match_methods": {
+            "exact": 3
+          }
+        }
+      },
+      "runtime_only": 0,
+      "runtime_only_outside_static_packages": 0
+    },
+    "picar_cmd_vel_estop": {
+      "summary": {
+        "static_source_call+cpp": {
+          "static_edges": 4,
+          "in_scope": 3,
+          "decidable": 3,
+          "confirmed_strict": 3,
+          "confirmed_lenient": 3,
+          "not_observed": 0,
+          "confirmation_rate_strict": 1.0,
+          "confirmation_rate_lenient": 1.0,
+          "unknown_reasons": {
+            "out_of_scenario_scope": 1
+          },
+          "match_methods": {
+            "exact": 3
+          }
+        },
+        "계": {
+          "static_edges": 4,
+          "in_scope": 3,
+          "decidable": 3,
+          "confirmed_strict": 3,
+          "confirmed_lenient": 3,
+          "not_observed": 0,
+          "confirmation_rate_strict": 1.0,
+          "confirmation_rate_lenient": 1.0,
+          "unknown_reasons": {
+            "out_of_scenario_scope": 1
+          },
+          "match_methods": {
+            "exact": 3
+          }
+        }
+      },
+      "runtime_only": 0,
+      "runtime_only_outside_static_packages": 0
+    }
+  },
+  "conditions": {
+    "crg_commit": "3c7b34c3c8ecfcb7aadf6085f7dc1a42e47ed95b",
+    "runtime_capture": "2026-10-10_extended_run03",
+    "static_build_condition_reported": "15/40; team-reported restored provenance",
+    "runtime_installed_packages": 38,
+    "runtime_declared_packages": 40,
+    "runtime_profile": "extended20",
+    "human_mapping_approval": null,
+    "comparison_type": "cross-condition scenario-bounded endpoint confirmation"
+  }
+}
