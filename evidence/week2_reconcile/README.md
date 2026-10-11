@@ -37,7 +37,7 @@ PiCar는 VM `output/picar-b/static_interface_graph.json`의 소스 추출 관계
 ## 인계
 
 - 민서: `/home/swubom/week2_log.txt`, `/home/swubom/week2_finish_log.txt`.
-- 재희: `/home/swubom/handoff_to_jaehee_picar.tar.gz`(검증된 원본 28개 + SHA256SUMS.txt).
+- 재희: `/home/swubom/handoff_to_jaehee_picar.tar.gz`(검증 파일 28개 + SHA256SUMS.txt).
 - PiCar 묶음 SHA-256: `d0e0c15dab5e4601c20ab53b6fda51957510ad7beffbc3e017fa3331999aa88c`.
 - 재희 SCTS 작업트리: `/home/swubom/crg_week2`.
 

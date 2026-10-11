@@ -346,7 +346,9 @@ def finish(source, out, push):
              "ros2_sbom/models/impact.py", "tests/test_analysis_mode.py", "tests/test_reconcile_runtime.py",
              "tests/test_nav2_seyeon.py", "tests/unit/test_analysis_mode_integration.py",
              "tests/unit/test_week2_workflow.py",
-             "tests/data/seyeon_notion", "tests/data/seyeon_nav2", "tools_week2", str(out.relative_to(ROOT))]
+             "tests/data/seyeon_notion", "tests/data/seyeon_nav2",
+             "tools_week2/README.md", "tools_week2/run_week2.py",
+             "tools_week2/week2_run.sh", "tools_week2/week2_finish.sh", str(out.relative_to(ROOT))]
     command(["git", "add", "-f", "--", *paths])
     # Supplied raw fixtures and JUnit failure traces retain their original bytes.
     command(["git", "diff", "--cached", "--check", "--", ".",
