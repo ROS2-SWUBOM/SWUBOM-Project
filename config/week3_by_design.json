@@ -1,0 +1,12 @@
+{
+  "_note": "자체 런타임 노드가 설계상 없는 패키지. 사람이 관리한다. 근거: 재희 2주차 9건 전수 검사(10/8), 은아 의미론 수정 전후 비교 3절.",
+  "packages": {
+    "nav2_graceful_controller":               {"category": "plugin", "host": "/controller_server"},
+    "nav2_mppi_controller":                   {"category": "plugin", "host": "/controller_server"},
+    "nav2_regulated_pure_pursuit_controller": {"category": "plugin", "host": "/controller_server"},
+    "nav2_rotation_shim_controller":          {"category": "plugin", "host": "/controller_server"},
+    "dwb_core":                               {"category": "plugin", "host": "/controller_server"},
+    "nav2_dwb_controller":                    {"category": "metapackage"},
+    "navigation2":                            {"category": "metapackage"}
+  }
+}

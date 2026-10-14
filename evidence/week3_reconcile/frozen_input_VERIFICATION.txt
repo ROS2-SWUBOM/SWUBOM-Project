@@ -1,0 +1,32 @@
+Week 2 frozen input recovery — 2026-10-14
+
+1. Stage 2
+- Exact frozen input recovered.
+- Expected and actual SHA-256:
+  4bd5bd552c5a6649ceac819fa6a60bb39db8a505632f35915e75f0069635ccd6
+
+2. Stage 4
+- Exact byte file with expected SHA-256 f5d4317e... was not found.
+- Current regenerated Stage 4 SHA-256:
+  2acf107c1e8abf6a7a2bcf7524a32c605e0f1b8a8912e31d6a73703424ca0d58
+- Current Stage 4 and frozen Stage 5 both contain 40 findings.
+- Normalized signatures
+  (package_name, finding_id, severity, confidence)
+  are identical with zero unmatched findings.
+- Do not describe this file as the exact f5d4317e... byte artifact.
+
+3. Graph reproduction
+- Code commit: 3c7b34c
+- Critical config SHA-256:
+  e42f99ef373adb59cd7d12cb27df10d5ed54df78a2386b8f903ef001a1b484ca
+- Frozen and recreated graphs both contain 229 nodes and 1,047 edges.
+- Full normalized node sets are identical.
+- Full normalized edge sets are identical.
+- (src, dst, kind) edge sets are identical.
+- The raw JSON SHA difference is due to array ordering.
+
+4. Recommended use
+- Use stage5_postfix_frozen.json for the frozen SCTS remeasurement.
+- Use graph_postfix_frozen.json as the frozen postfix graph.
+- stage4_findings_semantic_equivalent.json may regenerate the same graph,
+  but its provenance hash is not the original frozen Stage 4 hash.

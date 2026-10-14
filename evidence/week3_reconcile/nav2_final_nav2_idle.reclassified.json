@@ -1,0 +1,1331 @@
+{
+  "schema_version": "reclassify-week3-1.0",
+  "source_report": {
+    "scenario": "nav2_idle",
+    "provenance": {
+      "static_sha256": "cbe75e205fa1e1d1de5fbf2f6e3eb694cdb7c247b0c8c277fffdc5d420dff4b9",
+      "runtime_sha256": "16d9a55b54ae89affbb8e35e4c446b69174c9a7f236b0bd3351d7f0b47b4fa43",
+      "mapping_sha256": "96f86020ad57bee07a5230fcfc707f226f05e204c83267e6f1526ad94a4d737f",
+      "scenario_sha256": "2dfdd94371fb42a8c9770ae4630fb8559e8953565928ff5941c835b7dbd2e1c5",
+      "remappings_sha256": "b08380f7618af36e1b1bae69da9dba2b4ff511419575ebabf658e08fea47e702",
+      "static_path": "/home/swubom/ros2_sbom_project/output/reconcile/week3/graph_final.json",
+      "runtime_path": "/home/swubom/ros2_sbom_project/output/reconcile/week3/data/nav2_idle_runtime_graph.json"
+    }
+  },
+  "coverage": {
+    "expected_nodes": 26,
+    "observed_nodes": 26,
+    "node_activation_coverage": 1.0,
+    "expected_interfaces": 0,
+    "observed_interfaces": 0,
+    "interface_activation_coverage": null,
+    "planned_scenarios": null,
+    "executed_scenarios": null,
+    "scenario_coverage": null,
+    "observation_window_seconds": 115.25415742500081,
+    "assessment": "partial",
+    "unstarted_nodes": [],
+    "unexpected_runtime_nodes": []
+  },
+  "static_built_packages": "40 packages",
+  "moved_to_by_design": 0,
+  "summary": {
+    "source_call": {
+      "static_edges": 5,
+      "in_scope": 5,
+      "decidable": 4,
+      "confirmed_strict": 4,
+      "confirmed_lenient": 4,
+      "not_observed": 0,
+      "confirmation_rate_strict": 1.0,
+      "confirmation_rate_lenient": 1.0,
+      "ci95_strict": [
+        0.51,
+        1.0
+      ],
+      "decidable_ratio": 0.8,
+      "unknown_reasons": {
+        "mapping_unresolved": 1
+      }
+    },
+    "계": {
+      "static_edges": 5,
+      "in_scope": 5,
+      "decidable": 4,
+      "confirmed_strict": 4,
+      "confirmed_lenient": 4,
+      "not_observed": 0,
+      "confirmation_rate_strict": 1.0,
+      "confirmation_rate_lenient": 1.0,
+      "ci95_strict": [
+        0.51,
+        1.0
+      ],
+      "decidable_ratio": 0.8,
+      "unknown_reasons": {
+        "mapping_unresolved": 1
+      }
+    }
+  },
+  "runtime_only_missed_by_static": [
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/amcl",
+      "kind": "node_publishes_topic",
+      "runtime_interface": "/amcl_pose",
+      "mapped_package": "nav2_amcl",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/amcl",
+      "kind": "node_publishes_topic",
+      "runtime_interface": "/particle_cloud",
+      "mapped_package": "nav2_amcl",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/amcl",
+      "kind": "node_publishes_topic",
+      "runtime_interface": "/tf",
+      "mapped_package": "nav2_amcl",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/amcl",
+      "kind": "node_subscribes_topic",
+      "runtime_interface": "/initialpose",
+      "mapped_package": "nav2_amcl",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/amcl",
+      "kind": "node_subscribes_topic",
+      "runtime_interface": "/map",
+      "mapped_package": "nav2_amcl",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/amcl",
+      "kind": "node_subscribes_topic",
+      "runtime_interface": "/scan",
+      "mapped_package": "nav2_amcl",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/amcl",
+      "kind": "node_provides_service",
+      "runtime_interface": "/reinitialize_global_localization",
+      "mapped_package": "nav2_amcl",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/amcl",
+      "kind": "node_provides_service",
+      "runtime_interface": "/request_nomotion_update",
+      "mapped_package": "nav2_amcl",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/amcl",
+      "kind": "node_provides_service",
+      "runtime_interface": "/set_initial_pose",
+      "mapped_package": "nav2_amcl",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/behavior_server",
+      "kind": "node_subscribes_topic",
+      "runtime_interface": "/cmd_vel_teleop",
+      "mapped_package": "nav2_behaviors",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/behavior_server",
+      "kind": "node_subscribes_topic",
+      "runtime_interface": "/local_costmap/costmap_raw",
+      "mapped_package": "nav2_behaviors",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/behavior_server",
+      "kind": "node_subscribes_topic",
+      "runtime_interface": "/local_costmap/published_footprint",
+      "mapped_package": "nav2_behaviors",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/behavior_server",
+      "kind": "node_subscribes_topic",
+      "runtime_interface": "/preempt_teleop",
+      "mapped_package": "nav2_behaviors",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/behavior_server",
+      "kind": "node_provides_action",
+      "runtime_interface": "/assisted_teleop",
+      "mapped_package": "nav2_behaviors",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/behavior_server",
+      "kind": "node_provides_action",
+      "runtime_interface": "/backup",
+      "mapped_package": "nav2_behaviors",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/behavior_server",
+      "kind": "node_provides_action",
+      "runtime_interface": "/drive_on_heading",
+      "mapped_package": "nav2_behaviors",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/behavior_server",
+      "kind": "node_provides_action",
+      "runtime_interface": "/spin",
+      "mapped_package": "nav2_behaviors",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/behavior_server",
+      "kind": "node_provides_action",
+      "runtime_interface": "/wait",
+      "mapped_package": "nav2_behaviors",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/bt_navigator",
+      "kind": "node_subscribes_topic",
+      "runtime_interface": "/goal_pose",
+      "mapped_package": "nav2_bt_navigator",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/bt_navigator",
+      "kind": "node_subscribes_topic",
+      "runtime_interface": "/odom",
+      "mapped_package": "nav2_bt_navigator",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/bt_navigator",
+      "kind": "node_subscribes_topic",
+      "runtime_interface": "/tf",
+      "mapped_package": "nav2_bt_navigator",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/bt_navigator",
+      "kind": "node_subscribes_topic",
+      "runtime_interface": "/tf_static",
+      "mapped_package": "nav2_bt_navigator",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/bt_navigator",
+      "kind": "node_provides_action",
+      "runtime_interface": "/navigate_through_poses",
+      "mapped_package": "nav2_bt_navigator",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/bt_navigator",
+      "kind": "node_provides_action",
+      "runtime_interface": "/navigate_to_pose",
+      "mapped_package": "nav2_bt_navigator",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/bt_navigator",
+      "kind": "node_calls_action",
+      "runtime_interface": "/navigate_to_pose",
+      "mapped_package": "nav2_bt_navigator",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/bt_navigator_navigate_through_poses_rclcpp_node",
+      "kind": "node_publishes_topic",
+      "runtime_interface": "/behavior_tree_log",
+      "mapped_package": "nav2_behavior_tree",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/bt_navigator_navigate_through_poses_rclcpp_node",
+      "kind": "node_calls_service",
+      "runtime_interface": "/global_costmap/clear_entirely_global_costmap",
+      "mapped_package": "nav2_behavior_tree",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/bt_navigator_navigate_through_poses_rclcpp_node",
+      "kind": "node_calls_service",
+      "runtime_interface": "/local_costmap/clear_entirely_local_costmap",
+      "mapped_package": "nav2_behavior_tree",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/bt_navigator_navigate_through_poses_rclcpp_node",
+      "kind": "node_calls_action",
+      "runtime_interface": "/backup",
+      "mapped_package": "nav2_behavior_tree",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/bt_navigator_navigate_through_poses_rclcpp_node",
+      "kind": "node_calls_action",
+      "runtime_interface": "/compute_path_through_poses",
+      "mapped_package": "nav2_behavior_tree",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/bt_navigator_navigate_through_poses_rclcpp_node",
+      "kind": "node_calls_action",
+      "runtime_interface": "/follow_path",
+      "mapped_package": "nav2_behavior_tree",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/bt_navigator_navigate_through_poses_rclcpp_node",
+      "kind": "node_calls_action",
+      "runtime_interface": "/spin",
+      "mapped_package": "nav2_behavior_tree",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/bt_navigator_navigate_through_poses_rclcpp_node",
+      "kind": "node_calls_action",
+      "runtime_interface": "/wait",
+      "mapped_package": "nav2_behavior_tree",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/bt_navigator_navigate_to_pose_rclcpp_node",
+      "kind": "node_publishes_topic",
+      "runtime_interface": "/behavior_tree_log",
+      "mapped_package": "nav2_behavior_tree",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/bt_navigator_navigate_to_pose_rclcpp_node",
+      "kind": "node_calls_service",
+      "runtime_interface": "/global_costmap/clear_entirely_global_costmap",
+      "mapped_package": "nav2_behavior_tree",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/bt_navigator_navigate_to_pose_rclcpp_node",
+      "kind": "node_calls_service",
+      "runtime_interface": "/local_costmap/clear_entirely_local_costmap",
+      "mapped_package": "nav2_behavior_tree",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/bt_navigator_navigate_to_pose_rclcpp_node",
+      "kind": "node_calls_action",
+      "runtime_interface": "/backup",
+      "mapped_package": "nav2_behavior_tree",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/bt_navigator_navigate_to_pose_rclcpp_node",
+      "kind": "node_calls_action",
+      "runtime_interface": "/compute_path_to_pose",
+      "mapped_package": "nav2_behavior_tree",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/bt_navigator_navigate_to_pose_rclcpp_node",
+      "kind": "node_calls_action",
+      "runtime_interface": "/follow_path",
+      "mapped_package": "nav2_behavior_tree",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/bt_navigator_navigate_to_pose_rclcpp_node",
+      "kind": "node_calls_action",
+      "runtime_interface": "/spin",
+      "mapped_package": "nav2_behavior_tree",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/bt_navigator_navigate_to_pose_rclcpp_node",
+      "kind": "node_calls_action",
+      "runtime_interface": "/wait",
+      "mapped_package": "nav2_behavior_tree",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/collision_monitor",
+      "kind": "node_publishes_topic",
+      "runtime_interface": "/cmd_vel_safe",
+      "mapped_package": "nav2_collision_monitor",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/collision_monitor",
+      "kind": "node_publishes_topic",
+      "runtime_interface": "/polygon_stop",
+      "mapped_package": "nav2_collision_monitor",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/collision_monitor",
+      "kind": "node_subscribes_topic",
+      "runtime_interface": "/cmd_vel",
+      "mapped_package": "nav2_collision_monitor",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/collision_monitor",
+      "kind": "node_subscribes_topic",
+      "runtime_interface": "/scan",
+      "mapped_package": "nav2_collision_monitor",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/controller_server",
+      "kind": "node_publishes_topic",
+      "runtime_interface": "/cost_cloud",
+      "mapped_package": "nav2_controller",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/controller_server",
+      "kind": "node_publishes_topic",
+      "runtime_interface": "/evaluation",
+      "mapped_package": "nav2_controller",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/controller_server",
+      "kind": "node_publishes_topic",
+      "runtime_interface": "/local_plan",
+      "mapped_package": "nav2_controller",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/controller_server",
+      "kind": "node_publishes_topic",
+      "runtime_interface": "/marker",
+      "mapped_package": "nav2_controller",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/controller_server",
+      "kind": "node_publishes_topic",
+      "runtime_interface": "/received_global_plan",
+      "mapped_package": "nav2_controller",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/controller_server",
+      "kind": "node_publishes_topic",
+      "runtime_interface": "/transformed_global_plan",
+      "mapped_package": "nav2_controller",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/controller_server",
+      "kind": "node_subscribes_topic",
+      "runtime_interface": "/odom",
+      "mapped_package": "nav2_controller",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/controller_server",
+      "kind": "node_subscribes_topic",
+      "runtime_interface": "/speed_limit",
+      "mapped_package": "nav2_controller",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/controller_server",
+      "kind": "node_provides_action",
+      "runtime_interface": "/follow_path",
+      "mapped_package": "nav2_controller",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/global_costmap/global_costmap",
+      "kind": "node_publishes_topic",
+      "runtime_interface": "/global_costmap/costmap",
+      "mapped_package": "nav2_costmap_2d",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/global_costmap/global_costmap",
+      "kind": "node_publishes_topic",
+      "runtime_interface": "/global_costmap/costmap_raw",
+      "mapped_package": "nav2_costmap_2d",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/global_costmap/global_costmap",
+      "kind": "node_publishes_topic",
+      "runtime_interface": "/global_costmap/costmap_updates",
+      "mapped_package": "nav2_costmap_2d",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/global_costmap/global_costmap",
+      "kind": "node_publishes_topic",
+      "runtime_interface": "/global_costmap/published_footprint",
+      "mapped_package": "nav2_costmap_2d",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/global_costmap/global_costmap",
+      "kind": "node_subscribes_topic",
+      "runtime_interface": "/costmap_filter_info",
+      "mapped_package": "nav2_costmap_2d",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/global_costmap/global_costmap",
+      "kind": "node_subscribes_topic",
+      "runtime_interface": "/global_costmap/footprint",
+      "mapped_package": "nav2_costmap_2d",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/global_costmap/global_costmap",
+      "kind": "node_subscribes_topic",
+      "runtime_interface": "/keepout_filter_mask",
+      "mapped_package": "nav2_costmap_2d",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/global_costmap/global_costmap",
+      "kind": "node_subscribes_topic",
+      "runtime_interface": "/map",
+      "mapped_package": "nav2_costmap_2d",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/global_costmap/global_costmap",
+      "kind": "node_subscribes_topic",
+      "runtime_interface": "/scan",
+      "mapped_package": "nav2_costmap_2d",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/global_costmap/global_costmap",
+      "kind": "node_provides_service",
+      "runtime_interface": "/global_costmap/clear_around_global_costmap",
+      "mapped_package": "nav2_costmap_2d",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/global_costmap/global_costmap",
+      "kind": "node_provides_service",
+      "runtime_interface": "/global_costmap/clear_entirely_global_costmap",
+      "mapped_package": "nav2_costmap_2d",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/global_costmap/global_costmap",
+      "kind": "node_provides_service",
+      "runtime_interface": "/global_costmap/clear_except_global_costmap",
+      "mapped_package": "nav2_costmap_2d",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/global_costmap/global_costmap",
+      "kind": "node_provides_service",
+      "runtime_interface": "/global_costmap/get_costmap",
+      "mapped_package": "nav2_costmap_2d",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/global_costmap/global_costmap",
+      "kind": "node_provides_service",
+      "runtime_interface": "/global_costmap/keepout_filter/toggle_filter",
+      "mapped_package": "nav2_costmap_2d",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/keepout_costmap_filter_info_server",
+      "kind": "node_publishes_topic",
+      "runtime_interface": "/costmap_filter_info",
+      "mapped_package": "nav2_map_server",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/keepout_filter_mask_server",
+      "kind": "node_publishes_topic",
+      "runtime_interface": "/keepout_filter_mask",
+      "mapped_package": "nav2_map_server",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/keepout_filter_mask_server",
+      "kind": "node_provides_service",
+      "runtime_interface": "/keepout_filter_mask_server/load_map",
+      "mapped_package": "nav2_map_server",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/keepout_filter_mask_server",
+      "kind": "node_provides_service",
+      "runtime_interface": "/keepout_filter_mask_server/map",
+      "mapped_package": "nav2_map_server",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/lifecycle_manager_collision_monitor",
+      "kind": "node_publishes_topic",
+      "runtime_interface": "/diagnostics",
+      "mapped_package": "nav2_lifecycle_manager",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/lifecycle_manager_collision_monitor",
+      "kind": "node_provides_service",
+      "runtime_interface": "/lifecycle_manager_collision_monitor/is_active",
+      "mapped_package": "nav2_lifecycle_manager",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/lifecycle_manager_collision_monitor",
+      "kind": "node_provides_service",
+      "runtime_interface": "/lifecycle_manager_collision_monitor/manage_nodes",
+      "mapped_package": "nav2_lifecycle_manager",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/lifecycle_manager_costmap_filters",
+      "kind": "node_publishes_topic",
+      "runtime_interface": "/diagnostics",
+      "mapped_package": "nav2_lifecycle_manager",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/lifecycle_manager_costmap_filters",
+      "kind": "node_provides_service",
+      "runtime_interface": "/lifecycle_manager_costmap_filters/is_active",
+      "mapped_package": "nav2_lifecycle_manager",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/lifecycle_manager_costmap_filters",
+      "kind": "node_provides_service",
+      "runtime_interface": "/lifecycle_manager_costmap_filters/manage_nodes",
+      "mapped_package": "nav2_lifecycle_manager",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/lifecycle_manager_localization",
+      "kind": "node_publishes_topic",
+      "runtime_interface": "/diagnostics",
+      "mapped_package": "nav2_lifecycle_manager",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/lifecycle_manager_localization",
+      "kind": "node_provides_service",
+      "runtime_interface": "/lifecycle_manager_localization/is_active",
+      "mapped_package": "nav2_lifecycle_manager",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/lifecycle_manager_localization",
+      "kind": "node_provides_service",
+      "runtime_interface": "/lifecycle_manager_localization/manage_nodes",
+      "mapped_package": "nav2_lifecycle_manager",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/lifecycle_manager_navigation",
+      "kind": "node_publishes_topic",
+      "runtime_interface": "/diagnostics",
+      "mapped_package": "nav2_lifecycle_manager",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/lifecycle_manager_navigation",
+      "kind": "node_provides_service",
+      "runtime_interface": "/lifecycle_manager_navigation/is_active",
+      "mapped_package": "nav2_lifecycle_manager",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/lifecycle_manager_navigation",
+      "kind": "node_provides_service",
+      "runtime_interface": "/lifecycle_manager_navigation/manage_nodes",
+      "mapped_package": "nav2_lifecycle_manager",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/local_costmap/local_costmap",
+      "kind": "node_publishes_topic",
+      "runtime_interface": "/local_costmap/clearing_endpoints",
+      "mapped_package": "nav2_costmap_2d",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/local_costmap/local_costmap",
+      "kind": "node_publishes_topic",
+      "runtime_interface": "/local_costmap/costmap",
+      "mapped_package": "nav2_costmap_2d",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/local_costmap/local_costmap",
+      "kind": "node_publishes_topic",
+      "runtime_interface": "/local_costmap/costmap_raw",
+      "mapped_package": "nav2_costmap_2d",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/local_costmap/local_costmap",
+      "kind": "node_publishes_topic",
+      "runtime_interface": "/local_costmap/costmap_updates",
+      "mapped_package": "nav2_costmap_2d",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/local_costmap/local_costmap",
+      "kind": "node_publishes_topic",
+      "runtime_interface": "/local_costmap/published_footprint",
+      "mapped_package": "nav2_costmap_2d",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/local_costmap/local_costmap",
+      "kind": "node_publishes_topic",
+      "runtime_interface": "/local_costmap/voxel_grid",
+      "mapped_package": "nav2_costmap_2d",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/local_costmap/local_costmap",
+      "kind": "node_subscribes_topic",
+      "runtime_interface": "/local_costmap/footprint",
+      "mapped_package": "nav2_costmap_2d",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/local_costmap/local_costmap",
+      "kind": "node_subscribes_topic",
+      "runtime_interface": "/scan",
+      "mapped_package": "nav2_costmap_2d",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/local_costmap/local_costmap",
+      "kind": "node_provides_service",
+      "runtime_interface": "/local_costmap/clear_around_local_costmap",
+      "mapped_package": "nav2_costmap_2d",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/local_costmap/local_costmap",
+      "kind": "node_provides_service",
+      "runtime_interface": "/local_costmap/clear_entirely_local_costmap",
+      "mapped_package": "nav2_costmap_2d",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/local_costmap/local_costmap",
+      "kind": "node_provides_service",
+      "runtime_interface": "/local_costmap/clear_except_local_costmap",
+      "mapped_package": "nav2_costmap_2d",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/local_costmap/local_costmap",
+      "kind": "node_provides_service",
+      "runtime_interface": "/local_costmap/get_costmap",
+      "mapped_package": "nav2_costmap_2d",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/map_server",
+      "kind": "node_publishes_topic",
+      "runtime_interface": "/map",
+      "mapped_package": "nav2_map_server",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/map_server",
+      "kind": "node_provides_service",
+      "runtime_interface": "/map_server/load_map",
+      "mapped_package": "nav2_map_server",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/map_server",
+      "kind": "node_provides_service",
+      "runtime_interface": "/map_server/map",
+      "mapped_package": "nav2_map_server",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/planner_server",
+      "kind": "node_publishes_topic",
+      "runtime_interface": "/plan",
+      "mapped_package": "nav2_planner",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/planner_server",
+      "kind": "node_provides_service",
+      "runtime_interface": "/is_path_valid",
+      "mapped_package": "nav2_planner",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/planner_server",
+      "kind": "node_provides_action",
+      "runtime_interface": "/compute_path_through_poses",
+      "mapped_package": "nav2_planner",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/planner_server",
+      "kind": "node_provides_action",
+      "runtime_interface": "/compute_path_to_pose",
+      "mapped_package": "nav2_planner",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/smoother_server",
+      "kind": "node_publishes_topic",
+      "runtime_interface": "/plan_smoothed",
+      "mapped_package": "nav2_smoother",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/smoother_server",
+      "kind": "node_subscribes_topic",
+      "runtime_interface": "/global_costmap/costmap_raw",
+      "mapped_package": "nav2_smoother",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/smoother_server",
+      "kind": "node_subscribes_topic",
+      "runtime_interface": "/global_costmap/published_footprint",
+      "mapped_package": "nav2_smoother",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/smoother_server",
+      "kind": "node_provides_action",
+      "runtime_interface": "/smooth_path",
+      "mapped_package": "nav2_smoother",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/velocity_smoother",
+      "kind": "node_publishes_topic",
+      "runtime_interface": "/cmd_vel",
+      "mapped_package": "nav2_velocity_smoother",
+      "note": null,
+      "reason": "missed_by_static"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/waypoint_follower",
+      "kind": "node_provides_action",
+      "runtime_interface": "/follow_waypoints",
+      "mapped_package": "nav2_waypoint_follower",
+      "note": null,
+      "reason": "missed_by_static"
+    }
+  ],
+  "runtime_only_out_of_static_scope": [
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/gazebo",
+      "kind": "node_publishes_topic",
+      "runtime_interface": "/performance_metrics",
+      "mapped_package": "gazebo_ros",
+      "note": null,
+      "reason": "out_of_static_scope"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/gazebo",
+      "kind": "node_provides_service",
+      "runtime_interface": "/delete_entity",
+      "mapped_package": "gazebo_ros",
+      "note": null,
+      "reason": "out_of_static_scope"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/gazebo",
+      "kind": "node_provides_service",
+      "runtime_interface": "/get_model_list",
+      "mapped_package": "gazebo_ros",
+      "note": null,
+      "reason": "out_of_static_scope"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/gazebo",
+      "kind": "node_provides_service",
+      "runtime_interface": "/pause_physics",
+      "mapped_package": "gazebo_ros",
+      "note": null,
+      "reason": "out_of_static_scope"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/gazebo",
+      "kind": "node_provides_service",
+      "runtime_interface": "/reset_simulation",
+      "mapped_package": "gazebo_ros",
+      "note": null,
+      "reason": "out_of_static_scope"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/gazebo",
+      "kind": "node_provides_service",
+      "runtime_interface": "/reset_world",
+      "mapped_package": "gazebo_ros",
+      "note": null,
+      "reason": "out_of_static_scope"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/gazebo",
+      "kind": "node_provides_service",
+      "runtime_interface": "/spawn_entity",
+      "mapped_package": "gazebo_ros",
+      "note": null,
+      "reason": "out_of_static_scope"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/gazebo",
+      "kind": "node_provides_service",
+      "runtime_interface": "/unpause_physics",
+      "mapped_package": "gazebo_ros",
+      "note": null,
+      "reason": "out_of_static_scope"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/robot_state_publisher",
+      "kind": "node_publishes_topic",
+      "runtime_interface": "/robot_description",
+      "mapped_package": "robot_state_publisher",
+      "note": null,
+      "reason": "out_of_static_scope"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/robot_state_publisher",
+      "kind": "node_publishes_topic",
+      "runtime_interface": "/tf",
+      "mapped_package": "robot_state_publisher",
+      "note": null,
+      "reason": "out_of_static_scope"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/robot_state_publisher",
+      "kind": "node_publishes_topic",
+      "runtime_interface": "/tf_static",
+      "mapped_package": "robot_state_publisher",
+      "note": null,
+      "reason": "out_of_static_scope"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/robot_state_publisher",
+      "kind": "node_subscribes_topic",
+      "runtime_interface": "/joint_states",
+      "mapped_package": "robot_state_publisher",
+      "note": null,
+      "reason": "out_of_static_scope"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/turtlebot3_diff_drive",
+      "kind": "node_publishes_topic",
+      "runtime_interface": "/odom",
+      "mapped_package": "gazebo_plugins",
+      "note": null,
+      "reason": "out_of_static_scope"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/turtlebot3_diff_drive",
+      "kind": "node_publishes_topic",
+      "runtime_interface": "/tf",
+      "mapped_package": "gazebo_plugins",
+      "note": null,
+      "reason": "out_of_static_scope"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/turtlebot3_diff_drive",
+      "kind": "node_subscribes_topic",
+      "runtime_interface": "/cmd_vel_safe",
+      "mapped_package": "gazebo_plugins",
+      "note": null,
+      "reason": "out_of_static_scope"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/turtlebot3_imu",
+      "kind": "node_publishes_topic",
+      "runtime_interface": "/imu",
+      "mapped_package": "gazebo_plugins",
+      "note": null,
+      "reason": "out_of_static_scope"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/turtlebot3_joint_state",
+      "kind": "node_publishes_topic",
+      "runtime_interface": "/joint_states",
+      "mapped_package": "gazebo_plugins",
+      "note": null,
+      "reason": "out_of_static_scope"
+    },
+    {
+      "label": "RUNTIME_ONLY",
+      "runtime_node": "/turtlebot3_laserscan",
+      "kind": "node_publishes_topic",
+      "runtime_interface": "/scan",
+      "mapped_package": "gazebo_plugins",
+      "note": null,
+      "reason": "out_of_static_scope"
+    }
+  ],
+  "control_paths": [
+    {
+      "runtime_node": "/controller_server",
+      "kind": "node_publishes_topic",
+      "topic": "/cmd_vel_nav",
+      "status": "static_confirmed",
+      "detail": "remapping",
+      "note": null
+    },
+    {
+      "runtime_node": "/velocity_smoother",
+      "kind": "node_publishes_topic",
+      "topic": "/cmd_vel",
+      "status": "RUNTIME_ONLY",
+      "detail": "missed_by_static",
+      "note": null
+    },
+    {
+      "runtime_node": "/behavior_server",
+      "kind": "node_publishes_topic",
+      "topic": "/cmd_vel",
+      "status": "static_confirmed",
+      "detail": "exact",
+      "note": null
+    },
+    {
+      "runtime_node": "/collision_monitor",
+      "kind": "node_subscribes_topic",
+      "topic": "/cmd_vel",
+      "status": "RUNTIME_ONLY",
+      "detail": "missed_by_static",
+      "note": "설정 의존 인터페이스: cmd_vel_in_topic / cmd_vel_out_topic 파라미터"
+    },
+    {
+      "runtime_node": "/collision_monitor",
+      "kind": "node_publishes_topic",
+      "topic": "/cmd_vel_safe",
+      "status": "RUNTIME_ONLY",
+      "detail": "missed_by_static",
+      "note": "설정 의존 인터페이스: cmd_vel_in_topic / cmd_vel_out_topic 파라미터"
+    }
+  ],
+  "edges": [
+    {
+      "static_edge": "node:nav2_behaviors:behavior_server -[node_publishes_topic]-> topic:/cmd_vel",
+      "package": "nav2_behaviors",
+      "static_node": "/behavior_server",
+      "kind": "node_publishes_topic",
+      "interface": "/cmd_vel",
+      "grade": "source_call",
+      "label": "CONFIRMED_ENDPOINT",
+      "reason": null,
+      "canonical_node": "/behavior_server",
+      "match_method": "exact",
+      "runtime_interface": "/cmd_vel",
+      "note": null
+    },
+    {
+      "static_edge": "node:nav2_controller:controller_server -[node_publishes_topic]-> topic:/cmd_vel",
+      "package": "nav2_controller",
+      "static_node": "/controller_server",
+      "kind": "node_publishes_topic",
+      "interface": "/cmd_vel",
+      "grade": "source_call",
+      "label": "CONFIRMED_ENDPOINT",
+      "reason": null,
+      "canonical_node": "/controller_server",
+      "match_method": "remapping",
+      "runtime_interface": "/cmd_vel_nav",
+      "note": null
+    },
+    {
+      "static_edge": "pkg:nav2_rviz_plugins -[node_calls_action]-> action:/navigate_to_pose",
+      "package": "nav2_rviz_plugins",
+      "static_node": "*",
+      "kind": "node_calls_action",
+      "interface": "/navigate_to_pose",
+      "grade": "source_call",
+      "label": "UNKNOWN",
+      "reason": "mapping_unresolved",
+      "canonical_node": null,
+      "match_method": null,
+      "runtime_interface": null,
+      "note": "package not in mapping"
+    },
+    {
+      "static_edge": "pkg:nav2_velocity_smoother -[node_subscribes_topic]-> topic:/cmd_vel",
+      "package": "nav2_velocity_smoother",
+      "static_node": "*",
+      "kind": "node_subscribes_topic",
+      "interface": "/cmd_vel",
+      "grade": "source_call",
+      "label": "CONFIRMED_ENDPOINT",
+      "reason": null,
+      "canonical_node": "/velocity_smoother",
+      "match_method": "remapping",
+      "runtime_interface": "/cmd_vel_nav",
+      "note": "package-level edge"
+    },
+    {
+      "static_edge": "pkg:nav2_waypoint_follower -[node_calls_action]-> action:/navigate_to_pose",
+      "package": "nav2_waypoint_follower",
+      "static_node": "*",
+      "kind": "node_calls_action",
+      "interface": "/navigate_to_pose",
+      "grade": "source_call",
+      "label": "CONFIRMED_ENDPOINT",
+      "reason": null,
+      "canonical_node": "/waypoint_follower",
+      "match_method": "exact",
+      "runtime_interface": "/navigate_to_pose",
+      "note": "package-level edge"
+    }
+  ]
+}

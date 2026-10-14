@@ -1,0 +1,22 @@
+{
+ "postfix_frozen (D8)": {
+  "behavior_trust": 0.625,
+  "impact_trust": 0.9297,
+  "final_scts": 0.80782,
+  "behavior_weight": 0.4,
+  "impact_weight": 0.6,
+  "analysis_status": "complete",
+  "reachable_findings": 9,
+  "max_impact_score": 0.0703
+ },
+ "final (D8+D11+D9)": {
+  "behavior_trust": 0.625,
+  "impact_trust": 0.7469,
+  "final_scts": 0.69814,
+  "behavior_weight": 0.4,
+  "impact_weight": 0.6,
+  "analysis_status": "complete",
+  "reachable_findings": 5,
+  "max_impact_score": 0.2531
+ }
+}
