@@ -86,7 +86,7 @@ experiments/workspaces/nav2_injected/          # D2 overlay (Navigation2 원본 
 | S5 | multiple paths | runtime explicit > keyword | reachable, best inferred_only=false + keyword alt |
 | S6 | coverage 부족 | interface 근거 전무 | **graph_evidence_missing** (score=None) |
 | S7 | action 영향 | action_clients 구분 | reachable, kind=action |
-| S8 | cycle/shared dep | cross-package + 재방문 종료 | reachable, dependency_used_by edge |
+| S8 | cycle/shared dep | 형제 패키지 전파 차단 + 재방문 종료 | **verified_not_reachable** (score 0.0) |
 
 S2 vs S6 이 핵심: 둘 다 "경로 없음"이지만 **없는 것(검증됨, 0.0)** 과
 **못 찾은 것(근거 부족, None)** 은 다르게 채점된다.
