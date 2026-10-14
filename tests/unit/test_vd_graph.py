@@ -603,3 +603,58 @@ def test_picar_three_finding_acceptance_fixture():
             edge.kind != "node_subscribes_topic"
             for edge in paths[0].edges
         )
+
+
+
+def test_d11_keyword_uses_only_node_bearing_artifacts():
+    graph = VDGraph(CRITICAL_CONFIG)
+    graph.build_from_stage2(
+        {
+            "packages": [
+                {
+                    "name": "navigation2",
+                    "depends": {"exec": [{"name": "nav2_controller"}]},
+                },
+                {"name": "nav2_dwb_controller"},
+                {
+                    "name": "nav2_behavior_tree",
+                    "runtime_surface": {
+                        "libraries": [
+                            "lib/libnav2_assisted_teleop_action_bt_node.so"
+                        ]
+                    },
+                },
+                {
+                    "name": "nav2_system_tests",
+                    "runtime_surface": {
+                        "published_topics": ["/cmd_vel"],
+                        "cpp_interfaces": [
+                            {
+                                "kind": "topic",
+                                "direction": "publish",
+                                "topic": "/cmd_vel",
+                                "tier": "literal",
+                            }
+                        ],
+                    },
+                },
+                {
+                    "name": "real_controller",
+                    "runtime_surface": {
+                        "executables": ["controller_server"]
+                    },
+                },
+            ]
+        }
+    )
+
+    cmd_vel_sources = {
+        edge.src
+        for edge in graph.edges
+        if edge.dst == "topic:/cmd_vel"
+        and edge.kind == "node_publishes_topic"
+    }
+
+    assert cmd_vel_sources == {
+        "node:real_controller:controller_server"
+    }

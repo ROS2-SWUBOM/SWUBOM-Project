@@ -47,6 +47,15 @@ TOPIC_KEYWORDS = {
 }
 
 
+def _is_test_only_package_name(name: object) -> bool:
+    """Return whether a package is dedicated to tests, not deployment."""
+    normalized = str(name or "").strip().lower().replace("-", "_")
+    return (
+        normalized.startswith(("test_", "tests_"))
+        or normalized.endswith(("_test", "_tests"))
+    )
+
+
 @dataclass(frozen=True)
 class CriticalInterface:
     name: str
@@ -797,6 +806,9 @@ def _extract_interface_observations(
     pkg: dict[str, Any],
     critical_interfaces: list[CriticalInterface],
 ) -> list[tuple[CriticalInterface, float, InferenceMethod, str, str]]:
+    if _is_test_only_package_name(pkg.get("name") or pkg.get("package_name")):
+        return []
+
     surface = _mapping(pkg.get("runtime_surface"))
     critical_by_pair = {(interface.kind, interface.name): interface for interface in critical_interfaces}
     observations: list[tuple[CriticalInterface, float, InferenceMethod, str, str]] = []
@@ -867,15 +879,16 @@ def _infer_critical_interfaces(
     install_metadata: dict[str, Any],
     critical_interfaces: list[CriticalInterface],
 ) -> set[CriticalInterface]:
+    if _is_test_only_package_name(pkg.get("name") or pkg.get("package_name")):
+        return set()
+
+    # Keyword inference is restricted to node-bearing artifacts. Package names,
+    # dependency names, and plugin libraries do not prove that this package
+    # directly exposes an interface.
     text_parts = [
-        pkg.get("name"),
-        pkg.get("package_name"),
-        pkg.get("ecosystem"),
         *_list_values(surface.get("executables")),
         *_list_values(surface.get("launch_files")),
-        *_list_values(surface.get("libraries")),
         *_list_values(install_metadata.get("executables")),
-        *[_dependency_name(dep) for dep in _dependency_values(pkg)],
     ]
     haystack = " ".join(str(part).lower() for part in text_parts if part)
 

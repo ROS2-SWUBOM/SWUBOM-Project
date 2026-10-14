@@ -272,4 +272,12 @@ def test_tier3_placeholder_and_nontopic_filtered() -> None:
     '''
     got = extract_from_cpp_source(src)
     assert got["param_topics"] == []       # dummy_topic 제외, 숫자/불린 파라미터 무시
- 
+
+
+
+def test_test_only_package_is_not_extracted() -> None:
+    pkg = _pkg_with_cpp(
+        "nav2_system_tests",
+        ["publisher_cmdvel.cpp"],
+    )
+    assert extract_package_cpp(pkg) is None
