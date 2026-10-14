@@ -3,7 +3,7 @@
 ## 재현 입력
 
 - frozen Stage 2 SHA-256: `4bd5bd552c5a6649ceac819fa6a60bb39db8a505632f35915e75f0069635ccd6`
-- frozen Stage 4 SHA-256: `2acf107c1e8abf6a7a2bcf7524a32c605e0f1b8a8912e31d6a73703424ca0d58`
+- semantic-equivalent Stage 4 SHA-256: `2acf107c1e8abf6a7a2bcf7524a32c605e0f1b8a8912e31d6a73703424ca0d58`
 - D9 config SHA-256: `ad23ebb0e5b78194e79009da3471d7a2b3954a8a826cac6b51b199d5949b5948`
 - final graph SHA-256: `cbe75e205fa1e1d1de5fbf2f6e3eb694cdb7c247b0c8c277fffdc5d420dff4b9`
 - final Stage 5 SHA-256: `e8420d488e576596f582a4b9a3844ed5745b3c219ab410acb7d55b83edb25500`
