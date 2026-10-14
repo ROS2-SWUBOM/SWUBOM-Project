@@ -507,6 +507,9 @@ class VDGraph:
 
         node_ids = self._add_executables(pkg_id, pkg_name, surface, install_metadata)
         node_ids |= self._add_launch_files(pkg_id, pkg_name, surface)
+        composition_host_ids = self._add_configured_plugin_composition(
+            pkg_id, pkg_name
+        )
         self._add_plugins(pkg_id, pkg_name, surface)
         self._add_dependencies(pkg_id, pkg)
 
@@ -516,7 +519,8 @@ class VDGraph:
             if topic:
                 self._unresolved_param_defaults.add((pkg_name, str(topic)))
 
-        for node_id in node_ids or {pkg_id}:
+        interface_sources = composition_host_ids or node_ids or {pkg_id}
+        for node_id in interface_sources:
             self._add_type_only_runtime_observations(node_id, pkg_name, surface)
             for interface, confidence, method, direction, evidence in explicit_interfaces:
                 self._add_interface_edge(node_id, interface, confidence, method, direction, evidence)
@@ -571,6 +575,87 @@ class VDGraph:
             plugin_id = f"plugin:{pkg_name}:{plugin_name}"
             self.add_node(plugin_id, "plugin", {"name": plugin_name, "package": pkg_name})
             self.add_edge(pkg_id, plugin_id, "plugin_loaded_by_package", 0.6, "stage2_runtime_surface", InferenceMethod.PLUGIN)
+
+    def _add_configured_plugin_composition(
+        self,
+        pkg_id: str,
+        pkg_name: str,
+    ) -> set[str]:
+        """Connect configured plugin classes to their host ROS node."""
+        composition = _mapping(
+            self.critical_config.get("plugin_composition")
+        )
+        host_ids: set[str] = set()
+
+        for item in _list_values(composition.get("mappings")):
+            if not isinstance(item, dict):
+                continue
+            plugin_package = str(
+                item.get("plugin_package") or ""
+            ).strip()
+            if plugin_package != pkg_name:
+                continue
+
+            plugin_class = str(
+                item.get("plugin_class") or ""
+            ).strip()
+            plugin_alias = str(
+                item.get("plugin_alias") or ""
+            ).strip()
+            host_package = str(
+                item.get("host_package") or ""
+            ).strip()
+            host_node = str(
+                item.get("host_node") or ""
+            ).strip()
+
+            if not plugin_class or not host_package or not host_node:
+                continue
+
+            host_name = _node_name(
+                host_node.rstrip("/").rsplit("/", 1)[-1]
+            )
+            plugin_id = f"plugin:{pkg_name}:{plugin_class}"
+            host_id = f"node:{host_package}:{host_name}"
+
+            self.add_node(
+                plugin_id,
+                "plugin",
+                {
+                    "name": plugin_alias or plugin_class,
+                    "class": plugin_class,
+                    "package": pkg_name,
+                    "configured": True,
+                },
+            )
+            self.add_node(
+                host_id,
+                "node",
+                {
+                    "name": host_name,
+                    "package": host_package,
+                    "configured": True,
+                },
+            )
+            self.add_edge(
+                pkg_id,
+                plugin_id,
+                "package_provides_plugin",
+                1.0,
+                "plugin_composition_config",
+                InferenceMethod.PLUGIN,
+            )
+            self.add_edge(
+                plugin_id,
+                host_id,
+                "plugin_loaded_by_node",
+                1.0,
+                "plugin_composition_config",
+                InferenceMethod.PLUGIN,
+            )
+            host_ids.add(host_id)
+
+        return host_ids
 
     def _add_dependencies(self, pkg_id: str, pkg: dict[str, Any]) -> None:
         for dep in _dependency_values(pkg):
