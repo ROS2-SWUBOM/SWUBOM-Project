@@ -2,7 +2,11 @@
 
 기준선 ID: `nav2-humble-apt-20261016-core-v1`.
 기술 상태는 `complete`, 사람 서명 상태는 `pending_human_signatures`이다.
-사람 승인은 요청에 따라 비워 두었다. GitHub push는 수행하지 않았다.
+사람 승인은 요청에 따라 비워 두었다. 구현과 캡처 증거 커밋 `acd130a`는 GitHub의
+[`feature/week3-baseline-approval`](https://github.com/ROS2-SWUBOM/SWUBOM-Project/tree/feature/week3-baseline-approval)
+브랜치에 push했다.
+
+전체 작업 결과는 [세연 Week 3 결과 정리본](SEYEON_WEEK3_RESULT.md)을 참고한다.
 
 ## 유효한 공식 apt 표본
 

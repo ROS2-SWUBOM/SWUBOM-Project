@@ -1,5 +1,7 @@
 # Nav2 Week 3 기준선 설계 및 승인 기록
 
+세연 담당 범위의 전체 작업과 결과는 [Week 3 결과 정리본](../week3_baseline_audit/SEYEON_WEEK3_RESULT.md)에 정리했다.
+
 ## 상태
 
 **서명 외 기술 작업 완료 — 사람 승인 대기.** 공식 apt 캡처의 idle/navigation,
