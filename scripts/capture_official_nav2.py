@@ -77,6 +77,41 @@ def seal(out: Path) -> None:
     write(out / "SHA256SUMS.json", {"algorithm": "sha256", "created_at": stamp(), "files": files})
 
 
+def initialize_amcl(env: dict[str, str]) -> dict:
+    """Use the same clock-stamped, repeated initial-pose protocol as Week 2."""
+    os.environ.update(env)
+    import rclpy
+    from geometry_msgs.msg import PoseWithCovarianceStamped
+    from rosgraph_msgs.msg import Clock
+    from rclpy.node import Node
+    from rclpy.parameter import Parameter
+    rclpy.init()
+    node = Node("official_nav2_initial_pose", parameter_overrides=[Parameter("use_sim_time", value=True)],
+                automatically_declare_parameters_from_overrides=True)
+    clock = None
+    sub = node.create_subscription(Clock, "/clock", lambda msg: setattr(node, "capture_clock", msg.clock), 10)
+    pub = node.create_publisher(PoseWithCovarianceStamped, "/initialpose", 10)
+    deadline = time.monotonic() + 30
+    while not hasattr(node, "capture_clock") and time.monotonic() < deadline:
+        rclpy.spin_once(node, timeout_sec=0.1)
+    if not hasattr(node, "capture_clock"):
+        node.destroy_subscription(sub); node.destroy_node(); rclpy.shutdown()
+        raise RuntimeError("simulation clock unavailable before initial pose")
+    for _ in range(3):
+        msg = PoseWithCovarianceStamped()
+        msg.header.frame_id = "map"
+        msg.header.stamp = node.capture_clock
+        msg.pose.pose.position.x, msg.pose.pose.position.y = -2.0, -0.5
+        msg.pose.pose.orientation.w = 1.0
+        msg.pose.covariance[0] = msg.pose.covariance[7] = 0.25
+        msg.pose.covariance[35] = 0.0685
+        pub.publish(msg)
+        rclpy.spin_once(node, timeout_sec=1.0)
+    result = {"published_at": stamp(), "frame_id": "map", "covariance": {"x": 0.25, "y": 0.25, "yaw": 0.0685}}
+    node.destroy_subscription(sub); node.destroy_node(); rclpy.shutdown()
+    return result
+
+
 def main() -> int:
     import argparse
     parser = argparse.ArgumentParser()
@@ -130,8 +165,7 @@ def main() -> int:
         time.sleep(45)
         idle = snapshot(out, "nav2_idle", env)
         time.sleep(args.idle_seconds)
-        pose = "{header: {frame_id: map}, pose: {pose: {position: {x: -2.0, y: -0.5, z: 0.0}, orientation: {w: 1.0}}, covariance: [0.25, 0, 0, 0, 0, 0, 0, 0.25, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.0685]}}"
-        initial = [command(["ros2", "topic", "pub", "--once", "/initialpose", "geometry_msgs/msg/PoseWithCovarianceStamped", pose], env) for _ in range(3)]
+        initial = initialize_amcl(env)
         write(out / "navigation_setup.json", initial)
         goal = subprocess.Popen(["ros2", "action", "send_goal", "/navigate_to_pose", "nav2_msgs/action/NavigateToPose",
             "{pose: {header: {frame_id: map}, pose: {position: {x: 1.5, y: -0.5, z: 0.0}, orientation: {w: 1.0}}}}", "--feedback"],
