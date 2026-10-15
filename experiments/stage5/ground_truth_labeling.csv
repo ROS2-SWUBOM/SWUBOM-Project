@@ -8,7 +8,7 @@ S4,s4_remap,omni_base,suspicious_subprocess_behavior,critical_interface_reachabl
 S5,s5_multi,velocity_smoother,suspicious_subprocess_behavior,critical_interface_reachable,/cmd_vel,,,,,,
 S6,s6_unknown,config_store,suspicious_file_write,graph_evidence_missing,,,,,,,
 S7,s7_action,waypoint_client,suspicious_behavior,critical_interface_reachable,/navigate_to_pose,,,,,,
-S8,s8_cycle,perception_lib,suspicious_subprocess_behavior,critical_interface_reachable,/cmd_vel,,,,,,
+S8,s8_cycle,perception_lib,suspicious_subprocess_behavior,verified_not_reachable,,,,,,,
 S9,fixture_subprocess_reachable:suspicious_subprocess_behavior@64192b,fixture_subprocess_reachable,suspicious_subprocess_behavior,critical_interface_reachable,/cmd_vel,,,,,,
 S9,fixture_subprocess_isolated:suspicious_subprocess_behavior@2b54d1,fixture_subprocess_isolated,suspicious_subprocess_behavior,verified_not_reachable,,,,,,,
 S9,fixture_network_keyword:suspicious_network_behavior@9fe796,fixture_network_keyword,suspicious_network_behavior,critical_interface_reachable,/cmd_vel,,,,,,

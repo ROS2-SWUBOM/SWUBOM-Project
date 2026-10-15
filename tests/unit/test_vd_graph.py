@@ -224,6 +224,71 @@ def test_static_cpp_graph_uses_source_call_confidence():
     assert all(edge.confidence == 0.9 for edge in edges)
 
 
+
+def test_configured_plugin_composition_routes_interface_through_host_node():
+    config = {
+        **CRITICAL_CONFIG,
+        "plugin_composition": {
+            "mappings": [
+                {
+                    "plugin_package": "drive_plugin",
+                    "plugin_alias": "FollowPath",
+                    "plugin_class": "drive_plugin::Controller",
+                    "host_package": "nav2_controller",
+                    "host_node": "controller_server",
+                }
+            ]
+        },
+    }
+    graph = VDGraph(config)
+    graph.build_from_stage2(
+        {
+            "packages": [
+                {
+                    "name": "drive_plugin",
+                    "runtime_surface": {
+                        "cpp_interfaces": [
+                            {
+                                "kind": "topic",
+                                "direction": "publish",
+                                "topic": "/cmd_vel",
+                                "tier": "literal",
+                            }
+                        ]
+                    },
+                },
+                {
+                    "name": "nav2_controller",
+                    "runtime_surface": {
+                        "executables": ["controller_server"]
+                    },
+                },
+            ]
+        }
+    )
+
+    plugin_id = "plugin:drive_plugin:drive_plugin::Controller"
+    host_id = "node:nav2_controller:controller_server"
+    topic_id = "topic:/cmd_vel"
+
+    assert any(
+        edge.src == plugin_id
+        and edge.dst == host_id
+        and edge.kind == "plugin_loaded_by_node"
+        for edge in graph.edges
+    )
+    assert any(
+        edge.src == host_id
+        and edge.dst == topic_id
+        and edge.kind == "node_publishes_topic"
+        and edge.inference_method.value == "source_call"
+        for edge in graph.edges
+    )
+    assert not any(
+        edge.src == plugin_id and edge.dst == topic_id
+        for edge in graph.edges
+    )
+
 def test_type_only_requires_approved_mapping_and_param_default_is_not_an_edge():
     config = {
         **CRITICAL_CONFIG,
@@ -538,3 +603,58 @@ def test_picar_three_finding_acceptance_fixture():
             edge.kind != "node_subscribes_topic"
             for edge in paths[0].edges
         )
+
+
+
+def test_d11_keyword_uses_only_node_bearing_artifacts():
+    graph = VDGraph(CRITICAL_CONFIG)
+    graph.build_from_stage2(
+        {
+            "packages": [
+                {
+                    "name": "navigation2",
+                    "depends": {"exec": [{"name": "nav2_controller"}]},
+                },
+                {"name": "nav2_dwb_controller"},
+                {
+                    "name": "nav2_behavior_tree",
+                    "runtime_surface": {
+                        "libraries": [
+                            "lib/libnav2_assisted_teleop_action_bt_node.so"
+                        ]
+                    },
+                },
+                {
+                    "name": "nav2_system_tests",
+                    "runtime_surface": {
+                        "published_topics": ["/cmd_vel"],
+                        "cpp_interfaces": [
+                            {
+                                "kind": "topic",
+                                "direction": "publish",
+                                "topic": "/cmd_vel",
+                                "tier": "literal",
+                            }
+                        ],
+                    },
+                },
+                {
+                    "name": "real_controller",
+                    "runtime_surface": {
+                        "executables": ["controller_server"]
+                    },
+                },
+            ]
+        }
+    )
+
+    cmd_vel_sources = {
+        edge.src
+        for edge in graph.edges
+        if edge.dst == "topic:/cmd_vel"
+        and edge.kind == "node_publishes_topic"
+    }
+
+    assert cmd_vel_sources == {
+        "node:real_controller:controller_server"
+    }

@@ -1,0 +1,1671 @@
+{
+  "nodes": [
+    {
+      "package": "nav2_amcl",
+      "node": "amcl",
+      "message_types": [
+        "nav_msgs::msg::OccupancyGrid",
+        "nav2_msgs::msg::ParticleCloud",
+        "geometry_msgs::msg::PoseWithCovarianceStamped",
+        "std_srvs::srv::Empty",
+        "nav2_msgs::srv::SetInitialPose"
+      ],
+      "param_default_topics": [
+        "scan",
+        "map"
+      ],
+      "publishers": [
+        "particle_cloud",
+        "amcl_pose"
+      ],
+      "subscribers": [
+        "initialpose"
+      ],
+      "services": [
+        "reinitialize_global_localization",
+        "set_initial_pose",
+        "request_nomotion_update"
+      ],
+      "service_clients": [],
+      "action_servers": [],
+      "action_clients": [],
+      "cpp_interfaces": [
+        {
+          "kind": "topic",
+          "direction": "subscribe",
+          "topic": null,
+          "message_type": "nav_msgs::msg::OccupancyGrid",
+          "tier": "type_only",
+          "generic": false
+        },
+        {
+          "kind": "topic",
+          "direction": "publish",
+          "topic": "/particle_cloud",
+          "message_type": "nav2_msgs::msg::ParticleCloud",
+          "tier": "literal",
+          "generic": false
+        },
+        {
+          "kind": "topic",
+          "direction": "publish",
+          "topic": "/amcl_pose",
+          "message_type": "geometry_msgs::msg::PoseWithCovarianceStamped",
+          "tier": "literal",
+          "generic": false
+        },
+        {
+          "kind": "topic",
+          "direction": "subscribe",
+          "topic": "/initialpose",
+          "message_type": "geometry_msgs::msg::PoseWithCovarianceStamped",
+          "tier": "literal",
+          "generic": false
+        },
+        {
+          "kind": "service",
+          "direction": "provide",
+          "topic": "/reinitialize_global_localization",
+          "message_type": "std_srvs::srv::Empty",
+          "tier": "literal",
+          "generic": false
+        },
+        {
+          "kind": "service",
+          "direction": "provide",
+          "topic": "/set_initial_pose",
+          "message_type": "nav2_msgs::srv::SetInitialPose",
+          "tier": "literal",
+          "generic": false
+        },
+        {
+          "kind": "service",
+          "direction": "provide",
+          "topic": "/request_nomotion_update",
+          "message_type": "std_srvs::srv::Empty",
+          "tier": "literal",
+          "generic": false
+        }
+      ],
+      "type_only_interfaces": [
+        {
+          "kind": "topic",
+          "direction": "subscribe",
+          "topic": null,
+          "message_type": "nav_msgs::msg::OccupancyGrid",
+          "tier": "type_only",
+          "generic": false
+        }
+      ]
+    },
+    {
+      "package": "nav2_behavior_tree",
+      "node": "/nav2_behavior_tree",
+      "message_types": [
+        "geometry_msgs::msg::PoseStamped",
+        "std_msgs::msg::String",
+        "nav_msgs::msg::Odometry",
+        "sensor_msgs::msg::BatteryState",
+        "nav2_msgs::srv::IsPathValid",
+        "nav2_msgs::msg::BehaviorTreeLog"
+      ],
+      "param_default_topics": [],
+      "publishers": [
+        "behavior_tree_log"
+      ],
+      "subscribers": [
+        "odom"
+      ],
+      "services": [],
+      "service_clients": [
+        "is_path_valid"
+      ],
+      "action_servers": [],
+      "action_clients": [],
+      "cpp_interfaces": [
+        {
+          "kind": "topic",
+          "direction": "subscribe",
+          "topic": null,
+          "message_type": "geometry_msgs::msg::PoseStamped",
+          "tier": "type_only",
+          "generic": false
+        },
+        {
+          "kind": "topic",
+          "direction": "subscribe",
+          "topic": null,
+          "message_type": "std_msgs::msg::String",
+          "tier": "type_only",
+          "generic": false
+        },
+        {
+          "kind": "topic",
+          "direction": "subscribe",
+          "topic": "/odom",
+          "message_type": "nav_msgs::msg::Odometry",
+          "tier": "literal",
+          "generic": false
+        },
+        {
+          "kind": "topic",
+          "direction": "subscribe",
+          "topic": null,
+          "message_type": "sensor_msgs::msg::BatteryState",
+          "tier": "type_only",
+          "generic": false
+        },
+        {
+          "kind": "service",
+          "direction": "call",
+          "topic": "/is_path_valid",
+          "message_type": "nav2_msgs::srv::IsPathValid",
+          "tier": "literal",
+          "generic": false
+        },
+        {
+          "kind": "service",
+          "direction": "call",
+          "topic": null,
+          "message_type": "ServiceT",
+          "tier": "type_only",
+          "generic": true
+        },
+        {
+          "kind": "action",
+          "direction": "call",
+          "topic": null,
+          "message_type": "ActionT",
+          "tier": "type_only",
+          "generic": true
+        },
+        {
+          "kind": "topic",
+          "direction": "publish",
+          "topic": "/behavior_tree_log",
+          "message_type": "nav2_msgs::msg::BehaviorTreeLog",
+          "tier": "literal",
+          "generic": false
+        }
+      ],
+      "type_only_interfaces": [
+        {
+          "kind": "topic",
+          "direction": "subscribe",
+          "topic": null,
+          "message_type": "geometry_msgs::msg::PoseStamped",
+          "tier": "type_only",
+          "generic": false
+        },
+        {
+          "kind": "topic",
+          "direction": "subscribe",
+          "topic": null,
+          "message_type": "std_msgs::msg::String",
+          "tier": "type_only",
+          "generic": false
+        },
+        {
+          "kind": "topic",
+          "direction": "subscribe",
+          "topic": null,
+          "message_type": "sensor_msgs::msg::BatteryState",
+          "tier": "type_only",
+          "generic": false
+        },
+        {
+          "kind": "service",
+          "direction": "call",
+          "topic": null,
+          "message_type": "ServiceT",
+          "tier": "type_only",
+          "generic": true
+        },
+        {
+          "kind": "action",
+          "direction": "call",
+          "topic": null,
+          "message_type": "ActionT",
+          "tier": "type_only",
+          "generic": true
+        }
+      ]
+    },
+    {
+      "package": "nav2_behaviors",
+      "node": "behavior_server",
+      "message_types": [
+        "geometry_msgs::msg::Twist",
+        "std_msgs::msg::Empty"
+      ],
+      "param_default_topics": [],
+      "publishers": [
+        "cmd_vel"
+      ],
+      "subscribers": [
+        "preempt_teleop"
+      ],
+      "services": [],
+      "service_clients": [],
+      "action_servers": [],
+      "action_clients": [],
+      "cpp_interfaces": [
+        {
+          "kind": "topic",
+          "direction": "subscribe",
+          "topic": null,
+          "message_type": "geometry_msgs::msg::Twist",
+          "tier": "type_only",
+          "generic": false
+        },
+        {
+          "kind": "topic",
+          "direction": "subscribe",
+          "topic": "/preempt_teleop",
+          "message_type": "std_msgs::msg::Empty",
+          "tier": "literal",
+          "generic": false
+        },
+        {
+          "kind": "topic",
+          "direction": "publish",
+          "topic": "/cmd_vel",
+          "message_type": "geometry_msgs::msg::Twist",
+          "tier": "literal",
+          "generic": false
+        }
+      ],
+      "type_only_interfaces": [
+        {
+          "kind": "topic",
+          "direction": "subscribe",
+          "topic": null,
+          "message_type": "geometry_msgs::msg::Twist",
+          "tier": "type_only",
+          "generic": false
+        }
+      ]
+    },
+    {
+      "package": "nav2_bt_navigator",
+      "node": "bt_navigator",
+      "message_types": [
+        "geometry_msgs::msg::PoseStamped",
+        "nav2_msgs::action::NavigateToPose"
+      ],
+      "param_default_topics": [],
+      "publishers": [],
+      "subscribers": [
+        "goal_pose"
+      ],
+      "services": [],
+      "service_clients": [],
+      "action_servers": [],
+      "action_clients": [],
+      "cpp_interfaces": [
+        {
+          "kind": "topic",
+          "direction": "subscribe",
+          "topic": "/goal_pose",
+          "message_type": "geometry_msgs::msg::PoseStamped",
+          "tier": "literal",
+          "generic": false
+        },
+        {
+          "kind": "action",
+          "direction": "call",
+          "topic": null,
+          "message_type": "nav2_msgs::action::NavigateToPose",
+          "tier": "type_only",
+          "generic": false
+        }
+      ],
+      "type_only_interfaces": [
+        {
+          "kind": "action",
+          "direction": "call",
+          "topic": null,
+          "message_type": "nav2_msgs::action::NavigateToPose",
+          "tier": "type_only",
+          "generic": false
+        }
+      ]
+    },
+    {
+      "package": "nav2_collision_monitor",
+      "node": "collision_monitor",
+      "message_types": [
+        "sensor_msgs::msg::Range",
+        "sensor_msgs::msg::PointCloud2",
+        "geometry_msgs::msg::PolygonStamped",
+        "sensor_msgs::msg::LaserScan",
+        "geometry_msgs::msg::Twist"
+      ],
+      "param_default_topics": [
+        "cmd_vel_raw",
+        "cmd_vel"
+      ],
+      "publishers": [],
+      "subscribers": [],
+      "services": [],
+      "service_clients": [],
+      "action_servers": [],
+      "action_clients": [],
+      "cpp_interfaces": [
+        {
+          "kind": "topic",
+          "direction": "subscribe",
+          "topic": null,
+          "message_type": "sensor_msgs::msg::Range",
+          "tier": "type_only",
+          "generic": false
+        },
+        {
+          "kind": "topic",
+          "direction": "subscribe",
+          "topic": null,
+          "message_type": "sensor_msgs::msg::PointCloud2",
+          "tier": "type_only",
+          "generic": false
+        },
+        {
+          "kind": "topic",
+          "direction": "publish",
+          "topic": null,
+          "message_type": "geometry_msgs::msg::PolygonStamped",
+          "tier": "type_only",
+          "generic": false
+        },
+        {
+          "kind": "topic",
+          "direction": "subscribe",
+          "topic": null,
+          "message_type": "sensor_msgs::msg::LaserScan",
+          "tier": "type_only",
+          "generic": false
+        },
+        {
+          "kind": "topic",
+          "direction": "subscribe",
+          "topic": null,
+          "message_type": "geometry_msgs::msg::Twist",
+          "tier": "type_only",
+          "generic": false
+        },
+        {
+          "kind": "topic",
+          "direction": "publish",
+          "topic": null,
+          "message_type": "geometry_msgs::msg::Twist",
+          "tier": "type_only",
+          "generic": false
+        }
+      ],
+      "type_only_interfaces": [
+        {
+          "kind": "topic",
+          "direction": "subscribe",
+          "topic": null,
+          "message_type": "sensor_msgs::msg::Range",
+          "tier": "type_only",
+          "generic": false
+        },
+        {
+          "kind": "topic",
+          "direction": "subscribe",
+          "topic": null,
+          "message_type": "sensor_msgs::msg::PointCloud2",
+          "tier": "type_only",
+          "generic": false
+        },
+        {
+          "kind": "topic",
+          "direction": "publish",
+          "topic": null,
+          "message_type": "geometry_msgs::msg::PolygonStamped",
+          "tier": "type_only",
+          "generic": false
+        },
+        {
+          "kind": "topic",
+          "direction": "subscribe",
+          "topic": null,
+          "message_type": "sensor_msgs::msg::LaserScan",
+          "tier": "type_only",
+          "generic": false
+        },
+        {
+          "kind": "topic",
+          "direction": "subscribe",
+          "topic": null,
+          "message_type": "geometry_msgs::msg::Twist",
+          "tier": "type_only",
+          "generic": false
+        },
+        {
+          "kind": "topic",
+          "direction": "publish",
+          "topic": null,
+          "message_type": "geometry_msgs::msg::Twist",
+          "tier": "type_only",
+          "generic": false
+        }
+      ]
+    },
+    {
+      "package": "nav2_controller",
+      "node": "controller_server",
+      "message_types": [
+        "geometry_msgs::msg::Twist",
+        "nav2_msgs::msg::SpeedLimit"
+      ],
+      "param_default_topics": [
+        "speed_limit"
+      ],
+      "publishers": [
+        "cmd_vel"
+      ],
+      "subscribers": [],
+      "services": [],
+      "service_clients": [],
+      "action_servers": [],
+      "action_clients": [],
+      "cpp_interfaces": [
+        {
+          "kind": "topic",
+          "direction": "publish",
+          "topic": "/cmd_vel",
+          "message_type": "geometry_msgs::msg::Twist",
+          "tier": "literal",
+          "generic": false
+        },
+        {
+          "kind": "topic",
+          "direction": "subscribe",
+          "topic": null,
+          "message_type": "nav2_msgs::msg::SpeedLimit",
+          "tier": "type_only",
+          "generic": false
+        }
+      ],
+      "type_only_interfaces": [
+        {
+          "kind": "topic",
+          "direction": "subscribe",
+          "topic": null,
+          "message_type": "nav2_msgs::msg::SpeedLimit",
+          "tier": "type_only",
+          "generic": false
+        }
+      ]
+    },
+    {
+      "package": "nav2_costmap_2d",
+      "node": "costmap",
+      "message_types": [
+        "nav_msgs::msg::OccupancyGrid",
+        "map_msgs::msg::OccupancyGridUpdate",
+        "sensor_msgs::msg::Range",
+        "nav2_msgs::msg::VoxelGrid",
+        "sensor_msgs::msg::PointCloud2",
+        "nav2_msgs::msg::CostmapFilterInfo",
+        "nav2_msgs::msg::SpeedLimit",
+        "std_msgs::msg::Bool",
+        "std_srvs::srv::SetBool",
+        "nav2_msgs::srv::ClearCostmapExceptRegion",
+        "nav2_msgs::srv::ClearCostmapAroundRobot",
+        "nav2_msgs::srv::ClearEntireCostmap",
+        "geometry_msgs::msg::Polygon",
+        "geometry_msgs::msg::PolygonStamped",
+        "nav2_msgs::msg::Costmap",
+        "nav2_msgs::srv::GetCostmap",
+        "visualization_msgs::msg::Marker"
+      ],
+      "param_default_topics": [
+        "speed_limit",
+        "binary_state"
+      ],
+      "publishers": [
+        "voxel_grid",
+        "clearing_endpoints",
+        "voxel_marked_cloud",
+        "voxel_unknown_cloud",
+        "published_footprint",
+        "visualization_marker"
+      ],
+      "subscribers": [
+        "voxel_grid",
+        "footprint"
+      ],
+      "services": [
+        "/toggle_filter",
+        "get_costmap"
+      ],
+      "service_clients": [],
+      "action_servers": [],
+      "action_clients": [],
+      "cpp_interfaces": [
+        {
+          "kind": "topic",
+          "direction": "subscribe",
+          "topic": null,
+          "message_type": "nav_msgs::msg::OccupancyGrid",
+          "tier": "type_only",
+          "generic": false
+        },
+        {
+          "kind": "topic",
+          "direction": "subscribe",
+          "topic": "/_updates",
+          "message_type": "map_msgs::msg::OccupancyGridUpdate",
+          "tier": "literal",
+          "generic": false
+        },
+        {
+          "kind": "topic",
+          "direction": "subscribe",
+          "topic": null,
+          "message_type": "sensor_msgs::msg::Range",
+          "tier": "type_only",
+          "generic": false
+        },
+        {
+          "kind": "topic",
+          "direction": "publish",
+          "topic": "/voxel_grid",
+          "message_type": "nav2_msgs::msg::VoxelGrid",
+          "tier": "literal",
+          "generic": false
+        },
+        {
+          "kind": "topic",
+          "direction": "publish",
+          "topic": "/clearing_endpoints",
+          "message_type": "sensor_msgs::msg::PointCloud2",
+          "tier": "literal",
+          "generic": false
+        },
+        {
+          "kind": "topic",
+          "direction": "subscribe",
+          "topic": null,
+          "message_type": "nav2_msgs::msg::CostmapFilterInfo",
+          "tier": "type_only",
+          "generic": false
+        },
+        {
+          "kind": "topic",
+          "direction": "publish",
+          "topic": null,
+          "message_type": "nav2_msgs::msg::SpeedLimit",
+          "tier": "type_only",
+          "generic": false
+        },
+        {
+          "kind": "topic",
+          "direction": "publish",
+          "topic": null,
+          "message_type": "std_msgs::msg::Bool",
+          "tier": "type_only",
+          "generic": false
+        },
+        {
+          "kind": "service",
+          "direction": "provide",
+          "topic": "/toggle_filter",
+          "message_type": "std_srvs::srv::SetBool",
+          "tier": "literal",
+          "generic": false
+        },
+        {
+          "kind": "topic",
+          "direction": "publish",
+          "topic": "/voxel_marked_cloud",
+          "message_type": "sensor_msgs::msg::PointCloud2",
+          "tier": "literal",
+          "generic": false
+        },
+        {
+          "kind": "topic",
+          "direction": "publish",
+          "topic": "/voxel_unknown_cloud",
+          "message_type": "sensor_msgs::msg::PointCloud2",
+          "tier": "literal",
+          "generic": false
+        },
+        {
+          "kind": "topic",
+          "direction": "subscribe",
+          "topic": "/voxel_grid",
+          "message_type": "nav2_msgs::msg::VoxelGrid",
+          "tier": "literal",
+          "generic": false
+        },
+        {
+          "kind": "service",
+          "direction": "provide",
+          "topic": "/clear_except_",
+          "message_type": "nav2_msgs::srv::ClearCostmapExceptRegion",
+          "tier": "literal",
+          "generic": false
+        },
+        {
+          "kind": "service",
+          "direction": "provide",
+          "topic": "/clear_around_",
+          "message_type": "nav2_msgs::srv::ClearCostmapAroundRobot",
+          "tier": "literal",
+          "generic": false
+        },
+        {
+          "kind": "service",
+          "direction": "provide",
+          "topic": "/clear_entirely_",
+          "message_type": "nav2_msgs::srv::ClearEntireCostmap",
+          "tier": "literal",
+          "generic": false
+        },
+        {
+          "kind": "topic",
+          "direction": "subscribe",
+          "topic": "/footprint",
+          "message_type": "geometry_msgs::msg::Polygon",
+          "tier": "literal",
+          "generic": false
+        },
+        {
+          "kind": "topic",
+          "direction": "publish",
+          "topic": "/published_footprint",
+          "message_type": "geometry_msgs::msg::PolygonStamped",
+          "tier": "literal",
+          "generic": false
+        },
+        {
+          "kind": "topic",
+          "direction": "publish",
+          "topic": null,
+          "message_type": "nav_msgs::msg::OccupancyGrid",
+          "tier": "type_only",
+          "generic": false
+        },
+        {
+          "kind": "topic",
+          "direction": "publish",
+          "topic": "/_raw",
+          "message_type": "nav2_msgs::msg::Costmap",
+          "tier": "literal",
+          "generic": false
+        },
+        {
+          "kind": "topic",
+          "direction": "publish",
+          "topic": "/_updates",
+          "message_type": "map_msgs::msg::OccupancyGridUpdate",
+          "tier": "literal",
+          "generic": false
+        },
+        {
+          "kind": "service",
+          "direction": "provide",
+          "topic": "/get_costmap",
+          "message_type": "nav2_msgs::srv::GetCostmap",
+          "tier": "literal",
+          "generic": false
+        },
+        {
+          "kind": "topic",
+          "direction": "subscribe",
+          "topic": null,
+          "message_type": "geometry_msgs::msg::PolygonStamped",
+          "tier": "type_only",
+          "generic": false
+        },
+        {
+          "kind": "topic",
+          "direction": "subscribe",
+          "topic": null,
+          "message_type": "nav2_msgs::msg::Costmap",
+          "tier": "type_only",
+          "generic": false
+        },
+        {
+          "kind": "topic",
+          "direction": "publish",
+          "topic": "/visualization_marker",
+          "message_type": "visualization_msgs::msg::Marker",
+          "tier": "literal",
+          "generic": false
+        }
+      ],
+      "type_only_interfaces": [
+        {
+          "kind": "topic",
+          "direction": "subscribe",
+          "topic": null,
+          "message_type": "nav_msgs::msg::OccupancyGrid",
+          "tier": "type_only",
+          "generic": false
+        },
+        {
+          "kind": "topic",
+          "direction": "subscribe",
+          "topic": null,
+          "message_type": "sensor_msgs::msg::Range",
+          "tier": "type_only",
+          "generic": false
+        },
+        {
+          "kind": "topic",
+          "direction": "subscribe",
+          "topic": null,
+          "message_type": "nav2_msgs::msg::CostmapFilterInfo",
+          "tier": "type_only",
+          "generic": false
+        },
+        {
+          "kind": "topic",
+          "direction": "publish",
+          "topic": null,
+          "message_type": "nav2_msgs::msg::SpeedLimit",
+          "tier": "type_only",
+          "generic": false
+        },
+        {
+          "kind": "topic",
+          "direction": "publish",
+          "topic": null,
+          "message_type": "std_msgs::msg::Bool",
+          "tier": "type_only",
+          "generic": false
+        },
+        {
+          "kind": "topic",
+          "direction": "publish",
+          "topic": null,
+          "message_type": "nav_msgs::msg::OccupancyGrid",
+          "tier": "type_only",
+          "generic": false
+        },
+        {
+          "kind": "topic",
+          "direction": "subscribe",
+          "topic": null,
+          "message_type": "geometry_msgs::msg::PolygonStamped",
+          "tier": "type_only",
+          "generic": false
+        },
+        {
+          "kind": "topic",
+          "direction": "subscribe",
+          "topic": null,
+          "message_type": "nav2_msgs::msg::Costmap",
+          "tier": "type_only",
+          "generic": false
+        }
+      ]
+    },
+    {
+      "package": "dwb_core",
+      "node": "/dwb_core",
+      "message_types": [
+        "dwb_msgs::msg::LocalPlanEvaluation",
+        "nav_msgs::msg::Path",
+        "visualization_msgs::msg::MarkerArray",
+        "sensor_msgs::msg::PointCloud2"
+      ],
+      "param_default_topics": [],
+      "publishers": [
+        "evaluation",
+        "received_global_plan",
+        "transformed_global_plan",
+        "local_plan",
+        "marker",
+        "cost_cloud"
+      ],
+      "subscribers": [],
+      "services": [],
+      "service_clients": [],
+      "action_servers": [],
+      "action_clients": [],
+      "cpp_interfaces": [
+        {
+          "kind": "topic",
+          "direction": "publish",
+          "topic": "/evaluation",
+          "message_type": "dwb_msgs::msg::LocalPlanEvaluation",
+          "tier": "literal",
+          "generic": false
+        },
+        {
+          "kind": "topic",
+          "direction": "publish",
+          "topic": "/received_global_plan",
+          "message_type": "nav_msgs::msg::Path",
+          "tier": "literal",
+          "generic": false
+        },
+        {
+          "kind": "topic",
+          "direction": "publish",
+          "topic": "/transformed_global_plan",
+          "message_type": "nav_msgs::msg::Path",
+          "tier": "literal",
+          "generic": false
+        },
+        {
+          "kind": "topic",
+          "direction": "publish",
+          "topic": "/local_plan",
+          "message_type": "nav_msgs::msg::Path",
+          "tier": "literal",
+          "generic": false
+        },
+        {
+          "kind": "topic",
+          "direction": "publish",
+          "topic": "/marker",
+          "message_type": "visualization_msgs::msg::MarkerArray",
+          "tier": "literal",
+          "generic": false
+        },
+        {
+          "kind": "topic",
+          "direction": "publish",
+          "topic": "/cost_cloud",
+          "message_type": "sensor_msgs::msg::PointCloud2",
+          "tier": "literal",
+          "generic": false
+        }
+      ],
+      "type_only_interfaces": []
+    },
+    {
+      "package": "nav_2d_utils",
+      "node": "/nav_2d_utils",
+      "message_types": [
+        "nav_msgs::msg::Odometry"
+      ],
+      "param_default_topics": [],
+      "publishers": [],
+      "subscribers": [],
+      "services": [],
+      "service_clients": [],
+      "action_servers": [],
+      "action_clients": [],
+      "cpp_interfaces": [
+        {
+          "kind": "topic",
+          "direction": "subscribe",
+          "topic": null,
+          "message_type": "nav_msgs::msg::Odometry",
+          "tier": "type_only",
+          "generic": false
+        }
+      ],
+      "type_only_interfaces": [
+        {
+          "kind": "topic",
+          "direction": "subscribe",
+          "topic": null,
+          "message_type": "nav_msgs::msg::Odometry",
+          "tier": "type_only",
+          "generic": false
+        }
+      ]
+    },
+    {
+      "package": "nav2_graceful_controller",
+      "node": "/nav2_graceful_controller",
+      "message_types": [
+        "nav_msgs::msg::Path",
+        "geometry_msgs::msg::PointStamped",
+        "visualization_msgs::msg::Marker"
+      ],
+      "param_default_topics": [],
+      "publishers": [
+        "transformed_global_plan",
+        "local_plan",
+        "motion_target",
+        "slowdown"
+      ],
+      "subscribers": [],
+      "services": [],
+      "service_clients": [],
+      "action_servers": [],
+      "action_clients": [],
+      "cpp_interfaces": [
+        {
+          "kind": "topic",
+          "direction": "publish",
+          "topic": "/transformed_global_plan",
+          "message_type": "nav_msgs::msg::Path",
+          "tier": "literal",
+          "generic": false
+        },
+        {
+          "kind": "topic",
+          "direction": "publish",
+          "topic": "/local_plan",
+          "message_type": "nav_msgs::msg::Path",
+          "tier": "literal",
+          "generic": false
+        },
+        {
+          "kind": "topic",
+          "direction": "publish",
+          "topic": "/motion_target",
+          "message_type": "geometry_msgs::msg::PointStamped",
+          "tier": "literal",
+          "generic": false
+        },
+        {
+          "kind": "topic",
+          "direction": "publish",
+          "topic": "/slowdown",
+          "message_type": "visualization_msgs::msg::Marker",
+          "tier": "literal",
+          "generic": false
+        }
+      ],
+      "type_only_interfaces": []
+    },
+    {
+      "package": "nav2_lifecycle_manager",
+      "node": "lifecycle_manager",
+      "message_types": [
+        "nav2_msgs::srv::ManageLifecycleNodes",
+        "std_srvs::srv::Trigger"
+      ],
+      "param_default_topics": [],
+      "publishers": [],
+      "subscribers": [],
+      "services": [
+        "/manage_nodes",
+        "/is_active"
+      ],
+      "service_clients": [],
+      "action_servers": [],
+      "action_clients": [],
+      "cpp_interfaces": [
+        {
+          "kind": "service",
+          "direction": "provide",
+          "topic": "/manage_nodes",
+          "message_type": "nav2_msgs::srv::ManageLifecycleNodes",
+          "tier": "literal",
+          "generic": false
+        },
+        {
+          "kind": "service",
+          "direction": "provide",
+          "topic": "/is_active",
+          "message_type": "std_srvs::srv::Trigger",
+          "tier": "literal",
+          "generic": false
+        }
+      ],
+      "type_only_interfaces": []
+    },
+    {
+      "package": "nav2_map_server",
+      "node": "map_server",
+      "message_types": [
+        "nav_msgs::srv::GetMap",
+        "nav_msgs::msg::OccupancyGrid",
+        "nav2_msgs::srv::LoadMap",
+        "nav2_msgs::srv::SaveMap",
+        "nav2_msgs::msg::CostmapFilterInfo"
+      ],
+      "param_default_topics": [],
+      "publishers": [],
+      "subscribers": [],
+      "services": [],
+      "service_clients": [],
+      "action_servers": [],
+      "action_clients": [],
+      "cpp_interfaces": [
+        {
+          "kind": "service",
+          "direction": "provide",
+          "topic": null,
+          "message_type": "nav_msgs::srv::GetMap",
+          "tier": "type_only",
+          "generic": false
+        },
+        {
+          "kind": "topic",
+          "direction": "publish",
+          "topic": null,
+          "message_type": "nav_msgs::msg::OccupancyGrid",
+          "tier": "type_only",
+          "generic": false
+        },
+        {
+          "kind": "service",
+          "direction": "provide",
+          "topic": null,
+          "message_type": "nav2_msgs::srv::LoadMap",
+          "tier": "type_only",
+          "generic": false
+        },
+        {
+          "kind": "service",
+          "direction": "provide",
+          "topic": null,
+          "message_type": "nav2_msgs::srv::SaveMap",
+          "tier": "type_only",
+          "generic": false
+        },
+        {
+          "kind": "topic",
+          "direction": "subscribe",
+          "topic": null,
+          "message_type": "nav_msgs::msg::OccupancyGrid",
+          "tier": "type_only",
+          "generic": false
+        },
+        {
+          "kind": "topic",
+          "direction": "publish",
+          "topic": null,
+          "message_type": "nav2_msgs::msg::CostmapFilterInfo",
+          "tier": "type_only",
+          "generic": false
+        }
+      ],
+      "type_only_interfaces": [
+        {
+          "kind": "service",
+          "direction": "provide",
+          "topic": null,
+          "message_type": "nav_msgs::srv::GetMap",
+          "tier": "type_only",
+          "generic": false
+        },
+        {
+          "kind": "topic",
+          "direction": "publish",
+          "topic": null,
+          "message_type": "nav_msgs::msg::OccupancyGrid",
+          "tier": "type_only",
+          "generic": false
+        },
+        {
+          "kind": "service",
+          "direction": "provide",
+          "topic": null,
+          "message_type": "nav2_msgs::srv::LoadMap",
+          "tier": "type_only",
+          "generic": false
+        },
+        {
+          "kind": "service",
+          "direction": "provide",
+          "topic": null,
+          "message_type": "nav2_msgs::srv::SaveMap",
+          "tier": "type_only",
+          "generic": false
+        },
+        {
+          "kind": "topic",
+          "direction": "subscribe",
+          "topic": null,
+          "message_type": "nav_msgs::msg::OccupancyGrid",
+          "tier": "type_only",
+          "generic": false
+        },
+        {
+          "kind": "topic",
+          "direction": "publish",
+          "topic": null,
+          "message_type": "nav2_msgs::msg::CostmapFilterInfo",
+          "tier": "type_only",
+          "generic": false
+        }
+      ]
+    },
+    {
+      "package": "nav2_mppi_controller",
+      "node": "/nav2_mppi_controller",
+      "message_types": [
+        "visualization_msgs::msg::MarkerArray",
+        "nav_msgs::msg::Path"
+      ],
+      "param_default_topics": [],
+      "publishers": [
+        "/trajectories",
+        "transformed_global_plan"
+      ],
+      "subscribers": [],
+      "services": [],
+      "service_clients": [],
+      "action_servers": [],
+      "action_clients": [],
+      "cpp_interfaces": [
+        {
+          "kind": "topic",
+          "direction": "publish",
+          "topic": "/trajectories",
+          "message_type": "visualization_msgs::msg::MarkerArray",
+          "tier": "literal",
+          "generic": false
+        },
+        {
+          "kind": "topic",
+          "direction": "publish",
+          "topic": "/transformed_global_plan",
+          "message_type": "nav_msgs::msg::Path",
+          "tier": "literal",
+          "generic": false
+        }
+      ],
+      "type_only_interfaces": []
+    },
+    {
+      "package": "nav2_planner",
+      "node": "planner_server",
+      "message_types": [
+        "nav_msgs::msg::Path",
+        "nav2_msgs::srv::IsPathValid"
+      ],
+      "param_default_topics": [],
+      "publishers": [
+        "plan"
+      ],
+      "subscribers": [],
+      "services": [
+        "is_path_valid"
+      ],
+      "service_clients": [],
+      "action_servers": [],
+      "action_clients": [],
+      "cpp_interfaces": [
+        {
+          "kind": "topic",
+          "direction": "publish",
+          "topic": "/plan",
+          "message_type": "nav_msgs::msg::Path",
+          "tier": "literal",
+          "generic": false
+        },
+        {
+          "kind": "service",
+          "direction": "provide",
+          "topic": "/is_path_valid",
+          "message_type": "nav2_msgs::srv::IsPathValid",
+          "tier": "literal",
+          "generic": false
+        }
+      ],
+      "type_only_interfaces": []
+    },
+    {
+      "package": "nav2_regulated_pure_pursuit_controller",
+      "node": "/nav2_regulated_pure_pursuit_controller",
+      "message_types": [
+        "nav_msgs::msg::Path",
+        "geometry_msgs::msg::PointStamped"
+      ],
+      "param_default_topics": [],
+      "publishers": [
+        "received_global_plan",
+        "lookahead_point",
+        "lookahead_collision_arc"
+      ],
+      "subscribers": [],
+      "services": [],
+      "service_clients": [],
+      "action_servers": [],
+      "action_clients": [],
+      "cpp_interfaces": [
+        {
+          "kind": "topic",
+          "direction": "publish",
+          "topic": "/received_global_plan",
+          "message_type": "nav_msgs::msg::Path",
+          "tier": "literal",
+          "generic": false
+        },
+        {
+          "kind": "topic",
+          "direction": "publish",
+          "topic": "/lookahead_point",
+          "message_type": "geometry_msgs::msg::PointStamped",
+          "tier": "literal",
+          "generic": false
+        },
+        {
+          "kind": "topic",
+          "direction": "publish",
+          "topic": "/lookahead_collision_arc",
+          "message_type": "nav_msgs::msg::Path",
+          "tier": "literal",
+          "generic": false
+        }
+      ],
+      "type_only_interfaces": []
+    },
+    {
+      "package": "nav2_route",
+      "node": "route_server",
+      "message_types": [
+        "visualization_msgs::msg::MarkerArray",
+        "nav2_msgs::srv::SetRouteGraph",
+        "nav_msgs::msg::Path",
+        "std_srvs::srv::Trigger",
+        "nav2_msgs::msg::SpeedLimit",
+        "nav2_msgs::srv::DynamicEdges"
+      ],
+      "param_default_topics": [],
+      "publishers": [
+        "route_graph",
+        "plan"
+      ],
+      "subscribers": [],
+      "services": [
+        "/set_route_graph"
+      ],
+      "service_clients": [],
+      "action_servers": [],
+      "action_clients": [],
+      "cpp_interfaces": [
+        {
+          "kind": "topic",
+          "direction": "publish",
+          "topic": "/route_graph",
+          "message_type": "visualization_msgs::msg::MarkerArray",
+          "tier": "literal",
+          "generic": false
+        },
+        {
+          "kind": "service",
+          "direction": "provide",
+          "topic": "/set_route_graph",
+          "message_type": "nav2_msgs::srv::SetRouteGraph",
+          "tier": "literal",
+          "generic": false
+        },
+        {
+          "kind": "topic",
+          "direction": "publish",
+          "topic": "/plan",
+          "message_type": "nav_msgs::msg::Path",
+          "tier": "literal",
+          "generic": false
+        },
+        {
+          "kind": "service",
+          "direction": "provide",
+          "topic": "/",
+          "message_type": "std_srvs::srv::Trigger",
+          "tier": "literal",
+          "generic": false
+        },
+        {
+          "kind": "topic",
+          "direction": "publish",
+          "topic": null,
+          "message_type": "nav2_msgs::msg::SpeedLimit",
+          "tier": "type_only",
+          "generic": false
+        },
+        {
+          "kind": "service",
+          "direction": "provide",
+          "topic": "/",
+          "message_type": "nav2_msgs::srv::DynamicEdges",
+          "tier": "literal",
+          "generic": false
+        },
+        {
+          "kind": "service",
+          "direction": "call",
+          "topic": null,
+          "message_type": "SrvT",
+          "tier": "type_only",
+          "generic": true
+        }
+      ],
+      "type_only_interfaces": [
+        {
+          "kind": "topic",
+          "direction": "publish",
+          "topic": null,
+          "message_type": "nav2_msgs::msg::SpeedLimit",
+          "tier": "type_only",
+          "generic": false
+        },
+        {
+          "kind": "service",
+          "direction": "call",
+          "topic": null,
+          "message_type": "SrvT",
+          "tier": "type_only",
+          "generic": true
+        }
+      ]
+    },
+    {
+      "package": "nav2_rviz_plugins",
+      "node": "/nav2_rviz_plugins",
+      "message_types": [
+        "visualization_msgs::msg::MarkerArray",
+        "nav2_msgs::action::NavigateToPose::Impl::FeedbackMessage",
+        "nav2_msgs::action::NavigateThroughPoses::Impl::FeedbackMessage",
+        "action_msgs::msg::GoalStatusArray",
+        "nav2_msgs::action::NavigateToPose",
+        "nav2_msgs::action::FollowWaypoints",
+        "nav2_msgs::action::NavigateThroughPoses"
+      ],
+      "param_default_topics": [],
+      "publishers": [
+        "waypoints"
+      ],
+      "subscribers": [
+        "navigate_to_pose/_action/feedback",
+        "navigate_through_poses/_action/feedback",
+        "navigate_to_pose/_action/status",
+        "navigate_through_poses/_action/status"
+      ],
+      "services": [],
+      "service_clients": [],
+      "action_servers": [],
+      "action_clients": [
+        "navigate_to_pose",
+        "follow_waypoints",
+        "navigate_through_poses"
+      ],
+      "cpp_interfaces": [
+        {
+          "kind": "topic",
+          "direction": "publish",
+          "topic": "/waypoints",
+          "message_type": "visualization_msgs::msg::MarkerArray",
+          "tier": "literal",
+          "generic": false
+        },
+        {
+          "kind": "topic",
+          "direction": "subscribe",
+          "topic": "/navigate_to_pose/_action/feedback",
+          "message_type": "nav2_msgs::action::NavigateToPose::Impl::FeedbackMessage",
+          "tier": "literal",
+          "generic": false
+        },
+        {
+          "kind": "topic",
+          "direction": "subscribe",
+          "topic": "/navigate_through_poses/_action/feedback",
+          "message_type": "nav2_msgs::action::NavigateThroughPoses::Impl::FeedbackMessage",
+          "tier": "literal",
+          "generic": false
+        },
+        {
+          "kind": "topic",
+          "direction": "subscribe",
+          "topic": "/navigate_to_pose/_action/status",
+          "message_type": "action_msgs::msg::GoalStatusArray",
+          "tier": "literal",
+          "generic": false
+        },
+        {
+          "kind": "topic",
+          "direction": "subscribe",
+          "topic": "/navigate_through_poses/_action/status",
+          "message_type": "action_msgs::msg::GoalStatusArray",
+          "tier": "literal",
+          "generic": false
+        },
+        {
+          "kind": "action",
+          "direction": "call",
+          "topic": "/navigate_to_pose",
+          "message_type": "nav2_msgs::action::NavigateToPose",
+          "tier": "literal",
+          "generic": false
+        },
+        {
+          "kind": "action",
+          "direction": "call",
+          "topic": "/follow_waypoints",
+          "message_type": "nav2_msgs::action::FollowWaypoints",
+          "tier": "literal",
+          "generic": false
+        },
+        {
+          "kind": "action",
+          "direction": "call",
+          "topic": "/navigate_through_poses",
+          "message_type": "nav2_msgs::action::NavigateThroughPoses",
+          "tier": "literal",
+          "generic": false
+        }
+      ],
+      "type_only_interfaces": []
+    },
+    {
+      "package": "nav2_smac_planner",
+      "node": "/nav2_smac_planner",
+      "message_types": [
+        "nav_msgs::msg::Path"
+      ],
+      "param_default_topics": [],
+      "publishers": [
+        "unsmoothed_plan"
+      ],
+      "subscribers": [],
+      "services": [],
+      "service_clients": [],
+      "action_servers": [],
+      "action_clients": [],
+      "cpp_interfaces": [
+        {
+          "kind": "topic",
+          "direction": "publish",
+          "topic": "/unsmoothed_plan",
+          "message_type": "nav_msgs::msg::Path",
+          "tier": "literal",
+          "generic": false
+        }
+      ],
+      "type_only_interfaces": []
+    },
+    {
+      "package": "nav2_smoother",
+      "node": "smoother_server",
+      "message_types": [
+        "nav_msgs::msg::Path"
+      ],
+      "param_default_topics": [],
+      "publishers": [
+        "plan_smoothed"
+      ],
+      "subscribers": [],
+      "services": [],
+      "service_clients": [],
+      "action_servers": [],
+      "action_clients": [],
+      "cpp_interfaces": [
+        {
+          "kind": "topic",
+          "direction": "publish",
+          "topic": "/plan_smoothed",
+          "message_type": "nav_msgs::msg::Path",
+          "tier": "literal",
+          "generic": false
+        }
+      ],
+      "type_only_interfaces": []
+    },
+    {
+      "package": "nav2_util",
+      "node": "/nav2_util",
+      "message_types": [
+        "nav_msgs::msg::Odometry"
+      ],
+      "param_default_topics": [],
+      "publishers": [],
+      "subscribers": [],
+      "services": [],
+      "service_clients": [],
+      "action_servers": [],
+      "action_clients": [],
+      "cpp_interfaces": [
+        {
+          "kind": "topic",
+          "direction": "subscribe",
+          "topic": null,
+          "message_type": "nav_msgs::msg::Odometry",
+          "tier": "type_only",
+          "generic": false
+        },
+        {
+          "kind": "service",
+          "direction": "call",
+          "topic": null,
+          "message_type": "ServiceT",
+          "tier": "type_only",
+          "generic": true
+        },
+        {
+          "kind": "action",
+          "direction": "provide",
+          "topic": null,
+          "message_type": "ActionT",
+          "tier": "type_only",
+          "generic": true
+        }
+      ],
+      "type_only_interfaces": [
+        {
+          "kind": "topic",
+          "direction": "subscribe",
+          "topic": null,
+          "message_type": "nav_msgs::msg::Odometry",
+          "tier": "type_only",
+          "generic": false
+        },
+        {
+          "kind": "service",
+          "direction": "call",
+          "topic": null,
+          "message_type": "ServiceT",
+          "tier": "type_only",
+          "generic": true
+        },
+        {
+          "kind": "action",
+          "direction": "provide",
+          "topic": null,
+          "message_type": "ActionT",
+          "tier": "type_only",
+          "generic": true
+        }
+      ]
+    },
+    {
+      "package": "nav2_velocity_smoother",
+      "node": "velocity_smoother",
+      "message_types": [
+        "geometry_msgs::msg::Twist"
+      ],
+      "param_default_topics": [
+        "odom"
+      ],
+      "publishers": [
+        "cmd_vel_smoothed"
+      ],
+      "subscribers": [
+        "cmd_vel"
+      ],
+      "services": [],
+      "service_clients": [],
+      "action_servers": [],
+      "action_clients": [],
+      "cpp_interfaces": [
+        {
+          "kind": "topic",
+          "direction": "publish",
+          "topic": "/cmd_vel_smoothed",
+          "message_type": "geometry_msgs::msg::Twist",
+          "tier": "literal",
+          "generic": false
+        },
+        {
+          "kind": "topic",
+          "direction": "subscribe",
+          "topic": "/cmd_vel",
+          "message_type": "geometry_msgs::msg::Twist",
+          "tier": "literal",
+          "generic": false
+        }
+      ],
+      "type_only_interfaces": []
+    },
+    {
+      "package": "nav2_waypoint_follower",
+      "node": "waypoint_follower",
+      "message_types": [
+        "sensor_msgs::msg::Image",
+        "std_msgs::msg::Empty",
+        "nav2_msgs::action::NavigateToPose"
+      ],
+      "param_default_topics": [],
+      "publishers": [],
+      "subscribers": [],
+      "services": [],
+      "service_clients": [],
+      "action_servers": [],
+      "action_clients": [
+        "navigate_to_pose"
+      ],
+      "cpp_interfaces": [
+        {
+          "kind": "topic",
+          "direction": "subscribe",
+          "topic": null,
+          "message_type": "sensor_msgs::msg::Image",
+          "tier": "type_only",
+          "generic": false
+        },
+        {
+          "kind": "topic",
+          "direction": "subscribe",
+          "topic": null,
+          "message_type": "std_msgs::msg::Empty",
+          "tier": "type_only",
+          "generic": false
+        },
+        {
+          "kind": "action",
+          "direction": "call",
+          "topic": "/navigate_to_pose",
+          "message_type": "nav2_msgs::action::NavigateToPose",
+          "tier": "literal",
+          "generic": false
+        }
+      ],
+      "type_only_interfaces": [
+        {
+          "kind": "topic",
+          "direction": "subscribe",
+          "topic": null,
+          "message_type": "sensor_msgs::msg::Image",
+          "tier": "type_only",
+          "generic": false
+        },
+        {
+          "kind": "topic",
+          "direction": "subscribe",
+          "topic": null,
+          "message_type": "std_msgs::msg::Empty",
+          "tier": "type_only",
+          "generic": false
+        }
+      ]
+    }
+  ],
+  "remappings": [],
+  "source": "static_source_call+cpp"
+}

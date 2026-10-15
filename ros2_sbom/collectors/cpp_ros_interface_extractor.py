@@ -293,6 +293,14 @@ def _strip_comments(text: str) -> str:
 _TEST_MARKERS = ("/test", "/tests", "/example", "/examples", "benchmark", "/gtest")
 _TOPIC_RE = re.compile(r"~?/?[A-Za-z][A-Za-z0-9_/]*$")
 
+
+def _is_test_only_package_name(name: object) -> bool:
+    normalized = str(name or "").strip().lower().replace("-", "_")
+    return (
+        normalized.startswith(("test_", "tests_"))
+        or normalized.endswith(("_test", "_tests"))
+    )
+
 # publishers/subscribers/... → vd_graph 가 읽는 runtime_surface 키
 _MERGE_KEY_MAP = {
     "publishers": "published_topics",
@@ -372,6 +380,9 @@ def _nested_package_dirs(srcdir: Path) -> list[Path]:
 def _find_package_cpp_files(pkg: dict[str, Any], src_root: Path | None) -> list[Path]:
     """패키지의 C++ 소스 파일 목록. 우선 runtime_surface['cpp_files'](collector 채움),
     없으면 src_root 로 소스 디렉터리를 찾아 rglob(테스트 + 자식 패키지 서브트리 제외)."""
+    if _is_test_only_package_name(pkg.get("name")):
+        return []
+
     rs = pkg.get("runtime_surface", {}) or {}
     cpp_files = rs.get("cpp_files")
     if cpp_files:
