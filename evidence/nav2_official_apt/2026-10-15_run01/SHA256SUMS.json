@@ -1,0 +1,102 @@
+{
+  "algorithm": "sha256",
+  "created_at": "2026-10-15T14:35:16.090719+00:00",
+  "files": [
+    {
+      "path": "failure.json",
+      "sha256": "19d780785d33360822332eb7a2e768b6ac8aa63d4db373076df7219047f50ebd"
+    },
+    {
+      "path": "launch.log",
+      "sha256": "6c30af314d002d2f1e82fc3d917bcd638896a6b75fd6c717d8010dbff1964f8e"
+    },
+    {
+      "path": "launch_command.json",
+      "sha256": "57a23b07490cfccf32a1e7c405e3bec5669f89502e6f97d601a79f142d10cd31"
+    },
+    {
+      "path": "nav2_idle/commands/cmd_vel_info.json",
+      "sha256": "ee1cf6f2e6f4a7e35614a13dff031b46d13717aff9175b1b4db099d8bda918f8"
+    },
+    {
+      "path": "nav2_idle/commands/cmd_vel_nav_info.json",
+      "sha256": "990dcf08292438eb78c976acb7e0ebc9fc3a5ec9b4e9a81bb550b5c6959e4556"
+    },
+    {
+      "path": "nav2_idle/commands/navigate_to_pose_info.json",
+      "sha256": "27846acc6b6227d96e916fd0f7ab88cca4ca9ab177171f8c25d69441e80796d7"
+    },
+    {
+      "path": "nav2_idle/commands/node_list.json",
+      "sha256": "77e3e5fb6c125d16d3fa1e83ca41b23673859b3b5259ce33e4498e1478373d6f"
+    },
+    {
+      "path": "nav2_idle/commands/topic_list.json",
+      "sha256": "a3de16e22199762bddc162453a2120611aa417cfbe3fc3f0cb032246ba36e697"
+    },
+    {
+      "path": "nav2_idle/node_info/amcl.json",
+      "sha256": "6c87b24d0532718505fc4b787063914f44cd859ebeb3d217ceeeee70f016de05"
+    },
+    {
+      "path": "nav2_idle/node_info/behavior_server.json",
+      "sha256": "d28cb45ea2ef8331fafbd400afddf80956698f1f7a36009e1ee8c2550d83370d"
+    },
+    {
+      "path": "nav2_idle/node_info/bt_navigator.json",
+      "sha256": "f337e08765f9ad18514336a300c312fa67ba0a450e2901e059a1b70f44540a40"
+    },
+    {
+      "path": "nav2_idle/node_info/controller_server.json",
+      "sha256": "0bb2f341dcb6cef6b986195bb94bcbcc0c7e4be21b3e99f923164ac56fad5a82"
+    },
+    {
+      "path": "nav2_idle/node_info/gazebo.json",
+      "sha256": "2ecec9b67374977cceb20793a898456323232f9f42a670db8deacf1b52b883cf"
+    },
+    {
+      "path": "nav2_idle/node_info/global_costmap__global_costmap.json",
+      "sha256": "d644d539647db87cfd0627104ccc9dd45e0dce28858d0f0b8c4db86f3aab8887"
+    },
+    {
+      "path": "nav2_idle/node_info/local_costmap__local_costmap.json",
+      "sha256": "5bada27b2de398bbe2eaec7fbb9cc75bc0ff44e0426baa8e56e5bb295b8eba76"
+    },
+    {
+      "path": "nav2_idle/node_info/map_server.json",
+      "sha256": "27203f249af58353c624431b41d1f8402a6f0f8928bf5c85681757023e430e4e"
+    },
+    {
+      "path": "nav2_idle/node_info/planner_server.json",
+      "sha256": "4018241998030e05dd2f4837c12282ceb03962c9248bb3ac7143f68dffdca1f4"
+    },
+    {
+      "path": "nav2_idle/node_info/robot_state_publisher.json",
+      "sha256": "295042b024ca33f02d4117d5628e2bcf12d8252b1dea56064773bb4dcff51243"
+    },
+    {
+      "path": "nav2_idle/node_info/smoother_server.json",
+      "sha256": "8c266829e0ba2e22e78de70e8c4428676eeb20f744a27ffa7b75d13afb917f10"
+    },
+    {
+      "path": "nav2_idle/node_info/velocity_smoother.json",
+      "sha256": "c8ec4d8b386fd951f02af5706f870ace4ee7815f6cdf42105eb38149651d13ff"
+    },
+    {
+      "path": "nav2_idle/node_info/waypoint_follower.json",
+      "sha256": "cfcc8ea2920bb89a8bea261e8f461000bbe0c5e27260ad33f90cddcdd17d4ae8"
+    },
+    {
+      "path": "nav2_idle/summary.json",
+      "sha256": "99bf11cad93afe906af7cbb794a006242d3e9ac5b0f1c5042e7d244477b30290"
+    },
+    {
+      "path": "provenance.json",
+      "sha256": "76a4947c3199da54bca74ef5d6dcd3a82f4f4259561431791ab2b6d5872a10af"
+    },
+    {
+      "path": "shutdown.json",
+      "sha256": "5fc99fb2a5c75233b3bf5666f37da36ce57f20171a856385b6a785bb3ac723d2"
+    }
+  ]
+}

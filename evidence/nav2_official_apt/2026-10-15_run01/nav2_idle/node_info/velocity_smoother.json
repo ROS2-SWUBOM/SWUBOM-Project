@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "ros2",
+    "node",
+    "info",
+    "/velocity_smoother",
+    "--no-daemon",
+    "--spin-time",
+    "5"
+  ],
+  "returncode": 0,
+  "stdout": "/velocity_smoother\n  Subscribers:\n    /clock: rosgraph_msgs/msg/Clock\n    /parameter_events: rcl_interfaces/msg/ParameterEvent\n  Publishers:\n    /parameter_events: rcl_interfaces/msg/ParameterEvent\n    /rosout: rcl_interfaces/msg/Log\n    /velocity_smoother/transition_event: lifecycle_msgs/msg/TransitionEvent\n  Service Servers:\n    /velocity_smoother/change_state: lifecycle_msgs/srv/ChangeState\n    /velocity_smoother/describe_parameters: rcl_interfaces/srv/DescribeParameters\n    /velocity_smoother/get_available_states: lifecycle_msgs/srv/GetAvailableStates\n    /velocity_smoother/get_available_transitions: lifecycle_msgs/srv/GetAvailableTransitions\n    /velocity_smoother/get_parameter_types: rcl_interfaces/srv/GetParameterTypes\n    /velocity_smoother/get_parameters: rcl_interfaces/srv/GetParameters\n    /velocity_smoother/get_state: lifecycle_msgs/srv/GetState\n    /velocity_smoother/get_transition_graph: lifecycle_msgs/srv/GetAvailableTransitions\n    /velocity_smoother/list_parameters: rcl_interfaces/srv/ListParameters\n    /velocity_smoother/set_parameters: rcl_interfaces/srv/SetParameters\n    /velocity_smoother/set_parameters_atomically: rcl_interfaces/srv/SetParametersAtomically\n  Service Clients:\n\n  Action Servers:\n\n  Action Clients:\n\n",
+  "stderr": ""
+}

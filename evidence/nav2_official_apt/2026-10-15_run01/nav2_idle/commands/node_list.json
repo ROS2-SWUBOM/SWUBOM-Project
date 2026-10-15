@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "ros2",
+    "node",
+    "list",
+    "--no-daemon",
+    "--spin-time",
+    "5"
+  ],
+  "returncode": 0,
+  "stdout": "/amcl\n/behavior_server\n/bt_navigator\n/controller_server\n/gazebo\n/global_costmap/global_costmap\n/local_costmap/local_costmap\n/map_server\n/planner_server\n/robot_state_publisher\n/smoother_server\n/velocity_smoother\n/waypoint_follower\n",
+  "stderr": ""
+}

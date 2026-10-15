@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "ros2",
+    "topic",
+    "list",
+    "-t",
+    "--no-daemon",
+    "--spin-time",
+    "5"
+  ],
+  "returncode": 0,
+  "stdout": "/amcl/transition_event [lifecycle_msgs/msg/TransitionEvent]\n/behavior_server/transition_event [lifecycle_msgs/msg/TransitionEvent]\n/bt_navigator/transition_event [lifecycle_msgs/msg/TransitionEvent]\n/clock [rosgraph_msgs/msg/Clock]\n/controller_server/transition_event [lifecycle_msgs/msg/TransitionEvent]\n/global_costmap/global_costmap/transition_event [lifecycle_msgs/msg/TransitionEvent]\n/joint_states [sensor_msgs/msg/JointState]\n/local_costmap/local_costmap/transition_event [lifecycle_msgs/msg/TransitionEvent]\n/map_server/transition_event [lifecycle_msgs/msg/TransitionEvent]\n/parameter_events [rcl_interfaces/msg/ParameterEvent]\n/performance_metrics [gazebo_msgs/msg/PerformanceMetrics]\n/planner_server/transition_event [lifecycle_msgs/msg/TransitionEvent]\n/robot_description [std_msgs/msg/String]\n/rosout [rcl_interfaces/msg/Log]\n/smoother_server/transition_event [lifecycle_msgs/msg/TransitionEvent]\n/tf [tf2_msgs/msg/TFMessage]\n/tf_static [tf2_msgs/msg/TFMessage]\n/velocity_smoother/transition_event [lifecycle_msgs/msg/TransitionEvent]\n/waypoint_follower/transition_event [lifecycle_msgs/msg/TransitionEvent]\n",
+  "stderr": ""
+}

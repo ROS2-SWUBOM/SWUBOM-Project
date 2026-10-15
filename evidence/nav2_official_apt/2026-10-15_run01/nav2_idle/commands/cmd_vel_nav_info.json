@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "ros2",
+    "topic",
+    "info",
+    "/cmd_vel_nav",
+    "-v",
+    "--no-daemon",
+    "--spin-time",
+    "5"
+  ],
+  "returncode": 1,
+  "stdout": "",
+  "stderr": "Unknown topic '/cmd_vel_nav'\n"
+}

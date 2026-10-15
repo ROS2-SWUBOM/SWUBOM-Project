@@ -1,0 +1,59 @@
+{
+  "captured_at": "2026-10-15T14:34:10.171323+00:00",
+  "nodes": [
+    {
+      "node": "/amcl",
+      "node_info_returncode": 0
+    },
+    {
+      "node": "/behavior_server",
+      "node_info_returncode": 0
+    },
+    {
+      "node": "/bt_navigator",
+      "node_info_returncode": 0
+    },
+    {
+      "node": "/controller_server",
+      "node_info_returncode": 0
+    },
+    {
+      "node": "/gazebo",
+      "node_info_returncode": 0
+    },
+    {
+      "node": "/global_costmap/global_costmap",
+      "node_info_returncode": 0
+    },
+    {
+      "node": "/local_costmap/local_costmap",
+      "node_info_returncode": 0
+    },
+    {
+      "node": "/map_server",
+      "node_info_returncode": 0
+    },
+    {
+      "node": "/planner_server",
+      "node_info_returncode": 0
+    },
+    {
+      "node": "/robot_state_publisher",
+      "node_info_returncode": 0
+    },
+    {
+      "node": "/smoother_server",
+      "node_info_returncode": 0
+    },
+    {
+      "node": "/velocity_smoother",
+      "node_info_returncode": 0
+    },
+    {
+      "node": "/waypoint_follower",
+      "node_info_returncode": 0
+    }
+  ],
+  "node_count": 13,
+  "topic_list_returncode": 0
+}

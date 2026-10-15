@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "ros2",
+    "node",
+    "info",
+    "/amcl",
+    "--no-daemon",
+    "--spin-time",
+    "5"
+  ],
+  "returncode": 0,
+  "stdout": "/amcl\n  Subscribers:\n    /clock: rosgraph_msgs/msg/Clock\n    /parameter_events: rcl_interfaces/msg/ParameterEvent\n  Publishers:\n    /amcl/transition_event: lifecycle_msgs/msg/TransitionEvent\n    /parameter_events: rcl_interfaces/msg/ParameterEvent\n    /rosout: rcl_interfaces/msg/Log\n  Service Servers:\n    /amcl/change_state: lifecycle_msgs/srv/ChangeState\n    /amcl/describe_parameters: rcl_interfaces/srv/DescribeParameters\n    /amcl/get_available_states: lifecycle_msgs/srv/GetAvailableStates\n    /amcl/get_available_transitions: lifecycle_msgs/srv/GetAvailableTransitions\n    /amcl/get_parameter_types: rcl_interfaces/srv/GetParameterTypes\n    /amcl/get_parameters: rcl_interfaces/srv/GetParameters\n    /amcl/get_state: lifecycle_msgs/srv/GetState\n    /amcl/get_transition_graph: lifecycle_msgs/srv/GetAvailableTransitions\n    /amcl/list_parameters: rcl_interfaces/srv/ListParameters\n    /amcl/set_parameters: rcl_interfaces/srv/SetParameters\n    /amcl/set_parameters_atomically: rcl_interfaces/srv/SetParametersAtomically\n  Service Clients:\n\n  Action Servers:\n\n  Action Clients:\n\n",
+  "stderr": ""
+}

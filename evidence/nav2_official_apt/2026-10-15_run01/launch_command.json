@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "ros2",
+    "launch",
+    "nav2_bringup",
+    "tb3_simulation_launch.py",
+    "headless:=True",
+    "use_rviz:=False",
+    "use_composition:=False",
+    "use_sim_time:=True"
+  ],
+  "started_at": "2026-10-15T14:31:47.031947+00:00"
+}

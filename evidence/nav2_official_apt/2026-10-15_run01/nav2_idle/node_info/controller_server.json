@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "ros2",
+    "node",
+    "info",
+    "/controller_server",
+    "--no-daemon",
+    "--spin-time",
+    "5"
+  ],
+  "returncode": 0,
+  "stdout": "/controller_server\n  Subscribers:\n    /clock: rosgraph_msgs/msg/Clock\n    /parameter_events: rcl_interfaces/msg/ParameterEvent\n  Publishers:\n    /controller_server/transition_event: lifecycle_msgs/msg/TransitionEvent\n    /parameter_events: rcl_interfaces/msg/ParameterEvent\n    /rosout: rcl_interfaces/msg/Log\n  Service Servers:\n    /controller_server/change_state: lifecycle_msgs/srv/ChangeState\n    /controller_server/describe_parameters: rcl_interfaces/srv/DescribeParameters\n    /controller_server/get_available_states: lifecycle_msgs/srv/GetAvailableStates\n    /controller_server/get_available_transitions: lifecycle_msgs/srv/GetAvailableTransitions\n    /controller_server/get_parameter_types: rcl_interfaces/srv/GetParameterTypes\n    /controller_server/get_parameters: rcl_interfaces/srv/GetParameters\n    /controller_server/get_state: lifecycle_msgs/srv/GetState\n    /controller_server/get_transition_graph: lifecycle_msgs/srv/GetAvailableTransitions\n    /controller_server/list_parameters: rcl_interfaces/srv/ListParameters\n    /controller_server/set_parameters: rcl_interfaces/srv/SetParameters\n    /controller_server/set_parameters_atomically: rcl_interfaces/srv/SetParametersAtomically\n  Service Clients:\n\n  Action Servers:\n\n  Action Clients:\n\n",
+  "stderr": ""
+}

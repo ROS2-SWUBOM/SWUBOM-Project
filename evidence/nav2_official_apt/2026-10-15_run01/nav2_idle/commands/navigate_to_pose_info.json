@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "ros2",
+    "topic",
+    "info",
+    "/navigate_to_pose",
+    "-v",
+    "--no-daemon",
+    "--spin-time",
+    "5"
+  ],
+  "returncode": 1,
+  "stdout": "",
+  "stderr": "Unknown topic '/navigate_to_pose'\n"
+}

@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "ros2",
+    "node",
+    "info",
+    "/bt_navigator",
+    "--no-daemon",
+    "--spin-time",
+    "5"
+  ],
+  "returncode": 0,
+  "stdout": "/bt_navigator\n  Subscribers:\n    /clock: rosgraph_msgs/msg/Clock\n    /parameter_events: rcl_interfaces/msg/ParameterEvent\n  Publishers:\n    /bt_navigator/transition_event: lifecycle_msgs/msg/TransitionEvent\n    /parameter_events: rcl_interfaces/msg/ParameterEvent\n    /rosout: rcl_interfaces/msg/Log\n  Service Servers:\n    /bt_navigator/change_state: lifecycle_msgs/srv/ChangeState\n    /bt_navigator/describe_parameters: rcl_interfaces/srv/DescribeParameters\n    /bt_navigator/get_available_states: lifecycle_msgs/srv/GetAvailableStates\n    /bt_navigator/get_available_transitions: lifecycle_msgs/srv/GetAvailableTransitions\n    /bt_navigator/get_parameter_types: rcl_interfaces/srv/GetParameterTypes\n    /bt_navigator/get_parameters: rcl_interfaces/srv/GetParameters\n    /bt_navigator/get_state: lifecycle_msgs/srv/GetState\n    /bt_navigator/get_transition_graph: lifecycle_msgs/srv/GetAvailableTransitions\n    /bt_navigator/list_parameters: rcl_interfaces/srv/ListParameters\n    /bt_navigator/set_parameters: rcl_interfaces/srv/SetParameters\n    /bt_navigator/set_parameters_atomically: rcl_interfaces/srv/SetParametersAtomically\n  Service Clients:\n\n  Action Servers:\n\n  Action Clients:\n\n",
+  "stderr": ""
+}

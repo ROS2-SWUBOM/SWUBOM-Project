@@ -1,0 +1,154 @@
+[INFO] [launch]: All log files can be found below /home/swubom/.ros/log/2026-10-15-23-31-47-188527-ROS2SBOM-10530
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gzserver-1]: process started with pid [10531]
+[INFO] [spawn_entity.py-2]: process started with pid [10533]
+[INFO] [robot_state_publisher-3]: process started with pid [10535]
+[INFO] [map_server-4]: process started with pid [10537]
+[INFO] [amcl-5]: process started with pid [10539]
+[INFO] [lifecycle_manager-6]: process started with pid [10543]
+[ERROR] [lifecycle_manager-6]: process has died [pid 10543, exit code 127, cmd '/opt/ros/humble/lib/nav2_lifecycle_manager/lifecycle_manager --ros-args --log-level info --ros-args -r __node:=lifecycle_manager_localization --params-file /tmp/launch_params_vaop5b5l --params-file /tmp/launch_params_l0fnhfbm --params-file /tmp/launch_params_ac3irbwx'].
+[INFO] [controller_server-7]: process started with pid [10553]
+[INFO] [smoother_server-8]: process started with pid [10556]
+[INFO] [planner_server-9]: process started with pid [10558]
+[INFO] [behavior_server-10]: process started with pid [10561]
+[INFO] [bt_navigator-11]: process started with pid [10563]
+[INFO] [waypoint_follower-12]: process started with pid [10591]
+[INFO] [velocity_smoother-13]: process started with pid [10597]
+[INFO] [lifecycle_manager-14]: process started with pid [10601]
+[ERROR] [lifecycle_manager-14]: process has died [pid 10601, exit code 127, cmd '/opt/ros/humble/lib/nav2_lifecycle_manager/lifecycle_manager --ros-args --log-level info --ros-args -r __node:=lifecycle_manager_navigation --params-file /tmp/launch_params_k_hleywf --params-file /tmp/launch_params_8y7uz_ev --params-file /tmp/launch_params__gthlo1w'].
+[robot_state_publisher-3] [INFO] [1792074707.467063895] [robot_state_publisher]: got segment base_footprint
+[robot_state_publisher-3] [INFO] [1792074707.467139575] [robot_state_publisher]: got segment base_link
+[robot_state_publisher-3] [INFO] [1792074707.467147910] [robot_state_publisher]: got segment base_scan
+[robot_state_publisher-3] [INFO] [1792074707.467150034] [robot_state_publisher]: got segment camera_depth_frame
+[robot_state_publisher-3] [INFO] [1792074707.467151898] [robot_state_publisher]: got segment camera_depth_optical_frame
+[robot_state_publisher-3] [INFO] [1792074707.467153821] [robot_state_publisher]: got segment camera_link
+[robot_state_publisher-3] [INFO] [1792074707.467155524] [robot_state_publisher]: got segment camera_rgb_frame
+[robot_state_publisher-3] [INFO] [1792074707.467157228] [robot_state_publisher]: got segment camera_rgb_optical_frame
+[robot_state_publisher-3] [INFO] [1792074707.467158901] [robot_state_publisher]: got segment caster_back_left_link
+[robot_state_publisher-3] [INFO] [1792074707.467160444] [robot_state_publisher]: got segment caster_back_right_link
+[robot_state_publisher-3] [INFO] [1792074707.467162036] [robot_state_publisher]: got segment imu_link
+[robot_state_publisher-3] [INFO] [1792074707.467163659] [robot_state_publisher]: got segment wheel_left_link
+[robot_state_publisher-3] [INFO] [1792074707.467165242] [robot_state_publisher]: got segment wheel_right_link
+[lifecycle_manager-6] /opt/ros/humble/lib/nav2_lifecycle_manager/lifecycle_manager: error while loading shared libraries: libdiagnostic_updater.so: cannot open shared object file: No such file or directory
+[lifecycle_manager-14] /opt/ros/humble/lib/nav2_lifecycle_manager/lifecycle_manager: error while loading shared libraries: libdiagnostic_updater.so: cannot open shared object file: No such file or directory
+[smoother_server-8] [INFO] [1792074707.505402589] [smoother_server]: 
+[smoother_server-8] 	smoother_server lifecycle node launched. 
+[smoother_server-8] 	Waiting on external lifecycle transitions to activate
+[smoother_server-8] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[smoother_server-8] [INFO] [1792074707.509203288] [smoother_server]: Creating smoother server
+[amcl-5] [INFO] [1792074707.508094200] [amcl]: 
+[amcl-5] 	amcl lifecycle node launched. 
+[amcl-5] 	Waiting on external lifecycle transitions to activate
+[amcl-5] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[amcl-5] [INFO] [1792074707.508272630] [amcl]: Creating
+[controller_server-7] [INFO] [1792074707.521228978] [controller_server]: 
+[controller_server-7] 	controller_server lifecycle node launched. 
+[controller_server-7] 	Waiting on external lifecycle transitions to activate
+[controller_server-7] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-7] [INFO] [1792074707.524279263] [controller_server]: Creating controller server
+[map_server-4] [INFO] [1792074707.533797191] [map_server]: 
+[map_server-4] 	map_server lifecycle node launched. 
+[map_server-4] 	Waiting on external lifecycle transitions to activate
+[map_server-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[map_server-4] [INFO] [1792074707.533845531] [map_server]: Creating
+[bt_navigator-11] [INFO] [1792074707.540636125] [bt_navigator]: 
+[bt_navigator-11] 	bt_navigator lifecycle node launched. 
+[bt_navigator-11] 	Waiting on external lifecycle transitions to activate
+[bt_navigator-11] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-11] [INFO] [1792074707.540680677] [bt_navigator]: Creating
+[waypoint_follower-12] [INFO] [1792074707.547957972] [waypoint_follower]: 
+[waypoint_follower-12] 	waypoint_follower lifecycle node launched. 
+[waypoint_follower-12] 	Waiting on external lifecycle transitions to activate
+[waypoint_follower-12] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[waypoint_follower-12] [INFO] [1792074707.548212092] [waypoint_follower]: Creating
+[controller_server-7] [INFO] [1792074707.555783425] [local_costmap.local_costmap]: 
+[controller_server-7] 	local_costmap lifecycle node launched. 
+[controller_server-7] 	Waiting on external lifecycle transitions to activate
+[controller_server-7] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-7] [INFO] [1792074707.555950404] [local_costmap.local_costmap]: Creating Costmap
+[velocity_smoother-13] [INFO] [1792074707.619279329] [velocity_smoother]: 
+[velocity_smoother-13] 	velocity_smoother lifecycle node launched. 
+[velocity_smoother-13] 	Waiting on external lifecycle transitions to activate
+[velocity_smoother-13] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-9] [INFO] [1792074707.669359927] [planner_server]: 
+[planner_server-9] 	planner_server lifecycle node launched. 
+[planner_server-9] 	Waiting on external lifecycle transitions to activate
+[planner_server-9] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-9] [INFO] [1792074707.670000844] [planner_server]: Creating
+[behavior_server-10] [INFO] [1792074707.670179665] [behavior_server]: 
+[behavior_server-10] 	behavior_server lifecycle node launched. 
+[behavior_server-10] 	Waiting on external lifecycle transitions to activate
+[behavior_server-10] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-9] [INFO] [1792074707.703575131] [global_costmap.global_costmap]: 
+[planner_server-9] 	global_costmap lifecycle node launched. 
+[planner_server-9] 	Waiting on external lifecycle transitions to activate
+[planner_server-9] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-9] [INFO] [1792074707.704482280] [global_costmap.global_costmap]: Creating Costmap
+[spawn_entity.py-2] [INFO] [1792074707.932869730] [spawn_entity]: Spawn Entity started
+[spawn_entity.py-2] [INFO] [1792074707.933223748] [spawn_entity]: Loading entity XML from file /opt/ros/humble/share/nav2_bringup/worlds/waffle.model
+[spawn_entity.py-2] [INFO] [1792074707.935092015] [spawn_entity]: Waiting for service /spawn_entity, timeout = 30
+[spawn_entity.py-2] [INFO] [1792074707.935471966] [spawn_entity]: Waiting for service /spawn_entity
+[spawn_entity.py-2] [ERROR] [1792074738.029578667] [spawn_entity]: Service /spawn_entity unavailable. Was Gazebo started with GazeboRosFactory?
+[spawn_entity.py-2] [ERROR] [1792074738.029978798] [spawn_entity]: Spawn service failed. Exiting.
+[ERROR] [spawn_entity.py-2]: process has died [pid 10533, exit code 1, cmd '/opt/ros/humble/lib/gazebo_ros/spawn_entity.py -entity turtlebot3_waffle -file /opt/ros/humble/share/nav2_bringup/worlds/waffle.model -robot_namespace -x -2.00 -y -0.50 -z 0.01 -R 0.00 -P 0.00 -Y 0.00 --ros-args'].
+[gzserver-1] Error Code 12 Msg: Unable to find uri[model://turtlebot3_world]
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[waypoint_follower-12] [INFO] [1792074915.209637728] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[waypoint_follower-12] [INFO] [1792074915.209792946] [waypoint_follower]: Running Nav2 LifecycleNode rcl preshutdown (waypoint_follower)
+[waypoint_follower-12] [INFO] [1792074915.209893613] [waypoint_follower]: Destroying bond (waypoint_follower) to lifecycle manager.
+[velocity_smoother-13] [INFO] [1792074915.209760418] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[velocity_smoother-13] [INFO] [1792074915.209824737] [velocity_smoother]: Running Nav2 LifecycleNode rcl preshutdown (velocity_smoother)
+[velocity_smoother-13] [INFO] [1792074915.209907270] [velocity_smoother]: Destroying bond (velocity_smoother) to lifecycle manager.
+[controller_server-7] [INFO] [1792074915.209751529] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[controller_server-7] [INFO] [1792074915.209834964] [controller_server]: Running Nav2 LifecycleNode rcl preshutdown (controller_server)
+[controller_server-7] [INFO] [1792074915.209966267] [controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[INFO] [velocity_smoother-13]: sending signal 'SIGINT' to process[velocity_smoother-13]
+[INFO] [waypoint_follower-12]: sending signal 'SIGINT' to process[waypoint_follower-12]
+[INFO] [bt_navigator-11]: sending signal 'SIGINT' to process[bt_navigator-11]
+[INFO] [behavior_server-10]: sending signal 'SIGINT' to process[behavior_server-10]
+[INFO] [planner_server-9]: sending signal 'SIGINT' to process[planner_server-9]
+[INFO] [smoother_server-8]: sending signal 'SIGINT' to process[smoother_server-8]
+[INFO] [controller_server-7]: sending signal 'SIGINT' to process[controller_server-7]
+[INFO] [amcl-5]: sending signal 'SIGINT' to process[amcl-5]
+[INFO] [map_server-4]: sending signal 'SIGINT' to process[map_server-4]
+[ERROR] [waypoint_follower-12]: process has died [pid 10591, exit code -2, cmd '/opt/ros/humble/lib/nav2_waypoint_follower/waypoint_follower --ros-args --log-level info --ros-args -r __node:=waypoint_follower --params-file /tmp/launch_params_9c8ck82w -r /tf:=tf -r /tf_static:=tf_static'].
+[ERROR] [smoother_server-8]: process has died [pid 10556, exit code -2, cmd '/opt/ros/humble/lib/nav2_smoother/smoother_server --ros-args --log-level info --ros-args -r __node:=smoother_server --params-file /tmp/launch_params_9c8ck82w -r /tf:=tf -r /tf_static:=tf_static'].
+[ERROR] [behavior_server-10]: process has died [pid 10561, exit code -2, cmd '/opt/ros/humble/lib/nav2_behaviors/behavior_server --ros-args --log-level info --ros-args -r __node:=behavior_server --params-file /tmp/launch_params_9c8ck82w -r /tf:=tf -r /tf_static:=tf_static'].
+[ERROR] [bt_navigator-11]: process has died [pid 10563, exit code -2, cmd '/opt/ros/humble/lib/nav2_bt_navigator/bt_navigator --ros-args --log-level info --ros-args -r __node:=bt_navigator --params-file /tmp/launch_params_9c8ck82w -r /tf:=tf -r /tf_static:=tf_static'].
+[ERROR] [velocity_smoother-13]: process has died [pid 10597, exit code -2, cmd '/opt/ros/humble/lib/nav2_velocity_smoother/velocity_smoother --ros-args --log-level info --ros-args -r __node:=velocity_smoother --params-file /tmp/launch_params_9c8ck82w -r /tf:=tf -r /tf_static:=tf_static -r cmd_vel:=cmd_vel_nav -r cmd_vel_smoothed:=cmd_vel'].
+[ERROR] [controller_server-7]: process has died [pid 10553, exit code -2, cmd '/opt/ros/humble/lib/nav2_controller/controller_server --ros-args --log-level info --ros-args --params-file /tmp/launch_params_9c8ck82w -r /tf:=tf -r /tf_static:=tf_static -r cmd_vel:=cmd_vel_nav'].
+[INFO] [robot_state_publisher-3]: sending signal 'SIGINT' to process[robot_state_publisher-3]
+[ERROR] [map_server-4]: process has died [pid 10537, exit code -2, cmd '/opt/ros/humble/lib/nav2_map_server/map_server --ros-args --log-level info --ros-args -r __node:=map_server --params-file /tmp/launch_params_lf0r3r1m -r /tf:=tf -r /tf_static:=tf_static'].
+[INFO] [gzserver-1]: sending signal 'SIGINT' to process[gzserver-1]
+[ERROR] [amcl-5]: process has died [pid 10539, exit code -2, cmd '/opt/ros/humble/lib/nav2_amcl/amcl --ros-args --log-level info --ros-args -r __node:=amcl --params-file /tmp/launch_params_lf0r3r1m -r /tf:=tf -r /tf_static:=tf_static'].
+[ERROR] [planner_server-9]: process has died [pid 10558, exit code -2, cmd '/opt/ros/humble/lib/nav2_planner/planner_server --ros-args --log-level info --ros-args -r __node:=planner_server --params-file /tmp/launch_params_9c8ck82w -r /tf:=tf -r /tf_static:=tf_static'].
+[amcl-5] [INFO] [1792074915.211046934] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[amcl-5] [INFO] [1792074915.211182886] [amcl]: Running Nav2 LifecycleNode rcl preshutdown (amcl)
+[amcl-5] [INFO] [1792074915.211353202] [amcl]: Destroying bond (amcl) to lifecycle manager.
+[amcl-5] [INFO] [1792074915.216783153] [amcl]: Destroying
+[ERROR] [robot_state_publisher-3]: process has died [pid 10535, exit code -2, cmd '/opt/ros/humble/lib/robot_state_publisher/robot_state_publisher --ros-args -r __node:=robot_state_publisher -r __ns:=/ --params-file /tmp/launch_params_zfbmeytb -r /tf:=tf -r /tf_static:=tf_static'].
+[smoother_server-8] [INFO] [1792074915.211277379] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[smoother_server-8] [INFO] [1792074915.211384198] [smoother_server]: Running Nav2 LifecycleNode rcl preshutdown (smoother_server)
+[smoother_server-8] [INFO] [1792074915.211425374] [smoother_server]: Destroying bond (smoother_server) to lifecycle manager.
+[smoother_server-8] [INFO] [1792074915.218966678] [smoother_server]: Destroying
+[robot_state_publisher-3] [INFO] [1792074915.211718871] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[bt_navigator-11] [INFO] [1792074915.212182058] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[bt_navigator-11] [INFO] [1792074915.212241769] [bt_navigator]: Running Nav2 LifecycleNode rcl preshutdown (bt_navigator)
+[bt_navigator-11] [INFO] [1792074915.212267687] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[bt_navigator-11] [INFO] [1792074915.219759849] [bt_navigator]: Destroying
+[map_server-4] [INFO] [1792074915.213366156] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[map_server-4] [INFO] [1792074915.213421519] [map_server]: Running Nav2 LifecycleNode rcl preshutdown (map_server)
+[map_server-4] [INFO] [1792074915.213480258] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[planner_server-9] [INFO] [1792074915.214013264] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[planner_server-9] [INFO] [1792074915.214128899] [planner_server]: Running Nav2 LifecycleNode rcl preshutdown (planner_server)
+[planner_server-9] [INFO] [1792074915.214255383] [planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[waypoint_follower-12] [INFO] [1792074915.217273322] [waypoint_follower]: Destroying
+[controller_server-7] [INFO] [1792074915.216857045] [local_costmap.local_costmap]: Destroying
+[behavior_server-10] [INFO] [1792074915.214611657] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[behavior_server-10] [INFO] [1792074915.214672910] [behavior_server]: Running Nav2 LifecycleNode rcl preshutdown (behavior_server)
+[behavior_server-10] [INFO] [1792074915.214727271] [behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[behavior_server-10] [INFO] [1792074915.227022589] [behavior_server]: Destroying
+[map_server-4] [INFO] [1792074915.222757009] [map_server]: Destroying
+[velocity_smoother-13] [INFO] [1792074915.226295488] [velocity_smoother]: Destroying
+[planner_server-9] [INFO] [1792074915.230677800] [global_costmap.global_costmap]: Destroying
+[INFO] [gzserver-1]: process has finished cleanly [pid 10531]

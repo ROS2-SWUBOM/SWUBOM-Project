@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "ros2",
+    "node",
+    "info",
+    "/local_costmap/local_costmap",
+    "--no-daemon",
+    "--spin-time",
+    "5"
+  ],
+  "returncode": 0,
+  "stdout": "/local_costmap/local_costmap\n  Subscribers:\n    /clock: rosgraph_msgs/msg/Clock\n    /parameter_events: rcl_interfaces/msg/ParameterEvent\n  Publishers:\n    /local_costmap/local_costmap/transition_event: lifecycle_msgs/msg/TransitionEvent\n    /parameter_events: rcl_interfaces/msg/ParameterEvent\n    /rosout: rcl_interfaces/msg/Log\n  Service Servers:\n    /local_costmap/local_costmap/change_state: lifecycle_msgs/srv/ChangeState\n    /local_costmap/local_costmap/describe_parameters: rcl_interfaces/srv/DescribeParameters\n    /local_costmap/local_costmap/get_available_states: lifecycle_msgs/srv/GetAvailableStates\n    /local_costmap/local_costmap/get_available_transitions: lifecycle_msgs/srv/GetAvailableTransitions\n    /local_costmap/local_costmap/get_parameter_types: rcl_interfaces/srv/GetParameterTypes\n    /local_costmap/local_costmap/get_parameters: rcl_interfaces/srv/GetParameters\n    /local_costmap/local_costmap/get_state: lifecycle_msgs/srv/GetState\n    /local_costmap/local_costmap/get_transition_graph: lifecycle_msgs/srv/GetAvailableTransitions\n    /local_costmap/local_costmap/list_parameters: rcl_interfaces/srv/ListParameters\n    /local_costmap/local_costmap/set_parameters: rcl_interfaces/srv/SetParameters\n    /local_costmap/local_costmap/set_parameters_atomically: rcl_interfaces/srv/SetParametersAtomically\n  Service Clients:\n\n  Action Servers:\n\n  Action Clients:\n\n",
+  "stderr": ""
+}
