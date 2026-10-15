@@ -1,0 +1,226 @@
+{
+  "idle": {
+    "captured_at": "2026-10-15T14:58:18.594102+00:00",
+    "nodes": [
+      {
+        "node": "/amcl",
+        "node_info_returncode": 0
+      },
+      {
+        "node": "/behavior_server",
+        "node_info_returncode": 0
+      },
+      {
+        "node": "/bt_navigator",
+        "node_info_returncode": 0
+      },
+      {
+        "node": "/bt_navigator_navigate_through_poses_rclcpp_node",
+        "node_info_returncode": 0
+      },
+      {
+        "node": "/bt_navigator_navigate_to_pose_rclcpp_node",
+        "node_info_returncode": 0
+      },
+      {
+        "node": "/controller_server",
+        "node_info_returncode": 0
+      },
+      {
+        "node": "/gazebo",
+        "node_info_returncode": 0
+      },
+      {
+        "node": "/global_costmap/global_costmap",
+        "node_info_returncode": 0
+      },
+      {
+        "node": "/lifecycle_manager_localization",
+        "node_info_returncode": 0
+      },
+      {
+        "node": "/lifecycle_manager_navigation",
+        "node_info_returncode": 0
+      },
+      {
+        "node": "/local_costmap/local_costmap",
+        "node_info_returncode": 0
+      },
+      {
+        "node": "/map_server",
+        "node_info_returncode": 0
+      },
+      {
+        "node": "/planner_server",
+        "node_info_returncode": 0
+      },
+      {
+        "node": "/robot_state_publisher",
+        "node_info_returncode": 0
+      },
+      {
+        "node": "/smoother_server",
+        "node_info_returncode": 0
+      },
+      {
+        "node": "/transform_listener_impl_561522cb30e0",
+        "node_info_returncode": 0
+      },
+      {
+        "node": "/transform_listener_impl_5b97acdedb60",
+        "node_info_returncode": 0
+      },
+      {
+        "node": "/transform_listener_impl_5dc588c70720",
+        "node_info_returncode": 0
+      },
+      {
+        "node": "/transform_listener_impl_61f8cd93d8e0",
+        "node_info_returncode": 0
+      },
+      {
+        "node": "/transform_listener_impl_64b8d3747cf0",
+        "node_info_returncode": 0
+      },
+      {
+        "node": "/turtlebot3_diff_drive",
+        "node_info_returncode": 0
+      },
+      {
+        "node": "/turtlebot3_imu",
+        "node_info_returncode": 0
+      },
+      {
+        "node": "/turtlebot3_joint_state",
+        "node_info_returncode": 0
+      },
+      {
+        "node": "/turtlebot3_laserscan",
+        "node_info_returncode": 0
+      },
+      {
+        "node": "/velocity_smoother",
+        "node_info_returncode": 0
+      },
+      {
+        "node": "/waypoint_follower",
+        "node_info_returncode": 0
+      }
+    ],
+    "node_count": 26,
+    "topic_list_returncode": 0
+  },
+  "navigating": {
+    "captured_at": "2026-10-15T15:02:17.536211+00:00",
+    "nodes": [
+      {
+        "node": "/amcl",
+        "node_info_returncode": 0
+      },
+      {
+        "node": "/behavior_server",
+        "node_info_returncode": 0
+      },
+      {
+        "node": "/bt_navigator",
+        "node_info_returncode": 0
+      },
+      {
+        "node": "/bt_navigator_navigate_through_poses_rclcpp_node",
+        "node_info_returncode": 0
+      },
+      {
+        "node": "/bt_navigator_navigate_to_pose_rclcpp_node",
+        "node_info_returncode": 0
+      },
+      {
+        "node": "/controller_server",
+        "node_info_returncode": 0
+      },
+      {
+        "node": "/gazebo",
+        "node_info_returncode": 0
+      },
+      {
+        "node": "/global_costmap/global_costmap",
+        "node_info_returncode": 0
+      },
+      {
+        "node": "/lifecycle_manager_localization",
+        "node_info_returncode": 0
+      },
+      {
+        "node": "/lifecycle_manager_navigation",
+        "node_info_returncode": 0
+      },
+      {
+        "node": "/local_costmap/local_costmap",
+        "node_info_returncode": 0
+      },
+      {
+        "node": "/map_server",
+        "node_info_returncode": 0
+      },
+      {
+        "node": "/planner_server",
+        "node_info_returncode": 0
+      },
+      {
+        "node": "/robot_state_publisher",
+        "node_info_returncode": 0
+      },
+      {
+        "node": "/smoother_server",
+        "node_info_returncode": 0
+      },
+      {
+        "node": "/transform_listener_impl_561522a77640",
+        "node_info_returncode": 1
+      },
+      {
+        "node": "/transform_listener_impl_5b97acb688e0",
+        "node_info_returncode": 1
+      },
+      {
+        "node": "/transform_listener_impl_5dc588a20e70",
+        "node_info_returncode": 1
+      },
+      {
+        "node": "/transform_listener_impl_61f8cddf1540",
+        "node_info_returncode": 1
+      },
+      {
+        "node": "/transform_listener_impl_64b8d3b0eef0",
+        "node_info_returncode": 1
+      },
+      {
+        "node": "/turtlebot3_diff_drive",
+        "node_info_returncode": 0
+      },
+      {
+        "node": "/turtlebot3_imu",
+        "node_info_returncode": 0
+      },
+      {
+        "node": "/turtlebot3_joint_state",
+        "node_info_returncode": 0
+      },
+      {
+        "node": "/turtlebot3_laserscan",
+        "node_info_returncode": 0
+      },
+      {
+        "node": "/velocity_smoother",
+        "node_info_returncode": 0
+      },
+      {
+        "node": "/waypoint_follower",
+        "node_info_returncode": 0
+      }
+    ],
+    "node_count": 26,
+    "topic_list_returncode": 0
+  },
+  "system_coverage": "partial",
+  "claim": "Official apt Nav2 runtime endpoint capture; no source-tree or physical-actuation claim."
+}

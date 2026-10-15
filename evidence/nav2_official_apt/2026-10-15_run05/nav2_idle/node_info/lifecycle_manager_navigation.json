@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "ros2",
+    "node",
+    "info",
+    "/lifecycle_manager_navigation",
+    "--no-daemon",
+    "--spin-time",
+    "5"
+  ],
+  "returncode": 0,
+  "stdout": "/lifecycle_manager_navigation\n  Subscribers:\n    /bond: bond/msg/Status\n    /clock: rosgraph_msgs/msg/Clock\n    /parameter_events: rcl_interfaces/msg/ParameterEvent\n  Publishers:\n    /bond: bond/msg/Status\n    /diagnostics: diagnostic_msgs/msg/DiagnosticArray\n    /parameter_events: rcl_interfaces/msg/ParameterEvent\n    /rosout: rcl_interfaces/msg/Log\n  Service Servers:\n    /lifecycle_manager_navigation/describe_parameters: rcl_interfaces/srv/DescribeParameters\n    /lifecycle_manager_navigation/get_parameter_types: rcl_interfaces/srv/GetParameterTypes\n    /lifecycle_manager_navigation/get_parameters: rcl_interfaces/srv/GetParameters\n    /lifecycle_manager_navigation/is_active: std_srvs/srv/Trigger\n    /lifecycle_manager_navigation/list_parameters: rcl_interfaces/srv/ListParameters\n    /lifecycle_manager_navigation/manage_nodes: nav2_msgs/srv/ManageLifecycleNodes\n    /lifecycle_manager_navigation/set_parameters: rcl_interfaces/srv/SetParameters\n    /lifecycle_manager_navigation/set_parameters_atomically: rcl_interfaces/srv/SetParametersAtomically\n  Service Clients:\n    /behavior_server/change_state: lifecycle_msgs/srv/ChangeState\n    /behavior_server/get_state: lifecycle_msgs/srv/GetState\n    /bt_navigator/change_state: lifecycle_msgs/srv/ChangeState\n    /bt_navigator/get_state: lifecycle_msgs/srv/GetState\n    /controller_server/change_state: lifecycle_msgs/srv/ChangeState\n    /controller_server/get_state: lifecycle_msgs/srv/GetState\n    /planner_server/change_state: lifecycle_msgs/srv/ChangeState\n    /planner_server/get_state: lifecycle_msgs/srv/GetState\n    /smoother_server/change_state: lifecycle_msgs/srv/ChangeState\n    /smoother_server/get_state: lifecycle_msgs/srv/GetState\n    /velocity_smoother/change_state: lifecycle_msgs/srv/ChangeState\n    /velocity_smoother/get_state: lifecycle_msgs/srv/GetState\n    /waypoint_follower/change_state: lifecycle_msgs/srv/ChangeState\n    /waypoint_follower/get_state: lifecycle_msgs/srv/GetState\n  Action Servers:\n\n  Action Clients:\n\n",
+  "stderr": ""
+}

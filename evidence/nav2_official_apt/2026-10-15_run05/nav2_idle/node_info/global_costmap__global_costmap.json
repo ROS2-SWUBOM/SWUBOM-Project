@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "ros2",
+    "node",
+    "info",
+    "/global_costmap/global_costmap",
+    "--no-daemon",
+    "--spin-time",
+    "5"
+  ],
+  "returncode": 0,
+  "stdout": "/global_costmap/global_costmap\n  Subscribers:\n    /clock: rosgraph_msgs/msg/Clock\n    /global_costmap/footprint: geometry_msgs/msg/Polygon\n    /map: nav_msgs/msg/OccupancyGrid\n    /parameter_events: rcl_interfaces/msg/ParameterEvent\n  Publishers:\n    /global_costmap/costmap: nav_msgs/msg/OccupancyGrid\n    /global_costmap/costmap_raw: nav2_msgs/msg/Costmap\n    /global_costmap/costmap_updates: map_msgs/msg/OccupancyGridUpdate\n    /global_costmap/global_costmap/transition_event: lifecycle_msgs/msg/TransitionEvent\n    /global_costmap/published_footprint: geometry_msgs/msg/PolygonStamped\n    /parameter_events: rcl_interfaces/msg/ParameterEvent\n    /rosout: rcl_interfaces/msg/Log\n  Service Servers:\n    /global_costmap/clear_around_global_costmap: nav2_msgs/srv/ClearCostmapAroundRobot\n    /global_costmap/clear_entirely_global_costmap: nav2_msgs/srv/ClearEntireCostmap\n    /global_costmap/clear_except_global_costmap: nav2_msgs/srv/ClearCostmapExceptRegion\n    /global_costmap/get_costmap: nav2_msgs/srv/GetCostmap\n    /global_costmap/global_costmap/change_state: lifecycle_msgs/srv/ChangeState\n    /global_costmap/global_costmap/describe_parameters: rcl_interfaces/srv/DescribeParameters\n    /global_costmap/global_costmap/get_available_states: lifecycle_msgs/srv/GetAvailableStates\n    /global_costmap/global_costmap/get_available_transitions: lifecycle_msgs/srv/GetAvailableTransitions\n    /global_costmap/global_costmap/get_parameter_types: rcl_interfaces/srv/GetParameterTypes\n    /global_costmap/global_costmap/get_parameters: rcl_interfaces/srv/GetParameters\n    /global_costmap/global_costmap/get_state: lifecycle_msgs/srv/GetState\n    /global_costmap/global_costmap/get_transition_graph: lifecycle_msgs/srv/GetAvailableTransitions\n    /global_costmap/global_costmap/list_parameters: rcl_interfaces/srv/ListParameters\n    /global_costmap/global_costmap/set_parameters: rcl_interfaces/srv/SetParameters\n    /global_costmap/global_costmap/set_parameters_atomically: rcl_interfaces/srv/SetParametersAtomically\n  Service Clients:\n\n  Action Servers:\n\n  Action Clients:\n\n",
+  "stderr": ""
+}

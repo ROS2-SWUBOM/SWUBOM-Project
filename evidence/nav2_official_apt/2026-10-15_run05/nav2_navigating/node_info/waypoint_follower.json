@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "ros2",
+    "node",
+    "info",
+    "/waypoint_follower",
+    "--no-daemon",
+    "--spin-time",
+    "5"
+  ],
+  "returncode": 0,
+  "stdout": "/waypoint_follower\n  Subscribers:\n    /clock: rosgraph_msgs/msg/Clock\n    /parameter_events: rcl_interfaces/msg/ParameterEvent\n  Publishers:\n    /parameter_events: rcl_interfaces/msg/ParameterEvent\n    /rosout: rcl_interfaces/msg/Log\n    /waypoint_follower/transition_event: lifecycle_msgs/msg/TransitionEvent\n  Service Servers:\n    /waypoint_follower/change_state: lifecycle_msgs/srv/ChangeState\n    /waypoint_follower/describe_parameters: rcl_interfaces/srv/DescribeParameters\n    /waypoint_follower/get_available_states: lifecycle_msgs/srv/GetAvailableStates\n    /waypoint_follower/get_available_transitions: lifecycle_msgs/srv/GetAvailableTransitions\n    /waypoint_follower/get_parameter_types: rcl_interfaces/srv/GetParameterTypes\n    /waypoint_follower/get_parameters: rcl_interfaces/srv/GetParameters\n    /waypoint_follower/get_state: lifecycle_msgs/srv/GetState\n    /waypoint_follower/get_transition_graph: lifecycle_msgs/srv/GetAvailableTransitions\n    /waypoint_follower/list_parameters: rcl_interfaces/srv/ListParameters\n    /waypoint_follower/set_parameters: rcl_interfaces/srv/SetParameters\n    /waypoint_follower/set_parameters_atomically: rcl_interfaces/srv/SetParametersAtomically\n  Service Clients:\n\n  Action Servers:\n    /follow_waypoints: nav2_msgs/action/FollowWaypoints\n  Action Clients:\n    /navigate_to_pose: nav2_msgs/action/NavigateToPose\n",
+  "stderr": ""
+}

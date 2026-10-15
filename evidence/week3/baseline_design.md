@@ -87,24 +87,25 @@ operator-approved mapping이다. plugin XML, `nav2_params.yaml` 및 host node pa
 ## 공식 apt 배포본 수집 상태
 
 2026-10-15에 source overlay를 배제하고 `/opt/ros/humble`만 사용하여
-`ros-humble-navigation2` 및 `ros-humble-nav2-*`를 수집했다. 이 결과는
-[`nav2_official_apt/2026-10-15_run01`](../nav2_official_apt/2026-10-15_run01)에
+`ros-humble-navigation2` 및 `ros-humble-nav2-*`를 수집했다. 재현 가능한
+apt launch·spawn·graph 증거는
+[`nav2_official_apt/2026-10-15_run05`](../nav2_official_apt/2026-10-15_run05)에
 봉인되어 있다.
 
 | 검증 | 결과 |
 | --- | --- |
 | apt Nav2 package inventory | 31 packages, version 및 dpkg file-list hash 기록 |
 | source overlay | 미사용 (`AMENT_PREFIX_PATH=/opt/ros/humble`) |
-| idle ROS graph | 13 nodes와 각 node/topic CLI 원본 확보 |
-| navigation scenario | **실패 — 기준선/비교 표본으로 미승인** |
-| artifact seal | 24 files, SHA-256 재검증 통과 |
+| Gazebo factory / robot spawn | 성공 (`SpawnEntity: Successfully spawned entity`) |
+| idle ROS graph | 26 nodes와 각 node/topic CLI 원본 확보 |
+| navigation graph | 26 nodes의 snapshot 확보, action goal은 거절됨 |
+| artifact seal | 71 files, SHA-256 재검증 통과 |
 
-실패 원인은 Nav2 apt 패키지가 아니라 Gazebo 환경이다. `gzserver`가
-`libgazebo_ros_factory.so`를 로드하지 못해 `/spawn_entity` service가 없었고,
-`spawn_entity.py`가 종료했다. 따라서 초기 pose 게시가 구독자를 기다리다 timeout됐다.
-이 artifact는 공식 배포본의 설치·idle graph 증거로만 사용하며, runtime control-path
-대조 또는 표본 확대 수치에는 사용하지 않는다. 완전 수집은 Gazebo factory plugin 환경을
-복구한 뒤 새 capture ID로 재실행한다.
+초기 실패의 `gzserver` factory-plugin 문제는 apt loader path, TurtleBot3 Gazebo model,
+독립 Gazebo master URI를 명시해 해결했다. 이 run에서는 `/spawn_entity`와 initial pose
+게시가 성공했다. 다만 AMCL이 NaN transform을 보고하면서 `/navigate_to_pose` goal을
+거절했다. 따라서 이 artifact는 공식 배포본의 설치·launch·spawn·endpoint graph 증거로
+사용하되, navigation traffic·control-path 대조 또는 표본 확대 수치에는 사용하지 않는다.
 
 ## 승인 기록
 

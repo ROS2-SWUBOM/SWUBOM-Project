@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "ros2",
+    "node",
+    "info",
+    "/transform_listener_impl_561522a77640",
+    "--no-daemon",
+    "--spin-time",
+    "5"
+  ],
+  "returncode": 1,
+  "stdout": "",
+  "stderr": "Unable to find node '/transform_listener_impl_561522a77640'\n"
+}

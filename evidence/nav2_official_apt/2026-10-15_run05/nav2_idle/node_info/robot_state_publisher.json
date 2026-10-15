@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "ros2",
+    "node",
+    "info",
+    "/robot_state_publisher",
+    "--no-daemon",
+    "--spin-time",
+    "5"
+  ],
+  "returncode": 0,
+  "stdout": "/robot_state_publisher\n  Subscribers:\n    /clock: rosgraph_msgs/msg/Clock\n    /joint_states: sensor_msgs/msg/JointState\n    /parameter_events: rcl_interfaces/msg/ParameterEvent\n  Publishers:\n    /parameter_events: rcl_interfaces/msg/ParameterEvent\n    /robot_description: std_msgs/msg/String\n    /rosout: rcl_interfaces/msg/Log\n    /tf: tf2_msgs/msg/TFMessage\n    /tf_static: tf2_msgs/msg/TFMessage\n  Service Servers:\n    /robot_state_publisher/describe_parameters: rcl_interfaces/srv/DescribeParameters\n    /robot_state_publisher/get_parameter_types: rcl_interfaces/srv/GetParameterTypes\n    /robot_state_publisher/get_parameters: rcl_interfaces/srv/GetParameters\n    /robot_state_publisher/list_parameters: rcl_interfaces/srv/ListParameters\n    /robot_state_publisher/set_parameters: rcl_interfaces/srv/SetParameters\n    /robot_state_publisher/set_parameters_atomically: rcl_interfaces/srv/SetParametersAtomically\n  Service Clients:\n\n  Action Servers:\n\n  Action Clients:\n\n",
+  "stderr": ""
+}

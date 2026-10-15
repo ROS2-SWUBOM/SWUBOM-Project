@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "ros2",
+    "node",
+    "info",
+    "/bt_navigator_navigate_to_pose_rclcpp_node",
+    "--no-daemon",
+    "--spin-time",
+    "5"
+  ],
+  "returncode": 0,
+  "stdout": "/bt_navigator_navigate_to_pose_rclcpp_node\n  Subscribers:\n    /clock: rosgraph_msgs/msg/Clock\n    /parameter_events: rcl_interfaces/msg/ParameterEvent\n  Publishers:\n    /parameter_events: rcl_interfaces/msg/ParameterEvent\n    /rosout: rcl_interfaces/msg/Log\n  Service Servers:\n    /bt_navigator_navigate_to_pose_rclcpp_node/describe_parameters: rcl_interfaces/srv/DescribeParameters\n    /bt_navigator_navigate_to_pose_rclcpp_node/get_parameter_types: rcl_interfaces/srv/GetParameterTypes\n    /bt_navigator_navigate_to_pose_rclcpp_node/get_parameters: rcl_interfaces/srv/GetParameters\n    /bt_navigator_navigate_to_pose_rclcpp_node/list_parameters: rcl_interfaces/srv/ListParameters\n    /bt_navigator_navigate_to_pose_rclcpp_node/set_parameters: rcl_interfaces/srv/SetParameters\n    /bt_navigator_navigate_to_pose_rclcpp_node/set_parameters_atomically: rcl_interfaces/srv/SetParametersAtomically\n  Service Clients:\n\n  Action Servers:\n\n  Action Clients:\n\n",
+  "stderr": ""
+}

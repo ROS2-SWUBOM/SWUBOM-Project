@@ -81,6 +81,10 @@ def main() -> int:
     import argparse
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--turtlebot3-model-root", type=Path,
+                        help="Extracted official ros-humble-turtlebot3-gazebo prefix")
+    parser.add_argument("--extra-apt-prefix", type=Path, action="append", default=[],
+                        help="Extracted official apt prefix supplying a missing runtime dependency")
     parser.add_argument("--idle-seconds", type=int, default=35)
     parser.add_argument("--navigation-seconds", type=int, default=35)
     args = parser.parse_args()
@@ -92,10 +96,31 @@ def main() -> int:
     env = os.environ.copy()
     env.update({"AMENT_PREFIX_PATH": str(APT_PREFIX), "CMAKE_PREFIX_PATH": str(APT_PREFIX),
                 "GAZEBO_PLUGIN_PATH": str(APT_PREFIX / "lib"), "ROS_LOCALHOST_ONLY": "1",
-                "ROS_DOMAIN_ID": "95", "TURTLEBOT3_MODEL": "waffle"})
+                "ROS_DOMAIN_ID": "95", "GAZEBO_MASTER_URI": "http://127.0.0.1:11395",
+                "TURTLEBOT3_MODEL": "waffle"})
+    # setup.bash normally supplies these loader paths.  This collector deliberately
+    # starts with no source overlay, so restore only the official apt locations.
+    extra_prefixes = [path.resolve() for path in args.extra_apt_prefix]
+    env["LD_LIBRARY_PATH"] = ":".join((
+        *(str(path / "lib") for path in extra_prefixes),
+        "/usr/lib/x86_64-linux-gnu/gazebo-11/plugins",
+        str(APT_PREFIX / "opt/rviz_ogre_vendor/lib"),
+        str(APT_PREFIX / "lib/x86_64-linux-gnu"),
+        str(APT_PREFIX / "lib"),
+    ))
+    model_root = args.turtlebot3_model_root.resolve() if args.turtlebot3_model_root else APT_PREFIX
+    model_path = model_root / "share/turtlebot3_gazebo/models"
+    if not model_path.is_dir():
+        raise FileNotFoundError(f"TurtleBot3 Gazebo models unavailable: {model_path}")
+    env["GAZEBO_MODEL_PATH"] = ":".join((
+        str(model_path),
+        str(APT_PREFIX / "share"),
+    ))
     packages = apt_packages(env)
     write(out / "provenance.json", {"captured_at": stamp(), "distribution": "apt", "prefix": str(APT_PREFIX),
         "overlay_forbidden": True, "ament_prefix_path": env["AMENT_PREFIX_PATH"], "ros_domain_id": env["ROS_DOMAIN_ID"],
+        "turtlebot3_model_path": str(model_path),
+        "extra_official_apt_prefixes": [str(path) for path in extra_prefixes],
         "packages": packages, "package_count": len(packages), "approved_by": None, "baseline_eligible": False})
     launch = ["ros2", "launch", "nav2_bringup", "tb3_simulation_launch.py", "headless:=True", "use_rviz:=False", "use_composition:=False", "use_sim_time:=True"]
     write(out / "launch_command.json", {"argv": launch, "started_at": stamp()})
