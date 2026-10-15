@@ -1,0 +1,36 @@
+{
+  "initial_poses": [
+    {
+      "at": "2026-10-16T00:37:58.781550+09:00",
+      "stamp_sec": 0,
+      "stamp_nanosec": 400000000,
+      "x": -2.0,
+      "y": -0.5,
+      "covariance_x": 0.25,
+      "covariance_y": 0.25,
+      "covariance_yaw": 0.0685
+    },
+    {
+      "at": "2026-10-16T00:37:59.809303+09:00",
+      "stamp_sec": 1,
+      "stamp_nanosec": 400000000,
+      "x": -2.0,
+      "y": -0.5,
+      "covariance_x": 0.25,
+      "covariance_y": 0.25,
+      "covariance_yaw": 0.0685
+    },
+    {
+      "at": "2026-10-16T00:38:00.816736+09:00",
+      "stamp_sec": 2,
+      "stamp_nanosec": 400000000,
+      "x": -2.0,
+      "y": -0.5,
+      "covariance_x": 0.25,
+      "covariance_y": 0.25,
+      "covariance_yaw": 0.0685
+    }
+  ],
+  "clock_qos": "BEST_EFFORT",
+  "finite_amcl_pose_and_map_odom_tf": true
+}

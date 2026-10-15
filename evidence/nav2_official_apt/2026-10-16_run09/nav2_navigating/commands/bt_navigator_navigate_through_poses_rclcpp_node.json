@@ -1,0 +1,16 @@
+{
+  "command": [
+    "ros2",
+    "node",
+    "info",
+    "/bt_navigator_navigate_through_poses_rclcpp_node",
+    "--no-daemon",
+    "--spin-time",
+    "5"
+  ],
+  "started_at": "2026-10-16T00:39:18.005089+09:00",
+  "finished_at": "2026-10-16T00:39:23.644937+09:00",
+  "returncode": 0,
+  "stdout": "/bt_navigator_navigate_through_poses_rclcpp_node\n  Subscribers:\n    /clock: rosgraph_msgs/msg/Clock\n    /parameter_events: rcl_interfaces/msg/ParameterEvent\n  Publishers:\n    /behavior_tree_log: nav2_msgs/msg/BehaviorTreeLog\n    /parameter_events: rcl_interfaces/msg/ParameterEvent\n    /rosout: rcl_interfaces/msg/Log\n  Service Servers:\n    /bt_navigator_navigate_through_poses_rclcpp_node/describe_parameters: rcl_interfaces/srv/DescribeParameters\n    /bt_navigator_navigate_through_poses_rclcpp_node/get_parameter_types: rcl_interfaces/srv/GetParameterTypes\n    /bt_navigator_navigate_through_poses_rclcpp_node/get_parameters: rcl_interfaces/srv/GetParameters\n    /bt_navigator_navigate_through_poses_rclcpp_node/list_parameters: rcl_interfaces/srv/ListParameters\n    /bt_navigator_navigate_through_poses_rclcpp_node/set_parameters: rcl_interfaces/srv/SetParameters\n    /bt_navigator_navigate_through_poses_rclcpp_node/set_parameters_atomically: rcl_interfaces/srv/SetParametersAtomically\n  Service Clients:\n    /global_costmap/clear_entirely_global_costmap: nav2_msgs/srv/ClearEntireCostmap\n    /local_costmap/clear_entirely_local_costmap: nav2_msgs/srv/ClearEntireCostmap\n  Action Servers:\n\n  Action Clients:\n    /backup: nav2_msgs/action/BackUp\n    /compute_path_through_poses: nav2_msgs/action/ComputePathThroughPoses\n    /follow_path: nav2_msgs/action/FollowPath\n    /spin: nav2_msgs/action/Spin\n    /wait: nav2_msgs/action/Wait\n",
+  "stderr": ""
+}

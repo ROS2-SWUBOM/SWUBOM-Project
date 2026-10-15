@@ -1,0 +1,92 @@
+{
+  "basis": "live GetParameters + installed plugin XML + D9 config",
+  "controller_plugins": [
+    "FollowPath"
+  ],
+  "behavior_plugins": [
+    "spin",
+    "backup",
+    "drive_on_heading",
+    "assisted_teleop",
+    "wait"
+  ],
+  "mappings": [
+    {
+      "plugin_package": "nav2_controller",
+      "plugin_alias": "general_goal_checker",
+      "plugin_class": "nav2_controller::SimpleGoalChecker",
+      "plugin_xml": "nav2_controller/plugins.xml",
+      "host_package": "nav2_controller",
+      "host_node": "controller_server",
+      "observed_plugin_class": "nav2_controller::SimpleGoalChecker",
+      "parameter_matches": true,
+      "human_approved_by": null
+    },
+    {
+      "plugin_package": "dwb_core",
+      "plugin_alias": "FollowPath",
+      "plugin_class": "dwb_core::DWBLocalPlanner",
+      "plugin_xml": "nav2_dwb_controller/dwb_core/local_planner_plugin.xml",
+      "host_package": "nav2_controller",
+      "host_node": "controller_server",
+      "observed_plugin_class": "dwb_core::DWBLocalPlanner",
+      "parameter_matches": true,
+      "human_approved_by": null
+    },
+    {
+      "plugin_package": "nav2_behaviors",
+      "plugin_alias": "spin",
+      "plugin_class": "nav2_behaviors/Spin",
+      "plugin_xml": "nav2_behaviors/behavior_plugin.xml",
+      "host_package": "nav2_behaviors",
+      "host_node": "behavior_server",
+      "observed_plugin_class": "nav2_behaviors/Spin",
+      "parameter_matches": true,
+      "human_approved_by": null
+    },
+    {
+      "plugin_package": "nav2_behaviors",
+      "plugin_alias": "backup",
+      "plugin_class": "nav2_behaviors/BackUp",
+      "plugin_xml": "nav2_behaviors/behavior_plugin.xml",
+      "host_package": "nav2_behaviors",
+      "host_node": "behavior_server",
+      "observed_plugin_class": "nav2_behaviors/BackUp",
+      "parameter_matches": true,
+      "human_approved_by": null
+    },
+    {
+      "plugin_package": "nav2_behaviors",
+      "plugin_alias": "drive_on_heading",
+      "plugin_class": "nav2_behaviors/DriveOnHeading",
+      "plugin_xml": "nav2_behaviors/behavior_plugin.xml",
+      "host_package": "nav2_behaviors",
+      "host_node": "behavior_server",
+      "observed_plugin_class": "nav2_behaviors/DriveOnHeading",
+      "parameter_matches": true,
+      "human_approved_by": null
+    },
+    {
+      "plugin_package": "nav2_behaviors",
+      "plugin_alias": "assisted_teleop",
+      "plugin_class": "nav2_behaviors/AssistedTeleop",
+      "plugin_xml": "nav2_behaviors/behavior_plugin.xml",
+      "host_package": "nav2_behaviors",
+      "host_node": "behavior_server",
+      "observed_plugin_class": "nav2_behaviors/AssistedTeleop",
+      "parameter_matches": true,
+      "human_approved_by": null
+    },
+    {
+      "plugin_package": "nav2_behaviors",
+      "plugin_alias": "wait",
+      "plugin_class": "nav2_behaviors/Wait",
+      "plugin_xml": "nav2_behaviors/behavior_plugin.xml",
+      "host_package": "nav2_behaviors",
+      "host_node": "behavior_server",
+      "observed_plugin_class": "nav2_behaviors/Wait",
+      "parameter_matches": true,
+      "human_approved_by": null
+    }
+  ]
+}

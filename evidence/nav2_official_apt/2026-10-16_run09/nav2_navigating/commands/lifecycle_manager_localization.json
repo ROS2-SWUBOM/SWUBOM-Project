@@ -1,0 +1,16 @@
+{
+  "command": [
+    "ros2",
+    "node",
+    "info",
+    "/lifecycle_manager_localization",
+    "--no-daemon",
+    "--spin-time",
+    "5"
+  ],
+  "started_at": "2026-10-16T00:39:28.861334+09:00",
+  "finished_at": "2026-10-16T00:39:34.202384+09:00",
+  "returncode": 0,
+  "stdout": "/lifecycle_manager_localization\n  Subscribers:\n    /bond: bond/msg/Status\n    /clock: rosgraph_msgs/msg/Clock\n    /parameter_events: rcl_interfaces/msg/ParameterEvent\n  Publishers:\n    /bond: bond/msg/Status\n    /diagnostics: diagnostic_msgs/msg/DiagnosticArray\n    /parameter_events: rcl_interfaces/msg/ParameterEvent\n    /rosout: rcl_interfaces/msg/Log\n  Service Servers:\n    /lifecycle_manager_localization/describe_parameters: rcl_interfaces/srv/DescribeParameters\n    /lifecycle_manager_localization/get_parameter_types: rcl_interfaces/srv/GetParameterTypes\n    /lifecycle_manager_localization/get_parameters: rcl_interfaces/srv/GetParameters\n    /lifecycle_manager_localization/is_active: std_srvs/srv/Trigger\n    /lifecycle_manager_localization/list_parameters: rcl_interfaces/srv/ListParameters\n    /lifecycle_manager_localization/manage_nodes: nav2_msgs/srv/ManageLifecycleNodes\n    /lifecycle_manager_localization/set_parameters: rcl_interfaces/srv/SetParameters\n    /lifecycle_manager_localization/set_parameters_atomically: rcl_interfaces/srv/SetParametersAtomically\n  Service Clients:\n    /amcl/change_state: lifecycle_msgs/srv/ChangeState\n    /amcl/get_state: lifecycle_msgs/srv/GetState\n    /map_server/change_state: lifecycle_msgs/srv/ChangeState\n    /map_server/get_state: lifecycle_msgs/srv/GetState\n  Action Servers:\n\n  Action Clients:\n\n",
+  "stderr": ""
+}

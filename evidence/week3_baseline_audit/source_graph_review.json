@@ -1,0 +1,18 @@
+{
+  "node_count": 236,
+  "edge_count": 1056,
+  "interface_methods": {
+    "source_call": 5
+  },
+  "plugin_edges": 7,
+  "reachable_findings": 5,
+  "reported_paths": 8,
+  "forbidden_paths": 0,
+  "stage5_scenarios_passed": 11,
+  "stage5_cases_passed": 14,
+  "stage2_final_enriched_sha256": "b272976917e9803aa63e83c5c509c2df9fd4f984a569ffafcf31ae0bcc12f677",
+  "frozen_stage2_sha256_reported_by_upstream": "4bd5bd552c5a6649ceac819fa6a60bb39db8a505632f35915e75f0069635ccd6",
+  "stage4_provenance": "semantic_equivalent",
+  "reviewed_at": "2026-10-16T00:47:44.699635+09:00",
+  "human_signoff": null
+}

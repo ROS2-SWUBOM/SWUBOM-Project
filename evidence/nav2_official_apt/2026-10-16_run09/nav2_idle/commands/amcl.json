@@ -1,0 +1,16 @@
+{
+  "command": [
+    "ros2",
+    "node",
+    "info",
+    "/amcl",
+    "--no-daemon",
+    "--spin-time",
+    "5"
+  ],
+  "started_at": "2026-10-16T00:38:09.681216+09:00",
+  "finished_at": "2026-10-16T00:38:15.154298+09:00",
+  "returncode": 0,
+  "stdout": "/amcl\n  Subscribers:\n    /bond: bond/msg/Status\n    /clock: rosgraph_msgs/msg/Clock\n    /initialpose: geometry_msgs/msg/PoseWithCovarianceStamped\n    /map: nav_msgs/msg/OccupancyGrid\n    /parameter_events: rcl_interfaces/msg/ParameterEvent\n    /scan: sensor_msgs/msg/LaserScan\n  Publishers:\n    /amcl/transition_event: lifecycle_msgs/msg/TransitionEvent\n    /amcl_pose: geometry_msgs/msg/PoseWithCovarianceStamped\n    /bond: bond/msg/Status\n    /parameter_events: rcl_interfaces/msg/ParameterEvent\n    /particle_cloud: nav2_msgs/msg/ParticleCloud\n    /rosout: rcl_interfaces/msg/Log\n    /tf: tf2_msgs/msg/TFMessage\n  Service Servers:\n    /amcl/change_state: lifecycle_msgs/srv/ChangeState\n    /amcl/describe_parameters: rcl_interfaces/srv/DescribeParameters\n    /amcl/get_available_states: lifecycle_msgs/srv/GetAvailableStates\n    /amcl/get_available_transitions: lifecycle_msgs/srv/GetAvailableTransitions\n    /amcl/get_parameter_types: rcl_interfaces/srv/GetParameterTypes\n    /amcl/get_parameters: rcl_interfaces/srv/GetParameters\n    /amcl/get_state: lifecycle_msgs/srv/GetState\n    /amcl/get_transition_graph: lifecycle_msgs/srv/GetAvailableTransitions\n    /amcl/list_parameters: rcl_interfaces/srv/ListParameters\n    /amcl/set_parameters: rcl_interfaces/srv/SetParameters\n    /amcl/set_parameters_atomically: rcl_interfaces/srv/SetParametersAtomically\n    /reinitialize_global_localization: std_srvs/srv/Empty\n    /request_nomotion_update: std_srvs/srv/Empty\n    /set_initial_pose: nav2_msgs/srv/SetInitialPose\n  Service Clients:\n\n  Action Servers:\n\n  Action Clients:\n\n",
+  "stderr": ""
+}

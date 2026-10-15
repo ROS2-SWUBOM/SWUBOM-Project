@@ -1,0 +1,16 @@
+{
+  "command": [
+    "ros2",
+    "node",
+    "info",
+    "/turtlebot3_imu",
+    "--no-daemon",
+    "--spin-time",
+    "5"
+  ],
+  "started_at": "2026-10-16T00:38:37.654505+09:00",
+  "finished_at": "2026-10-16T00:38:43.020525+09:00",
+  "returncode": 0,
+  "stdout": "/turtlebot3_imu\n  Subscribers:\n    /clock: rosgraph_msgs/msg/Clock\n    /parameter_events: rcl_interfaces/msg/ParameterEvent\n  Publishers:\n    /imu: sensor_msgs/msg/Imu\n    /parameter_events: rcl_interfaces/msg/ParameterEvent\n    /rosout: rcl_interfaces/msg/Log\n  Service Servers:\n    /turtlebot3_imu/describe_parameters: rcl_interfaces/srv/DescribeParameters\n    /turtlebot3_imu/get_parameter_types: rcl_interfaces/srv/GetParameterTypes\n    /turtlebot3_imu/get_parameters: rcl_interfaces/srv/GetParameters\n    /turtlebot3_imu/list_parameters: rcl_interfaces/srv/ListParameters\n    /turtlebot3_imu/set_parameters: rcl_interfaces/srv/SetParameters\n    /turtlebot3_imu/set_parameters_atomically: rcl_interfaces/srv/SetParametersAtomically\n  Service Clients:\n\n  Action Servers:\n\n  Action Clients:\n\n",
+  "stderr": ""
+}

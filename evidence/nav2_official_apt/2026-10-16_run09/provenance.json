@@ -1,0 +1,295 @@
+{
+  "captured_at": "2026-10-16T00:37:56.746394+09:00",
+  "distribution": "official_apt",
+  "capture_profile": "core",
+  "environment": {
+    "AMENT_PREFIX_PATH": "/opt/ros/humble",
+    "PYTHONPATH": "/opt/ros/humble/lib/python3.10/site-packages:/opt/ros/humble/local/lib/python3.10/dist-packages",
+    "LD_LIBRARY_PATH": "/tmp/swubom-diagnostic-apt.hs4G6V/extracted/opt/ros/humble/lib:/usr/lib/x86_64-linux-gnu/gazebo-11/plugins:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/x86_64-linux-gnu:/opt/ros/humble/lib",
+    "ROS_DOMAIN_ID": "96",
+    "ROS_LOCALHOST_ONLY": "1",
+    "RMW_IMPLEMENTATION": "rmw_fastrtps_cpp",
+    "GAZEBO_MASTER_URI": "http://127.0.0.1:11396",
+    "GAZEBO_MODEL_PATH": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble/share/turtlebot3_gazebo/models:/usr/share/gazebo-11/models"
+  },
+  "project_commit": "45c91ef2adc7a9a86f922babc404e835937ea737",
+  "collector_sha256": "48f6145e34dee2ffa4c95a6762150636eac5dddd29a10b7d9739d50810ab32f0",
+  "observer_sha256": "e488e50bd1b71298a7b8449734c931cf6895ad2b75d72d6b5d98c3b03600518b",
+  "stage2_path": "/home/swubom/swubom_week3_baseline/evidence/nav2_official_apt/2026-10-16_run09/stage2_metadata.json",
+  "stage2_sha256": "7c20e9e4ef8ce0e3b9f681f1bdf13ae90e41efacbbdd8ca024bea947a47d074c",
+  "mapping_sha256": "21ec51c327425cece83dbdbaa46731b256b601595c05f57b6bc2af6eeae4666c",
+  "sbom_sha256": "e2a4850723f044ef68604618501936ba499cddb2ad6b9db662cf8bb13114409e",
+  "apt_packages": [
+    {
+      "apt_package": "ros-humble-costmap-queue",
+      "version": "1.1.20-1jammy.20260804.212556",
+      "ros_package": "costmap_queue",
+      "package_xml_sha256": "9ed9d849a149c5b83f49dce907a6d549da7d65e5ccea9681852d3444a25b0952",
+      "files_hashed": 25
+    },
+    {
+      "apt_package": "ros-humble-dwb-core",
+      "version": "1.1.20-1jammy.20260804.210929",
+      "ros_package": "dwb_core",
+      "package_xml_sha256": "cc79646f3c74706fe6b043f23e2049b032f58926ff00eabbcad6dcb3c8521f78",
+      "files_hashed": 32
+    },
+    {
+      "apt_package": "ros-humble-dwb-critics",
+      "version": "1.1.20-1jammy.20260804.213207",
+      "ros_package": "dwb_critics",
+      "package_xml_sha256": "75a1bddb81fcf104e1e59c4590ae9fc4d54012f8ccec3303aba969dbad9f1ab7",
+      "files_hashed": 38
+    },
+    {
+      "apt_package": "ros-humble-dwb-msgs",
+      "version": "1.1.20-1jammy.20260718.015755",
+      "ros_package": "dwb_msgs",
+      "package_xml_sha256": "57768ac4cf3800c82437d610a96ec94304285d9ecdfc482d4f4497893f6a6c81",
+      "files_hashed": 272
+    },
+    {
+      "apt_package": "ros-humble-dwb-plugins",
+      "version": "1.1.20-1jammy.20260804.211529",
+      "ros_package": "dwb_plugins",
+      "package_xml_sha256": "a3f91f2c9e0d3342c8a60def29d7128610f8240ca58531db11ef317ac939b070",
+      "files_hashed": 30
+    },
+    {
+      "apt_package": "ros-humble-nav-2d-msgs",
+      "version": "1.1.20-1jammy.20260718.015028",
+      "ros_package": "nav_2d_msgs",
+      "package_xml_sha256": "cd8fab27e8131c8b79d263d3fae4b7538a4df12841e125e77941bcb53208c57c",
+      "files_hashed": 199
+    },
+    {
+      "apt_package": "ros-humble-nav-2d-utils",
+      "version": "1.1.20-1jammy.20260804.200726",
+      "ros_package": "nav_2d_utils",
+      "package_xml_sha256": "26cf9983eb206593a88c0ed534a56e60f7ae009693e59f7cfbb10a1f9fbc61d2",
+      "files_hashed": 30
+    },
+    {
+      "apt_package": "ros-humble-nav2-amcl",
+      "version": "1.1.20-1jammy.20260804.200729",
+      "ros_package": "nav2_amcl",
+      "package_xml_sha256": "f8caaeb2a64e272f68b1f2e87da60598ab761a2a07ef4910fe025229af53039c",
+      "files_hashed": 44
+    },
+    {
+      "apt_package": "ros-humble-nav2-behavior-tree",
+      "version": "1.1.20-1jammy.20260804.200724",
+      "ros_package": "nav2_behavior_tree",
+      "package_xml_sha256": "f631a3e3d981ff09e99fd9630ff8e2774730ed27686add72d9057ec2db18e2e4",
+      "files_hashed": 136
+    },
+    {
+      "apt_package": "ros-humble-nav2-behaviors",
+      "version": "1.1.20-1jammy.20260804.211503",
+      "ros_package": "nav2_behaviors",
+      "package_xml_sha256": "bba43c59d32b8354415cd501324ba37027a3ade706488ca4cbcd754bbdc30260",
+      "files_hashed": 44
+    },
+    {
+      "apt_package": "ros-humble-nav2-bringup",
+      "version": "1.1.20-1jammy.20260804.225407",
+      "ros_package": "nav2_bringup",
+      "package_xml_sha256": "1c38002fde1e7eb8969036aefeb2e9f1e9a0cda234dacb02407d5962988df3ff",
+      "files_hashed": 36
+    },
+    {
+      "apt_package": "ros-humble-nav2-bt-navigator",
+      "version": "1.1.20-1jammy.20260804.210949",
+      "ros_package": "nav2_bt_navigator",
+      "package_xml_sha256": "0e3e1e047cb1a4f80477fe06d1fd7c9a06ff06121d18ee708eb1a91fd0fd198f",
+      "files_hashed": 41
+    },
+    {
+      "apt_package": "ros-humble-nav2-collision-monitor",
+      "version": "1.1.20-1jammy.20260804.210733",
+      "ros_package": "nav2_collision_monitor",
+      "package_xml_sha256": "4d94c2df3bd51c18705cd03d960e797adcc059c9bbd52dfbe06c9080c7fb14ff",
+      "files_hashed": 36
+    },
+    {
+      "apt_package": "ros-humble-nav2-common",
+      "version": "1.1.20-1jammy.20260310.165603",
+      "ros_package": "nav2_common",
+      "package_xml_sha256": "49a9fa36c66cdfca61f68988caa03396e7dbb9766156f33e9a14bb46a7c6d065",
+      "files_hashed": 31
+    },
+    {
+      "apt_package": "ros-humble-nav2-constrained-smoother",
+      "version": "1.1.20-1jammy.20260804.211651",
+      "ros_package": "nav2_constrained_smoother",
+      "package_xml_sha256": "ab8fad0ba0d9d7ef7befada4f31f33b1f440f7b3cecd2f6b97e8e55a1902605b",
+      "files_hashed": 30
+    },
+    {
+      "apt_package": "ros-humble-nav2-controller",
+      "version": "1.1.20-1jammy.20260804.211701",
+      "ros_package": "nav2_controller",
+      "package_xml_sha256": "79a576e2b2faf6a368ed7b4e8c5e209f72bd2233f53afc5c2feb27c1e3634e8e",
+      "files_hashed": 38
+    },
+    {
+      "apt_package": "ros-humble-nav2-core",
+      "version": "1.1.20-1jammy.20260804.210614",
+      "ros_package": "nav2_core",
+      "package_xml_sha256": "01df9df25784f8938952ad0ac530ec5a782c6b25b0dcaaadf9c76f3e17d894ef",
+      "files_hashed": 28
+    },
+    {
+      "apt_package": "ros-humble-nav2-costmap-2d",
+      "version": "1.1.20-1jammy.20260804.204611",
+      "ros_package": "nav2_costmap_2d",
+      "package_xml_sha256": "8d9d4e317e99ed3b41780fb413d512188bc3880692579ab381fb37cbc907a482",
+      "files_hashed": 65
+    },
+    {
+      "apt_package": "ros-humble-nav2-dwb-controller",
+      "version": "1.1.20-1jammy.20260804.214121",
+      "ros_package": "nav2_dwb_controller",
+      "package_xml_sha256": "1d6ffbcd3c5bafe158643c018572cf7caa6a300a6b6ace3a7d11ada23aa7d8a9",
+      "files_hashed": 17
+    },
+    {
+      "apt_package": "ros-humble-nav2-lifecycle-manager",
+      "version": "1.1.20-1jammy.20260804.204208",
+      "ros_package": "nav2_lifecycle_manager",
+      "package_xml_sha256": "cc00f5a9a171167288ce29322a593d93f4d4346872d7622393f9513e8fd4270f",
+      "files_hashed": 27
+    },
+    {
+      "apt_package": "ros-humble-nav2-map-server",
+      "version": "1.1.20-1jammy.20260326.003002",
+      "ros_package": "nav2_map_server",
+      "package_xml_sha256": "7f87ce0e5f5b9a27cdd139e52fbffcfbff1b4fce1d877fddfadda4c586fcd881",
+      "files_hashed": 35
+    },
+    {
+      "apt_package": "ros-humble-nav2-mppi-controller",
+      "version": "1.1.20-1jammy.20260804.210952",
+      "ros_package": "nav2_mppi_controller",
+      "package_xml_sha256": "84ecef6a5502d1775e891a9fbb2103b1d27280813a4048d5e6fcc1ca9b30d395",
+      "files_hashed": 57
+    },
+    {
+      "apt_package": "ros-humble-nav2-msgs",
+      "version": "1.1.20-1jammy.20260325.220819",
+      "ros_package": "nav2_msgs",
+      "package_xml_sha256": "787a1b9d595d8dde19dce005230d70c77137b51fc97de51abd7b83fafb6e2238",
+      "files_hashed": 906
+    },
+    {
+      "apt_package": "ros-humble-nav2-navfn-planner",
+      "version": "1.1.20-1jammy.20260804.211009",
+      "ros_package": "nav2_navfn_planner",
+      "package_xml_sha256": "19f2d19445baddece987e5075954349f10b9710c82e5bf9499615cae9c0bfc66",
+      "files_hashed": 27
+    },
+    {
+      "apt_package": "ros-humble-nav2-planner",
+      "version": "1.1.20-1jammy.20260804.211018",
+      "ros_package": "nav2_planner",
+      "package_xml_sha256": "de252b52b2197ee0cc9c57745cf852660303ec8739d725f1d056a9fbec982076",
+      "files_hashed": 26
+    },
+    {
+      "apt_package": "ros-humble-nav2-regulated-pure-pursuit-controller",
+      "version": "1.1.20-1jammy.20260804.211511",
+      "ros_package": "nav2_regulated_pure_pursuit_controller",
+      "package_xml_sha256": "21eb08fa3b426d5f61d1b3ead5f262fa5517fdaece6f4b8699fc6801f7bfaf14",
+      "files_hashed": 26
+    },
+    {
+      "apt_package": "ros-humble-nav2-rotation-shim-controller",
+      "version": "1.1.20-1jammy.20260804.212406",
+      "ros_package": "nav2_rotation_shim_controller",
+      "package_xml_sha256": "f4c57958fec392f9395082d291d2c5431c39d158ddf4618ef490530eef9ae510",
+      "files_hashed": 26
+    },
+    {
+      "apt_package": "ros-humble-nav2-route",
+      "version": "1.1.20-1jammy.20260804.211218",
+      "ros_package": "nav2_route",
+      "package_xml_sha256": "96a4c6f5b59371fddd96fdedad64ed2d689c597acaf625fcb63cac2956b7e158",
+      "files_hashed": 78
+    },
+    {
+      "apt_package": "ros-humble-nav2-rviz-plugins",
+      "version": "1.1.20-1jammy.20260804.222728",
+      "ros_package": "nav2_rviz_plugins",
+      "package_xml_sha256": "a11b51d795cb6035c5491e4231c98615ff5c68d79c304651632d12b4658fa2b0",
+      "files_hashed": 34
+    },
+    {
+      "apt_package": "ros-humble-nav2-simple-commander",
+      "version": "1.1.20-1jammy.20260725.070212",
+      "ros_package": "nav2_simple_commander",
+      "package_xml_sha256": "41c7e20d105159396897dc491723c4158f342021f923ca13a31e425ec1dfe63d",
+      "files_hashed": 57
+    },
+    {
+      "apt_package": "ros-humble-nav2-smac-planner",
+      "version": "1.1.20-1jammy.20260804.211106",
+      "ros_package": "nav2_smac_planner",
+      "package_xml_sha256": "05b84bf0c9a70a6ad63a85e6f46530f2d946341ec747058fd93de7c9ef1012d7",
+      "files_hashed": 53
+    },
+    {
+      "apt_package": "ros-humble-nav2-smoother",
+      "version": "1.1.20-1jammy.20260804.211703",
+      "ros_package": "nav2_smoother",
+      "package_xml_sha256": "865f475b24f070d9feaf95bca6e8b89dd1ec5f6ba9721a4599f61aa8563851ea",
+      "files_hashed": 33
+    },
+    {
+      "apt_package": "ros-humble-nav2-theta-star-planner",
+      "version": "1.1.20-1jammy.20260804.211111",
+      "ros_package": "nav2_theta_star_planner",
+      "package_xml_sha256": "0ac2a3fb164bee1b6ab8e63b45db418d06165e2db78d09f2b9faf68ccd737c05",
+      "files_hashed": 27
+    },
+    {
+      "apt_package": "ros-humble-nav2-util",
+      "version": "1.1.20-1jammy.20260326.002119",
+      "ros_package": "nav2_util",
+      "package_xml_sha256": "0657f4896a394ab2c55fd91116bc6dea7e35b743938ad57c2554e94f25b8ee6f",
+      "files_hashed": 41
+    },
+    {
+      "apt_package": "ros-humble-nav2-velocity-smoother",
+      "version": "1.1.20-1jammy.20260804.204625",
+      "ros_package": "nav2_velocity_smoother",
+      "package_xml_sha256": "91c33d28154f13ae22e0e7c4e4f4eaf44a01402377922903daed9afbdbc13439",
+      "files_hashed": 26
+    },
+    {
+      "apt_package": "ros-humble-nav2-voxel-grid",
+      "version": "1.1.20-1jammy.20260724.030656",
+      "ros_package": "nav2_voxel_grid",
+      "package_xml_sha256": "1d627691c6066afeae681236579380dd014282018b445489cb5ddbf263b39dd3",
+      "files_hashed": 24
+    },
+    {
+      "apt_package": "ros-humble-nav2-waypoint-follower",
+      "version": "1.1.20-1jammy.20260804.210929",
+      "ros_package": "nav2_waypoint_follower",
+      "package_xml_sha256": "9eb1644f8a57b63409da202d0c2f2dac340829f0ef8f59be31a75b151fb97509",
+      "files_hashed": 34
+    },
+    {
+      "apt_package": "ros-humble-navigation2",
+      "version": "1.1.20-1jammy.20260804.223401",
+      "ros_package": "navigation2",
+      "package_xml_sha256": "653c2f85d7d8497408037f403ba0ecbb7c602df5eee73e64de5bc4de93d8e398",
+      "files_hashed": 17
+    }
+  ],
+  "package_count": 38,
+  "source_overlay_used": false,
+  "extra_apt_note": "Official .deb extracts provide model assets and diagnostic_updater 4.0.7; system package database not changed",
+  "approved_by": null,
+  "baseline_eligible": false
+}

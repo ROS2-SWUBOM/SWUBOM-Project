@@ -1,0 +1,190 @@
+scenario: nav2_idle
+timestamp_started: '2026-10-16T00:38:03.836281+09:00'
+timestamp_finished: '2026-10-16T00:39:10.324980+09:00'
+observation_window_seconds: 66.48869003198342
+assessment: partial
+environment_kind: gazebo_simulation
+hardware_connection: false
+expected_nodes:
+- /amcl
+- /behavior_server
+- /bt_navigator
+- /bt_navigator_navigate_through_poses_rclcpp_node
+- /bt_navigator_navigate_to_pose_rclcpp_node
+- /controller_server
+- /gazebo
+- /global_costmap/global_costmap
+- /lifecycle_manager_localization
+- /lifecycle_manager_navigation
+- /local_costmap/local_costmap
+- /map_server
+- /planner_server
+- /robot_state_publisher
+- /smoother_server
+- /turtlebot3_diff_drive
+- /turtlebot3_imu
+- /turtlebot3_joint_state
+- /turtlebot3_laserscan
+- /velocity_smoother
+- /waypoint_follower
+expected_nodes_basis: Installed launch + source-defined auxiliary nodes + SDF plugins;
+  excludes unowned dynamic TF listeners
+observed_nodes:
+- /amcl
+- /behavior_server
+- /bt_navigator
+- /bt_navigator_navigate_through_poses_rclcpp_node
+- /bt_navigator_navigate_to_pose_rclcpp_node
+- /controller_server
+- /gazebo
+- /global_costmap/global_costmap
+- /lifecycle_manager_localization
+- /lifecycle_manager_navigation
+- /local_costmap/local_costmap
+- /map_server
+- /planner_server
+- /robot_state_publisher
+- /smoother_server
+- /transform_listener_impl_559cb05451d0
+- /transform_listener_impl_5a2202b9f8e0
+- /transform_listener_impl_5afd80ccb690
+- /transform_listener_impl_5ddd0096bc80
+- /transform_listener_impl_65112055f770
+- /turtlebot3_diff_drive
+- /turtlebot3_imu
+- /turtlebot3_joint_state
+- /turtlebot3_laserscan
+- /velocity_smoother
+- /waypoint_follower
+excluded_instrumentation_nodes:
+- /official_nav2_capture_probe
+mapping_unresolved:
+- /transform_listener_impl_559cb05451d0
+- /transform_listener_impl_5a2202b9f8e0
+- /transform_listener_impl_5afd80ccb690
+- /transform_listener_impl_5ddd0096bc80
+- /transform_listener_impl_65112055f770
+interface_counts_before_filter:
+  publishers: 103
+  subscribers: 76
+  services: 206
+  service_clients: 22
+  action_servers: 12
+  action_clients: 12
+interface_counts_after_filter:
+  publishers: 61
+  subscribers: 55
+  services: 80
+  service_clients: 22
+  action_servers: 12
+  action_clients: 12
+excluded_interface_counts:
+  publishers: 42
+  subscribers: 21
+  services: 126
+unstarted_nodes: []
+unexpected_nodes:
+- /transform_listener_impl_559cb05451d0
+- /transform_listener_impl_5a2202b9f8e0
+- /transform_listener_impl_5afd80ccb690
+- /transform_listener_impl_5ddd0096bc80
+- /transform_listener_impl_65112055f770
+node_discovery_coverage: 1.0
+node_activation_coverage: 1.0
+node_activation_coverage_denominator: 9
+lifecycle_at_start:
+  /amcl:
+    id: 3
+    label: active
+  /map_server:
+    id: 3
+    label: active
+  /controller_server:
+    id: 3
+    label: active
+  /smoother_server:
+    id: 3
+    label: active
+  /planner_server:
+    id: 3
+    label: active
+  /behavior_server:
+    id: 3
+    label: active
+  /bt_navigator:
+    id: 3
+    label: active
+  /waypoint_follower:
+    id: 3
+    label: active
+  /velocity_smoother:
+    id: 3
+    label: active
+lifecycle_at_end:
+  /amcl:
+    id: 3
+    label: active
+  /map_server:
+    id: 3
+    label: active
+  /controller_server:
+    id: 3
+    label: active
+  /smoother_server:
+    id: 3
+    label: active
+  /planner_server:
+    id: 3
+    label: active
+  /behavior_server:
+    id: 3
+    label: active
+  /bt_navigator:
+    id: 3
+    label: active
+  /waypoint_follower:
+    id: 3
+    label: active
+  /velocity_smoother:
+    id: 3
+    label: active
+capture_profile: core
+capture_cli_workers: 4
+interface_observation_coverage: null
+interface_observation_coverage_reason: No validated complete expected endpoint denominator;
+  static 98-edge artifact is not presumed identical
+scenario_coverage: null
+scenario_coverage_reason: Assigned two-scenario completion is recorded separately
+  from system completeness
+traffic:
+  /cmd_vel:
+    messages_received: 0
+    nonzero_messages_received: 0
+    observed_receiver_rate_per_wall_second: 0.0
+    observation: not_observed_in_partial_capture
+  /cmd_vel_nav:
+    messages_received: 0
+    nonzero_messages_received: 0
+    observed_receiver_rate_per_wall_second: 0.0
+    observation: not_observed_in_partial_capture
+odometry_start:
+  x: -1.9999768681358567
+  y: -0.5000002022929196
+odometry_end:
+  x: -1.9998806484768612
+  y: -0.5000001163572515
+odometry_displacement_metres: 9.621969737094256e-05
+odometry_max_distance_from_start_metres: 9.621969737094256e-05
+navigation_goal: null
+navigation_result_status_at_capture_end: null
+navigation_feedback_count: 0
+raw_evidence_dir: evidence/nav2_official_apt/2026-10-16_run09/nav2_idle
+navigation_feedback_span_seconds: 0
+instrumentation_qos: Twist/Odometry/Clock receive using qos_profile_sensor_data; traffic
+  counters measure this subscriber, not publisher performance
+stage2_sha256: 7c20e9e4ef8ce0e3b9f681f1bdf13ae90e41efacbbdd8ca024bea947a47d074c
+package_map_sha256: 21ec51c327425cece83dbdbaa46731b256b601595c05f57b6bc2af6eeae4666c
+node_set_stable_at_boundaries: true
+negative_observations_are_not_refuted: true
+remapping_observation: Recorded launch/process arguments; node info provides effective
+  names only

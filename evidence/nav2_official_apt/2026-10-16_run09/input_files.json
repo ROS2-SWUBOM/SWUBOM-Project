@@ -1,0 +1,82 @@
+[
+  {
+    "original_path": "/home/swubom/swubom_week3_baseline/scripts/capture_official_nav2.py",
+    "copy": "reference/capture_official_nav2.py",
+    "sha256": "48f6145e34dee2ffa4c95a6762150636eac5dddd29a10b7d9739d50810ab32f0"
+  },
+  {
+    "original_path": "/home/swubom/swubom_week3_baseline/scripts/official_nav2_observer.py",
+    "copy": "reference/official_nav2_observer.py",
+    "sha256": "e488e50bd1b71298a7b8449734c931cf6895ad2b75d72d6b5d98c3b03600518b"
+  },
+  {
+    "original_path": "/home/swubom/swubom_week3_baseline/ros2_sbom/collectors/runtime_graph_collector.py",
+    "copy": "reference/runtime_graph_collector.py",
+    "sha256": "e1981a69c27b771ac082e7b7d4430215112d117711c15832b162b07f7bbeed65"
+  },
+  {
+    "original_path": "/home/swubom/swubom_week3_baseline/config/critical_interfaces_nav2_d9.yaml",
+    "copy": "reference/critical_interfaces_nav2_d9.yaml",
+    "sha256": "ad23ebb0e5b78194e79009da3471d7a2b3954a8a826cac6b51b199d5949b5948"
+  },
+  {
+    "original_path": "/opt/ros/humble/share/nav2_bringup/launch/tb3_simulation_launch.py",
+    "copy": "reference/tb3_simulation_launch.py",
+    "sha256": "a1f42657a592338147dfa4d1338056fc0a67ae519c451b3bcf1e13eb4485c413"
+  },
+  {
+    "original_path": "/opt/ros/humble/share/nav2_bringup/launch/navigation_launch.py",
+    "copy": "reference/navigation_launch.py",
+    "sha256": "11438a4bc65def4a3d5805919e82bc52ff6008ee6d1fd7c5dd90a29c2f50f56f"
+  },
+  {
+    "original_path": "/opt/ros/humble/share/nav2_bringup/launch/localization_launch.py",
+    "copy": "reference/localization_launch.py",
+    "sha256": "13d9ac3c7c27cba61570501f1ea41dafd63f8e3a08962f803f6281e426d995c2"
+  },
+  {
+    "original_path": "/opt/ros/humble/share/nav2_bringup/launch/bringup_launch.py",
+    "copy": "reference/bringup_launch.py",
+    "sha256": "91460eb80d7b5d0bbb72eb5ac52bad6439ae2175c31be86c8ec256fd4bbee3c6"
+  },
+  {
+    "original_path": "/opt/ros/humble/share/nav2_bringup/params/nav2_params.yaml",
+    "copy": "reference/nav2_params.yaml",
+    "sha256": "21f6a890657da341a854efce403c895304a3ebc1a8f91f466348e720f2641380"
+  },
+  {
+    "original_path": "/opt/ros/humble/share/nav2_bringup/worlds/world_only.model",
+    "copy": "reference/world_only.model",
+    "sha256": "e087f126da220187629d05a9338a9e5c4559aebba8a289293d81b4ad8024d575"
+  },
+  {
+    "original_path": "/opt/ros/humble/share/nav2_bringup/worlds/waffle.model",
+    "copy": "reference/waffle.model",
+    "sha256": "4c57fc31210114cef24ec88408c07a53ece8497c32a0377666e9bc18a3eca30c"
+  },
+  {
+    "original_path": "/opt/ros/humble/share/nav2_bringup/urdf/turtlebot3_waffle.urdf",
+    "copy": "reference/turtlebot3_waffle.urdf",
+    "sha256": "2ae946b3fab035d6991453ec1ed0d700b23a12e184454f0c070371567e1e4693"
+  },
+  {
+    "original_path": "/opt/ros/humble/share/nav2_bringup/maps/turtlebot3_world.yaml",
+    "copy": "reference/turtlebot3_world.yaml",
+    "sha256": "b8ae812072966350f38966a3fdfb6a44f252ac2ce30b0f73b654ab31ad7a0de4"
+  },
+  {
+    "original_path": "/opt/ros/humble/share/nav2_bringup/maps/turtlebot3_world.pgm",
+    "copy": "reference/turtlebot3_world.pgm",
+    "sha256": "0103b9dfaa3b79592af71cc35d64f69cfbd3565d173160820ad8ef56cd27b3fc"
+  },
+  {
+    "archive": "ros-humble-turtlebot3-gazebo_2.3.8-1jammy.20260915.233431_amd64.deb",
+    "sha256": "15d88ccc2f8037bca0a1599a81ca7f2a24c6ab1ff9f427ff94b0dd5d8dede677",
+    "dpkg_metadata": "Package: ros-humble-turtlebot3-gazebo\nVersion: 2.3.8-1jammy.20260915.233431\n"
+  },
+  {
+    "archive": "ros-humble-diagnostic-updater_4.0.7-1jammy.20260907.223805_amd64.deb",
+    "sha256": "8687b9e56d001d02e622a8c62100e06ae277fe4209f0c32919cc9d3af3ea9ae0",
+    "dpkg_metadata": "Package: ros-humble-diagnostic-updater\nVersion: 4.0.7-1jammy.20260907.223805\n"
+  }
+]

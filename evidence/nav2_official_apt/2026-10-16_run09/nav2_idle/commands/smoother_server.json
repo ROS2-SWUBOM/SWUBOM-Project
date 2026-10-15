@@ -1,0 +1,16 @@
+{
+  "command": [
+    "ros2",
+    "node",
+    "info",
+    "/smoother_server",
+    "--no-daemon",
+    "--spin-time",
+    "5"
+  ],
+  "started_at": "2026-10-16T00:38:26.737596+09:00",
+  "finished_at": "2026-10-16T00:38:32.332240+09:00",
+  "returncode": 0,
+  "stdout": "/smoother_server\n  Subscribers:\n    /bond: bond/msg/Status\n    /clock: rosgraph_msgs/msg/Clock\n    /global_costmap/costmap_raw: nav2_msgs/msg/Costmap\n    /global_costmap/published_footprint: geometry_msgs/msg/PolygonStamped\n    /parameter_events: rcl_interfaces/msg/ParameterEvent\n  Publishers:\n    /bond: bond/msg/Status\n    /parameter_events: rcl_interfaces/msg/ParameterEvent\n    /plan_smoothed: nav_msgs/msg/Path\n    /rosout: rcl_interfaces/msg/Log\n    /smoother_server/transition_event: lifecycle_msgs/msg/TransitionEvent\n  Service Servers:\n    /smoother_server/change_state: lifecycle_msgs/srv/ChangeState\n    /smoother_server/describe_parameters: rcl_interfaces/srv/DescribeParameters\n    /smoother_server/get_available_states: lifecycle_msgs/srv/GetAvailableStates\n    /smoother_server/get_available_transitions: lifecycle_msgs/srv/GetAvailableTransitions\n    /smoother_server/get_parameter_types: rcl_interfaces/srv/GetParameterTypes\n    /smoother_server/get_parameters: rcl_interfaces/srv/GetParameters\n    /smoother_server/get_state: lifecycle_msgs/srv/GetState\n    /smoother_server/get_transition_graph: lifecycle_msgs/srv/GetAvailableTransitions\n    /smoother_server/list_parameters: rcl_interfaces/srv/ListParameters\n    /smoother_server/set_parameters: rcl_interfaces/srv/SetParameters\n    /smoother_server/set_parameters_atomically: rcl_interfaces/srv/SetParametersAtomically\n  Service Clients:\n\n  Action Servers:\n    /smooth_path: nav2_msgs/action/SmoothPath\n  Action Clients:\n\n",
+  "stderr": ""
+}

@@ -1,0 +1,240 @@
+{
+  "algorithm": "sha256",
+  "created_at": "2026-10-16T00:47:44.753695+09:00",
+  "baseline_id": "nav2-humble-apt-20261016-core-v1",
+  "human_signoff": null,
+  "files": [
+    {
+      "path": "config/critical_interfaces_nav2_d9.yaml",
+      "sha256": "ad23ebb0e5b78194e79009da3471d7a2b3954a8a826cac6b51b199d5949b5948"
+    },
+    {
+      "path": "evidence/nav2_official_apt/2026-10-16_run09/SHA256SUMS.json",
+      "sha256": "695023d73322273cd3b6354b55b5abd17737510a431a56ccf8b217484234f715"
+    },
+    {
+      "path": "evidence/week3/ablation_d8_d11_d9.md",
+      "sha256": "359a7010f2abf24d2eafde47891a43ba28b68fd4a42ec923dfe11955d7d8877a"
+    },
+    {
+      "path": "evidence/week3/baseline_design.md",
+      "sha256": "f6d03d05d6aee1d4194c6bba2ab93181227c23b8311f576348bc33966632f3f7"
+    },
+    {
+      "path": "evidence/week3/graph_final.json",
+      "sha256": "cbe75e205fa1e1d1de5fbf2f6e3eb694cdb7c247b0c8c277fffdc5d420dff4b9"
+    },
+    {
+      "path": "evidence/week3/stage5_eval_final.json",
+      "sha256": "531516163f8c6aa2f0362bf598274ed56934aca9d23cfa030320906af592eed2"
+    },
+    {
+      "path": "evidence/week3/stage5_final.json",
+      "sha256": "e8420d488e576596f582a4b9a3844ed5745b3c219ab410acb7d55b83edb25500"
+    },
+    {
+      "path": "evidence/week3_baseline_audit/HANDOFF.md",
+      "sha256": "6b9e2b08854692d9561776487e2a44231994320d76fa86e7b22f1a238fd59d1a"
+    },
+    {
+      "path": "evidence/week3_baseline_audit/apt_install_static_nav2_idle.classified.json",
+      "sha256": "b7618994d9b31ad5af3899b2a7bfc4eb18a58036a3cc13944a0ffb3047d52d11"
+    },
+    {
+      "path": "evidence/week3_baseline_audit/apt_install_static_nav2_idle.json",
+      "sha256": "f0436c1896d15a69114560c5a8a62b9b79e55ab448bb29b84bd6d19ddb0ecb5f"
+    },
+    {
+      "path": "evidence/week3_baseline_audit/apt_install_static_nav2_idle.md",
+      "sha256": "b909adcfaf1a3a616b3b854a4c1549913851b0a5a74d63b8e7acd968989ff868"
+    },
+    {
+      "path": "evidence/week3_baseline_audit/apt_install_static_nav2_navigating.classified.json",
+      "sha256": "b824c9bfbfee5a66a27dc88a388f59697c4b657f16281293eb18cebe11fe4b12"
+    },
+    {
+      "path": "evidence/week3_baseline_audit/apt_install_static_nav2_navigating.json",
+      "sha256": "0c144486a97896b4b380efde1cddedb6543bd6a1b1deeaa7c193c96349700f19"
+    },
+    {
+      "path": "evidence/week3_baseline_audit/apt_install_static_nav2_navigating.md",
+      "sha256": "cd8ae3a1ac64d3ff7402b5cd8d565886f9df09b1f2984d01ac44bd98de47812d"
+    },
+    {
+      "path": "evidence/week3_baseline_audit/apt_static_graph.json",
+      "sha256": "6db89a7514faa07b4eff3de68e2833769aeeb979fea8b4bd68877e2bc08096ae"
+    },
+    {
+      "path": "evidence/week3_baseline_audit/baseline_status.json",
+      "sha256": "b0e109d87db7eeae2e02cfcc5e58d1bd72cad949c6f43124c0c94543d4b6a3b3"
+    },
+    {
+      "path": "evidence/week3_baseline_audit/mapping_verification.json",
+      "sha256": "7c189b3d09a9008f476aaad978cb8c3200c5b20c5d94077e3c4e4057da012280"
+    },
+    {
+      "path": "evidence/week3_baseline_audit/official_capture_verification.json",
+      "sha256": "8cbc82f44413c05dc2768f9c448edd019cfaedbde29d91e2343816d9714b4033"
+    },
+    {
+      "path": "evidence/week3_baseline_audit/reference/bt_action_server_impl.hpp",
+      "sha256": "80b3e01685dfacf74623a7f3f2bdf6010474d6725af786dc970adaccc806439b"
+    },
+    {
+      "path": "evidence/week3_baseline_audit/reference/controller_server_ldd.txt",
+      "sha256": "a89ddb9e52a258db719e48f23c06caddc1075b93a9fed0121132efea407c4909"
+    },
+    {
+      "path": "evidence/week3_baseline_audit/reference/costmap_2d_ros.hpp",
+      "sha256": "4461c24745e84ba70c766bd7f53b17e592a93f2857b1e3b1a8c6f3f8ff7d18fe"
+    },
+    {
+      "path": "evidence/week3_baseline_audit/reference/planner_server_ldd.txt",
+      "sha256": "af19314a7d08d5acde8343c02b25981e628c396e897b6dbc039bc46916ab7081"
+    },
+    {
+      "path": "evidence/week3_baseline_audit/regression_result.json",
+      "sha256": "8f58a1e3fd5377309b3f09922a8024c8a54437755441d576e768824859834bfb"
+    },
+    {
+      "path": "evidence/week3_baseline_audit/source_final_cross_distribution_nav2_idle.classified.json",
+      "sha256": "859563747f40c0977e027921c5fd1c7b481b0f89084f2ec0d9ff2d4c37ce19ba"
+    },
+    {
+      "path": "evidence/week3_baseline_audit/source_final_cross_distribution_nav2_idle.json",
+      "sha256": "5f639bde43e593a1abe7a6eea482fcaf17c5b5383cd16d489869867841c66f7f"
+    },
+    {
+      "path": "evidence/week3_baseline_audit/source_final_cross_distribution_nav2_idle.md",
+      "sha256": "d16d9ce81ac3d9f7939600ddf30f075590bf1778afc6e72cf8c06e2fca0bb8b2"
+    },
+    {
+      "path": "evidence/week3_baseline_audit/source_final_cross_distribution_nav2_navigating.classified.json",
+      "sha256": "be792f51c74640702bc0f12a101df8965e289c6cdd20a4b4b867cc981a9d5912"
+    },
+    {
+      "path": "evidence/week3_baseline_audit/source_final_cross_distribution_nav2_navigating.json",
+      "sha256": "3d8aa84a42973b99563dfe771e430e1704743cfbecce4fb67af64d850b02fbec"
+    },
+    {
+      "path": "evidence/week3_baseline_audit/source_final_cross_distribution_nav2_navigating.md",
+      "sha256": "009b87e7c01cd69bfba1eec1aac6c707bddff68b7460d0f440202c2502a6be9d"
+    },
+    {
+      "path": "evidence/week3_baseline_audit/source_graph_review.json",
+      "sha256": "7d166ef7cbd4631662498c3890f6cd8c012549ee9e41918f8d47b8aad79af4b9"
+    },
+    {
+      "path": "evidence/week3_reconcile/SHA256SUMS.txt",
+      "sha256": "aef268bd1c070c205583095582c9fcb9346d915b3f33633cae1b9c01737171f5"
+    },
+    {
+      "path": "evidence/week3_reconcile/frozen_input_VERIFICATION.txt",
+      "sha256": "dfba3a34541c3d32d795e04d807d81a41b83720db49f6f91e19fa7329cf07b8a"
+    },
+    {
+      "path": "evidence/week3_reconcile/graph_compare.json",
+      "sha256": "0911ebae69eaf94aa7ae07498e766fc7207f178fe600b71357064fbd742cf051"
+    },
+    {
+      "path": "evidence/week3_reconcile/nav2_final_nav2_idle.md",
+      "sha256": "6ca3425dde3a8af574b15c10f0bd874f504b01993d216dc6d46538d2a006597d"
+    },
+    {
+      "path": "evidence/week3_reconcile/nav2_final_nav2_idle.reclassified.json",
+      "sha256": "beae61d5191c052f2f93da54c105775816ace5c7a3497aef142fc64c2396f33a"
+    },
+    {
+      "path": "evidence/week3_reconcile/nav2_final_nav2_idle.reclassified.md",
+      "sha256": "a799cddf6508ce26e836fa1299bbd20153100e5bd2fd2491181f2a46c8b0a99c"
+    },
+    {
+      "path": "evidence/week3_reconcile/nav2_final_nav2_navigating.md",
+      "sha256": "90946c3f8d8a330c0278d9848aca4b66b0657c167e1ba4281c08a781fecb0e7e"
+    },
+    {
+      "path": "evidence/week3_reconcile/nav2_final_nav2_navigating.reclassified.json",
+      "sha256": "55bff6af33d5328c990b615b25f142657091db402f27cd4fe1b52a21f5cab2ec"
+    },
+    {
+      "path": "evidence/week3_reconcile/nav2_final_nav2_navigating.reclassified.md",
+      "sha256": "b14d494a92d15e9607dbf41301b7bdef6d78fc8e857aa6d4b1dd1d82fcd047c4"
+    },
+    {
+      "path": "evidence/week3_reconcile/nav2_prefix_nav2_idle.md",
+      "sha256": "3732105132adafdf7184db4c1ff08fe3d2dcfa012a10dd7866b72533f586b4c1"
+    },
+    {
+      "path": "evidence/week3_reconcile/nav2_prefix_nav2_idle.reclassified.json",
+      "sha256": "64ab86d09c19c54396fb71b8a7413382aff391a37f6cdba43cab762960516da4"
+    },
+    {
+      "path": "evidence/week3_reconcile/nav2_prefix_nav2_idle.reclassified.md",
+      "sha256": "c88506550d8c0ee7a6cb27e7d7fad8c5d4ef922264026ee2832bde185d2a0ed6"
+    },
+    {
+      "path": "evidence/week3_reconcile/nav2_prefix_nav2_navigating.md",
+      "sha256": "b61a1f1ef038e59c76e959abe19bbf8b0aa53076c1b028ef2b2bf65c39338943"
+    },
+    {
+      "path": "evidence/week3_reconcile/nav2_prefix_nav2_navigating.reclassified.json",
+      "sha256": "0e4e0e06bd51eb8d55166b97d7cdc8be7f3347d25c1c9eddde631ef6750ac22a"
+    },
+    {
+      "path": "evidence/week3_reconcile/nav2_prefix_nav2_navigating.reclassified.md",
+      "sha256": "63bd5b72fdf09fe7de8923fb17efdaddddeb7ce6095c46236dc8d0cade4fbaf7"
+    },
+    {
+      "path": "evidence/week3_reconcile/nav2_src_nav2_idle.md",
+      "sha256": "817e53ee256c1d6892bcdd7f8672f97f1630fc48baf19f7bfab7c09621a00560"
+    },
+    {
+      "path": "evidence/week3_reconcile/nav2_src_nav2_idle.reclassified.json",
+      "sha256": "30bede5c5ff24cc947ddb01df31a70231318caaf292d993846a940446275bd5e"
+    },
+    {
+      "path": "evidence/week3_reconcile/nav2_src_nav2_idle.reclassified.md",
+      "sha256": "6855bcefad416cff279e4cf6528d45e6f7aea961dfed98e82c164826c1b570cc"
+    },
+    {
+      "path": "evidence/week3_reconcile/nav2_src_nav2_navigating.md",
+      "sha256": "441aa554a95ec55fd484c6b2657669e8a6648f1dd5479b7817c64397bac5ea78"
+    },
+    {
+      "path": "evidence/week3_reconcile/nav2_src_nav2_navigating.reclassified.json",
+      "sha256": "31bdece6d8f398b24b1e790ac7b6088a9fa7ec0ce614e83ee4a16a95aed800b3"
+    },
+    {
+      "path": "evidence/week3_reconcile/nav2_src_nav2_navigating.reclassified.md",
+      "sha256": "50242351c9b776ace342c8066b7e666aa425818b7e6dee163adb43a34008f7fa"
+    },
+    {
+      "path": "evidence/week3_reconcile/scts_final.json",
+      "sha256": "fca00572ffa7357f8a0378e24c980415937a5f36df076991aa590fb9097aeb62"
+    },
+    {
+      "path": "evidence/week3_reconcile/week3_summary.md",
+      "sha256": "30c4da980d86f6f0f96e07eba82854ab63b6c5e0fc520f3063d3d04ece1ae32c"
+    },
+    {
+      "path": "scripts/capture_official_nav2.py",
+      "sha256": "48f6145e34dee2ffa4c95a6762150636eac5dddd29a10b7d9739d50810ab32f0"
+    },
+    {
+      "path": "scripts/official_nav2_observer.py",
+      "sha256": "b2f4f0f5f7f595f9f957bd4ea7422198ed9a0aabb7735a70bcdca095ffc625f8"
+    },
+    {
+      "path": "scripts/review_week3_baseline.py",
+      "sha256": "bc5e667bf907eca73ffad56654ccfe321d14b9f23978a71b587649c9a0a3b1de"
+    },
+    {
+      "path": "scripts/verify_official_nav2.py",
+      "sha256": "3707ab9928c6ebe6cbe990e4433dfe5e2b35f4affa12b607a7a03046a0d6c338"
+    },
+    {
+      "path": "tests/unit/test_official_nav2_evidence.py",
+      "sha256": "e61ccd02bed5dfaead2e5a0a16a40bf863188b945b2adeb70f276543123fb171"
+    }
+  ]
+}

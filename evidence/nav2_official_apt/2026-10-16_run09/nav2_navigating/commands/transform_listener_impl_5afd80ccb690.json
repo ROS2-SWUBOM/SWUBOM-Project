@@ -1,0 +1,16 @@
+{
+  "command": [
+    "ros2",
+    "node",
+    "info",
+    "/transform_listener_impl_5afd80ccb690",
+    "--no-daemon",
+    "--spin-time",
+    "5"
+  ],
+  "started_at": "2026-10-16T00:39:39.898605+09:00",
+  "finished_at": "2026-10-16T00:39:45.624688+09:00",
+  "returncode": 0,
+  "stdout": "/transform_listener_impl_5afd80ccb690\n  Subscribers:\n    /parameter_events: rcl_interfaces/msg/ParameterEvent\n    /tf: tf2_msgs/msg/TFMessage\n    /tf_static: tf2_msgs/msg/TFMessage\n  Publishers:\n    /rosout: rcl_interfaces/msg/Log\n  Service Servers:\n\n  Service Clients:\n\n  Action Servers:\n\n  Action Clients:\n\n",
+  "stderr": ""
+}

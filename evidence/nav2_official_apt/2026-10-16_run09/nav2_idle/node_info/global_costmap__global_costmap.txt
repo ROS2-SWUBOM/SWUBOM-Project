@@ -1,0 +1,37 @@
+/global_costmap/global_costmap
+  Subscribers:
+    /clock: rosgraph_msgs/msg/Clock
+    /global_costmap/footprint: geometry_msgs/msg/Polygon
+    /map: nav_msgs/msg/OccupancyGrid
+    /parameter_events: rcl_interfaces/msg/ParameterEvent
+    /scan: sensor_msgs/msg/LaserScan
+  Publishers:
+    /global_costmap/costmap: nav_msgs/msg/OccupancyGrid
+    /global_costmap/costmap_raw: nav2_msgs/msg/Costmap
+    /global_costmap/costmap_updates: map_msgs/msg/OccupancyGridUpdate
+    /global_costmap/global_costmap/transition_event: lifecycle_msgs/msg/TransitionEvent
+    /global_costmap/published_footprint: geometry_msgs/msg/PolygonStamped
+    /parameter_events: rcl_interfaces/msg/ParameterEvent
+    /rosout: rcl_interfaces/msg/Log
+  Service Servers:
+    /global_costmap/clear_around_global_costmap: nav2_msgs/srv/ClearCostmapAroundRobot
+    /global_costmap/clear_entirely_global_costmap: nav2_msgs/srv/ClearEntireCostmap
+    /global_costmap/clear_except_global_costmap: nav2_msgs/srv/ClearCostmapExceptRegion
+    /global_costmap/get_costmap: nav2_msgs/srv/GetCostmap
+    /global_costmap/global_costmap/change_state: lifecycle_msgs/srv/ChangeState
+    /global_costmap/global_costmap/describe_parameters: rcl_interfaces/srv/DescribeParameters
+    /global_costmap/global_costmap/get_available_states: lifecycle_msgs/srv/GetAvailableStates
+    /global_costmap/global_costmap/get_available_transitions: lifecycle_msgs/srv/GetAvailableTransitions
+    /global_costmap/global_costmap/get_parameter_types: rcl_interfaces/srv/GetParameterTypes
+    /global_costmap/global_costmap/get_parameters: rcl_interfaces/srv/GetParameters
+    /global_costmap/global_costmap/get_state: lifecycle_msgs/srv/GetState
+    /global_costmap/global_costmap/get_transition_graph: lifecycle_msgs/srv/GetAvailableTransitions
+    /global_costmap/global_costmap/list_parameters: rcl_interfaces/srv/ListParameters
+    /global_costmap/global_costmap/set_parameters: rcl_interfaces/srv/SetParameters
+    /global_costmap/global_costmap/set_parameters_atomically: rcl_interfaces/srv/SetParametersAtomically
+  Service Clients:
+
+  Action Servers:
+
+  Action Clients:
+

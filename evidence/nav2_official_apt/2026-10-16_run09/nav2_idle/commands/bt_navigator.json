@@ -1,0 +1,16 @@
+{
+  "command": [
+    "ros2",
+    "node",
+    "info",
+    "/bt_navigator",
+    "--no-daemon",
+    "--spin-time",
+    "5"
+  ],
+  "started_at": "2026-10-16T00:38:09.682231+09:00",
+  "finished_at": "2026-10-16T00:38:15.670181+09:00",
+  "returncode": 0,
+  "stdout": "/bt_navigator\n  Subscribers:\n    /bond: bond/msg/Status\n    /clock: rosgraph_msgs/msg/Clock\n    /goal_pose: geometry_msgs/msg/PoseStamped\n    /odom: nav_msgs/msg/Odometry\n    /parameter_events: rcl_interfaces/msg/ParameterEvent\n    /tf: tf2_msgs/msg/TFMessage\n    /tf_static: tf2_msgs/msg/TFMessage\n  Publishers:\n    /bond: bond/msg/Status\n    /bt_navigator/transition_event: lifecycle_msgs/msg/TransitionEvent\n    /parameter_events: rcl_interfaces/msg/ParameterEvent\n    /rosout: rcl_interfaces/msg/Log\n  Service Servers:\n    /bt_navigator/change_state: lifecycle_msgs/srv/ChangeState\n    /bt_navigator/describe_parameters: rcl_interfaces/srv/DescribeParameters\n    /bt_navigator/get_available_states: lifecycle_msgs/srv/GetAvailableStates\n    /bt_navigator/get_available_transitions: lifecycle_msgs/srv/GetAvailableTransitions\n    /bt_navigator/get_parameter_types: rcl_interfaces/srv/GetParameterTypes\n    /bt_navigator/get_parameters: rcl_interfaces/srv/GetParameters\n    /bt_navigator/get_state: lifecycle_msgs/srv/GetState\n    /bt_navigator/get_transition_graph: lifecycle_msgs/srv/GetAvailableTransitions\n    /bt_navigator/list_parameters: rcl_interfaces/srv/ListParameters\n    /bt_navigator/set_parameters: rcl_interfaces/srv/SetParameters\n    /bt_navigator/set_parameters_atomically: rcl_interfaces/srv/SetParametersAtomically\n  Service Clients:\n\n  Action Servers:\n    /navigate_through_poses: nav2_msgs/action/NavigateThroughPoses\n    /navigate_to_pose: nav2_msgs/action/NavigateToPose\n  Action Clients:\n    /navigate_to_pose: nav2_msgs/action/NavigateToPose\n",
+  "stderr": ""
+}

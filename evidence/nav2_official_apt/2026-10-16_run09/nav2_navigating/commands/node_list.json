@@ -1,0 +1,15 @@
+{
+  "command": [
+    "ros2",
+    "node",
+    "list",
+    "--no-daemon",
+    "--spin-time",
+    "5"
+  ],
+  "started_at": "2026-10-16T00:39:12.620294+09:00",
+  "finished_at": "2026-10-16T00:39:18.002189+09:00",
+  "returncode": 0,
+  "stdout": "/amcl\n/behavior_server\n/bt_navigator\n/bt_navigator_navigate_through_poses_rclcpp_node\n/bt_navigator_navigate_to_pose_rclcpp_node\n/controller_server\n/gazebo\n/global_costmap/global_costmap\n/lifecycle_manager_localization\n/lifecycle_manager_navigation\n/local_costmap/local_costmap\n/map_server\n/official_nav2_capture_probe\n/planner_server\n/robot_state_publisher\n/smoother_server\n/transform_listener_impl_559cb05451d0\n/transform_listener_impl_5a2202b9f8e0\n/transform_listener_impl_5afd80ccb690\n/transform_listener_impl_5ddd0096bc80\n/transform_listener_impl_65112055f770\n/turtlebot3_diff_drive\n/turtlebot3_imu\n/turtlebot3_joint_state\n/turtlebot3_laserscan\n/velocity_smoother\n/waypoint_follower\n",
+  "stderr": ""
+}

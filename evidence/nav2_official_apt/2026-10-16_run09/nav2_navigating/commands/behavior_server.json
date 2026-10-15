@@ -1,0 +1,16 @@
+{
+  "command": [
+    "ros2",
+    "node",
+    "info",
+    "/behavior_server",
+    "--no-daemon",
+    "--spin-time",
+    "5"
+  ],
+  "started_at": "2026-10-16T00:39:18.003435+09:00",
+  "finished_at": "2026-10-16T00:39:23.872749+09:00",
+  "returncode": 0,
+  "stdout": "/behavior_server\n  Subscribers:\n    /bond: bond/msg/Status\n    /clock: rosgraph_msgs/msg/Clock\n    /cmd_vel_teleop: geometry_msgs/msg/Twist\n    /local_costmap/costmap_raw: nav2_msgs/msg/Costmap\n    /local_costmap/published_footprint: geometry_msgs/msg/PolygonStamped\n    /parameter_events: rcl_interfaces/msg/ParameterEvent\n    /preempt_teleop: std_msgs/msg/Empty\n  Publishers:\n    /behavior_server/transition_event: lifecycle_msgs/msg/TransitionEvent\n    /bond: bond/msg/Status\n    /cmd_vel: geometry_msgs/msg/Twist\n    /parameter_events: rcl_interfaces/msg/ParameterEvent\n    /rosout: rcl_interfaces/msg/Log\n  Service Servers:\n    /behavior_server/change_state: lifecycle_msgs/srv/ChangeState\n    /behavior_server/describe_parameters: rcl_interfaces/srv/DescribeParameters\n    /behavior_server/get_available_states: lifecycle_msgs/srv/GetAvailableStates\n    /behavior_server/get_available_transitions: lifecycle_msgs/srv/GetAvailableTransitions\n    /behavior_server/get_parameter_types: rcl_interfaces/srv/GetParameterTypes\n    /behavior_server/get_parameters: rcl_interfaces/srv/GetParameters\n    /behavior_server/get_state: lifecycle_msgs/srv/GetState\n    /behavior_server/get_transition_graph: lifecycle_msgs/srv/GetAvailableTransitions\n    /behavior_server/list_parameters: rcl_interfaces/srv/ListParameters\n    /behavior_server/set_parameters: rcl_interfaces/srv/SetParameters\n    /behavior_server/set_parameters_atomically: rcl_interfaces/srv/SetParametersAtomically\n  Service Clients:\n\n  Action Servers:\n    /assisted_teleop: nav2_msgs/action/AssistedTeleop\n    /backup: nav2_msgs/action/BackUp\n    /drive_on_heading: nav2_msgs/action/DriveOnHeading\n    /spin: nav2_msgs/action/Spin\n    /wait: nav2_msgs/action/Wait\n  Action Clients:\n\n",
+  "stderr": ""
+}

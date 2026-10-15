@@ -1,0 +1,16 @@
+{
+  "command": [
+    "ros2",
+    "node",
+    "info",
+    "/local_costmap/local_costmap",
+    "--no-daemon",
+    "--spin-time",
+    "5"
+  ],
+  "started_at": "2026-10-16T00:39:29.293009+09:00",
+  "finished_at": "2026-10-16T00:39:35.055236+09:00",
+  "returncode": 0,
+  "stdout": "/local_costmap/local_costmap\n  Subscribers:\n    /clock: rosgraph_msgs/msg/Clock\n    /local_costmap/footprint: geometry_msgs/msg/Polygon\n    /parameter_events: rcl_interfaces/msg/ParameterEvent\n    /scan: sensor_msgs/msg/LaserScan\n  Publishers:\n    /local_costmap/clearing_endpoints: sensor_msgs/msg/PointCloud2\n    /local_costmap/costmap: nav_msgs/msg/OccupancyGrid\n    /local_costmap/costmap_raw: nav2_msgs/msg/Costmap\n    /local_costmap/costmap_updates: map_msgs/msg/OccupancyGridUpdate\n    /local_costmap/local_costmap/transition_event: lifecycle_msgs/msg/TransitionEvent\n    /local_costmap/published_footprint: geometry_msgs/msg/PolygonStamped\n    /local_costmap/voxel_grid: nav2_msgs/msg/VoxelGrid\n    /parameter_events: rcl_interfaces/msg/ParameterEvent\n    /rosout: rcl_interfaces/msg/Log\n  Service Servers:\n    /local_costmap/clear_around_local_costmap: nav2_msgs/srv/ClearCostmapAroundRobot\n    /local_costmap/clear_entirely_local_costmap: nav2_msgs/srv/ClearEntireCostmap\n    /local_costmap/clear_except_local_costmap: nav2_msgs/srv/ClearCostmapExceptRegion\n    /local_costmap/get_costmap: nav2_msgs/srv/GetCostmap\n    /local_costmap/local_costmap/change_state: lifecycle_msgs/srv/ChangeState\n    /local_costmap/local_costmap/describe_parameters: rcl_interfaces/srv/DescribeParameters\n    /local_costmap/local_costmap/get_available_states: lifecycle_msgs/srv/GetAvailableStates\n    /local_costmap/local_costmap/get_available_transitions: lifecycle_msgs/srv/GetAvailableTransitions\n    /local_costmap/local_costmap/get_parameter_types: rcl_interfaces/srv/GetParameterTypes\n    /local_costmap/local_costmap/get_parameters: rcl_interfaces/srv/GetParameters\n    /local_costmap/local_costmap/get_state: lifecycle_msgs/srv/GetState\n    /local_costmap/local_costmap/get_transition_graph: lifecycle_msgs/srv/GetAvailableTransitions\n    /local_costmap/local_costmap/list_parameters: rcl_interfaces/srv/ListParameters\n    /local_costmap/local_costmap/set_parameters: rcl_interfaces/srv/SetParameters\n    /local_costmap/local_costmap/set_parameters_atomically: rcl_interfaces/srv/SetParametersAtomically\n  Service Clients:\n\n  Action Servers:\n\n  Action Clients:\n\n",
+  "stderr": ""
+}

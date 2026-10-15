@@ -1,0 +1,16 @@
+{
+  "command": [
+    "ros2",
+    "node",
+    "info",
+    "/gazebo",
+    "--no-daemon",
+    "--spin-time",
+    "5"
+  ],
+  "started_at": "2026-10-16T00:38:15.942709+09:00",
+  "finished_at": "2026-10-16T00:38:21.303113+09:00",
+  "returncode": 0,
+  "stdout": "/gazebo\n  Subscribers:\n    /clock: rosgraph_msgs/msg/Clock\n    /parameter_events: rcl_interfaces/msg/ParameterEvent\n  Publishers:\n    /clock: rosgraph_msgs/msg/Clock\n    /parameter_events: rcl_interfaces/msg/ParameterEvent\n    /performance_metrics: gazebo_msgs/msg/PerformanceMetrics\n    /rosout: rcl_interfaces/msg/Log\n  Service Servers:\n    /delete_entity: gazebo_msgs/srv/DeleteEntity\n    /gazebo/describe_parameters: rcl_interfaces/srv/DescribeParameters\n    /gazebo/get_parameter_types: rcl_interfaces/srv/GetParameterTypes\n    /gazebo/get_parameters: rcl_interfaces/srv/GetParameters\n    /gazebo/list_parameters: rcl_interfaces/srv/ListParameters\n    /gazebo/set_parameters: rcl_interfaces/srv/SetParameters\n    /gazebo/set_parameters_atomically: rcl_interfaces/srv/SetParametersAtomically\n    /get_model_list: gazebo_msgs/srv/GetModelList\n    /pause_physics: std_srvs/srv/Empty\n    /reset_simulation: std_srvs/srv/Empty\n    /reset_world: std_srvs/srv/Empty\n    /spawn_entity: gazebo_msgs/srv/SpawnEntity\n    /unpause_physics: std_srvs/srv/Empty\n  Service Clients:\n\n  Action Servers:\n\n  Action Clients:\n\n",
+  "stderr": ""
+}

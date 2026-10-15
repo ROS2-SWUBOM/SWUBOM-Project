@@ -1,0 +1,350 @@
+{
+  "reviewed_at": "2026-10-16T00:47:44.697674+09:00",
+  "reviewed_by": "Codex automated technical review",
+  "human_signoff": null,
+  "bindings": [
+    {
+      "node": "/amcl",
+      "package": "nav2_amcl",
+      "kind": "launch_executable",
+      "host_nodes": [],
+      "evidence": [
+        {
+          "executable": "/opt/ros/humble/lib/nav2_amcl/amcl",
+          "sha256": "60a12c1b5ff1cb72d2036bfa63a5e5037c3ae8bf45c900c11b4d4f90411ddff0"
+        },
+        "reference/navigation_launch.py",
+        "reference/localization_launch.py",
+        "live_processes.json"
+      ],
+      "technical_review": "pass",
+      "human_approved_by": null
+    },
+    {
+      "node": "/behavior_server",
+      "package": "nav2_behaviors",
+      "kind": "launch_executable",
+      "host_nodes": [],
+      "evidence": [
+        {
+          "executable": "/opt/ros/humble/lib/nav2_behaviors/behavior_server",
+          "sha256": "4b4c6273fcf1885787889f076148a67d91ea3a0206f3b64f0655756bbde5d7a6"
+        },
+        "reference/navigation_launch.py",
+        "reference/localization_launch.py",
+        "live_processes.json"
+      ],
+      "technical_review": "pass",
+      "human_approved_by": null
+    },
+    {
+      "node": "/bt_navigator",
+      "package": "nav2_bt_navigator",
+      "kind": "launch_executable",
+      "host_nodes": [],
+      "evidence": [
+        {
+          "executable": "/opt/ros/humble/lib/nav2_bt_navigator/bt_navigator",
+          "sha256": "915d3b32485fcd459086049a04ca46492c1e829c5ea2f495336ec12ebe0ea023"
+        },
+        "reference/navigation_launch.py",
+        "reference/localization_launch.py",
+        "live_processes.json"
+      ],
+      "technical_review": "pass",
+      "human_approved_by": null
+    },
+    {
+      "node": "/bt_navigator_navigate_through_poses_rclcpp_node",
+      "package": "nav2_behavior_tree",
+      "kind": "library_implementation",
+      "host_nodes": [
+        "/bt_navigator"
+      ],
+      "evidence": [
+        "reference/bt_action_server_impl.hpp (node name construction)",
+        "live_processes.json: bt_navigator"
+      ],
+      "technical_review": "pass",
+      "human_approved_by": null
+    },
+    {
+      "node": "/bt_navigator_navigate_to_pose_rclcpp_node",
+      "package": "nav2_behavior_tree",
+      "kind": "library_implementation",
+      "host_nodes": [
+        "/bt_navigator"
+      ],
+      "evidence": [
+        "reference/bt_action_server_impl.hpp (node name construction)",
+        "live_processes.json: bt_navigator"
+      ],
+      "technical_review": "pass",
+      "human_approved_by": null
+    },
+    {
+      "node": "/controller_server",
+      "package": "nav2_controller",
+      "kind": "launch_executable",
+      "host_nodes": [],
+      "evidence": [
+        {
+          "executable": "/opt/ros/humble/lib/nav2_controller/controller_server",
+          "sha256": "c7b541c90678c7d0cd027163c01b63829791a0b41ebc36cefa6787c604bf703d"
+        },
+        "reference/navigation_launch.py",
+        "reference/localization_launch.py",
+        "live_processes.json"
+      ],
+      "technical_review": "pass",
+      "human_approved_by": null
+    },
+    {
+      "node": "/gazebo",
+      "package": "gazebo_ros",
+      "kind": "gazebo_process",
+      "host_nodes": [],
+      "evidence": [
+        "reference/tb3_simulation_launch.py",
+        {
+          "library": "/opt/ros/humble/lib/libgazebo_ros_factory.so",
+          "sha256": "5c6099a6fea47a4e61da2a4b4044d4a10578391dab940e644076bbfb3f76f933",
+          "dpkg_ownership": "ros-humble-gazebo-ros: /opt/ros/humble/lib/libgazebo_ros_factory.so"
+        }
+      ],
+      "technical_review": "pass",
+      "human_approved_by": null
+    },
+    {
+      "node": "/global_costmap/global_costmap",
+      "package": "nav2_costmap_2d",
+      "kind": "library_implementation",
+      "host_nodes": [
+        "/planner_server"
+      ],
+      "evidence": [
+        "reference/costmap_2d_ros.hpp (LifecycleNode implementation)",
+        "reference/planner_server_ldd.txt",
+        "live_processes.json"
+      ],
+      "technical_review": "pass",
+      "human_approved_by": null
+    },
+    {
+      "node": "/local_costmap/local_costmap",
+      "package": "nav2_costmap_2d",
+      "kind": "library_implementation",
+      "host_nodes": [
+        "/controller_server"
+      ],
+      "evidence": [
+        "reference/costmap_2d_ros.hpp (LifecycleNode implementation)",
+        "reference/controller_server_ldd.txt",
+        "live_processes.json"
+      ],
+      "technical_review": "pass",
+      "human_approved_by": null
+    },
+    {
+      "node": "/lifecycle_manager_localization",
+      "package": "nav2_lifecycle_manager",
+      "kind": "launch_executable",
+      "host_nodes": [],
+      "evidence": [
+        {
+          "executable": "/opt/ros/humble/lib/nav2_lifecycle_manager/lifecycle_manager",
+          "sha256": "c8736ab021bcefb613d2e88ce308214cc422d9ab0abd070db73419390e03cef6"
+        },
+        "reference/navigation_launch.py",
+        "reference/localization_launch.py",
+        "live_processes.json"
+      ],
+      "technical_review": "pass",
+      "human_approved_by": null
+    },
+    {
+      "node": "/lifecycle_manager_navigation",
+      "package": "nav2_lifecycle_manager",
+      "kind": "launch_executable",
+      "host_nodes": [],
+      "evidence": [
+        {
+          "executable": "/opt/ros/humble/lib/nav2_lifecycle_manager/lifecycle_manager",
+          "sha256": "c8736ab021bcefb613d2e88ce308214cc422d9ab0abd070db73419390e03cef6"
+        },
+        "reference/navigation_launch.py",
+        "reference/localization_launch.py",
+        "live_processes.json"
+      ],
+      "technical_review": "pass",
+      "human_approved_by": null
+    },
+    {
+      "node": "/map_server",
+      "package": "nav2_map_server",
+      "kind": "launch_executable",
+      "host_nodes": [],
+      "evidence": [
+        {
+          "executable": "/opt/ros/humble/lib/nav2_map_server/map_server",
+          "sha256": "b4b0e73451293bc2c987c56d5b7d5378bda9f09c45da31368bf19a92cd7544ef"
+        },
+        "reference/navigation_launch.py",
+        "reference/localization_launch.py",
+        "live_processes.json"
+      ],
+      "technical_review": "pass",
+      "human_approved_by": null
+    },
+    {
+      "node": "/planner_server",
+      "package": "nav2_planner",
+      "kind": "launch_executable",
+      "host_nodes": [],
+      "evidence": [
+        {
+          "executable": "/opt/ros/humble/lib/nav2_planner/planner_server",
+          "sha256": "0dc228216049ddfd42db5474c808cde55b659800eab1bbe3f587910f306f9673"
+        },
+        "reference/navigation_launch.py",
+        "reference/localization_launch.py",
+        "live_processes.json"
+      ],
+      "technical_review": "pass",
+      "human_approved_by": null
+    },
+    {
+      "node": "/robot_state_publisher",
+      "package": "robot_state_publisher",
+      "kind": "launch_executable",
+      "host_nodes": [],
+      "evidence": [
+        {
+          "executable": "/opt/ros/humble/lib/robot_state_publisher/robot_state_publisher",
+          "sha256": "3ae12e3a260f4dd406cdadb37cb57022f5089761d27505d4d57ffb54bc0bb52e"
+        },
+        "reference/navigation_launch.py",
+        "reference/localization_launch.py",
+        "live_processes.json"
+      ],
+      "technical_review": "pass",
+      "human_approved_by": null
+    },
+    {
+      "node": "/smoother_server",
+      "package": "nav2_smoother",
+      "kind": "launch_executable",
+      "host_nodes": [],
+      "evidence": [
+        {
+          "executable": "/opt/ros/humble/lib/nav2_smoother/smoother_server",
+          "sha256": "0596edf10e0263e875dacf63265e6b1e0977b82d351f8814af950404d2f479bb"
+        },
+        "reference/navigation_launch.py",
+        "reference/localization_launch.py",
+        "live_processes.json"
+      ],
+      "technical_review": "pass",
+      "human_approved_by": null
+    },
+    {
+      "node": "/turtlebot3_diff_drive",
+      "package": "gazebo_plugins",
+      "kind": "gazebo_plugin",
+      "host_nodes": [],
+      "evidence": [
+        "reference/waffle.model",
+        {
+          "library": "/opt/ros/humble/lib/libgazebo_ros_diff_drive.so",
+          "sha256": "931a0b3f83d08a8728fe82461c72ec85e0a360f8b50e88471c214cfaa7c72027",
+          "dpkg_ownership": "ros-humble-gazebo-plugins: /opt/ros/humble/lib/libgazebo_ros_diff_drive.so"
+        }
+      ],
+      "technical_review": "pass",
+      "human_approved_by": null
+    },
+    {
+      "node": "/turtlebot3_imu",
+      "package": "gazebo_plugins",
+      "kind": "gazebo_plugin",
+      "host_nodes": [],
+      "evidence": [
+        "reference/waffle.model",
+        {
+          "library": "/opt/ros/humble/lib/libgazebo_ros_imu_sensor.so",
+          "sha256": "b9c7b4db19354edcd28a542b973051421c90551ede66de81f6a703f780597d01",
+          "dpkg_ownership": "ros-humble-gazebo-plugins: /opt/ros/humble/lib/libgazebo_ros_imu_sensor.so"
+        }
+      ],
+      "technical_review": "pass",
+      "human_approved_by": null
+    },
+    {
+      "node": "/turtlebot3_joint_state",
+      "package": "gazebo_plugins",
+      "kind": "gazebo_plugin",
+      "host_nodes": [],
+      "evidence": [
+        "reference/waffle.model",
+        {
+          "library": "/opt/ros/humble/lib/libgazebo_ros_joint_state_publisher.so",
+          "sha256": "4ad065fc4ccf6aa1fd6f71e1b3310342297c8d8cbdae79028b0aa9843ba70855",
+          "dpkg_ownership": "ros-humble-gazebo-plugins: /opt/ros/humble/lib/libgazebo_ros_joint_state_publisher.so"
+        }
+      ],
+      "technical_review": "pass",
+      "human_approved_by": null
+    },
+    {
+      "node": "/turtlebot3_laserscan",
+      "package": "gazebo_plugins",
+      "kind": "gazebo_plugin",
+      "host_nodes": [],
+      "evidence": [
+        "reference/waffle.model",
+        {
+          "library": "/opt/ros/humble/lib/libgazebo_ros_ray_sensor.so",
+          "sha256": "3e9413f2448a43d10962d5e6dfe71d248db4ec6265591b5d6f29a1f8795eef3c",
+          "dpkg_ownership": "ros-humble-gazebo-plugins: /opt/ros/humble/lib/libgazebo_ros_ray_sensor.so"
+        }
+      ],
+      "technical_review": "pass",
+      "human_approved_by": null
+    },
+    {
+      "node": "/velocity_smoother",
+      "package": "nav2_velocity_smoother",
+      "kind": "launch_executable",
+      "host_nodes": [],
+      "evidence": [
+        {
+          "executable": "/opt/ros/humble/lib/nav2_velocity_smoother/velocity_smoother",
+          "sha256": "4a8f95f3480a7fb982f7373aa004e1f03f7d7a81abe48c6577b2b7eb126ffd2e"
+        },
+        "reference/navigation_launch.py",
+        "reference/localization_launch.py",
+        "live_processes.json"
+      ],
+      "technical_review": "pass",
+      "human_approved_by": null
+    },
+    {
+      "node": "/waypoint_follower",
+      "package": "nav2_waypoint_follower",
+      "kind": "launch_executable",
+      "host_nodes": [],
+      "evidence": [
+        {
+          "executable": "/opt/ros/humble/lib/nav2_waypoint_follower/waypoint_follower",
+          "sha256": "dd51c087a9e88f9253f72ddae40ed7c08a53a2d1d98f47687817924b2d44fa48"
+        },
+        "reference/navigation_launch.py",
+        "reference/localization_launch.py",
+        "live_processes.json"
+      ],
+      "technical_review": "pass",
+      "human_approved_by": null
+    }
+  ],
+  "unresolved_policy": "Five dynamic TF listeners retained in raw evidence with null package ownership"
+}

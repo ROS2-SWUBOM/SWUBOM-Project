@@ -1,0 +1,982 @@
+[
+  {
+    "root": "/tmp/swubom-diagnostic-apt.hs4G6V/extracted/opt/ros/humble",
+    "path": "include/diagnostic_updater/diagnostic_status_wrapper.hpp",
+    "sha256": "660b8022750be8bc11544bfe807c8763ec7be8ab8c36a75960bd845264662b0f"
+  },
+  {
+    "root": "/tmp/swubom-diagnostic-apt.hs4G6V/extracted/opt/ros/humble",
+    "path": "include/diagnostic_updater/diagnostic_updater.hpp",
+    "sha256": "6af26a517777d74968b90460ab917d10e4a6a9fafdc26960682bb22b47f1c43d"
+  },
+  {
+    "root": "/tmp/swubom-diagnostic-apt.hs4G6V/extracted/opt/ros/humble",
+    "path": "include/diagnostic_updater/publisher.hpp",
+    "sha256": "b80fe42650d8c6ebf816d53767af09f20ae92e1d12dbb673431c23c1840c569a"
+  },
+  {
+    "root": "/tmp/swubom-diagnostic-apt.hs4G6V/extracted/opt/ros/humble",
+    "path": "include/diagnostic_updater/update_functions.hpp",
+    "sha256": "7e370757d8f4eda723710f3f210d8b5671de479d6b4c387a474338c522c7cb1a"
+  },
+  {
+    "root": "/tmp/swubom-diagnostic-apt.hs4G6V/extracted/opt/ros/humble",
+    "path": "lib/diagnostic_updater/example",
+    "sha256": "ab5334e80fc6963f86276b98dd616ae6772dbf954e548d7f29b32e0741d76be7"
+  },
+  {
+    "root": "/tmp/swubom-diagnostic-apt.hs4G6V/extracted/opt/ros/humble",
+    "path": "lib/diagnostic_updater/example.py",
+    "sha256": "6f898ffe873d2960ace2f35ea0e87243c05fcd6d5857499ba9ac946f979534e0"
+  },
+  {
+    "root": "/tmp/swubom-diagnostic-apt.hs4G6V/extracted/opt/ros/humble",
+    "path": "lib/libdiagnostic_updater.so",
+    "sha256": "588ee905e6cd27a9a50294c3944317cfd4170f29efc403abee5038e3b1575382"
+  },
+  {
+    "root": "/tmp/swubom-diagnostic-apt.hs4G6V/extracted/opt/ros/humble",
+    "path": "local/lib/python3.10/dist-packages/diagnostic_updater/__init__.py",
+    "sha256": "1dd4c95839258a8e7cadc95e01343220ba0a74d16704ea2e8b03593c2102a157"
+  },
+  {
+    "root": "/tmp/swubom-diagnostic-apt.hs4G6V/extracted/opt/ros/humble",
+    "path": "local/lib/python3.10/dist-packages/diagnostic_updater/_diagnostic_status_wrapper.py",
+    "sha256": "174df47419321e6ca73ef61fb41d47190a469d9f97032b3599538cfe1d359065"
+  },
+  {
+    "root": "/tmp/swubom-diagnostic-apt.hs4G6V/extracted/opt/ros/humble",
+    "path": "local/lib/python3.10/dist-packages/diagnostic_updater/_diagnostic_updater.py",
+    "sha256": "95b48c9a4d19c31bc355138a801ee1c83bcf080a60e7053b42a17a51681476e7"
+  },
+  {
+    "root": "/tmp/swubom-diagnostic-apt.hs4G6V/extracted/opt/ros/humble",
+    "path": "local/lib/python3.10/dist-packages/diagnostic_updater/_publisher.py",
+    "sha256": "afdf27778f361bb264389c44cc781507a8ee8c5129cbe1bbe42534301ab2142c"
+  },
+  {
+    "root": "/tmp/swubom-diagnostic-apt.hs4G6V/extracted/opt/ros/humble",
+    "path": "local/lib/python3.10/dist-packages/diagnostic_updater/_update_functions.py",
+    "sha256": "562abf0043810fcb6d7276ce2d1a366f9b91f8159b5bbc9cdc05a5dec2d0ceb6"
+  },
+  {
+    "root": "/tmp/swubom-diagnostic-apt.hs4G6V/extracted/opt/ros/humble",
+    "path": "local/lib/python3.10/dist-packages/diagnostic_updater/example.py",
+    "sha256": "6f898ffe873d2960ace2f35ea0e87243c05fcd6d5857499ba9ac946f979534e0"
+  },
+  {
+    "root": "/tmp/swubom-diagnostic-apt.hs4G6V/extracted/opt/ros/humble",
+    "path": "local/lib/python3.10/dist-packages/diagnostic_updater-4.0.7-py3.10.egg-info/PKG-INFO",
+    "sha256": "65e1aa5272debf388ae094c99af280258d8b030768f04ad7d3ea0d5cedf11db3"
+  },
+  {
+    "root": "/tmp/swubom-diagnostic-apt.hs4G6V/extracted/opt/ros/humble",
+    "path": "local/lib/python3.10/dist-packages/diagnostic_updater-4.0.7-py3.10.egg-info/SOURCES.txt",
+    "sha256": "7ba7ac295c65a9432c5e46b24c92e66b9fbfb36d737ebc3bf623ddaa3726b868"
+  },
+  {
+    "root": "/tmp/swubom-diagnostic-apt.hs4G6V/extracted/opt/ros/humble",
+    "path": "local/lib/python3.10/dist-packages/diagnostic_updater-4.0.7-py3.10.egg-info/dependency_links.txt",
+    "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+  },
+  {
+    "root": "/tmp/swubom-diagnostic-apt.hs4G6V/extracted/opt/ros/humble",
+    "path": "local/lib/python3.10/dist-packages/diagnostic_updater-4.0.7-py3.10.egg-info/top_level.txt",
+    "sha256": "e36c8a0ad2a8023b268f2e03611e826d1e46439cd5b93ac52dcbdece9018fc5e"
+  },
+  {
+    "root": "/tmp/swubom-diagnostic-apt.hs4G6V/extracted/opt/ros/humble",
+    "path": "share/ament_index/resource_index/package_run_dependencies/diagnostic_updater",
+    "sha256": "0083f8da94ef2003a0e4ed3db12d59634a6e0665f4ba346781ac1f2d5373b4d4"
+  },
+  {
+    "root": "/tmp/swubom-diagnostic-apt.hs4G6V/extracted/opt/ros/humble",
+    "path": "share/ament_index/resource_index/packages/diagnostic_updater",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/tmp/swubom-diagnostic-apt.hs4G6V/extracted/opt/ros/humble",
+    "path": "share/ament_index/resource_index/parent_prefix_path/diagnostic_updater",
+    "sha256": "3d16cbdab5779bd2002d52feed4c8057835a98582af044639dcd77a092462946"
+  },
+  {
+    "root": "/tmp/swubom-diagnostic-apt.hs4G6V/extracted/opt/ros/humble",
+    "path": "share/diagnostic_updater/cmake/ament_cmake_export_dependencies-extras.cmake",
+    "sha256": "35643f8e4888c9c2c9eacd8c583cd6c06678ca4d523d920320d4d9f5918bef6a"
+  },
+  {
+    "root": "/tmp/swubom-diagnostic-apt.hs4G6V/extracted/opt/ros/humble",
+    "path": "share/diagnostic_updater/cmake/ament_cmake_export_include_directories-extras.cmake",
+    "sha256": "4d8f5846e349f6d24cb068da745f62eee46f1c49b40c069c386a1db11563b910"
+  },
+  {
+    "root": "/tmp/swubom-diagnostic-apt.hs4G6V/extracted/opt/ros/humble",
+    "path": "share/diagnostic_updater/cmake/ament_cmake_export_libraries-extras.cmake",
+    "sha256": "5c702683fce83c5fd3dfa3d2dcc1c42b3e24df56ad4ff4927b5da3fef959b1dc"
+  },
+  {
+    "root": "/tmp/swubom-diagnostic-apt.hs4G6V/extracted/opt/ros/humble",
+    "path": "share/diagnostic_updater/cmake/ament_cmake_export_targets-extras.cmake",
+    "sha256": "bc77e4fd75fc02d9f48f026cfa6128b8762c5e5de93b606736031e1671fcf87f"
+  },
+  {
+    "root": "/tmp/swubom-diagnostic-apt.hs4G6V/extracted/opt/ros/humble",
+    "path": "share/diagnostic_updater/cmake/diagnostic_updaterConfig-version.cmake",
+    "sha256": "a1875d96216d0bcb7bd0e302380904f6c220984195e00664b4a25aeef67cc2f0"
+  },
+  {
+    "root": "/tmp/swubom-diagnostic-apt.hs4G6V/extracted/opt/ros/humble",
+    "path": "share/diagnostic_updater/cmake/diagnostic_updaterConfig.cmake",
+    "sha256": "57cda6f84c29aa38eac11513f9aea7c0c09f447455fec028f55ec280869fe8db"
+  },
+  {
+    "root": "/tmp/swubom-diagnostic-apt.hs4G6V/extracted/opt/ros/humble",
+    "path": "share/diagnostic_updater/cmake/diagnostic_updaterTargetsExport-none.cmake",
+    "sha256": "ce3c58078eab3d58aad3bb8c7d2dcc0172af6d432df14af71bc2dcbdfe4bac25"
+  },
+  {
+    "root": "/tmp/swubom-diagnostic-apt.hs4G6V/extracted/opt/ros/humble",
+    "path": "share/diagnostic_updater/cmake/diagnostic_updaterTargetsExport.cmake",
+    "sha256": "c02a2d238c7321d6418b4716b6124cb0d255f032a73410382e89117cd28c2eef"
+  },
+  {
+    "root": "/tmp/swubom-diagnostic-apt.hs4G6V/extracted/opt/ros/humble",
+    "path": "share/diagnostic_updater/environment/ament_prefix_path.dsv",
+    "sha256": "c4797d0a0670c70b4d3bcb5b7d47563635c7950595603f3af66f70af546ad57e"
+  },
+  {
+    "root": "/tmp/swubom-diagnostic-apt.hs4G6V/extracted/opt/ros/humble",
+    "path": "share/diagnostic_updater/environment/ament_prefix_path.sh",
+    "sha256": "6658f14efe913e291c0bf2c74059a9e14fb8abdb5a31628bef61d3b41e206679"
+  },
+  {
+    "root": "/tmp/swubom-diagnostic-apt.hs4G6V/extracted/opt/ros/humble",
+    "path": "share/diagnostic_updater/environment/library_path.dsv",
+    "sha256": "038195297fbe5e22d78680bf0f2b1b182fea46aaececf77d84daadad1fdfa665"
+  },
+  {
+    "root": "/tmp/swubom-diagnostic-apt.hs4G6V/extracted/opt/ros/humble",
+    "path": "share/diagnostic_updater/environment/library_path.sh",
+    "sha256": "9f85b113cb295c5c431b91985839eb7838a7e3c4416552f7b29bb6530fd2166e"
+  },
+  {
+    "root": "/tmp/swubom-diagnostic-apt.hs4G6V/extracted/opt/ros/humble",
+    "path": "share/diagnostic_updater/environment/path.dsv",
+    "sha256": "3f2cdf6234ea2525c1670c140b6a03700d98a2408e7a232107791fa96c08b58b"
+  },
+  {
+    "root": "/tmp/swubom-diagnostic-apt.hs4G6V/extracted/opt/ros/humble",
+    "path": "share/diagnostic_updater/environment/path.sh",
+    "sha256": "abe10a0452bc4b93f665fc343a7e6d32fe3f3a2b6beb90d338044a71d2583f18"
+  },
+  {
+    "root": "/tmp/swubom-diagnostic-apt.hs4G6V/extracted/opt/ros/humble",
+    "path": "share/diagnostic_updater/environment/pythonpath.dsv",
+    "sha256": "780d0e12b09c94b2580e6330171daffa565f20e00f918321b306ad7e91ca1422"
+  },
+  {
+    "root": "/tmp/swubom-diagnostic-apt.hs4G6V/extracted/opt/ros/humble",
+    "path": "share/diagnostic_updater/environment/pythonpath.sh",
+    "sha256": "4d08a80ef02d135f153568876f1b48e847147aaf68734e71cb92f00f79a5aec7"
+  },
+  {
+    "root": "/tmp/swubom-diagnostic-apt.hs4G6V/extracted/opt/ros/humble",
+    "path": "share/diagnostic_updater/local_setup.bash",
+    "sha256": "41b30b6c107da94a2478e43953b8cbd0d920f5e8fc1ea847c61a213623d623b0"
+  },
+  {
+    "root": "/tmp/swubom-diagnostic-apt.hs4G6V/extracted/opt/ros/humble",
+    "path": "share/diagnostic_updater/local_setup.dsv",
+    "sha256": "6ee385327e46c67b8fc1e6061c99e5a608e39bec0539cac084a5ec2e805979b9"
+  },
+  {
+    "root": "/tmp/swubom-diagnostic-apt.hs4G6V/extracted/opt/ros/humble",
+    "path": "share/diagnostic_updater/local_setup.sh",
+    "sha256": "c855a920d6e64ce97e240ad5d192f2f8b5056565026cb7996b13fc95ec0c206e"
+  },
+  {
+    "root": "/tmp/swubom-diagnostic-apt.hs4G6V/extracted/opt/ros/humble",
+    "path": "share/diagnostic_updater/local_setup.zsh",
+    "sha256": "56942873096201f4e7fe5e7b9bd87e56cc42ced33fadb53fbc25766fd9149c81"
+  },
+  {
+    "root": "/tmp/swubom-diagnostic-apt.hs4G6V/extracted/opt/ros/humble",
+    "path": "share/diagnostic_updater/package.dsv",
+    "sha256": "f2789d73fb353c04cc012592f54e8e09761233a0721934c29d4711f5a1cb3bc4"
+  },
+  {
+    "root": "/tmp/swubom-diagnostic-apt.hs4G6V/extracted/opt/ros/humble",
+    "path": "share/diagnostic_updater/package.xml",
+    "sha256": "d419a3af14056abef8e009370cc392b3dd4f17b432ea6ae0b78f8991b22a96c6"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "include/turtlebot3_gazebo/obstacle1.hpp",
+    "sha256": "2c8fc3c7f3872210a873960dc098a9851fa22a0e732e8f5d5f303a254e21cd88"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "include/turtlebot3_gazebo/obstacle2.hpp",
+    "sha256": "23944b1de4438da993a3b891a2993e9d1a45384dcb539a52784b9d0f8d7aa36c"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "include/turtlebot3_gazebo/obstacles.hpp",
+    "sha256": "0f9f0d5aabc02fa72436df096c4b0411f229eb3b3c5f024b98ce595112e64c08"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "include/turtlebot3_gazebo/traffic_bar_plugin.hpp",
+    "sha256": "45736f8b9b5281f5d636899f0800d2e9cf2999e6f204434450faf4242980c9db"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "include/turtlebot3_gazebo/traffic_light_plugin.hpp",
+    "sha256": "1b1adb98fd261b804a4d53158d9d9da3c9936764402c4d658b0034ba49b4945e"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "include/turtlebot3_gazebo/turtlebot3_drive.hpp",
+    "sha256": "a173cd55a7addedb49258de239747842076ffc31b0423851d0748f3d0ba8693d"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "lib/turtlebot3_gazebo/turtlebot3_drive",
+    "sha256": "34f39253022e78abae4cbf9f5c4778b6dbd2b2698107604a202838b44dc7161a"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/ament_index/resource_index/package_run_dependencies/turtlebot3_gazebo",
+    "sha256": "6fd284334d1482d5e6859f9f2ce9a1459240e827356088c2d5fe0015e121cca9"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/ament_index/resource_index/packages/turtlebot3_gazebo",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/ament_index/resource_index/parent_prefix_path/turtlebot3_gazebo",
+    "sha256": "3d16cbdab5779bd2002d52feed4c8057835a98582af044639dcd77a092462946"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/cmake/ament_cmake_export_dependencies-extras.cmake",
+    "sha256": "350d531b68dbce21f08a300facf93c90c8e004a41f577d6a3cd4ff333892b0cb"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/cmake/ament_cmake_export_include_directories-extras.cmake",
+    "sha256": "35fc010e6d7f44c3bae2ba9c7db124381d3d46a2021e4906c4d2ca5099e2b563"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/cmake/turtlebot3_gazeboConfig-version.cmake",
+    "sha256": "dd4f184d2ae92c09ce6665df75eaf05bfe6dae3ac5411eefb0c9c8606cb49913"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/cmake/turtlebot3_gazeboConfig.cmake",
+    "sha256": "cd7b888e836315269d07c43fa491dc170f34e44134dcd127ff358123af9619a7"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/environment/ament_prefix_path.dsv",
+    "sha256": "c4797d0a0670c70b4d3bcb5b7d47563635c7950595603f3af66f70af546ad57e"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/environment/ament_prefix_path.sh",
+    "sha256": "6658f14efe913e291c0bf2c74059a9e14fb8abdb5a31628bef61d3b41e206679"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/environment/path.dsv",
+    "sha256": "3f2cdf6234ea2525c1670c140b6a03700d98a2408e7a232107791fa96c08b58b"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/environment/path.sh",
+    "sha256": "abe10a0452bc4b93f665fc343a7e6d32fe3f3a2b6beb90d338044a71d2583f18"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/launch/empty_world.launch.py",
+    "sha256": "4c19e3025ba6b8d7913bd852c1553d6f9cfac6a8f22a10e4b7039254e1d24085"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/launch/multi_robot.launch.py",
+    "sha256": "9a696645fffd666217c737eebdb42afbc4cc4e13a31d62139ca6e025a627fceb"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/launch/multi_spawn_turtlebot3.launch.py",
+    "sha256": "ac4d447dd5fb0332bd8937af3a226f87fb83ce9755d71e599f8694fc2d8aef14"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/launch/robot_state_publisher.launch.py",
+    "sha256": "52603c81a1cd5d5b08020c025493bc7955cff72776a4675a95c37d19a0c59230"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/launch/spawn_turtlebot3.launch.py",
+    "sha256": "d54e9ed7348999a4b4d9e44f2d78ef6b04935c69977655f28715a95a1f4fe76d"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/launch/turtlebot3_autorace_2020.launch.py",
+    "sha256": "c98583a6b2c34ba7b00a6bf463bc599bcd276746f7eedee5b981344a226a4d0f"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/launch/turtlebot3_dqn_stage1.launch.py",
+    "sha256": "693f6e6e102cda4c9038c3e868dc761590c068f29d9a3c22bd0308f513f7c9b3"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/launch/turtlebot3_dqn_stage2.launch.py",
+    "sha256": "1d70a8d39b9ec97d1a29eba86c253085d7085c8f3b2342be863c9c5ee187dd36"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/launch/turtlebot3_dqn_stage3.launch.py",
+    "sha256": "a16aea71dbe2858d76c5e2581f4689cb898e8b6dba7cecf48fd9f8abdac21fcd"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/launch/turtlebot3_dqn_stage4.launch.py",
+    "sha256": "f2023ffc126a7cfb300f186ec0b37620626279ed33faf6b5a1922b464e04083a"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/launch/turtlebot3_house.launch.py",
+    "sha256": "b39f2d9873257c24d575c1b1ef560386d98afadeb8d5e800b0171fe38ed8007b"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/launch/turtlebot3_world.launch.py",
+    "sha256": "66d50f46772c90093ad4411f866de4e40a30fd7e31f27264b421b3909a497179"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/local_setup.bash",
+    "sha256": "41b30b6c107da94a2478e43953b8cbd0d920f5e8fc1ea847c61a213623d623b0"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/local_setup.dsv",
+    "sha256": "f32691561f99253cbd52191cd5c501f09742188d41f41d0bdb2f2077674cb1ff"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/local_setup.sh",
+    "sha256": "15516f1cd5c011fc5884d302c14ea35b76cabb87f18803c1ec1046c9cc5633e3"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/local_setup.zsh",
+    "sha256": "56942873096201f4e7fe5e7b9bd87e56cc42ced33fadb53fbc25766fd9149c81"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_autorace_2020/checker/materials/checker.png",
+    "sha256": "9fe0228df88b66660384fa4f5bc8e60cf6f819bd5d7e76ebe37b2737384e6d5d"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_autorace_2020/checker/materials/scripts/checker.material",
+    "sha256": "c35c3ad0b59b3066aa6d5fdb5fd1784c73bc8348a372c40f1561a1556d3527be"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_autorace_2020/checker/materials/textures/checker.png",
+    "sha256": "7620fd67d57b615c082db6047010847e9c80dec85f2a0926e8e60e116262197f"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_autorace_2020/checker/model.config",
+    "sha256": "da092a5a74da63d8ec5f2013c6ba8a3d54e591102849740efca7b4037cd58119"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_autorace_2020/checker/model.sdf",
+    "sha256": "01a73878d80a86b0ef6dc69b3f64f92913a22e15eb217ef7822530d7ebc91bd6"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_autorace_2020/course/materials/scripts/course.material",
+    "sha256": "ab5df38d5a030e906111fdcbe5c0391f531f1e0e9c4d8e3ad8e7ac8cf25beb4a"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_autorace_2020/course/materials/textures/course.png",
+    "sha256": "a551d2751c4973f5758b967c5c348d20d2ece96752dd0e6f1495f20f339b5871"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_autorace_2020/course/model.config",
+    "sha256": "2c4281df42846aacb5c74fdda6b28f267421ae3135b42c30c9c7ed5bf03abb93"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_autorace_2020/course/model.sdf",
+    "sha256": "27a04d6871898e4cede538481d6352fd72b761225dd5c25a96b86dac71bccab7"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_autorace_2020/traffic_bar/materials/scripts/traffic_bar.material",
+    "sha256": "8ac0e4f858171990c68669046e700f9d02bc4ec61190b1c3df17564ecdeceb9e"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_autorace_2020/traffic_bar/materials/textures/traffic_bar.png",
+    "sha256": "b6b7a487e0d858a139c35d0cfb9485e211d79edf5e65872e057a859a3f92965a"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_autorace_2020/traffic_bar/model.config",
+    "sha256": "d4ffe50cbc34382dab2622043dff028c9fbb57cd474c2ae0dc28de2755daf903"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_autorace_2020/traffic_bar/model.sdf",
+    "sha256": "db30dde5518fce418ea7255b94746b2b7bc69702ab66066d1dad5910d4b762a5"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_autorace_2020/traffic_construction/materials/scripts/traffic_construction.material",
+    "sha256": "e5a37de86d91a396c65631a13a5ce781502f93998e6096d810ef55871e754180"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_autorace_2020/traffic_construction/materials/textures/traffic_construction.png",
+    "sha256": "b2175540cf512426b2cc49f995d90d4e952d9d77fdfdaf04d1184c4ca3768fcc"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_autorace_2020/traffic_construction/model.config",
+    "sha256": "6a1e5489b189113c641085335416b737ccf9c872b18a4d7293629f300c7e60da"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_autorace_2020/traffic_construction/model.sdf",
+    "sha256": "fc8923b5b72b9704a2fef686b1cf6cb0c542e3a9b6e4346bc3c05f954cdfe5eb"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_autorace_2020/traffic_intersection/materials/scripts/traffic_intersection.material",
+    "sha256": "c4e3dd609d7f1c6cc8e4e389c20489dbe860561b92cb1748e8896fd6cd43b867"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_autorace_2020/traffic_intersection/materials/textures/traffic_intersection.png",
+    "sha256": "ee21c22e860d71fcd8902e3879655a68797af0037b6cd5639746051c6aff2383"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_autorace_2020/traffic_intersection/model.config",
+    "sha256": "7e62ad4f21420bffef24c34b2f0ec66c0566140d6588a6dd46e285a9a62c3717"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_autorace_2020/traffic_intersection/model.sdf",
+    "sha256": "85400d34c7d595bf227a73050fb388b4394c21ab51395dbffa38d98a6600d85a"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_autorace_2020/traffic_left/materials/scripts/traffic_is_left.material",
+    "sha256": "00a694ad65dc23d62cdb8866e38d05fc97b74cf56d7c870e996597afbd896782"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_autorace_2020/traffic_left/materials/textures/traffic_left.png",
+    "sha256": "2887420eb4bf046983002d6f190a2b8c7fbbe1f41bf93b38ae7a76398855133f"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_autorace_2020/traffic_left/model.config",
+    "sha256": "3838f0556cb5dadec9a312586272c7800e85fc0b0db0e95edbf99857f47519b6"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_autorace_2020/traffic_left/model.sdf",
+    "sha256": "21345194e3c1e1e46f961ecf2e745a202431e6d151d8d376bafac33e415ab162"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_autorace_2020/traffic_light/materials/scripts/traffic_light.material",
+    "sha256": "d8a80f0588bcb234b2743f7dfd7486a6f7a26b3fb5f4b2c690df9d81d5b988b7"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_autorace_2020/traffic_light/materials/textures/traffic_light.png",
+    "sha256": "8c0f13b6d54d92eb305491c42e7f6e1024fb589af56b734c213493f76af82fb2"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_autorace_2020/traffic_light/materials/textures/traffic_light_green.png",
+    "sha256": "64205d97afe37b4617abc0ed8db66af741247c6def638ea84a80e6c1484aec4f"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_autorace_2020/traffic_light/materials/textures/traffic_light_red.png",
+    "sha256": "96ea960556be7aedd20521d48f9f4c459388b7a6ce413296fc24d44a4543ace4"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_autorace_2020/traffic_light/materials/textures/traffic_light_yellow.png",
+    "sha256": "7b9a46edba32f609ed32ecbb17260c6a1762c1820dc4db2b684391600a2003e2"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_autorace_2020/traffic_light/model.config",
+    "sha256": "c7b1a1c25ef58bcfe8176d0abea7fcf428924d27f882d0c7cb4483bb4d1b725b"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_autorace_2020/traffic_light/model.sdf",
+    "sha256": "9bd38e361903498a638c058783698abaa7d27948a24c606e59afc44cd073210b"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_autorace_2020/traffic_noentry/materials/scripts/traffic_noentry.material",
+    "sha256": "d8c99a3f947ad6c7826d57a49606056334cf744a7ed6ff21ddefa6a5968e108c"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_autorace_2020/traffic_noentry/materials/textures/traffic_noentry.png",
+    "sha256": "efb4de013fb2be7f35a93aa317065e1c11c5e6261354d4e879b907c6f6ac39ac"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_autorace_2020/traffic_noentry/model.config",
+    "sha256": "0e295971ecaf9613a286a79d7bc41a8cf8031e26acdcab55074adc9b9f9dad64"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_autorace_2020/traffic_noentry/model.sdf",
+    "sha256": "3425466e003386e240a243648e51a03f0b56c760149c48f7febc5f1bcd3a3724"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_autorace_2020/traffic_parking/materials/scripts/traffic_parking.material",
+    "sha256": "67495cca9ecb419fc44a79f886213ccaad860f7a18817b43382bad9bdae456e5"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_autorace_2020/traffic_parking/materials/textures/traffic_parking.png",
+    "sha256": "087665f76e706ebe6ea78bcf6b2e608e933aea5241ba1eb895da5e8d075fb03c"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_autorace_2020/traffic_parking/model.config",
+    "sha256": "f2072cc63f8e8cf78f5ff3e14d0398e92421c3e3d8a73e4574c2ae1af4ee08a0"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_autorace_2020/traffic_parking/model.sdf",
+    "sha256": "078b08e0194782e18af716073747270a466210d93a31c80f8024955a9e663097"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_autorace_2020/traffic_pl_left/materials/scripts/traffic_pl_left.material",
+    "sha256": "4069d1890d37abb4b7daafa0638e727e5516880f70e883ad4a9a33bf70f5e847"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_autorace_2020/traffic_pl_left/materials/textures/traffic_pl_left.png",
+    "sha256": "2887420eb4bf046983002d6f190a2b8c7fbbe1f41bf93b38ae7a76398855133f"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_autorace_2020/traffic_pl_left/model.config",
+    "sha256": "102e6cf3234a4ea23d6160381991dd4d33eb1f64daa2f2d1160f7d5d7ab54107"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_autorace_2020/traffic_pl_left/model.sdf",
+    "sha256": "14dd2e4204767cd8d0ec117015519df3f2c17f277278aa9dc3474aa7c00ea60d"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_autorace_2020/traffic_right/materials/scripts/traffic_right.material",
+    "sha256": "4eafbde79e1d3a22b704b5c200d88bb59f8e11e9138eda9b8b470db923b44f9a"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_autorace_2020/traffic_right/materials/textures/traffic_right.png",
+    "sha256": "bfabf6d0f49aa31444d5219568d98e66892cbfec1bfe9c13eca60cf8ac90f0a7"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_autorace_2020/traffic_right/model.config",
+    "sha256": "6170988c11f4d7c360e5af8d7ee40b5e513fd6ccf87cfe8fc91a5ef90f5aa6dd"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_autorace_2020/traffic_right/model.sdf",
+    "sha256": "c21cb0348add06351ac0c0c48a4423813cd95cb4e3446b83e05f02be32a6d27d"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_autorace_2020/traffic_stop/materials/scripts/traffic_stop.material",
+    "sha256": "1841cbf528962b46a1052a1a49e87e840d628b7f91dcf45a4291ea70681de826"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_autorace_2020/traffic_stop/materials/textures/traffic_stop.png",
+    "sha256": "ca7fde3fcbd5b886fe8ae4776418e07b88fdbc24014a5879c5ed614ca4d4ee01"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_autorace_2020/traffic_stop/model.config",
+    "sha256": "56c9863025f611da4ae25749bdbc8efa3289f4eb08aaf95341886925f1dfc6c9"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_autorace_2020/traffic_stop/model.sdf",
+    "sha256": "ac808dd5f6debd625152c0e9f69d2f0d81f3f4403f6876f50a1dd8c7155fd4a7"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_autorace_2020/traffic_tunnel/materials/scripts/tunnel.material",
+    "sha256": "313df67f53afa048938c96355813cdf38de60863e69a1c7d622b93056b0285a1"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_autorace_2020/traffic_tunnel/materials/textures/tunnel.png",
+    "sha256": "8a33e53d591f67fabd1ef4d790ff392421b157a992da58a015af75b32a6fa0da"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_autorace_2020/traffic_tunnel/model.config",
+    "sha256": "2760354efc9e2126630de19fe73059ecc04ff9818d6aaefeabfb3cc635d4b6d6"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_autorace_2020/traffic_tunnel/model.sdf",
+    "sha256": "53964ad2f65b709f8c89e3ea95f65d6f48d71ec7b09385afcbde77cce1684343"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_burger/model-1_4.sdf",
+    "sha256": "e871407f7751930d9a876dc976e7ebd8909797bf54fa530060e9e7f376aba91e"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_burger/model.config",
+    "sha256": "c78e4ecdb4d0b84329dc687678497b52fe76c9917774802256ac811cc7440e1a"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_burger/model.sdf",
+    "sha256": "179e9595d4e229cf207c3fc0515aa66f4bc4434a37b398fc3c39753dc2feffb1"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_burger_cam/model-1_4.sdf",
+    "sha256": "e871407f7751930d9a876dc976e7ebd8909797bf54fa530060e9e7f376aba91e"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_burger_cam/model.config",
+    "sha256": "5e5c53e0f1fceffb5631eabe21d39f15509fd2a96fcf956e96d9ed199027b1be"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_burger_cam/model.sdf",
+    "sha256": "b302411f93a5ec00a818eb76b07b7c1cfe1c6858a9abc37cc6d6982f33aea525"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_common/meshes/bases/burger_base.stl",
+    "sha256": "7d7f3329a437b43bbcbbec59f9a2d1df1d88b59c3882c543d979baf73670f025"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_common/meshes/bases/waffle_base.stl",
+    "sha256": "fcc85458c31f6c4bf2afdc93469128c49723189c5a4c07b8c91baebc132e9a0d"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_common/meshes/bases/waffle_pi_base.stl",
+    "sha256": "706230121a287ff953c4c84d344014a147fc27615b0e95221aaf04cb0dca7e42"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_common/meshes/burger_base.dae",
+    "sha256": "161b8c0a2575ad500d85bb6d0c7d7b3c61ed10cbd221f099ff393c91a5b094e9"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_common/meshes/lds.dae",
+    "sha256": "1324985a566271620d436f37787d8ef902b0c65df0f5cea21e84a2bb0422653f"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_common/meshes/r200.dae",
+    "sha256": "7d2bc34b9e1a55b833f357e85f34966bc952c73e8369d71423b78ef6215dc813"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_common/meshes/sensors/astra.dae",
+    "sha256": "7573fc3cc9d5f4e42223a3f22496fe1aa817d678d1ee48a36637dd23ae45dcc4"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_common/meshes/sensors/astra.jpg",
+    "sha256": "36f4c46895a73035f71cf01570c76316663e68c30ee0b789372469af3da48546"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_common/meshes/sensors/lds.stl",
+    "sha256": "98f0bd7046159f83caab9509293112ef13534368535669124b91b5114c3132f6"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_common/meshes/sensors/r200.dae",
+    "sha256": "ef8122d367ec4abc4ff5b1aa31c9c90f161648907ad9da7c503db1244692342a"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_common/meshes/sensors/r200.jpg",
+    "sha256": "499a7bb6e1d7bc1c2c47a9a769c34cda69b4809695149fa017f4161cdb581c45"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_common/meshes/tire.dae",
+    "sha256": "f4b84c72ffcdf16883dca0f2552a25dc5617846f987550cff222f68915055a73"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_common/meshes/waffle_base.dae",
+    "sha256": "11f66c2bf10df32c81fbceb63bea0d10dd068fdab7cc5a61ab0139c64c2d757d"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_common/meshes/waffle_pi_base.dae",
+    "sha256": "11f66c2bf10df32c81fbceb63bea0d10dd068fdab7cc5a61ab0139c64c2d757d"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_common/meshes/wheels/left_tire.stl",
+    "sha256": "578c9452ee51c2f71e5e6723b503d784e58a6ac317fa53ee308e645f204c8d6a"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_common/meshes/wheels/right_tire.stl",
+    "sha256": "407aaf271ba7051c6186b220e1dc36b2a6eca688fced66a3347f49747b684596"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_common/model.config",
+    "sha256": "d4fd0d0b936171f41c54cf90a3a2e7b841b77c5139169fd14fcb6410617c00e4"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_dqn_world/goal_box/model.config",
+    "sha256": "5239a49745f2a163e57af691e9af259c56136f18e6f0b88b83321aebebf77de9"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_dqn_world/goal_box/model.sdf",
+    "sha256": "91515afbfeb068cdc353eb34ec3b23a316a0838114a2e714d4fd6d9fdd90c338"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_dqn_world/inner_walls/model.config",
+    "sha256": "4f8266cb441b422031e3686c02f6de719efbd5f04e4f5c89615e303981b766aa"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_dqn_world/inner_walls/model.sdf",
+    "sha256": "1a0ad75146dcd576640f9927baa000a61712053bb6c8e0b861128b5b9cff04e4"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_dqn_world/model.config",
+    "sha256": "0e05d2b2979d3b52ae25b6fe871222448190aaa25cdc5b34f8ad746e64b6443b"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_dqn_world/model.sdf",
+    "sha256": "41a22da780796fe694dfaea5829bc7322b288c6ccb905b3514d70bab38beaff8"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_dqn_world/obstacle1/model.config",
+    "sha256": "d8c8d79a533775d7d1cee22c356cc0b661eaa9e31f78a6738cb86d86dc42e2d5"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_dqn_world/obstacle1/model.sdf",
+    "sha256": "e13bc3ff03f761d7e4aae06dcf181b00b27ce2efa634f0d596977f49c032f80d"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_dqn_world/obstacle2/model.config",
+    "sha256": "2f2afcc2ba80b8baf1b78735e0630e366a9c73720a7fdaad04a6b029d4e2c3a1"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_dqn_world/obstacle2/model.sdf",
+    "sha256": "1d684a9aa3d76e664f4e4eab73bd0bf1bad1e6514dcb52ddf573eb941f11f608"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_dqn_world/obstacles/model.config",
+    "sha256": "020f5044d58d4cce65547801733107aac93b3e82d2c660a088bb6e2e2b817905"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_dqn_world/obstacles/model.sdf",
+    "sha256": "86a5a7e65bf1f1f500e29dc052e0138c7cc126da1f652218df840b4c73d3da97"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_house/model.config",
+    "sha256": "e7a18cf291b6455e572d7dcd399ef32a7c980aa0842264ba916094c0a74d8009"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_house/model.sdf",
+    "sha256": "51cb7cbded79f82a9744873c0062effcda534fff7f78fe53fb43e40535d6a77c"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_waffle/model-1_4.sdf",
+    "sha256": "23a102615d5c764ade5f3c3d5befd29b06c08719b22c82246cf466cc124b1a84"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_waffle/model.config",
+    "sha256": "8816758f455313af2403f8081cb4895bc2468b6ea1a30f8787bc025b44e5f838"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_waffle/model.sdf",
+    "sha256": "c502e1034e38b0cb678434631ec8f4ff9f33f6b7985ded11daae5e1f77ed2234"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_waffle_pi/model-1_4_.sdf",
+    "sha256": "c4986d7b5db4c66d3aa4e2686e14d09d2e0d8f60b8f92b12b54698ddc215e6f7"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_waffle_pi/model.config",
+    "sha256": "0f8811812bd8d84ed589dc42ca4cd3c2654dadf45a5b28acbde5cfaf39e25553"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_waffle_pi/model.sdf",
+    "sha256": "6dc0dcf0dae0393ffa7c2ffe518ff3002cb1aea6fdbf98458c84e18dca44ea3a"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_world/meshes/hexagon.dae",
+    "sha256": "16b1756c50e90c2161f89e2ada1047b69d495889c53522197520116de23a4cda"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_world/meshes/wall.dae",
+    "sha256": "da086329366d78b9ee73a8dc210232683bdfee93db66bf8ddd14b1bd545cf089"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_world/model-1_4.sdf",
+    "sha256": "53292929ebc77922f5b57dd7df7ecd3238d42f3a61d283f8cd6e61aafc0644ac"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_world/model.config",
+    "sha256": "7807d8096b85af74fd3fda40e0aa348c72d4514c700091a219ed4382c97e3e87"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/models/turtlebot3_world/model.sdf",
+    "sha256": "dc2b746eedcd8c9da573de156ebb1c79bfb82b5c8be28689b995dbee4a58fdfd"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/package.dsv",
+    "sha256": "66974cb08a0f2a61b514038fe7f6f0b70e77d6f9c125bace0f1ed5ecb7ace135"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/package.xml",
+    "sha256": "6387e2399a952295160a541d817c9931e1074d7822cfa57b8a8891705e4ce335"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/rviz/tb3_gazebo.rviz",
+    "sha256": "3b71f485937bcb08eacf7c328d49cfcaa53b4f0597781fe9d626c0c68646ed38"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/urdf/common_properties.urdf",
+    "sha256": "fe466d0bc1b0fd633d215c40aed3ba0d517102b8e525a23e8f2bbb12de127a25"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/urdf/turtlebot3_burger.urdf",
+    "sha256": "e1f4671597b3e578ba31afc492773de31b7e516636287aa152589234de6226e3"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/urdf/turtlebot3_burger_cam.urdf",
+    "sha256": "b57bc94942491cf162bf7a8991d431ea75d57bebf74480380dca42ff55421bce"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/urdf/turtlebot3_waffle.urdf",
+    "sha256": "df73b574adae9ce95dbf7659edaff0f4470ae1ccff93828c6f7c90d7b0a5df54"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/urdf/turtlebot3_waffle_pi.urdf",
+    "sha256": "791344e233036f2655bf79ca99994366fbcad2c7bb0b3781b764f2e27ce8fd2f"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/worlds/empty_world.world",
+    "sha256": "d7f565a40113eb5a33cce01f73828663c10eafb5f8b640dfd34a24e24f8980b4"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/worlds/turtlebot3_autorace_2020.world",
+    "sha256": "38f2c49eacaaec15aaf6ba05ceddabb259462956764d87d7b20215119d829289"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/worlds/turtlebot3_dqn_stage1.world",
+    "sha256": "2910e093134a9793a03dec20764aa7af503038d21960b6ec513a3254f17816fc"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/worlds/turtlebot3_dqn_stage2.world",
+    "sha256": "96e6e4f96d6bd36caede7923a5fd814b69e77b64aef2ca049069f39679b8c3a7"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/worlds/turtlebot3_dqn_stage3.world",
+    "sha256": "8761dd5a2f3b219202a7ec679ae3fe880126eda7c82775751a887356dbb81a40"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/worlds/turtlebot3_dqn_stage4.world",
+    "sha256": "5d9c14db1ea85d50ba2319417aaa78b5439c48b87c7df1d62d03e5a0811e8f69"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/worlds/turtlebot3_house.world",
+    "sha256": "664db0007913b5773d2528feb750ab2edfc9c030aa64ed6b5fcc55e469318312"
+  },
+  {
+    "root": "/tmp/swubom-tb3-apt.UoMPtS/extracted/opt/ros/humble",
+    "path": "share/turtlebot3_gazebo/worlds/turtlebot3_world.world",
+    "sha256": "b2e545b103330fe3119acbcf619d9b72b1469853ae60e7c6f9f0c3b766c71268"
+  }
+]

@@ -1,0 +1,74 @@
+{
+  "sealed_files_verified": 227,
+  "apt_ros_packages": 38,
+  "runtime_binary_inventory_matches": 11,
+  "plugin_composition_verified": 7,
+  "scenarios": {
+    "nav2_idle": {
+      "observation_window_seconds": 66.48869003198342,
+      "observed_nodes": 26,
+      "mapped_nodes": 21,
+      "unknown_nodes": 5,
+      "stage2_owned_nodes": 15,
+      "distinct_stage2_packages": 12,
+      "excluded_infra_endpoint_relations_on_mapped_nodes": 189,
+      "unresolved_ownership_endpoint_relations": 20,
+      "endpoint_relations": 242,
+      "cmd_vel_messages": 0,
+      "cmd_vel_nonzero_messages": 0,
+      "traffic": {
+        "/cmd_vel": {
+          "messages_received": 0,
+          "nonzero_messages_received": 0,
+          "observed_receiver_rate_per_wall_second": 0.0,
+          "observation": "not_observed_in_partial_capture"
+        },
+        "/cmd_vel_nav": {
+          "messages_received": 0,
+          "nonzero_messages_received": 0,
+          "observed_receiver_rate_per_wall_second": 0.0,
+          "observation": "not_observed_in_partial_capture"
+        }
+      },
+      "lifecycle_active_count": 9,
+      "capture_profile": "core",
+      "simulated_max_displacement_metres": 9.621969737094256e-05,
+      "navigation_feedback_span_seconds": 0
+    },
+    "nav2_navigating": {
+      "observation_window_seconds": 120.0126148830168,
+      "observed_nodes": 26,
+      "mapped_nodes": 21,
+      "unknown_nodes": 5,
+      "stage2_owned_nodes": 15,
+      "distinct_stage2_packages": 12,
+      "excluded_infra_endpoint_relations_on_mapped_nodes": 189,
+      "unresolved_ownership_endpoint_relations": 20,
+      "endpoint_relations": 242,
+      "cmd_vel_messages": 2396,
+      "cmd_vel_nonzero_messages": 2376,
+      "traffic": {
+        "/cmd_vel": {
+          "messages_received": 2396,
+          "nonzero_messages_received": 2376,
+          "observed_receiver_rate_per_wall_second": 19.96456791092769,
+          "observation": "traffic_observed"
+        },
+        "/cmd_vel_nav": {
+          "messages_received": 2373,
+          "nonzero_messages_received": 2366,
+          "observed_receiver_rate_per_wall_second": 19.77292139091461,
+          "observation": "traffic_observed"
+        }
+      },
+      "lifecycle_active_count": 9,
+      "capture_profile": "core",
+      "simulated_max_displacement_metres": 3.2374267257303764,
+      "navigation_feedback_span_seconds": 120.00795070201275
+    }
+  },
+  "capture_directory": "/home/swubom/swubom_week3_baseline/evidence/nav2_official_apt/2026-10-16_run09",
+  "capture_manifest_sha256": "695023d73322273cd3b6354b55b5abd17737510a431a56ccf8b217484234f715",
+  "verified_by": "Codex automated technical review",
+  "human_signoff": null
+}

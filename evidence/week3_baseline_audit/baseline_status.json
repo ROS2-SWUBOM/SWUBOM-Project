@@ -1,0 +1,22 @@
+{
+  "baseline_id": "nav2-humble-apt-20261016-core-v1",
+  "created_at": "2026-10-16T00:47:44.751542+09:00",
+  "technical_status": "complete",
+  "approval_status": "pending_human_signatures",
+  "approved_by": null,
+  "qualification_checks": {
+    "sbom_and_inventory_integrity": "pass",
+    "idle_and_navigation_scenarios": "pass",
+    "observation_duration": "pass",
+    "node_mapping_technical_review": "pass",
+    "build_and_execution_state_sealed": "pass"
+  },
+  "capture_path": "evidence/nav2_official_apt/2026-10-16_run09",
+  "capture_manifest_sha256": "695023d73322273cd3b6354b55b5abd17737510a431a56ccf8b217484234f715",
+  "source_reference_commits": [
+    "9f63788",
+    "9e01575"
+  ],
+  "human_mapping_approval": null,
+  "final_approver_signature": null
+}

@@ -1,0 +1,16 @@
+{
+  "command": [
+    "ros2",
+    "topic",
+    "list",
+    "-t",
+    "--no-daemon",
+    "--spin-time",
+    "5"
+  ],
+  "started_at": "2026-10-16T00:39:56.610074+09:00",
+  "finished_at": "2026-10-16T00:40:01.995288+09:00",
+  "returncode": 0,
+  "stdout": "/amcl/transition_event [lifecycle_msgs/msg/TransitionEvent]\n/amcl_pose [geometry_msgs/msg/PoseWithCovarianceStamped]\n/behavior_server/transition_event [lifecycle_msgs/msg/TransitionEvent]\n/behavior_tree_log [nav2_msgs/msg/BehaviorTreeLog]\n/bond [bond/msg/Status]\n/bt_navigator/transition_event [lifecycle_msgs/msg/TransitionEvent]\n/clock [rosgraph_msgs/msg/Clock]\n/cmd_vel [geometry_msgs/msg/Twist]\n/cmd_vel_nav [geometry_msgs/msg/Twist]\n/cmd_vel_teleop [geometry_msgs/msg/Twist]\n/controller_server/transition_event [lifecycle_msgs/msg/TransitionEvent]\n/cost_cloud [sensor_msgs/msg/PointCloud2]\n/diagnostics [diagnostic_msgs/msg/DiagnosticArray]\n/evaluation [dwb_msgs/msg/LocalPlanEvaluation]\n/global_costmap/costmap [nav_msgs/msg/OccupancyGrid]\n/global_costmap/costmap_raw [nav2_msgs/msg/Costmap]\n/global_costmap/costmap_updates [map_msgs/msg/OccupancyGridUpdate]\n/global_costmap/footprint [geometry_msgs/msg/Polygon]\n/global_costmap/global_costmap/transition_event [lifecycle_msgs/msg/TransitionEvent]\n/global_costmap/published_footprint [geometry_msgs/msg/PolygonStamped]\n/goal_pose [geometry_msgs/msg/PoseStamped]\n/imu [sensor_msgs/msg/Imu]\n/initialpose [geometry_msgs/msg/PoseWithCovarianceStamped]\n/joint_states [sensor_msgs/msg/JointState]\n/local_costmap/clearing_endpoints [sensor_msgs/msg/PointCloud2]\n/local_costmap/costmap [nav_msgs/msg/OccupancyGrid]\n/local_costmap/costmap_raw [nav2_msgs/msg/Costmap]\n/local_costmap/costmap_updates [map_msgs/msg/OccupancyGridUpdate]\n/local_costmap/footprint [geometry_msgs/msg/Polygon]\n/local_costmap/local_costmap/transition_event [lifecycle_msgs/msg/TransitionEvent]\n/local_costmap/published_footprint [geometry_msgs/msg/PolygonStamped]\n/local_costmap/voxel_grid [nav2_msgs/msg/VoxelGrid]\n/local_plan [nav_msgs/msg/Path]\n/map [nav_msgs/msg/OccupancyGrid]\n/map_server/transition_event [lifecycle_msgs/msg/TransitionEvent]\n/marker [visualization_msgs/msg/MarkerArray]\n/odom [nav_msgs/msg/Odometry]\n/parameter_events [rcl_interfaces/msg/ParameterEvent]\n/particle_cloud [nav2_msgs/msg/ParticleCloud]\n/performance_metrics [gazebo_msgs/msg/PerformanceMetrics]\n/plan [nav_msgs/msg/Path]\n/plan_smoothed [nav_msgs/msg/Path]\n/planner_server/transition_event [lifecycle_msgs/msg/TransitionEvent]\n/preempt_teleop [std_msgs/msg/Empty]\n/received_global_plan [nav_msgs/msg/Path]\n/robot_description [std_msgs/msg/String]\n/rosout [rcl_interfaces/msg/Log]\n/scan [sensor_msgs/msg/LaserScan]\n/smoother_server/transition_event [lifecycle_msgs/msg/TransitionEvent]\n/speed_limit [nav2_msgs/msg/SpeedLimit]\n/tf [tf2_msgs/msg/TFMessage]\n/tf_static [tf2_msgs/msg/TFMessage]\n/transformed_global_plan [nav_msgs/msg/Path]\n/velocity_smoother/transition_event [lifecycle_msgs/msg/TransitionEvent]\n/waypoint_follower/transition_event [lifecycle_msgs/msg/TransitionEvent]\n",
+  "stderr": ""
+}
