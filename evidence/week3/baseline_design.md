@@ -110,7 +110,7 @@ operator-approved mapping이다. plugin XML, `nav2_params.yaml` 및 host node pa
 
 | 역할 | 검토 범위 | 승인자 | 승인 시각 (KST) | 서명/commit |
 | --- | --- | --- | --- | --- |
-| 자동 기술 검토 (Codex) | artifact hash, D8/D11/D9 evidence, apt capture failure 분류 | 완료 (자동 검토, 사람 승인 아님) | 2026-10-15 | `0a45a09` 이후 갱신 필요 |
+| 자동 기술 검토 (Codex) | artifact hash, D8/D11/D9 evidence, apt capture failure 분류 | 완료 (자동 검토, 사람 승인 아님) | 2026-10-15 | `1afb091` |
 | 기술 검토자 (재희) | D9 7개 plugin-host mapping, D11 제외 정책 | _pending_ | _pending_ | _pending_ |
 | 기준선 관리자 (세연) | artifact hash, 범위, 예외 사유, 문서 완결성 | _pending_ | _pending_ | _pending_ |
 | 최종 승인자 | 기준선 사용 승인 | _pending_ | _pending_ | _pending_ |
