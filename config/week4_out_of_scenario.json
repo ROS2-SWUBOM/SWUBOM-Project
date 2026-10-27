@@ -1,0 +1,6 @@
+{
+  "_note": "시나리오(idle·navigating)에서 실행하지 않은 도구. 런타임 근거가 없어 노드 매핑을 승인하지 않고 일치율 분모에서 뺀다. 소스 근거는 CRG에 유지. 결정: 재희·민서 10/27.",
+  "packages": {
+    "nav2_rviz_plugins": {"reason": "RViz 미실행 (GUI 도구, 제어 시나리오 범위 밖). 소스 기반 후보: rviz2 프로세스 내 navigation_dialog_action_client (nav2_panel.cpp), 런타임 미확인"}
+  }
+}

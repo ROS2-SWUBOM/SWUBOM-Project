@@ -1,0 +1,37 @@
+{
+ "v1": {
+  "behavior_trust": 0.625,
+  "impact_trust": 0.7469,
+  "final_scts": 0.69814,
+  "behavior_weight": 0.4,
+  "impact_weight": 0.6,
+  "analysis_status": "complete",
+  "reachable": 5,
+  "reachable_packages": [
+   "dwb_core",
+   "nav2_behaviors",
+   "nav2_controller",
+   "nav2_rviz_plugins",
+   "nav2_waypoint_follower"
+  ],
+  "max_impact": 0.2531
+ },
+ "v2": {
+  "behavior_trust": 0.625,
+  "impact_trust": 0.7469,
+  "final_scts": 0.69814,
+  "behavior_weight": 0.4,
+  "impact_weight": 0.6,
+  "analysis_status": "complete",
+  "reachable": 6,
+  "reachable_packages": [
+   "dwb_core",
+   "nav2_behaviors",
+   "nav2_controller",
+   "nav2_rviz_plugins",
+   "nav2_velocity_smoother",
+   "nav2_waypoint_follower"
+  ],
+  "max_impact": 0.2531
+ }
+}

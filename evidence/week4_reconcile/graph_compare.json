@@ -1,0 +1,30 @@
+{
+ "v1": {
+  "nodes": 236,
+  "edges": 1056,
+  "iface": 5,
+  "source_call": 5,
+  "keyword": 0,
+  "pkg_ratio": "3/5",
+  "behavior_server publishes /cmd_vel": "노드 단위",
+  "controller_server publishes /cmd_vel": "노드 단위",
+  "velocity_smoother publishes /cmd_vel": "없음",
+  "velocity_smoother subscribes /cmd_vel": "패키지 단위",
+  "waypoint_follower calls /navigate_to_pose": "패키지 단위",
+  "nav2_rviz_plugins calls /navigate_to_pose": "패키지 단위"
+ },
+ "v2": {
+  "nodes": 249,
+  "edges": 1076,
+  "iface": 7,
+  "source_call": 6,
+  "keyword": 1,
+  "pkg_ratio": "1/7",
+  "behavior_server publishes /cmd_vel": "노드 단위",
+  "controller_server publishes /cmd_vel": "노드 단위",
+  "velocity_smoother publishes /cmd_vel": "없음",
+  "velocity_smoother subscribes /cmd_vel": "노드 단위",
+  "waypoint_follower calls /navigate_to_pose": "노드 단위",
+  "nav2_rviz_plugins calls /navigate_to_pose": "패키지 단위"
+ }
+}

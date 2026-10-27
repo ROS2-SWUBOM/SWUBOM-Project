@@ -1,0 +1,182 @@
+{
+  "schema": "d8-removed-audit-1.0",
+  "removed_by_d8": 31,
+  "critical_targets": {
+    "/cmd_vel": "topic",
+    "/drive": "topic",
+    "/cmd_vel_nav": "topic",
+    "/navigate_to_pose": "action"
+  },
+  "counts": {
+    "no_runtime_node": 19,
+    "restored_by_source_evidence": 4,
+    "runtime_no_critical_use": 6,
+    "possible_false_removal": 1,
+    "config_dependent": 1
+  },
+  "rows": [
+    {
+      "package": "costmap_queue",
+      "class": "no_runtime_node",
+      "evidence": "런타임 캡처에 이 패키지 노드 없음"
+    },
+    {
+      "package": "dwb_core",
+      "class": "restored_by_source_evidence",
+      "evidence": "final: /cmd_vel_nav · path 0.675"
+    },
+    {
+      "package": "dwb_critics",
+      "class": "no_runtime_node",
+      "evidence": "런타임 캡처에 이 패키지 노드 없음"
+    },
+    {
+      "package": "dwb_msgs",
+      "class": "no_runtime_node",
+      "evidence": "런타임 캡처에 이 패키지 노드 없음"
+    },
+    {
+      "package": "dwb_plugins",
+      "class": "no_runtime_node",
+      "evidence": "런타임 캡처에 이 패키지 노드 없음"
+    },
+    {
+      "package": "nav2_amcl",
+      "class": "runtime_no_critical_use",
+      "evidence": "노드 /amcl"
+    },
+    {
+      "package": "nav2_behaviors",
+      "class": "restored_by_source_evidence",
+      "evidence": "final: /cmd_vel · path 0.675"
+    },
+    {
+      "package": "nav2_bringup",
+      "class": "no_runtime_node",
+      "evidence": "런타임 캡처에 이 패키지 노드 없음"
+    },
+    {
+      "package": "nav2_bt_navigator",
+      "class": "possible_false_removal",
+      "evidence": "/bt_navigator → /navigate_to_pose (같은 노드가 action 서버이기도 함 — self client)"
+    },
+    {
+      "package": "nav2_collision_monitor",
+      "class": "config_dependent",
+      "evidence": "cmd_vel_in_topic / cmd_vel_out_topic 파라미터 (params yaml)"
+    },
+    {
+      "package": "nav2_common",
+      "class": "no_runtime_node",
+      "evidence": "런타임 캡처에 이 패키지 노드 없음"
+    },
+    {
+      "package": "nav2_constrained_smoother",
+      "class": "no_runtime_node",
+      "evidence": "런타임 캡처에 이 패키지 노드 없음"
+    },
+    {
+      "package": "nav2_core",
+      "class": "no_runtime_node",
+      "evidence": "런타임 캡처에 이 패키지 노드 없음"
+    },
+    {
+      "package": "nav2_costmap_2d",
+      "class": "runtime_no_critical_use",
+      "evidence": "노드 /global_costmap/global_costmap, /local_costmap/local_costmap"
+    },
+    {
+      "package": "nav2_lifecycle_manager",
+      "class": "runtime_no_critical_use",
+      "evidence": "노드 /lifecycle_manager_collision_monitor, /lifecycle_manager_costmap_filters, /lifecycle_manager_localization, /lifecycle_manager_navigation"
+    },
+    {
+      "package": "nav2_map_server",
+      "class": "runtime_no_critical_use",
+      "evidence": "노드 /keepout_costmap_filter_info_server, /keepout_filter_mask_server, /map_server"
+    },
+    {
+      "package": "nav2_msgs",
+      "class": "no_runtime_node",
+      "evidence": "런타임 캡처에 이 패키지 노드 없음"
+    },
+    {
+      "package": "nav2_navfn_planner",
+      "class": "no_runtime_node",
+      "evidence": "런타임 캡처에 이 패키지 노드 없음"
+    },
+    {
+      "package": "nav2_planner",
+      "class": "runtime_no_critical_use",
+      "evidence": "노드 /planner_server"
+    },
+    {
+      "package": "nav2_route",
+      "class": "no_runtime_node",
+      "evidence": "런타임 캡처에 이 패키지 노드 없음"
+    },
+    {
+      "package": "nav2_rviz_plugins",
+      "class": "restored_by_source_evidence",
+      "evidence": "final: /navigate_to_pose · path 0.675"
+    },
+    {
+      "package": "nav2_simple_commander",
+      "class": "no_runtime_node",
+      "evidence": "런타임 캡처에 이 패키지 노드 없음"
+    },
+    {
+      "package": "nav2_smac_planner",
+      "class": "no_runtime_node",
+      "evidence": "런타임 캡처에 이 패키지 노드 없음"
+    },
+    {
+      "package": "nav2_smoother",
+      "class": "runtime_no_critical_use",
+      "evidence": "노드 /smoother_server"
+    },
+    {
+      "package": "nav2_system_tests",
+      "class": "no_runtime_node",
+      "evidence": "런타임 캡처에 이 패키지 노드 없음"
+    },
+    {
+      "package": "nav2_theta_star_planner",
+      "class": "no_runtime_node",
+      "evidence": "런타임 캡처에 이 패키지 노드 없음"
+    },
+    {
+      "package": "nav2_util",
+      "class": "no_runtime_node",
+      "evidence": "런타임 캡처에 이 패키지 노드 없음"
+    },
+    {
+      "package": "nav2_voxel_grid",
+      "class": "no_runtime_node",
+      "evidence": "런타임 캡처에 이 패키지 노드 없음"
+    },
+    {
+      "package": "nav2_waypoint_follower",
+      "class": "restored_by_source_evidence",
+      "evidence": "final: /navigate_to_pose · path 0.675"
+    },
+    {
+      "package": "nav_2d_msgs",
+      "class": "no_runtime_node",
+      "evidence": "런타임 캡처에 이 패키지 노드 없음"
+    },
+    {
+      "package": "nav_2d_utils",
+      "class": "no_runtime_node",
+      "evidence": "런타임 캡처에 이 패키지 노드 없음"
+    }
+  ],
+  "inputs": {
+    "postfix": "/home/swubom/frozen_inputs/stage5_postfix_frozen.json",
+    "final": "/home/swubom/ros2_sbom_project/output/reconcile/week4/stage5_v2.json",
+    "runtime": [
+      "/home/swubom/ros2_sbom_project/output/reconcile/week4/data/nav2_idle_runtime_graph.json",
+      "/home/swubom/ros2_sbom_project/output/reconcile/week4/data/nav2_navigating_runtime_graph.json"
+    ]
+  }
+}

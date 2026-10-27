@@ -103,10 +103,15 @@ def summarize(edges: list[dict]) -> dict:
 
 
 def reclassify(report: dict, by_design: dict[str, str], static_built: set[str] | None,
-               control_paths=DEFAULT_CONTROL_PATHS) -> dict:
+               control_paths=DEFAULT_CONTROL_PATHS, out_of_scenario: dict[str, str] | None = None) -> dict:
     edges = [dict(e) for e in report["edges"]]
     moved = 0
     for e in edges:
+        # 4주차: 시나리오에서 실행하지 않은 도구(RViz 등) — 매핑 승인 없이 범위 밖으로. 분모에서 빠진다.
+        if out_of_scenario and e["label"] == UNKNOWN and e["reason"] == R_MAPPING and e.get("package") in out_of_scenario:
+            e["reason"] = R_SCOPE
+            e["note"] = out_of_scenario[e["package"]] + (f"; {e['note']}" if e.get("note") else "")
+            continue
         if e["label"] == UNKNOWN and e["reason"] == R_MAPPING and e.get("package") in by_design:
             e["reason"] = R_BY_DESIGN
             e["note"] = f"{by_design[e['package']]}" + (f"; {e['note']}" if e.get("note") else "")
@@ -194,10 +199,16 @@ def main(argv=None) -> int:
     ap.add_argument("report", type=Path)
     ap.add_argument("--by-design", type=Path)
     ap.add_argument("--static-built", type=Path, help="정적 그래프 빌드 조건의 패키지 목록 (txt 한 줄 하나, 또는 json)")
+    ap.add_argument("--out-of-scenario", type=Path, help="시나리오 범위 밖 패키지 (json: {packages: {이름: 사유}})")
     ap.add_argument("--output", type=Path)
     ap.add_argument("--markdown", type=Path)
     a = ap.parse_args(argv)
-    r = reclassify(json.loads(a.report.read_text(encoding="utf-8")), load_by_design(a.by_design), load_list(a.static_built))
+    oos = None
+    if a.out_of_scenario:
+        d = json.loads(a.out_of_scenario.read_text(encoding="utf-8")); oos = d.get("packages", d)
+        oos = {k: (v if isinstance(v, str) else v.get("reason", "out_of_scenario")) for k, v in oos.items()}
+    r = reclassify(json.loads(a.report.read_text(encoding="utf-8")), load_by_design(a.by_design), load_list(a.static_built),
+                   out_of_scenario=oos)
     md = to_markdown(r)
     if a.output:
         a.output.write_text(json.dumps(r, ensure_ascii=False, indent=2), encoding="utf-8")
