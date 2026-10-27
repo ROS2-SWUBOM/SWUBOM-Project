@@ -4,16 +4,15 @@
 
 | 근거 | 정적 엣지 | 범위 내 | 판정 가능 | CONFIRMED | 미관측 | 일치율 |
 | --- | --- | --- | --- | --- | --- | --- |
-| `keyword` | 1 | 1 | 1 | 1 | 0 | 1.00 |
-| `source_call` | 6 | 6 | 5 | 2 | 3 | 0.40 |
-| **계** | 7 | 7 | 6 | 3 | 3 | 0.50 |
+| `source_call` | 6 | 6 | 5 | 5 | 0 | 1.00 |
+| **계** | 6 | 6 | 5 | 5 | 0 | 1.00 |
 
 ## 보조 표
 
 |  | 건수 |
 | --- | --- |
 | `basename_fallback`으로만 확정된 엣지 | 0 |
-| `RUNTIME_ONLY` (정적 그래프가 다룬 패키지) | 110 |
+| `RUNTIME_ONLY` (정적 그래프가 다룬 패키지) | 108 |
 | (참고) RUNTIME_ONLY — 정적 그래프에 없는 패키지(시뮬레이터 등) | 18 |
 | `mapping_unresolved` | 1 |
 | `node_not_started` | 0 |
@@ -22,7 +21,7 @@
 | (참고) 정적 인터페이스 엣지 중 패키지 단위(pkg:) 엣지 | 1 |
 | (주의) 인터페이스 엣지인데 출발 노드를 해석 못 해 뺀 것 | 0 |
 
-match_method 분해: `exact` 2, `remapping` 1
+match_method 분해: `exact` 2, `remapping` 3
 
 ### RUNTIME_ONLY 목록 (정적 분석이 놓친 endpoint)
 
@@ -133,8 +132,6 @@ match_method 분해: `exact` 2, `remapping` 1
 - `/smoother_server` node_subscribes_topic `/global_costmap/costmap_raw`
 - `/smoother_server` node_subscribes_topic `/global_costmap/published_footprint`
 - `/smoother_server` node_provides_action `/smooth_path`
-- `/velocity_smoother` node_publishes_topic `/cmd_vel`
-- `/velocity_smoother` node_subscribes_topic `/cmd_vel_nav`
 - `/waypoint_follower` node_provides_action `/follow_waypoints`
 
 ## 병기 (반드시 표와 함께 인용)
@@ -144,7 +141,7 @@ match_method 분해: `exact` 2, `remapping` 1
 node_activation_coverage 1.00 / interface_activation_coverage — / scenario_coverage — / assessment partial
 observation_window_seconds: 120.03769085600106
 unstarted_nodes: []
-static_sha256: 4bfa0e5710ab7f537f50e79b3d0325911fb87bc6806f498afa75bfee244f6911
+static_sha256: 6dd7af1f1f3e01ca500b443217af914d74d5aa89081373167171d1567332a38d
 runtime_sha256: 3fdde44c4ca92008ea434aeff62c04d3a6bc740d7ce00e0ea51e8b1c9c05fb8a
 mapping_sha256: 96f86020ad57bee07a5230fcfc707f226f05e204c83267e6f1526ad94a4d737f
 scenario_sha256: 3c3687602cae9d2e7652955370e37fd0060105074eb210f9063390ba55fff7d8

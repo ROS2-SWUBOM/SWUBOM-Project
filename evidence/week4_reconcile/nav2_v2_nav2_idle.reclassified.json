@@ -3,7 +3,7 @@
   "source_report": {
     "scenario": "nav2_idle",
     "provenance": {
-      "static_sha256": "4bfa0e5710ab7f537f50e79b3d0325911fb87bc6806f498afa75bfee244f6911",
+      "static_sha256": "6dd7af1f1f3e01ca500b443217af914d74d5aa89081373167171d1567332a38d",
       "runtime_sha256": "16d9a55b54ae89affbb8e35e4c446b69174c9a7f236b0bd3351d7f0b47b4fa43",
       "mapping_sha256": "96f86020ad57bee07a5230fcfc707f226f05e204c83267e6f1526ad94a4d737f",
       "scenario_sha256": "2dfdd94371fb42a8c9770ae4630fb8559e8953565928ff5941c835b7dbd2e1c5",
@@ -30,57 +30,39 @@
   "static_built_packages": "40 packages",
   "moved_to_by_design": 0,
   "summary": {
-    "keyword": {
-      "static_edges": 1,
-      "in_scope": 1,
-      "decidable": 1,
-      "confirmed_strict": 1,
-      "confirmed_lenient": 1,
-      "not_observed": 0,
-      "confirmation_rate_strict": 1.0,
-      "confirmation_rate_lenient": 1.0,
-      "ci95_strict": [
-        0.207,
-        1.0
-      ],
-      "decidable_ratio": 1.0,
-      "unknown_reasons": {}
-    },
     "source_call": {
       "static_edges": 6,
       "in_scope": 5,
       "decidable": 5,
-      "confirmed_strict": 2,
-      "confirmed_lenient": 2,
-      "not_observed": 3,
-      "confirmation_rate_strict": 0.4,
-      "confirmation_rate_lenient": 0.4,
+      "confirmed_strict": 5,
+      "confirmed_lenient": 5,
+      "not_observed": 0,
+      "confirmation_rate_strict": 1.0,
+      "confirmation_rate_lenient": 1.0,
       "ci95_strict": [
-        0.118,
-        0.769
+        0.566,
+        1.0
       ],
       "decidable_ratio": 1.0,
       "unknown_reasons": {
-        "not_observed_in_partial_capture": 3,
         "out_of_scenario_scope": 1
       }
     },
     "계": {
-      "static_edges": 7,
-      "in_scope": 6,
-      "decidable": 6,
-      "confirmed_strict": 3,
-      "confirmed_lenient": 3,
-      "not_observed": 3,
-      "confirmation_rate_strict": 0.5,
-      "confirmation_rate_lenient": 0.5,
+      "static_edges": 6,
+      "in_scope": 5,
+      "decidable": 5,
+      "confirmed_strict": 5,
+      "confirmed_lenient": 5,
+      "not_observed": 0,
+      "confirmation_rate_strict": 1.0,
+      "confirmation_rate_lenient": 1.0,
       "ci95_strict": [
-        0.188,
-        0.812
+        0.566,
+        1.0
       ],
       "decidable_ratio": 1.0,
       "unknown_reasons": {
-        "not_observed_in_partial_capture": 3,
         "out_of_scenario_scope": 1
       }
     }
@@ -1051,24 +1033,6 @@
     },
     {
       "label": "RUNTIME_ONLY",
-      "runtime_node": "/velocity_smoother",
-      "kind": "node_publishes_topic",
-      "runtime_interface": "/cmd_vel",
-      "mapped_package": "nav2_velocity_smoother",
-      "note": null,
-      "reason": "missed_by_static"
-    },
-    {
-      "label": "RUNTIME_ONLY",
-      "runtime_node": "/velocity_smoother",
-      "kind": "node_subscribes_topic",
-      "runtime_interface": "/cmd_vel_nav",
-      "mapped_package": "nav2_velocity_smoother",
-      "note": null,
-      "reason": "missed_by_static"
-    },
-    {
-      "label": "RUNTIME_ONLY",
       "runtime_node": "/waypoint_follower",
       "kind": "node_provides_action",
       "runtime_interface": "/follow_waypoints",
@@ -1254,8 +1218,8 @@
       "runtime_node": "/velocity_smoother",
       "kind": "node_publishes_topic",
       "topic": "/cmd_vel",
-      "status": "RUNTIME_ONLY",
-      "detail": "missed_by_static",
+      "status": "static_confirmed",
+      "detail": "remapping",
       "note": null
     },
     {
@@ -1299,26 +1263,12 @@
       "note": null
     },
     {
-      "static_edge": "node:nav2_controller:controller_server -[node_publishes_topic]-> observed:topic:node:nav2_controller:controller_server:/cmd_vel",
-      "package": "nav2_controller",
-      "static_node": "/controller_server",
-      "kind": "node_publishes_topic",
-      "interface": "/observed:topic:node:nav2_controller:controller_server:/cmd_vel",
-      "grade": "source_call",
-      "label": "UNKNOWN",
-      "reason": "not_observed_in_partial_capture",
-      "canonical_node": "/controller_server",
-      "match_method": null,
-      "runtime_interface": null,
-      "note": null
-    },
-    {
       "static_edge": "node:nav2_controller:controller_server -[node_publishes_topic]-> topic:/cmd_vel",
       "package": "nav2_controller",
       "static_node": "/controller_server",
       "kind": "node_publishes_topic",
       "interface": "/cmd_vel",
-      "grade": "keyword",
+      "grade": "source_call",
       "label": "CONFIRMED_ENDPOINT",
       "reason": null,
       "canonical_node": "/controller_server",
@@ -1341,32 +1291,32 @@
       "note": "RViz 미실행 (GUI 도구, 제어 시나리오 범위 밖). 소스 기반 후보: rviz2 프로세스 내 navigation_dialog_action_client (nav2_panel.cpp), 런타임 미확인; package not in mapping"
     },
     {
-      "static_edge": "node:nav2_velocity_smoother:velocity_smoother -[node_publishes_topic]-> observed:topic:node:nav2_velocity_smoother:velocity_smoother:/cmd_vel_smoothed",
+      "static_edge": "node:nav2_velocity_smoother:velocity_smoother -[node_publishes_topic]-> topic:/cmd_vel_smoothed",
       "package": "nav2_velocity_smoother",
       "static_node": "/velocity_smoother",
       "kind": "node_publishes_topic",
-      "interface": "/observed:topic:node:nav2_velocity_smoother:velocity_smoother:/cmd_vel_smoothed",
+      "interface": "/cmd_vel_smoothed",
       "grade": "source_call",
-      "label": "UNKNOWN",
-      "reason": "not_observed_in_partial_capture",
+      "label": "CONFIRMED_ENDPOINT",
+      "reason": null,
       "canonical_node": "/velocity_smoother",
-      "match_method": null,
-      "runtime_interface": null,
+      "match_method": "remapping",
+      "runtime_interface": "/cmd_vel",
       "note": null
     },
     {
-      "static_edge": "node:nav2_velocity_smoother:velocity_smoother -[node_subscribes_topic]-> observed:topic:node:nav2_velocity_smoother:velocity_smoother:/cmd_vel",
+      "static_edge": "node:nav2_velocity_smoother:velocity_smoother -[node_subscribes_topic]-> topic:/cmd_vel",
       "package": "nav2_velocity_smoother",
       "static_node": "/velocity_smoother",
       "kind": "node_subscribes_topic",
-      "interface": "/observed:topic:node:nav2_velocity_smoother:velocity_smoother:/cmd_vel",
+      "interface": "/cmd_vel",
       "grade": "source_call",
-      "label": "UNKNOWN",
-      "reason": "not_observed_in_partial_capture",
+      "label": "CONFIRMED_ENDPOINT",
+      "reason": null,
       "canonical_node": "/velocity_smoother",
-      "match_method": null,
-      "runtime_interface": null,
-      "note": "observed with other direction: /velocity_smoother publishers"
+      "match_method": "remapping",
+      "runtime_interface": "/cmd_vel_nav",
+      "note": null
     },
     {
       "static_edge": "node:nav2_waypoint_follower:waypoint_follower -[node_calls_action]-> action:/navigate_to_pose",

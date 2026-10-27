@@ -2,12 +2,12 @@
 | --- | --- | --- |
 | 인터페이스 엣지 | 5 | 7 |
 | pkg: 비율 | 3/5 | 1/7 |
-| velocity_smoother → /cmd_vel 발행 (정적) | 없음 | 없음 |
-| velocity_smoother → /cmd_vel 대조 | RUNTIME_ONLY (missed_by_static) | RUNTIME_ONLY (missed_by_static) |
+| velocity_smoother → /cmd_vel 발행 (정적) | 없음 | 노드 단위 |
+| velocity_smoother → /cmd_vel 대조 | RUNTIME_ONLY (missed_by_static) | static_confirmed (remapping) |
 | behavior_server → /cmd_vel 대조 | static_confirmed (exact) | static_confirmed (exact) |
-| 판정 가능 n | 4 | 6 |
-| CONFIRMED | 4 | 3 |
-| 시나리오 내 관측 일치율 | 1.0 [0.51, 1.0] | 0.5 [0.188, 0.812] |
+| 판정 가능 n | 4 | 5 |
+| CONFIRMED | 4 | 5 |
+| 시나리오 내 관측 일치율 | 1.0 [0.51, 1.0] | 1.0 [0.566, 1.0] |
 | 대조 가능 비율 | 1.0 | 1.0 |
 | 시나리오 범위 밖 (RViz) | 1 | 1 |
 | mapping 미해결 | 0 | 0 |

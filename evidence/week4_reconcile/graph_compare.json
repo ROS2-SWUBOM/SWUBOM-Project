@@ -11,7 +11,8 @@
   "velocity_smoother publishes /cmd_vel": "없음",
   "velocity_smoother subscribes /cmd_vel": "패키지 단위",
   "waypoint_follower calls /navigate_to_pose": "패키지 단위",
-  "nav2_rviz_plugins calls /navigate_to_pose": "패키지 단위"
+  "nav2_rviz_plugins calls /navigate_to_pose": "패키지 단위",
+  "keyword_edges": []
  },
  "v2": {
   "nodes": 249,
@@ -22,9 +23,12 @@
   "pkg_ratio": "1/7",
   "behavior_server publishes /cmd_vel": "노드 단위",
   "controller_server publishes /cmd_vel": "노드 단위",
-  "velocity_smoother publishes /cmd_vel": "없음",
-  "velocity_smoother subscribes /cmd_vel": "노드 단위",
+  "velocity_smoother publishes /cmd_vel": "노드 단위",
+  "velocity_smoother subscribes /cmd_vel": "없음",
   "waypoint_follower calls /navigate_to_pose": "노드 단위",
-  "nav2_rviz_plugins calls /navigate_to_pose": "패키지 단위"
+  "nav2_rviz_plugins calls /navigate_to_pose": "패키지 단위",
+  "keyword_edges": [
+   "node:nav2_controller:controller_server → topic:/cmd_vel"
+  ]
  }
 }
