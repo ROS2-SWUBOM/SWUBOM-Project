@@ -4048,14 +4048,6 @@
       "inference_method": "explicit"
     },
     {
-      "src": "node:nav2_controller:controller_server",
-      "dst": "topic:/cmd_vel",
-      "kind": "node_publishes_topic",
-      "confidence": 0.25,
-      "evidence_source": "keyword",
-      "inference_method": "keyword"
-    },
-    {
       "src": "pkg:nav2_core",
       "dst": "dep:rclcpp",
       "kind": "package_depends_on",

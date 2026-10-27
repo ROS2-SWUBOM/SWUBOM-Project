@@ -512,6 +512,7 @@ def test_declared_critical_name_is_not_terminal_before_remapping():
                 {
                     "name": "nav2_controller",
                     "runtime_surface": {
+                        "executables": ["controller_server"],
                         "cpp_interfaces": [
                             {
                                 "kind": "topic",
@@ -540,6 +541,24 @@ def test_declared_critical_name_is_not_terminal_before_remapping():
     assert paths
     assert paths[0].target_interface == "/cmd_vel_nav"
     assert all(path.target_interface != "/cmd_vel" for path in paths)
+    node_id = "node:nav2_controller:controller_server"
+    assert not any(
+        edge.src == node_id
+        and edge.dst == "topic:/cmd_vel"
+        and edge.inference_method.value == "keyword"
+        for edge in graph.edges
+    )
+    assert any(
+        edge.src == node_id
+        and edge.dst.startswith("observed:topic:")
+        and edge.inference_method.value == "source_call"
+        for edge in graph.edges
+    )
+    assert any(
+        edge.kind == "topic_remapped_to"
+        and edge.dst == "topic:/cmd_vel_nav"
+        for edge in graph.edges
+    )
 
 
 def test_type_only_requires_approved_mapping_and_param_default_is_not_an_edge():

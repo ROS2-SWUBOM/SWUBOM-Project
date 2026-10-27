@@ -575,11 +575,19 @@ class VDGraph:
                     observation.evidence,
                     declared_name=observation.declared_name,
                 )
+            explicit_interface_ids = {
+                observation.interface.node_id
+                for observation in explicit_interfaces
+            }
+            explicit_declared_interface_ids = {
+                f"{observation.interface.kind}:{observation.declared_name}"
+                for observation in explicit_interfaces
+            }
             for interface in inferred_interfaces:
-                if interface.node_id in {
-                    observation.interface.node_id
-                    for observation in explicit_interfaces
-                }:
+                if interface.node_id in (
+                    explicit_interface_ids
+                    | explicit_declared_interface_ids
+                ):
                     continue
                 self._add_interface_edge(
                     node_id,

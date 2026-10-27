@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-10-27T05:07:19.867843+00:00",
+  "generated_at": "2026-10-27T07:09:44.558770+00:00",
   "analysis_mode": "static_source_enriched",
   "input_provenance": {
     "stage2_sha256": "b272976917e9803aa63e83c5c509c2df9fd4f984a569ffafcf31ae0bcc12f677",
@@ -19,7 +19,7 @@
     "packages_in_graph": 40,
     "runtime_nodes_observed": 0,
     "explicit_interface_edges": 3,
-    "inferred_interface_edges": 1,
+    "inferred_interface_edges": 0,
     "source_call_interface_edges": 3,
     "type_inferred_interface_edges": 0,
     "unresolved_type_only_interfaces": 37,
@@ -27,7 +27,7 @@
   },
   "graph_summary": {
     "node_count": 249,
-    "edge_count": 1076
+    "edge_count": 1075
   },
   "analysis_limitations": [
     "static analysis cannot observe runtime-generated interfaces",
@@ -722,56 +722,7 @@
           "distance": 5,
           "inferred_only": false
         },
-        "alternative_paths": [
-          {
-            "target_interface": "/cmd_vel",
-            "interface_kind": "topic",
-            "nodes": [
-              "finding:dwb_core:unverified_known_package",
-              "pkg:dwb_core",
-              "plugin:dwb_core:dwb_core::DWBLocalPlanner",
-              "node:nav2_controller:controller_server",
-              "topic:/cmd_vel"
-            ],
-            "edges": [
-              {
-                "src": "finding:dwb_core:unverified_known_package",
-                "dst": "pkg:dwb_core",
-                "kind": "finding_affects_package",
-                "confidence": 0.75,
-                "evidence_source": "stage4_finding",
-                "inference_method": "explicit"
-              },
-              {
-                "src": "pkg:dwb_core",
-                "dst": "plugin:dwb_core:dwb_core::DWBLocalPlanner",
-                "kind": "package_provides_plugin",
-                "confidence": 1.0,
-                "evidence_source": "plugin_composition_config",
-                "inference_method": "plugin"
-              },
-              {
-                "src": "plugin:dwb_core:dwb_core::DWBLocalPlanner",
-                "dst": "node:nav2_controller:controller_server",
-                "kind": "plugin_loaded_by_node",
-                "confidence": 1.0,
-                "evidence_source": "plugin_composition_config",
-                "inference_method": "plugin"
-              },
-              {
-                "src": "node:nav2_controller:controller_server",
-                "dst": "topic:/cmd_vel",
-                "kind": "node_publishes_topic",
-                "confidence": 0.25,
-                "evidence_source": "keyword",
-                "inference_method": "keyword"
-              }
-            ],
-            "path_confidence": 0.1875,
-            "distance": 4,
-            "inferred_only": true
-          }
-        ],
+        "alternative_paths": [],
         "analysis_limitations": []
       }
     ],
@@ -1593,7 +1544,7 @@
     "recommended_analysis_mode": "static_source_enriched",
     "consistent": true,
     "runtime_nodes_observed": 0,
-    "static_interface_evidence_edges": 7,
+    "static_interface_evidence_edges": 6,
     "provenance_linked": false,
     "reasons": [
       "runtime_nodes_observed = 0 → hybrid 조건 ① 미충족"
