@@ -68,6 +68,16 @@ class CriticalInterface:
         return f"{self.kind}:{self.name}"
 
 
+@dataclass(frozen=True)
+class InterfaceObservation:
+    interface: CriticalInterface
+    confidence: float
+    method: InferenceMethod
+    direction: str
+    evidence: str
+    declared_name: str
+
+
 @dataclass
 class VDNode:
     id: str
@@ -116,6 +126,12 @@ class VDGraph:
             (interface.kind, interface.name): interface
             for interface in self.critical_interfaces
         }
+        self._configured_nodes_by_package = _load_node_package_map(
+            self.critical_config
+        )
+        self._effective_remappings = _load_effective_remappings(
+            self.critical_config
+        )
         self._runtime_graph_added = False
         self._runtime_capture: dict[str, Any] = {}
         self._unresolved_type_only: set[tuple[str, str, str]] = set()
@@ -516,25 +532,54 @@ class VDGraph:
 
         node_ids = self._add_executables(pkg_id, pkg_name, surface, install_metadata)
         node_ids |= self._add_launch_files(pkg_id, pkg_name, surface)
+        configured_node_ids = self._add_configured_nodes(pkg_id, pkg_name)
         composition_host_ids = self._add_configured_plugin_composition(
             pkg_id, pkg_name
         )
         self._add_plugins(pkg_id, pkg_name, surface)
         self._add_dependencies(pkg_id, pkg)
 
-        explicit_interfaces = _extract_interface_observations(pkg, self.critical_interfaces)
         inferred_interfaces = _infer_critical_interfaces(pkg, surface, install_metadata, self.critical_interfaces)
         for topic in _list_values(surface.get("param_default_topics")):
             if topic:
                 self._unresolved_param_defaults.add((pkg_name, str(topic)))
 
-        interface_sources = composition_host_ids or node_ids or {pkg_id}
+        # A package-level source observation may be assigned to a configured
+        # node only when the approved map leaves exactly one possible owner.
+        # Multiple candidates stay package-scoped instead of being guessed.
+        mapped_interface_sources = (
+            configured_node_ids if len(configured_node_ids) == 1 else set()
+        )
+        interface_sources = (
+            composition_host_ids
+            or mapped_interface_sources
+            or node_ids
+            or {pkg_id}
+        )
         for node_id in interface_sources:
+            node_name = self._configured_node_name(node_id)
+            explicit_interfaces = _extract_interface_observations(
+                pkg,
+                self.critical_interfaces,
+                node_name=node_name,
+                effective_remappings=self._effective_remappings,
+            )
             self._add_type_only_runtime_observations(node_id, pkg_name, surface)
-            for interface, confidence, method, direction, evidence in explicit_interfaces:
-                self._add_interface_edge(node_id, interface, confidence, method, direction, evidence)
+            for observation in explicit_interfaces:
+                self._add_interface_edge(
+                    node_id,
+                    observation.interface,
+                    observation.confidence,
+                    observation.method,
+                    observation.direction,
+                    observation.evidence,
+                    declared_name=observation.declared_name,
+                )
             for interface in inferred_interfaces:
-                if interface.node_id in {explicit[0].node_id for explicit in explicit_interfaces}:
+                if interface.node_id in {
+                    observation.interface.node_id
+                    for observation in explicit_interfaces
+                }:
                     continue
                 self._add_interface_edge(
                     node_id,
@@ -544,6 +589,42 @@ class VDGraph:
                     "publish",
                     "keyword",
                 )
+
+    def _add_configured_nodes(
+        self,
+        pkg_id: str,
+        pkg_name: str,
+    ) -> set[str]:
+        """Add only nodes explicitly listed in the approved node-package map."""
+        node_ids: set[str] = set()
+        for node_name in self._configured_nodes_by_package.get(pkg_name, ()):
+            node_id = _configured_node_id(node_name, pkg_name)
+            self.add_node(
+                node_id,
+                "node",
+                {
+                    "name": node_name,
+                    "package": pkg_name,
+                    "configured": True,
+                    "mapping_source": "node_package_map_config",
+                },
+            )
+            self.add_edge(
+                pkg_id,
+                node_id,
+                "package_runs_node",
+                1.0,
+                "node_package_map_config",
+                InferenceMethod.EXPLICIT,
+            )
+            node_ids.add(node_id)
+        return node_ids
+
+    def _configured_node_name(self, node_id: str) -> str | None:
+        node = self.nodes.get(node_id)
+        if node is None or node.kind != "node":
+            return None
+        return _normalize_node_name(node.meta.get("name"))
 
     def _add_executables(
         self,
@@ -719,6 +800,7 @@ class VDGraph:
         method: InferenceMethod,
         direction: str,
         evidence: str,
+        declared_name: str | None = None,
     ) -> None:
         self.add_node(
             interface.node_id,
@@ -728,7 +810,47 @@ class VDGraph:
         edge_kind = _interface_edge_kind(interface.kind, direction)
         if edge_kind is None:
             return
-        self.add_edge(src, interface.node_id, edge_kind, confidence, evidence, method)
+        raw_name = str(declared_name or interface.name)
+        if raw_name == interface.name:
+            self.add_edge(
+                src,
+                interface.node_id,
+                edge_kind,
+                confidence,
+                evidence,
+                method,
+            )
+            return
+
+        # Keep the declared name auditable without accidentally treating it as
+        # a critical endpoint before the configured remapping is applied.
+        observed_id = f"observed:{interface.kind}:{src}:{raw_name}"
+        self.add_node(
+            observed_id,
+            interface.kind,
+            {
+                "name": raw_name,
+                "declared_name": raw_name,
+                "effective_name": interface.name,
+                "configured_remapping": True,
+            },
+        )
+        self.add_edge(
+            src,
+            observed_id,
+            edge_kind,
+            confidence,
+            evidence,
+            method,
+        )
+        self.add_edge(
+            observed_id,
+            interface.node_id,
+            f"{interface.kind}_remapped_to",
+            1.0,
+            "effective_remappings_config",
+            InferenceMethod.EXPLICIT,
+        )
 
     def _connect_runtime_critical_alias(
         self,
@@ -805,13 +927,17 @@ def _interface_base_name(name: str) -> str:
 def _extract_interface_observations(
     pkg: dict[str, Any],
     critical_interfaces: list[CriticalInterface],
-) -> list[tuple[CriticalInterface, float, InferenceMethod, str, str]]:
+    *,
+    node_name: str | None = None,
+    effective_remappings: dict[tuple[str, str, str], str] | None = None,
+) -> list[InterfaceObservation]:
     if _is_test_only_package_name(pkg.get("name") or pkg.get("package_name")):
         return []
 
     surface = _mapping(pkg.get("runtime_surface"))
     critical_by_pair = {(interface.kind, interface.name): interface for interface in critical_interfaces}
-    observations: list[tuple[CriticalInterface, float, InferenceMethod, str, str]] = []
+    observations: list[InterfaceObservation] = []
+    remappings = effective_remappings or {}
 
     # C++ extraction records are read before the compatibility lists so their
     # SOURCE_CALL confidence survives a duplicate legacy published_topics value.
@@ -819,17 +945,26 @@ def _extract_interface_observations(
         if not isinstance(record, dict) or record.get("tier") != "literal":
             continue
         kind = str(record.get("kind") or "").lower()
-        name = str(record.get("topic") or "")
+        declared_name = str(record.get("topic") or "")
         direction = str(record.get("direction") or "").lower()
-        interface = critical_by_pair.get((kind, name))
+        effective_name = _effective_interface_name(
+            node_name,
+            direction,
+            declared_name,
+            remappings,
+        )
+        interface = critical_by_pair.get((kind, effective_name))
         if interface is not None:
             observations.append(
-                (
-                    interface,
-                    INFERENCE_CONFIDENCE[InferenceMethod.SOURCE_CALL],
-                    InferenceMethod.SOURCE_CALL,
-                    direction,
-                    "cpp_source_call",
+                InterfaceObservation(
+                    interface=interface,
+                    confidence=INFERENCE_CONFIDENCE[
+                        InferenceMethod.SOURCE_CALL
+                    ],
+                    method=InferenceMethod.SOURCE_CALL,
+                    direction=direction,
+                    evidence="cpp_source_call",
+                    declared_name=declared_name,
                 )
             )
 
@@ -847,15 +982,27 @@ def _extract_interface_observations(
     for source in (pkg, surface):
         for key, kind, direction in legacy_fields:
             for name in _list_values(source.get(key)):
-                interface = critical_by_pair.get((kind, str(name)))
+                declared_name = str(name)
+                effective_name = _effective_interface_name(
+                    node_name,
+                    direction,
+                    declared_name,
+                    remappings,
+                )
+                interface = critical_by_pair.get(
+                    (kind, effective_name)
+                )
                 if interface is not None:
                     observations.append(
-                        (
-                            interface,
-                            INFERENCE_CONFIDENCE[InferenceMethod.EXPLICIT],
-                            InferenceMethod.EXPLICIT,
-                            direction,
-                            f"legacy_stage2:{key}",
+                        InterfaceObservation(
+                            interface=interface,
+                            confidence=INFERENCE_CONFIDENCE[
+                                InferenceMethod.EXPLICIT
+                            ],
+                            method=InferenceMethod.EXPLICIT,
+                            direction=direction,
+                            evidence=f"legacy_stage2:{key}",
+                            declared_name=declared_name,
                         )
                     )
 
@@ -937,6 +1084,92 @@ def _dependency_purl(value: Any) -> str | None:
 
 def _mapping(value: Any) -> dict[str, Any]:
     return value if isinstance(value, dict) else {}
+
+
+def _load_node_package_map(
+    config: dict[str, Any],
+) -> dict[str, tuple[str, ...]]:
+    raw = config.get("node_package_map")
+    pairs: list[tuple[str, str]] = []
+
+    if isinstance(raw, dict) and "mappings" not in raw:
+        pairs.extend(
+            (str(node_name), str(package_name))
+            for node_name, package_name in raw.items()
+        )
+    else:
+        mappings = _mapping(raw).get("mappings")
+        for item in _list_values(mappings):
+            if not isinstance(item, dict):
+                continue
+            pairs.append(
+                (
+                    str(item.get("node") or ""),
+                    str(item.get("package") or ""),
+                )
+            )
+
+    by_package: dict[str, list[str]] = {}
+    for node_name, package_name in pairs:
+        normalized_node = _normalize_node_name(node_name)
+        normalized_package = package_name.strip()
+        if not normalized_node or not normalized_package:
+            continue
+        by_package.setdefault(normalized_package, []).append(
+            normalized_node
+        )
+
+    return {
+        package_name: tuple(dict.fromkeys(node_names))
+        for package_name, node_names in by_package.items()
+    }
+
+
+def _load_effective_remappings(
+    config: dict[str, Any],
+) -> dict[tuple[str, str, str], str]:
+    raw = config.get("effective_remappings")
+    entries = raw if isinstance(raw, list) else _mapping(raw).get("entries")
+    remappings: dict[tuple[str, str, str], str] = {}
+    for item in _list_values(entries):
+        if not isinstance(item, dict):
+            continue
+        node_name = _normalize_node_name(item.get("node"))
+        direction = str(item.get("direction") or "").strip().lower()
+        declared_name = str(item.get("declared") or "").strip()
+        effective_name = str(item.get("effective") or "").strip()
+        if not node_name or not direction or not declared_name or not effective_name:
+            continue
+        remappings[(node_name, direction, declared_name)] = effective_name
+    return remappings
+
+
+def _effective_interface_name(
+    node_name: str | None,
+    direction: str,
+    declared_name: str,
+    remappings: dict[tuple[str, str, str], str],
+) -> str:
+    normalized_node = _normalize_node_name(node_name)
+    if not normalized_node:
+        return declared_name
+    return remappings.get(
+        (normalized_node, direction.strip().lower(), declared_name),
+        declared_name,
+    )
+
+
+def _normalize_node_name(value: Any) -> str:
+    text = str(value or "").strip()
+    if not text:
+        return ""
+    return text if text.startswith("/") else f"/{text}"
+
+
+def _configured_node_id(node_name: str, package_name: str) -> str:
+    normalized = _normalize_node_name(node_name)
+    local_name = normalized.lstrip("/") or package_name
+    return f"node:{package_name}:{local_name}"
 
 
 def _list_values(value: Any) -> list[Any]:

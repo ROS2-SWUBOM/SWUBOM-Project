@@ -18,6 +18,24 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--findings", type=Path, default=PROJECT_ROOT / "output" / "stage4_findings.json")
     parser.add_argument("--runtime-graph", type=Path, default=None)
     parser.add_argument("--critical-config", type=Path, default=PROJECT_ROOT / "config" / "critical_interfaces.yaml")
+    parser.add_argument(
+        "--node-package-map",
+        type=Path,
+        default=None,
+        help="Approved node-to-package JSON map; overrides node_package_map_file in the critical config.",
+    )
+    parser.add_argument(
+        "--effective-remappings",
+        type=Path,
+        default=None,
+        help="Node/direction-specific effective remappings JSON; overrides effective_remappings_file in the critical config.",
+    )
+    parser.add_argument(
+        "--reconciliation-scope",
+        type=Path,
+        default=None,
+        help="Scenario-scope metadata JSON; overrides reconciliation_scope_file in the critical config.",
+    )
     parser.add_argument("--mode", choices=("static", "runtime", "hybrid"), default="static")
     parser.add_argument("--max-depth", type=int, default=8)
     parser.add_argument("--top-k", type=int, default=3)
@@ -34,6 +52,33 @@ def main(argv: list[str] | None = None) -> int:
 
     stage4 = load_json(args.findings)
     critical_cfg = load_yaml(args.critical_config)
+    node_package_map_path = _resolve_config_input(
+        args.node_package_map,
+        critical_cfg.get("node_package_map_file"),
+        args.critical_config.parent,
+    )
+    effective_remappings_path = _resolve_config_input(
+        args.effective_remappings,
+        critical_cfg.get("effective_remappings_file"),
+        args.critical_config.parent,
+    )
+    reconciliation_scope_path = _resolve_config_input(
+        args.reconciliation_scope,
+        critical_cfg.get("reconciliation_scope_file"),
+        args.critical_config.parent,
+    )
+    if node_package_map_path is not None:
+        critical_cfg["node_package_map"] = load_json(
+            node_package_map_path
+        )
+    if effective_remappings_path is not None:
+        critical_cfg["effective_remappings"] = load_json(
+            effective_remappings_path
+        )
+    reconciliation_scope = None
+    if reconciliation_scope_path is not None:
+        reconciliation_scope = load_json(reconciliation_scope_path)
+        critical_cfg["reconciliation_scope"] = reconciliation_scope
     runtime_graph = load_json(args.runtime_graph) if args.runtime_graph else None
 
     if args.mode == "runtime" and runtime_graph is None:
@@ -57,6 +102,13 @@ def main(argv: list[str] | None = None) -> int:
         "stage2_sha256": _sha256(args.stage2),
         "stage4_sha256": _sha256(args.findings),
         "critical_config_sha256": _sha256(args.critical_config),
+        "node_package_map_sha256": _sha256(node_package_map_path),
+        "effective_remappings_sha256": _sha256(
+            effective_remappings_path
+        ),
+        "reconciliation_scope_sha256": _sha256(
+            reconciliation_scope_path
+        ),
         "runtime_graph_sha256": _sha256(args.runtime_graph) if args.runtime_graph else None,
         "runtime_capture": runtime_graph.get("capture") if isinstance(runtime_graph, dict) else None,
     }
@@ -72,9 +124,12 @@ def main(argv: list[str] | None = None) -> int:
         report.to_dict(), observed_input, _sha256(args.runtime_graph)
     )
 
+    report_data = report.to_dict()
+    if reconciliation_scope is not None:
+        report_data["reconciliation_scope"] = reconciliation_scope
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(
-        json.dumps(report.to_dict(), indent=2, ensure_ascii=False) + "\n",
+        json.dumps(report_data, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",
     )
     print(f"Generated Stage 5 impact report: {args.output}")
@@ -88,13 +143,35 @@ def main(argv: list[str] | None = None) -> int:
         graph.add_findings(findings)
 
         args.graph_output.parent.mkdir(parents=True, exist_ok=True)
+        graph_data = graph.to_dict()
+        graph_data["input_provenance"] = report.input_provenance
+        if reconciliation_scope is not None:
+            graph_data["reconciliation_scope"] = reconciliation_scope
         args.graph_output.write_text(
-            json.dumps(graph.to_dict(), indent=2, ensure_ascii=False) + "\n",
+            json.dumps(graph_data, indent=2, ensure_ascii=False) + "\n",
             encoding="utf-8",
         )
         print(f"Generated Stage 5 graph debug output: {args.graph_output}")
 
     return 0
+
+
+def _resolve_config_input(
+    cli_path: Path | None,
+    configured_path: object,
+    config_dir: Path,
+) -> Path | None:
+    if cli_path is not None:
+        return cli_path.resolve()
+
+    value = str(configured_path or "").strip()
+    if not value:
+        return None
+
+    path = Path(value)
+    if not path.is_absolute():
+        path = config_dir / path
+    return path.resolve()
 
 
 def _sha256(path: Path | None) -> str | None:
@@ -110,4 +187,4 @@ def _sha256(path: Path | None) -> str | None:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-
+ 

@@ -21,6 +21,15 @@
 version: "1.0"
 profile: nav2
 
+# Week 4: operator-reviewed runtime ownership/remapping inputs.
+# Paths are resolved relative to this config by scripts/run_stage5.py.
+# The graph builder does not infer missing or ambiguous node ownership.
+node_package_map_file: nav2_node_package_map.json
+effective_remappings_file: nav2_effective_remappings.json
+# Runtime reconciliation scope is reporting metadata only. It does not create
+# graph ownership edges or alter SCTS reachability.
+reconciliation_scope_file: nav2_reconciliation_scope.json
+
 # namespace remapping 정책: runtime_graph 의 remapping 을 적용할지
 remapping:
   apply: true

@@ -289,6 +289,259 @@ def test_configured_plugin_composition_routes_interface_through_host_node():
         for edge in graph.edges
     )
 
+
+def test_approved_node_package_map_attributes_interface_to_unique_node():
+    config = {
+        **CRITICAL_CONFIG,
+        "node_package_map": {
+            "/waypoint_follower": "nav2_waypoint_follower"
+        },
+    }
+    graph = VDGraph(config)
+    graph.build_from_stage2(
+        {
+            "packages": [
+                {
+                    "name": "nav2_waypoint_follower",
+                    "runtime_surface": {
+                        "cpp_interfaces": [
+                            {
+                                "kind": "action",
+                                "direction": "call",
+                                "topic": "/navigate_to_pose",
+                                "tier": "literal",
+                            }
+                        ]
+                    },
+                }
+            ]
+        }
+    )
+
+    node_id = "node:nav2_waypoint_follower:waypoint_follower"
+    assert any(
+        edge.src == "pkg:nav2_waypoint_follower"
+        and edge.dst == node_id
+        and edge.kind == "package_runs_node"
+        and edge.evidence_source == "node_package_map_config"
+        for edge in graph.edges
+    )
+    assert any(
+        edge.src == node_id
+        and edge.dst == "action:/navigate_to_pose"
+        and edge.kind == "node_calls_action"
+        for edge in graph.edges
+    )
+    assert not any(
+        edge.src == "pkg:nav2_waypoint_follower"
+        and edge.dst == "action:/navigate_to_pose"
+        for edge in graph.edges
+    )
+
+
+def test_approved_node_package_map_does_not_guess_between_multiple_nodes():
+    config = {
+        **CRITICAL_CONFIG,
+        "node_package_map": {
+            "/first": "multi_node_pkg",
+            "/second": "multi_node_pkg",
+        },
+    }
+    graph = VDGraph(config)
+    graph.build_from_stage2(
+        {
+            "packages": [
+                {
+                    "name": "multi_node_pkg",
+                    "runtime_surface": {
+                        "cpp_interfaces": [
+                            {
+                                "kind": "topic",
+                                "direction": "publish",
+                                "topic": "/cmd_vel",
+                                "tier": "literal",
+                            }
+                        ]
+                    },
+                }
+            ]
+        }
+    )
+
+    assert any(
+        edge.src == "pkg:multi_node_pkg"
+        and edge.dst == "topic:/cmd_vel"
+        for edge in graph.edges
+    )
+    assert not any(
+        edge.src.startswith("node:multi_node_pkg:")
+        and edge.dst == "topic:/cmd_vel"
+        for edge in graph.edges
+    )
+
+
+def test_static_critical_filter_uses_node_specific_effective_remappings():
+    config = {
+        **CRITICAL_CONFIG,
+        "interfaces": [
+            *CRITICAL_CONFIG["interfaces"],
+            {
+                "name": "/cmd_vel_nav",
+                "kind": "topic",
+                "criticality": "critical",
+                "weight": 1.0,
+            },
+        ],
+        "node_package_map": {
+            "/velocity_smoother": "nav2_velocity_smoother"
+        },
+        "effective_remappings": {
+            "entries": [
+                {
+                    "node": "/velocity_smoother",
+                    "direction": "subscribe",
+                    "declared": "/cmd_vel",
+                    "effective": "/cmd_vel_nav",
+                },
+                {
+                    "node": "/velocity_smoother",
+                    "direction": "publish",
+                    "declared": "/cmd_vel_smoothed",
+                    "effective": "/cmd_vel",
+                },
+            ]
+        },
+    }
+    graph = VDGraph(config)
+    graph.build_from_stage2(
+        {
+            "packages": [
+                {
+                    "name": "nav2_velocity_smoother",
+                    "runtime_surface": {
+                        "cpp_interfaces": [
+                            {
+                                "kind": "topic",
+                                "direction": "subscribe",
+                                "topic": "/cmd_vel",
+                                "tier": "literal",
+                            },
+                            {
+                                "kind": "topic",
+                                "direction": "publish",
+                                "topic": "/cmd_vel_smoothed",
+                                "tier": "literal",
+                            },
+                        ]
+                    },
+                }
+            ]
+        }
+    )
+    graph.add_findings(
+        [
+            {
+                "report_id": "velocity-smoother",
+                "finding_id": "test",
+                "package_name": "nav2_velocity_smoother",
+                "severity": "medium",
+            }
+        ]
+    )
+
+    node_id = "node:nav2_velocity_smoother:velocity_smoother"
+    remap_edges = [
+        edge
+        for edge in graph.edges
+        if edge.evidence_source == "effective_remappings_config"
+    ]
+    assert {edge.dst for edge in remap_edges} == {
+        "topic:/cmd_vel",
+        "topic:/cmd_vel_nav",
+    }
+    assert any(
+        edge.src == node_id
+        and edge.kind == "node_publishes_topic"
+        and edge.dst.startswith("observed:topic:")
+        for edge in graph.edges
+    )
+    assert not any(
+        edge.src == node_id and edge.dst == "topic:/cmd_vel"
+        for edge in graph.edges
+    )
+
+    paths = graph.top_k_paths("finding:velocity-smoother")
+    assert paths
+    assert paths[0].target_interface == "/cmd_vel"
+    assert any(
+        edge.kind == "topic_remapped_to"
+        for edge in paths[0].edges
+    )
+
+
+def test_declared_critical_name_is_not_terminal_before_remapping():
+    config = {
+        **CRITICAL_CONFIG,
+        "interfaces": [
+            *CRITICAL_CONFIG["interfaces"],
+            {
+                "name": "/cmd_vel_nav",
+                "kind": "topic",
+                "criticality": "critical",
+                "weight": 1.0,
+            },
+        ],
+        "node_package_map": {
+            "/controller_server": "nav2_controller"
+        },
+        "effective_remappings": {
+            "entries": [
+                {
+                    "node": "/controller_server",
+                    "direction": "publish",
+                    "declared": "/cmd_vel",
+                    "effective": "/cmd_vel_nav",
+                }
+            ]
+        },
+    }
+    graph = VDGraph(config)
+    graph.build_from_stage2(
+        {
+            "packages": [
+                {
+                    "name": "nav2_controller",
+                    "runtime_surface": {
+                        "cpp_interfaces": [
+                            {
+                                "kind": "topic",
+                                "direction": "publish",
+                                "topic": "/cmd_vel",
+                                "tier": "literal",
+                            }
+                        ]
+                    },
+                }
+            ]
+        }
+    )
+    graph.add_findings(
+        [
+            {
+                "report_id": "controller",
+                "finding_id": "test",
+                "package_name": "nav2_controller",
+                "severity": "medium",
+            }
+        ]
+    )
+
+    paths = graph.top_k_paths("finding:controller")
+    assert paths
+    assert paths[0].target_interface == "/cmd_vel_nav"
+    assert all(path.target_interface != "/cmd_vel" for path in paths)
+
+
 def test_type_only_requires_approved_mapping_and_param_default_is_not_an_edge():
     config = {
         **CRITICAL_CONFIG,
