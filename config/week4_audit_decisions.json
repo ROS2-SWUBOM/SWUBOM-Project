@@ -1,0 +1,9 @@
+{
+  "_note": "D8 제거 31건 자동 분류 중 사람이 판정한 것. 결정: 재희·민서 10/27. 근거 묶음: bt_navigator_evidence (런타임 run03 · 31건 분류 행 · graph_final_v2 추출).",
+  "packages": {
+    "nav2_bt_navigator": {
+      "class": "modeling_gap",
+      "reason": "/bt_navigator 의 /navigate_to_pose client 는 자기 서버로 가는 self-client. 실제 /follow_path client 는 nav2_behavior_tree 소유 *_rclcpp_node. /follow_path → controller_server → /cmd_vel_nav 연쇄는 관측됐으나 CRG 가 중간 action 연쇄를 모델링하지 않음 → 향후 과제. nav2_bt_navigator 직접 경로 복귀는 소유 귀속 오류라 하지 않음 (v2 verified_not_reachable 유지)"
+    }
+  }
+}

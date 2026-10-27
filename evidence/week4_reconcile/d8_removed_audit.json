@@ -11,7 +11,7 @@
     "no_runtime_node": 19,
     "restored_by_source_evidence": 4,
     "runtime_no_critical_use": 6,
-    "possible_false_removal": 1,
+    "modeling_gap": 1,
     "config_dependent": 1
   },
   "rows": [
@@ -57,8 +57,9 @@
     },
     {
       "package": "nav2_bt_navigator",
-      "class": "possible_false_removal",
-      "evidence": "/bt_navigator → /navigate_to_pose (같은 노드가 action 서버이기도 함 — self client)"
+      "class": "modeling_gap",
+      "evidence": "/bt_navigator 의 /navigate_to_pose client 는 자기 서버로 가는 self-client. 실제 /follow_path client 는 nav2_behavior_tree 소유 *_rclcpp_node. /follow_path → controller_server → /cmd_vel_nav 연쇄는 관측됐으나 CRG 가 중간 action 연쇄를 모델링하지 않음 → 향후 과제. nav2_bt_navigator 직접 경로 복귀는 소유 귀속 오류라 하지 않음 (v2 verified_not_reachable 유지) (자동 근거: /bt_navigator → /navigate_to_pose (같은 노드가 action 서버이기도 함 — self client))",
+      "auto_class": "possible_false_removal"
     },
     {
       "package": "nav2_collision_monitor",

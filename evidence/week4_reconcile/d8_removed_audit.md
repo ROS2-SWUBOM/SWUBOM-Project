@@ -6,7 +6,8 @@
 | 설정 의존 | 1 |
 | 런타임 노드 없음 (제거 타당) | 19 |
 | 노드는 있으나 critical 사용 없음 (제거 타당) | 6 |
-| 오제거 의심 (사람 검토) | 1 |
+| 모델링 공백 (BT/action 연쇄 미모델링) | 1 |
+| 오제거 의심 (사람 검토) | 0 |
 
 critical 인터페이스: /cmd_vel, /drive, /cmd_vel_nav, /navigate_to_pose
 
@@ -42,4 +43,4 @@ critical 인터페이스: /cmd_vel, /drive, /cmd_vel_nav, /navigate_to_pose
 | `nav2_map_server` | 노드는 있으나 critical 사용 없음 (제거 타당) | 노드 /keepout_costmap_filter_info_server, /keepout_filter_mask_server, /map_server |
 | `nav2_planner` | 노드는 있으나 critical 사용 없음 (제거 타당) | 노드 /planner_server |
 | `nav2_smoother` | 노드는 있으나 critical 사용 없음 (제거 타당) | 노드 /smoother_server |
-| `nav2_bt_navigator` | 오제거 의심 (사람 검토) | /bt_navigator → /navigate_to_pose (같은 노드가 action 서버이기도 함 — self client) |
+| `nav2_bt_navigator` | 모델링 공백 (BT/action 연쇄 미모델링) | /bt_navigator 의 /navigate_to_pose client 는 자기 서버로 가는 self-client. 실제 /follow_path client 는 nav2_behavior_tree 소유 *_rclcpp_node. /follow_path → controller_server → /cmd_vel_nav 연쇄는 관측됐으나 CRG 가 중간 action 연쇄를 모델링하지 않음 → 향후 과제. nav2_bt_navigator 직접 경로 복귀는 소유 귀속 오류라 하지 않음 (v2 verified_not_reachable 유지) (자동 근거: /bt_navigator → /navigate_to_pose (같은 노드가 action 서버이기도 함 — self client)) |
