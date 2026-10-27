@@ -44,4 +44,11 @@
 - D11: 패키지명·의존성명·플러그인 라이브러리명에 의한 직접 인터페이스 귀속과 테스트 전용 패키지 오염을 제거했다.
 - D9: `dwb_core`, `nav2_behaviors`, `nav2_controller`가 승인된 `plugin → host_node → /cmd_vel` 경로로 남았다.
 - 최종 결과: 전체 40개 finding 중 5개가 critical interface 도달 후보로 남았다.
-- 회귀 검증: Stage 5 시나리오 11/11, case 14/14, P/R 1.0/1.0, 전체 테스트 120 passed.
+- 회귀 검증: Stage 5 시나리오 11/11, case 14/14, P/R 1.0/1.0, 전체 테스트 178 passed.
+
+## 재희 역할 요약
+
+- CRG 의미론 교정 D8·D11·D9를 구현하고 최종 critical-interface 도달 후보를 40건에서 5건으로 정제했다.
+- D8에서 `package_depends_on`을 영향 경로에서 제외해 의존성 전파로 발생한 과대 추론을 제거했다.
+- D11에서 패키지명·의존성명·플러그인 라이브러리명 기반 직접 인터페이스 귀속과 테스트 전용 패키지 오염을 제거했다.
+- D9에서 승인된 plugin-host 구성을 반영해 `dwb_core`, `nav2_behaviors`, `nav2_controller`를 실제 호스트 노드의 `/cmd_vel` 경로로 연결했다.
