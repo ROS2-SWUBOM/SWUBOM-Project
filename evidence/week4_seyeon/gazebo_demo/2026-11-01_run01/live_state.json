@@ -1,0 +1,25 @@
+{
+  "updated_at": "2026-11-01T14:23:26.102034+09:00",
+  "elapsed": 35.00157553600002,
+  "traffic_counts": {
+    "/cmd_vel": 704,
+    "/cmd_vel_nav": 705
+  },
+  "nonzero_cmd_vel": 704,
+  "latest_cmd_vel": {
+    "received_monotonic": 2746.100271143,
+    "received_at": "2026-11-01T14:23:26.064388+09:00",
+    "topic": "/cmd_vel",
+    "linear_x": 0.0,
+    "linear_y": 0.0,
+    "angular_z": -0.26315789473684215
+  },
+  "pose": {
+    "received_at": "2026-11-01T14:23:26.084127+09:00",
+    "x": -1.801706834552114,
+    "y": -0.5258464222037816
+  },
+  "displacement": 0.1998527190444436,
+  "accepted_goals": 2,
+  "succeeded_goals": 1
+}

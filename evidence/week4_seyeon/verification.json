@@ -1,6 +1,6 @@
 {
   "schema": "seyeon-week4-verification-1.0",
-  "verified_at": "2026-11-01T14:12:01.600507+09:00",
+  "verified_at": "2026-11-01T14:26:39.883309+09:00",
   "verified_by": "Codex automated verification; user authorization recorded separately",
   "status": "pass_for_pinned_baseline_and_cited_presentation_evidence",
   "baseline": {
@@ -223,14 +223,35 @@
     "review_scope": "supplied claims and repository evidence only"
   },
   "gazebo_demo": {
-    "status": "deferred_environment_unavailable",
-    "screenshots_captured": 0,
-    "display": null,
-    "wayland_display": null,
-    "x11_sockets": [],
-    "wayland_sockets": [],
-    "xvfb": null,
-    "gui_launch_attempted": false
+    "status": "captured",
+    "purpose": "presentation_demo_only",
+    "screenshots_captured": 2,
+    "screenshots": [
+      {
+        "path": "evidence/week4_seyeon/gazebo_demo/2026-11-01_run01/gazebo_navigation_01.png",
+        "sha256": "0d18ec1805e7e68a692813dba09b380f2e10f6c10a266edd6b6d70224ea5fbf2"
+      },
+      {
+        "path": "evidence/week4_seyeon/gazebo_demo/2026-11-01_run01/gazebo_navigation_02.png",
+        "sha256": "a02e0b20485c9959d86822ad0e9ea26dc6be92a4f15123b083281a271595e637"
+      }
+    ],
+    "video": {
+      "path": "gazebo_navigation_live.mp4",
+      "fps": 5,
+      "frames": 176,
+      "duration_seconds": 35.2
+    },
+    "directory": "evidence/week4_seyeon/gazebo_demo/2026-11-01_run01",
+    "sealed_files_verified": 12,
+    "manifest_sha256": "bd93ba88aae55e1f4f6ac938addbc41b85b55b156cb180de57c025eb71d54a98",
+    "maximum_simulated_displacement_metres": 3.3110197751751094,
+    "accepted_goals": 2,
+    "completed_goals": 1,
+    "gui_launch_attempted": true,
+    "baseline_quantitative_capture_modified": false
   },
-  "simulation_rerun": false
+  "baseline_capture_rerun": false,
+  "presentation_demo_rerun": true,
+  "simulation_started_by_verifier": false
 }

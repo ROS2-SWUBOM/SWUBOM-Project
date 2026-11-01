@@ -9,7 +9,7 @@
 | 봉인 공식 apt 런타임 수치 정리 | 완료 | [발표용 수치·문구](runtime_slides.md) |
 | v2 수치·용어 사실 확인 | 제공된 수치 및 저장소 근거 대조 완료 | [발표 사실 확인표](presentation_fact_check.md) |
 | 민서 슬라이드 파일 전체 리뷰 | 초안 파일 미제공으로 대기 | 사실 확인표를 초안에 적용 |
-| Gazebo 화면 캡처 | 환경 확인 후 생략 조건 적용; 확보 0장 | [시연 환경 확인·촬영 절차](gazebo_demo.md) |
+| Gazebo 화면 캡처 | 보완 완료: 실제 화면 2장 + 약 35초 영상 | [시연 결과·촬영 절차](gazebo_demo.md) |
 
 ## 승인 대상
 
@@ -27,10 +27,11 @@
 
 저장소 루트에서 실행한다. 시뮬레이터를 띄우거나 데이터를 재수집하지 않는다.
 이번 작업에서 아래 검증 스크립트가 통과했고, 공식 캡처 증거 테스트는 **4 passed**였다.
+Gazebo 보완 후에는 시연 무결성·변조 거부 테스트 2개를 더해 **6 passed**를 확인했다.
 
 ```bash
 python3 -B scripts/verify_seyeon_week4.py
-python3 -B -m pytest -q -p no:cacheprovider tests/unit/test_official_nav2_evidence.py
+python3 -B -m pytest -q -p no:cacheprovider tests/unit/test_official_nav2_evidence.py tests/unit/test_gazebo_demo_evidence.py
 ```
 
 검증 JSON을 다시 저장할 때는 봉인 디렉터리 밖을 사용한다.
@@ -51,6 +52,7 @@ v2 근거는 `14dba00548111fa770c957863cb3e015a453f389`의 Git 객체를 직접 
    SCTS 0.698, 관측 일치율 1.00 [0.566, 1.00], n=5로 표기한다.
 3. `bt_navigator`의 `modeling_gap`을 안전성 검증이나 오제거 0건의 일반적 보장으로 해석하지 않는다.
 4. 실제 발표 초안 파일이 들어오면 사실 확인표를 적용한다. 현재는 초안 전체를 리뷰한 상태가 아니다.
-5. Gazebo 화면 캡처는 현재 환경에서 확보하지 못했다. 기존 봉인 수치와 시연용 새 화면은 구분한다.
+5. Gazebo 실제 주행 화면 2장과 약 35초 영상을 확보했다. `gazebo_demo.md`의 캡션을 사용하고,
+   이번 시연의 실시간 카운터와 기존 봉인 수치는 구분한다.
 
 한이음 제출에는 동결된 3주차 값만 사용하고 v2 결과는 발표의 “투고 이후 보완”에 사용한다.

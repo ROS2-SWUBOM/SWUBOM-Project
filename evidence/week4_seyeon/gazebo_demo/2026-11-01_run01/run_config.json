@@ -1,0 +1,20 @@
+{
+  "purpose": "presentation_demo_only",
+  "display": ":97",
+  "display_server": "Xvfb 21.1.4, 1600x1000x24, no TCP listening",
+  "rendering": "Mesa software rendering (LIBGL_ALWAYS_SOFTWARE=1)",
+  "ros_domain_id": 97,
+  "gazebo_master_uri": "http://127.0.0.1:11397",
+  "source_overlay_used": false,
+  "system_apt_installation_modified": false,
+  "launch_argv": [
+    "ros2", "launch", "nav2_bringup", "tb3_simulation_launch.py",
+    "headless:=False", "use_rviz:=False", "use_composition:=False", "use_sim_time:=True"
+  ],
+  "capture_command": "python3 -u -B scripts/capture_gazebo_demo.py --out evidence/week4_seyeon/gazebo_demo/2026-11-01_run01",
+  "official_model_archive_sha256": "15d88ccc2f8037bca0a1599a81ca7f2a24c6ab1ff9f427ff94b0dd5d8dede677",
+  "official_diagnostic_archive_sha256": "8687b9e56d001d02e622a8c62100e06ae277fe4209f0c32919cc9d3af3ea9ae0",
+  "initial_launch_note": "First GUI attempt lacked GAZEBO_RESOURCE_PATH; relaunch used capture_official_nav2.isolated_env, including /usr/share/gazebo-11 resources.",
+  "frozen_quantitative_capture": "evidence/nav2_official_apt/2026-10-16_run09",
+  "frozen_quantitative_capture_modified": false
+}

@@ -1,0 +1,208 @@
+{
+  "status": "captured",
+  "purpose": "presentation_demo_only",
+  "started_at": "2026-11-01T14:22:43.068200+09:00",
+  "finished_at": "2026-11-01T14:23:27.264715+09:00",
+  "baseline_capture_unchanged": "2026-10-16_run09",
+  "display": ":97",
+  "resolution": [
+    1600,
+    1000
+  ],
+  "domain_id": 97,
+  "gazebo_port": 11397,
+  "software_rendering": true,
+  "screen_capture": "PIL.ImageGrab of the actual X11 display; no compositing",
+  "telemetry_panel": "live_state.json measured by the ROS observer, displayed in a real xterm window",
+  "lifecycle": {
+    "/amcl": {
+      "id": 3,
+      "label": "active"
+    },
+    "/map_server": {
+      "id": 3,
+      "label": "active"
+    },
+    "/controller_server": {
+      "id": 3,
+      "label": "active"
+    },
+    "/smoother_server": {
+      "id": 3,
+      "label": "active"
+    },
+    "/planner_server": {
+      "id": 3,
+      "label": "active"
+    },
+    "/behavior_server": {
+      "id": 3,
+      "label": "active"
+    },
+    "/bt_navigator": {
+      "id": 3,
+      "label": "active"
+    },
+    "/waypoint_follower": {
+      "id": 3,
+      "label": "active"
+    },
+    "/velocity_smoother": {
+      "id": 3,
+      "label": "active"
+    }
+  },
+  "screenshots": [
+    {
+      "path": "gazebo_navigation_01.png",
+      "captured_at": "2026-11-01T14:22:58.228134+09:00",
+      "live_state": {
+        "updated_at": "2026-11-01T14:22:57.987698+09:00",
+        "elapsed": 6.887408012999913,
+        "traffic_counts": {
+          "/cmd_vel": 142,
+          "/cmd_vel_nav": 142
+        },
+        "nonzero_cmd_vel": 142,
+        "latest_cmd_vel": {
+          "received_monotonic": 2717.996573567,
+          "received_at": "2026-11-01T14:22:57.960690+09:00",
+          "topic": "/cmd_vel",
+          "linear_x": 0.24631578947368427,
+          "linear_y": 0.0,
+          "angular_z": 0.05263157894736836
+        },
+        "pose": {
+          "received_at": "2026-11-01T14:22:57.983448+09:00",
+          "x": -0.3928866371640208,
+          "y": -0.5748201454197694
+        },
+        "displacement": 1.6087353952096026,
+        "accepted_goals": 1,
+        "succeeded_goals": 0
+      }
+    },
+    {
+      "path": "gazebo_navigation_02.png",
+      "captured_at": "2026-11-01T14:23:13.197317+09:00",
+      "live_state": {
+        "updated_at": "2026-11-01T14:23:13.084160+09:00",
+        "elapsed": 21.983791696000026,
+        "traffic_counts": {
+          "/cmd_vel": 444,
+          "/cmd_vel_nav": 444
+        },
+        "nonzero_cmd_vel": 444,
+        "latest_cmd_vel": {
+          "received_monotonic": 2733.095789226,
+          "received_at": "2026-11-01T14:23:13.059906+09:00",
+          "topic": "/cmd_vel",
+          "linear_x": 0.26,
+          "linear_y": 0.0,
+          "angular_z": -0.052631578947368474
+        },
+        "pose": {
+          "received_at": "2026-11-01T14:23:13.065732+09:00",
+          "x": 0.21215535093337934,
+          "y": -0.5613922470506325
+        },
+        "displacement": 2.212888319976297,
+        "accepted_goals": 2,
+        "succeeded_goals": 1
+      }
+    }
+  ],
+  "video": {
+    "path": "gazebo_navigation_live.mp4",
+    "fps": 5,
+    "frames": 176,
+    "duration_seconds": 35.2
+  },
+  "last_live_state": {
+    "updated_at": "2026-11-01T14:23:26.102034+09:00",
+    "elapsed": 35.00157553600002,
+    "traffic_counts": {
+      "/cmd_vel": 704,
+      "/cmd_vel_nav": 705
+    },
+    "nonzero_cmd_vel": 704,
+    "latest_cmd_vel": {
+      "received_monotonic": 2746.100271143,
+      "received_at": "2026-11-01T14:23:26.064388+09:00",
+      "topic": "/cmd_vel",
+      "linear_x": 0.0,
+      "linear_y": 0.0,
+      "angular_z": -0.26315789473684215
+    },
+    "pose": {
+      "received_at": "2026-11-01T14:23:26.084127+09:00",
+      "x": -1.801706834552114,
+      "y": -0.5258464222037816
+    },
+    "displacement": 0.1998527190444436,
+    "accepted_goals": 2,
+    "succeeded_goals": 1
+  },
+  "goals": [
+    {
+      "accepted_at": "2026-11-01T14:22:50.818479+09:00",
+      "accepted_monotonic": 2710.854369783,
+      "x": 1.5,
+      "y": -0.5,
+      "accepted": true,
+      "finished_at": "2026-11-01T14:23:05.609931+09:00",
+      "finished_monotonic": 2725.645817657,
+      "status": 4
+    },
+    {
+      "accepted_at": "2026-11-01T14:23:05.662932+09:00",
+      "accepted_monotonic": 2725.698823249,
+      "x": -2.0,
+      "y": -0.5,
+      "accepted": true,
+      "cancel_requested_by_capture": true,
+      "cancel_accepted": true
+    }
+  ],
+  "environment": {
+    "AMENT_PREFIX_PATH": "/opt/ros/humble",
+    "ROS_DOMAIN_ID": "97",
+    "GAZEBO_MASTER_URI": "http://127.0.0.1:11397",
+    "GAZEBO_MODEL_PATH": "/home/swubom/swubom_week4_reconcile/output/gazebo_demo_env/tb3/opt/ros/humble/share/turtlebot3_gazebo/models:/usr/share/gazebo-11/models",
+    "LD_LIBRARY_PATH": "/home/swubom/swubom_week4_reconcile/output/gazebo_demo_env/diagnostic/opt/ros/humble/lib:/usr/lib/x86_64-linux-gnu/gazebo-11/plugins:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/x86_64-linux-gnu:/opt/ros/humble/lib"
+  },
+  "apt_archives": [
+    {
+      "path": "libutempter0_1.2.1-2build2_amd64.deb",
+      "sha256": "2c723c398879c7502cac4bdba4b2369e99c0bd822fc57158ffd07b1346f1ba91"
+    },
+    {
+      "path": "libxdo3_1%3a3.20160805.1-4_amd64.deb",
+      "sha256": "69432493950855718836e1aadc4c490c103f35b0c5dacc0e28a0f55fc21d2613"
+    },
+    {
+      "path": "ros-humble-diagnostic-updater_4.0.7-1jammy.20260907.223805_amd64.deb",
+      "sha256": "8687b9e56d001d02e622a8c62100e06ae277fe4209f0c32919cc9d3af3ea9ae0"
+    },
+    {
+      "path": "ros-humble-turtlebot3-gazebo_2.3.8-1jammy.20260915.233431_amd64.deb",
+      "sha256": "15d88ccc2f8037bca0a1599a81ca7f2a24c6ab1ff9f427ff94b0dd5d8dede677"
+    },
+    {
+      "path": "xbitmaps_1.1.1-2.1ubuntu1_all.deb",
+      "sha256": "503c73cff5d89bfcddb667388cfc0af8c14e27f8c935eebc2c5aa7ec45988196"
+    },
+    {
+      "path": "xdotool_1%3a3.20160805.1-4_amd64.deb",
+      "sha256": "93198ce669e04f9b9d79f5e5e2d0fcd89fe411e7a7ebc948e9f4cbb563f62967"
+    },
+    {
+      "path": "xterm_372-1ubuntu1_amd64.deb",
+      "sha256": "360cabbf6213ef532cdbf59d5162e78b5de2d566f86298c26f0849c2491b5c89"
+    },
+    {
+      "path": "xvfb_2%3a21.1.4-2ubuntu1.7~22.04.16_amd64.deb",
+      "sha256": "f857020815dd091b4331cc45b37550a92480178c2931c76b486af2202e4271ec"
+    }
+  ]
+}

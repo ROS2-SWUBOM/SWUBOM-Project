@@ -11,9 +11,7 @@ from datetime import datetime
 import hashlib
 import json
 import math
-import os
 from pathlib import Path
-import shutil
 import subprocess
 import sys
 from zoneinfo import ZoneInfo
@@ -48,6 +46,51 @@ def require(condition, message):
 
 def read_json(path):
     return json.loads(path.read_text())
+
+
+def verify_demo(directory):
+    manifest = read_json(directory / "SHA256SUMS.json")
+    sealed_paths = set()
+    for entry in manifest["files"]:
+        path = directory / entry["path"]
+        require(path.resolve().is_relative_to(directory.resolve()), "Demo seal path escapes run directory")
+        require(path.is_file() and sha(path.read_bytes()) == entry["sha256"],
+                f"Demo hash mismatch: {entry['path']}")
+        sealed_paths.add(entry["path"])
+    actual = {str(path.relative_to(directory)) for path in directory.rglob("*")
+              if path.is_file() and path.name != "SHA256SUMS.json"}
+    require(sealed_paths == actual, "Demo seal does not cover exactly the current files")
+    summary = read_json(directory / "summary.json")
+    require(summary["status"] == "captured" and summary["purpose"] == "presentation_demo_only",
+            "Demo capture did not succeed")
+    require(len(summary["screenshots"]) == 2, "Two demo screenshots are required")
+    screenshots = []
+    for shot in summary["screenshots"]:
+        require(shot["path"] in sealed_paths, "Screenshot missing from demo seal")
+        data = (directory / shot["path"]).read_bytes()
+        require(data.startswith(b"\x89PNG\r\n\x1a\n") and
+                [int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big")] == [1600, 1000],
+                "Screenshot is not a 1600x1000 PNG")
+        screenshots.append({"path": str((directory / shot["path"]).relative_to(ROOT)), "sha256": sha(data)})
+    require(summary["video"]["path"] in sealed_paths, "Video missing from demo seal")
+    frames = read_json(directory / "video_frames.json")
+    require(len(frames) == summary["video"]["frames"] and len(frames) >= 100, "Video frame log is incomplete")
+    odometry = read_json(directory / "odometry_samples.json")
+    displacement = max(math.hypot(row["x"] - odometry[0]["x"], row["y"] - odometry[0]["y"]) for row in odometry)
+    require(displacement >= 0.2, "Demo does not demonstrate robot motion")
+    traffic = read_json(directory / "traffic_samples.json")
+    require(any(row["topic"] == "/cmd_vel" and abs(row["linear_x"]) + abs(row["angular_z"]) > 1e-6
+                for row in traffic), "Demo has no nonzero /cmd_vel traffic")
+    goals = read_json(directory / "goal_events.json")
+    require(any(goal.get("status") == 4 for goal in goals), "Demo has no completed navigation goal")
+    return {"status": "captured", "purpose": "presentation_demo_only", "screenshots_captured": 2,
+            "screenshots": screenshots, "video": summary["video"],
+            "directory": str(directory.relative_to(ROOT)), "sealed_files_verified": len(sealed_paths),
+            "manifest_sha256": sha((directory / "SHA256SUMS.json").read_bytes()),
+            "maximum_simulated_displacement_metres": displacement,
+            "accepted_goals": sum(goal.get("accepted", False) for goal in goals),
+            "completed_goals": sum(goal.get("status") == 4 for goal in goals),
+            "gui_launch_attempted": True, "baseline_quantitative_capture_modified": False}
 
 
 def run():
@@ -137,7 +180,7 @@ def run():
     require(approval["approved_snapshot"] == BASELINE and approval["snapshot_manifest"]["sha256"] == sha(frozen_manifest_bytes),
             "Approval targets a different snapshot")
 
-    runtime_dir = Path(os.environ.get("XDG_RUNTIME_DIR", "/run/user/1000"))
+    demo = verify_demo(ROOT / "evidence/week4_seyeon/gazebo_demo/2026-11-01_run01")
     return {
         "schema": "seyeon-week4-verification-1.0",
         "verified_at": datetime.now(ZoneInfo("Asia/Seoul")).isoformat(),
@@ -160,12 +203,10 @@ def run():
                "d8_counts": audit["counts"],
                "merged_into_working_head": subprocess.run(["git", "merge-base", "--is-ancestor", V2, "HEAD"], cwd=ROOT).returncode == 0},
         "presentation_draft": {"status": "not_provided", "review_scope": "supplied claims and repository evidence only"},
-        "gazebo_demo": {"status": "deferred_environment_unavailable", "screenshots_captured": 0,
-                        "display": os.environ.get("DISPLAY"), "wayland_display": os.environ.get("WAYLAND_DISPLAY"),
-                        "x11_sockets": sorted(str(p) for p in Path("/tmp/.X11-unix").glob("X*")),
-                        "wayland_sockets": sorted(str(p) for p in runtime_dir.glob("wayland-*")),
-                        "xvfb": shutil.which("Xvfb"), "gui_launch_attempted": False},
-        "simulation_rerun": False,
+        "gazebo_demo": demo,
+        "baseline_capture_rerun": False,
+        "presentation_demo_rerun": True,
+        "simulation_started_by_verifier": False,
     }
 
 
