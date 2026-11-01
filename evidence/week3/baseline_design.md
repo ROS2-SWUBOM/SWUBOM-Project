@@ -4,11 +4,26 @@
 
 ## 상태
 
-**서명 외 기술 작업 완료 — 사람 승인 대기.** 공식 apt 캡처의 idle/navigation,
+**Week 3 동결 스냅샷 승인 완료 — 2026-11-01 세연 사용자 요청에 따라 대리 기록.** 공식 apt 캡처의 idle/navigation,
 원본 재대조, 인벤토리·SBOM 무결성, 매핑 기술 검토를 완료했다.
-이 문서는 자동 산출물의 재현성과
-매핑 근거를 고정한다. `approved_by`와 `approved_at`가 비어 있는 동안에는
-"서명된 기준선" 또는 "사람 승인 완료"라고 표현하지 않는다.
+승인 대상은 `acd130ade9760da986d05d186a1a8d849dc54810`에 보존된
+`nav2-humble-apt-20261016-core-v1`이며, 변경 중인 브랜치 HEAD 전체가 아니다.
+자동 검증과 사용자 승인 요청에 따른 대리 기록을 구분한다.
+현재 승인 기록은 [세연 Week 4 승인 기록](../week4_seyeon/approval_record.json)을 따른다.
+기존 `week3_baseline_audit`의 `human_signoff: null` 등은 당시의 기술 검토 기록으로 보존한다.
+
+## 승인 스냅샷과 현재 브랜치의 차이
+
+동결 커밋의 `BASELINE_SHA256SUMS.json` 58개 항목과 공식 apt 캡처 봉인 227개 파일을
+다시 검증했다. 동결 manifest SHA-256은
+`a83cec969d4f7ba689951b2bb1c6962aad93396c6dc9da4b8635caa3d81e097e`이다.
+재검증 결과와 실행 절차는 [세연 Week 4 인계서](../week4_seyeon/README.md)에 있다.
+
+현재 브랜치의 `config/critical_interfaces_nav2_d9.yaml`에는 Week 4 설정 참조가
+추가되어 아래 동결 해시와 다르다. 이 파일로 재생성한 결과는 이번 Week 3 승인에
+포함하지 않는다. 동결 설정은 위 커밋의 동일 경로를 사용한다.
+현재의 ablation 문서·승인표도 이후 문서 갱신을 포함한다.
+이 차이를 감추기 위해 과거 manifest를 다시 봉인하지 않는다.
 
 ## 고정 대상
 
@@ -22,7 +37,7 @@
 | 최종 그래프 | [`graph_final.json`](graph_final.json), SHA-256 `cbe75e205fa1e1d1de5fbf2f6e3eb694cdb7c247b0c8c277fffdc5d420dff4b9` |
 | 최종 Stage 5 결과 | [`stage5_final.json`](stage5_final.json), SHA-256 `e8420d488e576596f582a4b9a3844ed5745b3c219ab410acb7d55b83edb25500` |
 | 최종 평가 | [`stage5_eval_final.json`](stage5_eval_final.json), SHA-256 `531516163f8c6aa2f0362bf598274ed56934aca9d23cfa030320906af592eed2` |
-| D9 구성 설정 | [`critical_interfaces_nav2_d9.yaml`](../../config/critical_interfaces_nav2_d9.yaml), SHA-256 `ad23ebb0e5b78194e79009da3471d7a2b3954a8a826cac6b51b199d5949b5948` |
+| D9 구성 설정 | [동결 커밋의 `critical_interfaces_nav2_d9.yaml`](https://github.com/ROS2-SWUBOM/SWUBOM-Project/blob/acd130ade9760da986d05d186a1a8d849dc54810/config/critical_interfaces_nav2_d9.yaml), SHA-256 `ad23ebb0e5b78194e79009da3471d7a2b3954a8a826cac6b51b199d5949b5948` |
 | 그래프 구현 기준 | `e465d6e` (D11), `9f63788` (artifact provenance) |
 | 재대조 기준 | `9e01575` |
 
@@ -143,9 +158,10 @@ node 매핑 21개 검토는 [`mapping_verification.json`](../week3_baseline_audi
 | 역할 | 검토 범위 | 승인자 | 승인 시각 (KST) | 서명/commit |
 | --- | --- | --- | --- | --- |
 | 자동 기술 검토 (Codex) | 공식 apt capture, artifact hash, D8/D11/D9, 매핑 21개·plugin 7개·remapping 3개 | 완료 (자동 검토, 사람 승인 아님) | 2026-10-16 | `week3_baseline_audit`의 봉인 manifest |
-| 기술 검토자 (재희) | D9 7개 plugin-host mapping, D11 제외 정책 | 한재희 | 2026-10-27 11:55 KST | `5cf5fc3T` |
-| 기준선 관리자 (세연) | artifact hash, 범위, 예외 사유, 문서 완결성 | _pending_ | _pending_ | _pending_ |
-| 최종 승인자 | 기준선 사용 승인 | _pending_ | _pending_ | _pending_ |
+| 기술 검토자 (재희) | D9 7개 plugin-host mapping, D11 제외 정책 | 한재희 | 2026-10-27 11:55 KST | 기존 승인 `e47b314` |
+| 기준선 관리자 (세연) | 동결 스냅샷 artifact hash, 범위, 예외 사유, 문서 완결성 | 세연 (사용자 요청에 따른 Codex 대리 기록) | 2026-11-01 KST | [승인 기록](../week4_seyeon/approval_record.json) |
+| 최종 승인자 | 위 Week 3 동결 스냅샷의 기준선 사용 승인 | 세연 (사용자 요청에 따른 Codex 대리 기록) | 2026-11-01 KST | [승인 기록](../week4_seyeon/approval_record.json) |
 
-승인은 위 세 행이 모두 채워지고, 승인 뒤 그래프/config/hash가 변경되지 않았을 때만
-유효하다. 변경 시 새 기준선 ID와 새 승인 기록을 생성한다.
+승인은 위 세 행에 기록된 동결 스냅샷에 한해 유효하다. 그래프/config/hash가 달라진
+산출물은 새 기준선 ID와 새 승인 기록이 필요하다. 이 기록은 사용자 지시에 따른
+승인 기입이며, 자동 검증자가 사람의 직접 검토나 암호학적 전자서명을 수행했다는 뜻이 아니다.

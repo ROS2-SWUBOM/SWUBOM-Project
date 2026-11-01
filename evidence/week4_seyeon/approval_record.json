@@ -1,0 +1,38 @@
+{
+  "schema": "seyeon-baseline-approval-1.0",
+  "baseline_id": "nav2-humble-apt-20261016-core-v1",
+  "approved_snapshot": "acd130ade9760da986d05d186a1a8d849dc54810",
+  "approved_by": "세연",
+  "approved_at": "2026-11-01",
+  "approval_timezone": "Asia/Seoul",
+  "approval_status": "approved_for_pinned_week3_snapshot",
+  "roles": ["baseline_manager", "final_approver"],
+  "recorded_by": "Codex acting on the user's explicit request in this conversation",
+  "authorization": "사용자가 세연 역할 수행, 기준선 승인 서명 및 push를 요청함. 기존 역할표의 세연 행 및 최종 승인 행을 이 요청에 따라 대리 기록함.",
+  "signature_kind": "user_authorized_delegated_record_not_cryptographic_signature",
+  "prior_technical_approval": {
+    "approved_by": "한재희",
+    "approval_commit": "e47b314826953b70606d72a8affd6edd1f7967c2",
+    "scope": "D9 7 plugin-host mappings and D11 exclusion policy"
+  },
+  "snapshot_manifest": {
+    "path": "evidence/week3_baseline_audit/BASELINE_SHA256SUMS.json",
+    "sha256": "a83cec969d4f7ba689951b2bb1c6962aad93396c6dc9da4b8635caa3d81e097e",
+    "entries": 58
+  },
+  "capture_manifest": {
+    "path": "evidence/nav2_official_apt/2026-10-16_run09/SHA256SUMS.json",
+    "sha256": "695023d73322273cd3b6354b55b5abd17737510a431a56ccf8b217484234f715",
+    "entries": 227
+  },
+  "verification": "verification.json",
+  "scope_and_exceptions": [
+    "Only the pinned Week 3 snapshot is approved; the current Week 4 configuration is not covered.",
+    "Official apt TurtleBot3 + Nav2 Gazebo core profile; two partial scenarios; no physical robot experiment.",
+    "38 apt packages; 21 mapped nodes; five TF listeners retain null ownership.",
+    "Week 3 source-final graph is a cross-distribution comparison, not an apt C++ source reconstruction.",
+    "RViz was not launched; collision_monitor and keepout extension nodes are outside the official core profile.",
+    "Stage 4 is semantic-equivalent, not the original byte artifact; repeated endpoints are not independent samples.",
+    "Week 4 v2 results and BT/action-chain modeling limitations remain separate presentation evidence."
+  ]
+}

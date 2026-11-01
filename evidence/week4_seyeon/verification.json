@@ -1,0 +1,236 @@
+{
+  "schema": "seyeon-week4-verification-1.0",
+  "verified_at": "2026-11-01T14:12:01.600507+09:00",
+  "verified_by": "Codex automated verification; user authorization recorded separately",
+  "status": "pass_for_pinned_baseline_and_cited_presentation_evidence",
+  "baseline": {
+    "id": "nav2-humble-apt-20261016-core-v1",
+    "snapshot": "acd130ade9760da986d05d186a1a8d849dc54810",
+    "manifest_sha256": "a83cec969d4f7ba689951b2bb1c6962aad93396c6dc9da4b8635caa3d81e097e",
+    "verified_entries": 58,
+    "working_week3_data_files_verified": 3,
+    "historical_working_manifest_entries": 59,
+    "historical_working_manifest_drift": [
+      {
+        "path": "config/critical_interfaces_nav2_d9.yaml",
+        "manifest_sha256": "ad23ebb0e5b78194e79009da3471d7a2b3954a8a826cac6b51b199d5949b5948",
+        "working_sha256": "ddbf753549a07625a8366111e5d22919f43e2e6475db323cf36c090fb8047119"
+      },
+      {
+        "path": "evidence/week3/ablation_d8_d11_d9.md",
+        "manifest_sha256": "359a7010f2abf24d2eafde47891a43ba28b68fd4a42ec923dfe11955d7d8877a",
+        "working_sha256": "ddabf9234f8aa7cb123d03694837c8fe11c8bbf8898c17b9be007cbbe221f217"
+      },
+      {
+        "path": "evidence/week3/baseline_design.md",
+        "manifest_sha256": "c12e49d8f30bb7669238102345b0e3712d9a7b8c1b45a232914fda41bd16b748",
+        "working_sha256": "5ac9273e99a9209c8c2ed3cb379bae56e08db34c39f44515ab9ee2a06c8dd470"
+      }
+    ]
+  },
+  "official_capture": {
+    "manifest_sha256": "695023d73322273cd3b6354b55b5abd17737510a431a56ccf8b217484234f715",
+    "sealed_files_verified": 227,
+    "apt_ros_packages": 38,
+    "runtime_binary_inventory_matches": 11,
+    "plugin_composition_verified": 7,
+    "scenarios": {
+      "nav2_idle": {
+        "observation_window_seconds": 66.48869003198342,
+        "observed_nodes": 26,
+        "mapped_nodes": 21,
+        "unknown_nodes": 5,
+        "stage2_owned_nodes": 15,
+        "distinct_stage2_packages": 12,
+        "excluded_infra_endpoint_relations_on_mapped_nodes": 189,
+        "unresolved_ownership_endpoint_relations": 20,
+        "endpoint_relations": 242,
+        "cmd_vel_messages": 0,
+        "cmd_vel_nonzero_messages": 0,
+        "traffic": {
+          "/cmd_vel": {
+            "messages_received": 0,
+            "nonzero_messages_received": 0,
+            "observed_receiver_rate_per_wall_second": 0.0,
+            "observation": "not_observed_in_partial_capture"
+          },
+          "/cmd_vel_nav": {
+            "messages_received": 0,
+            "nonzero_messages_received": 0,
+            "observed_receiver_rate_per_wall_second": 0.0,
+            "observation": "not_observed_in_partial_capture"
+          }
+        },
+        "lifecycle_active_count": 9,
+        "capture_profile": "core",
+        "simulated_max_displacement_metres": 9.621969737094256e-05,
+        "navigation_feedback_span_seconds": 0
+      },
+      "nav2_navigating": {
+        "observation_window_seconds": 120.0126148830168,
+        "observed_nodes": 26,
+        "mapped_nodes": 21,
+        "unknown_nodes": 5,
+        "stage2_owned_nodes": 15,
+        "distinct_stage2_packages": 12,
+        "excluded_infra_endpoint_relations_on_mapped_nodes": 189,
+        "unresolved_ownership_endpoint_relations": 20,
+        "endpoint_relations": 242,
+        "cmd_vel_messages": 2396,
+        "cmd_vel_nonzero_messages": 2376,
+        "traffic": {
+          "/cmd_vel": {
+            "messages_received": 2396,
+            "nonzero_messages_received": 2376,
+            "observed_receiver_rate_per_wall_second": 19.96456791092769,
+            "observation": "traffic_observed"
+          },
+          "/cmd_vel_nav": {
+            "messages_received": 2373,
+            "nonzero_messages_received": 2366,
+            "observed_receiver_rate_per_wall_second": 19.77292139091461,
+            "observation": "traffic_observed"
+          }
+        },
+        "lifecycle_active_count": 9,
+        "capture_profile": "core",
+        "simulated_max_displacement_metres": 3.2374267257303764,
+        "navigation_feedback_span_seconds": 120.00795070201275
+      }
+    }
+  },
+  "goals": {
+    "accepted": 7,
+    "succeeded": 6,
+    "capture_stop_cancel_accepted": 1,
+    "last_goal_terminal_status_recorded": false
+  },
+  "v2": {
+    "snapshot": "14dba00548111fa770c957863cb3e015a453f389",
+    "files": {
+      "graph_final_v2.json": {
+        "reviewed_sha256": "8c7edc76a5d98069a8e9265e616b8d03b40b8c0eac8153eba266ddaf75965878",
+        "working_sha256": "4bfa0e5710ab7f537f50e79b3d0325911fb87bc6806f498afa75bfee244f6911"
+      },
+      "stage5_final_v2.json": {
+        "reviewed_sha256": "9a565ad8271c546214db3e2c35e0eb0bcc9e3edbdeaf9e30a534675a95e2fcd3",
+        "working_sha256": "62fc0f97cdd7753284b1b82c40e181b6a69d4baf3c2affe6721ee39f95491a3e"
+      }
+    },
+    "nodes": 249,
+    "edges": 1075,
+    "keyword_edges": 0,
+    "reachable_findings": {
+      "in_scope": 5,
+      "rviz_out_of_scope": 1
+    },
+    "reported_paths": {
+      "in_scope": 9,
+      "rviz_out_of_scope": 1
+    },
+    "scts": {
+      "behavior_trust": 0.625,
+      "impact_trust": 0.7469,
+      "final_scts": 0.69814,
+      "behavior_weight": 0.4,
+      "impact_weight": 0.6,
+      "analysis_status": "complete",
+      "reachable": 6,
+      "reachable_packages": [
+        "dwb_core",
+        "nav2_behaviors",
+        "nav2_controller",
+        "nav2_rviz_plugins",
+        "nav2_velocity_smoother",
+        "nav2_waypoint_follower"
+      ],
+      "max_impact": 0.2531
+    },
+    "bt_navigator_audit_class": "modeling_gap",
+    "bt_navigator_impact_status": "verified_not_reachable",
+    "reconciliation_snapshot": "fe731042dae1d9944375d66edf43420aa070361d",
+    "reconciliation": {
+      "nav2_idle": {
+        "summary": {
+          "static_edges": 6,
+          "in_scope": 5,
+          "decidable": 5,
+          "confirmed_strict": 5,
+          "confirmed_lenient": 5,
+          "not_observed": 0,
+          "confirmation_rate_strict": 1.0,
+          "confirmation_rate_lenient": 1.0,
+          "ci95_strict": [
+            0.566,
+            1.0
+          ],
+          "decidable_ratio": 1.0,
+          "unknown_reasons": {
+            "out_of_scenario_scope": 1
+          }
+        },
+        "provenance": {
+          "static_sha256": "95107e7ef96611271f33c0d4f1ef7745adaf5d84905eecb997d7c34d36807d34",
+          "runtime_sha256": "16d9a55b54ae89affbb8e35e4c446b69174c9a7f236b0bd3351d7f0b47b4fa43",
+          "mapping_sha256": "96f86020ad57bee07a5230fcfc707f226f05e204c83267e6f1526ad94a4d737f",
+          "scenario_sha256": "2dfdd94371fb42a8c9770ae4630fb8559e8953565928ff5941c835b7dbd2e1c5",
+          "remappings_sha256": "b08380f7618af36e1b1bae69da9dba2b4ff511419575ebabf658e08fea47e702",
+          "static_path": "/home/swubom/ros2_sbom_project/output/reconcile/week4/graph_v2.json",
+          "runtime_path": "/home/swubom/ros2_sbom_project/output/reconcile/week4/data/nav2_idle_runtime_graph.json"
+        }
+      },
+      "nav2_navigating": {
+        "summary": {
+          "static_edges": 6,
+          "in_scope": 5,
+          "decidable": 5,
+          "confirmed_strict": 5,
+          "confirmed_lenient": 5,
+          "not_observed": 0,
+          "confirmation_rate_strict": 1.0,
+          "confirmation_rate_lenient": 1.0,
+          "ci95_strict": [
+            0.566,
+            1.0
+          ],
+          "decidable_ratio": 1.0,
+          "unknown_reasons": {
+            "out_of_scenario_scope": 1
+          }
+        },
+        "provenance": {
+          "static_sha256": "95107e7ef96611271f33c0d4f1ef7745adaf5d84905eecb997d7c34d36807d34",
+          "runtime_sha256": "3fdde44c4ca92008ea434aeff62c04d3a6bc740d7ce00e0ea51e8b1c9c05fb8a",
+          "mapping_sha256": "96f86020ad57bee07a5230fcfc707f226f05e204c83267e6f1526ad94a4d737f",
+          "scenario_sha256": "3c3687602cae9d2e7652955370e37fd0060105074eb210f9063390ba55fff7d8",
+          "remappings_sha256": "b08380f7618af36e1b1bae69da9dba2b4ff511419575ebabf658e08fea47e702",
+          "static_path": "/home/swubom/ros2_sbom_project/output/reconcile/week4/graph_v2.json",
+          "runtime_path": "/home/swubom/ros2_sbom_project/output/reconcile/week4/data/nav2_navigating_runtime_graph.json"
+        }
+      }
+    },
+    "d8_counts": {
+      "no_runtime_node": 19,
+      "restored_by_source_evidence": 4,
+      "runtime_no_critical_use": 6,
+      "modeling_gap": 1,
+      "config_dependent": 1
+    },
+    "merged_into_working_head": false
+  },
+  "presentation_draft": {
+    "status": "not_provided",
+    "review_scope": "supplied claims and repository evidence only"
+  },
+  "gazebo_demo": {
+    "status": "deferred_environment_unavailable",
+    "screenshots_captured": 0,
+    "display": null,
+    "wayland_display": null,
+    "x11_sockets": [],
+    "wayland_sockets": [],
+    "xvfb": null,
+    "gui_launch_attempted": false
+  },
+  "simulation_rerun": false
+}
