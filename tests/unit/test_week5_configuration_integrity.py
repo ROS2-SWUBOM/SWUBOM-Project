@@ -5,6 +5,7 @@ import pytest
 from ros2_sbom.collectors.hash_collector import compute_sha256
 from ros2_sbom.collectors.runtime_surface_collector import collect_runtime_surface
 from tools_week5.scan_integrity import scan
+from tools_week5.run_nav2_experiment import prepare_target, BASELINE, PINNED_SHA256
 
 
 def test_configuration_collection_is_package_scoped(tmp_path):
@@ -52,3 +53,23 @@ def test_scan_rejects_changed_baseline_and_missing_target(tmp_path):
     target.unlink()
     with pytest.raises(FileNotFoundError):
         scan(target, baseline, expected, "demo", "1.0", tmp_path / "missing")
+
+
+def test_frozen_week5_mutations_change_only_the_declared_condition(tmp_path):
+    original = BASELINE.read_bytes()
+    assert compute_sha256(BASELINE) == PINNED_SHA256
+    target = tmp_path / "active.yaml"
+    normal = prepare_target("E1", target)
+    assert normal == PINNED_SHA256
+    comment = prepare_target("E2", target)
+    assert comment != normal
+    assert target.read_bytes() == original + b"\n# WEEK5 E2 comment-only change\n"
+    changed = prepare_target("E3", target)
+    assert changed != normal and changed != comment
+    assert target.read_bytes() == original.replace(
+        b"    max_velocity: [0.26, 0.0, 1.0]",
+        b"    max_velocity: [0.078, 0.0, 1.0]",
+    )
+    restored = prepare_target("E4", target)
+    assert restored == PINNED_SHA256
+    assert target.read_bytes() == original
