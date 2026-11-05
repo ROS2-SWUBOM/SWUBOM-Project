@@ -29,3 +29,7 @@ sbomqs_*.tar.gz
 syft_result.json
 trivy_result.json
 .venv/
+experiments/week5/**/raw/*.db3
+experiments/week5/**/raw/*.mcap
+experiments/week5/**/raw/*.bag
+experiments/week5/**/raw/*.mp4
