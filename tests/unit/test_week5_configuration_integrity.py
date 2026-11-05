@@ -5,7 +5,9 @@ import pytest
 from ros2_sbom.collectors.hash_collector import compute_sha256
 from ros2_sbom.collectors.runtime_surface_collector import collect_runtime_surface
 from tools_week5.scan_integrity import scan
-from tools_week5.run_nav2_experiment import prepare_target, BASELINE, PINNED_SHA256
+from tools_week5.run_nav2_experiment import (
+    prepare_target, BASELINE, PINNED_SHA256, E5_BASELINE, E5_PINNED_SHA256,
+)
 
 
 def test_configuration_collection_is_package_scoped(tmp_path):
@@ -73,3 +75,16 @@ def test_frozen_week5_mutations_change_only_the_declared_condition(tmp_path):
     restored = prepare_target("E4", target)
     assert restored == PINNED_SHA256
     assert target.read_bytes() == original
+
+
+def test_e5_changes_only_imu_sensor_noise_mean(tmp_path):
+    original = E5_BASELINE.read_bytes()
+    assert compute_sha256(E5_BASELINE) == E5_PINNED_SHA256
+    target = tmp_path / "waffle.model"
+    assert prepare_target("E5", target) != E5_PINNED_SHA256
+    old = (b'              <z>\n                <noise type="gaussian">\n'
+           b'                  <mean>0.0</mean>\n                  <stddev>2e-4</stddev>')
+    assert original.count(old) == 1
+    assert target.read_bytes() == original.replace(
+        old, old.replace(b"<mean>0.0</mean>", b"<mean>0.2</mean>"), 1)
+    assert target.read_bytes().count(b"<mean>0.2</mean>") == 1

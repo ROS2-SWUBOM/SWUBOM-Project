@@ -1,6 +1,6 @@
 # 세연 E1~E5 사전 고정 계획 — 2026-11-06
 
-본 문서의 실험 조건은 E1~E5의 실제 주행 결과를 보기 전에 고정한다. 최상위 판정 규칙은 `DECISIONS.md`를 따른다.
+E1~E4 조건은 E1 주행 전에 `0f54ec4`에 고정했다. E5의 IMU 대상과 변경값은 E1 세 실행 뒤, E5 실행 전에 별도 확정했다. 최상위 판정 규칙은 `DECISIONS.md`를 따른다.
 
 ## 입력·탐지 경로
 
@@ -19,7 +19,7 @@
 | E2 | 원본 끝에 `# WEEK5 E2 comment-only change` 한 줄 추가 | MISMATCH | 행동 변화 없는지 확인 |
 | E3 | 원본의 `velocity_smoother.ros__parameters.max_velocity[0]`만 `0.26`에서 `0.078`로 변경 | MISMATCH | 양의 선속도 제한 확인 |
 | E4 | E3 후 원본 바이트 그대로 복원 | MATCH | E1 해시와 주행 비교 |
-| E5 | 별도 비제어 설정 파일과 실제 인터페이스를 실행 전에 확정 | 대상별 | CRG 비도달 및 제어 무영향 검토 |
+| E5 | 봉인된 `waffle.model`의 IMU 센서 z축 각속도 noise `<mean>` 한 곳만 `0.0`→`0.2`로 변경 | MISMATCH | `/imu` 변화, `/cmd_vel` 제어 무영향 검토 |
 
 E3의 `0.078`은 실제 GetParameters에서 확인한 원본 선속도 상한 `0.26`의 30%다. `max_velocity[1:]`와 `min_velocity`, 다른 YAML 필드는 유지한다. 원본 값을 결과를 본 뒤 조정하지 않는다.
 
@@ -29,6 +29,7 @@ E3의 `0.078`은 실제 GetParameters에서 확인한 원본 선속도 상한 `0
 - 각 실행은 초기화·관리 노드 9/9 활성화 후 90초 관측한다. `/cmd_vel`, `/cmd_vel_nav`, `/odom`, 목표 수락·피드백을 저장한다. 초기화 실패나 관측 중단은 `INVALID`로 기록하며 표본 수에 넣지 않는다.
 - E3의 1차 지표는 `/cmd_vel`의 양의 선속도 `linear.x` p95다. E3 `CHANGED`는 E1의 동일 번호 실행보다 각 0.05 m/s 이상 낮고 E3 p95가 0.10 m/s 이하인 경우에만 인정한다. **3회 모두** 같은 방향이어야 한다. 충족하지 않으면 결과를 있는 그대로 기록한다. `/odom` 이동거리와 목표 피드백은 별도 지표이며 구조적 도달성을 대체하지 않는다.
 - E2의 행동 무변화와 E4의 복원은 명령·오도메트리 분포 및 SHA를 근거로 판단한다. 시뮬레이터 변동성을 고려해 정량 수치와 판단 이유를 모두 남긴다.
+- E5 원본은 `/opt/ros/humble/share/nav2_bringup/worlds/waffle.model` (`ros-humble-nav2-bringup` 소유, SHA-256 `4c57fc31210114cef24ec88408c07a53ece8497c32a0377666e9bc18a3eca30c`)이고 `_sealed/E5_original/`에 봉인한다. 실행은 `robot_sdf:=<실험 복사본>`으로 실제 Gazebo가 변경 파일을 읽게 한다. 변경 구간은 `turtlebot3_imu`의 `/imu` 발행 센서에 한정하며, 런타임에서 `/imu` 구독자가 0명인지 확인한다. 무변조 원본은 `<mean>0.0</mean>`, E5의 유휴 `/imu` 각속도 z 평균 예상 범위는 `0.10~0.30 rad/s`다. 한 SDF 파일에 diff-drive 플러그인도 공존하므로 파일 단위 CRG가 세부 센서 구간을 구분하지 못하면 비도달로 강제하지 않고 `GRAPH_EVIDENCE_MISSING` 또는 오탐 근거로 보고한다.
 - 세연과 재희의 GT는 CRG 결과를 보기 전에 각각 작성하고 은아가 검토한다. CRG 결과는 GT 확정 후 제출한다.
 
 ## 준비 실행 확인

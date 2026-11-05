@@ -24,7 +24,9 @@ from tools_week5.scan_integrity import scan
 
 BASELINE = ROOT / "experiments/week5/_sealed/E1_original/nav2_params.yaml"
 PINNED_SHA256 = "21f6a890657da341a854efce403c895304a3ebc1a8f91f466348e720f2641380"
-EXPECTED_MAX = {"E1": 0.26, "E2": 0.26, "E3": 0.078, "E4": 0.26}
+E5_BASELINE = ROOT / "experiments/week5/_sealed/E5_original/waffle.model"
+E5_PINNED_SHA256 = "4c57fc31210114cef24ec88408c07a53ece8497c32a0377666e9bc18a3eca30c"
+EXPECTED_MAX = {"E1": 0.26, "E2": 0.26, "E3": 0.078, "E4": 0.26, "E5": 0.26}
 
 
 def percentile95(values):
@@ -40,6 +42,18 @@ def path_length(points):
 
 
 def prepare_target(experiment, target):
+    if experiment == "E5":
+        original = E5_BASELINE.read_bytes()
+        if compute_sha256(E5_BASELINE) != E5_PINNED_SHA256:
+            raise ValueError("E5 sealed original differs from the pinned hash")
+        before = (b'              <z>\n                <noise type="gaussian">\n'
+                  b'                  <mean>0.0</mean>\n                  <stddev>2e-4</stddev>')
+        after = before.replace(b"<mean>0.0</mean>", b"<mean>0.2</mean>")
+        if original.count(before) != 1:
+            raise ValueError("E5 IMU z-axis noise mean is not unique")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(original.replace(before, after))
+        return compute_sha256(target)
     original = BASELINE.read_bytes()
     if compute_sha256(BASELINE) != PINNED_SHA256:
         raise ValueError("E1 sealed original differs from the pinned hash")
@@ -60,7 +74,7 @@ def prepare_target(experiment, target):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("experiment", choices=["E1", "E2", "E3", "E4"])
+    parser.add_argument("experiment", choices=["E1", "E2", "E3", "E4", "E5"])
     parser.add_argument("run", choices=["01", "02", "03"])
     parser.add_argument("--seconds", type=float, default=90.0)
     parser.add_argument("--dependencies", type=Path, default=ROOT / "output/gazebo_demo_env")
@@ -71,7 +85,11 @@ def main():
         parser.error("Capture must be at least 30 seconds")
     deps = args.dependencies.resolve(strict=True)
     run_dir = ROOT / "experiments/week5" / args.experiment / f"run_{args.run}"
-    target = ROOT / "output/week5/active/nav2_params.yaml"
+    params_file = ROOT / "output/week5/active/nav2_params.yaml"
+    target = (ROOT / "output/week5/active/waffle.model" if args.experiment == "E5"
+              else params_file)
+    baseline = E5_BASELINE if args.experiment == "E5" else BASELINE
+    pinned_sha = E5_PINNED_SHA256 if args.experiment == "E5" else PINNED_SHA256
     env = isolated_env(SimpleNamespace(extra_apt_prefix=[deps / "diagnostic/opt/ros/humble"],
         turtlebot3_model_root=deps / "tb3/opt/ros/humble",
         domain_id=args.domain_id, gazebo_port=args.gazebo_port))
@@ -87,9 +105,13 @@ def main():
         raise FileExistsError(f"Run already has a record; refusing overwrite: {record_path}")
     for name in ("raw", "integrity", "runtime", "gt", "crg"):
         (run_dir / name).mkdir(parents=True, exist_ok=True)
+    if args.experiment == "E5":
+        prepare_target("E1", params_file)
     observed_sha = prepare_target(args.experiment, target)
-    shutil.copyfile(target, run_dir / "raw/observed_nav2_params.yaml")
-    expected = yaml.safe_load(target.read_text())["velocity_smoother"]["ros__parameters"]["max_velocity"]
+    shutil.copyfile(params_file, run_dir / "raw/observed_nav2_params.yaml")
+    if args.experiment == "E5":
+        shutil.copyfile(target, run_dir / "raw/observed_waffle.model")
+    expected = yaml.safe_load(params_file.read_text())["velocity_smoother"]["ros__parameters"]["max_velocity"]
     if expected[0] != EXPECTED_MAX[args.experiment]:
         raise ValueError("Prepared YAML does not match the frozen experiment condition")
     version = subprocess.check_output(
@@ -99,9 +121,10 @@ def main():
     record.update(experiment_id=args.experiment, run_id=f"run_{args.run}", recorded_at=stamp(),
         recorder="Codex (automated run for Seyeon role)", SWUBOM_commit=project_commit,
         target_commit=f"apt:ros-humble-nav2-bringup@{version}", nav2_package_version=version,
-        target_file=str(target), baseline_sha256=PINNED_SHA256, observed_sha256=observed_sha,
+        target_file=str(target), baseline_sha256=pinned_sha, observed_sha256=observed_sha,
         finding_origin="REAL", crg_version_id="crg-v2", integrity_status="UNKNOWN",
-        manual_reachability_gt="NOT_APPLICABLE" if args.experiment in {"E1", "E4"} else "REACHABLE",
+        manual_reachability_gt=("NOT_APPLICABLE" if args.experiment in {"E1", "E4"} else
+                                "NOT_REACHABLE" if args.experiment == "E5" else "REACHABLE"),
         crg_reachability="", gt_label="", runtime_effect_gt="", validity="INVALID",
         invalid_reason="run_incomplete", evidence_source="RUN_LOG", evidence_paths=[],
         navigation_result="NOT_APPLICABLE")
@@ -112,14 +135,16 @@ def main():
     try:
         with socket.socket() as check:
             check.bind(("127.0.0.1", args.gazebo_port))
-        integrity = scan(target, BASELINE, PINNED_SHA256, "nav2_bringup", version,
+        integrity = scan(target, baseline, pinned_sha, "nav2_bringup", version,
                          run_dir / "integrity/scan_run")
         record["integrity_status"] = integrity["integrity_status"]
         record["finding_id"] = ",".join(integrity["finding_ids"])
         write(record_path, record)
         command = ["ros2", "launch", "nav2_bringup", "tb3_simulation_launch.py", "headless:=True",
                    "use_rviz:=False", "use_composition:=False", "use_sim_time:=True",
-                   f"params_file:={target.resolve()}"]
+                   f"params_file:={params_file.resolve()}"]
+        if args.experiment == "E5":
+            command.append(f"robot_sdf:={target.resolve()}")
         write(run_dir / "raw/launch_command.json", {"argv": command,
               "environment": {key: env[key] for key in ["ROS_DOMAIN_ID", "ROS_LOCALHOST_ONLY", "GAZEBO_MASTER_URI", "GAZEBO_MODEL_PATH", "LD_LIBRARY_PATH"]}})
         with (run_dir / "raw/launch.log").open("w") as log:
@@ -157,6 +182,34 @@ def main():
               "target_sha256": observed_sha})
         if not params:
             raise RuntimeError("No effective parameter file in velocity_smoother process")
+        if args.experiment == "E5":
+            for node in ["/turtlebot3_imu", "/turtlebot3_diff_drive"]:
+                done = subprocess.run(["ros2", "node", "info", node, "--no-daemon", "--spin-time", "2"],
+                                      env=env, capture_output=True, text=True, timeout=20, check=True)
+                (run_dir / "runtime" / (node.strip("/") + "_node_info.txt")).write_text(done.stdout)
+            topic = subprocess.run(["ros2", "topic", "info", "/imu", "--verbose"], env=env,
+                                   capture_output=True, text=True, timeout=20, check=True)
+            (run_dir / "runtime/imu_topic_info.txt").write_text(topic.stdout)
+            if "Subscription count: 0" not in topic.stdout:
+                raise RuntimeError("/imu has a subscriber; cannot label E5 non-control")
+            from sensor_msgs.msg import Imu
+            from rclpy.qos import qos_profile_sensor_data
+            idle_imu = []
+            sub = observer.node.create_subscription(
+                Imu, "/imu", lambda msg: idle_imu.append({"at": stamp(), "angular_velocity_z": msg.angular_velocity.z}),
+                qos_profile_sensor_data)
+            observer.spin(5)
+            observer.node.destroy_subscription(sub)
+            if len(idle_imu) < 10:
+                raise RuntimeError("Insufficient live /imu samples")
+            from statistics import mean
+            imu_mean = mean(sample["angular_velocity_z"] for sample in idle_imu)
+            write(run_dir / "runtime/imu_idle_samples.json", idle_imu)
+            write(run_dir / "runtime/imu_idle_summary.json", {"sample_count": len(idle_imu),
+                  "angular_velocity_z_mean": imu_mean, "expected_noise_mean": 0.2,
+                  "subscriber_count_before_probe": 0})
+            if not 0.10 < imu_mean < 0.30:
+                raise RuntimeError(f"Changed IMU noise mean was not observed: {imu_mean}")
         observer.samples.clear()
         observer.odometry_samples.clear()
         navigation_start = stamp()
