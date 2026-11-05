@@ -75,7 +75,7 @@ def prepare_target(experiment, target):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("experiment", choices=["E1", "E2", "E3", "E4", "E5"])
-    parser.add_argument("run", choices=["01", "02", "03"])
+    parser.add_argument("run", choices=[f"{n:02d}" for n in range(1, 10)])
     parser.add_argument("--seconds", type=float, default=90.0)
     parser.add_argument("--dependencies", type=Path, default=ROOT / "output/gazebo_demo_env")
     parser.add_argument("--domain-id", type=int, default=105)
