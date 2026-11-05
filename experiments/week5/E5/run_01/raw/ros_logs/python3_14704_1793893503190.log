@@ -1,0 +1,6 @@
+[INFO] [1793893504.541702802] [spawn_entity]: Spawn Entity started
+[INFO] [1793893504.559493255] [spawn_entity]: Loading entity XML from file /home/swubom/ros2_sbom_project/output/week5/active/waffle.model
+[INFO] [1793893504.568421231] [spawn_entity]: Waiting for service /spawn_entity, timeout = 30
+[INFO] [1793893504.577604100] [spawn_entity]: Waiting for service /spawn_entity
+[INFO] [1793893505.672705794] [spawn_entity]: Calling service /spawn_entity
+[INFO] [1793893508.471495386] [spawn_entity]: Spawn status: SpawnEntity: Successfully spawned entity [turtlebot3_waffle]

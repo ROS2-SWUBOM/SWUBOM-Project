@@ -1,0 +1,44 @@
+{
+  "generated_at": "2026-11-05T15:48:09.108532+00:00",
+  "total_findings": 2,
+  "findings": [
+    {
+      "report_id": "nav2_bringup:hash_mismatch@482952",
+      "finding_id": "hash_mismatch",
+      "package_name": "nav2_bringup",
+      "severity": "high",
+      "confidence": 0.95,
+      "evidence": [
+        {
+          "kind": "hash_mismatch",
+          "source": "/home/swubom/ros2_sbom_project/output/week5/active/waffle.model",
+          "detail": "baseline_sha256=4c57fc31210114cef24ec88408c07a53ece8497c32a0377666e9bc18a3eca30c; observed_sha256=0773eff15eaf35872c256454e1dea336eef26e380038c0cc5139a6062bc9ffbe; baseline_source=/home/swubom/ros2_sbom_project/experiments/week5/_sealed/E5_original/waffle.model",
+          "confidence": 0.95
+        }
+      ],
+      "description": "Package 'nav2_bringup' has a file hash mismatch. The inspected file differs from the recorded baseline, indicating possible tampering.",
+      "affected_files": [
+        "/home/swubom/ros2_sbom_project/output/week5/active/waffle.model"
+      ]
+    },
+    {
+      "report_id": "nav2_bringup:modified_known_package@482952",
+      "finding_id": "modified_known_package",
+      "package_name": "nav2_bringup",
+      "severity": "critical",
+      "confidence": 0.98,
+      "evidence": [
+        {
+          "kind": "hash_mismatch",
+          "source": "/home/swubom/ros2_sbom_project/output/week5/active/waffle.model",
+          "detail": "baseline_sha256=4c57fc31210114cef24ec88408c07a53ece8497c32a0377666e9bc18a3eca30c; observed_sha256=0773eff15eaf35872c256454e1dea336eef26e380038c0cc5139a6062bc9ffbe; baseline_source=/home/swubom/ros2_sbom_project/experiments/week5/_sealed/E5_original/waffle.model",
+          "confidence": 0.95
+        }
+      ],
+      "description": "Package 'nav2_bringup' is a known package but its inspected files differ from the recorded baseline. This does not establish malicious intent.",
+      "affected_files": [
+        "/home/swubom/ros2_sbom_project/output/week5/active/waffle.model"
+      ]
+    }
+  ]
+}

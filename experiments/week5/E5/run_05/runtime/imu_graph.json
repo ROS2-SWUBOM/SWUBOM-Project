@@ -1,0 +1,44 @@
+{
+  "imu_publishers": [
+    [
+      "/imu",
+      [
+        "sensor_msgs/msg/Imu"
+      ]
+    ],
+    [
+      "/parameter_events",
+      [
+        "rcl_interfaces/msg/ParameterEvent"
+      ]
+    ],
+    [
+      "/rosout",
+      [
+        "rcl_interfaces/msg/Log"
+      ]
+    ]
+  ],
+  "diff_drive_subscribers": [
+    [
+      "/clock",
+      [
+        "rosgraph_msgs/msg/Clock"
+      ]
+    ],
+    [
+      "/cmd_vel",
+      [
+        "geometry_msgs/msg/Twist"
+      ]
+    ],
+    [
+      "/parameter_events",
+      [
+        "rcl_interfaces/msg/ParameterEvent"
+      ]
+    ]
+  ],
+  "imu_subscriber_endpoints": [],
+  "source": "live rclpy ROS graph before adding experiment observer"
+}

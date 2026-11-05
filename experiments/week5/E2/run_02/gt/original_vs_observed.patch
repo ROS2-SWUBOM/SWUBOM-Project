@@ -1,0 +1,10 @@
+diff --git a/home/swubom/ros2_sbom_project/experiments/week5/_sealed/E1_original/nav2_params.yaml b/home/swubom/ros2_sbom_project/experiments/week5/E2/run_02/raw/observed_nav2_params.yaml
+index 81dfc98..a7757c6 100644
+--- a/home/swubom/ros2_sbom_project/experiments/week5/_sealed/E1_original/nav2_params.yaml
++++ b/home/swubom/ros2_sbom_project/experiments/week5/E2/run_02/raw/observed_nav2_params.yaml
+@@ -348,3 +348,5 @@ velocity_smoother:
+     odom_duration: 0.1
+     deadband_velocity: [0.0, 0.0, 0.0]
+     velocity_timeout: 1.0
++
++# WEEK5 E2 comment-only change

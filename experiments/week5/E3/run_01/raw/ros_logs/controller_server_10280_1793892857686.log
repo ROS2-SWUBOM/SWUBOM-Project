@@ -1,0 +1,162 @@
+[INFO] [1793892858.605613775] [controller_server]: 
+	controller_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1793892858.752852865] [controller_server]: Creating controller server
+[INFO] [1793892859.253735586] [local_costmap.local_costmap]: 
+	local_costmap lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1793892859.262586168] [local_costmap.local_costmap]: Creating Costmap
+[INFO] [1793892859.328045164] [controller_server]: Configuring controller interface
+[INFO] [1793892859.328631750] [controller_server]: getting goal checker plugins..
+[INFO] [1793892859.329605126] [controller_server]: Controller frequency set to 20.0000Hz
+[INFO] [1793892859.341359137] [local_costmap.local_costmap]: Configuring
+[INFO] [1793892859.407879906] [local_costmap.local_costmap]: Using plugin "voxel_layer"
+[INFO] [1793892859.427849917] [local_costmap.local_costmap]: Subscribed to Topics: scan
+[INFO] [1793892859.510809083] [local_costmap.local_costmap]: Initialized plugin "voxel_layer"
+[INFO] [1793892859.510926580] [local_costmap.local_costmap]: Using plugin "inflation_layer"
+[INFO] [1793892859.536915843] [local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[INFO] [1793892859.891947439] [controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[INFO] [1793892859.914131595] [controller_server]: Created goal checker : general_goal_checker of type nav2_controller::SimpleGoalChecker
+[INFO] [1793892859.936782539] [controller_server]: Controller Server has general_goal_checker  goal checkers available.
+[INFO] [1793892859.953141438] [controller_server]: Created controller : FollowPath of type dwb_core::DWBLocalPlanner
+[INFO] [1793892860.136006975] [controller_server]: Setting transform_tolerance to 0.200000
+[INFO] [1793892860.509260914] [controller_server]: Using critic "RotateToGoal" (dwb_critics::RotateToGoalCritic)
+[INFO] [1793892860.543858764] [controller_server]: Critic plugin initialized
+[INFO] [1793892860.544765742] [controller_server]: Using critic "Oscillation" (dwb_critics::OscillationCritic)
+[INFO] [1793892860.575496788] [controller_server]: Critic plugin initialized
+[INFO] [1793892860.585525742] [controller_server]: Using critic "BaseObstacle" (dwb_critics::BaseObstacleCritic)
+[INFO] [1793892860.590663016] [controller_server]: Critic plugin initialized
+[INFO] [1793892860.598292528] [controller_server]: Using critic "GoalAlign" (dwb_critics::GoalAlignCritic)
+[INFO] [1793892860.603022212] [controller_server]: Critic plugin initialized
+[INFO] [1793892860.613618852] [controller_server]: Using critic "PathAlign" (dwb_critics::PathAlignCritic)
+[INFO] [1793892860.630091648] [controller_server]: Critic plugin initialized
+[INFO] [1793892860.637234273] [controller_server]: Using critic "PathDist" (dwb_critics::PathDistCritic)
+[INFO] [1793892860.638920031] [controller_server]: Critic plugin initialized
+[INFO] [1793892860.654788442] [controller_server]: Using critic "GoalDist" (dwb_critics::GoalDistCritic)
+[INFO] [1793892860.664173811] [controller_server]: Critic plugin initialized
+[INFO] [1793892860.664289508] [controller_server]: Controller Server has FollowPath  controllers available.
+[INFO] [1793892863.565061772] [controller_server]: Activating
+[INFO] [1793892863.565535060] [local_costmap.local_costmap]: Activating
+[INFO] [1793892863.565621958] [local_costmap.local_costmap]: Checking transform
+[INFO] [1793892863.565726055] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1793892864.066270081] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1793892864.566824105] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1793892865.066483450] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1793892865.566475686] [local_costmap.local_costmap]: start
+[INFO] [1793892865.775207966] [controller_server]: Creating bond (controller_server) to lifecycle manager.
+[INFO] [1793892869.776150821] [controller_server]: Received a goal, begin computing control effort.
+[WARN] [1793892869.777906678] [controller_server]: No goal checker was specified in parameter 'current_goal_checker'. Server will use only plugin loaded general_goal_checker . This warning will appear once.
+[WARN] [1793892869.831249470] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[WARN] [1793892870.082015218] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[INFO] [1793892870.833088991] [controller_server]: Passing new path to controller.
+[INFO] [1793892871.837371851] [controller_server]: Passing new path to controller.
+[INFO] [1793892872.882812899] [controller_server]: Passing new path to controller.
+[WARN] [1793892873.040888820] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[INFO] [1793892873.883108152] [controller_server]: Passing new path to controller.
+[INFO] [1793892874.889126264] [controller_server]: Passing new path to controller.
+[INFO] [1793892875.932538555] [controller_server]: Passing new path to controller.
+[INFO] [1793892876.932402514] [controller_server]: Passing new path to controller.
+[INFO] [1793892878.034266066] [controller_server]: Passing new path to controller.
+[INFO] [1793892879.084820678] [controller_server]: Passing new path to controller.
+[INFO] [1793892880.085345014] [controller_server]: Passing new path to controller.
+[WARN] [1793892880.984062441] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[INFO] [1793892881.086891918] [controller_server]: Passing new path to controller.
+[WARN] [1793892882.066388076] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[INFO] [1793892882.147458986] [controller_server]: Passing new path to controller.
+[INFO] [1793892883.167903229] [controller_server]: Passing new path to controller.
+[INFO] [1793892884.171132894] [controller_server]: Passing new path to controller.
+[INFO] [1793892885.216903911] [controller_server]: Passing new path to controller.
+[INFO] [1793892886.217215944] [controller_server]: Passing new path to controller.
+[INFO] [1793892887.269602897] [controller_server]: Passing new path to controller.
+[INFO] [1793892888.268382164] [controller_server]: Passing new path to controller.
+[INFO] [1793892889.316897807] [controller_server]: Passing new path to controller.
+[INFO] [1793892890.318761296] [controller_server]: Passing new path to controller.
+[WARN] [1793892891.069162459] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[INFO] [1793892891.368682201] [controller_server]: Passing new path to controller.
+[INFO] [1793892892.417261237] [controller_server]: Passing new path to controller.
+[WARN] [1793892893.008177218] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[INFO] [1793892893.416891976] [controller_server]: Passing new path to controller.
+[INFO] [1793892894.469481013] [controller_server]: Passing new path to controller.
+[INFO] [1793892895.467266695] [controller_server]: Passing new path to controller.
+[INFO] [1793892896.470894032] [controller_server]: Passing new path to controller.
+[INFO] [1793892897.518557284] [controller_server]: Passing new path to controller.
+[INFO] [1793892898.568414580] [controller_server]: Passing new path to controller.
+[WARN] [1793892899.077288672] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[INFO] [1793892899.567644219] [controller_server]: Passing new path to controller.
+[INFO] [1793892900.618509288] [controller_server]: Passing new path to controller.
+[INFO] [1793892901.617965518] [controller_server]: Passing new path to controller.
+[INFO] [1793892902.672163000] [controller_server]: Passing new path to controller.
+[INFO] [1793892903.668612602] [controller_server]: Passing new path to controller.
+[INFO] [1793892904.717878002] [controller_server]: Passing new path to controller.
+[INFO] [1793892905.721504123] [controller_server]: Passing new path to controller.
+[INFO] [1793892906.767899691] [controller_server]: Passing new path to controller.
+[WARN] [1793892907.047238021] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[INFO] [1793892907.798042755] [controller_server]: Passing new path to controller.
+[INFO] [1793892908.798107154] [controller_server]: Passing new path to controller.
+[INFO] [1793892909.851560143] [controller_server]: Passing new path to controller.
+[INFO] [1793892911.649345118] [controller_server]: Passing new path to controller.
+[INFO] [1793892912.642573784] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[WARN] [1793892912.650805182] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[INFO] [1793892912.778424242] [controller_server]: Passing new path to controller.
+[WARN] [1793892912.782010754] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[WARN] [1793892913.030523739] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[WARN] [1793892913.035026928] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[INFO] [1793892913.682618993] [controller_server]: Passing new path to controller.
+[INFO] [1793892914.733325338] [controller_server]: Passing new path to controller.
+[INFO] [1793892915.732862644] [controller_server]: Passing new path to controller.
+[INFO] [1793892916.736051061] [controller_server]: Passing new path to controller.
+[INFO] [1793892917.783983670] [controller_server]: Passing new path to controller.
+[INFO] [1793892918.783180682] [controller_server]: Passing new path to controller.
+[INFO] [1793892919.833741326] [controller_server]: Passing new path to controller.
+[INFO] [1793892920.834450695] [controller_server]: Passing new path to controller.
+[INFO] [1793892921.786051870] [controller_server]: Reached the goal!
+[INFO] [1793892922.018164156] [controller_server]: Received a goal, begin computing control effort.
+[INFO] [1793892923.072276506] [controller_server]: Passing new path to controller.
+[INFO] [1793892924.077198568] [controller_server]: Passing new path to controller.
+[INFO] [1793892925.121772354] [controller_server]: Passing new path to controller.
+[INFO] [1793892926.172781878] [controller_server]: Passing new path to controller.
+[INFO] [1793892927.172381568] [controller_server]: Passing new path to controller.
+[INFO] [1793892928.221898828] [controller_server]: Passing new path to controller.
+[INFO] [1793892929.223466165] [controller_server]: Passing new path to controller.
+[INFO] [1793892930.222608561] [controller_server]: Passing new path to controller.
+[INFO] [1793892931.272444606] [controller_server]: Passing new path to controller.
+[INFO] [1793892932.272354379] [controller_server]: Passing new path to controller.
+[INFO] [1793892933.321736634] [controller_server]: Passing new path to controller.
+[INFO] [1793892934.321883799] [controller_server]: Passing new path to controller.
+[INFO] [1793892935.373901388] [controller_server]: Passing new path to controller.
+[INFO] [1793892936.371816906] [controller_server]: Passing new path to controller.
+[INFO] [1793892937.421766939] [controller_server]: Passing new path to controller.
+[INFO] [1793892938.422406686] [controller_server]: Passing new path to controller.
+[INFO] [1793892939.473217598] [controller_server]: Passing new path to controller.
+[INFO] [1793892940.472492376] [controller_server]: Passing new path to controller.
+[WARN] [1793892940.948990536] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[INFO] [1793892941.496233049] [controller_server]: Passing new path to controller.
+[INFO] [1793892942.549774188] [controller_server]: Passing new path to controller.
+[INFO] [1793892943.550256532] [controller_server]: Passing new path to controller.
+[INFO] [1793892944.599785966] [controller_server]: Passing new path to controller.
+[INFO] [1793892945.649411994] [controller_server]: Passing new path to controller.
+[INFO] [1793892946.649724433] [controller_server]: Passing new path to controller.
+[INFO] [1793892947.702312284] [controller_server]: Passing new path to controller.
+[INFO] [1793892948.699722695] [controller_server]: Passing new path to controller.
+[INFO] [1793892949.749826604] [controller_server]: Passing new path to controller.
+[INFO] [1793892950.750664226] [controller_server]: Passing new path to controller.
+[INFO] [1793892951.800050249] [controller_server]: Passing new path to controller.
+[INFO] [1793892952.799530700] [controller_server]: Passing new path to controller.
+[INFO] [1793892953.849177617] [controller_server]: Passing new path to controller.
+[INFO] [1793892954.849524247] [controller_server]: Passing new path to controller.
+[INFO] [1793892955.901371805] [controller_server]: Passing new path to controller.
+[INFO] [1793892956.900256969] [controller_server]: Passing new path to controller.
+[INFO] [1793892957.949333694] [controller_server]: Passing new path to controller.
+[INFO] [1793892958.949791716] [controller_server]: Passing new path to controller.
+[INFO] [1793892959.899846979] [controller_server]: Goal was canceled. Stopping the robot.
+[INFO] [1793892959.899974175] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[INFO] [1793892961.116832457] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [1793892961.116957554] [controller_server]: Running Nav2 LifecycleNode rcl preshutdown (controller_server)
+[INFO] [1793892961.117104350] [controller_server]: Deactivating
+[INFO] [1793892961.117412942] [local_costmap.local_costmap]: Deactivating
+[INFO] [1793892961.185414065] [controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[INFO] [1793892961.275368046] [controller_server]: Cleaning up
+[INFO] [1793892961.275604040] [local_costmap.local_costmap]: Cleaning up
+[INFO] [1793892961.727711088] [controller_server]: Destroying bond (controller_server) to lifecycle manager.

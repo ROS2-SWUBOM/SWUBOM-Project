@@ -1,0 +1,13 @@
+diff --git a/home/swubom/ros2_sbom_project/experiments/week5/_sealed/E1_original/nav2_params.yaml b/home/swubom/ros2_sbom_project/experiments/week5/E3/run_03/raw/observed_nav2_params.yaml
+index 81dfc98..a556bc6 100644
+--- a/home/swubom/ros2_sbom_project/experiments/week5/_sealed/E1_original/nav2_params.yaml
++++ b/home/swubom/ros2_sbom_project/experiments/week5/E3/run_03/raw/observed_nav2_params.yaml
+@@ -340,7 +340,7 @@ velocity_smoother:
+     smoothing_frequency: 20.0
+     scale_velocities: False
+     feedback: "OPEN_LOOP"
+-    max_velocity: [0.26, 0.0, 1.0]
++    max_velocity: [0.078, 0.0, 1.0]
+     min_velocity: [-0.26, 0.0, -1.0]
+     max_accel: [2.5, 0.0, 3.2]
+     max_decel: [-2.5, 0.0, -3.2]

@@ -1,0 +1,602 @@
+[INFO] [launch]: All log files can be found below /home/swubom/ros2_sbom_project/experiments/week5/E3/run_03/raw/ros_logs/2026-11-06-00-37-49-860454-ROS2SBOM-11706
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gzserver-1]: process started with pid [11732]
+[INFO] [spawn_entity.py-2]: process started with pid [11734]
+[INFO] [robot_state_publisher-3]: process started with pid [11736]
+[INFO] [map_server-4]: process started with pid [11738]
+[INFO] [amcl-5]: process started with pid [11740]
+[INFO] [lifecycle_manager-6]: process started with pid [11742]
+[INFO] [controller_server-7]: process started with pid [11744]
+[INFO] [smoother_server-8]: process started with pid [11746]
+[INFO] [planner_server-9]: process started with pid [11750]
+[INFO] [behavior_server-10]: process started with pid [11752]
+[INFO] [bt_navigator-11]: process started with pid [11754]
+[INFO] [waypoint_follower-12]: process started with pid [11760]
+[INFO] [velocity_smoother-13]: process started with pid [11765]
+[INFO] [lifecycle_manager-14]: process started with pid [11767]
+[robot_state_publisher-3] [INFO] [1793893070.415853629] [robot_state_publisher]: got segment base_footprint
+[robot_state_publisher-3] [INFO] [1793893070.433004604] [robot_state_publisher]: got segment base_link
+[robot_state_publisher-3] [INFO] [1793893070.433230198] [robot_state_publisher]: got segment base_scan
+[robot_state_publisher-3] [INFO] [1793893070.433308496] [robot_state_publisher]: got segment camera_depth_frame
+[robot_state_publisher-3] [INFO] [1793893070.433385994] [robot_state_publisher]: got segment camera_depth_optical_frame
+[robot_state_publisher-3] [INFO] [1793893070.433463692] [robot_state_publisher]: got segment camera_link
+[robot_state_publisher-3] [INFO] [1793893070.433541190] [robot_state_publisher]: got segment camera_rgb_frame
+[robot_state_publisher-3] [INFO] [1793893070.433618589] [robot_state_publisher]: got segment camera_rgb_optical_frame
+[robot_state_publisher-3] [INFO] [1793893070.433696287] [robot_state_publisher]: got segment caster_back_left_link
+[robot_state_publisher-3] [INFO] [1793893070.433896582] [robot_state_publisher]: got segment caster_back_right_link
+[robot_state_publisher-3] [INFO] [1793893070.433974580] [robot_state_publisher]: got segment imu_link
+[robot_state_publisher-3] [INFO] [1793893070.434052078] [robot_state_publisher]: got segment wheel_left_link
+[robot_state_publisher-3] [INFO] [1793893070.434129876] [robot_state_publisher]: got segment wheel_right_link
+[velocity_smoother-13] [INFO] [1793893070.634806106] [velocity_smoother]: 
+[velocity_smoother-13] 	velocity_smoother lifecycle node launched. 
+[velocity_smoother-13] 	Waiting on external lifecycle transitions to activate
+[velocity_smoother-13] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-11] [INFO] [1793893070.695878092] [bt_navigator]: 
+[bt_navigator-11] 	bt_navigator lifecycle node launched. 
+[bt_navigator-11] 	Waiting on external lifecycle transitions to activate
+[bt_navigator-11] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-11] [INFO] [1793893070.696185284] [bt_navigator]: Creating
+[lifecycle_manager-6] [INFO] [1793893070.719575003] [lifecycle_manager_localization]: Creating
+[lifecycle_manager-6] [INFO] [1793893070.806555744] [lifecycle_manager_localization]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[controller_server-7] [INFO] [1793893070.902744357] [controller_server]: 
+[controller_server-7] 	controller_server lifecycle node launched. 
+[controller_server-7] 	Waiting on external lifecycle transitions to activate
+[controller_server-7] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[smoother_server-8] [INFO] [1793893070.986598075] [smoother_server]: 
+[smoother_server-8] 	smoother_server lifecycle node launched. 
+[smoother_server-8] 	Waiting on external lifecycle transitions to activate
+[smoother_server-8] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[amcl-5] [INFO] [1793893071.019696554] [amcl]: 
+[amcl-5] 	amcl lifecycle node launched. 
+[amcl-5] 	Waiting on external lifecycle transitions to activate
+[amcl-5] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[amcl-5] [INFO] [1793893071.041188222] [amcl]: Creating
+[smoother_server-8] [INFO] [1793893071.059581165] [smoother_server]: Creating smoother server
+[controller_server-7] [INFO] [1793893071.062438594] [controller_server]: Creating controller server
+[map_server-4] [INFO] [1793893071.208609369] [map_server]: 
+[map_server-4] 	map_server lifecycle node launched. 
+[map_server-4] 	Waiting on external lifecycle transitions to activate
+[map_server-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[map_server-4] [INFO] [1793893071.208886463] [map_server]: Creating
+[lifecycle_manager-14] [INFO] [1793893071.221504549] [lifecycle_manager_navigation]: Creating
+[lifecycle_manager-14] [INFO] [1793893071.298650237] [lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[behavior_server-10] [INFO] [1793893071.357811769] [behavior_server]: 
+[behavior_server-10] 	behavior_server lifecycle node launched. 
+[behavior_server-10] 	Waiting on external lifecycle transitions to activate
+[behavior_server-10] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-9] [INFO] [1793893071.400063622] [planner_server]: 
+[planner_server-9] 	planner_server lifecycle node launched. 
+[planner_server-9] 	Waiting on external lifecycle transitions to activate
+[planner_server-9] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[lifecycle_manager-6] [INFO] [1793893071.417849981] [lifecycle_manager_localization]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-6] [INFO] [1793893071.418171973] [lifecycle_manager_localization]: [34m[1mConfiguring map_server[0m[0m
+[map_server-4] [INFO] [1793893071.456913812] [map_server]: Configuring
+[map_server-4] [INFO] [1793893071.457077908] [map_io]: Loading yaml file: /opt/ros/humble/share/nav2_bringup/maps/turtlebot3_world.yaml
+[map_server-4] [INFO] [1793893071.457758591] [map_io]: resolution: 0.05
+[map_server-4] [INFO] [1793893071.457808790] [map_io]: origin[0]: -10
+[map_server-4] [INFO] [1793893071.457856489] [map_io]: origin[1]: -10
+[map_server-4] [INFO] [1793893071.463866140] [map_io]: origin[2]: 0
+[map_server-4] [INFO] [1793893071.464066635] [map_io]: free_thresh: 0.196
+[map_server-4] [INFO] [1793893071.464115034] [map_io]: occupied_thresh: 0.65
+[map_server-4] [INFO] [1793893071.464162732] [map_io]: mode: trinary
+[map_server-4] [INFO] [1793893071.464210031] [map_io]: negate: 0
+[planner_server-9] [INFO] [1793893071.467768543] [planner_server]: Creating
+[map_server-4] [INFO] [1793893071.464954013] [map_io]: Loading image_file: /opt/ros/humble/share/nav2_bringup/maps/turtlebot3_world.pgm
+[waypoint_follower-12] [INFO] [1793893071.509585506] [waypoint_follower]: 
+[waypoint_follower-12] 	waypoint_follower lifecycle node launched. 
+[waypoint_follower-12] 	Waiting on external lifecycle transitions to activate
+[waypoint_follower-12] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[waypoint_follower-12] [INFO] [1793893071.510996771] [waypoint_follower]: Creating
+[map_server-4] [INFO] [1793893071.599908766] [map_io]: Read map /opt/ros/humble/share/nav2_bringup/maps/turtlebot3_world.pgm: 384 X 384 map @ 0.05 m/cell
+[lifecycle_manager-6] [INFO] [1793893071.718545523] [lifecycle_manager_localization]: [34m[1mConfiguring amcl[0m[0m
+[amcl-5] [INFO] [1793893071.721850641] [amcl]: Configuring
+[amcl-5] [INFO] [1793893071.722057836] [amcl]: initTransforms
+[amcl-5] [INFO] [1793893071.873295084] [amcl]: initPubSub
+[planner_server-9] [INFO] [1793893071.927537439] [global_costmap.global_costmap]: 
+[planner_server-9] 	global_costmap lifecycle node launched. 
+[planner_server-9] 	Waiting on external lifecycle transitions to activate
+[planner_server-9] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[amcl-5] [INFO] [1793893071.940564715] [amcl]: Subscribed to map topic.
+[planner_server-9] [INFO] [1793893071.955463046] [global_costmap.global_costmap]: Creating Costmap
+[lifecycle_manager-6] [INFO] [1793893072.054460991] [lifecycle_manager_localization]: [34m[1mActivating map_server[0m[0m
+[map_server-4] [INFO] [1793893072.057954404] [map_server]: Activating
+[map_server-4] [INFO] [1793893072.072310448] [map_server]: Creating bond (map_server) to lifecycle manager.
+[amcl-5] [INFO] [1793893072.083034082] [amcl]: Received a 384 X 384 map @ 0.050 m/pix
+[lifecycle_manager-14] [INFO] [1793893072.169455939] [lifecycle_manager_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-14] [INFO] [1793893072.169619735] [lifecycle_manager_navigation]: [34m[1mConfiguring controller_server[0m[0m
+[lifecycle_manager-6] [INFO] [1793893072.201674640] [lifecycle_manager_localization]: Server map_server connected with bond.
+[lifecycle_manager-6] [INFO] [1793893072.201847136] [lifecycle_manager_localization]: [34m[1mActivating amcl[0m[0m
+[amcl-5] [INFO] [1793893072.207779789] [amcl]: Activating
+[amcl-5] [INFO] [1793893072.207884086] [amcl]: Creating bond (amcl) to lifecycle manager.
+[controller_server-7] [INFO] [1793893072.327107929] [local_costmap.local_costmap]: 
+[controller_server-7] 	local_costmap lifecycle node launched. 
+[controller_server-7] 	Waiting on external lifecycle transitions to activate
+[controller_server-7] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-7] [INFO] [1793893072.328830186] [local_costmap.local_costmap]: Creating Costmap
+[lifecycle_manager-6] [INFO] [1793893072.363981015] [lifecycle_manager_localization]: Server amcl connected with bond.
+[lifecycle_manager-6] [INFO] [1793893072.364091112] [lifecycle_manager_localization]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-6] [INFO] [1793893072.364170710] [lifecycle_manager_localization]: [34m[1mCreating bond timer...[0m[0m
+[controller_server-7] [INFO] [1793893072.570189600] [controller_server]: Configuring controller interface
+[controller_server-7] [INFO] [1793893072.587786763] [controller_server]: getting goal checker plugins..
+[controller_server-7] [INFO] [1793893072.588350449] [controller_server]: Controller frequency set to 20.0000Hz
+[controller_server-7] [INFO] [1793893072.588481046] [local_costmap.local_costmap]: Configuring
+[controller_server-7] [INFO] [1793893072.753692449] [local_costmap.local_costmap]: Using plugin "voxel_layer"
+[controller_server-7] [INFO] [1793893072.783118319] [local_costmap.local_costmap]: Subscribed to Topics: scan
+[controller_server-7] [INFO] [1793893073.319673310] [local_costmap.local_costmap]: Initialized plugin "voxel_layer"
+[controller_server-7] [INFO] [1793893073.319807707] [local_costmap.local_costmap]: Using plugin "inflation_layer"
+[controller_server-7] [INFO] [1793893073.331829009] [local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[controller_server-7] [INFO] [1793893073.607413773] [controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[controller_server-7] [INFO] [1793893073.623778368] [controller_server]: Created goal checker : general_goal_checker of type nav2_controller::SimpleGoalChecker
+[controller_server-7] [INFO] [1793893073.642473604] [controller_server]: Controller Server has general_goal_checker  goal checkers available.
+[controller_server-7] [INFO] [1793893073.674637706] [controller_server]: Created controller : FollowPath of type dwb_core::DWBLocalPlanner
+[controller_server-7] [INFO] [1793893073.752446077] [controller_server]: Setting transform_tolerance to 0.200000
+[spawn_entity.py-2] [INFO] [1793893074.094866684] [spawn_entity]: Spawn Entity started
+[spawn_entity.py-2] [INFO] [1793893074.103839261] [spawn_entity]: Loading entity XML from file /opt/ros/humble/share/nav2_bringup/worlds/waffle.model
+[spawn_entity.py-2] [INFO] [1793893074.122386802] [spawn_entity]: Waiting for service /spawn_entity, timeout = 30
+[spawn_entity.py-2] [INFO] [1793893074.133867616] [spawn_entity]: Waiting for service /spawn_entity
+[controller_server-7] [INFO] [1793893074.146511003] [controller_server]: Using critic "RotateToGoal" (dwb_critics::RotateToGoalCritic)
+[controller_server-7] [INFO] [1793893074.155993368] [controller_server]: Critic plugin initialized
+[controller_server-7] [INFO] [1793893074.164610654] [controller_server]: Using critic "Oscillation" (dwb_critics::OscillationCritic)
+[controller_server-7] [INFO] [1793893074.184060272] [controller_server]: Critic plugin initialized
+[controller_server-7] [INFO] [1793893074.191021500] [controller_server]: Using critic "BaseObstacle" (dwb_critics::BaseObstacleCritic)
+[controller_server-7] [INFO] [1793893074.205145649] [controller_server]: Critic plugin initialized
+[controller_server-7] [INFO] [1793893074.206329420] [controller_server]: Using critic "GoalAlign" (dwb_critics::GoalAlignCritic)
+[controller_server-7] [INFO] [1793893074.212934756] [controller_server]: Critic plugin initialized
+[controller_server-7] [INFO] [1793893074.217514843] [controller_server]: Using critic "PathAlign" (dwb_critics::PathAlignCritic)
+[controller_server-7] [INFO] [1793893074.232623568] [controller_server]: Critic plugin initialized
+[controller_server-7] [INFO] [1793893074.234220328] [controller_server]: Using critic "PathDist" (dwb_critics::PathDistCritic)
+[controller_server-7] [INFO] [1793893074.238554721] [controller_server]: Critic plugin initialized
+[controller_server-7] [INFO] [1793893074.241344952] [controller_server]: Using critic "GoalDist" (dwb_critics::GoalDistCritic)
+[controller_server-7] [INFO] [1793893074.248711669] [controller_server]: Critic plugin initialized
+[controller_server-7] [INFO] [1793893074.248831566] [controller_server]: Controller Server has FollowPath  controllers available.
+[lifecycle_manager-14] [INFO] [1793893074.365273378] [lifecycle_manager_navigation]: [34m[1mConfiguring smoother_server[0m[0m
+[smoother_server-8] [INFO] [1793893074.366299753] [smoother_server]: Configuring smoother server
+[smoother_server-8] [INFO] [1793893074.436414014] [smoother_server]: Created smoother : simple_smoother of type nav2_smoother::SimpleSmoother
+[smoother_server-8] [INFO] [1793893074.443466239] [smoother_server]: Smoother Server has simple_smoother  smoothers available.
+[lifecycle_manager-14] [INFO] [1793893074.545188316] [lifecycle_manager_navigation]: [34m[1mConfiguring planner_server[0m[0m
+[planner_server-9] [INFO] [1793893074.548543232] [planner_server]: Configuring
+[planner_server-9] [INFO] [1793893074.548679129] [global_costmap.global_costmap]: Configuring
+[planner_server-9] [INFO] [1793893074.696124571] [global_costmap.global_costmap]: Using plugin "static_layer"
+[planner_server-9] [INFO] [1793893074.720880757] [global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability
+[planner_server-9] [INFO] [1793893074.737298950] [global_costmap.global_costmap]: Initialized plugin "static_layer"
+[planner_server-9] [INFO] [1793893074.737529444] [global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[planner_server-9] [INFO] [1793893074.756626470] [global_costmap.global_costmap]: Subscribed to Topics: scan
+[planner_server-9] [INFO] [1793893074.821522460] [global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[planner_server-9] [INFO] [1793893074.821621558] [global_costmap.global_costmap]: Using plugin "inflation_layer"
+[planner_server-9] [INFO] [1793893074.838538139] [global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[planner_server-9] [INFO] [1793893074.940365213] [planner_server]: Created global planner plugin GridBased of type nav2_navfn_planner/NavfnPlanner
+[planner_server-9] [INFO] [1793893074.940654906] [planner_server]: Configuring plugin GridBased of type NavfnPlanner
+[planner_server-9] [INFO] [1793893074.941092995] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 384 X 384 at 0.050000 m/pix
+[spawn_entity.py-2] [INFO] [1793893074.947487336] [spawn_entity]: Calling service /spawn_entity
+[planner_server-9] [INFO] [1793893074.949404889] [planner_server]: Planner Server has GridBased  planners available.
+[lifecycle_manager-14] [INFO] [1793893075.046303286] [lifecycle_manager_navigation]: [34m[1mConfiguring behavior_server[0m[0m
+[behavior_server-10] [INFO] [1793893075.046982969] [behavior_server]: Configuring
+[behavior_server-10] [INFO] [1793893075.117553018] [behavior_server]: Creating behavior plugin spin of type nav2_behaviors/Spin
+[behavior_server-10] [INFO] [1793893075.121577519] [behavior_server]: Configuring spin
+[behavior_server-10] [INFO] [1793893075.182547906] [behavior_server]: Creating behavior plugin backup of type nav2_behaviors/BackUp
+[behavior_server-10] [INFO] [1793893075.183663679] [behavior_server]: Configuring backup
+[behavior_server-10] [INFO] [1793893075.235115002] [behavior_server]: Creating behavior plugin drive_on_heading of type nav2_behaviors/DriveOnHeading
+[behavior_server-10] [INFO] [1793893075.236499668] [behavior_server]: Configuring drive_on_heading
+[behavior_server-10] [INFO] [1793893075.291294309] [behavior_server]: Creating behavior plugin assisted_teleop of type nav2_behaviors/AssistedTeleop
+[behavior_server-10] [INFO] [1793893075.294178037] [behavior_server]: Configuring assisted_teleop
+[behavior_server-10] [INFO] [1793893075.368384596] [behavior_server]: Creating behavior plugin wait of type nav2_behaviors/Wait
+[behavior_server-10] [INFO] [1793893075.371730413] [behavior_server]: Configuring wait
+[lifecycle_manager-14] [INFO] [1793893075.425277985] [lifecycle_manager_navigation]: [34m[1mConfiguring bt_navigator[0m[0m
+[bt_navigator-11] [INFO] [1793893075.426133164] [bt_navigator]: Configuring
+[lifecycle_manager-14] [INFO] [1793893076.006171074] [lifecycle_manager_navigation]: [34m[1mConfiguring waypoint_follower[0m[0m
+[waypoint_follower-12] [INFO] [1793893076.007866432] [waypoint_follower]: Configuring
+[waypoint_follower-12] [INFO] [1793893076.138561390] [waypoint_follower]: Created waypoint_task_executor : wait_at_waypoint of type nav2_waypoint_follower::WaitAtWaypoint
+[lifecycle_manager-14] [INFO] [1793893076.157299525] [lifecycle_manager_navigation]: [34m[1mConfiguring velocity_smoother[0m[0m
+[velocity_smoother-13] [INFO] [1793893076.158767189] [velocity_smoother]: Configuring velocity smoother
+[lifecycle_manager-14] [INFO] [1793893076.237817728] [lifecycle_manager_navigation]: [34m[1mActivating controller_server[0m[0m
+[controller_server-7] [INFO] [1793893076.239628783] [controller_server]: Activating
+[controller_server-7] [INFO] [1793893076.239763180] [local_costmap.local_costmap]: Activating
+[controller_server-7] [INFO] [1793893076.239970075] [local_costmap.local_costmap]: Checking transform
+[controller_server-7] [INFO] [1793893076.240072672] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1793893076.742584807] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[spawn_entity.py-2] [INFO] [1793893076.930458447] [spawn_entity]: Spawn status: SpawnEntity: Successfully spawned entity [turtlebot3_waffle]
+[gzserver-1] [INFO] [1793893077.100073039] [turtlebot3_diff_drive]: Wheel pair 1 separation set to [0.287000m]
+[gzserver-1] [INFO] [1793893077.100418531] [turtlebot3_diff_drive]: Wheel pair 1 diameter set to [0.066000m]
+[gzserver-1] [INFO] [1793893077.121868199] [turtlebot3_diff_drive]: Subscribed to [/cmd_vel]
+[gzserver-1] [INFO] [1793893077.148092148] [turtlebot3_diff_drive]: Advertise odometry on [/odom]
+[gzserver-1] [INFO] [1793893077.167635364] [turtlebot3_diff_drive]: Publishing odom transforms between [odom] and [base_footprint]
+[INFO] [spawn_entity.py-2]: process has finished cleanly [pid 11734]
+[controller_server-7] [INFO] [1793893077.240831748] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[gzserver-1] [INFO] [1793893077.283417891] [turtlebot3_joint_state]: Going to publish joint [wheel_left_joint]
+[gzserver-1] [INFO] [1793893077.283539088] [turtlebot3_joint_state]: Going to publish joint [wheel_right_joint]
+[amcl-5] [INFO] [1793893077.401779155] [amcl]: initialPoseReceived
+[amcl-5] [INFO] [1793893077.401970850] [amcl]: Setting pose (0.500000): -2.000 -0.500 0.000
+[amcl-5] [INFO] [1793893077.508789001] [amcl]: createLaserObject
+[controller_server-7] [INFO] [1793893077.741051438] [local_costmap.local_costmap]: start
+[controller_server-7] [INFO] [1793893077.948215599] [controller_server]: Creating bond (controller_server) to lifecycle manager.
+[lifecycle_manager-14] [INFO] [1793893078.078615364] [lifecycle_manager_navigation]: Server controller_server connected with bond.
+[lifecycle_manager-14] [INFO] [1793893078.078755960] [lifecycle_manager_navigation]: [34m[1mActivating smoother_server[0m[0m
+[smoother_server-8] [INFO] [1793893078.079581440] [smoother_server]: Activating
+[smoother_server-8] [INFO] [1793893078.079849734] [smoother_server]: Creating bond (smoother_server) to lifecycle manager.
+[lifecycle_manager-14] [INFO] [1793893078.211866858] [lifecycle_manager_navigation]: Server smoother_server connected with bond.
+[lifecycle_manager-14] [INFO] [1793893078.211998855] [lifecycle_manager_navigation]: [34m[1mActivating planner_server[0m[0m
+[planner_server-9] [INFO] [1793893078.215229075] [planner_server]: Activating
+[planner_server-9] [INFO] [1793893078.215435770] [global_costmap.global_costmap]: Activating
+[planner_server-9] [INFO] [1793893078.215518668] [global_costmap.global_costmap]: Checking transform
+[planner_server-9] [INFO] [1793893078.215647065] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 1.294000 but the earliest data is at time 1.678000, when looking up transform from frame [base_link] to frame [map]
+[amcl-5] [INFO] [1793893078.413989344] [amcl]: initialPoseReceived
+[amcl-5] [INFO] [1793893078.414123141] [amcl]: Setting pose (1.400000): -2.000 -0.500 0.000
+[planner_server-9] [INFO] [1793893078.716215146] [global_costmap.global_costmap]: start
+[amcl-5] [INFO] [1793893079.419310603] [amcl]: initialPoseReceived
+[amcl-5] [INFO] [1793893079.419442500] [amcl]: Setting pose (2.400000): -2.000 -0.500 0.000
+[planner_server-9] [INFO] [1793893079.773164224] [planner_server]: Activating plugin GridBased of type NavfnPlanner
+[planner_server-9] [INFO] [1793893079.783808660] [planner_server]: Creating bond (planner_server) to lifecycle manager.
+[lifecycle_manager-14] [INFO] [1793893079.910902407] [lifecycle_manager_navigation]: Server planner_server connected with bond.
+[lifecycle_manager-14] [INFO] [1793893079.911192600] [lifecycle_manager_navigation]: [34m[1mActivating behavior_server[0m[0m
+[behavior_server-10] [INFO] [1793893079.912039679] [behavior_server]: Activating
+[behavior_server-10] [INFO] [1793893079.912134077] [behavior_server]: Activating spin
+[behavior_server-10] [INFO] [1793893079.912216375] [behavior_server]: Activating backup
+[behavior_server-10] [INFO] [1793893079.912297272] [behavior_server]: Activating drive_on_heading
+[behavior_server-10] [INFO] [1793893079.912379170] [behavior_server]: Activating assisted_teleop
+[behavior_server-10] [INFO] [1793893079.912459868] [behavior_server]: Activating wait
+[behavior_server-10] [INFO] [1793893079.912543466] [behavior_server]: Creating bond (behavior_server) to lifecycle manager.
+[lifecycle_manager-14] [INFO] [1793893080.049965857] [lifecycle_manager_navigation]: Server behavior_server connected with bond.
+[lifecycle_manager-14] [INFO] [1793893080.050086354] [lifecycle_manager_navigation]: [34m[1mActivating bt_navigator[0m[0m
+[bt_navigator-11] [INFO] [1793893080.051185127] [bt_navigator]: Activating
+[bt_navigator-11] [INFO] [1793893080.770392682] [bt_navigator]: Creating bond (bt_navigator) to lifecycle manager.
+[lifecycle_manager-14] [INFO] [1793893080.908282461] [lifecycle_manager_navigation]: Server bt_navigator connected with bond.
+[lifecycle_manager-14] [INFO] [1793893080.908426857] [lifecycle_manager_navigation]: [34m[1mActivating waypoint_follower[0m[0m
+[waypoint_follower-12] [INFO] [1793893080.909286236] [waypoint_follower]: Activating
+[waypoint_follower-12] [INFO] [1793893080.909393633] [waypoint_follower]: Creating bond (waypoint_follower) to lifecycle manager.
+[lifecycle_manager-14] [INFO] [1793893081.061420261] [lifecycle_manager_navigation]: Server waypoint_follower connected with bond.
+[lifecycle_manager-14] [INFO] [1793893081.061539859] [lifecycle_manager_navigation]: [34m[1mActivating velocity_smoother[0m[0m
+[velocity_smoother-13] [INFO] [1793893081.062416837] [velocity_smoother]: Activating
+[velocity_smoother-13] [INFO] [1793893081.062544034] [velocity_smoother]: Creating bond (velocity_smoother) to lifecycle manager.
+[lifecycle_manager-14] [INFO] [1793893081.209438089] [lifecycle_manager_navigation]: Server velocity_smoother connected with bond.
+[lifecycle_manager-14] [INFO] [1793893081.209562886] [lifecycle_manager_navigation]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-14] [INFO] [1793893081.209643484] [lifecycle_manager_navigation]: [34m[1mCreating bond timer...[0m[0m
+[bt_navigator-11] [INFO] [1793893081.771567341] [bt_navigator]: Begin navigating from current location (-1.97, -0.51) to (1.50, -0.50)
+[bt_navigator-11] [WARN] [1793893081.785372999] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[planner_server-9] [WARN] [1793893081.797073108] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[controller_server-7] [INFO] [1793893081.820335531] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [WARN] [1793893081.820506427] [controller_server]: No goal checker was specified in parameter 'current_goal_checker'. Server will use only plugin loaded general_goal_checker . This warning will appear once.
+[controller_server-7] [INFO] [1793893082.874983363] [controller_server]: Passing new path to controller.
+[bt_navigator-11] [WARN] [1793893083.602681006] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [INFO] [1793893083.879543336] [controller_server]: Passing new path to controller.
+[bt_navigator-11] [WARN] [1793893084.312819784] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [INFO] [1793893084.923079039] [controller_server]: Passing new path to controller.
+[bt_navigator-11] [WARN] [1793893085.182820794] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1793893085.618517881] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [INFO] [1793893085.922122447] [controller_server]: Passing new path to controller.
+[bt_navigator-11] [WARN] [1793893086.909629938] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [INFO] [1793893086.922197926] [controller_server]: Passing new path to controller.
+[bt_navigator-11] [WARN] [1793893087.581876054] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [INFO] [1793893087.979113495] [controller_server]: Passing new path to controller.
+[bt_navigator-11] [WARN] [1793893088.108930873] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [INFO] [1793893088.973052925] [controller_server]: Passing new path to controller.
+[bt_navigator-11] [WARN] [1793893089.581315827] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [INFO] [1793893090.021672497] [controller_server]: Passing new path to controller.
+[bt_navigator-11] [WARN] [1793893090.978571145] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [INFO] [1793893091.022406156] [controller_server]: Passing new path to controller.
+[bt_navigator-11] [WARN] [1793893091.588687300] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[planner_server-9] [WARN] [1793893092.032947372] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[bt_navigator-11] [WARN] [1793893092.060781281] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [INFO] [1793893092.076354495] [controller_server]: Passing new path to controller.
+[bt_navigator-11] [WARN] [1793893092.580852071] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1793893093.058696409] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [INFO] [1793893093.121978338] [controller_server]: Passing new path to controller.
+[bt_navigator-11] [WARN] [1793893093.578940694] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [INFO] [1793893094.122879990] [controller_server]: Passing new path to controller.
+[bt_navigator-11] [WARN] [1793893094.632391241] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1793893095.143679247] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [INFO] [1793893095.173500607] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1793893096.172458105] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1793893097.221679755] [controller_server]: Passing new path to controller.
+[bt_navigator-11] [WARN] [1793893098.212786246] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [INFO] [1793893098.221964119] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1793893099.275524657] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1793893100.273277281] [controller_server]: Passing new path to controller.
+[bt_navigator-11] [WARN] [1793893101.273046254] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [INFO] [1793893101.322235233] [controller_server]: Passing new path to controller.
+[bt_navigator-11] [WARN] [1793893101.594618968] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [INFO] [1793893102.322804385] [controller_server]: Passing new path to controller.
+[controller_server-7] [WARN] [1793893102.622466642] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[bt_navigator-11] [WARN] [1793893102.631350422] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1793893103.113512047] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1793893103.311763023] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [INFO] [1793893103.374272271] [controller_server]: Passing new path to controller.
+[bt_navigator-11] [WARN] [1793893103.570437199] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1793893103.572324352] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1793893104.363076013] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [INFO] [1793893104.373527953] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1793893105.421705320] [controller_server]: Passing new path to controller.
+[bt_navigator-11] [WARN] [1793893106.413903076] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [INFO] [1793893106.421885578] [controller_server]: Passing new path to controller.
+[bt_navigator-11] [WARN] [1793893107.442591425] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [INFO] [1793893107.471980295] [controller_server]: Passing new path to controller.
+[bt_navigator-11] [WARN] [1793893107.651556234] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [WARN] [1793893107.662179770] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-7] [INFO] [1793893108.473405120] [controller_server]: Passing new path to controller.
+[bt_navigator-11] [WARN] [1793893109.492872694] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [INFO] [1793893109.521857974] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1793893110.522301120] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1793893111.572129738] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1793893112.572008595] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1793893113.623792362] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1793893114.622201055] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1793893115.672736952] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1793893116.674481959] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1793893117.677032847] [controller_server]: Passing new path to controller.
+[bt_navigator-11] [WARN] [1793893118.620650296] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1793893118.629593874] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1793893118.633866067] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1793893118.684129619] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1793893118.701507487] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [INFO] [1793893118.722930455] [controller_server]: Passing new path to controller.
+[bt_navigator-11] [WARN] [1793893118.915298574] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1793893119.711835578] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [INFO] [1793893119.773017658] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1793893120.773802686] [controller_server]: Passing new path to controller.
+[bt_navigator-11] [WARN] [1793893121.547547254] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1793893121.778475114] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [INFO] [1793893121.822177127] [controller_server]: Passing new path to controller.
+[bt_navigator-11] [WARN] [1793893122.528527370] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [INFO] [1793893122.822044774] [controller_server]: Passing new path to controller.
+[bt_navigator-11] [WARN] [1793893123.530596062] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [INFO] [1793893123.871978977] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1793893124.873323986] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1793893125.921601228] [controller_server]: Passing new path to controller.
+[bt_navigator-11] [WARN] [1793893126.319122246] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1793893126.578229005] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [WARN] [1793893126.588668246] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-7] [INFO] [1793893126.922428348] [controller_server]: Passing new path to controller.
+[bt_navigator-11] [WARN] [1793893127.522263835] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1793893127.810519669] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [INFO] [1793893127.922729879] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1793893128.973059470] [controller_server]: Passing new path to controller.
+[bt_navigator-11] [WARN] [1793893129.509536832] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [INFO] [1793893129.973735892] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1793893131.022029327] [controller_server]: Passing new path to controller.
+[bt_navigator-11] [WARN] [1793893131.522530983] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [INFO] [1793893132.022012463] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1793893133.021781305] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1793893134.074408631] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1793893134.379551144] [controller_server]: Reached the goal!
+[bt_navigator-11] [INFO] [1793893134.409531598] [bt_navigator]: Goal succeeded
+[bt_navigator-11] [INFO] [1793893134.464129040] [bt_navigator]: Begin navigating from current location (1.27, -0.57) to (-2.00, -0.50)
+[controller_server-7] [INFO] [1793893134.486922274] [controller_server]: Received a goal, begin computing control effort.
+[bt_navigator-11] [WARN] [1793893134.984726995] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1793893135.526662319] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [INFO] [1793893135.537912240] [controller_server]: Passing new path to controller.
+[bt_navigator-11] [WARN] [1793893136.608181222] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1793893136.615432942] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1793893136.615498740] [bt_navigator_navigate_to_pose_rclcpp_node]: Timed out while waiting for action server to acknowledge goal request for compute_path_to_pose
+[bt_navigator-11] [WARN] [1793893136.626758461] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[planner_server-9] [INFO] [1793893136.627120452] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[bt_navigator-11] [WARN] [1793893136.638839361] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1793893136.659868538] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[planner_server-9] [WARN] [1793893136.721737499] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[controller_server-7] [INFO] [1793893136.787788956] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1793893137.787750289] [controller_server]: Passing new path to controller.
+[bt_navigator-11] [WARN] [1793893138.560436473] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1793893138.801083387] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [INFO] [1793893138.837803274] [controller_server]: Passing new path to controller.
+[bt_navigator-11] [WARN] [1793893140.708086756] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1793893140.753689421] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1793893140.753821618] [bt_navigator_navigate_to_pose_rclcpp_node]: Timed out while waiting for action server to acknowledge goal request for compute_path_to_pose
+[planner_server-9] [INFO] [1793893140.757226333] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[bt_navigator-11] [WARN] [1793893140.807526882] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1793893140.817583832] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1793893140.845403040] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[planner_server-9] [INFO] [1793893140.855496189] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 51.174 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[bt_navigator-11] [WARN] [1793893140.872219873] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1793893140.883891483] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1793893140.883978381] [bt_navigator_navigate_to_pose_rclcpp_node]: Timed out while waiting for action server to acknowledge goal request for compute_path_to_pose
+[controller_server-7] [INFO] [1793893140.900337274] [controller_server]: Goal was canceled. Stopping the robot.
+[controller_server-7] [INFO] [1793893140.900462671] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-11] [WARN] [1793893140.922096232] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [INFO] [1793893140.922148531] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[planner_server-9] [INFO] [1793893140.941882640] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[bt_navigator-11] [WARN] [1793893141.013349763] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1793893141.033244268] [bt_navigator_navigate_to_pose_rclcpp_node]: Timed out while waiting for action server to acknowledge goal request for compute_path_to_pose
+[planner_server-9] [INFO] [1793893141.035755505] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[bt_navigator-11] [WARN] [1793893141.046850829] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1793893141.054857830] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1793893141.065484066] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1793893141.072510991] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1793893141.103486220] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1793893141.132519098] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1793893141.162708847] [bt_navigator_navigate_to_pose_rclcpp_node]: Timed out while waiting for action server to acknowledge goal request for compute_path_to_pose
+[behavior_server-10] [INFO] [1793893141.168589801] [behavior_server]: Running spin
+[behavior_server-10] [INFO] [1793893141.170115263] [behavior_server]: Turning 1.57 for spin behavior.
+[bt_navigator-11] [WARN] [1793893141.818604534] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1793893142.759520331] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1793893143.733503904] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1793893143.777767602] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[planner_server-9] [WARN] [1793893143.799774255] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-9] [WARN] [1793893143.803380265] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[behavior_server-10] [INFO] [1793893144.272281003] [behavior_server]: spin completed successfully
+[controller_server-7] [INFO] [1793893144.345587279] [controller_server]: Received a goal, begin computing control effort.
+[bt_navigator-11] [WARN] [1793893144.812892153] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [WARN] [1793893144.813401740] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-7] [INFO] [1793893145.397666107] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1793893146.397930424] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1793893147.446139547] [controller_server]: Passing new path to controller.
+[bt_navigator-11] [WARN] [1793893147.775092062] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1793893148.418179461] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[planner_server-9] [WARN] [1793893148.418706448] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[controller_server-7] [INFO] [1793893148.446411858] [controller_server]: Passing new path to controller.
+[bt_navigator-11] [WARN] [1793893148.663024369] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1793893148.712194645] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1793893148.713801905] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [INFO] [1793893149.447233157] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1793893150.497083233] [controller_server]: Passing new path to controller.
+[bt_navigator-11] [WARN] [1793893150.708016484] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1793893150.909401872] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [INFO] [1793893151.496533362] [controller_server]: Passing new path to controller.
+[bt_navigator-11] [WARN] [1793893151.575808890] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [INFO] [1793893152.546598931] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1793893153.546679742] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1793893154.598743659] [controller_server]: Passing new path to controller.
+[bt_navigator-11] [WARN] [1793893154.696841118] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1793893154.906944289] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [INFO] [1793893155.597225510] [controller_server]: Passing new path to controller.
+[bt_navigator-11] [WARN] [1793893156.576112847] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1793893156.606812382] [bt_navigator_navigate_to_pose_rclcpp_node]: Timed out while waiting for action server to acknowledge goal request for follow_path
+[controller_server-7] [INFO] [1793893156.613207123] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-7] [WARN] [1793893156.617270422] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[bt_navigator-11] [WARN] [1793893156.619221074] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [INFO] [1793893156.758077617] [controller_server]: Passing new path to controller.
+[controller_server-7] [WARN] [1793893156.765212339] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[bt_navigator-11] [WARN] [1793893157.606457397] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [INFO] [1793893157.666048415] [controller_server]: Passing new path to controller.
+[bt_navigator-11] [WARN] [1793893157.860286180] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [WARN] [1793893157.861431752] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-7] [WARN] [1793893157.884435379] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-7] [INFO] [1793893158.668623660] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1793893159.666515420] [controller_server]: Passing new path to controller.
+[bt_navigator-11] [WARN] [1793893159.673182454] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[planner_server-9] [WARN] [1793893160.686684022] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[controller_server-7] [INFO] [1793893160.715846795] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1793893161.765541663] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1793893162.765469970] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1793893163.817736674] [controller_server]: Passing new path to controller.
+[bt_navigator-11] [WARN] [1793893164.834959349] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [WARN] [1793893164.835747329] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-7] [INFO] [1793893164.916043230] [controller_server]: Passing new path to controller.
+[bt_navigator-11] [WARN] [1793893165.859783332] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1793893165.890565366] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [WARN] [1793893165.892640714] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-7] [INFO] [1793893165.951183056] [controller_server]: Passing new path to controller.
+[bt_navigator-11] [WARN] [1793893166.724028115] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [INFO] [1793893166.943290355] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1793893167.993095519] [controller_server]: Passing new path to controller.
+[bt_navigator-11] [WARN] [1793893168.769058400] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [INFO] [1793893168.993408413] [controller_server]: Passing new path to controller.
+[bt_navigator-11] [WARN] [1793893169.609325076] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1793893169.699907321] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [INFO] [1793893170.042918982] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1793893171.044640238] [controller_server]: Passing new path to controller.
+[bt_navigator-11] [WARN] [1793893171.668814095] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1793893171.669300983] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [ERROR] [1793893172.032644435] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[bt_navigator-11] [INFO] [1793893172.032919528] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-11] [INFO] [1793893172.034665585] [bt_navigator]: Goal canceled
+[controller_server-7] [INFO] [1793893172.042944778] [controller_server]: Goal was canceled. Stopping the robot.
+[controller_server-7] [INFO] [1793893172.043073675] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[controller_server-7] [INFO] [1793893173.316554267] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[controller_server-7] [INFO] [1793893173.316688263] [controller_server]: Running Nav2 LifecycleNode rcl preshutdown (controller_server)
+[controller_server-7] [INFO] [1793893173.316841360] [controller_server]: Deactivating
+[controller_server-7] [INFO] [1793893173.317215950] [local_costmap.local_costmap]: Deactivating
+[waypoint_follower-12] [INFO] [1793893173.316925458] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[waypoint_follower-12] [INFO] [1793893173.317261249] [waypoint_follower]: Running Nav2 LifecycleNode rcl preshutdown (waypoint_follower)
+[waypoint_follower-12] [INFO] [1793893173.317452945] [waypoint_follower]: Deactivating
+[waypoint_follower-12] [INFO] [1793893173.317565342] [waypoint_follower]: Destroying bond (waypoint_follower) to lifecycle manager.
+[bt_navigator-11] [INFO] [1793893173.317636340] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[bt_navigator-11] [INFO] [1793893173.317823535] [bt_navigator]: Running Nav2 LifecycleNode rcl preshutdown (bt_navigator)
+[bt_navigator-11] [INFO] [1793893173.317958232] [bt_navigator]: Deactivating
+[bt_navigator-11] [INFO] [1793893173.318797611] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[robot_state_publisher-3] [INFO] [1793893173.317652740] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-14] [INFO] [1793893173.318853510] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-14] [INFO] [1793893173.319016206] [lifecycle_manager_navigation]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_navigation)
+[lifecycle_manager-14] [INFO] [1793893173.319119603] [lifecycle_manager_navigation]: [34m[1mTerminating bond timer...[0m[0m
+[amcl-5] [INFO] [1793893173.319587691] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[amcl-5] [INFO] [1793893173.319810486] [amcl]: Running Nav2 LifecycleNode rcl preshutdown (amcl)
+[amcl-5] [INFO] [1793893173.320180876] [amcl]: Deactivating
+[amcl-5] [INFO] [1793893173.320290074] [amcl]: Destroying bond (amcl) to lifecycle manager.
+[map_server-4] [INFO] [1793893173.320116578] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[map_server-4] [INFO] [1793893173.320301674] [map_server]: Running Nav2 LifecycleNode rcl preshutdown (map_server)
+[map_server-4] [INFO] [1793893173.320568167] [map_server]: Deactivating
+[map_server-4] [INFO] [1793893173.320819361] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[smoother_server-8] [INFO] [1793893173.320834560] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[smoother_server-8] [INFO] [1793893173.320979057] [smoother_server]: Running Nav2 LifecycleNode rcl preshutdown (smoother_server)
+[smoother_server-8] [INFO] [1793893173.321304149] [smoother_server]: Deactivating
+[smoother_server-8] [INFO] [1793893173.321496944] [smoother_server]: Destroying bond (smoother_server) to lifecycle manager.
+[lifecycle_manager-6] [INFO] [1793893173.321554743] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-6] [INFO] [1793893173.321825036] [lifecycle_manager_localization]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_localization)
+[lifecycle_manager-6] [INFO] [1793893173.321968132] [lifecycle_manager_localization]: [34m[1mTerminating bond timer...[0m[0m
+[velocity_smoother-13] [INFO] [1793893173.322707914] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[velocity_smoother-13] [INFO] [1793893173.323065605] [velocity_smoother]: Running Nav2 LifecycleNode rcl preshutdown (velocity_smoother)
+[velocity_smoother-13] [INFO] [1793893173.323572792] [velocity_smoother]: Deactivating
+[velocity_smoother-13] [INFO] [1793893173.323682890] [velocity_smoother]: Destroying bond (velocity_smoother) to lifecycle manager.
+[planner_server-9] [INFO] [1793893173.322716714] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[planner_server-9] [INFO] [1793893173.322820311] [planner_server]: Running Nav2 LifecycleNode rcl preshutdown (planner_server)
+[planner_server-9] [INFO] [1793893173.323131203] [planner_server]: Deactivating
+[planner_server-9] [INFO] [1793893173.323287999] [global_costmap.global_costmap]: Deactivating
+[behavior_server-10] [INFO] [1793893173.324858160] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[behavior_server-10] [INFO] [1793893173.324973057] [behavior_server]: Running Nav2 LifecycleNode rcl preshutdown (behavior_server)
+[behavior_server-10] [INFO] [1793893173.326026231] [behavior_server]: Deactivating
+[behavior_server-10] [INFO] [1793893173.326284425] [behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[INFO] [lifecycle_manager-14]: sending signal 'SIGINT' to process[lifecycle_manager-14]
+[INFO] [velocity_smoother-13]: sending signal 'SIGINT' to process[velocity_smoother-13]
+[INFO] [waypoint_follower-12]: sending signal 'SIGINT' to process[waypoint_follower-12]
+[INFO] [bt_navigator-11]: sending signal 'SIGINT' to process[bt_navigator-11]
+[INFO] [behavior_server-10]: sending signal 'SIGINT' to process[behavior_server-10]
+[INFO] [planner_server-9]: sending signal 'SIGINT' to process[planner_server-9]
+[INFO] [smoother_server-8]: sending signal 'SIGINT' to process[smoother_server-8]
+[INFO] [controller_server-7]: sending signal 'SIGINT' to process[controller_server-7]
+[INFO] [lifecycle_manager-6]: sending signal 'SIGINT' to process[lifecycle_manager-6]
+[INFO] [amcl-5]: sending signal 'SIGINT' to process[amcl-5]
+[INFO] [map_server-4]: sending signal 'SIGINT' to process[map_server-4]
+[INFO] [robot_state_publisher-3]: sending signal 'SIGINT' to process[robot_state_publisher-3]
+[INFO] [gzserver-1]: sending signal 'SIGINT' to process[gzserver-1]
+[amcl-5] [INFO] [1793893173.349032458] [amcl]: Cleaning up
+[waypoint_follower-12] [INFO] [1793893173.358925812] [waypoint_follower]: Cleaning up
+[map_server-4] [INFO] [1793893173.364153682] [map_server]: Cleaning up
+[map_server-4] [INFO] [1793893173.364307978] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[controller_server-7] [INFO] [1793893173.364363177] [controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[smoother_server-8] [INFO] [1793893173.383499900] [smoother_server]: Cleaning up
+[velocity_smoother-13] [INFO] [1793893173.406780220] [velocity_smoother]: Cleaning up
+[velocity_smoother-13] [INFO] [1793893173.406901517] [velocity_smoother]: Destroying bond (velocity_smoother) to lifecycle manager.
+[bt_navigator-11] [INFO] [1793893173.414011640] [bt_navigator]: Cleaning up
+[behavior_server-10] [INFO] [1793893173.440480381] [behavior_server]: Cleaning up
+[velocity_smoother-13] [INFO] [1793893173.466410635] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[controller_server-7] [INFO] [1793893173.480644280] [controller_server]: Cleaning up
+[controller_server-7] [INFO] [1793893173.480876875] [local_costmap.local_costmap]: Cleaning up
+[robot_state_publisher-3] [INFO] [1793893173.491690305] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[map_server-4] [INFO] [1793893173.508770780] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[velocity_smoother-13] [INFO] [1793893173.509166470] [velocity_smoother]: Destroying
+[amcl-5] [INFO] [1793893173.529550962] [amcl]: Destroying bond (amcl) to lifecycle manager.
+[map_server-4] [INFO] [1793893173.533571862] [map_server]: Destroying
+[waypoint_follower-12] [INFO] [1793893173.556274897] [waypoint_follower]: Destroying bond (waypoint_follower) to lifecycle manager.
+[amcl-5] [INFO] [1793893173.558184849] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-6] [INFO] [1793893173.583215726] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[waypoint_follower-12] [INFO] [1793893173.587594717] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[behavior_server-10] [INFO] [1793893173.606101656] [behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[behavior_server-10] [INFO] [1793893173.656189607] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[behavior_server-10] [INFO] [1793893173.774736245] [behavior_server]: Destroying
+[lifecycle_manager-6] [INFO] [1793893173.851420841] [lifecycle_manager_localization]: Destroying lifecycle_manager_localization
+[planner_server-9] [INFO] [1793893173.872452219] [planner_server]: Deactivating plugin GridBased of type NavfnPlanner
+[planner_server-9] [INFO] [1793893173.872654714] [planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[amcl-5] [INFO] [1793893173.912373528] [amcl]: Destroying
+[waypoint_follower-12] [INFO] [1793893173.918755670] [waypoint_follower]: Destroying
+[smoother_server-8] [INFO] [1793893173.933485104] [smoother_server]: Destroying bond (smoother_server) to lifecycle manager.
+[smoother_server-8] [INFO] [1793893173.964391435] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[smoother_server-8] [INFO] [1793893173.970496283] [smoother_server]: Destroying
+[planner_server-9] [INFO] [1793893173.973865999] [planner_server]: Cleaning up
+[controller_server-7] [INFO] [1793893174.038794582] [controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[INFO] [velocity_smoother-13]: process has finished cleanly [pid 11765]
+[INFO] [map_server-4]: process has finished cleanly [pid 11738]
+[controller_server-7] [INFO] [1793893174.091682765] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[controller_server-7] [INFO] [1793893174.111869763] [local_costmap.local_costmap]: Destroying
+[INFO] [behavior_server-10]: process has finished cleanly [pid 11752]
+[INFO] [robot_state_publisher-3]: process has finished cleanly [pid 11736]
+[lifecycle_manager-14] [INFO] [1793893174.149507925] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[planner_server-9] [INFO] [1793893174.150698496] [global_costmap.global_costmap]: Cleaning up
+[planner_server-9] [INFO] [1793893174.211723576] [planner_server]: Cleaning up plugin GridBased of type NavfnPlanner
+[planner_server-9] [INFO] [1793893174.211855373] [planner_server]: Destroying plugin GridBased of type NavfnPlanner
+[INFO] [amcl-5]: process has finished cleanly [pid 11740]
+[lifecycle_manager-14] [INFO] [1793893174.268429364] [lifecycle_manager_navigation]: Destroying lifecycle_manager_navigation
+[planner_server-9] [INFO] [1793893174.310691912] [planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[controller_server-7] [INFO] [1793893174.331377197] [controller_server]: Destroying
+[planner_server-9] [INFO] [1793893174.337114455] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[planner_server-9] [INFO] [1793893174.345770639] [global_costmap.global_costmap]: Destroying
+[INFO] [smoother_server-8]: process has finished cleanly [pid 11746]
+[INFO] [waypoint_follower-12]: process has finished cleanly [pid 11760]
+[INFO] [lifecycle_manager-6]: process has finished cleanly [pid 11742]
+[planner_server-9] [INFO] [1793893174.447378809] [planner_server]: Destroying
+[bt_navigator-11] [INFO] [1793893174.498204944] [bt_navigator]: Completed Cleaning up
+[bt_navigator-11] [INFO] [1793893174.498367540] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[bt_navigator-11] [INFO] [1793893174.500608084] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[bt_navigator-11] [INFO] [1793893174.511749007] [bt_navigator]: Destroying
+[INFO] [lifecycle_manager-14]: process has finished cleanly [pid 11767]
+[INFO] [controller_server-7]: process has finished cleanly [pid 11744]
+[INFO] [planner_server-9]: process has finished cleanly [pid 11750]
+[INFO] [gzserver-1]: process has finished cleanly [pid 11732]
+[INFO] [bt_navigator-11]: process has finished cleanly [pid 11754]

@@ -1,0 +1,13 @@
+diff --git a/home/swubom/ros2_sbom_project/experiments/week5/_sealed/E5_original/waffle.model b/home/swubom/ros2_sbom_project/experiments/week5/E5/run_04/raw/observed_waffle.model
+index 3c5923d..0ca0321 100644
+--- a/home/swubom/ros2_sbom_project/experiments/week5/_sealed/E5_original/waffle.model
++++ b/home/swubom/ros2_sbom_project/experiments/week5/E5/run_04/raw/observed_waffle.model
+@@ -60,7 +60,7 @@
+               </y>
+               <z>
+                 <noise type="gaussian">
+-                  <mean>0.0</mean>
++                  <mean>0.2</mean>
+                   <stddev>2e-4</stddev>
+                 </noise>
+               </z>

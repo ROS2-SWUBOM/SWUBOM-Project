@@ -1,0 +1,6 @@
+[INFO] [1793893183.592003841] [spawn_entity]: Spawn Entity started
+[INFO] [1793893183.603136364] [spawn_entity]: Loading entity XML from file /opt/ros/humble/share/nav2_bringup/worlds/waffle.model
+[INFO] [1793893183.610323085] [spawn_entity]: Waiting for service /spawn_entity, timeout = 30
+[INFO] [1793893183.611522055] [spawn_entity]: Waiting for service /spawn_entity
+[INFO] [1793893185.488576296] [spawn_entity]: Calling service /spawn_entity
+[INFO] [1793893187.195602569] [spawn_entity]: Spawn status: SpawnEntity: Successfully spawned entity [turtlebot3_waffle]

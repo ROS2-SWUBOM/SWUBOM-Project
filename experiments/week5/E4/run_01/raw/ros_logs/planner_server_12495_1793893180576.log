@@ -1,0 +1,51 @@
+[INFO] [1793893181.263609747] [planner_server]: 
+	planner_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1793893181.350712177] [planner_server]: Creating
+[INFO] [1793893181.713220752] [global_costmap.global_costmap]: 
+	global_costmap lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1793893181.716780164] [global_costmap.global_costmap]: Creating Costmap
+[INFO] [1793893184.746089594] [planner_server]: Configuring
+[INFO] [1793893184.746321888] [global_costmap.global_costmap]: Configuring
+[INFO] [1793893184.876137354] [global_costmap.global_costmap]: Using plugin "static_layer"
+[INFO] [1793893184.913394326] [global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability
+[INFO] [1793893184.926779492] [global_costmap.global_costmap]: Initialized plugin "static_layer"
+[INFO] [1793893184.926895089] [global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[INFO] [1793893184.940671846] [global_costmap.global_costmap]: Subscribed to Topics: scan
+[INFO] [1793893184.992555954] [global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[INFO] [1793893184.992673751] [global_costmap.global_costmap]: Using plugin "inflation_layer"
+[INFO] [1793893185.007367285] [global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[INFO] [1793893185.082250220] [planner_server]: Created global planner plugin GridBased of type nav2_navfn_planner/NavfnPlanner
+[INFO] [1793893185.082633510] [planner_server]: Configuring plugin GridBased of type NavfnPlanner
+[INFO] [1793893185.082456514] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 384 X 384 at 0.050000 m/pix
+[INFO] [1793893185.093420241] [planner_server]: Planner Server has GridBased  planners available.
+[INFO] [1793893188.231685555] [planner_server]: Activating
+[INFO] [1793893188.231851250] [global_costmap.global_costmap]: Activating
+[INFO] [1793893188.231934448] [global_costmap.global_costmap]: Checking transform
+[INFO] [1793893188.232174542] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 1.636000 but the earliest data is at time 2.224000, when looking up transform from frame [base_link] to frame [map]
+[INFO] [1793893188.732647074] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 2.078000 but the earliest data is at time 2.224000, when looking up transform from frame [base_link] to frame [map]
+[INFO] [1793893189.232821711] [global_costmap.global_costmap]: start
+[INFO] [1793893190.289892875] [planner_server]: Activating plugin GridBased of type NavfnPlanner
+[INFO] [1793893190.301657782] [planner_server]: Creating bond (planner_server) to lifecycle manager.
+[INFO] [1793893196.204352568] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[WARN] [1793893236.873696504] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[INFO] [1793893244.058035497] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[WARN] [1793893244.244548342] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[INFO] [1793893259.963547684] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[WARN] [1793893260.239108602] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 5.0000 Hz
+[INFO] [1793893267.404106955] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[WARN] [1793893268.235327693] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 1.6667 Hz
+[INFO] [1793893283.499621847] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [1793893283.499747244] [planner_server]: Running Nav2 LifecycleNode rcl preshutdown (planner_server)
+[INFO] [1793893283.500110535] [planner_server]: Deactivating
+[INFO] [1793893283.500624622] [global_costmap.global_costmap]: Deactivating
+[INFO] [1793893284.239677952] [planner_server]: Deactivating plugin GridBased of type NavfnPlanner
+[INFO] [1793893284.239809949] [planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[INFO] [1793893284.253916996] [planner_server]: Cleaning up
+[INFO] [1793893284.355742052] [global_costmap.global_costmap]: Cleaning up
+[INFO] [1793893284.388829325] [planner_server]: Cleaning up plugin GridBased of type NavfnPlanner
+[INFO] [1793893284.389549808] [planner_server]: Destroying plugin GridBased of type NavfnPlanner
+[INFO] [1793893284.462585982] [planner_server]: Destroying bond (planner_server) to lifecycle manager.

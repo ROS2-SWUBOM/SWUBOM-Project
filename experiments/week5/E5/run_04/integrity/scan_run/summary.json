@@ -1,0 +1,20 @@
+{
+  "finding_origin": "REAL",
+  "scope": "explicit_configuration_file_only",
+  "recorded_at": "2026-11-06T00:49:28.881750+09:00",
+  "project_commit": "9bec31a2f212e3607a00fecf13f49aeaa6a9abea",
+  "working_tree_dirty": true,
+  "target_file": "/home/swubom/ros2_sbom_project/output/week5/active/waffle.model",
+  "baseline_file": "/home/swubom/ros2_sbom_project/experiments/week5/_sealed/E5_original/waffle.model",
+  "baseline_sha256": "4c57fc31210114cef24ec88408c07a53ece8497c32a0377666e9bc18a3eca30c",
+  "observed_sha256": "0773eff15eaf35872c256454e1dea336eef26e380038c0cc5139a6062bc9ffbe",
+  "package_attribution": "caller-supplied; corroborate with recorded dpkg/launch evidence",
+  "scanner_sha256": "2d903f61b52bba428dc11efde6f0a6ac796e67ca638a5f5caffc03259b6c2842",
+  "integrity_status": "MISMATCH",
+  "finding_ids": [
+    "hash_mismatch",
+    "modified_known_package"
+  ],
+  "stage2_sha256": "8c3e19dae7d7018758176acf5bd3730b570f6ffccf7efe1752f917f52837060e",
+  "stage4_sha256": "9f8ff504c9c6dc9d440e8066ed1a24cadcdefcf40edbfd9f994fc6965cbff981"
+}

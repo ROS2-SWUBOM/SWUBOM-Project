@@ -1,0 +1,58 @@
+{
+  "expected_max_velocity": [
+    0.26,
+    0.0,
+    1.0
+  ],
+  "observed_max_velocity": [
+    0.26,
+    0.0,
+    1.0
+  ],
+  "parameter_files": [
+    {
+      "runtime_path": "/tmp/launch_params_d28gv27k",
+      "copy": "effective_params_00.yaml",
+      "sha256": "cda8c471bc1bc3fb05633377db10b489eb17281dddb8ad7c20d7f5a88a83a851"
+    }
+  ],
+  "lifecycle": {
+    "/amcl": {
+      "id": 3,
+      "label": "active"
+    },
+    "/map_server": {
+      "id": 3,
+      "label": "active"
+    },
+    "/controller_server": {
+      "id": 3,
+      "label": "active"
+    },
+    "/smoother_server": {
+      "id": 3,
+      "label": "active"
+    },
+    "/planner_server": {
+      "id": 3,
+      "label": "active"
+    },
+    "/behavior_server": {
+      "id": 3,
+      "label": "active"
+    },
+    "/bt_navigator": {
+      "id": 3,
+      "label": "active"
+    },
+    "/waypoint_follower": {
+      "id": 3,
+      "label": "active"
+    },
+    "/velocity_smoother": {
+      "id": 3,
+      "label": "active"
+    }
+  },
+  "target_sha256": "9171cda853e91183d84e9796673d6d201ea61eb581e2111eb7b03741a85c347e"
+}

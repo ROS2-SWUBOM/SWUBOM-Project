@@ -1,0 +1,54 @@
+[INFO] [1793893502.974553369] [controller_server]: 
+	controller_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1793893503.108110114] [controller_server]: Creating controller server
+[INFO] [1793893503.487546083] [local_costmap.local_costmap]: 
+	local_costmap lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1793893503.489022246] [local_costmap.local_costmap]: Creating Costmap
+[INFO] [1793893504.327109988] [controller_server]: Configuring controller interface
+[INFO] [1793893504.331499578] [controller_server]: getting goal checker plugins..
+[INFO] [1793893504.331816070] [controller_server]: Controller frequency set to 20.0000Hz
+[INFO] [1793893504.331945167] [local_costmap.local_costmap]: Configuring
+[INFO] [1793893504.694131975] [local_costmap.local_costmap]: Using plugin "voxel_layer"
+[INFO] [1793893504.725576386] [local_costmap.local_costmap]: Subscribed to Topics: scan
+[INFO] [1793893504.970091544] [local_costmap.local_costmap]: Initialized plugin "voxel_layer"
+[INFO] [1793893504.970223141] [local_costmap.local_costmap]: Using plugin "inflation_layer"
+[INFO] [1793893504.988687877] [local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[INFO] [1793893505.070310127] [controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[INFO] [1793893505.085835837] [controller_server]: Created goal checker : general_goal_checker of type nav2_controller::SimpleGoalChecker
+[INFO] [1793893505.093997432] [controller_server]: Controller Server has general_goal_checker  goal checkers available.
+[INFO] [1793893505.098987506] [controller_server]: Created controller : FollowPath of type dwb_core::DWBLocalPlanner
+[INFO] [1793893505.113631238] [controller_server]: Setting transform_tolerance to 0.200000
+[INFO] [1793893505.249839717] [controller_server]: Using critic "RotateToGoal" (dwb_critics::RotateToGoalCritic)
+[INFO] [1793893505.258548598] [controller_server]: Critic plugin initialized
+[INFO] [1793893505.259056486] [controller_server]: Using critic "Oscillation" (dwb_critics::OscillationCritic)
+[INFO] [1793893505.275394375] [controller_server]: Critic plugin initialized
+[INFO] [1793893505.279534071] [controller_server]: Using critic "BaseObstacle" (dwb_critics::BaseObstacleCritic)
+[INFO] [1793893505.281026233] [controller_server]: Critic plugin initialized
+[INFO] [1793893505.286589694] [controller_server]: Using critic "GoalAlign" (dwb_critics::GoalAlignCritic)
+[INFO] [1793893505.288081356] [controller_server]: Critic plugin initialized
+[INFO] [1793893505.288598043] [controller_server]: Using critic "PathAlign" (dwb_critics::PathAlignCritic)
+[INFO] [1793893505.294515895] [controller_server]: Critic plugin initialized
+[INFO] [1793893505.297359423] [controller_server]: Using critic "PathDist" (dwb_critics::PathDistCritic)
+[INFO] [1793893505.299503469] [controller_server]: Critic plugin initialized
+[INFO] [1793893505.299992057] [controller_server]: Using critic "GoalDist" (dwb_critics::GoalDistCritic)
+[INFO] [1793893505.300948333] [controller_server]: Critic plugin initialized
+[INFO] [1793893505.301033731] [controller_server]: Controller Server has FollowPath  controllers available.
+[INFO] [1793893508.073115094] [controller_server]: Activating
+[INFO] [1793893508.073538383] [local_costmap.local_costmap]: Activating
+[INFO] [1793893508.073621881] [local_costmap.local_costmap]: Checking transform
+[INFO] [1793893508.073725378] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1793893508.575155781] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1793893509.075877403] [local_costmap.local_costmap]: start
+[INFO] [1793893509.283154795] [controller_server]: Creating bond (controller_server) to lifecycle manager.
+[INFO] [1793893522.702674634] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [1793893522.703069924] [controller_server]: Running Nav2 LifecycleNode rcl preshutdown (controller_server)
+[INFO] [1793893522.703217220] [controller_server]: Deactivating
+[INFO] [1793893522.703366917] [local_costmap.local_costmap]: Deactivating
+[INFO] [1793893522.891228696] [controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[INFO] [1793893522.992261857] [controller_server]: Cleaning up
+[INFO] [1793893522.992587149] [local_costmap.local_costmap]: Cleaning up
+[INFO] [1793893523.415727717] [controller_server]: Destroying bond (controller_server) to lifecycle manager.

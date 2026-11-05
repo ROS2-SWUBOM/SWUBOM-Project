@@ -1,0 +1,26 @@
+{
+  "experiment_id": "E5",
+  "run_id": "run_05",
+  "labeler": "Codex technical draft for Seyeon role; human confirmation pending",
+  "labeled_at": "2026-11-06T00:54:01.855417+09:00",
+  "crg_output_seen_before_labeling": false,
+  "gt_label": "TAMPERED_NONCONTROL",
+  "manual_reachability_gt": "NOT_REACHABLE",
+  "runtime_effect_gt": "UNCHANGED",
+  "evidence": {
+    "diff_checked": true,
+    "launch_config_source_checked": true,
+    "ros2_node_info_checked": true,
+    "rosbag_checked": false
+  },
+  "evidence_paths": [
+    "experiments/week5/E5/run_05/gt/original_vs_observed.patch",
+    "experiments/week5/E5/run_05/raw/launch_command.json",
+    "experiments/week5/E5/run_05/runtime/applied_config.json",
+    "experiments/week5/E5/run_05/runtime/navigation_summary.json",
+    "experiments/week5/_preflight/nav2_run01/velocity_smoother_node_info.txt",
+    "experiments/week5/E5/run_05/runtime/imu_idle_summary.json",
+    "experiments/week5/E5/run_05/runtime/imu_graph.json"
+  ],
+  "rationale": "Only IMU z-axis noise mean changed. Live /imu has zero subscribers and observed idle bias is ~0.2; /cmd_vel p95 matches paired E1."
+}

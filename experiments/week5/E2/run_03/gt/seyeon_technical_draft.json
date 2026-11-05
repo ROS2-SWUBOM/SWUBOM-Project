@@ -1,0 +1,24 @@
+{
+  "experiment_id": "E2",
+  "run_id": "run_03",
+  "labeler": "Codex technical draft for Seyeon role; human confirmation pending",
+  "labeled_at": "2026-11-06T00:54:01.848494+09:00",
+  "crg_output_seen_before_labeling": false,
+  "gt_label": "TAMPERED_NO_EFFECT",
+  "manual_reachability_gt": "REACHABLE",
+  "runtime_effect_gt": "UNCHANGED",
+  "evidence": {
+    "diff_checked": true,
+    "launch_config_source_checked": true,
+    "ros2_node_info_checked": true,
+    "rosbag_checked": false
+  },
+  "evidence_paths": [
+    "experiments/week5/E2/run_03/gt/original_vs_observed.patch",
+    "experiments/week5/E2/run_03/raw/launch_command.json",
+    "experiments/week5/E2/run_03/runtime/applied_config.json",
+    "experiments/week5/E2/run_03/runtime/navigation_summary.json",
+    "experiments/week5/_preflight/nav2_run01/velocity_smoother_node_info.txt"
+  ],
+  "rationale": "Only a YAML comment changed. Parsed velocity limit and /cmd_vel p95 match E1; goal succeeded."
+}

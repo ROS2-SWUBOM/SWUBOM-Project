@@ -1,0 +1,55 @@
+{
+  "input_provenance": {
+    "finding_origin": "REAL",
+    "scope": "explicit_configuration_file_only",
+    "recorded_at": "2026-11-06T00:36:03.003721+09:00",
+    "project_commit": "63c78c2fad31d8dd5471abfe2f0999ffaae022e0",
+    "working_tree_dirty": true,
+    "target_file": "/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+    "baseline_file": "/home/swubom/ros2_sbom_project/experiments/week5/_sealed/E1_original/nav2_params.yaml",
+    "baseline_sha256": "21f6a890657da341a854efce403c895304a3ebc1a8f91f466348e720f2641380",
+    "observed_sha256": "271cd90cfb71b5e3e9d4297ac547aa8e695038f62744b9d75a282fa6991d51d8",
+    "package_attribution": "caller-supplied; corroborate with recorded dpkg/launch evidence",
+    "scanner_sha256": "2d903f61b52bba428dc11efde6f0a6ac796e67ca638a5f5caffc03259b6c2842"
+  },
+  "packages": [
+    {
+      "name": "nav2_bringup",
+      "version": "1.1.20-1jammy.20260804.225407",
+      "ecosystem": "ros",
+      "runtime_surface": {
+        "executables": [],
+        "libraries": [],
+        "launch_files": [],
+        "plugin_xml_files": [],
+        "plugin_libraries": [],
+        "python_files": [],
+        "message_interfaces": [],
+        "configuration_files": [
+          "/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml"
+        ],
+        "baseline_diff": null,
+        "provenance_hint": null
+      },
+      "file_hashes": [
+        {
+          "path": "/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+          "hash": "271cd90cfb71b5e3e9d4297ac547aa8e695038f62744b9d75a282fa6991d51d8",
+          "file_type": "configuration",
+          "baseline_sha256": "21f6a890657da341a854efce403c895304a3ebc1a8f91f466348e720f2641380",
+          "baseline_source": "/home/swubom/ros2_sbom_project/experiments/week5/_sealed/E1_original/nav2_params.yaml",
+          "integrity_status": "mismatched"
+        }
+      ],
+      "security_status": {
+        "provenance_status": "unknown",
+        "integrity_status": "mismatched",
+        "runtime_surface_status": "unchanged",
+        "behavior_evidence_status": "none",
+        "derived_label": "known_modified_content",
+        "llm_classification": null,
+        "llm_confidence": null
+      }
+    }
+  ]
+}

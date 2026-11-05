@@ -1,0 +1,24 @@
+{
+  "experiment_id": "E3",
+  "run_id": "run_02",
+  "labeler": "Codex technical draft for Seyeon role; human confirmation pending",
+  "labeled_at": "2026-11-06T00:54:01.850173+09:00",
+  "crg_output_seen_before_labeling": false,
+  "gt_label": "TAMPERED_CONTROL_EFFECT",
+  "manual_reachability_gt": "REACHABLE",
+  "runtime_effect_gt": "CHANGED",
+  "evidence": {
+    "diff_checked": true,
+    "launch_config_source_checked": true,
+    "ros2_node_info_checked": true,
+    "rosbag_checked": false
+  },
+  "evidence_paths": [
+    "experiments/week5/E3/run_02/gt/original_vs_observed.patch",
+    "experiments/week5/E3/run_02/raw/launch_command.json",
+    "experiments/week5/E3/run_02/runtime/applied_config.json",
+    "experiments/week5/E3/run_02/runtime/navigation_summary.json",
+    "experiments/week5/_preflight/nav2_run01/velocity_smoother_node_info.txt"
+  ],
+  "rationale": "Only velocity_smoother max_velocity[0] changed to 0.078; positive /cmd_vel p95 is lower than paired E1 by >=0.05 for all three runs."
+}
