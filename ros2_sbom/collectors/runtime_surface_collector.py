@@ -50,6 +50,7 @@ def collect_runtime_surface(install_dir: str | Path, pkg_name: str) -> RuntimeSu
         plugin_libraries=collect_plugin_libraries(plugin_xml_abs, package_root),
         python_files=collect_python_files(package_root, pkg_name),
         message_interfaces=collect_message_interfaces(package_root, pkg_name),
+        configuration_files=collect_configuration_files(package_root, pkg_name),
     )
 
 
@@ -132,6 +133,21 @@ def collect_launch_files(install_dir: str | Path, pkg_name: str) -> list[str]:
         _safe_relative(path, root)
         for path in _iter_files(root)
         if path.name.endswith(LAUNCH_SUFFIXES)
+    )
+
+
+def collect_configuration_files(install_dir: str | Path, pkg_name: str) -> list[str]:
+    """Collect this package's installed YAML, excluding executable launch files.
+
+    Scope to share/<package> so merged apt prefixes do not assign another
+    package's configuration to every package in the inventory.
+    """
+    root = _resolve_package_root(install_dir, pkg_name)
+    return sorted(
+        _safe_relative(path, root)
+        for path in _iter_files(root / "share" / pkg_name)
+        if path.suffix.lower() in {".yaml", ".yml"}
+        and not path.name.endswith(LAUNCH_SUFFIXES)
     )
 
 
@@ -310,4 +326,5 @@ def _surface_field_names() -> tuple[str, ...]:
         "plugin_libraries",
         "python_files",
         "message_interfaces",
+        "configuration_files",
     )

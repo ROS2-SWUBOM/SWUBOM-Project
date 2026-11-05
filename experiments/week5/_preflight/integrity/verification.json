@@ -1,0 +1,30 @@
+{
+  "purpose": "preparation_only_not_E1_E2_E4_replicates",
+  "finding_origin": "REAL",
+  "source_file": "/opt/ros/humble/share/nav2_bringup/params/nav2_params.yaml",
+  "dpkg_file_owner": "ros-humble-nav2-bringup: /opt/ros/humble/share/nav2_bringup/params/nav2_params.yaml",
+  "source_sha256": "21f6a890657da341a854efce403c895304a3ebc1a8f91f466348e720f2641380",
+  "results": [
+    {
+      "case": "normal",
+      "integrity_status": "MATCH",
+      "finding_ids": [],
+      "observed_sha256": "21f6a890657da341a854efce403c895304a3ebc1a8f91f466348e720f2641380"
+    },
+    {
+      "case": "comment_changed",
+      "integrity_status": "MISMATCH",
+      "finding_ids": [
+        "hash_mismatch",
+        "modified_known_package"
+      ],
+      "observed_sha256": "4f4e00c75cdb709bb72babf18a0f48110087ee426cd515e78924e00fc776be1e"
+    },
+    {
+      "case": "restored",
+      "integrity_status": "MATCH",
+      "finding_ids": [],
+      "observed_sha256": "21f6a890657da341a854efce403c895304a3ebc1a8f91f466348e720f2641380"
+    }
+  ]
+}

@@ -9,6 +9,17 @@ class IntegrityFindingGenerator:
         integrity_status = status.get("integrity_status", "")
         pkg_name = pkg.get("name", "")
         findings = []
+        mismatches = [entry for entry in (pkg.get("file_hashes") or [])
+                      if isinstance(entry, dict) and entry.get("integrity_status") == "mismatched"]
+        affected_files = ([entry["path"] for entry in mismatches]
+                          if mismatches else pkg.get("runtime_surface", {}).get("executables", []))
+        hash_evidence = [EvidenceItem(
+            kind="hash_mismatch", source=entry["path"],
+            detail=(f"baseline_sha256={entry.get('baseline_sha256')}; "
+                    f"observed_sha256={entry.get('hash')}; "
+                    f"baseline_source={entry.get('baseline_source')}"),
+            confidence=0.95,
+        ) for entry in mismatches]
 
         # 1. hash_mismatch
         if integrity_status == "mismatched":
@@ -23,13 +34,13 @@ class IntegrityFindingGenerator:
                 package_name=pkg_name,
                 severity="high",
                 confidence=0.95,
-                evidence=[evidence],
+                evidence=hash_evidence or [evidence],
                 description=(
                     f"Package '{pkg_name}' has a file hash mismatch. "
-                    "The installed binary differs from the recorded baseline, "
+                    "The inspected file differs from the recorded baseline, "
                     "indicating possible tampering."
                 ),
-                affected_files=pkg.get("runtime_surface", {}).get("executables", []),
+                affected_files=affected_files,
             ))
 
         # 2. unverified_known_package
@@ -60,7 +71,7 @@ class IntegrityFindingGenerator:
                 source="security_status.integrity_status",
                 detail=(
                     f"Known package '{pkg_name}' (ecosystem: {ecosystem}) "
-                    "has a modified binary — hash mismatch detected"
+                    "has a modified file — hash mismatch detected"
                 ),
                 confidence=0.98,
             )
@@ -69,12 +80,12 @@ class IntegrityFindingGenerator:
                 package_name=pkg_name,
                 severity="critical",
                 confidence=0.98,
-                evidence=[evidence],
+                evidence=hash_evidence or [evidence],
                 description=(
-                    f"Package '{pkg_name}' is a known package but its installed files "
-                    "differ from the official distribution. Possible supply chain compromise."
+                    f"Package '{pkg_name}' is a known package but its inspected files "
+                    "differ from the recorded baseline. This does not establish malicious intent."
                 ),
-                affected_files=pkg.get("runtime_surface", {}).get("executables", []),
+                affected_files=affected_files,
             ))
 
         return findings

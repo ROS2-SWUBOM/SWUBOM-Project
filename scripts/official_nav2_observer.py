@@ -199,6 +199,8 @@ class Observer:
                 return value.double_value
             if value.type == 4:
                 return value.string_value
+            if value.type == 8:
+                return list(value.double_array_value)
             if value.type == 9:
                 return list(value.string_array_value)
             raise RuntimeError(f"Unexpected parameter type {value.type}: {node_name}/{name}")

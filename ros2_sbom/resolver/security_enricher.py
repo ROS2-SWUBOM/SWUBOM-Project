@@ -89,6 +89,7 @@ class SecurityStatusEnricher:
             "plugin_libraries",
             "python_files",
             "message_interfaces",
+            "configuration_files",
         )
         return any(bool(getattr(surface, field, None)) for field in fields)
 

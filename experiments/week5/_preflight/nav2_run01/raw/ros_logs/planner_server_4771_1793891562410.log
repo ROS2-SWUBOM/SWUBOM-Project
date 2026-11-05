@@ -1,0 +1,43 @@
+[INFO] [1793891562.878355429] [planner_server]: 
+	planner_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1793891563.420740662] [planner_server]: Creating
+[INFO] [1793891563.643789918] [global_costmap.global_costmap]: 
+	global_costmap lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1793891563.879478549] [global_costmap.global_costmap]: Creating Costmap
+[INFO] [1793891565.796046996] [planner_server]: Configuring
+[INFO] [1793891565.796801077] [global_costmap.global_costmap]: Configuring
+[INFO] [1793891565.860902126] [global_costmap.global_costmap]: Using plugin "static_layer"
+[INFO] [1793891565.874121185] [global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability
+[INFO] [1793891565.885678988] [global_costmap.global_costmap]: Initialized plugin "static_layer"
+[INFO] [1793891565.885987880] [global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[INFO] [1793891565.904128312] [global_costmap.global_costmap]: Subscribed to Topics: scan
+[INFO] [1793891565.946292926] [global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[INFO] [1793891565.946421123] [global_costmap.global_costmap]: Using plugin "inflation_layer"
+[INFO] [1793891565.958627709] [global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[INFO] [1793891566.040245307] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 384 X 384 at 0.050000 m/pix
+[INFO] [1793891566.051126127] [planner_server]: Created global planner plugin GridBased of type nav2_navfn_planner/NavfnPlanner
+[INFO] [1793891566.051257624] [planner_server]: Configuring plugin GridBased of type NavfnPlanner
+[INFO] [1793891566.061461861] [planner_server]: Planner Server has GridBased  planners available.
+[INFO] [1793891577.227166215] [planner_server]: Activating
+[INFO] [1793891577.227380710] [global_costmap.global_costmap]: Activating
+[INFO] [1793891577.227462707] [global_costmap.global_costmap]: Checking transform
+[INFO] [1793891577.227588904] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 0.946000 but the earliest data is at time 1.534000, when looking up transform from frame [base_link] to frame [map]
+[INFO] [1793891577.728201412] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 1.388000 but the earliest data is at time 1.534000, when looking up transform from frame [base_link] to frame [map]
+[INFO] [1793891578.228676024] [global_costmap.global_costmap]: start
+[INFO] [1793891579.236589867] [planner_server]: Activating plugin GridBased of type NavfnPlanner
+[INFO] [1793891579.243685084] [planner_server]: Creating bond (planner_server) to lifecycle manager.
+[INFO] [1793891599.062130802] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [1793891599.062274998] [planner_server]: Running Nav2 LifecycleNode rcl preshutdown (planner_server)
+[INFO] [1793891599.062511292] [planner_server]: Deactivating
+[INFO] [1793891599.062655889] [global_costmap.global_costmap]: Deactivating
+[INFO] [1793891599.233788878] [planner_server]: Deactivating plugin GridBased of type NavfnPlanner
+[INFO] [1793891599.233954374] [planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[INFO] [1793891599.335649856] [planner_server]: Cleaning up
+[INFO] [1793891599.516430300] [global_costmap.global_costmap]: Cleaning up
+[INFO] [1793891599.580446951] [planner_server]: Cleaning up plugin GridBased of type NavfnPlanner
+[INFO] [1793891599.580879840] [planner_server]: Destroying plugin GridBased of type NavfnPlanner
+[INFO] [1793891599.730016999] [planner_server]: Destroying bond (planner_server) to lifecycle manager.

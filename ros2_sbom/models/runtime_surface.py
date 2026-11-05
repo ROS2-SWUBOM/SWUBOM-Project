@@ -63,6 +63,8 @@ class RuntimeSurface:
 
     # 🔥 민서/세연/재희 협업 연결 필드 (Stage2 안정화)
     provenance_hint: Optional[str] = None
+    # Parameter/configuration YAML is distinct from executable launch YAML.
+    configuration_files: List[str] = field(default_factory=list)
 
     def is_empty(self) -> bool:
         """실행 표면이 완전히 비어있는지 여부"""
@@ -74,6 +76,7 @@ class RuntimeSurface:
             self.plugin_libraries,
             self.python_files,
             self.message_interfaces,
+            self.configuration_files,
         ])
 
     def has_suspicious_surface(self) -> bool:
@@ -100,6 +103,7 @@ class RuntimeSurface:
             "plugin_libraries":   self.plugin_libraries,
             "python_files":       self.python_files,
             "message_interfaces": self.message_interfaces,
+            "configuration_files": self.configuration_files,
             "baseline_diff":      self.baseline_diff.to_dict()
                                   if self.baseline_diff else None,
 

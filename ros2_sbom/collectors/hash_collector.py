@@ -161,6 +161,7 @@ def _hash_targets(runtime_surface: RuntimeSurface) -> list[tuple[str, str]]:
         *((p, "plugin_xml") for p in runtime_surface.plugin_xml_files),
         *((p, "python") for p in runtime_surface.python_files),
         *((p, "interface") for p in runtime_surface.message_interfaces),
+        *((p, "configuration") for p in runtime_surface.configuration_files),
     ]
 
 

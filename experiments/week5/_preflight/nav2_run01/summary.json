@@ -1,0 +1,75 @@
+{
+  "purpose": "readiness_preflight_only",
+  "counts_as_experiment_run": false,
+  "started_at": "2026-11-06T00:12:37.043443+09:00",
+  "status": "pass",
+  "target_file": "/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+  "target_sha256": "21f6a890657da341a854efce403c895304a3ebc1a8f91f466348e720f2641380",
+  "expected_max_velocity": [
+    0.26,
+    0.0,
+    1.0
+  ],
+  "project_commit": "20286467490a4e1f724a786fb84172da6e995827",
+  "script_sha256": "216755fc773f8558ada5ecd31f8d3552c08de3544918207623f4768c844fa28a",
+  "lifecycle": {
+    "/amcl": {
+      "id": 3,
+      "label": "active"
+    },
+    "/map_server": {
+      "id": 3,
+      "label": "active"
+    },
+    "/controller_server": {
+      "id": 3,
+      "label": "active"
+    },
+    "/smoother_server": {
+      "id": 3,
+      "label": "active"
+    },
+    "/planner_server": {
+      "id": 3,
+      "label": "active"
+    },
+    "/behavior_server": {
+      "id": 3,
+      "label": "active"
+    },
+    "/bt_navigator": {
+      "id": 3,
+      "label": "active"
+    },
+    "/waypoint_follower": {
+      "id": 3,
+      "label": "active"
+    },
+    "/velocity_smoother": {
+      "id": 3,
+      "label": "active"
+    }
+  },
+  "observed_max_velocity": [
+    0.26,
+    0.0,
+    1.0
+  ],
+  "observed_min_velocity": [
+    -0.26,
+    0.0,
+    -1.0
+  ],
+  "parameter_files": [
+    {
+      "runtime_path": "/tmp/launch_params_pp7g9qdz",
+      "copy": "effective_params_00.yaml",
+      "sha256": "cda8c471bc1bc3fb05633377db10b489eb17281dddb8ad7c20d7f5a88a83a851"
+    }
+  ],
+  "odometry_samples": 325,
+  "clock_received": true,
+  "effective_controller_max_vel_x": 0.26,
+  "launch_returncode": 0,
+  "finished_at": "2026-11-06T00:13:22.112689+09:00"
+}

@@ -1,0 +1,118 @@
+{
+  "algorithm": "sha256",
+  "created_at": "2026-11-06T00:13:22.121308+09:00",
+  "files": [
+    {
+      "path": "controller_server_node_info.txt",
+      "sha256": "e97e82f17f6795dd18a90bc837db8ca5a484634cd320ded7c60bfdde84caa8ec"
+    },
+    {
+      "path": "effective_params_00.yaml",
+      "sha256": "cda8c471bc1bc3fb05633377db10b489eb17281dddb8ad7c20d7f5a88a83a851"
+    },
+    {
+      "path": "initial_pose.json",
+      "sha256": "094e8670b9a738dc0bf8044aa15b9751bd9239eaa91e6d721d1663d54219eb30"
+    },
+    {
+      "path": "launch_command.json",
+      "sha256": "8f409fc10e27e88414c327bfcc3708511c3f8a9b7186b23c32ad4ca23646486a"
+    },
+    {
+      "path": "live_processes.json",
+      "sha256": "8b7c57b3b6b1c0f6ad597c9f42ac6c14eee25896d39f1dd91ea382512dc61635"
+    },
+    {
+      "path": "odometry_samples.json",
+      "sha256": "6c5a97399c856f2ffcaac6bc90342e0d0fba7c4b36cc1c4231386bfd27c9ad6b"
+    },
+    {
+      "path": "raw/launch.log",
+      "sha256": "321e4106faf4d31079f01456fc4ee53d66972e91d30e94cbe132ee6cebe90d56"
+    },
+    {
+      "path": "raw/ros_logs/2026-11-06-00-12-41-006700-ROS2SBOM-4728/launch.log",
+      "sha256": "ee9f8e259cfc0d40b1636e8056e3c05d421d85204b8125a0759926295735276e"
+    },
+    {
+      "path": "raw/ros_logs/amcl_4763_1793891562296.log",
+      "sha256": "0eaa0d77d1da526ff6967ac5e7a332f336afe7e13a81e67a400736b1eec39c43"
+    },
+    {
+      "path": "raw/ros_logs/behavior_server_4773_1793891562747.log",
+      "sha256": "0179931761c6c8a431e807509770b18c2c0de6618c4da427a6dd366aa43c50fd"
+    },
+    {
+      "path": "raw/ros_logs/bt_navigator_4775_1793891562833.log",
+      "sha256": "0ab9441fd7f7807bea583fc128d76a795a3ee5948ec3b775a3504d2386bbf6ad"
+    },
+    {
+      "path": "raw/ros_logs/controller_server_4767_1793891562459.log",
+      "sha256": "2305a2180f5c2d5e6448a9be24413b426b601f05eca632d72a66fb994d3b96d1"
+    },
+    {
+      "path": "raw/ros_logs/gzserver_4755_1793891571245.log",
+      "sha256": "3619fb43430b67b67aa252ea52517265ae166cfb77680d7798bb3e5b2849e443"
+    },
+    {
+      "path": "raw/ros_logs/lifecycle_manager_4765_1793891562208.log",
+      "sha256": "aab02aa1688d87ba868cb8c99542c86abf41eb4aed132d5fce4fc7532d4ca8a7"
+    },
+    {
+      "path": "raw/ros_logs/lifecycle_manager_4783_1793891562208.log",
+      "sha256": "fc37ee2e54a22db803bd9553ea9d81b2ce1c26ab797cef3cfdc7ca1f3f1f110a"
+    },
+    {
+      "path": "raw/ros_logs/map_server_4761_1793891563230.log",
+      "sha256": "71733cd1f85a4fe993a81dc7e1f86f120c29515c00a4d15e7da42578b9267f52"
+    },
+    {
+      "path": "raw/ros_logs/planner_server_4771_1793891562410.log",
+      "sha256": "44924297a8c5bc7eb5b6410edc35fed5e05e1fb5156aa2f281fb4a3f0cd08ce8"
+    },
+    {
+      "path": "raw/ros_logs/python3_4725_1793891559268.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "raw/ros_logs/python3_4757_1793891563465.log",
+      "sha256": "8e00982079c392a6fcf3117981b6bc8ab297bde76eaf7bfbc9282c739fcc121a"
+    },
+    {
+      "path": "raw/ros_logs/python3_5035_1793891592008.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "raw/ros_logs/python3_5089_1793891595647.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "raw/ros_logs/robot_state_publisher_4759_1793891561881.log",
+      "sha256": "8cd93de6ce1342410eeb8eda677e957a16efd1cefb295a349d5fadc2c5e33e4e"
+    },
+    {
+      "path": "raw/ros_logs/smoother_server_4769_1793891562377.log",
+      "sha256": "b85d1d7760fb5cbdc555bd6f1b480e3da4fffaedd1016ba468157507a563cab9"
+    },
+    {
+      "path": "raw/ros_logs/velocity_smoother_4781_1793891562209.log",
+      "sha256": "0891161ac3e26ca85c408743a2cf91a339475de7195e311494681dad930d568e"
+    },
+    {
+      "path": "raw/ros_logs/waypoint_follower_4777_1793891562218.log",
+      "sha256": "b91f8223dadd19c820b79da5f7cdf7e2d54b68c50b10474c92bdf406ea87bf44"
+    },
+    {
+      "path": "summary.json",
+      "sha256": "3337be66132cb496687ccc7d0f81f19455357e1ea1977284558ac9ac6bc2a669"
+    },
+    {
+      "path": "traffic_samples.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "velocity_smoother_node_info.txt",
+      "sha256": "3b917113e99fc8b40bd80a8e38fc0d82f7b770a228f89579efaa6e923ab6334e"
+    }
+  ]
+}
