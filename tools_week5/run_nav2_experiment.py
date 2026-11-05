@@ -187,9 +187,14 @@ def main():
                 done = subprocess.run(["ros2", "node", "info", node, "--no-daemon", "--spin-time", "2"],
                                       env=env, capture_output=True, text=True, timeout=20, check=True)
                 (run_dir / "runtime" / (node.strip("/") + "_node_info.txt")).write_text(done.stdout)
-            topic = subprocess.run(["ros2", "topic", "info", "/imu", "--verbose"], env=env,
-                                   capture_output=True, text=True, timeout=20, check=True)
+            topic = subprocess.run(["ros2", "topic", "info", "/imu", "--verbose",
+                                    "--no-daemon", "--spin-time", "5"], env=env,
+                                   capture_output=True, text=True, timeout=20)
             (run_dir / "runtime/imu_topic_info.txt").write_text(topic.stdout)
+            (run_dir / "runtime/imu_topic_info_command.json").write_text(json.dumps({
+                "returncode": topic.returncode, "stderr": topic.stderr}, indent=2) + "\n")
+            if topic.returncode:
+                raise RuntimeError(f"Cannot inspect /imu: {topic.stderr.strip()}")
             if "Subscription count: 0" not in topic.stdout:
                 raise RuntimeError("/imu has a subscriber; cannot label E5 non-control")
             from sensor_msgs.msg import Imu
@@ -280,8 +285,9 @@ def main():
         with tarfile.open(archive, "w:gz") as tar:
             for folder in ("raw", "runtime", "integrity"):
                 tar.add(run_dir / folder, arcname=f"{args.experiment}_run_{args.run}/{folder}")
-        record["evidence_paths"] = [str(archive), str(run_dir / "integrity/scan_run/stage4_findings.json"),
-                                    str(run_dir / "runtime/navigation_summary.json")]
+        supporting = [run_dir / "integrity/scan_run/stage4_findings.json",
+                      run_dir / "runtime/navigation_summary.json"]
+        record["evidence_paths"] = [str(archive), *(str(p) for p in supporting if p.is_file())]
         record["notes"] += f" Local evidence archive SHA-256={compute_sha256(archive)}."
         write(record_path, record)
 
