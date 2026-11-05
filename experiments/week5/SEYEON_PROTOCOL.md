@@ -30,6 +30,7 @@ E3의 `0.078`은 실제 GetParameters에서 확인한 원본 선속도 상한 `0
 - E3의 1차 지표는 `/cmd_vel`의 양의 선속도 `linear.x` p95다. E3 `CHANGED`는 E1의 동일 번호 실행보다 각 0.05 m/s 이상 낮고 E3 p95가 0.10 m/s 이하인 경우에만 인정한다. **3회 모두** 같은 방향이어야 한다. 충족하지 않으면 결과를 있는 그대로 기록한다. `/odom` 이동거리와 목표 피드백은 별도 지표이며 구조적 도달성을 대체하지 않는다.
 - E2의 행동 무변화와 E4의 복원은 명령·오도메트리 분포 및 SHA를 근거로 판단한다. 시뮬레이터 변동성을 고려해 정량 수치와 판단 이유를 모두 남긴다.
 - E5 원본은 `/opt/ros/humble/share/nav2_bringup/worlds/waffle.model` (`ros-humble-nav2-bringup` 소유, SHA-256 `4c57fc31210114cef24ec88408c07a53ece8497c32a0377666e9bc18a3eca30c`)이고 `_sealed/E5_original/`에 봉인한다. 실행은 `robot_sdf:=<실험 복사본>`으로 실제 Gazebo가 변경 파일을 읽게 한다. 변경 구간은 `turtlebot3_imu`의 `/imu` 발행 센서에 한정하며, 런타임에서 `/imu` 구독자가 0명인지 확인한다. 무변조 원본은 `<mean>0.0</mean>`, E5의 유휴 `/imu` 각속도 z 평균 예상 범위는 `0.10~0.30 rad/s`다. 한 SDF 파일에 diff-drive 플러그인도 공존하므로 파일 단위 CRG가 세부 센서 구간을 구분하지 못하면 비도달로 강제하지 않고 `GRAPH_EVIDENCE_MISSING` 또는 오탐 근거로 보고한다.
+- `runtime_effect_gt`는 제어 출력(`/cmd_vel`, `/odom`)에 대한 변화다. E5는 `/imu` 자체의 변화와 제어 출력의 무변화를 각각 기록한다.
 - 세연과 재희의 GT는 CRG 결과를 보기 전에 각각 작성하고 은아가 검토한다. CRG 결과는 GT 확정 후 제출한다.
 
 ## 준비 실행 확인
