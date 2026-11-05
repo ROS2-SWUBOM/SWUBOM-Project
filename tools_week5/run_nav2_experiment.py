@@ -183,19 +183,25 @@ def main():
         if not params:
             raise RuntimeError("No effective parameter file in velocity_smoother process")
         if args.experiment == "E5":
-            for node in ["/turtlebot3_imu", "/turtlebot3_diff_drive"]:
-                done = subprocess.run(["ros2", "node", "info", node, "--no-daemon", "--spin-time", "2"],
-                                      env=env, capture_output=True, text=True, timeout=20, check=True)
-                (run_dir / "runtime" / (node.strip("/") + "_node_info.txt")).write_text(done.stdout)
-            topic = subprocess.run(["ros2", "topic", "info", "/imu", "--verbose",
-                                    "--no-daemon", "--spin-time", "5"], env=env,
-                                   capture_output=True, text=True, timeout=20)
-            (run_dir / "runtime/imu_topic_info.txt").write_text(topic.stdout)
-            (run_dir / "runtime/imu_topic_info_command.json").write_text(json.dumps({
-                "returncode": topic.returncode, "stderr": topic.stderr}, indent=2) + "\n")
-            if topic.returncode:
-                raise RuntimeError(f"Cannot inspect /imu: {topic.stderr.strip()}")
-            if "Subscription count: 0" not in topic.stdout:
+            deadline = time.monotonic() + 20
+            required = {("turtlebot3_imu", "/"), ("turtlebot3_diff_drive", "/")}
+            while not required.issubset(set(observer.node.get_node_names_and_namespaces())) and time.monotonic() < deadline:
+                observer.spin(0.2)
+            if not required.issubset(set(observer.node.get_node_names_and_namespaces())):
+                raise RuntimeError("Gazebo IMU and diff-drive nodes were not both discovered")
+            imu_publishers = observer.node.get_publisher_names_and_types_by_node("turtlebot3_imu", "/")
+            drive_subscribers = observer.node.get_subscriber_names_and_types_by_node("turtlebot3_diff_drive", "/")
+            imu_subscribers = observer.node.get_subscriptions_info_by_topic("/imu")
+            write(run_dir / "runtime/imu_graph.json", {
+                "imu_publishers": imu_publishers, "diff_drive_subscribers": drive_subscribers,
+                "imu_subscriber_endpoints": [dict(node_name=e.node_name, node_namespace=e.node_namespace)
+                                             for e in imu_subscribers],
+                "source": "live rclpy ROS graph before adding experiment observer"})
+            if not any(name == "/imu" for name, _ in imu_publishers):
+                raise RuntimeError("IMU sensor does not publish /imu")
+            if not any(name == "/cmd_vel" for name, _ in drive_subscribers):
+                raise RuntimeError("Diff-drive control input /cmd_vel was not observed")
+            if imu_subscribers:
                 raise RuntimeError("/imu has a subscriber; cannot label E5 non-control")
             from sensor_msgs.msg import Imu
             from rclpy.qos import qos_profile_sensor_data
