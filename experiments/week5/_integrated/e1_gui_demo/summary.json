@@ -1,0 +1,76 @@
+{
+  "purpose": "E1-condition visual demo; not an E1 replicate",
+  "started_at": "2026-11-06T01:00:10.023247+09:00",
+  "status": "captured",
+  "params_file": "/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+  "params_sha256": "21f6a890657da341a854efce403c895304a3ebc1a8f91f466348e720f2641380",
+  "ros_domain_id": 107,
+  "gazebo_port": 11407,
+  "display": ":98",
+  "rendering": "Mesa software",
+  "screenshots": [
+    {
+      "file": "gazebo_e1_01.png",
+      "sha256": "4b0412ebf757ac1fc6ecf3630c23d4d85982ea925fdc7e23ece35ddb836c5ad3",
+      "captured_at": "2026-11-06T01:00:37.511742+09:00",
+      "cmd_vel_samples": 139,
+      "nonzero_cmd_vel_samples": 139,
+      "pose_x": -0.9778002813838109,
+      "pose_y": -0.5472125341203329
+    },
+    {
+      "file": "gazebo_e1_02.png",
+      "sha256": "f026cd5e0339eb4ecf5a6f174a7ca40b352b5dd85040433fd5f29a3966b1cb82",
+      "captured_at": "2026-11-06T01:00:52.266863+09:00",
+      "cmd_vel_samples": 429,
+      "nonzero_cmd_vel_samples": 429,
+      "pose_x": 1.2810685082494448,
+      "pose_y": -0.5661487202985186
+    }
+  ],
+  "observed_max_velocity": [
+    0.26,
+    0.0,
+    1.0
+  ],
+  "lifecycle": {
+    "/amcl": {
+      "id": 3,
+      "label": "active"
+    },
+    "/map_server": {
+      "id": 3,
+      "label": "active"
+    },
+    "/controller_server": {
+      "id": 3,
+      "label": "active"
+    },
+    "/smoother_server": {
+      "id": 3,
+      "label": "active"
+    },
+    "/planner_server": {
+      "id": 3,
+      "label": "active"
+    },
+    "/behavior_server": {
+      "id": 3,
+      "label": "active"
+    },
+    "/bt_navigator": {
+      "id": 3,
+      "label": "active"
+    },
+    "/waypoint_follower": {
+      "id": 3,
+      "label": "active"
+    },
+    "/velocity_smoother": {
+      "id": 3,
+      "label": "active"
+    }
+  },
+  "motion_between_screenshots_m": 2.2589481596367333,
+  "finished_at": "2026-11-06T01:00:55.742739+09:00"
+}

@@ -16,6 +16,8 @@ E2·E3·E5에서는 `modified_known_package` finding도 함께 생성됐다. 이
 
 유효 실행 15개의 선속도와 목표 완료 시간은 [비교 그림](_integrated/seyeon_e1_e5_comparison.png)에서 함께 볼 수 있다.
 
+실제 Gazebo GUI에서 E1 원본 조건으로 주행한 [화면 1](_integrated/e1_gui_demo/gazebo_e1_01.png)과 [화면 2](_integrated/e1_gui_demo/gazebo_e1_02.png)를 시연 자료로 남겼다. [캡처 기록](_integrated/e1_gui_demo/summary.json)에 원본 YAML SHA-256, 적용 파라미터, 활성 노드, `/cmd_vel` 표본, 두 화면 사이의 `/odom` 이동 거리 2.259 m와 이미지 SHA-256이 있다. 이 시연 주행은 정량 분석에 사용한 E1 유효 n=3과 별개다.
+
 ## 해석과 GT 초안
 
 - E3 변경값은 실제 `/velocity_smoother` GetParameters에서 확인한 원본 `max_velocity[0]=0.26 m/s`의 30%인 `0.078 m/s`다. E1 같은 순번 대비 p95 감소가 각각 `0.182 m/s`이므로 [사전 기준](SEYEON_PROTOCOL.md)의 3/3 판정을 충족한다. 90초 고정 관측에서 이동 경로 길이와 첫 목표 완료 시간도 함께 달라졌다.
@@ -30,4 +32,4 @@ E2·E3·E5에서는 `modified_known_package` finding도 함께 생성됐다. 이
 3. 설정 파일 소유 패키지는 `nav2_bringup`이고, E2·E3의 실제 설정 소비자는 `/velocity_smoother`다. 파일→노드 소비 관계가 CRG에 없으면 도달성을 추정하지 말고 `GRAPH_EVIDENCE_MISSING`을 기록한다. E5의 SDF 한 파일에는 IMU와 diff-drive 플러그인이 공존한다. 파일 단위 그래프가 센서 내부 변경 구간을 구분하지 못하는 경우 그 한계를 오탐·모델링 간극으로 적는다.
 4. 은아는 세연 측 기술 초안과 재희의 독립 라벨을 비교하고, 불일치와 관측 한계를 남긴다. 구조적 `REACHABLE`은 공격 성공을 뜻하지 않는다.
 
-대용량 아카이브는 현재 이 컴퓨터의 `output/week5/evidence/`에 있다. 공유 폴더가 연결되지 않아 팀 간 아카이브 전달은 아직 필요하다. 실행별 JSON·텍스트·원본 diff는 이 브랜치에 보관한다. 기존 Week 4 시연 영상은 별도 이전 증거이며 E1~E5 영상으로 계산하지 않는다.
+대용량 아카이브는 현재 이 컴퓨터의 `output/week5/evidence/`에 있다. 공유 폴더가 연결되지 않아 팀 간 아카이브 전달은 아직 필요하다. 실행별 JSON·텍스트·원본 diff와 E1 시연 화면 2장은 이 브랜치에 보관한다. 기존 Week 4 시연 영상은 별도 이전 증거이며 E1~E5 영상으로 계산하지 않는다.
