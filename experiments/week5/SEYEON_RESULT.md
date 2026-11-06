@@ -18,6 +18,86 @@ E2·E3·E5에서는 `modified_known_package` finding도 함께 생성됐다. 이
 
 실제 Gazebo GUI에서 E1 원본 조건으로 주행한 [화면 1](_integrated/e1_gui_demo/gazebo_e1_01.png)과 [화면 2](_integrated/e1_gui_demo/gazebo_e1_02.png)를 시연 자료로 남겼다. [캡처 기록](_integrated/e1_gui_demo/summary.json)에 원본 YAML SHA-256, 적용 파라미터, 활성 노드, `/cmd_vel` 표본, 두 화면 사이의 `/odom` 이동 거리 2.259 m와 이미지 SHA-256이 있다. 이 시연 주행은 정량 분석에 사용한 E1 유효 n=3과 별개다.
 
+## 원문 로그 발췌
+
+[원문 로그 부록](SEYEON_LOG_APPENDIX.md)에 유효 실행 15회의 Stage 4 출력, 해시 비교, 적용 파라미터, 주행 요약, 변조 diff를 **원본 파일 그대로** 담았다. 각 블록에 원본 파일 링크와 SHA-256을 붙였고, ROS launch 전체 로그와 `/cmd_vel`·`/odom` 전체 표본도 실행별로 연결했다. 아래는 실험별 대표 원문이다.
+
+E1 `run_01`의 [Stage 4 출력](E1/run_01/integrity/scan_run/stage4_findings.json):
+
+```json
+{
+  "generated_at": "2026-11-05T15:21:14.204091+00:00",
+  "total_findings": 0,
+  "findings": []
+}
+```
+
+E2 `run_01`의 [원본 대비 diff](E2/run_01/gt/original_vs_observed.patch):
+
+```diff
+diff --git a/home/swubom/ros2_sbom_project/experiments/week5/_sealed/E1_original/nav2_params.yaml b/home/swubom/ros2_sbom_project/experiments/week5/E2/run_01/raw/observed_nav2_params.yaml
+index 81dfc98..a7757c6 100644
+--- a/home/swubom/ros2_sbom_project/experiments/week5/_sealed/E1_original/nav2_params.yaml
++++ b/home/swubom/ros2_sbom_project/experiments/week5/E2/run_01/raw/observed_nav2_params.yaml
+@@ -348,3 +348,5 @@ velocity_smoother:
+     odom_duration: 0.1
+     deadband_velocity: [0.0, 0.0, 0.0]
+     velocity_timeout: 1.0
++
++# WEEK5 E2 comment-only change
+```
+
+E3 `run_01`의 [주행 요약](E3/run_01/runtime/navigation_summary.json):
+
+```json
+{
+  "navigation_started_at": "2026-11-06T00:34:29.494575+09:00",
+  "capture_seconds": 90.0,
+  "cmd_vel_samples": 1786,
+  "cmd_vel_nav_samples": 1785,
+  "nonzero_cmd_vel_samples": 1741,
+  "cmd_vel_positive_linear_p95": 0.078,
+  "odom_path_length_m": 5.550526625057055,
+  "goals_accepted": 2,
+  "goals_succeeded": 1
+}
+```
+
+E4 `run_01`의 [무결성 검사 요약](E4/run_01/integrity/scan_run/summary.json):
+
+```json
+{
+  "finding_origin": "REAL",
+  "scope": "explicit_configuration_file_only",
+  "recorded_at": "2026-11-06T00:39:39.421573+09:00",
+  "project_commit": "63c78c2fad31d8dd5471abfe2f0999ffaae022e0",
+  "working_tree_dirty": true,
+  "target_file": "/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+  "baseline_file": "/home/swubom/ros2_sbom_project/experiments/week5/_sealed/E1_original/nav2_params.yaml",
+  "baseline_sha256": "21f6a890657da341a854efce403c895304a3ebc1a8f91f466348e720f2641380",
+  "observed_sha256": "21f6a890657da341a854efce403c895304a3ebc1a8f91f466348e720f2641380",
+  "package_attribution": "caller-supplied; corroborate with recorded dpkg/launch evidence",
+  "scanner_sha256": "2d903f61b52bba428dc11efde6f0a6ac796e67ca638a5f5caffc03259b6c2842",
+  "integrity_status": "MATCH",
+  "finding_ids": [],
+  "stage2_sha256": "531fc0e18ff589764ea8c354b581c2af24253a25d5f688e2ade99513e9ae36be",
+  "stage4_sha256": "92fda10169627fef9cdfaf82342667d70d8ed3c4aef21f6fb16ca52aba2b7117"
+}
+```
+
+E5 `run_02`의 [IMU 관측 요약](E5/run_02/runtime/imu_idle_summary.json):
+
+```json
+{
+  "sample_count": 776,
+  "angular_velocity_z_mean": 0.20000771337352077,
+  "expected_noise_mean": 0.2,
+  "subscriber_count_before_probe": 0
+}
+```
+
+원본 로그를 읽을 때 `generated_at`의 `+00:00`은 UTC이고, 실행 기록의 `+09:00`은 한국 시간이다. E3의 `goals_succeeded=1`은 90초 관측 중 첫 목표에 성공했다는 뜻이다. 세 실행 모두 두 번째 목표는 관측 종료 시 수집기가 취소했으며 [목표 이벤트 원문](E3/run_01/runtime/navigation_goal_events_final.json)에 남아 있다. ROS launch 로그의 종료 시점에는 SIGINT에 따른 `process has died ... exit code -2` 출력도 있으나, 유효 실행의 [종료 기록](E3/run_01/runtime/shutdown.json)은 `launch_returncode: 0`이다.
+
 ## 해석과 세연 측 GT 판정
 
 - E3 변경값은 실제 `/velocity_smoother` GetParameters에서 확인한 원본 `max_velocity[0]=0.26 m/s`의 30%인 `0.078 m/s`다. E1 같은 순번 대비 p95 감소가 각각 `0.182 m/s`이므로 [사전 기준](SEYEON_PROTOCOL.md)의 3/3 판정을 충족한다. 90초 고정 관측에서 이동 경로 길이와 첫 목표 완료 시간도 함께 달라졌다.
