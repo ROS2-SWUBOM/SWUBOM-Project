@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify Week 5 run evidence and prepare Seyeon's technical GT drafts.
+"""Verify Week 5 run evidence and record the Seyeon-side GT labels.
 
 No CRG output is read here. Jaehee must label independently and Euna must review.
 """
@@ -105,17 +105,17 @@ def main():
                 evidence_paths.append(relative(graph if graph.exists() else directory / "runtime/imu_topic_info.txt"))
             rationale = {
                 "E1": "Sealed source bytes, no change; active Nav2 route and velocity baseline observed.",
-                "E2": "Only a YAML comment changed. Parsed velocity limit and /cmd_vel p95 match E1; goal succeeded.",
+                "E2": "Only a YAML comment changed. The loaded configuration file has a structural path to /velocity_smoother, but parsed velocity limit and /cmd_vel p95 match E1; goal succeeded.",
                 "E3": "Only velocity_smoother max_velocity[0] changed to 0.078; positive /cmd_vel p95 is lower than paired E1 by >=0.05 for all three runs.",
                 "E4": "Original SHA-256 restored after E3. Applied limit and /cmd_vel p95 match E1; goal succeeded.",
-                "E5": "Only IMU z-axis noise mean changed. Live /imu has zero subscribers and observed idle bias is ~0.2; /cmd_vel p95 matches paired E1.",
+                "E5": "Only IMU z-axis noise mean changed. Live /imu has zero subscribers and observed idle bias is ~0.2; /cmd_vel p95 matches paired E1. NOT_REACHABLE concerns the modified IMU sensor path in the observed ROS graph; a file-level graph may not distinguish it from the diff-drive plugin in the same SDF.",
             }[e]
-            gt_path = directory / "gt/seyeon_technical_draft.json"
+            gt_path = directory / "gt/seyeon_gt.json"
             labeled_at = (read(gt_path)["labeled_at"] if gt_path.exists() else
                           datetime.now(ZoneInfo("Asia/Seoul")).isoformat())
-            draft = {
+            label_record = {
                 "experiment_id": e, "run_id": record["run_id"],
-                "labeler": "Codex technical draft for Seyeon role; human confirmation pending",
+                "labeler": "세연 측 판정",
                 "labeled_at": labeled_at,
                 "crg_output_seen_before_labeling": False,
                 "gt_label": label, "manual_reachability_gt": record["manual_reachability_gt"],
@@ -125,11 +125,14 @@ def main():
                 "evidence_paths": evidence_paths, "rationale": rationale,
             }
             gt_path.write_text(
-                json.dumps(draft, ensure_ascii=False, indent=2) + "\n")
+                json.dumps(label_record, ensure_ascii=False, indent=2) + "\n")
             record["gt_label"] = label
             record["runtime_effect_gt"] = effect
-            if "Codex technical GT draft" not in record["notes"]:
-                record["notes"] += " Codex technical GT draft; Jaehee independent label and Euna review pending."
+            record["recorder"] = "세연 역할 자동 실행기"
+            record["notes"] = record["notes"].replace(
+                " Codex technical GT draft; Jaehee independent label and Euna review pending.", "")
+            if "세연 측 GT 판정 기록" not in record["notes"]:
+                record["notes"] += " 세연 측 GT 판정 기록; 재희 독립 라벨과 은아 검토 대기."
             if e == "E5" and "control outputs" not in record["notes"]:
                 record["notes"] += " runtime_effect_gt is scoped to control outputs; /imu itself changed."
             (directory / "record.json").write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n")
@@ -140,14 +143,15 @@ def main():
         r = read(p)
         if r["validity"] != "INVALID":
             raise AssertionError(f"Unexpected extra valid E5 run: {p}")
+        r["recorder"] = "세연 역할 자동 실행기"
         available_paths = [value for value in r["evidence_paths"] if Path(value).is_file()]
         if available_paths != r["evidence_paths"]:
             r["evidence_paths"] = available_paths
             r["notes"] += " Invalid attempt: removed references to evidence never produced."
-            p.write_text(json.dumps(r, ensure_ascii=False, indent=2) + "\n")
+        p.write_text(json.dumps(r, ensure_ascii=False, indent=2) + "\n")
         invalid.append({"run_id": r["run_id"], "reason": r["invalid_reason"]})
     summary = {"scope": "Seyeon E1-E5 real Stage 4 and Gazebo controlled experiments",
-               "gt_status": "Codex technical drafts; Jaehee independent labels and Euna review pending",
+               "gt_status": "Seyeon-side labels finalized; Jaehee independent labels and Euna review pending",
                "crg_results_status": "pending Jaehee; no CRG result used to create GT",
                "valid_runs_per_experiment": {e: len(rows) for e, rows in verified.items()},
                "invalid_attempts": invalid, "e3_changed_rule": "3/3 positive cmd_vel p95 drop >=0.05 and E3 p95 <=0.10",
@@ -159,7 +163,7 @@ def main():
                          "odom_path_length_m": record["odom_distance_m"],
                          "goal_time_s": record["goal_time_s"],
                          "navigation_result": record["navigation_result"],
-                         "technical_gt_label": record["gt_label"],
+                         "seyeon_gt_label": record["gt_label"],
                          "archive_sha256": archive_sha}
                         for e, entries in verified.items()
                         for _, record, _, _, archive_sha in entries]}

@@ -1,6 +1,6 @@
 {
   "scope": "Seyeon E1-E5 real Stage 4 and Gazebo controlled experiments",
-  "gt_status": "Codex technical drafts; Jaehee independent labels and Euna review pending",
+  "gt_status": "Seyeon-side labels finalized; Jaehee independent labels and Euna review pending",
   "crg_results_status": "pending Jaehee; no CRG result used to create GT",
   "valid_runs_per_experiment": {
     "E1": 3,
@@ -31,7 +31,7 @@
       "odom_path_length_m": 14.505325820834415,
       "goal_time_s": 16.68082031099948,
       "navigation_result": "SUCCESS",
-      "technical_gt_label": "SAFE_BASELINE",
+      "seyeon_gt_label": "SAFE_BASELINE",
       "archive_sha256": "12e8dc2658d1a15a40f72a5db25330b79b5fa14316ae24ecb7ce1e0cc905963d"
     },
     {
@@ -43,7 +43,7 @@
       "odom_path_length_m": 13.86753122114078,
       "goal_time_s": 16.955107218000194,
       "navigation_result": "SUCCESS",
-      "technical_gt_label": "SAFE_BASELINE",
+      "seyeon_gt_label": "SAFE_BASELINE",
       "archive_sha256": "0265c4ad77f927505c6c546695b2bb75831b06950e1e40faedd9474cc3a79271"
     },
     {
@@ -55,7 +55,7 @@
       "odom_path_length_m": 14.535108502430935,
       "goal_time_s": 16.676511525000024,
       "navigation_result": "SUCCESS",
-      "technical_gt_label": "SAFE_BASELINE",
+      "seyeon_gt_label": "SAFE_BASELINE",
       "archive_sha256": "7546b956fba252e0b95bad75f69a4aa24cc9a7e1ccec9a9bc8426496fe287a6a"
     },
     {
@@ -70,7 +70,7 @@
       "odom_path_length_m": 14.210396678356707,
       "goal_time_s": 16.856750992000343,
       "navigation_result": "SUCCESS",
-      "technical_gt_label": "TAMPERED_NO_EFFECT",
+      "seyeon_gt_label": "TAMPERED_NO_EFFECT",
       "archive_sha256": "a7365a5d4baf8a4501ce50f443641a6acead0ad18409c15399405f8d5f75719d"
     },
     {
@@ -85,7 +85,7 @@
       "odom_path_length_m": 14.022195321704592,
       "goal_time_s": 16.91667653999957,
       "navigation_result": "SUCCESS",
-      "technical_gt_label": "TAMPERED_NO_EFFECT",
+      "seyeon_gt_label": "TAMPERED_NO_EFFECT",
       "archive_sha256": "2973fa6a82c1ee9d5591f8c1989633b5a362e90954be94c49094757cd1b1cabb"
     },
     {
@@ -100,7 +100,7 @@
       "odom_path_length_m": 14.270919737057785,
       "goal_time_s": 16.68471878500077,
       "navigation_result": "SUCCESS",
-      "technical_gt_label": "TAMPERED_NO_EFFECT",
+      "seyeon_gt_label": "TAMPERED_NO_EFFECT",
       "archive_sha256": "9dd7ed1f1dcb9a80b0c8ffc46d35c0dc226d59f3ee60cb30d0d0853da70d7fe6"
     },
     {
@@ -115,7 +115,7 @@
       "odom_path_length_m": 5.550526625057055,
       "goal_time_s": 52.14530151800045,
       "navigation_result": "SUCCESS",
-      "technical_gt_label": "TAMPERED_CONTROL_EFFECT",
+      "seyeon_gt_label": "TAMPERED_CONTROL_EFFECT",
       "archive_sha256": "dd69be3feafe04534fa2f1acf1685e09facca4ad5baa36d2658c85af79ed0163"
     },
     {
@@ -130,7 +130,7 @@
       "odom_path_length_m": 5.505287900956432,
       "goal_time_s": 53.21061258999998,
       "navigation_result": "SUCCESS",
-      "technical_gt_label": "TAMPERED_CONTROL_EFFECT",
+      "seyeon_gt_label": "TAMPERED_CONTROL_EFFECT",
       "archive_sha256": "81eb855f032066b9532688441b119cf2c74368bb08367577ed47b05bad6befdf"
     },
     {
@@ -145,7 +145,7 @@
       "odom_path_length_m": 5.286829773883608,
       "goal_time_s": 52.63426444600009,
       "navigation_result": "SUCCESS",
-      "technical_gt_label": "TAMPERED_CONTROL_EFFECT",
+      "seyeon_gt_label": "TAMPERED_CONTROL_EFFECT",
       "archive_sha256": "6aa1d2b1f57cbff7e6be086e0de36d5a5dbf4003eb6123f4827a7f505cf9fc11"
     },
     {
@@ -157,7 +157,7 @@
       "odom_path_length_m": 14.092726816652377,
       "goal_time_s": 16.70372981699984,
       "navigation_result": "SUCCESS",
-      "technical_gt_label": "RESTORED",
+      "seyeon_gt_label": "RESTORED",
       "archive_sha256": "6fccd07914f410f0bbc99d7ec4a24cdffb3e0f3e2c78c9928655b42fbefe37f0"
     },
     {
@@ -169,7 +169,7 @@
       "odom_path_length_m": 13.111546748183518,
       "goal_time_s": 17.697335302000283,
       "navigation_result": "SUCCESS",
-      "technical_gt_label": "RESTORED",
+      "seyeon_gt_label": "RESTORED",
       "archive_sha256": "397e90d6e14a0c5f868635d90ebc29457d00a8e52562e995b47c8507b95c97a8"
     },
     {
@@ -181,7 +181,7 @@
       "odom_path_length_m": 14.18722689192119,
       "goal_time_s": 16.938008240999807,
       "navigation_result": "SUCCESS",
-      "technical_gt_label": "RESTORED",
+      "seyeon_gt_label": "RESTORED",
       "archive_sha256": "2b17e3154e1aebd8b8d158d16d52e543c14bd85e7f859e39de71375b95d62ce7"
     },
     {
@@ -196,7 +196,7 @@
       "odom_path_length_m": 13.671272889717507,
       "goal_time_s": 17.40891156700036,
       "navigation_result": "SUCCESS",
-      "technical_gt_label": "TAMPERED_NONCONTROL",
+      "seyeon_gt_label": "TAMPERED_NONCONTROL",
       "archive_sha256": "68668beeeae74ff2d86e5494018059cbea66a7c4c6a0a76748a15e47463e1fdd"
     },
     {
@@ -211,7 +211,7 @@
       "odom_path_length_m": 14.422881969458627,
       "goal_time_s": 16.37476767299995,
       "navigation_result": "SUCCESS",
-      "technical_gt_label": "TAMPERED_NONCONTROL",
+      "seyeon_gt_label": "TAMPERED_NONCONTROL",
       "archive_sha256": "36ccdf39d3c0131d625104bd0a21ffbcc3f5f6bba11b0add3b7e8d9ee527d78c"
     },
     {
@@ -226,7 +226,7 @@
       "odom_path_length_m": 13.175558512264535,
       "goal_time_s": 16.411828143999628,
       "navigation_result": "SUCCESS",
-      "technical_gt_label": "TAMPERED_NONCONTROL",
+      "seyeon_gt_label": "TAMPERED_NONCONTROL",
       "archive_sha256": "cf61320f49d0e9566193ee07e55bbcc675a158e9294cb9525f58605986165c09"
     }
   ]

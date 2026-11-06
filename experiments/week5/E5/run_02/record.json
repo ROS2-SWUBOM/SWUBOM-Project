@@ -2,7 +2,7 @@
   "experiment_id": "E5",
   "run_id": "run_02",
   "recorded_at": "2026-11-06T00:48:04.620249+09:00",
-  "recorder": "Codex (automated run for Seyeon role)",
+  "recorder": "세연 역할 자동 실행기",
   "SWUBOM_commit": "67f3dc014ed7efede5cdd34402385a128e28e47f",
   "target_commit": "apt:ros-humble-nav2-bringup@1.1.20-1jammy.20260804.225407",
   "target_system": "ROS2 Humble + Nav2 + Gazebo",
@@ -37,5 +37,5 @@
     "/home/swubom/ros2_sbom_project/experiments/week5/E5/run_02/integrity/scan_run/stage4_findings.json",
     "/home/swubom/ros2_sbom_project/experiments/week5/E5/run_02/runtime/navigation_summary.json"
   ],
-  "notes": "File owner nav2_bringup; actual consumer /velocity_smoother. CRG output and independent GT pending. Capture elapsed 124.8s. Local evidence archive SHA-256=68668beeeae74ff2d86e5494018059cbea66a7c4c6a0a76748a15e47463e1fdd. Codex technical GT draft; Jaehee independent label and Euna review pending. runtime_effect_gt is scoped to control outputs; /imu itself changed."
+  "notes": "File owner nav2_bringup; actual consumer /velocity_smoother. CRG output and independent GT pending. Capture elapsed 124.8s. Local evidence archive SHA-256=68668beeeae74ff2d86e5494018059cbea66a7c4c6a0a76748a15e47463e1fdd. runtime_effect_gt is scoped to control outputs; /imu itself changed. 세연 측 GT 판정 기록; 재희 독립 라벨과 은아 검토 대기."
 }

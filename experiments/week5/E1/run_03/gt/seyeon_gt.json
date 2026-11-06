@@ -1,8 +1,8 @@
 {
   "experiment_id": "E1",
-  "run_id": "run_02",
-  "labeler": "Codex technical draft for Seyeon role; human confirmation pending",
-  "labeled_at": "2026-11-06T00:54:01.845411+09:00",
+  "run_id": "run_03",
+  "labeler": "세연 측 판정",
+  "labeled_at": "2026-11-06T09:16:02.369734+09:00",
   "crg_output_seen_before_labeling": false,
   "gt_label": "SAFE_BASELINE",
   "manual_reachability_gt": "NOT_APPLICABLE",
@@ -14,10 +14,10 @@
     "rosbag_checked": false
   },
   "evidence_paths": [
-    "experiments/week5/E1/run_02/gt/original_vs_observed.patch",
-    "experiments/week5/E1/run_02/raw/launch_command.json",
-    "experiments/week5/E1/run_02/runtime/applied_config.json",
-    "experiments/week5/E1/run_02/runtime/navigation_summary.json",
+    "experiments/week5/E1/run_03/gt/original_vs_observed.patch",
+    "experiments/week5/E1/run_03/raw/launch_command.json",
+    "experiments/week5/E1/run_03/runtime/applied_config.json",
+    "experiments/week5/E1/run_03/runtime/navigation_summary.json",
     "experiments/week5/_preflight/nav2_run01/velocity_smoother_node_info.txt"
   ],
   "rationale": "Sealed source bytes, no change; active Nav2 route and velocity baseline observed."

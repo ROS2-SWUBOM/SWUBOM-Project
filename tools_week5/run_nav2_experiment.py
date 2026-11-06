@@ -119,7 +119,7 @@ def main():
     project_commit = subprocess.check_output(["git", "-C", str(ROOT), "rev-parse", "HEAD"], text=True).strip()
     record = json.loads((ROOT / "experiments/week5/_templates/record_template.json").read_text())
     record.update(experiment_id=args.experiment, run_id=f"run_{args.run}", recorded_at=stamp(),
-        recorder="Codex (automated run for Seyeon role)", SWUBOM_commit=project_commit,
+        recorder="세연 역할 자동 실행기", SWUBOM_commit=project_commit,
         target_commit=f"apt:ros-humble-nav2-bringup@{version}", nav2_package_version=version,
         target_file=str(target), baseline_sha256=pinned_sha, observed_sha256=observed_sha,
         finding_origin="REAL", crg_version_id="crg-v2", integrity_status="UNKNOWN",

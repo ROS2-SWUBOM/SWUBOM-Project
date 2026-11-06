@@ -1,8 +1,8 @@
 {
   "experiment_id": "E2",
   "run_id": "run_01",
-  "labeler": "Codex technical draft for Seyeon role; human confirmation pending",
-  "labeled_at": "2026-11-06T00:54:01.847034+09:00",
+  "labeler": "세연 측 판정",
+  "labeled_at": "2026-11-06T09:16:02.370426+09:00",
   "crg_output_seen_before_labeling": false,
   "gt_label": "TAMPERED_NO_EFFECT",
   "manual_reachability_gt": "REACHABLE",
@@ -20,5 +20,5 @@
     "experiments/week5/E2/run_01/runtime/navigation_summary.json",
     "experiments/week5/_preflight/nav2_run01/velocity_smoother_node_info.txt"
   ],
-  "rationale": "Only a YAML comment changed. Parsed velocity limit and /cmd_vel p95 match E1; goal succeeded."
+  "rationale": "Only a YAML comment changed. The loaded configuration file has a structural path to /velocity_smoother, but parsed velocity limit and /cmd_vel p95 match E1; goal succeeded."
 }

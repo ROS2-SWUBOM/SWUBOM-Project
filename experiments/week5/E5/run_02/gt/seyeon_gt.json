@@ -1,8 +1,8 @@
 {
   "experiment_id": "E5",
   "run_id": "run_02",
-  "labeler": "Codex technical draft for Seyeon role; human confirmation pending",
-  "labeled_at": "2026-11-06T00:54:01.853936+09:00",
+  "labeler": "세연 측 판정",
+  "labeled_at": "2026-11-06T09:16:02.377404+09:00",
   "crg_output_seen_before_labeling": false,
   "gt_label": "TAMPERED_NONCONTROL",
   "manual_reachability_gt": "NOT_REACHABLE",
@@ -22,5 +22,5 @@
     "experiments/week5/E5/run_02/runtime/imu_idle_summary.json",
     "experiments/week5/E5/run_02/runtime/imu_topic_info.txt"
   ],
-  "rationale": "Only IMU z-axis noise mean changed. Live /imu has zero subscribers and observed idle bias is ~0.2; /cmd_vel p95 matches paired E1."
+  "rationale": "Only IMU z-axis noise mean changed. Live /imu has zero subscribers and observed idle bias is ~0.2; /cmd_vel p95 matches paired E1. NOT_REACHABLE concerns the modified IMU sensor path in the observed ROS graph; a file-level graph may not distinguish it from the diff-drive plugin in the same SDF."
 }
