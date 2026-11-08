@@ -16,7 +16,7 @@ from __future__ import annotations
 
 import hashlib
 from dataclasses import dataclass, field
-from typing import List, Literal, Optional
+from typing import Any, List, Literal, Optional
 
 
 # ---------------------------------------------------------------------------
@@ -143,6 +143,10 @@ class FindingReport:
     evidence:       List[EvidenceItem]     = field(default_factory=list)
     description:    str                    = ""
     affected_files: List[str]             = field(default_factory=list)
+    # Composite artifacts (for example SDF files) may contain independent
+    # runtime regions.  Keeping this structured prevents a change in an IMU
+    # block from being attributed to a diff-drive block in the same file.
+    affected_regions: List[dict[str, Any]] = field(default_factory=list)
     fp_controls:    List[str]             = field(default_factory=list)
     # report_id 는 결정적(안정) ID. 빈 값이면 (package, finding_id, affected_files)에서
     # 재현 가능하게 파생한다. 랜덤 uuid 는 매 실행 달라져 평가/그래프 노드 재현이 불가했음.
@@ -159,6 +163,17 @@ class FindingReport:
                 ",".join(sorted(str(f) for f in self.affected_files)).encode("utf-8")
             ).hexdigest()[:6]
             base = f"{base}@{digest}"
+        if self.affected_regions:
+            region_keys = sorted(
+                f"{item.get('file', '')}#{item.get('region_id', '')}"
+                for item in self.affected_regions
+                if isinstance(item, dict)
+            )
+            if region_keys:
+                digest = hashlib.sha1(
+                    ",".join(region_keys).encode("utf-8")
+                ).hexdigest()[:6]
+                base = f"{base}#{digest}"
         return base
 
     def to_dict(self) -> dict:
@@ -172,6 +187,8 @@ class FindingReport:
             "description":    self.description,
             "affected_files": self.affected_files,
         }
+        if self.affected_regions:
+            d["affected_regions"] = self.affected_regions
         if self.fp_controls:
             d["fp_controls"] = self.fp_controls
         return d
@@ -186,6 +203,7 @@ class FindingReport:
             evidence       = [EvidenceItem.from_dict(e) for e in d.get("evidence", [])],
             description    = d.get("description", ""),
             affected_files = d.get("affected_files", []),
+            affected_regions = d.get("affected_regions", []),
             fp_controls    = d.get("fp_controls", []),
             report_id      = d.get("report_id", ""),
         )

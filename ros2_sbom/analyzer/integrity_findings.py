@@ -13,6 +13,15 @@ class IntegrityFindingGenerator:
                       if isinstance(entry, dict) and entry.get("integrity_status") == "mismatched"]
         affected_files = ([entry["path"] for entry in mismatches]
                           if mismatches else pkg.get("runtime_surface", {}).get("executables", []))
+        affected_regions = [
+            item for item in (pkg.get("affected_regions") or [])
+            if isinstance(item, dict)
+            and item.get("region_id")
+            and (
+                not item.get("file")
+                or str(item.get("file")) in {str(path) for path in affected_files}
+            )
+        ]
         hash_evidence = [EvidenceItem(
             kind="hash_mismatch", source=entry["path"],
             detail=(f"baseline_sha256={entry.get('baseline_sha256')}; "
@@ -41,6 +50,7 @@ class IntegrityFindingGenerator:
                     "indicating possible tampering."
                 ),
                 affected_files=affected_files,
+                affected_regions=affected_regions,
             ))
 
         # 2. unverified_known_package
@@ -86,6 +96,7 @@ class IntegrityFindingGenerator:
                     "differ from the recorded baseline. This does not establish malicious intent."
                 ),
                 affected_files=affected_files,
+                affected_regions=affected_regions,
             ))
 
         return findings

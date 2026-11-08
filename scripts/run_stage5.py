@@ -36,6 +36,18 @@ def main(argv: list[str] | None = None) -> int:
         default=None,
         help="Scenario-scope metadata JSON; overrides reconciliation_scope_file in the critical config.",
     )
+    parser.add_argument(
+        "--artifact-consumer-map",
+        type=Path,
+        default=None,
+        help="Configuration/artifact file to runtime consumer mapping JSON.",
+    )
+    parser.add_argument(
+        "--artifact-region-map",
+        type=Path,
+        default=None,
+        help="Region-level mapping for composite artifacts such as SDF files.",
+    )
     parser.add_argument("--mode", choices=("static", "runtime", "hybrid"), default="static")
     parser.add_argument("--max-depth", type=int, default=8)
     parser.add_argument("--top-k", type=int, default=3)
@@ -67,6 +79,16 @@ def main(argv: list[str] | None = None) -> int:
         critical_cfg.get("reconciliation_scope_file"),
         args.critical_config.parent,
     )
+    artifact_consumer_map_path = _resolve_config_input(
+        args.artifact_consumer_map,
+        critical_cfg.get("artifact_consumer_map_file"),
+        args.critical_config.parent,
+    )
+    artifact_region_map_path = _resolve_config_input(
+        args.artifact_region_map,
+        critical_cfg.get("artifact_region_map_file"),
+        args.critical_config.parent,
+    )
     if node_package_map_path is not None:
         critical_cfg["node_package_map"] = load_json(
             node_package_map_path
@@ -74,6 +96,14 @@ def main(argv: list[str] | None = None) -> int:
     if effective_remappings_path is not None:
         critical_cfg["effective_remappings"] = load_json(
             effective_remappings_path
+        )
+    if artifact_consumer_map_path is not None:
+        critical_cfg["artifact_consumer_map"] = load_json(
+            artifact_consumer_map_path
+        )
+    if artifact_region_map_path is not None:
+        critical_cfg["artifact_region_map"] = load_json(
+            artifact_region_map_path
         )
     reconciliation_scope = None
     if reconciliation_scope_path is not None:
@@ -108,6 +138,12 @@ def main(argv: list[str] | None = None) -> int:
         ),
         "reconciliation_scope_sha256": _sha256(
             reconciliation_scope_path
+        ),
+        "artifact_consumer_map_sha256": _sha256(
+            artifact_consumer_map_path
+        ),
+        "artifact_region_map_sha256": _sha256(
+            artifact_region_map_path
         ),
         "runtime_graph_sha256": _sha256(args.runtime_graph) if args.runtime_graph else None,
         "runtime_capture": runtime_graph.get("capture") if isinstance(runtime_graph, dict) else None,

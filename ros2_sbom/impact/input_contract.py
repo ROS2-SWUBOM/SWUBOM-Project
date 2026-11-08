@@ -167,6 +167,15 @@ def validate_stage4(data: dict[str, Any]) -> ValidationResult:
                 "affected_files/affected_components 없음 → package 단위로만 연결됨."
             )
 
+        regions = f.get("affected_regions", [])
+        if regions and not isinstance(regions, list):
+            r.error(f"stage4: findings[{i}] affected_regions 가 리스트가 아님.")
+        for j, region in enumerate(regions if isinstance(regions, list) else []):
+            if not isinstance(region, dict) or not region.get("region_id"):
+                r.error(
+                    f"stage4: findings[{i}] affected_regions[{j}] 에 region_id 없음."
+                )
+
     return r
 
 
@@ -198,8 +207,26 @@ def validate_runtime_graph(data: dict[str, Any]) -> ValidationResult:
     if capture is not None:
         if not isinstance(capture, dict):
             r.error("runtime_graph: capture must be an object.")
-        elif capture.get("coverage") not in {"partial", "complete"}:
-            r.error("runtime_graph: capture.coverage must be 'partial' or 'complete'.")
+        elif capture.get("coverage") not in {
+            "partial", "complete", "scoped_complete"
+        }:
+            r.error(
+                "runtime_graph: capture.coverage must be partial, complete, "
+                "or scoped_complete."
+            )
+        else:
+            missing = capture.get("missing_components", [])
+            if not isinstance(missing, list):
+                r.error("runtime_graph: capture.missing_components must be a list.")
+            if capture.get("coverage") == "scoped_complete":
+                scope = capture.get("scope")
+                if not isinstance(scope, dict):
+                    r.error("runtime_graph: scoped_complete requires capture.scope.")
+                else:
+                    if not isinstance(scope.get("nodes"), list) or not scope.get("nodes"):
+                        r.error("runtime_graph: scoped_complete scope.nodes is required.")
+                    if not isinstance(scope.get("interfaces"), list) or not scope.get("interfaces"):
+                        r.error("runtime_graph: scoped_complete scope.interfaces is required.")
     return r
 
 
@@ -230,6 +257,61 @@ def validate_critical_config(data: dict[str, Any]) -> ValidationResult:
                 r.error(f"critical_interfaces '{name}': weight {wf} 0~1 범위 밖.")
         except (TypeError, ValueError):
             r.error(f"critical_interfaces '{name}': weight 가 숫자가 아님.")
+    r.merge(_validate_artifact_consumer_map(data.get("artifact_consumer_map")))
+    r.merge(_validate_artifact_region_map(data.get("artifact_region_map")))
+    return r
+
+
+def _validate_artifact_consumer_map(value: Any) -> ValidationResult:
+    r = ValidationResult()
+    if value is None:
+        return r
+    if not isinstance(value, dict) or not isinstance(value.get("mappings"), list):
+        r.error("artifact_consumer_map: mappings 리스트가 필요합니다.")
+        return r
+    for i, item in enumerate(value["mappings"]):
+        if not isinstance(item, dict):
+            r.error(f"artifact_consumer_map: mappings[{i}] 가 객체가 아님.")
+            continue
+        for field_name in ("basename", "consumer_package", "consumer_node"):
+            if not str(item.get(field_name) or "").strip():
+                r.error(
+                    f"artifact_consumer_map: mappings[{i}] 에 {field_name} 없음."
+                )
+    return r
+
+
+def _validate_artifact_region_map(value: Any) -> ValidationResult:
+    r = ValidationResult()
+    if value is None:
+        return r
+    if not isinstance(value, dict) or not isinstance(value.get("mappings"), list):
+        r.error("artifact_region_map: mappings 리스트가 필요합니다.")
+        return r
+    for i, item in enumerate(value["mappings"]):
+        if not isinstance(item, dict) or not item.get("basename"):
+            r.error(f"artifact_region_map: mappings[{i}] 에 basename 없음.")
+            continue
+        regions = item.get("regions")
+        if not isinstance(regions, list) or not regions:
+            r.error(f"artifact_region_map: mappings[{i}] regions 가 비었음.")
+            continue
+        seen: set[str] = set()
+        for j, region in enumerate(regions):
+            if not isinstance(region, dict):
+                r.error(f"artifact_region_map: regions[{j}] 가 객체가 아님.")
+                continue
+            region_id = str(region.get("region_id") or "").strip()
+            if not region_id:
+                r.error(f"artifact_region_map: regions[{j}] region_id 없음.")
+            elif region_id in seen:
+                r.error(f"artifact_region_map: region_id 중복 '{region_id}'.")
+            seen.add(region_id)
+            for field_name in ("consumer_package", "consumer_node"):
+                if not str(region.get(field_name) or "").strip():
+                    r.error(
+                        f"artifact_region_map: regions[{j}] 에 {field_name} 없음."
+                    )
     return r
 
 
@@ -290,4 +372,4 @@ def extract_findings(stage4: dict[str, Any]) -> list[dict[str, Any]]:
     if not isinstance(findings, list):
         return []
     return [finding for finding in findings if isinstance(finding, dict)]
- 
+

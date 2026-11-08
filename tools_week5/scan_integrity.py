@@ -25,7 +25,8 @@ from scripts.run_stage4 import run_stage4
 
 
 def scan(target: Path, baseline: Path, baseline_sha256: str, package: str,
-         version: str, out: Path) -> dict:
+         version: str, out: Path,
+         affected_regions: list[dict] | None = None) -> dict:
     target, baseline = target.resolve(strict=True), baseline.resolve(strict=True)
     if compute_sha256(baseline) != baseline_sha256:
         raise ValueError("Baseline differs from its pre-recorded SHA-256; refusing scan")
@@ -51,10 +52,21 @@ def scan(target: Path, baseline: Path, baseline_sha256: str, package: str,
         "package_attribution": "caller-supplied; corroborate with recorded dpkg/launch evidence",
         "scanner_sha256": compute_sha256(Path(__file__)),
     }
+    normalized_regions = []
+    for item in affected_regions or []:
+        if not isinstance(item, dict) or not item.get("region_id"):
+            raise ValueError("affected_regions entries require region_id")
+        normalized = dict(item)
+        normalized.setdefault("file", str(target))
+        if str(normalized["file"]) != str(target):
+            raise ValueError("affected region must refer to the scanned target")
+        normalized_regions.append(normalized)
+
     data = {"input_provenance": provenance, "packages": [{
         "name": package, "version": version, "ecosystem": "ros",
         "runtime_surface": surface.to_dict(), "file_hashes": [asdict(e) for e in entries],
         "security_status": status.to_dict(),
+        "affected_regions": normalized_regions,
     }]}
     out.mkdir(parents=True, exist_ok=False)
     stage2 = out / "stage2_metadata.json"
@@ -79,9 +91,19 @@ def main():
     parser.add_argument("--package", required=True)
     parser.add_argument("--version", required=True)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument(
+        "--affected-region",
+        action="append",
+        default=[],
+        help="Structured region id inside the scanned artifact; repeatable.",
+    )
     args = parser.parse_args()
+    regions = [
+        {"file": str(args.target.resolve()), "region_id": region_id}
+        for region_id in args.affected_region
+    ]
     print(json.dumps(scan(args.target, args.baseline, args.baseline_sha256,
-                          args.package, args.version, args.out), indent=2))
+                          args.package, args.version, args.out, regions), indent=2))
 
 
 if __name__ == "__main__":

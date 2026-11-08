@@ -132,10 +132,17 @@ class VDGraph:
         self._effective_remappings = _load_effective_remappings(
             self.critical_config
         )
+        self._artifact_consumers = _load_artifact_consumer_map(
+            self.critical_config
+        )
+        self._artifact_regions = _load_artifact_region_map(
+            self.critical_config
+        )
         self._runtime_graph_added = False
         self._runtime_capture: dict[str, Any] = {}
         self._unresolved_type_only: set[tuple[str, str, str]] = set()
         self._unresolved_param_defaults: set[tuple[str, str]] = set()
+        self._finding_bound_runtime_nodes: dict[str, set[str]] = {}
 
     def build_from_stage2(self, stage2_data: dict[str, Any]) -> None:
         for pkg in stage2_data.get("packages", []):
@@ -436,6 +443,66 @@ class VDGraph:
 
     def has_interface_evidence(self) -> bool:
         return any(edge.dst in self._critical_by_node for edge in self.edges)
+
+    def can_verify_not_reachable(self, finding: dict[str, Any]) -> bool:
+        """Return whether absence of a path is supported for this finding.
+
+        A critical edge elsewhere in the graph is not negative evidence for a
+        particular changed file.  Negative reachability requires a complete
+        capture and a structured binding from that finding to a runtime node.
+        """
+        affected_paths = [
+            str(item.get("path") if isinstance(item, dict) else item).strip()
+            for item in _list_values(finding.get("affected_files"))
+        ]
+        affected_paths.extend(
+            str(item.get("path") or "").strip()
+            for item in _list_values(finding.get("affected_components"))
+            if isinstance(item, dict) and item.get("path")
+        )
+        artifact_suffixes = {
+            ".yaml", ".yml", ".xml", ".sdf", ".model", ".urdf", ".xacro"
+        }
+        artifact_targeted = bool(finding.get("affected_regions")) or any(
+            PurePath(path).suffix.lower() in artifact_suffixes
+            or any(
+                _artifact_path_matches(path, mapping)
+                for mapping in (*self._artifact_consumers, *self._artifact_regions)
+            )
+            for path in affected_paths
+            if path
+        )
+        # Preserve the established package-level static semantics.  The strict
+        # provenance rule is required for file/region findings, where a package
+        # may own an artifact that is consumed by a different runtime node.
+        if not artifact_targeted:
+            return not self.runtime_capture_is_partial and self.has_interface_evidence()
+        if not self._runtime_graph_added:
+            return False
+        coverage = str(self._runtime_capture.get("coverage") or "").lower()
+        if coverage not in {"complete", "scoped_complete"}:
+            return False
+        missing = self._runtime_capture.get("missing_components") or []
+        if missing:
+            return False
+        report_id = str(finding.get("report_id") or "").strip()
+        bound_nodes = self._finding_bound_runtime_nodes.get(report_id, set())
+        if not bound_nodes:
+            return False
+        if coverage == "complete":
+            return True
+        scope = _mapping(self._runtime_capture.get("scope"))
+        scoped_nodes = {
+            _normalize_node_name(name)
+            for name in _list_values(scope.get("nodes"))
+            if _normalize_node_name(name)
+        }
+        scoped_interfaces = {
+            str(name).strip()
+            for name in _list_values(scope.get("interfaces"))
+            if str(name).strip()
+        }
+        return bool(bound_nodes & scoped_nodes) and bool(scoped_interfaces)
 
     def coverage_counts(self) -> dict[str, int]:
         explicit = 0
@@ -767,7 +834,147 @@ class VDGraph:
             self.add_node(file_id, "file", {"path": path, "package": pkg_name})
             self.add_edge(finding_id, file_id, "finding_affects_file", _confidence(finding, 1.0), "stage4_affected_files", InferenceMethod.EXPLICIT)
             self.add_edge(file_id, f"pkg:{pkg_name}", "file_belongs_to_package", 1.0, "stage4_affected_files", InferenceMethod.EXPLICIT)
+            self._add_artifact_consumer_edges(
+                finding_id, file_id, path, finding
+            )
+            self._add_artifact_region_edges(
+                finding_id, file_id, path, finding
+            )
         return file_nodes
+
+    def _add_artifact_consumer_edges(
+        self,
+        finding_id: str,
+        file_id: str,
+        path: str,
+        finding: dict[str, Any],
+    ) -> None:
+        for mapping in self._artifact_consumers:
+            if not _artifact_path_matches(path, mapping):
+                continue
+            node_id = self._resolve_consumer_node(mapping)
+            if node_id is None:
+                continue
+            confidence = _confidence(mapping, 1.0)
+            self.add_edge(
+                file_id,
+                node_id,
+                str(mapping.get("relationship") or "configuration_consumed_by_node"),
+                confidence,
+                str(mapping.get("evidence") or "artifact_consumer_map"),
+                InferenceMethod.EXPLICIT,
+            )
+            self._record_runtime_binding(finding, node_id)
+
+    def _add_artifact_region_edges(
+        self,
+        finding_id: str,
+        file_id: str,
+        path: str,
+        finding: dict[str, Any],
+    ) -> None:
+        affected = {
+            str(item.get("region_id") or "").strip()
+            for item in _list_values(finding.get("affected_regions"))
+            if isinstance(item, dict)
+            and item.get("region_id")
+            and _affected_region_matches_path(path, item)
+        }
+        if not affected:
+            return
+
+        for artifact in self._artifact_regions:
+            if not _artifact_path_matches(path, artifact):
+                continue
+            for region in _list_values(artifact.get("regions")):
+                if not isinstance(region, dict):
+                    continue
+                region_id = str(region.get("region_id") or "").strip()
+                if region_id not in affected:
+                    continue
+                region_node_id = f"region:{file_id}:{region_id}"
+                self.add_node(
+                    region_node_id,
+                    "artifact_region",
+                    {
+                        "region_id": region_id,
+                        "path": path,
+                        "owner_package": artifact.get("owner_package"),
+                    },
+                )
+                self.add_edge(
+                    file_id,
+                    region_node_id,
+                    "file_contains_affected_region",
+                    1.0,
+                    "stage4_affected_regions",
+                    InferenceMethod.EXPLICIT,
+                )
+                node_id = self._resolve_consumer_node(region)
+                if node_id is None:
+                    continue
+                self.add_edge(
+                    region_node_id,
+                    node_id,
+                    "artifact_region_loaded_by_node",
+                    _confidence(region, 1.0),
+                    str(region.get("evidence") or "artifact_region_map"),
+                    InferenceMethod.EXPLICIT,
+                )
+                self._record_runtime_binding(finding, node_id)
+
+    def _resolve_consumer_node(self, mapping: dict[str, Any]) -> str | None:
+        node_name = _normalize_node_name(mapping.get("consumer_node"))
+        package_name = str(mapping.get("consumer_package") or "").strip()
+        if not node_name or not package_name:
+            return None
+
+        for node_id, node in self.nodes.items():
+            if node.kind != "node":
+                continue
+            if _normalize_node_name(node.meta.get("name")) != node_name:
+                continue
+            if str(node.meta.get("package") or "").strip() != package_name:
+                continue
+            return node_id
+
+        pkg_id = f"pkg:{package_name}"
+        node_id = _configured_node_id(node_name, package_name)
+        self.add_node(pkg_id, "package", {"name": package_name})
+        self.add_node(
+            node_id,
+            "node",
+            {
+                "name": node_name,
+                "package": package_name,
+                "configured": True,
+                "mapping_source": "artifact_provenance_config",
+            },
+        )
+        self.add_edge(
+            pkg_id,
+            node_id,
+            "package_runs_node",
+            1.0,
+            "artifact_provenance_config",
+            InferenceMethod.EXPLICIT,
+        )
+        return node_id
+
+    def _record_runtime_binding(
+        self,
+        finding: dict[str, Any],
+        node_id: str,
+    ) -> None:
+        node = self.nodes.get(node_id)
+        if node is None or not node.meta.get("runtime"):
+            return
+        report_id = str(finding.get("report_id") or "").strip()
+        node_name = _normalize_node_name(node.meta.get("name"))
+        if report_id and node_name:
+            self._finding_bound_runtime_nodes.setdefault(report_id, set()).add(
+                node_name
+            )
 
     def _add_finding_component_edges(self, finding_id: str, finding: dict[str, Any], pkg_name: str) -> set[str]:
         component_nodes: set[str] = set()
@@ -1142,6 +1349,50 @@ def _load_effective_remappings(
             continue
         remappings[(node_name, direction, declared_name)] = effective_name
     return remappings
+
+
+def _load_artifact_consumer_map(
+    config: dict[str, Any],
+) -> tuple[dict[str, Any], ...]:
+    raw = _mapping(config.get("artifact_consumer_map"))
+    return tuple(
+        dict(item)
+        for item in _list_values(raw.get("mappings"))
+        if isinstance(item, dict)
+    )
+
+
+def _load_artifact_region_map(
+    config: dict[str, Any],
+) -> tuple[dict[str, Any], ...]:
+    raw = _mapping(config.get("artifact_region_map"))
+    return tuple(
+        dict(item)
+        for item in _list_values(raw.get("mappings"))
+        if isinstance(item, dict)
+    )
+
+
+def _artifact_path_matches(path: str, mapping: dict[str, Any]) -> bool:
+    expected_path = str(mapping.get("path") or "").strip()
+    expected_basename = str(mapping.get("basename") or "").strip()
+    normalized = str(PurePath(path))
+    if expected_path and normalized == str(PurePath(expected_path)):
+        return True
+    return bool(expected_basename and PurePath(normalized).name == expected_basename)
+
+
+def _affected_region_matches_path(
+    path: str,
+    affected_region: dict[str, Any],
+) -> bool:
+    region_path = str(affected_region.get("file") or "").strip()
+    if not region_path:
+        return True
+    return (
+        str(PurePath(region_path)) == str(PurePath(path))
+        or PurePath(region_path).name == PurePath(path).name
+    )
 
 
 def _effective_interface_name(

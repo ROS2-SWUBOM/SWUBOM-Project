@@ -103,14 +103,18 @@ def _analyze_finding(
             status = ImpactStatus.GRAPH_EVIDENCE_MISSING
             score = None
             limitations.append("runtime graph capture is partial; absent path is inconclusive")
-        elif graph.has_interface_evidence():
+        elif graph.can_verify_not_reachable(finding):
             status = ImpactStatus.VERIFIED_NOT_REACHABLE
             score = 0.0
-            limitations.append("graph contains critical interface evidence but no path from finding")
+            limitations.append(
+                "finding-scoped runtime evidence is complete and no critical path exists"
+            )
         else:
             status = ImpactStatus.GRAPH_EVIDENCE_MISSING
             score = None
-            limitations.append("graph has insufficient interface evidence")
+            limitations.append(
+                "finding-scoped consumer or runtime coverage evidence is incomplete"
+            )
         factor = _factor(severity_weight, finding_confidence, 0.0, 0.0, 0, score or 0.0)
         return _result(report_id, finding_id, package_name, severity, finding_confidence, status, score, factor, limitations)
 
@@ -199,4 +203,4 @@ def _confidence(value: dict[str, Any], default: float) -> float:
         return max(0.0, min(float(value.get("confidence", default)), 1.0))
     except (TypeError, ValueError):
         return default
- 
+

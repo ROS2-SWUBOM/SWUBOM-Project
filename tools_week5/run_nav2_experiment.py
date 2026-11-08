@@ -29,6 +29,28 @@ E5_PINNED_SHA256 = "4c57fc31210114cef24ec88408c07a53ece8497c32a0377666e9bc18a3ec
 EXPECTED_MAX = {"E1": 0.26, "E2": 0.26, "E3": 0.078, "E4": 0.26, "E5": 0.26}
 
 
+def capture_crg_runtime_graph(run_dir: Path, coverage: str,
+                              scope: dict | None = None) -> Path:
+    """Capture the live ROS graph in the exact Stage 5 input format."""
+    from ros2_sbom.collectors.runtime_graph_collector import collect_live
+
+    package_map = json.loads(
+        (ROOT / "config/nav2_node_package_map.json").read_text(encoding="utf-8")
+    )
+    graph = collect_live(package_map=package_map, filter_infra=True)
+    graph["source"] = "week5_live_ros_graph"
+    graph["capture"] = {
+        "coverage": coverage,
+        "launch_profile": "tb3_simulation_launch",
+        "missing_components": [],
+    }
+    if scope:
+        graph["capture"]["scope"] = scope
+    output = run_dir / "runtime/runtime_graph.json"
+    write(output, graph)
+    return output
+
+
 def percentile95(values):
     if not values:
         return None
@@ -128,15 +150,28 @@ def main():
         crg_reachability="", gt_label="", runtime_effect_gt="", validity="INVALID",
         invalid_reason="run_incomplete", evidence_source="RUN_LOG", evidence_paths=[],
         navigation_result="NOT_APPLICABLE")
-    record["notes"] = "File owner nav2_bringup; actual consumer /velocity_smoother. CRG output and independent GT pending."
+    record["notes"] = (
+        "File owner nav2_bringup; changed SDF region is consumed by "
+        "/turtlebot3_imu. CRG output and independent GT pending."
+        if args.experiment == "E5"
+        else "File owner nav2_bringup; actual consumer /velocity_smoother. "
+             "CRG output and independent GT pending."
+    )
     write(record_path, record)
     process = observer = None
     started = time.monotonic()
     try:
         with socket.socket() as check:
             check.bind(("127.0.0.1", args.gazebo_port))
+        affected_regions = (
+            [{
+                "file": str(target.resolve()),
+                "region_id": "imu.angular_velocity.z.noise.mean",
+            }]
+            if args.experiment == "E5" else []
+        )
         integrity = scan(target, baseline, pinned_sha, "nav2_bringup", version,
-                         run_dir / "integrity/scan_run")
+                         run_dir / "integrity/scan_run", affected_regions)
         record["integrity_status"] = integrity["integrity_status"]
         record["finding_id"] = ",".join(integrity["finding_ids"])
         write(record_path, record)
@@ -182,6 +217,8 @@ def main():
               "target_sha256": observed_sha})
         if not params:
             raise RuntimeError("No effective parameter file in velocity_smoother process")
+        if args.experiment != "E5":
+            capture_crg_runtime_graph(run_dir, "partial")
         if args.experiment == "E5":
             deadline = time.monotonic() + 20
             required = {("turtlebot3_imu", "/"), ("turtlebot3_diff_drive", "/")}
@@ -203,6 +240,18 @@ def main():
                 raise RuntimeError("Diff-drive control input /cmd_vel was not observed")
             if imu_subscribers:
                 raise RuntimeError("/imu has a subscriber; cannot label E5 non-control")
+            capture_crg_runtime_graph(
+                run_dir,
+                "scoped_complete",
+                scope={
+                    "nodes": ["/turtlebot3_imu", "/turtlebot3_diff_drive"],
+                    "interfaces": ["/imu", "/cmd_vel"],
+                    "assertions": {
+                        "imu_subscriber_count": 0,
+                        "diff_drive_subscribes_cmd_vel": True,
+                    },
+                },
+            )
             from sensor_msgs.msg import Imu
             from rclpy.qos import qos_profile_sensor_data
             idle_imu = []
