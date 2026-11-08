@@ -1,0 +1,47 @@
+{
+  "source": "reconstructed_from_ros2_node_info",
+  "capture": {
+    "coverage": "partial",
+    "evidence_files": [
+      "turtlebot3_imu_node_info.txt",
+      "turtlebot3_diff_drive_node_info.txt",
+      "imu_topic_info.txt"
+    ],
+    "limitations": [
+      "Reconstructed from selected ROS 2 node and topic snapshots",
+      "No complete system-wide graph capture",
+      "Zero observed /imu subscribers does not establish absence throughout the run"
+    ]
+  },
+  "nodes": [
+    {
+      "package": "gazebo_plugins",
+      "node": "/turtlebot3_imu",
+      "subscribers": [
+        "/clock",
+        "/parameter_events"
+      ],
+      "publishers": [
+        "/imu",
+        "/parameter_events",
+        "/rosout"
+      ]
+    },
+    {
+      "package": "gazebo_plugins",
+      "node": "/turtlebot3_diff_drive",
+      "subscribers": [
+        "/clock",
+        "/cmd_vel",
+        "/parameter_events"
+      ],
+      "publishers": [
+        "/odom",
+        "/parameter_events",
+        "/rosout",
+        "/tf"
+      ]
+    }
+  ],
+  "remappings": []
+}

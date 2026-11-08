@@ -1,0 +1,13 @@
+experiment,run,actual_tampered,predicted_tampered,finding_count
+E1,run_01,False,False,0
+E1,run_02,False,False,0
+E1,run_03,False,False,0
+E2,run_01,True,True,2
+E2,run_02,True,True,2
+E2,run_03,True,True,2
+E3,run_01,True,True,2
+E3,run_02,True,True,2
+E3,run_03,True,True,2
+E5,run_02,True,True,2
+E5,run_04,True,True,2
+E5,run_05,True,True,2

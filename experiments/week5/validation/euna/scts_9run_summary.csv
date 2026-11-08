@@ -1,0 +1,10 @@
+experiment,run,coverage,finding_count,impact_statuses,impact_scores,behavior_trust,impact_trust,final_scts,analysis_status
+E2,run_01,historical_nav2_partial,2,critical_interface_reachable,0.722;0.9604,0.020000000000000018,0.03959999999999997,0.03175999999999998,complete
+E2,run_02,historical_nav2_partial,2,critical_interface_reachable,0.722;0.9604,0.020000000000000018,0.03959999999999997,0.03175999999999998,complete
+E2,run_03,historical_nav2_partial,2,critical_interface_reachable,0.722;0.9604,0.020000000000000018,0.03959999999999997,0.03175999999999998,complete
+E3,run_01,historical_nav2_partial,2,critical_interface_reachable,0.722;0.9604,0.020000000000000018,0.03959999999999997,0.03175999999999998,complete
+E3,run_02,historical_nav2_partial,2,critical_interface_reachable,0.722;0.9604,0.020000000000000018,0.03959999999999997,0.03175999999999998,complete
+E3,run_03,historical_nav2_partial,2,critical_interface_reachable,0.722;0.9604,0.020000000000000018,0.03959999999999997,0.03175999999999998,complete
+E5,run_02,partial_reconstructed,2,graph_evidence_missing,None;None,0.020000000000000018,,0.020000000000000018,partial
+E5,run_04,scoped_complete_assumed,2,verified_not_reachable,0.0;0.0,0.020000000000000018,1.0,0.608,complete
+E5,run_05,scoped_complete_assumed,2,verified_not_reachable,0.0;0.0,0.020000000000000018,1.0,0.608,complete
