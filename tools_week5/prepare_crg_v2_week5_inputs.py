@@ -124,7 +124,7 @@ def prepare_e5_inputs(run_dir: Path, output_dir: Path) -> dict[str, Any]:
     _write(stage4_output, stage4)
     _write(runtime_output, runtime_graph)
     manifest = {
-        "schema_version": "crg-v2.1-week5-inputs-1.0",
+        "schema_version": "crg-v2-week5-inputs-1.0",
         "source_stage4": str(stage4_path),
         "source_stage4_sha256": _sha256(stage4_path),
         "source_imu_graph": str(imu_graph_path),
