@@ -1,0 +1,16 @@
+scenario,run,finding_count,behavior_trust,impact_trust,final_scts,analysis_status,coverage
+E1,run_01,0,1,,1,partial,no_findings
+E1,run_02,0,1,,1,partial,no_findings
+E1,run_03,0,1,,1,partial,no_findings
+E2,run_01,2,0.02,0.0396,0.03176,complete,known
+E2,run_02,2,0.02,0.0396,0.03176,complete,known
+E2,run_03,2,0.02,0.0396,0.03176,complete,known
+E3,run_01,2,0.02,0.0396,0.03176,complete,known
+E3,run_02,2,0.02,0.0396,0.03176,complete,known
+E3,run_03,2,0.02,0.0396,0.03176,complete,known
+E4,run_01,0,1,,1,partial,no_findings
+E4,run_02,0,1,,1,partial,no_findings
+E4,run_03,0,1,,1,partial,no_findings
+E5,run_02,2,0.02,1.0,0.608,complete,known
+E5,run_04,2,0.02,1.0,0.608,complete,known
+E5,run_05,2,0.02,1.0,0.608,complete,known

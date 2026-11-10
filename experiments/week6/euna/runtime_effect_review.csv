@@ -1,0 +1,6 @@
+experiment,crg_reachability,runtime_effect_observed,speed_p95_mps,speed_delta_vs_E1_pct,mean_path_m,path_delta_vs_E1_pct,legacy_scts_reference,evidence_scope
+E1,NO_FINDING,UNCHANGED,0.26,0.0,14.303,0.0,,User-reported E1-E5 summary; not independently recomputed from raw runtime logs
+E2,REACHABLE,UNCHANGED,0.26,0.0,14.168,-0.94,0.03176,User-reported E1-E5 summary; not independently recomputed from raw runtime logs
+E3,REACHABLE,CHANGED,0.078,-70.0,5.448,-61.91,0.03176,User-reported E1-E5 summary; not independently recomputed from raw runtime logs
+E4,NO_FINDING,UNCHANGED,0.26,0.0,13.797,-3.54,,User-reported E1-E5 summary; not independently recomputed from raw runtime logs
+E5,NOT_REACHABLE,UNCHANGED,0.26,0.0,13.757,-3.82,0.608 (prior complete runs only),User-reported E1-E5 summary; not independently recomputed from raw runtime logs

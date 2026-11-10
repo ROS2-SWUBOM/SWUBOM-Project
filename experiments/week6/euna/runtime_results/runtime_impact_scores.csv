@@ -1,0 +1,6 @@
+scenario,crg_reachability,speed_p95_mps,baseline_speed_p95_mps,runtime_impact_score,runtime_effect_status,legacy_final_scts_reference,evidence_scope
+E1,NO_FINDING,0.26,0.26,0.0,MEASURED_DEVIATION,1,scenario_aggregate_user_reported_not_independent_run_measurement
+E2,REACHABLE,0.26,0.26,0.0,MEASURED_DEVIATION,0.03176,scenario_aggregate_user_reported_not_independent_run_measurement
+E3,REACHABLE,0.078,0.26,0.7,MEASURED_DEVIATION,0.03176,scenario_aggregate_user_reported_not_independent_run_measurement
+E4,NO_FINDING,0.26,0.26,0.0,MEASURED_DEVIATION,1,scenario_aggregate_user_reported_not_independent_run_measurement
+E5,NOT_REACHABLE,0.26,0.26,0.0,MEASURED_DEVIATION,0.608,scenario_aggregate_user_reported_not_independent_run_measurement
