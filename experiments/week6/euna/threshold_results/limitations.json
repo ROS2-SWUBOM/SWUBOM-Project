@@ -1,0 +1,14 @@
+{
+  "labels": {
+    "E1": 0,
+    "E2": 0,
+    "E3": 1,
+    "E4": 0,
+    "E5": 0
+  },
+  "label_source": "scenario design / previously reported observed control changes, NOT independent blinded ground truth",
+  "score_source": "scenario-level reported aggregate speed p95, NOT per-run raw ROS logs",
+  "decision_rule": "runtime_impact_score >= threshold",
+  "interpretation": "descriptive in-sample threshold sweep, NOT generalization or attack detection performance",
+  "boundary": "score 0.7 is flagged at threshold 0.7, not at 0.8"
+}

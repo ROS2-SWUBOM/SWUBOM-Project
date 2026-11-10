@@ -1,0 +1,13 @@
+{
+  "metric": "min(1, abs(speed_p95 - E1_speed_p95) / E1_speed_p95)",
+  "purpose": "descriptive observed runtime deviation only",
+  "baseline_scenario": "E1",
+  "not_a_prediction": true,
+  "not_independent_validation": true,
+  "limitations": [
+    "scenario aggregate values are user-reported",
+    "speed-only metric",
+    "cannot establish maliciousness or generalization",
+    "no automatic CHANGED/UNCHANGED classification threshold"
+  ]
+}
