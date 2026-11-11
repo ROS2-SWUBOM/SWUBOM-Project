@@ -1,0 +1,4 @@
+scenario,run,finding_count,behavior_trust,impact_trust,final_scts,analysis_status,coverage,crg_statuses,runtime_capture_coverage,stage4_path,stage5_path
+E5,run_02,2,0.02,1.0,0.608,complete,known,verified_not_reachable,scoped_complete,experiments/week6/week5_crg_v2_week5/02_full_results/E5/run_02/inputs/stage4_findings_region_enriched.json,experiments/week6/week5_crg_v2_week5/02_full_results/E5/run_02/stage5.json
+E5,run_04,2,0.02,1.0,0.608,complete,known,verified_not_reachable,scoped_complete,experiments/week6/week5_crg_v2_week5/02_full_results/E5/run_04/inputs/stage4_findings_region_enriched.json,experiments/week6/week5_crg_v2_week5/02_full_results/E5/run_04/stage5.json
+E5,run_05,2,0.02,1.0,0.608,complete,known,verified_not_reachable,scoped_complete,experiments/week6/week5_crg_v2_week5/02_full_results/E5/run_05/inputs/stage4_findings_region_enriched.json,experiments/week6/week5_crg_v2_week5/02_full_results/E5/run_05/stage5.json
