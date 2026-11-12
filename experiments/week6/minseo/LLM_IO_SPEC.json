@@ -1,0 +1,70 @@
+{
+  "spec_version": "1.0",
+  "purpose": "기존 SWUBOM 분석 결과를 근거로 설명하는 기능",
+  "principle": "LLM은 새로운 위험을 판정하지 않으며 전달받은 분석 결과만 설명한다.",
+  "input": {
+    "experiment_id": "E3",
+    "run_id": "run_01",
+    "supply_chain_risk": {
+      "integrity_status": "MISMATCH",
+      "finding_count": 2,
+      "findings": [
+        {
+          "finding_type": "hash_mismatch",
+          "severity": "high",
+          "confidence": 0.95
+        },
+        {
+          "finding_type": "modified_known_package",
+          "severity": "critical",
+          "confidence": 0.98
+        }
+      ]
+    },
+    "control_impact": {
+      "critical_interface": "/cmd_vel",
+      "structural_reachability": "REACHABLE",
+      "runtime_confirmation": "CONFIRMED",
+      "runtime_effect": "CHANGED",
+      "evidence": [
+        "CRG path result",
+        "/cmd_vel p95 comparison",
+        "/odom navigation summary"
+      ]
+    },
+    "scts": {
+      "behavior_trust": 0.02,
+      "impact_trust": 0.0396,
+      "score": 0.03176,
+      "status": "complete"
+    },
+    "gnn": {
+      "status": "experimental_poc",
+      "prediction": null,
+      "probability": null,
+      "warning": "현재 모델은 유효한 학습 성능이 확인되지 않음"
+    }
+  },
+  "output": {
+    "summary": "string",
+    "supply_chain_explanation": "string",
+    "control_impact_explanation": "string",
+    "evidence_used": [
+      "string"
+    ],
+    "limitations": [
+      "string"
+    ],
+    "unknowns": [
+      "string"
+    ]
+  },
+  "guardrails": [
+    "입력에 없는 CVE, 경로, 패키지, 런타임 결과를 생성하지 않는다.",
+    "REACHABLE을 실제 공격 성공으로 표현하지 않는다.",
+    "UNKNOWN 또는 미확인 값을 안전 또는 위험으로 임의 변환하지 않는다.",
+    "GNN 상태가 experimental_poc이면 예측 결과처럼 서술하지 않는다.",
+    "SCTS 점수와 CRG impact_score를 같은 의미로 취급하지 않는다.",
+    "모든 설명에 근거가 된 입력 필드를 연결한다."
+  ]
+}
