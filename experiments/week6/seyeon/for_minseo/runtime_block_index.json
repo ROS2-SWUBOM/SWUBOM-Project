@@ -1,0 +1,138 @@
+{
+  "generated_at": "2026-11-15T19:06:20.893165+09:00",
+  "from": "세연",
+  "to": "민서",
+  "purpose": "LLM_IO_SPEC.json 의 control_impact.runtime_* 필드를 채우기 위한 런타임 관측 블록",
+  "gap_this_fills": "experiments/week6/minseo/llm_inputs/*.json 의 control_impact 에 runtime_confirmation / runtime_effect / evidence 가 없다. 명세에는 정의돼 있으나 생성물에 비어 있는 축이다.",
+  "how_to_merge": "build_llm_inputs.py 에서 각 run 의 control_impact 에 이 블록의 control_impact 키를 병합하면 된다. 필드명은 LLM_IO_SPEC.json 을 따랐다.",
+  "confirmation_values": {
+    "CONFIRMED": "구조적 도달 + 제어 변화 관측",
+    "NOT_CONFIRMED": "구조적 도달 + 제어 변화 미관측 (안전 아님)",
+    "CONSISTENT_NOT_REACHABLE": "검증된 비도달 + 제어 변화 미관측",
+    "UNKNOWN": "그래프 증거 부족",
+    "NOT_APPLICABLE": "Stage 4 finding 없음",
+    "CONTRADICTORY": "비도달인데 제어 변화 관측 (현재 0건)"
+  },
+  "runs": [
+    {
+      "experiment_id": "E1",
+      "run_id": "run_01",
+      "file": "runtime_block/E1_run_01.json",
+      "structural_reachability": "NO_FINDING",
+      "runtime_confirmation": "NOT_APPLICABLE",
+      "runtime_effect": "UNCHANGED"
+    },
+    {
+      "experiment_id": "E1",
+      "run_id": "run_02",
+      "file": "runtime_block/E1_run_02.json",
+      "structural_reachability": "NO_FINDING",
+      "runtime_confirmation": "NOT_APPLICABLE",
+      "runtime_effect": "UNCHANGED"
+    },
+    {
+      "experiment_id": "E1",
+      "run_id": "run_03",
+      "file": "runtime_block/E1_run_03.json",
+      "structural_reachability": "NO_FINDING",
+      "runtime_confirmation": "NOT_APPLICABLE",
+      "runtime_effect": "UNCHANGED"
+    },
+    {
+      "experiment_id": "E2",
+      "run_id": "run_01",
+      "file": "runtime_block/E2_run_01.json",
+      "structural_reachability": "REACHABLE",
+      "runtime_confirmation": "NOT_CONFIRMED",
+      "runtime_effect": "UNCHANGED"
+    },
+    {
+      "experiment_id": "E2",
+      "run_id": "run_02",
+      "file": "runtime_block/E2_run_02.json",
+      "structural_reachability": "REACHABLE",
+      "runtime_confirmation": "NOT_CONFIRMED",
+      "runtime_effect": "UNCHANGED"
+    },
+    {
+      "experiment_id": "E2",
+      "run_id": "run_03",
+      "file": "runtime_block/E2_run_03.json",
+      "structural_reachability": "REACHABLE",
+      "runtime_confirmation": "NOT_CONFIRMED",
+      "runtime_effect": "UNCHANGED"
+    },
+    {
+      "experiment_id": "E3",
+      "run_id": "run_01",
+      "file": "runtime_block/E3_run_01.json",
+      "structural_reachability": "REACHABLE",
+      "runtime_confirmation": "CONFIRMED",
+      "runtime_effect": "CHANGED"
+    },
+    {
+      "experiment_id": "E3",
+      "run_id": "run_02",
+      "file": "runtime_block/E3_run_02.json",
+      "structural_reachability": "REACHABLE",
+      "runtime_confirmation": "CONFIRMED",
+      "runtime_effect": "CHANGED"
+    },
+    {
+      "experiment_id": "E3",
+      "run_id": "run_03",
+      "file": "runtime_block/E3_run_03.json",
+      "structural_reachability": "REACHABLE",
+      "runtime_confirmation": "CONFIRMED",
+      "runtime_effect": "CHANGED"
+    },
+    {
+      "experiment_id": "E4",
+      "run_id": "run_01",
+      "file": "runtime_block/E4_run_01.json",
+      "structural_reachability": "NO_FINDING",
+      "runtime_confirmation": "NOT_APPLICABLE",
+      "runtime_effect": "UNCHANGED"
+    },
+    {
+      "experiment_id": "E4",
+      "run_id": "run_02",
+      "file": "runtime_block/E4_run_02.json",
+      "structural_reachability": "NO_FINDING",
+      "runtime_confirmation": "NOT_APPLICABLE",
+      "runtime_effect": "UNCHANGED"
+    },
+    {
+      "experiment_id": "E4",
+      "run_id": "run_03",
+      "file": "runtime_block/E4_run_03.json",
+      "structural_reachability": "NO_FINDING",
+      "runtime_confirmation": "NOT_APPLICABLE",
+      "runtime_effect": "UNCHANGED"
+    },
+    {
+      "experiment_id": "E5",
+      "run_id": "run_02",
+      "file": "runtime_block/E5_run_02.json",
+      "structural_reachability": "GRAPH_EVIDENCE_MISSING",
+      "runtime_confirmation": "UNKNOWN",
+      "runtime_effect": "UNCHANGED"
+    },
+    {
+      "experiment_id": "E5",
+      "run_id": "run_04",
+      "file": "runtime_block/E5_run_04.json",
+      "structural_reachability": "VERIFIED_NOT_REACHABLE",
+      "runtime_confirmation": "CONSISTENT_NOT_REACHABLE",
+      "runtime_effect": "UNCHANGED"
+    },
+    {
+      "experiment_id": "E5",
+      "run_id": "run_05",
+      "file": "runtime_block/E5_run_05.json",
+      "structural_reachability": "VERIFIED_NOT_REACHABLE",
+      "runtime_confirmation": "CONSISTENT_NOT_REACHABLE",
+      "runtime_effect": "UNCHANGED"
+    }
+  ]
+}

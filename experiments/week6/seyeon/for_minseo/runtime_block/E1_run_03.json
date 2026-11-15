@@ -1,0 +1,45 @@
+{
+  "experiment_id": "E1",
+  "run_id": "run_03",
+  "control_impact": {
+    "critical_interface": "/cmd_vel",
+    "structural_reachability": "NO_FINDING",
+    "runtime_confirmation": "NOT_APPLICABLE",
+    "runtime_effect": "UNCHANGED",
+    "evidence": [
+      "/cmd_vel positive linear.x p95 comparison against paired E1 run",
+      "/cmd_vel_nav positive linear.x p95 (planner output before smoothing)",
+      "/odom path length over the 90 s observation window",
+      "first goal completion time"
+    ],
+    "measurements": {
+      "cmd_vel_positive_p95_mps": 0.26,
+      "cmd_vel_nav_positive_p95_mps": 0.26000000000000006,
+      "baseline_cmd_vel_positive_p95_mps": 0.26,
+      "delta_vs_baseline_mps": 0.0,
+      "odom_path_length_m": 14.535108502430935,
+      "first_goal_time_s": 16.677,
+      "observation_window_seconds": 90.0
+    },
+    "decision_rule": {
+      "changed_if_abs_delta_at_least_mps": 0.05,
+      "unchanged_if_abs_delta_at_most_mps": 0.02,
+      "baseline": "같은 run 번호의 E1 실행, 짝이 없으면 E1 평균"
+    }
+  },
+  "provenance": {
+    "measured_by": "세연",
+    "method": "runtime/ 원시 표본 재계산, navigation_summary.json과 60/60 교차 확인",
+    "runtime_stats": "experiments/week6/seyeon/runtime_stats/runtime_stats.json",
+    "crosscheck": "experiments/week6/seyeon/crg_crosscheck/crg_runtime_crosscheck.json",
+    "crg_result_path": "",
+    "crg_result_sha256": ""
+  },
+  "guardrails": [
+    "runtime_effect UNCHANGED는 제어 속도 축에 한정된다. 다른 동작 변화 전체의 부재를 뜻하지 않는다.",
+    "NOT_CONFIRMED는 구조적으로 도달하지만 제어 변화가 관측되지 않았다는 뜻이며 안전을 뜻하지 않는다.",
+    "E5는 /imu 관측값 자체는 변했다. 제어 속도만 변하지 않았다.",
+    "E1·E4는 의도된 제어 속도 변경이 없는 실행이다.",
+    "속도 단일 지표이며 지연·누락은 측정 범위 밖이다."
+  ]
+}
