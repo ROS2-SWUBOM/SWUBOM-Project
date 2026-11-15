@@ -1,0 +1,134 @@
+{
+  "generated_at": "2026-11-15T18:59:52.214366+09:00",
+  "role": "세연",
+  "week6_item": "S4 보조 — E5 scoped_complete 범위 주장의 원본 증거 검증",
+  "scope_assertions": {
+    "A1": "/turtlebot3_imu 가 /imu 를 발행",
+    "A2": "/imu 구독자 수 0",
+    "A3": "/turtlebot3_diff_drive 가 /cmd_vel 을 구독"
+  },
+  "what_this_does_not_do": [
+    "은아·재희의 Stage 5 결과 파일을 수정하지 않는다",
+    "impact_status를 재판정하지 않는다",
+    "세 주장은 지정된 관측 범위에 대한 것이며 시스템 전체 그래프의 완전성 증명이 아니다"
+  ],
+  "runs": [
+    {
+      "run": "run_02",
+      "evidence_sha256": {
+        "runtime/turtlebot3_imu_node_info.txt": "71a048307f668a2db6945fddddacca18b25f8dc5257f3ad3c9d6e57de549942c",
+        "runtime/imu_topic_info.txt": "779b81fb1a5286793e8bb837bdd9f4c0a3a5ede82dc1797b3899522b8091d614",
+        "runtime/turtlebot3_diff_drive_node_info.txt": "413b51b8f15bf75ed0f4755833502d3821f60a69f9f9ca29b6bdab63cbc88e85"
+      },
+      "assertions": {
+        "A1_imu_publishes_imu": {
+          "holds": true,
+          "observed": [
+            "/imu",
+            "/parameter_events",
+            "/rosout"
+          ],
+          "source": "runtime/turtlebot3_imu_node_info.txt"
+        },
+        "A2_imu_subscriber_count_zero": {
+          "holds": true,
+          "observed": 0,
+          "publisher_count": 1,
+          "source": "runtime/imu_topic_info.txt"
+        },
+        "A3_diff_drive_subscribes_cmd_vel": {
+          "holds": true,
+          "observed": [
+            "/clock",
+            "/cmd_vel",
+            "/parameter_events"
+          ],
+          "source": "runtime/turtlebot3_diff_drive_node_info.txt"
+        }
+      },
+      "missing_assertions": [],
+      "scoped_complete_supported_by_original_evidence": true,
+      "committed_impact_statuses": [
+        "graph_evidence_missing",
+        "graph_evidence_missing"
+      ],
+      "committed_result_path": "experiments/week5/validation/euna/E5/run_02/stage5_result.json"
+    },
+    {
+      "run": "run_04",
+      "evidence_sha256": {
+        "runtime/imu_graph.json": "25d9f3f76f9b03edf123595f5d2d516971d6f9eb214f612ee7f6e311da4cdbdd"
+      },
+      "assertions": {
+        "A1_imu_publishes_imu": {
+          "holds": true,
+          "observed": [
+            "/imu",
+            "/parameter_events",
+            "/rosout"
+          ],
+          "source": "runtime/imu_graph.json"
+        },
+        "A2_imu_subscriber_count_zero": {
+          "holds": true,
+          "observed": 0,
+          "source": "runtime/imu_graph.json"
+        },
+        "A3_diff_drive_subscribes_cmd_vel": {
+          "holds": true,
+          "observed": [
+            "/clock",
+            "/cmd_vel",
+            "/parameter_events"
+          ],
+          "source": "runtime/imu_graph.json"
+        }
+      },
+      "missing_assertions": [],
+      "scoped_complete_supported_by_original_evidence": true,
+      "committed_impact_statuses": [
+        "verified_not_reachable",
+        "verified_not_reachable"
+      ],
+      "committed_result_path": "experiments/week5/validation/euna/E5/run_04/stage5_result.json"
+    },
+    {
+      "run": "run_05",
+      "evidence_sha256": {
+        "runtime/imu_graph.json": "25d9f3f76f9b03edf123595f5d2d516971d6f9eb214f612ee7f6e311da4cdbdd"
+      },
+      "assertions": {
+        "A1_imu_publishes_imu": {
+          "holds": true,
+          "observed": [
+            "/imu",
+            "/parameter_events",
+            "/rosout"
+          ],
+          "source": "runtime/imu_graph.json"
+        },
+        "A2_imu_subscriber_count_zero": {
+          "holds": true,
+          "observed": 0,
+          "source": "runtime/imu_graph.json"
+        },
+        "A3_diff_drive_subscribes_cmd_vel": {
+          "holds": true,
+          "observed": [
+            "/clock",
+            "/cmd_vel",
+            "/parameter_events"
+          ],
+          "source": "runtime/imu_graph.json"
+        }
+      },
+      "missing_assertions": [],
+      "scoped_complete_supported_by_original_evidence": true,
+      "committed_impact_statuses": [
+        "verified_not_reachable",
+        "verified_not_reachable"
+      ],
+      "committed_result_path": "experiments/week5/validation/euna/E5/run_05/stage5_result.json"
+    }
+  ]
+}
