@@ -1,0 +1,76 @@
+[INFO] [1794736904.716055533] [controller_server]: 
+	controller_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1794736905.161384258] [controller_server]: Creating controller server
+[INFO] [1794736905.222158560] [local_costmap.local_costmap]: 
+	local_costmap lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1794736905.330867587] [local_costmap.local_costmap]: Creating Costmap
+[INFO] [1794736905.384267457] [controller_server]: Configuring controller interface
+[INFO] [1794736905.384944262] [controller_server]: getting goal checker plugins..
+[INFO] [1794736905.385348293] [controller_server]: Controller frequency set to 20.0000Hz
+[INFO] [1794736905.385380293] [local_costmap.local_costmap]: Configuring
+[INFO] [1794736905.401452757] [local_costmap.local_costmap]: Using plugin "voxel_layer"
+[INFO] [1794736905.518335484] [local_costmap.local_costmap]: Subscribed to Topics: scan
+[INFO] [1794736905.677780462] [local_costmap.local_costmap]: Initialized plugin "voxel_layer"
+[INFO] [1794736905.677830927] [local_costmap.local_costmap]: Using plugin "inflation_layer"
+[INFO] [1794736905.680962181] [local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[INFO] [1794736905.786239072] [controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[INFO] [1794736905.790839063] [controller_server]: Created goal checker : general_goal_checker of type nav2_controller::SimpleGoalChecker
+[INFO] [1794736905.791226011] [controller_server]: Controller Server has general_goal_checker  goal checkers available.
+[INFO] [1794736905.914381750] [controller_server]: Created controller : FollowPath of type dwb_core::DWBLocalPlanner
+[INFO] [1794736905.917259506] [controller_server]: Setting transform_tolerance to 0.200000
+[INFO] [1794736906.182795578] [controller_server]: Using critic "RotateToGoal" (dwb_critics::RotateToGoalCritic)
+[INFO] [1794736906.183977273] [controller_server]: Critic plugin initialized
+[INFO] [1794736906.184283560] [controller_server]: Using critic "Oscillation" (dwb_critics::OscillationCritic)
+[INFO] [1794736906.186146317] [controller_server]: Critic plugin initialized
+[INFO] [1794736906.186330534] [controller_server]: Using critic "BaseObstacle" (dwb_critics::BaseObstacleCritic)
+[INFO] [1794736906.186500564] [controller_server]: Critic plugin initialized
+[INFO] [1794736906.186527735] [controller_server]: Using critic "GoalAlign" (dwb_critics::GoalAlignCritic)
+[INFO] [1794736906.187484066] [controller_server]: Critic plugin initialized
+[INFO] [1794736906.187740720] [controller_server]: Using critic "PathAlign" (dwb_critics::PathAlignCritic)
+[INFO] [1794736906.189145955] [controller_server]: Critic plugin initialized
+[INFO] [1794736906.189344660] [controller_server]: Using critic "PathDist" (dwb_critics::PathDistCritic)
+[INFO] [1794736906.189947625] [controller_server]: Critic plugin initialized
+[INFO] [1794736906.190021284] [controller_server]: Using critic "GoalDist" (dwb_critics::GoalDistCritic)
+[INFO] [1794736906.190512449] [controller_server]: Critic plugin initialized
+[INFO] [1794736906.190530853] [controller_server]: Controller Server has FollowPath  controllers available.
+[INFO] [1794736907.896417495] [controller_server]: Activating
+[INFO] [1794736907.896450898] [local_costmap.local_costmap]: Activating
+[INFO] [1794736907.896459103] [local_costmap.local_costmap]: Checking transform
+[INFO] [1794736907.896473220] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1794736908.396800848] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1794736908.896972254] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1794736909.397111978] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1794736909.896934490] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1794736910.396641086] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1794736910.897002850] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1794736911.396700668] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1794736911.897015871] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1794736912.396698712] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1794736912.896762695] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1794736913.396715867] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1794736913.896725148] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1794736914.396634509] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1794736914.897127373] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1794736915.396925797] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1794736915.897072944] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1794736916.396938447] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1794736916.897833974] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1794736917.396723733] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1794736917.896827967] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1794736918.396783298] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1794736918.896605679] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1794736919.396738883] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1794736919.896858596] [local_costmap.local_costmap]: start
+[INFO] [1794736920.115102136] [controller_server]: Creating bond (controller_server) to lifecycle manager.
+[INFO] [1794736939.028342140] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [1794736939.028388607] [controller_server]: Running Nav2 LifecycleNode rcl preshutdown (controller_server)
+[INFO] [1794736939.028453619] [controller_server]: Deactivating
+[INFO] [1794736939.028568415] [local_costmap.local_costmap]: Deactivating
+[INFO] [1794736939.100270782] [controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[INFO] [1794736939.115334645] [controller_server]: Cleaning up
+[INFO] [1794736939.115410127] [local_costmap.local_costmap]: Cleaning up
+[INFO] [1794736939.199989133] [controller_server]: Destroying bond (controller_server) to lifecycle manager.
