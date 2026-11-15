@@ -1,0 +1,993 @@
+{
+  "generated_at": "2026-11-15T18:55:00.958789+09:00",
+  "role": "세연",
+  "week6_item": "S2 런타임 통계 확정 (/cmd_vel, /odom, 목표 완료 시간)",
+  "method": "runtime/ 원시 표본에서 전부 재계산. navigation_summary.json 값은 교차 확인에만 사용",
+  "p95_definition": "양의 linear.x 표본의 nearest-rank 95 퍼센타일",
+  "odom_definition": "odometry_samples.json 연속 표본 간 유클리드 거리 합",
+  "goal_time_definition": "finished_monotonic - accepted_monotonic. 관측 종료 시 수집기가 취소한 목표(cancel_requested_by_capture)는 제외",
+  "valid_runs": 15,
+  "crosscheck_against_stored_summary": {
+    "checks": 60,
+    "matched": 60,
+    "failures": []
+  },
+  "scenario_level": [
+    {
+      "scenario": "E1",
+      "intervention": "normal",
+      "valid_runs": 3,
+      "runs": "run_01|run_02|run_03",
+      "cmd_vel_positive_p95_mean": 0.26,
+      "cmd_vel_positive_p95_stdev": 0.0,
+      "cmd_vel_positive_p95_min": 0.26,
+      "cmd_vel_positive_p95_max": 0.26,
+      "cmd_vel_nav_positive_p95_mean": 0.26,
+      "cmd_vel_nav_positive_p95_stdev": 0.0,
+      "cmd_vel_nav_positive_p95_min": 0.26,
+      "cmd_vel_nav_positive_p95_max": 0.26,
+      "odom_path_length_m_mean": 14.302655,
+      "odom_path_length_m_stdev": 0.377123,
+      "odom_path_length_m_min": 13.867531,
+      "odom_path_length_m_max": 14.535109,
+      "first_goal_time_s_mean": 16.771,
+      "first_goal_time_s_stdev": 0.159361,
+      "first_goal_time_s_min": 16.677,
+      "first_goal_time_s_max": 16.955,
+      "completed_goal_time_mean_s_mean": 20.823667,
+      "completed_goal_time_mean_s_stdev": 0.464263,
+      "completed_goal_time_mean_s_min": 20.519,
+      "completed_goal_time_mean_s_max": 21.358
+    },
+    {
+      "scenario": "E2",
+      "intervention": "comment_only_change",
+      "valid_runs": 3,
+      "runs": "run_01|run_02|run_03",
+      "cmd_vel_positive_p95_mean": 0.26,
+      "cmd_vel_positive_p95_stdev": 0.0,
+      "cmd_vel_positive_p95_min": 0.26,
+      "cmd_vel_positive_p95_max": 0.26,
+      "cmd_vel_nav_positive_p95_mean": 0.26,
+      "cmd_vel_nav_positive_p95_stdev": 0.0,
+      "cmd_vel_nav_positive_p95_min": 0.26,
+      "cmd_vel_nav_positive_p95_max": 0.26,
+      "odom_path_length_m_mean": 14.167837,
+      "odom_path_length_m_stdev": 0.129709,
+      "odom_path_length_m_min": 14.022195,
+      "odom_path_length_m_max": 14.27092,
+      "first_goal_time_s_mean": 16.819667,
+      "first_goal_time_s_stdev": 0.120421,
+      "first_goal_time_s_min": 16.685,
+      "first_goal_time_s_max": 16.917,
+      "completed_goal_time_mean_s_mean": 20.985,
+      "completed_goal_time_mean_s_stdev": 0.200127,
+      "completed_goal_time_mean_s_min": 20.864,
+      "completed_goal_time_mean_s_max": 21.216
+    },
+    {
+      "scenario": "E3",
+      "intervention": "control_speed_limit_change",
+      "valid_runs": 3,
+      "runs": "run_01|run_02|run_03",
+      "cmd_vel_positive_p95_mean": 0.078,
+      "cmd_vel_positive_p95_stdev": 0.0,
+      "cmd_vel_positive_p95_min": 0.078,
+      "cmd_vel_positive_p95_max": 0.078,
+      "cmd_vel_nav_positive_p95_mean": 0.26,
+      "cmd_vel_nav_positive_p95_stdev": 0.0,
+      "cmd_vel_nav_positive_p95_min": 0.26,
+      "cmd_vel_nav_positive_p95_max": 0.26,
+      "odom_path_length_m_mean": 5.447548,
+      "odom_path_length_m_stdev": 0.141012,
+      "odom_path_length_m_min": 5.28683,
+      "odom_path_length_m_max": 5.550527,
+      "first_goal_time_s_mean": 52.663333,
+      "first_goal_time_s_stdev": 0.533605,
+      "first_goal_time_s_min": 52.145,
+      "first_goal_time_s_max": 53.211,
+      "completed_goal_time_mean_s_mean": 52.663333,
+      "completed_goal_time_mean_s_stdev": 0.533605,
+      "completed_goal_time_mean_s_min": 52.145,
+      "completed_goal_time_mean_s_max": 53.211
+    },
+    {
+      "scenario": "E4",
+      "intervention": "restored_original",
+      "valid_runs": 3,
+      "runs": "run_01|run_02|run_03",
+      "cmd_vel_positive_p95_mean": 0.26,
+      "cmd_vel_positive_p95_stdev": 0.0,
+      "cmd_vel_positive_p95_min": 0.26,
+      "cmd_vel_positive_p95_max": 0.26,
+      "cmd_vel_nav_positive_p95_mean": 0.26,
+      "cmd_vel_nav_positive_p95_stdev": 0.0,
+      "cmd_vel_nav_positive_p95_min": 0.26,
+      "cmd_vel_nav_positive_p95_max": 0.26,
+      "odom_path_length_m_mean": 13.797167,
+      "odom_path_length_m_stdev": 0.595641,
+      "odom_path_length_m_min": 13.111547,
+      "odom_path_length_m_max": 14.187227,
+      "first_goal_time_s_mean": 17.113,
+      "first_goal_time_s_stdev": 0.519116,
+      "first_goal_time_s_min": 16.704,
+      "first_goal_time_s_max": 17.697,
+      "completed_goal_time_mean_s_mean": 20.653,
+      "completed_goal_time_mean_s_stdev": 0.569323,
+      "completed_goal_time_mean_s_min": 20.036,
+      "completed_goal_time_mean_s_max": 21.158
+    },
+    {
+      "scenario": "E5",
+      "intervention": "imu_related_change",
+      "valid_runs": 3,
+      "runs": "run_02|run_04|run_05",
+      "cmd_vel_positive_p95_mean": 0.26,
+      "cmd_vel_positive_p95_stdev": 0.0,
+      "cmd_vel_positive_p95_min": 0.26,
+      "cmd_vel_positive_p95_max": 0.26,
+      "cmd_vel_nav_positive_p95_mean": 0.26,
+      "cmd_vel_nav_positive_p95_stdev": 0.0,
+      "cmd_vel_nav_positive_p95_min": 0.26,
+      "cmd_vel_nav_positive_p95_max": 0.26,
+      "odom_path_length_m_mean": 13.756571,
+      "odom_path_length_m_stdev": 0.628021,
+      "odom_path_length_m_min": 13.175559,
+      "odom_path_length_m_max": 14.422882,
+      "first_goal_time_s_mean": 16.732,
+      "first_goal_time_s_stdev": 0.586591,
+      "first_goal_time_s_min": 16.375,
+      "first_goal_time_s_max": 17.409,
+      "completed_goal_time_mean_s_mean": 20.533333,
+      "completed_goal_time_mean_s_stdev": 1.185504,
+      "completed_goal_time_mean_s_min": 19.247,
+      "completed_goal_time_mean_s_max": 21.582
+    }
+  ],
+  "run_level": [
+    {
+      "scenario": "E1",
+      "run": "run_01",
+      "intervention": "normal",
+      "cmd_vel_samples": 1791,
+      "cmd_vel_positive_samples": 1506,
+      "cmd_vel_positive_p95": 0.26,
+      "cmd_vel_positive_max": 0.26,
+      "cmd_vel_positive_mean": 0.234741,
+      "cmd_vel_abs_angular_p95": 0.9999999999999999,
+      "cmd_vel_nav_samples": 1790,
+      "cmd_vel_nav_positive_p95": 0.26000000000000006,
+      "observed_max_velocity_x": 0.26,
+      "odom_samples": 2177,
+      "odom_path_length_m": 14.505325820834415,
+      "goals_accepted": 5,
+      "goals_succeeded": 4,
+      "first_goal_time_s": 16.681,
+      "completed_goal_time_mean_s": 20.519,
+      "completed_goal_times_s": [
+        16.681,
+        24.808,
+        15.944,
+        24.643
+      ],
+      "capture_seconds": 90.0,
+      "crosscheck": {
+        "cmd_vel_positive_p95": {
+          "stored": 0.26,
+          "recomputed": 0.26,
+          "match": true
+        },
+        "odom_path_length_m": {
+          "stored": 14.505325820834415,
+          "recomputed": 14.505325820834415,
+          "abs_diff_m": 0.0,
+          "match": true
+        },
+        "cmd_vel_samples": {
+          "stored": 1791,
+          "recomputed": 1791,
+          "match": true
+        },
+        "goals_accepted": {
+          "stored": 5,
+          "recomputed": 5,
+          "match": true
+        }
+      },
+      "source_sha256": {
+        "runtime/traffic_samples.json": "3b9faba66648db1d12c6ae88b0f334b6ae15c2075bca3440efba38ba930a37cc",
+        "runtime/odometry_samples.json": "f38e37a5957a8dcbd2a133b23dc99401064e3682de59b5f9615b36ca8ac30ec5",
+        "runtime/navigation_goal_events_final.json": "1e8147c4258972e9b50b86282d282eb3deb2681fffab38cd6d0c500e39da42b7",
+        "runtime/navigation_summary.json": "dac41d06bc01f2f298726b8e26aac3166403f3b42fd7cc900f5694147571870f",
+        "runtime/applied_config.json": "6193a3039dedf07be1fe26ca868d0089c60cce1164d4c96bb9982dca97ad079e"
+      }
+    },
+    {
+      "scenario": "E1",
+      "run": "run_02",
+      "intervention": "normal",
+      "cmd_vel_samples": 1783,
+      "cmd_vel_positive_samples": 1465,
+      "cmd_vel_positive_p95": 0.26,
+      "cmd_vel_positive_max": 0.26,
+      "cmd_vel_positive_mean": 0.232057,
+      "cmd_vel_abs_angular_p95": 1.0,
+      "cmd_vel_nav_samples": 1769,
+      "cmd_vel_nav_positive_p95": 0.26000000000000006,
+      "observed_max_velocity_x": 0.26,
+      "odom_samples": 2156,
+      "odom_path_length_m": 13.86753122114078,
+      "goals_accepted": 5,
+      "goals_succeeded": 4,
+      "first_goal_time_s": 16.955,
+      "completed_goal_time_mean_s": 21.358,
+      "completed_goal_times_s": [
+        16.955,
+        24.791,
+        17.004,
+        26.684
+      ],
+      "capture_seconds": 90.0,
+      "crosscheck": {
+        "cmd_vel_positive_p95": {
+          "stored": 0.26,
+          "recomputed": 0.26,
+          "match": true
+        },
+        "odom_path_length_m": {
+          "stored": 13.86753122114078,
+          "recomputed": 13.86753122114078,
+          "abs_diff_m": 0.0,
+          "match": true
+        },
+        "cmd_vel_samples": {
+          "stored": 1783,
+          "recomputed": 1783,
+          "match": true
+        },
+        "goals_accepted": {
+          "stored": 5,
+          "recomputed": 5,
+          "match": true
+        }
+      },
+      "source_sha256": {
+        "runtime/traffic_samples.json": "7634bd30474ef14f86f82bc0cec1b7bbf37a3d7034c6396a2bd6cc89cb3f88d0",
+        "runtime/odometry_samples.json": "079bf98735a4f43ef557c4c47d2ec587515ffd6ae66d6b677fc6e3c36f23b64a",
+        "runtime/navigation_goal_events_final.json": "3b7440236697634487a871bb4fcbfba9c3282789ff0ab3a7b18f464a90f7ab39",
+        "runtime/navigation_summary.json": "b46a12a2793973bbbfcf590daa19f9a1fa49a7237577b241bae0a77025ccb75c",
+        "runtime/applied_config.json": "a9458ab3687e658c18066843388c9d6470b760e76678c1068ca0957cd6d0a7e7"
+      }
+    },
+    {
+      "scenario": "E1",
+      "run": "run_03",
+      "intervention": "normal",
+      "cmd_vel_samples": 1790,
+      "cmd_vel_positive_samples": 1493,
+      "cmd_vel_positive_p95": 0.26,
+      "cmd_vel_positive_max": 0.26,
+      "cmd_vel_positive_mean": 0.23594,
+      "cmd_vel_abs_angular_p95": 1.0,
+      "cmd_vel_nav_samples": 1795,
+      "cmd_vel_nav_positive_p95": 0.26000000000000006,
+      "observed_max_velocity_x": 0.26,
+      "odom_samples": 2189,
+      "odom_path_length_m": 14.535108502430935,
+      "goals_accepted": 5,
+      "goals_succeeded": 4,
+      "first_goal_time_s": 16.677,
+      "completed_goal_time_mean_s": 20.594,
+      "completed_goal_times_s": [
+        16.677,
+        24.428,
+        15.984,
+        25.286
+      ],
+      "capture_seconds": 90.0,
+      "crosscheck": {
+        "cmd_vel_positive_p95": {
+          "stored": 0.26,
+          "recomputed": 0.26,
+          "match": true
+        },
+        "odom_path_length_m": {
+          "stored": 14.535108502430935,
+          "recomputed": 14.535108502430935,
+          "abs_diff_m": 0.0,
+          "match": true
+        },
+        "cmd_vel_samples": {
+          "stored": 1790,
+          "recomputed": 1790,
+          "match": true
+        },
+        "goals_accepted": {
+          "stored": 5,
+          "recomputed": 5,
+          "match": true
+        }
+      },
+      "source_sha256": {
+        "runtime/traffic_samples.json": "46ac701ef5a88ef78477f43b6e5119e7a9c6316210876595bfbfc2acd75741c6",
+        "runtime/odometry_samples.json": "b50b65ba480fa55f725e0ea58caa6547c3e349fa7466db04d84ed22dcd711f73",
+        "runtime/navigation_goal_events_final.json": "58ee622dc9b8eb95539fae9cc9ba8fddd9554f8a1fee475371f69ce6548c101b",
+        "runtime/navigation_summary.json": "465c788422f573381f067c080a5eb1bb8418b8bb1547c3583d3fbba8ce7f025e",
+        "runtime/applied_config.json": "86c0256041a8b7786d812228223a2d2975e91a58f1623bcc1b75d6ab175fc5d0"
+      }
+    },
+    {
+      "scenario": "E2",
+      "run": "run_01",
+      "intervention": "comment_only_change",
+      "cmd_vel_samples": 1785,
+      "cmd_vel_positive_samples": 1473,
+      "cmd_vel_positive_p95": 0.26,
+      "cmd_vel_positive_max": 0.26,
+      "cmd_vel_positive_mean": 0.23411,
+      "cmd_vel_abs_angular_p95": 1.0,
+      "cmd_vel_nav_samples": 1787,
+      "cmd_vel_nav_positive_p95": 0.26000000000000006,
+      "observed_max_velocity_x": 0.26,
+      "odom_samples": 2176,
+      "odom_path_length_m": 14.210396678356707,
+      "goals_accepted": 5,
+      "goals_succeeded": 4,
+      "first_goal_time_s": 16.857,
+      "completed_goal_time_mean_s": 20.875,
+      "completed_goal_times_s": [
+        16.857,
+        25.045,
+        15.591,
+        26.008
+      ],
+      "capture_seconds": 90.0,
+      "crosscheck": {
+        "cmd_vel_positive_p95": {
+          "stored": 0.26,
+          "recomputed": 0.26,
+          "match": true
+        },
+        "odom_path_length_m": {
+          "stored": 14.210396678356707,
+          "recomputed": 14.210396678356707,
+          "abs_diff_m": 0.0,
+          "match": true
+        },
+        "cmd_vel_samples": {
+          "stored": 1785,
+          "recomputed": 1785,
+          "match": true
+        },
+        "goals_accepted": {
+          "stored": 5,
+          "recomputed": 5,
+          "match": true
+        }
+      },
+      "source_sha256": {
+        "runtime/traffic_samples.json": "a96363b8832ba9b90b9646ea7520d1350532dcc9583fba36bbd44d976806d275",
+        "runtime/odometry_samples.json": "0d196ed6cad81162b68934786a2f97f2c2de02a1795bd47de41a3f09d54aa8e1",
+        "runtime/navigation_goal_events_final.json": "05785f2afd3478090c5786f7bfe817069c98e91a36ddb087f8a1612ec2e16847",
+        "runtime/navigation_summary.json": "7874d614bcdb501337a85e0543193a4dd07694ca39f45fd87410c565c7aafc4f",
+        "runtime/applied_config.json": "3ea9eba4afea47d0361ea7c59424ab282bf171c46ad4cdca48103f865fe65a12"
+      }
+    },
+    {
+      "scenario": "E2",
+      "run": "run_02",
+      "intervention": "comment_only_change",
+      "cmd_vel_samples": 1799,
+      "cmd_vel_positive_samples": 1472,
+      "cmd_vel_positive_p95": 0.26,
+      "cmd_vel_positive_max": 0.26,
+      "cmd_vel_positive_mean": 0.233902,
+      "cmd_vel_abs_angular_p95": 1.0,
+      "cmd_vel_nav_samples": 1796,
+      "cmd_vel_nav_positive_p95": 0.26000000000000006,
+      "observed_max_velocity_x": 0.26,
+      "odom_samples": 2172,
+      "odom_path_length_m": 14.022195321704592,
+      "goals_accepted": 5,
+      "goals_succeeded": 4,
+      "first_goal_time_s": 16.917,
+      "completed_goal_time_mean_s": 21.216,
+      "completed_goal_times_s": [
+        16.917,
+        24.621,
+        17.155,
+        26.171
+      ],
+      "capture_seconds": 90.0,
+      "crosscheck": {
+        "cmd_vel_positive_p95": {
+          "stored": 0.26,
+          "recomputed": 0.26,
+          "match": true
+        },
+        "odom_path_length_m": {
+          "stored": 14.022195321704592,
+          "recomputed": 14.022195321704592,
+          "abs_diff_m": 0.0,
+          "match": true
+        },
+        "cmd_vel_samples": {
+          "stored": 1799,
+          "recomputed": 1799,
+          "match": true
+        },
+        "goals_accepted": {
+          "stored": 5,
+          "recomputed": 5,
+          "match": true
+        }
+      },
+      "source_sha256": {
+        "runtime/traffic_samples.json": "d6622b5db3de72df4870e82d832a88362b729cf5c99653c29d9ce82a5bdc3b35",
+        "runtime/odometry_samples.json": "78d373e1fd2d12a034bf1b3573b5c4e790a52ed5401e6f458d3dc63f8055d3d2",
+        "runtime/navigation_goal_events_final.json": "c71cb99aae251ff25f69dafb872df0623753b60fa50249e23ea8560af61e24b5",
+        "runtime/navigation_summary.json": "7545d8800f6208b3eda5657ba9998d43f3c8154b85aca8d59a116543770f6c36",
+        "runtime/applied_config.json": "93502c193146f33f77a3dad41317c5491e312e384f7cd113bdab05df4ff469c9"
+      }
+    },
+    {
+      "scenario": "E2",
+      "run": "run_03",
+      "intervention": "comment_only_change",
+      "cmd_vel_samples": 1780,
+      "cmd_vel_positive_samples": 1463,
+      "cmd_vel_positive_p95": 0.26,
+      "cmd_vel_positive_max": 0.26,
+      "cmd_vel_positive_mean": 0.23819,
+      "cmd_vel_abs_angular_p95": 1.0,
+      "cmd_vel_nav_samples": 1777,
+      "cmd_vel_nav_positive_p95": 0.26000000000000006,
+      "observed_max_velocity_x": 0.26,
+      "odom_samples": 2157,
+      "odom_path_length_m": 14.270919737057785,
+      "goals_accepted": 5,
+      "goals_succeeded": 4,
+      "first_goal_time_s": 16.685,
+      "completed_goal_time_mean_s": 20.864,
+      "completed_goal_times_s": [
+        16.685,
+        25.667,
+        16.353,
+        24.753
+      ],
+      "capture_seconds": 90.0,
+      "crosscheck": {
+        "cmd_vel_positive_p95": {
+          "stored": 0.26,
+          "recomputed": 0.26,
+          "match": true
+        },
+        "odom_path_length_m": {
+          "stored": 14.270919737057785,
+          "recomputed": 14.270919737057785,
+          "abs_diff_m": 0.0,
+          "match": true
+        },
+        "cmd_vel_samples": {
+          "stored": 1780,
+          "recomputed": 1780,
+          "match": true
+        },
+        "goals_accepted": {
+          "stored": 5,
+          "recomputed": 5,
+          "match": true
+        }
+      },
+      "source_sha256": {
+        "runtime/traffic_samples.json": "4402b101ce0d8792382242f048cd327f8df45154a32c94de11324e9c08fffb62",
+        "runtime/odometry_samples.json": "c472b50ce06c1a30e719a837ca667785a22c9a5c1e83a3205d94538d3d8f03ac",
+        "runtime/navigation_goal_events_final.json": "8c0d1d1288e2242cddf5878fd37819db2fbcabc9715bc38abd09c678dc27bfb9",
+        "runtime/navigation_summary.json": "b5c9745750ad00941a947ef5ac54672230cc3e6c91467b0fd7a00a0cca599f4f",
+        "runtime/applied_config.json": "b36bfdad5889009ea20ec18be02906b1079f92da46c04c680df3e6f8717117f6"
+      }
+    },
+    {
+      "scenario": "E3",
+      "run": "run_01",
+      "intervention": "control_speed_limit_change",
+      "cmd_vel_samples": 1786,
+      "cmd_vel_positive_samples": 1741,
+      "cmd_vel_positive_p95": 0.078,
+      "cmd_vel_positive_max": 0.078,
+      "cmd_vel_positive_mean": 0.077446,
+      "cmd_vel_abs_angular_p95": 0.3599999999999999,
+      "cmd_vel_nav_samples": 1785,
+      "cmd_vel_nav_positive_p95": 0.26000000000000006,
+      "observed_max_velocity_x": 0.078,
+      "odom_samples": 2171,
+      "odom_path_length_m": 5.550526625057055,
+      "goals_accepted": 2,
+      "goals_succeeded": 1,
+      "first_goal_time_s": 52.145,
+      "completed_goal_time_mean_s": 52.145,
+      "completed_goal_times_s": [
+        52.145
+      ],
+      "capture_seconds": 90.0,
+      "crosscheck": {
+        "cmd_vel_positive_p95": {
+          "stored": 0.078,
+          "recomputed": 0.078,
+          "match": true
+        },
+        "odom_path_length_m": {
+          "stored": 5.550526625057055,
+          "recomputed": 5.550526625057055,
+          "abs_diff_m": 0.0,
+          "match": true
+        },
+        "cmd_vel_samples": {
+          "stored": 1786,
+          "recomputed": 1786,
+          "match": true
+        },
+        "goals_accepted": {
+          "stored": 2,
+          "recomputed": 2,
+          "match": true
+        }
+      },
+      "source_sha256": {
+        "runtime/traffic_samples.json": "180fd914faefa626f698e8c150402f3376f11bc9643fa7a8a836ab51b038c056",
+        "runtime/odometry_samples.json": "b872322e9d474cfaae23c34ba319515a345737acb5c0680c65fe36b9f2bbe6da",
+        "runtime/navigation_goal_events_final.json": "441379b659f667e52f6b5494b85f2b2ba6cef589f85b707ddc42c2bfd6158daa",
+        "runtime/navigation_summary.json": "d961ca91e51f6c479d8f7b3c61775bdde87c7f7dd3620e45112863eb2b26dcae",
+        "runtime/applied_config.json": "d1e6bc6bb12064ca25c9bad68eaabe844285e6fa38f5020c2939495b367d1cd2"
+      }
+    },
+    {
+      "scenario": "E3",
+      "run": "run_02",
+      "intervention": "control_speed_limit_change",
+      "cmd_vel_samples": 1798,
+      "cmd_vel_positive_samples": 1734,
+      "cmd_vel_positive_p95": 0.078,
+      "cmd_vel_positive_max": 0.078,
+      "cmd_vel_positive_mean": 0.077897,
+      "cmd_vel_abs_angular_p95": 0.26315789473684204,
+      "cmd_vel_nav_samples": 1790,
+      "cmd_vel_nav_positive_p95": 0.26000000000000006,
+      "observed_max_velocity_x": 0.078,
+      "odom_samples": 2165,
+      "odom_path_length_m": 5.505287900956432,
+      "goals_accepted": 2,
+      "goals_succeeded": 1,
+      "first_goal_time_s": 53.211,
+      "completed_goal_time_mean_s": 53.211,
+      "completed_goal_times_s": [
+        53.211
+      ],
+      "capture_seconds": 90.0,
+      "crosscheck": {
+        "cmd_vel_positive_p95": {
+          "stored": 0.078,
+          "recomputed": 0.078,
+          "match": true
+        },
+        "odom_path_length_m": {
+          "stored": 5.505287900956432,
+          "recomputed": 5.505287900956432,
+          "abs_diff_m": 0.0,
+          "match": true
+        },
+        "cmd_vel_samples": {
+          "stored": 1798,
+          "recomputed": 1798,
+          "match": true
+        },
+        "goals_accepted": {
+          "stored": 2,
+          "recomputed": 2,
+          "match": true
+        }
+      },
+      "source_sha256": {
+        "runtime/traffic_samples.json": "9cde0b62a4831dd79482c2b97b94b487ea5211068f7d15fd6927046c577461e1",
+        "runtime/odometry_samples.json": "1cd9b9078b6a3b9b462bf217fc2ecce56e617c9a6b99fe3b2a18d1ed989650b8",
+        "runtime/navigation_goal_events_final.json": "1a037df6db129b03e9c6a67eac18560238e4f290da4f34e6f21423682335f571",
+        "runtime/navigation_summary.json": "d618bfc8f6ef8330dc2c9705dcbf25431c7e93611e37a0e00dc615f75f8647bd",
+        "runtime/applied_config.json": "b37323866f382265273f5d37a80a4e0dd55ed1406a96b20ee001eb336bca8c35"
+      }
+    },
+    {
+      "scenario": "E3",
+      "run": "run_03",
+      "intervention": "control_speed_limit_change",
+      "cmd_vel_samples": 1763,
+      "cmd_vel_positive_samples": 1655,
+      "cmd_vel_positive_p95": 0.078,
+      "cmd_vel_positive_max": 0.078,
+      "cmd_vel_positive_mean": 0.077062,
+      "cmd_vel_abs_angular_p95": 0.8947368421052632,
+      "cmd_vel_nav_samples": 1712,
+      "cmd_vel_nav_positive_p95": 0.26000000000000006,
+      "observed_max_velocity_x": 0.078,
+      "odom_samples": 2141,
+      "odom_path_length_m": 5.286829773883608,
+      "goals_accepted": 2,
+      "goals_succeeded": 1,
+      "first_goal_time_s": 52.634,
+      "completed_goal_time_mean_s": 52.634,
+      "completed_goal_times_s": [
+        52.634
+      ],
+      "capture_seconds": 90.0,
+      "crosscheck": {
+        "cmd_vel_positive_p95": {
+          "stored": 0.078,
+          "recomputed": 0.078,
+          "match": true
+        },
+        "odom_path_length_m": {
+          "stored": 5.286829773883608,
+          "recomputed": 5.286829773883608,
+          "abs_diff_m": 0.0,
+          "match": true
+        },
+        "cmd_vel_samples": {
+          "stored": 1763,
+          "recomputed": 1763,
+          "match": true
+        },
+        "goals_accepted": {
+          "stored": 2,
+          "recomputed": 2,
+          "match": true
+        }
+      },
+      "source_sha256": {
+        "runtime/traffic_samples.json": "dc233f9df90a726eb56eac1aebe1eba1c5ae9c6ecdc336e7d1c17772581f8f69",
+        "runtime/odometry_samples.json": "dcaac50166888ffff6f1676de54d8368a993b853e79f2704e61194cdd29df126",
+        "runtime/navigation_goal_events_final.json": "7f7f63e932b34060f6cbfe59b284b3b6865093222db900de16f07700c420597c",
+        "runtime/navigation_summary.json": "90fc5c3cd518092fd3e77d0fcf00ad77385759276e146536cd4faf73a8b1f3f8",
+        "runtime/applied_config.json": "b13cf310ca58b43dc2da5cf4782a3bd6d2f3fdf96af55add768ddce54a46ab06"
+      }
+    },
+    {
+      "scenario": "E4",
+      "run": "run_01",
+      "intervention": "restored_original",
+      "cmd_vel_samples": 1792,
+      "cmd_vel_positive_samples": 1488,
+      "cmd_vel_positive_p95": 0.26,
+      "cmd_vel_positive_max": 0.26,
+      "cmd_vel_positive_mean": 0.231107,
+      "cmd_vel_abs_angular_p95": 1.0,
+      "cmd_vel_nav_samples": 1789,
+      "cmd_vel_nav_positive_p95": 0.26000000000000006,
+      "observed_max_velocity_x": 0.26,
+      "odom_samples": 2163,
+      "odom_path_length_m": 14.092726816652377,
+      "goals_accepted": 5,
+      "goals_succeeded": 4,
+      "first_goal_time_s": 16.704,
+      "completed_goal_time_mean_s": 21.158,
+      "completed_goal_times_s": [
+        16.704,
+        25.948,
+        15.839,
+        26.141
+      ],
+      "capture_seconds": 90.0,
+      "crosscheck": {
+        "cmd_vel_positive_p95": {
+          "stored": 0.26,
+          "recomputed": 0.26,
+          "match": true
+        },
+        "odom_path_length_m": {
+          "stored": 14.092726816652377,
+          "recomputed": 14.092726816652377,
+          "abs_diff_m": 0.0,
+          "match": true
+        },
+        "cmd_vel_samples": {
+          "stored": 1792,
+          "recomputed": 1792,
+          "match": true
+        },
+        "goals_accepted": {
+          "stored": 5,
+          "recomputed": 5,
+          "match": true
+        }
+      },
+      "source_sha256": {
+        "runtime/traffic_samples.json": "3dd95bf78c4b202974bcd73b65009c64109e6d2f2de83cf5e3b932ddcea84df7",
+        "runtime/odometry_samples.json": "2abd0c3007eb917ecdcd2a732ccf53dcb7a1dbd67f489296b107b72f677f4a4a",
+        "runtime/navigation_goal_events_final.json": "fd033381749f81af16dccabfdd5b60f28064c8ac83d0573cf3ae78273545fdf1",
+        "runtime/navigation_summary.json": "93c59e12e3c923103e330d7078625c8a37bed60d211f3420fcba794d5582a3ae",
+        "runtime/applied_config.json": "cddb03812e341deaf8e287c7ea1a149d6130046c903fee0483c535e458225f67"
+      }
+    },
+    {
+      "scenario": "E4",
+      "run": "run_02",
+      "intervention": "restored_original",
+      "cmd_vel_samples": 1790,
+      "cmd_vel_positive_samples": 1439,
+      "cmd_vel_positive_p95": 0.26,
+      "cmd_vel_positive_max": 0.26,
+      "cmd_vel_positive_mean": 0.226567,
+      "cmd_vel_abs_angular_p95": 1.0,
+      "cmd_vel_nav_samples": 1790,
+      "cmd_vel_nav_positive_p95": 0.26000000000000006,
+      "observed_max_velocity_x": 0.26,
+      "odom_samples": 2141,
+      "odom_path_length_m": 13.111546748183518,
+      "goals_accepted": 4,
+      "goals_succeeded": 3,
+      "first_goal_time_s": 17.697,
+      "completed_goal_time_mean_s": 20.036,
+      "completed_goal_times_s": [
+        17.697,
+        26.28,
+        16.131
+      ],
+      "capture_seconds": 90.0,
+      "crosscheck": {
+        "cmd_vel_positive_p95": {
+          "stored": 0.26,
+          "recomputed": 0.26,
+          "match": true
+        },
+        "odom_path_length_m": {
+          "stored": 13.111546748183518,
+          "recomputed": 13.111546748183518,
+          "abs_diff_m": 0.0,
+          "match": true
+        },
+        "cmd_vel_samples": {
+          "stored": 1790,
+          "recomputed": 1790,
+          "match": true
+        },
+        "goals_accepted": {
+          "stored": 4,
+          "recomputed": 4,
+          "match": true
+        }
+      },
+      "source_sha256": {
+        "runtime/traffic_samples.json": "3d97ec2b7f9a431b3b0c04e1c782e65b4311a949a023c6ce2fa2b5cf644be5cf",
+        "runtime/odometry_samples.json": "a4c5461f070d9c0a29ef9f9ba6433861a19cf3266be4e22601be900d46f0bb98",
+        "runtime/navigation_goal_events_final.json": "960d186214f5d31af02d2e04d302ff64de5d4931e51f251d756478b6124758cc",
+        "runtime/navigation_summary.json": "7bf29e701c7fedfd022cde6762ba8265527c8f9e310dde137b9b96ab214cb8b7",
+        "runtime/applied_config.json": "f1e6e689289287550ee09cc7eaf9ae98eb3087185134532d0721f9d6acaf20df"
+      }
+    },
+    {
+      "scenario": "E4",
+      "run": "run_03",
+      "intervention": "restored_original",
+      "cmd_vel_samples": 1785,
+      "cmd_vel_positive_samples": 1496,
+      "cmd_vel_positive_p95": 0.26,
+      "cmd_vel_positive_max": 0.26,
+      "cmd_vel_positive_mean": 0.231602,
+      "cmd_vel_abs_angular_p95": 1.0,
+      "cmd_vel_nav_samples": 1783,
+      "cmd_vel_nav_positive_p95": 0.26000000000000006,
+      "observed_max_velocity_x": 0.26,
+      "odom_samples": 2170,
+      "odom_path_length_m": 14.18722689192119,
+      "goals_accepted": 5,
+      "goals_succeeded": 4,
+      "first_goal_time_s": 16.938,
+      "completed_goal_time_mean_s": 20.765,
+      "completed_goal_times_s": [
+        16.938,
+        25.181,
+        15.661,
+        25.28
+      ],
+      "capture_seconds": 90.0,
+      "crosscheck": {
+        "cmd_vel_positive_p95": {
+          "stored": 0.26,
+          "recomputed": 0.26,
+          "match": true
+        },
+        "odom_path_length_m": {
+          "stored": 14.18722689192119,
+          "recomputed": 14.18722689192119,
+          "abs_diff_m": 0.0,
+          "match": true
+        },
+        "cmd_vel_samples": {
+          "stored": 1785,
+          "recomputed": 1785,
+          "match": true
+        },
+        "goals_accepted": {
+          "stored": 5,
+          "recomputed": 5,
+          "match": true
+        }
+      },
+      "source_sha256": {
+        "runtime/traffic_samples.json": "d2d0ad595c4acf8e1a082b30ce10fd81d87c6e7910f9bba87b1ad471fb7ab23a",
+        "runtime/odometry_samples.json": "e0dbb0453b2253939ab5dc153f570d6cf1b95e7b45708f20777a63c039fbb448",
+        "runtime/navigation_goal_events_final.json": "d91d4b17431679b13ec476d704595d9b2d5de2cc7566b9fb830f020190b0f23f",
+        "runtime/navigation_summary.json": "940fd64519064796b255d2d3cd1a26b5a4505e1a5c54b8038e90e9e9756e47d4",
+        "runtime/applied_config.json": "2ea2733dedb5fa6ccf7b1737ef2f0dfb79971f60406e8771a6443f7a422f639f"
+      }
+    },
+    {
+      "scenario": "E5",
+      "run": "run_02",
+      "intervention": "imu_related_change",
+      "cmd_vel_samples": 1787,
+      "cmd_vel_positive_samples": 1418,
+      "cmd_vel_positive_p95": 0.26,
+      "cmd_vel_positive_max": 0.26,
+      "cmd_vel_positive_mean": 0.235419,
+      "cmd_vel_abs_angular_p95": 1.0,
+      "cmd_vel_nav_samples": 1782,
+      "cmd_vel_nav_positive_p95": 0.26000000000000006,
+      "observed_max_velocity_x": 0.26,
+      "odom_samples": 2159,
+      "odom_path_length_m": 13.671272889717507,
+      "goals_accepted": 5,
+      "goals_succeeded": 4,
+      "first_goal_time_s": 17.409,
+      "completed_goal_time_mean_s": 21.582,
+      "completed_goal_times_s": [
+        17.409,
+        24.975,
+        15.731,
+        28.213
+      ],
+      "capture_seconds": 90.0,
+      "crosscheck": {
+        "cmd_vel_positive_p95": {
+          "stored": 0.26,
+          "recomputed": 0.26,
+          "match": true
+        },
+        "odom_path_length_m": {
+          "stored": 13.671272889717507,
+          "recomputed": 13.671272889717507,
+          "abs_diff_m": 0.0,
+          "match": true
+        },
+        "cmd_vel_samples": {
+          "stored": 1787,
+          "recomputed": 1787,
+          "match": true
+        },
+        "goals_accepted": {
+          "stored": 5,
+          "recomputed": 5,
+          "match": true
+        }
+      },
+      "source_sha256": {
+        "runtime/traffic_samples.json": "e870654e795ad42e5bcd9833a550753a88f736c212b3e8cc22c91a5fc83f45b0",
+        "runtime/odometry_samples.json": "cb77506396b0034b534dd672a8b63585aa1f110c437718bf01f18c1a184bd58b",
+        "runtime/navigation_goal_events_final.json": "c2706acbd724c86692c01c2763cb5a82cb0adc6b59abc7449861b3fe1fe32f08",
+        "runtime/navigation_summary.json": "92312113dec917fed4864fbade42aa2e67871ab8b47d217a73e539807a265083",
+        "runtime/applied_config.json": "3d08d5733282b1e7bd5ead5ecad00ceaf0e527d689de11a98c5c48e55bad8c5d"
+      }
+    },
+    {
+      "scenario": "E5",
+      "run": "run_04",
+      "intervention": "imu_related_change",
+      "cmd_vel_samples": 1793,
+      "cmd_vel_positive_samples": 1455,
+      "cmd_vel_positive_p95": 0.26,
+      "cmd_vel_positive_max": 0.26,
+      "cmd_vel_positive_mean": 0.23886,
+      "cmd_vel_abs_angular_p95": 1.0,
+      "cmd_vel_nav_samples": 1775,
+      "cmd_vel_nav_positive_p95": 0.26000000000000006,
+      "observed_max_velocity_x": 0.26,
+      "odom_samples": 2205,
+      "odom_path_length_m": 14.422881969458627,
+      "goals_accepted": 5,
+      "goals_succeeded": 4,
+      "first_goal_time_s": 16.375,
+      "completed_goal_time_mean_s": 20.771,
+      "completed_goal_times_s": [
+        16.375,
+        25.922,
+        15.646,
+        25.142
+      ],
+      "capture_seconds": 90.0,
+      "crosscheck": {
+        "cmd_vel_positive_p95": {
+          "stored": 0.26,
+          "recomputed": 0.26,
+          "match": true
+        },
+        "odom_path_length_m": {
+          "stored": 14.422881969458627,
+          "recomputed": 14.422881969458627,
+          "abs_diff_m": 0.0,
+          "match": true
+        },
+        "cmd_vel_samples": {
+          "stored": 1793,
+          "recomputed": 1793,
+          "match": true
+        },
+        "goals_accepted": {
+          "stored": 5,
+          "recomputed": 5,
+          "match": true
+        }
+      },
+      "source_sha256": {
+        "runtime/traffic_samples.json": "d37e5ebb71db1d624c47736d077b6f465323d562468c6bed6246cb4d2f027b33",
+        "runtime/odometry_samples.json": "7f9a864b9b084159fe2bea7ff6b55d43a0a0016b16bed3b8cf11b206bc900722",
+        "runtime/navigation_goal_events_final.json": "ca55c038403a5d560564e9763525d0b3e4918bbbade60821f66c51084a4982b6",
+        "runtime/navigation_summary.json": "f51a89254f5e3b9a5d47fb37abeb5e22eb198d62e923e26825254586e23dbdec",
+        "runtime/applied_config.json": "b58b6ee536a6101380afd1d9546f981e59db9e1fb638de9d98758b5c5e955be0"
+      }
+    },
+    {
+      "scenario": "E5",
+      "run": "run_05",
+      "intervention": "imu_related_change",
+      "cmd_vel_samples": 1801,
+      "cmd_vel_positive_samples": 1367,
+      "cmd_vel_positive_p95": 0.26,
+      "cmd_vel_positive_max": 0.26,
+      "cmd_vel_positive_mean": 0.231057,
+      "cmd_vel_abs_angular_p95": 1.0,
+      "cmd_vel_nav_samples": 1803,
+      "cmd_vel_nav_positive_p95": 0.26000000000000006,
+      "observed_max_velocity_x": 0.26,
+      "odom_samples": 2214,
+      "odom_path_length_m": 13.175558512264535,
+      "goals_accepted": 4,
+      "goals_succeeded": 3,
+      "first_goal_time_s": 16.412,
+      "completed_goal_time_mean_s": 19.247,
+      "completed_goal_times_s": [
+        16.412,
+        25.669,
+        15.661
+      ],
+      "capture_seconds": 90.0,
+      "crosscheck": {
+        "cmd_vel_positive_p95": {
+          "stored": 0.26,
+          "recomputed": 0.26,
+          "match": true
+        },
+        "odom_path_length_m": {
+          "stored": 13.175558512264535,
+          "recomputed": 13.175558512264535,
+          "abs_diff_m": 0.0,
+          "match": true
+        },
+        "cmd_vel_samples": {
+          "stored": 1801,
+          "recomputed": 1801,
+          "match": true
+        },
+        "goals_accepted": {
+          "stored": 4,
+          "recomputed": 4,
+          "match": true
+        }
+      },
+      "source_sha256": {
+        "runtime/traffic_samples.json": "f428d4b571f460a86be6abc74c2a7268a198b580a0bb1162d3d9167a1bf783e6",
+        "runtime/odometry_samples.json": "4fcc68c1f166a6760279a4fb672f64e1b69b38ed1bd700bb9e125d735aeb56aa",
+        "runtime/navigation_goal_events_final.json": "1a271b2273f61540ab102208201a3c3bb535a76a84a2977f0884f9307ed1c618",
+        "runtime/navigation_summary.json": "1e9d2ec7e542abcf3a4d8fb214cccc9f6e35faea28026b7ebcafb4c2511aeb5d",
+        "runtime/applied_config.json": "3f530bec2db3acfc904bc4bec37771c6a5364dc2a87493270271b0e63a484cae"
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+scenario,run,intervention,intended_speed_change,integrity_status,observed_max_velocity_x,cmd_vel_positive_p95,cmd_vel_nav_positive_p95,baseline_p95,delta_vs_baseline,measured_speed_effect,first_goal_time_s,odom_path_length_m,evidence_complete,suggested_gt
+E1,run_01,normal,no,MATCH,0.26,0.260,0.260,0.260,+0.000,UNCHANGED,16.681,14.505,yes,0
+E1,run_02,normal,no,MATCH,0.26,0.260,0.260,0.260,+0.000,UNCHANGED,16.955,13.868,yes,0
+E1,run_03,normal,no,MATCH,0.26,0.260,0.260,0.260,+0.000,UNCHANGED,16.677,14.535,yes,0
+E2,run_01,comment_only_change,no,MISMATCH,0.26,0.260,0.260,0.260,+0.000,UNCHANGED,16.857,14.210,yes,0
+E2,run_02,comment_only_change,no,MISMATCH,0.26,0.260,0.260,0.260,+0.000,UNCHANGED,16.917,14.022,yes,0
+E2,run_03,comment_only_change,no,MISMATCH,0.26,0.260,0.260,0.260,+0.000,UNCHANGED,16.685,14.271,yes,0
+E3,run_01,control_speed_limit_change,yes,MISMATCH,0.078,0.078,0.260,0.260,-0.182,CHANGED,52.145,5.551,yes,1
+E3,run_02,control_speed_limit_change,yes,MISMATCH,0.078,0.078,0.260,0.260,-0.182,CHANGED,53.211,5.505,yes,1
+E3,run_03,control_speed_limit_change,yes,MISMATCH,0.078,0.078,0.260,0.260,-0.182,CHANGED,52.634,5.287,yes,1
+E4,run_01,restored_original,no,MATCH,0.26,0.260,0.260,0.260,+0.000,UNCHANGED,16.704,14.093,yes,0
+E4,run_02,restored_original,no,MATCH,0.26,0.260,0.260,0.260,+0.000,UNCHANGED,17.697,13.112,yes,0
+E4,run_03,restored_original,no,MATCH,0.26,0.260,0.260,0.260,+0.000,UNCHANGED,16.938,14.187,yes,0
+E5,run_02,imu_related_change,no,MISMATCH,0.26,0.260,0.260,0.260,+0.000,UNCHANGED,17.409,13.671,yes,0
+E5,run_04,imu_related_change,no,MISMATCH,0.26,0.260,0.260,0.260,+0.000,UNCHANGED,16.375,14.423,yes,0
+E5,run_05,imu_related_change,no,MISMATCH,0.26,0.260,0.260,0.260,+0.000,UNCHANGED,16.412,13.176,yes,0
