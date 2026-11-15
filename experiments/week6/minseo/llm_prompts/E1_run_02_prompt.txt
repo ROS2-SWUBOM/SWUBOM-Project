@@ -1,0 +1,165 @@
+You are a technical assistant explaining ROS2 SBOM analysis results.
+Follow the task, output keys, and guardrails exactly.
+The output must be a JSON object with all required keys.
+evidence_used, limitations, and unknowns must be JSON arrays of strings.
+
+{
+  "task": "Explain the ROS2 software supply-chain analysis using the supplied evidence.",
+  "required_output_keys": [
+    "summary",
+    "supply_chain_explanation",
+    "control_impact_explanation",
+    "evidence_used",
+    "limitations",
+    "unknowns"
+  ],
+  "guardrails": [
+    "Use only facts explicitly present in the input.",
+    "Do not invent CVE, package, path, runtime, or vulnerability facts.",
+    "Structural reachability does not prove successful attack execution.",
+    "Do not interpret UNKNOWN or NOT_APPLICABLE as a confirmed result.",
+    "Do not present experimental GNN values as validated predictions.",
+    "Do not confuse SCTS with CRG impact_score.",
+    "Distinguish missing evidence from evidence of absence.",
+    "Return valid JSON only, without Markdown code fences."
+  ],
+  "input": {
+    "experiment_id": "E1",
+    "run_id": "run_02",
+    "supply_chain_risk": {
+      "schema_version": "1.0",
+      "generated_at": "2026-11-08T11:00:34.745639+00:00",
+      "analysis_mode": "static_metadata_only",
+      "input_provenance": {
+        "stage2_sha256": "bfdbb50ad210cd0326631b41e88416ca345b7ee3c8e6a2e4b95151f173e08648",
+        "stage4_sha256": "e197b85eea6eb6af8f6b624ad379f3fe9337135bb80ce5872ebf06b0cdc8a12b",
+        "critical_config_sha256": "e42f99ef373adb59cd7d12cb27df10d5ed54df78a2386b8f903ef001a1b484ca",
+        "node_package_map_sha256": null,
+        "effective_remappings_sha256": null,
+        "reconciliation_scope_sha256": null,
+        "artifact_consumer_map_sha256": null,
+        "artifact_region_map_sha256": null,
+        "runtime_graph_sha256": null,
+        "runtime_capture": null
+      },
+      "coverage": {
+        "total_findings": 0,
+        "findings_mapped_to_file": 0,
+        "findings_mapped_to_package_only": 0,
+        "packages_in_graph": 1,
+        "runtime_nodes_observed": 0,
+        "explicit_interface_edges": 0,
+        "inferred_interface_edges": 0,
+        "source_call_interface_edges": 0,
+        "type_inferred_interface_edges": 0,
+        "unresolved_type_only_interfaces": 0,
+        "unresolved_param_default_topics": 0
+      },
+      "graph_summary": {
+        "node_count": 1,
+        "edge_count": 0
+      },
+      "analysis_limitations": [
+        "static analysis cannot observe runtime-generated interfaces"
+      ],
+      "package_classification": {
+        "analyzed_packages": 0,
+        "reachable_packages": 0,
+        "unreachable_packages": 0,
+        "unknown_packages": 0
+      },
+      "packages": {},
+      "unmapped_findings": [],
+      "analysis_mode_legacy": "static",
+      "analysis_mode_evidence": {
+        "reported_analysis_mode": "static_metadata_only",
+        "recommended_analysis_mode": "static_metadata_only",
+        "consistent": true,
+        "runtime_nodes_observed": 0,
+        "static_interface_evidence_edges": 0,
+        "provenance_linked": false,
+        "reasons": [
+          "runtime_nodes_observed = 0, 소스 추출 근거 0"
+        ]
+      }
+    },
+    "control_impact": {
+      "critical_interface": "/cmd_vel",
+      "node_count": 1,
+      "edge_count": 0,
+      "graph_source": "experiments/week5/_handoff/jaehee/02_full_results/E1/run_02/graph.json",
+      "graph_available": true
+    },
+    "SCTS": {
+      "source": "stage5.json",
+      "evidence": {
+        "schema_version": "1.0",
+        "generated_at": "2026-11-08T11:00:34.745639+00:00",
+        "analysis_mode": "static_metadata_only",
+        "input_provenance": {
+          "stage2_sha256": "bfdbb50ad210cd0326631b41e88416ca345b7ee3c8e6a2e4b95151f173e08648",
+          "stage4_sha256": "e197b85eea6eb6af8f6b624ad379f3fe9337135bb80ce5872ebf06b0cdc8a12b",
+          "critical_config_sha256": "e42f99ef373adb59cd7d12cb27df10d5ed54df78a2386b8f903ef001a1b484ca",
+          "node_package_map_sha256": null,
+          "effective_remappings_sha256": null,
+          "reconciliation_scope_sha256": null,
+          "artifact_consumer_map_sha256": null,
+          "artifact_region_map_sha256": null,
+          "runtime_graph_sha256": null,
+          "runtime_capture": null
+        },
+        "coverage": {
+          "total_findings": 0,
+          "findings_mapped_to_file": 0,
+          "findings_mapped_to_package_only": 0,
+          "packages_in_graph": 1,
+          "runtime_nodes_observed": 0,
+          "explicit_interface_edges": 0,
+          "inferred_interface_edges": 0,
+          "source_call_interface_edges": 0,
+          "type_inferred_interface_edges": 0,
+          "unresolved_type_only_interfaces": 0,
+          "unresolved_param_default_topics": 0
+        },
+        "graph_summary": {
+          "node_count": 1,
+          "edge_count": 0
+        },
+        "analysis_limitations": [
+          "static analysis cannot observe runtime-generated interfaces"
+        ],
+        "package_classification": {
+          "analyzed_packages": 0,
+          "reachable_packages": 0,
+          "unreachable_packages": 0,
+          "unknown_packages": 0
+        },
+        "packages": {},
+        "unmapped_findings": [],
+        "analysis_mode_legacy": "static",
+        "analysis_mode_evidence": {
+          "reported_analysis_mode": "static_metadata_only",
+          "recommended_analysis_mode": "static_metadata_only",
+          "consistent": true,
+          "runtime_nodes_observed": 0,
+          "static_interface_evidence_edges": 0,
+          "provenance_linked": false,
+          "reasons": [
+            "runtime_nodes_observed = 0, 소스 추출 근거 0"
+          ]
+        }
+      }
+    },
+    "GNN": {
+      "status": "experimental_poc",
+      "prediction": null,
+      "probability": null,
+      "warning": "No validated GNN prediction available"
+    },
+    "unknowns": [
+      "Values not explicitly present in source evidence must not be inferred.",
+      "Structural reachability does not prove successful runtime attack.",
+      "GNN experimental results must not be represented as validated predictions."
+    ]
+  }
+}

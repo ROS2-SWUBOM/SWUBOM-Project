@@ -1,0 +1,191 @@
+{
+  "experiment": "finding_node_classification",
+  "target": "structural reachability to /cmd_vel",
+  "label_source": "integration_table.csv:manual_reachability_gt",
+  "split": "StratifiedGroupKFold, graph-level grouping",
+  "warning": "Exploratory repeated-scenario evaluation. Not an unseen-scenario generalization estimate.",
+  "models": {
+    "GNN": [
+      {
+        "accuracy": 0.3333333333333333,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "confusion_matrix": [
+          [
+            2,
+            0
+          ],
+          [
+            4,
+            0
+          ]
+        ]
+      },
+      {
+        "accuracy": 0.6666666666666666,
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "f1": 0.8,
+        "confusion_matrix": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            4
+          ]
+        ]
+      },
+      {
+        "accuracy": 0.6666666666666666,
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "f1": 0.8,
+        "confusion_matrix": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            4
+          ]
+        ]
+      }
+    ],
+    "LogisticRegression": [
+      {
+        "accuracy": 0.3333333333333333,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "confusion_matrix": [
+          [
+            2,
+            0
+          ],
+          [
+            4,
+            0
+          ]
+        ]
+      },
+      {
+        "accuracy": 0.3333333333333333,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "confusion_matrix": [
+          [
+            2,
+            0
+          ],
+          [
+            4,
+            0
+          ]
+        ]
+      },
+      {
+        "accuracy": 0.3333333333333333,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "confusion_matrix": [
+          [
+            2,
+            0
+          ],
+          [
+            4,
+            0
+          ]
+        ]
+      }
+    ],
+    "MLP": [
+      {
+        "accuracy": 0.6666666666666666,
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "f1": 0.8,
+        "confusion_matrix": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            4
+          ]
+        ]
+      },
+      {
+        "accuracy": 0.6666666666666666,
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "f1": 0.8,
+        "confusion_matrix": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            4
+          ]
+        ]
+      },
+      {
+        "accuracy": 0.6666666666666666,
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "f1": 0.8,
+        "confusion_matrix": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            4
+          ]
+        ]
+      }
+    ]
+  },
+  "summary": {
+    "GNN": {
+      "accuracy_mean": 0.5555555555555555,
+      "accuracy_std": 0.15713484026367722,
+      "precision_mean": 0.4444444444444444,
+      "precision_std": 0.31426968052735443,
+      "recall_mean": 0.6666666666666666,
+      "recall_std": 0.4714045207910317,
+      "f1_mean": 0.5333333333333333,
+      "f1_std": 0.37712361663282534
+    },
+    "LogisticRegression": {
+      "accuracy_mean": 0.3333333333333333,
+      "accuracy_std": 0.0,
+      "precision_mean": 0.0,
+      "precision_std": 0.0,
+      "recall_mean": 0.0,
+      "recall_std": 0.0,
+      "f1_mean": 0.0,
+      "f1_std": 0.0
+    },
+    "MLP": {
+      "accuracy_mean": 0.6666666666666666,
+      "accuracy_std": 0.0,
+      "precision_mean": 0.6666666666666666,
+      "precision_std": 0.0,
+      "recall_mean": 1.0,
+      "recall_std": 0.0,
+      "f1_mean": 0.8000000000000002,
+      "f1_std": 1.1102230246251565e-16
+    }
+  }
+}
