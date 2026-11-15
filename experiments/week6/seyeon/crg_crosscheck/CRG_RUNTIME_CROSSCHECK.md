@@ -7,8 +7,13 @@
 
 | 축 | 출처 | 지표 |
 | --- | --- | --- |
-| 구조적 도달성 | `experiments/week5/validation/euna/E*/run_*/stage5_result.json` | `packages[*].impact_status` |
+| 구조적 도달성 (최종) | [euna/crg_findings_18.csv](../../euna/crg_findings_18.csv) — `crg-v2-week5` | `impact_status` |
+| 구조적 도달성 (참조) | `experiments/week5/validation/euna/E*/run_*/stage5_result.json` | 경로·`impact_score`·과거 판정 |
 | 실제 제어 변화 | `experiments/week6/seyeon/runtime_stats/runtime_stats.json` | 양의 `/cmd_vel` `linear.x` p95 |
+
+`crg-v2-week5` 판정이 최종이다. 커밋된 과거 Stage 5 결과는 경로 근거와 `impact_score`를
+가져오는 데 쓰고, 과거 판정은 `committed_impact_status` 열에 함께 남겼다.
+두 버전이 다른 곳은 E5 `run_02` 2건뿐이다 (§5).
 
 제어 변화 판정은 5주차에 고정한 기준을 그대로 썼다. 기준값은 같은 run 번호의 E1이고,
 차이 절댓값이 0.02 m/s 이하면 `UNCHANGED`, 0.05 m/s 이상이면 `CHANGED`다.
@@ -25,8 +30,9 @@
 | E2 | 01·02·03 | 2 each | `REACHABLE` | 0.260 | 0.260 | UNCHANGED | ○ |
 | E3 | 01·02·03 | 2 each | `REACHABLE` | 0.260 | **0.078** | CHANGED | ○ |
 | E4 | 01·02·03 | 0 | `NO_FINDING` | 0.260 | 0.260 | UNCHANGED | ○ |
-| E5 | 04·05 | 2 each | `VERIFIED_NOT_REACHABLE` | 0.260 | 0.260 | UNCHANGED | ○ |
-| E5 | 02 | 2 | `GRAPH_EVIDENCE_MISSING` | 0.260 | 0.260 | UNCHANGED | ✗ |
+| E5 | 02·04·05 | 2 each | `VERIFIED_NOT_REACHABLE` | 0.260 | 0.260 | UNCHANGED | ○ |
+
+**15/15 run이 사전 기대 조합과 일치한다.**
 
 ## 3. finding 단위 4분면 분포 (18개)
 
@@ -34,8 +40,8 @@
 | --- | ---: | --- |
 | `REACHABLE` + `CHANGED` | 6 | E3 |
 | `REACHABLE` + `UNCHANGED` | 6 | **E2 ← 핵심 한계 사례** |
-| `VERIFIED_NOT_REACHABLE` + `UNCHANGED` | 4 | E5 run_04·run_05 |
-| `GRAPH_EVIDENCE_MISSING` + `UNCHANGED` | 2 | E5 run_02 |
+| `VERIFIED_NOT_REACHABLE` + `UNCHANGED` | 6 | E5 |
+| `GRAPH_EVIDENCE_MISSING` | 0 | 없음 |
 | `NOT_REACHABLE` + `CHANGED` | 0 | 없음 |
 
 `NOT_REACHABLE` + `CHANGED`가 0건이라는 점이 중요하다. 비도달로 판정한 변경에서
@@ -80,11 +86,13 @@ E5는 `waffle.model`의 IMU z축 각속도 잡음 평균만 `0.0 → 0.2`로 바
 기존 SCTS가 0.608로 E2·E3(0.03176)보다 높게 나오는 것은 Impact Trust가 1.0이기 때문이며,
 "변경이 더 안전하다"는 뜻이 아니라 **제어 경로 도달성이 낮다**는 뜻이다.
 
-## 5. 발견한 불일치 1건 — E5 run_02
+## 5. 불일치 1건 — E5 run_02 (해소됨)
 
-커밋된 Stage 5 결과에서 E5 run_02만 `graph_evidence_missing`이다. 반면 재희의 6주차 보고와
+**2026-11-15 은아가 `crg_findings_18.csv`를 전달해 해소됐다.** 아래는 경위 기록이다.
+
+커밋된 Stage 5 결과에서 E5 run_02만 `graph_evidence_missing`이었다. 반면 재희의 6주차 보고와
 은아의 [e5_scts_provenance_check.csv](../../euna/paper_results/e5_scts_provenance_check.csv)는
-run_02도 `verified_not_reachable` / `scoped_complete` / SCTS 0.608 `complete`로 기록한다.
+run_02도 `verified_not_reachable` / `scoped_complete` / SCTS 0.608 `complete`로 기록했다.
 
 원인을 확인했다. **같은 run에 대해 CRG 입력이 두 가지 있다.**
 
@@ -117,13 +125,30 @@ run_04·run_05는 `runtime/imu_graph.json`으로 같은 세 주장이 OK다. 즉
 
 이는 지정 범위에 대한 확인이며 시스템 전체 그래프의 완전성 증명이 아니다.
 
-### 요청 사항
+### 해소 결과
 
-- 재희: `crg-v2-week5` 전체 결과(E5 run_02 포함 39개 파일)를 저장소에 커밋해 주셈.
-  현재 은아 CSV의 `stage5_path`가 저장소에 없는 경로를 가리키고 있음.
-- 은아: 그때까지는 논문 표에서 E5 run_02의 출처를 **`crg-v2-week5` 재실행 결과**로 명시하고,
-  커밋된 `validation/euna/E5/run_02`의 `partial` 결과와 구분해 주셈.
-- 결과를 소급 수정하지 말고 두 버전을 구분해 기록하는 방식을 유지하면 좋겠음.
+은아가 [crg_findings_18.csv](../../euna/crg_findings_18.csv)를 전달했다.
+`crg_version` 열이 `crg-v2-week5`이고 E5 `run_02`가 `verified_not_reachable`이다.
+세연 교차검토의 18개 finding과 대조한 결과:
+
+| 대조 항목 | 결과 |
+| --- | --- |
+| `impact_status` 일치 | **16/18** — 다른 2건은 E5 run_02 (과거 partial 입력) |
+| `impact_score` 일치 | **18/18** |
+
+따라서 최종 판정은 `crg-v2-week5` 기준으로 확정했고, E5는 **6/6 `verified_not_reachable`** 이다.
+커밋된 과거 결과는 소급 수정하지 않고 `committed_impact_status` 열에 남겼다.
+
+### 남은 요청 — 재희
+
+`crg-v2-week5` **전체 결과 39개 파일**은 아직 저장소에 없다. 지금 있는 것은 은아가 뽑은
+finding 요약 CSV 1개뿐이다. 다음 경로 참조가 여전히 깨져 있다.
+
+- 은아 `e5_scts_provenance_check.csv` → `experiments/week6/week5_crg_v2_week5/02_full_results/...`
+- 민서 `llm_inputs/*.json` `provenance` → `experiments/week5/_handoff/jaehee/02_full_results/...`
+
+E5 `run_02`의 `scoped_complete` 그래프 파일이 저장소에 없어 **재실행 재현이 아직 불가능하다.**
+판정 근거는 세연이 원본 `ros2` CLI 증거로 독립 확인했으므로(3/3 OK) 결과 신뢰에는 문제가 없다.
 
 ## 6. 산출물
 

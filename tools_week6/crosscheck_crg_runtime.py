@@ -121,7 +121,26 @@ def main() -> int:
     )
     parser.add_argument("--crg-root", default="experiments/week5/validation/euna", type=Path)
     parser.add_argument("--out-dir", default="experiments/week6/seyeon/crg_crosscheck", type=Path)
+    parser.add_argument(
+        "--authoritative-csv",
+        default="experiments/week6/euna/crg_findings_18.csv",
+        type=Path,
+        help=(
+            "최종 CRG 버전의 finding별 impact_status CSV. 있으면 이 값을 기준으로 삼고 "
+            "커밋된 과거 결과는 비교용으로 함께 기록한다."
+        ),
+    )
     args = parser.parse_args()
+
+    # 최종 CRG 버전(crg-v2-week5) 판정을 읽는다.
+    authoritative: dict[tuple[str, str, str], dict[str, str]] = {}
+    authoritative_version = None
+    if args.authoritative_csv.exists():
+        with args.authoritative_csv.open(encoding="utf-8") as handle:
+            for row in csv.DictReader(handle):
+                key = (row["experiment"], row["run"], row["finding_id"])
+                authoritative[key] = row
+                authoritative_version = row.get("crg_version") or authoritative_version
 
     out_dir: Path = args.out_dir
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -155,7 +174,17 @@ def main() -> int:
             crg_path = ""
             crg_sha = ""
         else:
-            statuses = [f["impact_status"] for f in entry["findings"]]
+            committed_statuses = [f["impact_status"] for f in entry["findings"]]
+            # 최종 CRG 버전 판정이 있으면 그것을 기준으로 삼는다.
+            statuses = []
+            for f in entry["findings"]:
+                key = (scenario, run, str(f["finding_id"]))
+                final = authoritative.get(key)
+                f["committed_impact_status"] = f["impact_status"]
+                if final:
+                    f["impact_status"] = final["impact_status"]
+                    f["authoritative_crg_version"] = final.get("crg_version")
+                statuses.append(f["impact_status"])
             finding_count = len(statuses)
             axes = {STATUS_TO_AXIS.get(s, s.upper()) for s in statuses}
             reachability = axes.pop() if len(axes) == 1 else "MIXED(" + ",".join(sorted(axes)) + ")"
@@ -172,6 +201,10 @@ def main() -> int:
                         "finding_id": f["finding_id"],
                         "severity": f["severity"],
                         "impact_status": f["impact_status"],
+                        "committed_impact_status": f.get("committed_impact_status"),
+                        "status_differs_from_committed": (
+                            f["impact_status"] != f.get("committed_impact_status")
+                        ),
                         "structural_reachability": axis,
                         "impact_score": f["impact_score"],
                         "risk_band": f["risk_band"],
@@ -252,8 +285,16 @@ def main() -> int:
         "role": "세연",
         "week6_item": "S4 CRG 도달성 × 런타임 관측 교차 검토",
         "axis_1_structural": {
-            "source": str(args.crg_root),
-            "field": "stage5_result.json packages[*].impact_status",
+            "committed_source": str(args.crg_root),
+            "committed_field": "stage5_result.json packages[*].impact_status",
+            "authoritative_source": (
+                str(args.authoritative_csv) if authoritative else None
+            ),
+            "authoritative_crg_version": authoritative_version,
+            "note": (
+                "최종 판정은 authoritative_source 기준이다. 커밋된 과거 결과는 "
+                "committed_impact_status 열에 함께 남겼다."
+            ),
         },
         "axis_2_runtime": {
             "source": str(args.stats),

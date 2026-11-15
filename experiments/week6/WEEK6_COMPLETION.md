@@ -12,11 +12,11 @@
 
 | # | 항목 | 판정 | 근거와 빠진 것 |
 | --- | --- | :-: | --- |
-| 1 | CRG — 보완 전후 결과와 재실행 증거 범위 확정 | **부분** | 18개 finding 판정은 확정. `crg-v2-week5` 전체 결과가 저장소에 없고 다른 사람 자료가 없는 경로를 참조 중 (§3) |
+| 1 | CRG — 보완 전후 결과와 재실행 증거 범위 확정 | **부분** | 판정은 [crg_findings_18.csv](euna/crg_findings_18.csv)(`crg-v2-week5`)로 확정, E5 불일치 해소. 다만 전체 결과 39개 파일이 저장소에 없어 **재실행 재현 불가** (§3) |
 | 2 | SCTS — 기존·개선 후보 비교 및 민감도 분석 | **부분** | 가중치 99행·임계값 민감도·대안 산식 4종 비교 완료. 계획서의 개선 후보 $w_BB+w_II+w_RR$는 **미구현** |
 | 3 | GT — 세연·재희 독립 라벨 검토 및 평가 기준 정리 | **완료** | 15/15 일치, Cohen's κ 1.000. [GT 프로토콜](gt_review/SEYEON_GT_REVIEW_PROTOCOL.md) |
 | 4 | GNN — 입력 그래프 샘플·특징·라벨·데이터 분할안 | **완료** | [gnn_poc/data/](../../gnn_poc/data/) 15개 커밋, 라벨 내장, 노드 1,035·엣지 1,746·finding 18 |
-| 5 | LLM — 입출력 JSON 스키마 확정 및 최소 연결 테스트 | **부분** | [LLM_IO_SPEC.json](minseo/LLM_IO_SPEC.json)·입력 15개·프롬프트 15개·출력 검증기 완료. **연결 테스트는 Ollama HTTP 500으로 실패** |
+| 5 | LLM — 입출력 JSON 스키마 확정 및 최소 연결 테스트 | **부분** | 스키마·입력 15·프롬프트 15·검증기 완료. **연결 테스트는 세연 PC에서 PASS**([기록](seyeon/llm_connection_test/LLM_CONNECTION_TEST.md)). 단 기준 모델이 아닌 `qwen3:8b`였고 출력 스키마 검증 FAIL |
 | 6 | 통합 — E1~E6 통합표와 이중 출력 구조 정리 | **부분** | 이중 출력 구조는 [two_axis_results.csv](euna/results/two_axis_results.csv)로 정리. E1~E5 통합표는 문서 내 표로 존재. **E6는 민서가 "미검증"으로 둠**, `integration_table.csv`도 저장소에 없음 |
 | 7 | 의사결정 — GNN Go/No-Go 문서화 | **완료** | §4 |
 
@@ -29,10 +29,16 @@
 기존 SCTS를 유지하고 개선 모델은 실험 결과로만 발표하기로 했으므로,
 **일정 위험은 아니지만 6주차 완료 항목으로 적을 수는 없다.**
 
-**5번 LLM** — 계획서 항목은 "CRG·SCTS 결과 JSON → LLM 설명 기능의 간단한 연결 테스트"다.
-스키마·입력·프롬프트·출력 검증기는 모두 됐지만, 실제 추론 요청이 메모리 부족으로
-HTTP 500 실패했으므로 연결 테스트 자체는 성공하지 않았다.
-출력 검증기 PASS는 **샘플 JSON에 대한 검증**이며 모델 응답에 대한 검증이 아니다.
+**5번 LLM** — 민서 PC의 메모리 부족(필요 5.3GiB / 가용 4.3GiB)으로 막혀 있던 연결 테스트를
+**세연 PC(12.6GiB, 가용 10.7GiB)에서 실행해 PASS**를 받았다. 요청 → 응답 → JSON 파싱 →
+민서 검증기까지 전부 동작했다. 남은 것이 두 가지라 부분으로 둔다.
+
+1. **기준 모델이 아니다.** 이 PC에 받아둔 `qwen3:8b`로 돌렸다. `qwen3.5:4b`는 미설치다.
+2. **출력 스키마 검증 FAIL.** `limitations`와 `unknowns`가 리스트 대신 문자열로 왔다.
+   민서 검증기가 이를 정확히 잡았으므로 **검증기 자체는 정상 작동한다.**
+
+실행 중 `llm_explainer.py`의 문제 3개를 확인했다 (§3 민서에게).
+특히 `think: false`가 없으면 메모리를 확보해도 실패한다.
 
 **6번 통합** — E6는 민서 보고서에서 "E6 파이프라인 실행 여부는 별도 실행 로그가
 확보되기 전까지 미검증으로 둔다"로 기록돼 있다. Stage 3/4 PASS·Finding 0건은
@@ -77,9 +83,10 @@ HTTP 500 실패했으므로 연결 테스트 자체는 성공하지 않았다.
 
 \* E1·E4는 `partial/no_findings` 상태이며 Impact Trust가 산출되지 않았다.
 
-finding 단위 4분면 (18개): `REACHABLE+CHANGED` 6, `REACHABLE+UNCHANGED` 6,
-`VERIFIED_NOT_REACHABLE+UNCHANGED` 4, `GRAPH_EVIDENCE_MISSING+UNCHANGED` 2,
-`NOT_REACHABLE+CHANGED` **0**.
+finding 단위 4분면 (18개, `crg-v2-week5` 기준): `REACHABLE+CHANGED` 6,
+`REACHABLE+UNCHANGED` 6, `VERIFIED_NOT_REACHABLE+UNCHANGED` 6,
+`GRAPH_EVIDENCE_MISSING` **0**, `NOT_REACHABLE+CHANGED` **0**.
+**15/15 run이 사전 기대 조합과 일치한다.**
 
 E2와 E3는 CRG 경로·`impact_score`·SCTS가 전부 같은데 제어 출력은 E3만 바뀌었다.
 이것이 6주차에 확보한 가장 중요한 사례다. 기존 SCTS가 두 조건을 구분하지 못하는 이유는
@@ -90,43 +97,58 @@ E2와 E3는 CRG 경로·`impact_score`·SCTS가 전부 같은데 제어 출력�
 
 ### 재희에게
 
-`crg-v2-week5` 전체 결과가 커밋되지 않았다. 커밋된 것은 엔진 코드와 설정
+`crg-v2-week5` **전체 결과 39개 파일**이 커밋되지 않았다. 커밋된 것은 엔진 코드와 설정
 (`config/week5_artifact_consumers.json`, `week5_artifact_regions.json`,
-`ros2_sbom/impact/vd_graph.py` 등)뿐이다.
+`ros2_sbom/impact/vd_graph.py` 등)이고, 판정값은 은아가 뽑아 준 요약 CSV 1개뿐이다.
 
-지금 저장소에 없으면서 다른 사람의 산출물이 경로로 참조하는 것:
+경로 참조가 아직 깨져 있다.
 
 | 참조하는 쪽 | 없는 경로 |
 | --- | --- |
 | 은아 [e5_scts_provenance_check.csv](euna/paper_results/e5_scts_provenance_check.csv) | `experiments/week6/week5_crg_v2_week5/02_full_results/...` |
 | 민서 [llm_inputs/*.json](minseo/llm_inputs/) `provenance` | `experiments/week5/_handoff/jaehee/02_full_results/...` |
 
-그 결과 E5 run_02의 판정이 자료마다 다르다.
-
-| 자료 | E5 run_02 판정 |
-| --- | --- |
-| 커밋된 [validation/euna/E5/run_02](../week5/validation/euna/E5/run_02/stage5_result.json) | `graph_evidence_missing` (partial 그래프 입력) |
-| 은아 provenance CSV | `verified_not_reachable` / `scoped_complete` |
-| 민서 LLM 입력 | `verified_not_reachable` |
-
-세연이 run_02의 `scoped_complete` 주장 3개를 실행 당시 `ros2` CLI 원문으로 직접 확인했고
-**3/3 OK**다 ([검증 결과](seyeon/crg_crosscheck/e5_scope_assertion_verification.json)).
-즉 `verified_not_reachable`이 맞고, 커밋본은 입력이 다른 과거 결과다.
-**전체 결과를 커밋해 경로 참조를 맞춰 주셈.**
+E5 `run_02`의 `scoped_complete` 그래프 파일이 없어 **재실행 재현이 불가능하다.**
+판정 자체는 세연이 원본 `ros2` CLI 증거로 독립 확인했다(3/3 OK).
 
 ### 은아에게
 
-1. 11월 11일 산출물 4개 중 3개가 git에 없다. 논문 핵심 근거이므로 커밋 부탁함.
+1. **전달받은 CSV 2개는 반영 완료다.** 고맙게 썼음.
+   - `crg_findings_18.csv` → 세연 교차검토의 기준 CRG 판정으로 채택.
+     세연 결과와 `impact_status` 16/18, `impact_score` 18/18 일치.
+     다른 2건은 E5 `run_02`이고, 과거 partial 입력 결과와의 차이로 설명된다.
+     이걸로 **E5 6/6 `verified_not_reachable`이 확정**됐다.
+   - `scenario_review.csv` → 시나리오 단위 GT·CRG 대조로 확인.
+2. 아직 git에 없는 11월 11일 산출물 3개. 논문 핵심 근거이므로 커밋 부탁함.
    - `ground_truth/final_ground_truth.csv`
    - `ground_truth/gt_reviewer_comparison.csv`
    - `paper_results/scts_formula_comparison.csv`
-   - (`e5_scts_provenance_check.csv`는 커밋돼 있음)
-2. [runtime_results/runtime_impact_scores.csv](euna/runtime_results/runtime_impact_scores.csv)의
+3. [runtime_results/runtime_impact_scores.csv](euna/runtime_results/runtime_impact_scores.csv)의
    `scenario aggregate values are user-reported`, `not_independent_run_measurement` 플래그를
    [seyeon/for_euna/runtime_impact_input.csv](seyeon/for_euna/runtime_impact_input.csv) 기준으로
    갱신 부탁함. 기존 run 단위 값과 45/45 일치하므로 수치 변경은 없고 근거 표기만 바뀐다.
+4. `scenario_review.csv`의 E5 비고가 `0.608 (run04/05 only; old CRG)`인데,
+   `crg_findings_18.csv` 기준으로는 run_02도 `verified_not_reachable`이다.
+   SCTS도 3개 run 모두 0.608 `complete`로 통일할 수 있는지 확인 부탁함.
 
 ### 민서에게
+
+**Qwen은 세연 PC에서 돌아간다.** 메모리 12.6GiB / 가용 10.7GiB로 요구치 5.3GiB를 넘고
+Ollama 0.24.0이 이미 떠 있다. 세연 PC에서 `llm_explainer.py`를 그대로 실행해
+**연결 테스트 PASS**를 받았다 ([기록](seyeon/llm_connection_test/LLM_CONNECTION_TEST.md)).
+
+다만 코드에서 고쳐야 할 것이 3개 있다. 메모리만 확보해도 ①을 고치지 않으면 실패한다.
+
+| # | 문제 | 수정 |
+| --- | --- | --- |
+| ① | qwen3 계열은 thinking이 `num_predict`를 다 써서 `content`가 비고 `JSONDecodeError` | 요청 본문에 `"think": false` 추가 |
+| ② | `num_ctx: 1024`인데 프롬프트가 6KB~39KB → **15개 전부 잘림** | `num_ctx` 상향, 또는 `control_impact`에 그래프 전체 대신 `best_path`·요약 수치만 넣기 |
+| ③ | 모델이 `limitations`·`unknowns`를 리스트 대신 문자열로 반환 → 스키마 FAIL | 시스템 프롬프트에 "문자열 배열로 반환" 명시. 검증기를 느슨하게 하지 말 것 |
+
+`qwen3.5:4b`는 세연 PC에도 아직 없어서 `ollama pull`이 필요하다.
+8B가 돌아갔으므로 4B는 여유 있게 가능하다.
+
+LLM 입력의 런타임 축도 비어 있다.
 
 [LLM_IO_SPEC.json](minseo/LLM_IO_SPEC.json)은 `control_impact` 안에
 `runtime_confirmation`, `runtime_effect`, `evidence`를 정의하는데,
@@ -139,8 +161,8 @@ E2와 E3는 CRG 경로·`impact_score`·SCTS가 전부 같은데 제어 출력�
 - [seyeon/for_minseo/runtime_block_index.json](seyeon/for_minseo/runtime_block_index.json)
 
 `build_llm_inputs.py`에서 각 run의 `control_impact`에 병합하면 된다.
-`runtime_confirmation` 분포는 `CONFIRMED` 3, `NOT_CONFIRMED` 3, `CONSISTENT_NOT_REACHABLE` 2,
-`UNKNOWN` 1, `NOT_APPLICABLE` 6이다.
+`runtime_confirmation` 분포는 `CONFIRMED` 3(E3), `NOT_CONFIRMED` 3(E2),
+`CONSISTENT_NOT_REACHABLE` 3(E5), `NOT_APPLICABLE` 6(E1·E4)이다.
 
 `NOT_CONFIRMED`(E2)를 안전으로 서술하지 않도록 블록에 guardrail 문구를 함께 넣었다.
 
@@ -177,8 +199,12 @@ E2와 E3는 CRG 경로·`impact_score`·SCTS가 전부 같은데 제어 출력�
 | 증거 아카이브 SHA-256 | 15/15 OK |
 | 런타임 재계산 ↔ 저장 요약 | 60/60 일치 |
 | 세연 R 입력 ↔ 은아 run 단위 CSV | 45/45 일치 |
+| 세연 교차검토 ↔ 은아 `crg_findings_18.csv` | `impact_status` 16/18, `impact_score` **18/18** 일치 |
+| CRG × 런타임 기대 조합 | **15/15 run 일치** (`crg-v2-week5` 기준) |
 | E5 범위 주장 ↔ 원본 ROS 증거 | 3/3 × 3 run OK |
-| 재현 실행 | `pass`, lifecycle 9/9 |
+| Gazebo 재현 실행 | `pass`, lifecycle 9/9 |
+| LLM 연결 테스트 | **PASS** (세연 PC, `qwen3:8b`, 93.5초) |
+| LLM 출력 스키마 검증 | FAIL — `limitations`·`unknowns` 자료형 |
 
 민서 보고의 186 passed와 차이 나는 10개는 재희의
 `tests/unit/test_crg_v2_1_week5.py`가 민서 브랜치에 없었기 때문이다. 머지 후 196개가 모두 통과한다.
@@ -189,16 +215,21 @@ E2와 E3는 CRG 경로·`impact_score`·SCTS가 전부 같은데 제어 출력�
 
 | 담당 | 항목 | 닫히는 체크리스트 |
 | --- | --- | :-: |
-| 재희 | `crg-v2-week5` 전체 결과 커밋 (E5 run_02 포함) | 1 |
+| 재희 | `crg-v2-week5` 전체 결과 39개 파일 커밋 (E5 run_02 `scoped_complete` 그래프 포함) | 1 |
 | 재희 | `jaehee_independent_gt.json` 커밋 → 세연 원본 GT와 원자료 대조 | 3 후속 |
 | 은아 | `final_ground_truth.csv`, `gt_reviewer_comparison.csv`, `scts_formula_comparison.csv` 커밋 | 3 |
 | 은아 | 런타임 근거 플래그 갱신 (수치 변경 없음) | — |
+| 은아 | E5 `run_02` SCTS를 `crg_findings_18.csv` 기준으로 통일 가능한지 확인 | — |
 | 은아 | $R$을 결합한 개선 산식 구현·비교, 또는 "7주차 과제"로 명시적 이관 | 2 |
+| 민서 | `llm_explainer.py` 3개 수정 (`think:false`, `num_ctx`, 출력 배열 지시) | 5 |
 | 민서 | LLM 입력에 세연 런타임 블록 병합 | 5 |
-| 민서 | 메모리 확보 후 Qwen 3.5 4B 실제 추론 → 연결 테스트 성공 기록 | 5 |
 | 민서 | E6 실행 로그 커밋 또는 "미검증" 상태 확정, `integration_table.csv` 커밋 | 6 |
+| 세연 | `ollama pull qwen3.5:4b` 후 기준 모델로 15개 프롬프트 추론 | 5 |
 | 세연 | 7주차 새 제어 영향 사례·E13 실행, 비교 영상 촬영 | 7주차 |
 | 공통 | 7주차 추가 실험 명세를 실행 **전에** 고정 | 7주차 |
+
+Qwen 추론은 **세연 PC에서 맡는다.** 민서 PC는 메모리가 부족하고 세연 PC는 충분하다.
+단 민서가 코드 3개를 먼저 고쳐야 기준 모델 추론이 의미 있다.
 
 2번은 계획서의 지연 방지 규칙에 따라 **개선 산식을 최종 시스템의 필수 의존성으로 만들지 않는다.**
 7주차로 이관하더라도 일정 위험은 없다. 다만 이관 결정을 문서에 남겨야 한다.

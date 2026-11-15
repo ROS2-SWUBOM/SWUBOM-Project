@@ -1,0 +1,6 @@
+experiment,finding_count,crg_status,manual_reachability_gt,runtime_effect_gt,legacy_scts_known,review
+E1,0,NOT_APPLICABLE,NOT_APPLICABLE,NOT_APPLICABLE,,GT agrees with CRG reachability in provided summary; separate independent GT source pending
+E2,6,CRITICAL_INTERFACE_REACHABLE,REACHABLE,UNCHANGED,0.03176,GT agrees with CRG reachability in provided summary; separate independent GT source pending
+E3,6,CRITICAL_INTERFACE_REACHABLE,REACHABLE,CHANGED,0.03176,GT agrees with CRG reachability in provided summary; separate independent GT source pending
+E4,0,NOT_APPLICABLE,NOT_APPLICABLE,UNCHANGED,,GT agrees with CRG reachability in provided summary; separate independent GT source pending
+E5,6,VERIFIED_NOT_REACHABLE,NOT_REACHABLE,UNCHANGED,0.608 (run04/05 only; old CRG),GT agrees with CRG reachability in provided summary; separate independent GT source pending

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-15T19:06:20.893165+09:00",
+  "generated_at": "2026-11-15T19:31:15.853687+09:00",
   "from": "세연",
   "to": "민서",
   "purpose": "LLM_IO_SPEC.json 의 control_impact.runtime_* 필드를 채우기 위한 런타임 관측 블록",
@@ -114,8 +114,8 @@
       "experiment_id": "E5",
       "run_id": "run_02",
       "file": "runtime_block/E5_run_02.json",
-      "structural_reachability": "GRAPH_EVIDENCE_MISSING",
-      "runtime_confirmation": "UNKNOWN",
+      "structural_reachability": "VERIFIED_NOT_REACHABLE",
+      "runtime_confirmation": "CONSISTENT_NOT_REACHABLE",
       "runtime_effect": "UNCHANGED"
     },
     {

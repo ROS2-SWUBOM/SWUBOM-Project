@@ -1,0 +1,79 @@
+{
+  "generated_at": "2026-11-15T19:30:15.143829+09:00",
+  "role": "세연",
+  "week6_item": "체크리스트 5 — CRG·SCTS JSON → LLM 설명 기능 최소 연결 테스트",
+  "why_run_here": "민서 PC는 메모리 부족(필요 5.3GiB / 가용 4.3GiB)으로 HTTP 500 실패. 세연 PC에서 동일 코드를 실행했다.",
+  "code_under_test": "experiments/week6/minseo/llm_explainer.py",
+  "code_modified": false,
+  "baseline_model": "qwen3.5:4b",
+  "model_used": "qwen3:8b",
+  "model_substituted": true,
+  "num_ctx_override": 4096,
+  "num_predict_override": 800,
+  "think_disabled": true,
+  "installed_models": [
+    {
+      "name": "qwen3:8b",
+      "size_bytes": 5225388164,
+      "parameter_size": "8.2B",
+      "quantization": "Q4_K_M"
+    }
+  ],
+  "memory": {
+    "MemTotal": "13228540 kB",
+    "MemAvailable": "5405084 kB",
+    "SwapTotal": "2097148 kB",
+    "SwapFree": "2094820 kB"
+  },
+  "status": "FAIL",
+  "connection_status": "PASS",
+  "output_schema_status": "FAIL",
+  "elapsed_seconds": 93.5,
+  "error": null,
+  "schema_error": "ValueError: 배열 형식 오류: limitations",
+  "output_field_report": [
+    {
+      "field": "summary",
+      "expected_type": "str",
+      "actual_type": "str",
+      "ok": true
+    },
+    {
+      "field": "supply_chain_explanation",
+      "expected_type": "str",
+      "actual_type": "str",
+      "ok": true
+    },
+    {
+      "field": "control_impact_explanation",
+      "expected_type": "str",
+      "actual_type": "str",
+      "ok": true
+    },
+    {
+      "field": "evidence_used",
+      "expected_type": "list",
+      "actual_type": "list",
+      "ok": true
+    },
+    {
+      "field": "limitations",
+      "expected_type": "list",
+      "actual_type": "str",
+      "ok": false
+    },
+    {
+      "field": "unknowns",
+      "expected_type": "list",
+      "actual_type": "str",
+      "ok": false
+    }
+  ],
+  "input_fixture": "LLM_IO_SPEC.json 의 input 예시 (민서 설계 그대로)",
+  "limitations": [
+    "이 테스트는 파이프라인 연결과 출력 스키마 확인이다. 응답 내용의 사실성 검증이 아니다.",
+    "기준 모델이 아닌 모델로 실행한 경우 기준 모델의 응답 품질을 보장하지 않는다.",
+    "입력은 명세의 예시 fixture이며 E1~E5 실행별 프롬프트 15개 추론은 별도다.",
+    "민서 기본 num_ctx는 1024다. 실행별 프롬프트는 6KB~39KB이므로 잘릴 수 있다."
+  ]
+}

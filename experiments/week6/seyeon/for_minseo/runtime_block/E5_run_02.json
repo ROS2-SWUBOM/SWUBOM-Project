@@ -3,8 +3,8 @@
   "run_id": "run_02",
   "control_impact": {
     "critical_interface": "/cmd_vel",
-    "structural_reachability": "GRAPH_EVIDENCE_MISSING",
-    "runtime_confirmation": "UNKNOWN",
+    "structural_reachability": "VERIFIED_NOT_REACHABLE",
+    "runtime_confirmation": "CONSISTENT_NOT_REACHABLE",
     "runtime_effect": "UNCHANGED",
     "evidence": [
       "/cmd_vel positive linear.x p95 comparison against paired E1 run",
