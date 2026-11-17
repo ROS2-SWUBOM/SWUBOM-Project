@@ -1,0 +1,84 @@
+{
+  "purpose": "표본 중복(近중복 키)을 계열 1건으로 세어 보정한 정확도. 재추론 없이 재집계만 했다.",
+  "input": "experiments/contest/qwen_classification/inputs/unresolved_keys.json",
+  "keys": 22,
+  "families": 8,
+  "family_members": {
+    "micro_ros_agent": [
+      "micro_ros_agent"
+    ],
+    "python3-opencv-contrib-python": [
+      "python3-opencv-contrib-python"
+    ],
+    "python3-pycollada": [
+      "python3-pycollada"
+    ],
+    "ros2_aruco_interfaces": [
+      "ros2_aruco_interfaces"
+    ],
+    "ros2_control_demo_description": [
+      "ros2_control_demo_description"
+    ],
+    "ros2_control_demo_example": [
+      "ros2_control_demo_example_1",
+      "ros2_control_demo_example_10",
+      "ros2_control_demo_example_11",
+      "ros2_control_demo_example_12",
+      "ros2_control_demo_example_13",
+      "ros2_control_demo_example_14",
+      "ros2_control_demo_example_15",
+      "ros2_control_demo_example_2",
+      "ros2_control_demo_example_3",
+      "ros2_control_demo_example_4",
+      "ros2_control_demo_example_5",
+      "ros2_control_demo_example_6",
+      "ros2_control_demo_example_7",
+      "ros2_control_demo_example_8",
+      "ros2_control_demo_example_9"
+    ],
+    "ros2_control_demo_test_utils": [
+      "ros2_control_demo_test_utils"
+    ],
+    "smart_diffbot_msgs": [
+      "smart_diffbot_msgs"
+    ]
+  },
+  "results": {
+    "rule_only": {
+      "families": 8,
+      "correct_by_representative": 7,
+      "correct_requiring_all_members": 7,
+      "accuracy_by_representative": 0.875,
+      "accuracy_requiring_all_members": 0.875,
+      "families_with_internal_disagreement": [],
+      "representative_choice_affects_result": false
+    },
+    "rule_plus_qwen_v1": {
+      "families": 8,
+      "correct_by_representative": 2,
+      "correct_requiring_all_members": 2,
+      "accuracy_by_representative": 0.25,
+      "accuracy_requiring_all_members": 0.25,
+      "families_with_internal_disagreement": [],
+      "representative_choice_affects_result": false
+    },
+    "rule_plus_qwen_v2": {
+      "families": 8,
+      "correct_by_representative": 4,
+      "correct_requiring_all_members": 4,
+      "accuracy_by_representative": 0.5,
+      "accuracy_requiring_all_members": 0.5,
+      "families_with_internal_disagreement": [],
+      "representative_choice_affects_result": false
+    },
+    "rule_plus_qwen_v3": {
+      "families": 8,
+      "correct_by_representative": 6,
+      "correct_requiring_all_members": 6,
+      "accuracy_by_representative": 0.75,
+      "accuracy_requiring_all_members": 0.75,
+      "families_with_internal_disagreement": [],
+      "representative_choice_affects_result": false
+    }
+  }
+}

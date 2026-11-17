@@ -1,0 +1,58 @@
+[
+  {
+    "key": "catkin",
+    "rule": "unknown/catkin@0.00",
+    "rule_llm": "ros/catkin@0.95",
+    "truth": "ros/catkin",
+    "direction": "교정"
+  },
+  {
+    "key": "gz-sim8",
+    "rule": "unknown/gz-sim8@0.00",
+    "rule_llm": "pip/gz-sim8@0.95",
+    "truth": "apt/libgz-sim8-dev",
+    "direction": "변경(정오 동일)"
+  },
+  {
+    "key": "message_runtime",
+    "rule": "ros/message_runtime@0.55",
+    "rule_llm": "unknown/unknown@0.50",
+    "truth": "ros/message_runtime",
+    "direction": "개악"
+  },
+  {
+    "key": "micro_ros_agent",
+    "rule": "ros/micro_ros_agent@0.55",
+    "rule_llm": "unknown/micro_ros_agent@0.50",
+    "truth": "ros/micro_ros_agent",
+    "direction": "개악"
+  },
+  {
+    "key": "python3-pycollada",
+    "rule": "apt/python3-pycollada@0.60",
+    "rule_llm": "pip/pycollada@0.95",
+    "truth": "pip/pycollada",
+    "direction": "교정"
+  },
+  {
+    "key": "ros2_aruco_interfaces",
+    "rule": "ros/ros2_aruco_interfaces@0.55",
+    "rule_llm": "ros/aruco_interfaces@0.95",
+    "truth": "ros/ros2_aruco_interfaces",
+    "direction": "이름만 변경"
+  },
+  {
+    "key": "rosidl_pycommon",
+    "rule": "ros/rosidl_pycommon@0.55",
+    "rule_llm": "pip/rosidl_pycommon@0.95",
+    "truth": "ros/rosidl_pycommon",
+    "direction": "개악"
+  },
+  {
+    "key": "smart_diffbot_msgs",
+    "rule": "ros/smart_diffbot_msgs@0.55",
+    "rule_llm": "unknown/unknown@0.10",
+    "truth": "ros/smart_diffbot_msgs",
+    "direction": "개악"
+  }
+]

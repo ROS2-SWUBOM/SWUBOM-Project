@@ -1,0 +1,106 @@
+==============================================================================
+패키지 분류 실행  대상 30건   임계값 0.75
+모델 qwen3.5:4b   서버 http://127.0.0.1:11435   seed 0  temperature 0
+프롬프트 v2  (제안 수정본)
+==============================================================================
+
+[arm 1/2] 규칙만 (client=None)
+  [ 1/30] catkin                             -> unknown  0.00  (unresolved, 0.0s)
+  [ 2/30] gz-msgs10                          -> unknown  0.00  (unresolved, 0.0s)
+  [ 3/30] gz-sim8                            -> unknown  0.00  (unresolved, 0.0s)
+  [ 4/30] gz-transport13                     -> unknown  0.00  (unresolved, 0.0s)
+  [ 5/30] message_generation                 -> ros      0.55  (rule_low_confidence, 0.0s)
+  [ 6/30] message_runtime                    -> ros      0.55  (rule_low_confidence, 0.0s)
+  [ 7/30] micro_ros_agent                    -> ros      0.55  (rule_low_confidence, 0.0s)
+  [ 8/30] python3-opencv-contrib-python      -> pip      0.80  (rule, 0.0s)
+  [ 9/30] python3-pycollada                  -> apt      0.60  (rule_low_confidence, 0.0s)
+  [10/30] ros2_aruco_interfaces              -> ros      0.55  (rule_low_confidence, 0.0s)
+  [11/30] ros2_control_demo_description      -> ros      0.55  (rule_low_confidence, 0.0s)
+  [12/30] ros2_control_demo_example_1        -> ros      0.55  (rule_low_confidence, 0.0s)
+  [13/30] ros2_control_demo_example_10       -> ros      0.55  (rule_low_confidence, 0.0s)
+  [14/30] ros2_control_demo_example_11       -> ros      0.55  (rule_low_confidence, 0.0s)
+  [15/30] ros2_control_demo_example_12       -> ros      0.55  (rule_low_confidence, 0.0s)
+  [16/30] ros2_control_demo_example_13       -> ros      0.55  (rule_low_confidence, 0.0s)
+  [17/30] ros2_control_demo_example_14       -> ros      0.55  (rule_low_confidence, 0.0s)
+  [18/30] ros2_control_demo_example_15       -> ros      0.55  (rule_low_confidence, 0.0s)
+  [19/30] ros2_control_demo_example_2        -> ros      0.55  (rule_low_confidence, 0.0s)
+  [20/30] ros2_control_demo_example_3        -> ros      0.55  (rule_low_confidence, 0.0s)
+  [21/30] ros2_control_demo_example_4        -> ros      0.55  (rule_low_confidence, 0.0s)
+  [22/30] ros2_control_demo_example_5        -> ros      0.55  (rule_low_confidence, 0.0s)
+  [23/30] ros2_control_demo_example_6        -> ros      0.55  (rule_low_confidence, 0.0s)
+  [24/30] ros2_control_demo_example_7        -> ros      0.55  (rule_low_confidence, 0.0s)
+  [25/30] ros2_control_demo_example_8        -> ros      0.55  (rule_low_confidence, 0.0s)
+  [26/30] ros2_control_demo_example_9        -> ros      0.55  (rule_low_confidence, 0.0s)
+  [27/30] ros2_control_demo_test_utils       -> ros      0.55  (rule_low_confidence, 0.0s)
+  [28/30] rosidl_pycommon                    -> ros      0.55  (rule_low_confidence, 0.0s)
+  [29/30] roslib                             -> unknown  0.00  (unresolved, 0.0s)
+  [30/30] smart_diffbot_msgs                 -> ros      0.55  (rule_low_confidence, 0.0s)
+
+[arm 2/2] 규칙 + Qwen (qwen3.5:4b)
+  [ 1/30] catkin                             -> ros      0.95  (llm, 16.2s)
+  [ 2/30] gz-msgs10                          -> pip      0.95  (llm, 22.6s)
+  [ 3/30] gz-sim8                            -> pip      0.95  (llm, 19.2s)
+  [ 4/30] gz-transport13                     -> pip      0.95  (llm, 17.0s)
+  [ 5/30] message_generation                 -> ros      0.95  (llm, 18.3s)
+  [ 6/30] message_runtime                    -> unknown  0.10  (llm, 20.7s)
+  [ 7/30] micro_ros_agent                    -> unknown  0.50  (llm, 19.6s)
+  [ 8/30] python3-opencv-contrib-python      -> pip      0.80  (rule, 0.0s)
+  [ 9/30] python3-pycollada                  -> pip      0.95  (llm, 18.6s)
+  [10/30] ros2_aruco_interfaces              -> ros      0.95  (llm, 19.7s)
+  [11/30] ros2_control_demo_description      -> ros      0.95  (llm, 17.7s)
+  [12/30] ros2_control_demo_example_1        -> unknown  0.50  (llm, 25.7s)
+  [13/30] ros2_control_demo_example_10       -> unknown  0.50  (llm, 22.2s)
+  [14/30] ros2_control_demo_example_11       -> unknown  0.50  (llm, 25.7s)
+  [15/30] ros2_control_demo_example_12       -> unknown  0.50  (llm, 23.7s)
+  [16/30] ros2_control_demo_example_13       -> unknown  0.50  (llm, 26.1s)
+  [17/30] ros2_control_demo_example_14       -> unknown  0.50  (llm, 22.9s)
+  [18/30] ros2_control_demo_example_15       -> unknown  0.00  (llm, 25.0s)
+  [19/30] ros2_control_demo_example_2        -> unknown  0.10  (llm, 24.3s)
+  [20/30] ros2_control_demo_example_3        -> unknown  0.50  (llm, 21.5s)
+  [21/30] ros2_control_demo_example_4        -> unknown  0.10  (llm, 21.6s)
+  [22/30] ros2_control_demo_example_5        -> unknown  0.10  (llm, 24.6s)
+  [23/30] ros2_control_demo_example_6        -> unknown  0.10  (llm, 21.9s)
+  [24/30] ros2_control_demo_example_7        -> unknown  0.10  (llm, 20.4s)
+  [25/30] ros2_control_demo_example_8        -> unknown  0.10  (llm, 21.4s)
+  [26/30] ros2_control_demo_example_9        -> unknown  0.10  (llm, 25.6s)
+  [27/30] ros2_control_demo_test_utils       -> unknown  0.10  (llm, 22.7s)
+  [28/30] rosidl_pycommon                    -> pip      0.95  (llm, 17.6s)
+  [29/30] roslib                             -> unknown  0.50  (llm, 20.8s)
+  [30/30] smart_diffbot_msgs                 -> unknown  0.10  (llm, 20.9s)
+
+==============================================================================
+결과 요약
+==============================================================================
+  규칙만        생태계 정확도 24/30 = 80.0%   정규화 이름 26/30 = 86.7%   unknown 5  llm_error 0
+  규칙+Qwen    생태계 정확도 6/30 = 20.0%   정규화 이름 25/30 = 83.3%   unknown 20  llm_error 0
+
+  LLM 위임 29건 / 전체 30건
+  판정이 바뀐 키 26건
+    catkin                             unknown/catkin@0.00                -> ros/catkin@0.95                        [교정] 정답 ros/catkin
+    gz-msgs10                          unknown/gz-msgs10@0.00             -> pip/gz-msgs@0.95                       [변경(정오 동일)] 정답 apt/libgz-msgs10-dev
+    gz-sim8                            unknown/gz-sim8@0.00               -> pip/gz-sim8@0.95                       [변경(정오 동일)] 정답 apt/libgz-sim8-dev
+    gz-transport13                     unknown/gz-transport13@0.00        -> pip/gz-transport@0.95                  [변경(정오 동일)] 정답 apt/libgz-transport13-dev
+    message_runtime                    ros/message_runtime@0.55           -> unknown/message_runtime@0.10           [개악] 정답 ros/message_runtime
+    micro_ros_agent                    ros/micro_ros_agent@0.55           -> unknown/micro_ros_agent@0.50           [개악] 정답 ros/micro_ros_agent
+    python3-pycollada                  apt/python3-pycollada@0.60         -> pip/pycollada@0.95                     [교정] 정답 pip/pycollada
+    ros2_aruco_interfaces              ros/ros2_aruco_interfaces@0.55     -> ros/aruco_interfaces@0.95              [이름만 변경] 정답 ros/ros2_aruco_interfaces
+    ros2_control_demo_example_1        ros/ros2_control_demo_example_1@0.55 -> unknown/ros2_control_demo_example_1@0.50 [개악] 정답 ros/ros2_control_demo_example_1
+    ros2_control_demo_example_10       ros/ros2_control_demo_example_10@0.55 -> unknown/ros2_control_demo_example_10@0.50 [개악] 정답 ros/ros2_control_demo_example_10
+    ros2_control_demo_example_11       ros/ros2_control_demo_example_11@0.55 -> unknown/ros2_control_demo_example_11@0.50 [개악] 정답 ros/ros2_control_demo_example_11
+    ros2_control_demo_example_12       ros/ros2_control_demo_example_12@0.55 -> unknown/ros2_control_demo_example_12@0.50 [개악] 정답 ros/ros2_control_demo_example_12
+    ros2_control_demo_example_13       ros/ros2_control_demo_example_13@0.55 -> unknown/ros2_control_demo_example_13@0.50 [개악] 정답 ros/ros2_control_demo_example_13
+    ros2_control_demo_example_14       ros/ros2_control_demo_example_14@0.55 -> unknown/ros2_control_demo_example_14@0.50 [개악] 정답 ros/ros2_control_demo_example_14
+    ros2_control_demo_example_15       ros/ros2_control_demo_example_15@0.55 -> unknown/ros2_control_demo_example_15@0.00 [개악] 정답 ros/ros2_control_demo_example_15
+    ros2_control_demo_example_2        ros/ros2_control_demo_example_2@0.55 -> unknown/ros2_control_demo_example_2@0.10 [개악] 정답 ros/ros2_control_demo_example_2
+    ros2_control_demo_example_3        ros/ros2_control_demo_example_3@0.55 -> unknown/ros2_control_demo_example_3@0.50 [개악] 정답 ros/ros2_control_demo_example_3
+    ros2_control_demo_example_4        ros/ros2_control_demo_example_4@0.55 -> unknown/ros2_control_demo_example_4@0.10 [개악] 정답 ros/ros2_control_demo_example_4
+    ros2_control_demo_example_5        ros/ros2_control_demo_example_5@0.55 -> unknown/ros2_control_demo_example_5@0.10 [개악] 정답 ros/ros2_control_demo_example_5
+    ros2_control_demo_example_6        ros/ros2_control_demo_example_6@0.55 -> unknown/ros2_control_demo_example_6@0.10 [개악] 정답 ros/ros2_control_demo_example_6
+    ros2_control_demo_example_7        ros/ros2_control_demo_example_7@0.55 -> unknown/ros2_control_demo_example_7@0.10 [개악] 정답 ros/ros2_control_demo_example_7
+    ros2_control_demo_example_8        ros/ros2_control_demo_example_8@0.55 -> unknown/ros2_control_demo_example_8@0.10 [개악] 정답 ros/ros2_control_demo_example_8
+    ros2_control_demo_example_9        ros/ros2_control_demo_example_9@0.55 -> unknown/ros2_control_demo_example_9@0.10 [개악] 정답 ros/ros2_control_demo_example_9
+    ros2_control_demo_test_utils       ros/ros2_control_demo_test_utils@0.55 -> unknown/ros2_control_demo_test_utils@0.10 [개악] 정답 ros/ros2_control_demo_test_utils
+    rosidl_pycommon                    ros/rosidl_pycommon@0.55           -> pip/rosidl_pycommon@0.95               [개악] 정답 ros/rosidl_pycommon
+    smart_diffbot_msgs                 ros/smart_diffbot_msgs@0.55        -> unknown/unknown@0.10                   [개악] 정답 ros/smart_diffbot_msgs
+
+저장: experiments/contest/qwen_classification/runs/20261117_qwen35_4b_promptv2

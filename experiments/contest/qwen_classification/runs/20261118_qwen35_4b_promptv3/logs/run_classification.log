@@ -1,0 +1,68 @@
+==============================================================================
+패키지 분류 실행  대상 22건   임계값 0.75
+모델 qwen3.5:4b   서버 http://127.0.0.1:11435   seed 0  temperature 0
+프롬프트 v3  (note 교정 + 명명 관행 주입)
+==============================================================================
+
+[arm 1/2] 규칙만 (client=None)
+  [ 1/22] micro_ros_agent                    -> ros      0.55  (rule_low_confidence, 0.0s)
+  [ 2/22] python3-opencv-contrib-python      -> pip      0.80  (rule, 0.0s)
+  [ 3/22] python3-pycollada                  -> apt      0.60  (rule_low_confidence, 0.0s)
+  [ 4/22] ros2_aruco_interfaces              -> ros      0.55  (rule_low_confidence, 0.0s)
+  [ 5/22] ros2_control_demo_description      -> ros      0.55  (rule_low_confidence, 0.0s)
+  [ 6/22] ros2_control_demo_example_1        -> ros      0.55  (rule_low_confidence, 0.0s)
+  [ 7/22] ros2_control_demo_example_10       -> ros      0.55  (rule_low_confidence, 0.0s)
+  [ 8/22] ros2_control_demo_example_11       -> ros      0.55  (rule_low_confidence, 0.0s)
+  [ 9/22] ros2_control_demo_example_12       -> ros      0.55  (rule_low_confidence, 0.0s)
+  [10/22] ros2_control_demo_example_13       -> ros      0.55  (rule_low_confidence, 0.0s)
+  [11/22] ros2_control_demo_example_14       -> ros      0.55  (rule_low_confidence, 0.0s)
+  [12/22] ros2_control_demo_example_15       -> ros      0.55  (rule_low_confidence, 0.0s)
+  [13/22] ros2_control_demo_example_2        -> ros      0.55  (rule_low_confidence, 0.0s)
+  [14/22] ros2_control_demo_example_3        -> ros      0.55  (rule_low_confidence, 0.0s)
+  [15/22] ros2_control_demo_example_4        -> ros      0.55  (rule_low_confidence, 0.0s)
+  [16/22] ros2_control_demo_example_5        -> ros      0.55  (rule_low_confidence, 0.0s)
+  [17/22] ros2_control_demo_example_6        -> ros      0.55  (rule_low_confidence, 0.0s)
+  [18/22] ros2_control_demo_example_7        -> ros      0.55  (rule_low_confidence, 0.0s)
+  [19/22] ros2_control_demo_example_8        -> ros      0.55  (rule_low_confidence, 0.0s)
+  [20/22] ros2_control_demo_example_9        -> ros      0.55  (rule_low_confidence, 0.0s)
+  [21/22] ros2_control_demo_test_utils       -> ros      0.55  (rule_low_confidence, 0.0s)
+  [22/22] smart_diffbot_msgs                 -> ros      0.55  (rule_low_confidence, 0.0s)
+
+[arm 2/2] 규칙 + Qwen (qwen3.5:4b)
+  [ 1/22] micro_ros_agent                    -> unknown  0.50  (llm, 29.0s)
+  [ 2/22] python3-opencv-contrib-python      -> pip      0.80  (rule, 0.0s)
+  [ 3/22] python3-pycollada                  -> pip      0.95  (llm, 20.1s)
+  [ 4/22] ros2_aruco_interfaces              -> ros      0.95  (llm, 19.3s)
+  [ 5/22] ros2_control_demo_description      -> ros      0.95  (llm, 22.2s)
+  [ 6/22] ros2_control_demo_example_1        -> ros      0.95  (llm, 16.8s)
+  [ 7/22] ros2_control_demo_example_10       -> ros      0.95  (llm, 19.5s)
+  [ 8/22] ros2_control_demo_example_11       -> ros      0.95  (llm, 19.4s)
+  [ 9/22] ros2_control_demo_example_12       -> ros      0.95  (llm, 16.9s)
+  [10/22] ros2_control_demo_example_13       -> ros      0.95  (llm, 15.5s)
+  [11/22] ros2_control_demo_example_14       -> ros      0.95  (llm, 16.0s)
+  [12/22] ros2_control_demo_example_15       -> ros      0.95  (llm, 16.4s)
+  [13/22] ros2_control_demo_example_2        -> ros      0.95  (llm, 19.7s)
+  [14/22] ros2_control_demo_example_3        -> ros      0.95  (llm, 18.5s)
+  [15/22] ros2_control_demo_example_4        -> ros      0.95  (llm, 17.3s)
+  [16/22] ros2_control_demo_example_5        -> ros      0.95  (llm, 17.1s)
+  [17/22] ros2_control_demo_example_6        -> ros      0.95  (llm, 19.6s)
+  [18/22] ros2_control_demo_example_7        -> ros      0.95  (llm, 15.3s)
+  [19/22] ros2_control_demo_example_8        -> ros      0.95  (llm, 17.5s)
+  [20/22] ros2_control_demo_example_9        -> ros      0.95  (llm, 19.4s)
+  [21/22] ros2_control_demo_test_utils       -> ros      0.95  (llm, 18.8s)
+  [22/22] smart_diffbot_msgs                 -> unknown  0.10  (llm, 23.9s)
+
+==============================================================================
+결과 요약
+==============================================================================
+  규칙만        생태계 정확도 21/22 = 95.5%   정규화 이름 21/22 = 95.5%   unknown 0  llm_error 0
+  규칙+Qwen    생태계 정확도 20/22 = 90.9%   정규화 이름 20/22 = 90.9%   unknown 2  llm_error 0
+
+  LLM 위임 21건 / 전체 22건
+  판정이 바뀐 키 4건
+    micro_ros_agent                    ros/micro_ros_agent@0.55           -> unknown/micro_ros_agent@0.50           [개악] 정답 ros/micro_ros_agent
+    python3-pycollada                  apt/python3-pycollada@0.60         -> pip/pycollada@0.95                     [교정] 정답 pip/pycollada
+    ros2_aruco_interfaces              ros/ros2_aruco_interfaces@0.55     -> ros/aruco_interfaces@0.95              [이름만 변경] 정답 ros/ros2_aruco_interfaces
+    smart_diffbot_msgs                 ros/smart_diffbot_msgs@0.55        -> unknown/unknown@0.10                   [개악] 정답 ros/smart_diffbot_msgs
+
+저장: experiments/contest/qwen_classification/runs/20261118_qwen35_4b_promptv3

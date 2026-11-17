@@ -1,0 +1,644 @@
+{
+  "model": "qwen3.5:4b",
+  "prompt_version": "v1",
+  "calls": [
+    {
+      "prompt": "System: You classify ROS 2 rosdep dependency keys that failed to resolve. Decide whether the key refers to a PyPI package (pip), a Debian/Ubuntu apt package (apt), or a ROS 2 package distributed via source or a ROS repository (ros). Use 'unknown' only when genuinely undecidable. Also give the normalized upstream package name: for pip give the PyPI distribution name, for apt the Debian package name, for ros the package name. Return JSON only with keys: ecosystem, normalized_name, confidence, reason. Allowed ecosystem values: ['pip', 'apt', 'ros', 'unknown']\n\nUser: {\"rosdep_key\": \"catkin\", \"required_by_packages\": [\"depthai\", \"foxglove_msgs\", \"behaviortree_cpp_v3\"], \"note\": \"This key was not found in rosdep base.yaml, python.yaml, or rosdistro.\"}",
+      "prompt_version": "v1",
+      "request_options": {
+        "temperature": 0,
+        "seed": 0,
+        "num_ctx": 4096,
+        "num_predict": 512
+      },
+      "elapsed_seconds": 19.837,
+      "raw_response": "{\n  \"ecosystem\": \"unknown\",\n  \"normalized_name\": \"catkin\",\n  \"confidence\": 0.95,\n  \"reason\": \"The key 'catkin' is explicitly noted as not found in standard rosdep sources (base.yaml, python.yaml, or rosdistro). While 'catkin' is a well-known ROS 2 build system component often associated with the `catkin` package name, its absence from these specific resolution sources indicates it cannot be reliably mapped to a pip, apt, or standard ros repository dependency without external context. Therefore, based strictly on the provided failure note and lack of resolution data, the ecosystem is classified as unknown.\"\n}",
+      "eval_count": 145,
+      "prompt_eval_count": 198,
+      "total_duration_ns": 19832878474,
+      "done_reason": "stop",
+      "parsed": {
+        "ecosystem": "unknown",
+        "normalized_name": "catkin",
+        "confidence": 0.95,
+        "reason": "The key 'catkin' is explicitly noted as not found in standard rosdep sources (base.yaml, python.yaml, or rosdistro). While 'catkin' is a well-known ROS 2 build system component often associated with the `catkin` package name, its absence from these specific resolution sources indicates it cannot be reliably mapped to a pip, apt, or standard ros repository dependency without external context. Therefore, based strictly on the provided failure note and lack of resolution data, the ecosystem is classified as unknown."
+      }
+    },
+    {
+      "prompt": "System: You classify ROS 2 rosdep dependency keys that failed to resolve. Decide whether the key refers to a PyPI package (pip), a Debian/Ubuntu apt package (apt), or a ROS 2 package distributed via source or a ROS repository (ros). Use 'unknown' only when genuinely undecidable. Also give the normalized upstream package name: for pip give the PyPI distribution name, for apt the Debian package name, for ros the package name. Return JSON only with keys: ecosystem, normalized_name, confidence, reason. Allowed ecosystem values: ['pip', 'apt', 'ros', 'unknown']\n\nUser: {\"rosdep_key\": \"gz-msgs10\", \"required_by_packages\": [\"ros_gz_sim\", \"ros_gz_bridge\"], \"note\": \"This key was not found in rosdep base.yaml, python.yaml, or rosdistro.\"}",
+      "prompt_version": "v1",
+      "request_options": {
+        "temperature": 0,
+        "seed": 0,
+        "num_ctx": 4096,
+        "num_predict": 512
+      },
+      "elapsed_seconds": 18.223,
+      "raw_response": "{\n  \"ecosystem\": \"unknown\",\n  \"normalized_name\": \"gz-msgs10\",\n  \"confidence\": 0.95,\n  \"reason\": \"The key 'gz-msgs10' was explicitly reported as not found in rosdep's standard sources (base.yaml, python.yaml, or rosdistro). It does not match the naming convention of known PyPI packages (which typically use hyphens but lack version suffixes like '10' in the name itself) nor Debian apt packages. While it resembles a ROS package name, the absence from official repositories and the specific error note indicate it is likely a custom or non-standard dependency key that cannot be resolved to a known upstream source.\"\n}",
+      "eval_count": 154,
+      "prompt_eval_count": 194,
+      "total_duration_ns": 18219203209,
+      "done_reason": "stop",
+      "parsed": {
+        "ecosystem": "unknown",
+        "normalized_name": "gz-msgs10",
+        "confidence": 0.95,
+        "reason": "The key 'gz-msgs10' was explicitly reported as not found in rosdep's standard sources (base.yaml, python.yaml, or rosdistro). It does not match the naming convention of known PyPI packages (which typically use hyphens but lack version suffixes like '10' in the name itself) nor Debian apt packages. While it resembles a ROS package name, the absence from official repositories and the specific error note indicate it is likely a custom or non-standard dependency key that cannot be resolved to a known upstream source."
+      }
+    },
+    {
+      "prompt": "System: You classify ROS 2 rosdep dependency keys that failed to resolve. Decide whether the key refers to a PyPI package (pip), a Debian/Ubuntu apt package (apt), or a ROS 2 package distributed via source or a ROS repository (ros). Use 'unknown' only when genuinely undecidable. Also give the normalized upstream package name: for pip give the PyPI distribution name, for apt the Debian package name, for ros the package name. Return JSON only with keys: ecosystem, normalized_name, confidence, reason. Allowed ecosystem values: ['pip', 'apt', 'ros', 'unknown']\n\nUser: {\"rosdep_key\": \"gz-sim8\", \"required_by_packages\": [\"ros_gz_sim\", \"gz_ros2_control\"], \"note\": \"This key was not found in rosdep base.yaml, python.yaml, or rosdistro.\"}",
+      "prompt_version": "v1",
+      "request_options": {
+        "temperature": 0,
+        "seed": 0,
+        "num_ctx": 4096,
+        "num_predict": 512
+      },
+      "elapsed_seconds": 14.838,
+      "raw_response": "{\n  \"ecosystem\": \"unknown\",\n  \"normalized_name\": \"gz-sim8\",\n  \"confidence\": 0.95,\n  \"reason\": \"The key 'gz-sim8' was explicitly reported as not found in rosdep's standard sources (base.yaml, python.yaml, or rosdistro). While the suffix suggests a versioned ROS package, the absence from all known repositories and the lack of a corresponding PyPI or apt package with this exact name make its origin undecidable without external access to private or non-standard repositories.\"\n}",
+      "eval_count": 121,
+      "prompt_eval_count": 193,
+      "total_duration_ns": 14833918354,
+      "done_reason": "stop",
+      "parsed": {
+        "ecosystem": "unknown",
+        "normalized_name": "gz-sim8",
+        "confidence": 0.95,
+        "reason": "The key 'gz-sim8' was explicitly reported as not found in rosdep's standard sources (base.yaml, python.yaml, or rosdistro). While the suffix suggests a versioned ROS package, the absence from all known repositories and the lack of a corresponding PyPI or apt package with this exact name make its origin undecidable without external access to private or non-standard repositories."
+      }
+    },
+    {
+      "prompt": "System: You classify ROS 2 rosdep dependency keys that failed to resolve. Decide whether the key refers to a PyPI package (pip), a Debian/Ubuntu apt package (apt), or a ROS 2 package distributed via source or a ROS repository (ros). Use 'unknown' only when genuinely undecidable. Also give the normalized upstream package name: for pip give the PyPI distribution name, for apt the Debian package name, for ros the package name. Return JSON only with keys: ecosystem, normalized_name, confidence, reason. Allowed ecosystem values: ['pip', 'apt', 'ros', 'unknown']\n\nUser: {\"rosdep_key\": \"gz-transport13\", \"required_by_packages\": [\"ros_gz_sim\", \"ros_gz_bridge\"], \"note\": \"This key was not found in rosdep base.yaml, python.yaml, or rosdistro.\"}",
+      "prompt_version": "v1",
+      "request_options": {
+        "temperature": 0,
+        "seed": 0,
+        "num_ctx": 4096,
+        "num_predict": 512
+      },
+      "elapsed_seconds": 13.278,
+      "raw_response": "{\n  \"ecosystem\": \"unknown\",\n  \"normalized_name\": \"gz-transport13\",\n  \"confidence\": 0.95,\n  \"reason\": \"The key 'gz-transport13' was explicitly reported as not found in rosdep's base.yaml, python.yaml, or rosdistro repositories. While it resembles a ROS package name (following the pattern of gz-* packages), the absence from standard discovery sources means its ecosystem cannot be definitively classified without external verification.\"\n}",
+      "eval_count": 108,
+      "prompt_eval_count": 194,
+      "total_duration_ns": 13274742709,
+      "done_reason": "stop",
+      "parsed": {
+        "ecosystem": "unknown",
+        "normalized_name": "gz-transport13",
+        "confidence": 0.95,
+        "reason": "The key 'gz-transport13' was explicitly reported as not found in rosdep's base.yaml, python.yaml, or rosdistro repositories. While it resembles a ROS package name (following the pattern of gz-* packages), the absence from standard discovery sources means its ecosystem cannot be definitively classified without external verification."
+      }
+    },
+    {
+      "prompt": "System: You classify ROS 2 rosdep dependency keys that failed to resolve. Decide whether the key refers to a PyPI package (pip), a Debian/Ubuntu apt package (apt), or a ROS 2 package distributed via source or a ROS repository (ros). Use 'unknown' only when genuinely undecidable. Also give the normalized upstream package name: for pip give the PyPI distribution name, for apt the Debian package name, for ros the package name. Return JSON only with keys: ecosystem, normalized_name, confidence, reason. Allowed ecosystem values: ['pip', 'apt', 'ros', 'unknown']\n\nUser: {\"rosdep_key\": \"message_generation\", \"required_by_packages\": [\"foxglove_msgs\"], \"note\": \"This key was not found in rosdep base.yaml, python.yaml, or rosdistro.\"}",
+      "prompt_version": "v1",
+      "request_options": {
+        "temperature": 0,
+        "seed": 0,
+        "num_ctx": 4096,
+        "num_predict": 512
+      },
+      "elapsed_seconds": 12.916,
+      "raw_response": "{\n  \"ecosystem\": \"unknown\",\n  \"normalized_name\": \"message_generation\",\n  \"confidence\": 0.95,\n  \"reason\": \"The key 'message_generation' is not found in the standard rosdep sources (base.yaml, python.yaml, or rosdistro). While it resembles a ROS package name, its absence from all known repositories and the specific error message indicate it cannot be resolved to a pip, apt, or standard ROS 2 package.\"\n}",
+      "eval_count": 104,
+      "prompt_eval_count": 185,
+      "total_duration_ns": 12912724601,
+      "done_reason": "stop",
+      "parsed": {
+        "ecosystem": "unknown",
+        "normalized_name": "message_generation",
+        "confidence": 0.95,
+        "reason": "The key 'message_generation' is not found in the standard rosdep sources (base.yaml, python.yaml, or rosdistro). While it resembles a ROS package name, its absence from all known repositories and the specific error message indicate it cannot be resolved to a pip, apt, or standard ROS 2 package."
+      }
+    },
+    {
+      "prompt": "System: You classify ROS 2 rosdep dependency keys that failed to resolve. Decide whether the key refers to a PyPI package (pip), a Debian/Ubuntu apt package (apt), or a ROS 2 package distributed via source or a ROS repository (ros). Use 'unknown' only when genuinely undecidable. Also give the normalized upstream package name: for pip give the PyPI distribution name, for apt the Debian package name, for ros the package name. Return JSON only with keys: ecosystem, normalized_name, confidence, reason. Allowed ecosystem values: ['pip', 'apt', 'ros', 'unknown']\n\nUser: {\"rosdep_key\": \"message_runtime\", \"required_by_packages\": [\"foxglove_msgs\"], \"note\": \"This key was not found in rosdep base.yaml, python.yaml, or rosdistro.\"}",
+      "prompt_version": "v1",
+      "request_options": {
+        "temperature": 0,
+        "seed": 0,
+        "num_ctx": 4096,
+        "num_predict": 512
+      },
+      "elapsed_seconds": 15.364,
+      "raw_response": "{\n  \"ecosystem\": \"unknown\",\n  \"normalized_name\": \"message_runtime\",\n  \"confidence\": 0.95,\n  \"reason\": \"The rosdep key 'message_runtime' was explicitly reported as not found in the standard rosdep sources (base.yaml, python.yaml, or rosdistro). While it resembles a Python package name (suggesting pip), without an entry in the configured rosdep databases, its origin cannot be definitively classified among pip, apt, or ros based on the provided context.\"\n}",
+      "eval_count": 114,
+      "prompt_eval_count": 185,
+      "total_duration_ns": 15357172282,
+      "done_reason": "stop",
+      "parsed": {
+        "ecosystem": "unknown",
+        "normalized_name": "message_runtime",
+        "confidence": 0.95,
+        "reason": "The rosdep key 'message_runtime' was explicitly reported as not found in the standard rosdep sources (base.yaml, python.yaml, or rosdistro). While it resembles a Python package name (suggesting pip), without an entry in the configured rosdep databases, its origin cannot be definitively classified among pip, apt, or ros based on the provided context."
+      }
+    },
+    {
+      "prompt": "System: You classify ROS 2 rosdep dependency keys that failed to resolve. Decide whether the key refers to a PyPI package (pip), a Debian/Ubuntu apt package (apt), or a ROS 2 package distributed via source or a ROS repository (ros). Use 'unknown' only when genuinely undecidable. Also give the normalized upstream package name: for pip give the PyPI distribution name, for apt the Debian package name, for ros the package name. Return JSON only with keys: ecosystem, normalized_name, confidence, reason. Allowed ecosystem values: ['pip', 'apt', 'ros', 'unknown']\n\nUser: {\"rosdep_key\": \"micro_ros_agent\", \"required_by_packages\": [\"linorobot2_bringup\"], \"note\": \"This key was not found in rosdep base.yaml, python.yaml, or rosdistro.\"}",
+      "prompt_version": "v1",
+      "request_options": {
+        "temperature": 0,
+        "seed": 0,
+        "num_ctx": 4096,
+        "num_predict": 512
+      },
+      "elapsed_seconds": 16.886,
+      "raw_response": "{\n  \"ecosystem\": \"unknown\",\n  \"normalized_name\": \"micro_ros_agent\",\n  \"confidence\": 0.1,\n  \"reason\": \"The rosdep key 'micro_ros_agent' was explicitly reported as not found in the standard rosdep sources (base.yaml, python.yaml, or rosdistro). Without a matching entry in these canonical repositories, it cannot be definitively classified as a pip, apt, or ROS package based on available metadata.\"\n}",
+      "eval_count": 102,
+      "prompt_eval_count": 189,
+      "total_duration_ns": 16883123812,
+      "done_reason": "stop",
+      "parsed": {
+        "ecosystem": "unknown",
+        "normalized_name": "micro_ros_agent",
+        "confidence": 0.1,
+        "reason": "The rosdep key 'micro_ros_agent' was explicitly reported as not found in the standard rosdep sources (base.yaml, python.yaml, or rosdistro). Without a matching entry in these canonical repositories, it cannot be definitively classified as a pip, apt, or ROS package based on available metadata."
+      }
+    },
+    {
+      "prompt": "System: You classify ROS 2 rosdep dependency keys that failed to resolve. Decide whether the key refers to a PyPI package (pip), a Debian/Ubuntu apt package (apt), or a ROS 2 package distributed via source or a ROS repository (ros). Use 'unknown' only when genuinely undecidable. Also give the normalized upstream package name: for pip give the PyPI distribution name, for apt the Debian package name, for ros the package name. Return JSON only with keys: ecosystem, normalized_name, confidence, reason. Allowed ecosystem values: ['pip', 'apt', 'ros', 'unknown']\n\nUser: {\"rosdep_key\": \"python3-pycollada\", \"required_by_packages\": [\"linorobot2_gazebo\"], \"note\": \"This key was not found in rosdep base.yaml, python.yaml, or rosdistro.\"}",
+      "prompt_version": "v1",
+      "request_options": {
+        "temperature": 0,
+        "seed": 0,
+        "num_ctx": 4096,
+        "num_predict": 512
+      },
+      "elapsed_seconds": 17.163,
+      "raw_response": "{\n  \"ecosystem\": \"pip\",\n  \"normalized_name\": \"pycollada\",\n  \"confidence\": 0.95,\n  \"reason\": \"The key 'python3-pycollada' follows the standard rosdep naming convention for Python packages (prefixing with 'python3-'). The suffix 'pycollada' corresponds to a known PyPI package named 'pycollada', which provides bindings for the COLLADA format. Since it was not found in ROS-specific repositories but matches a standard Python distribution, it is classified as pip.\"\n}",
+      "eval_count": 121,
+      "prompt_eval_count": 192,
+      "total_duration_ns": 17160507363,
+      "done_reason": "stop",
+      "parsed": {
+        "ecosystem": "pip",
+        "normalized_name": "pycollada",
+        "confidence": 0.95,
+        "reason": "The key 'python3-pycollada' follows the standard rosdep naming convention for Python packages (prefixing with 'python3-'). The suffix 'pycollada' corresponds to a known PyPI package named 'pycollada', which provides bindings for the COLLADA format. Since it was not found in ROS-specific repositories but matches a standard Python distribution, it is classified as pip."
+      }
+    },
+    {
+      "prompt": "System: You classify ROS 2 rosdep dependency keys that failed to resolve. Decide whether the key refers to a PyPI package (pip), a Debian/Ubuntu apt package (apt), or a ROS 2 package distributed via source or a ROS repository (ros). Use 'unknown' only when genuinely undecidable. Also give the normalized upstream package name: for pip give the PyPI distribution name, for apt the Debian package name, for ros the package name. Return JSON only with keys: ecosystem, normalized_name, confidence, reason. Allowed ecosystem values: ['pip', 'apt', 'ros', 'unknown']\n\nUser: {\"rosdep_key\": \"ros2_aruco_interfaces\", \"required_by_packages\": [\"smart_diffbot_navigation\", \"smart_diffbot_localization\"], \"note\": \"This key was not found in rosdep base.yaml, python.yaml, or rosdistro.\"}",
+      "prompt_version": "v1",
+      "request_options": {
+        "temperature": 0,
+        "seed": 0,
+        "num_ctx": 4096,
+        "num_predict": 512
+      },
+      "elapsed_seconds": 11.279,
+      "raw_response": "{\n  \"ecosystem\": \"unknown\",\n  \"normalized_name\": \"ros2_aruco_interfaces\",\n  \"confidence\": 0.1,\n  \"reason\": \"The provided note explicitly states that the key was not found in rosdep's base.yaml, python.yaml, or rosdistro. Without a valid source definition (PyPI, apt, or ROS repository), the ecosystem cannot be determined.\"\n}",
+      "eval_count": 89,
+      "prompt_eval_count": 195,
+      "total_duration_ns": 11276262250,
+      "done_reason": "stop",
+      "parsed": {
+        "ecosystem": "unknown",
+        "normalized_name": "ros2_aruco_interfaces",
+        "confidence": 0.1,
+        "reason": "The provided note explicitly states that the key was not found in rosdep's base.yaml, python.yaml, or rosdistro. Without a valid source definition (PyPI, apt, or ROS repository), the ecosystem cannot be determined."
+      }
+    },
+    {
+      "prompt": "System: You classify ROS 2 rosdep dependency keys that failed to resolve. Decide whether the key refers to a PyPI package (pip), a Debian/Ubuntu apt package (apt), or a ROS 2 package distributed via source or a ROS repository (ros). Use 'unknown' only when genuinely undecidable. Also give the normalized upstream package name: for pip give the PyPI distribution name, for apt the Debian package name, for ros the package name. Return JSON only with keys: ecosystem, normalized_name, confidence, reason. Allowed ecosystem values: ['pip', 'apt', 'ros', 'unknown']\n\nUser: {\"rosdep_key\": \"ros2_control_demo_description\", \"required_by_packages\": [\"ros2_control_demo_example_10\", \"ros2_control_demo_example_3\", \"ros2_control_demo_example_6\", \"ros2_control_demo_example_12\", \"ros2_control_demo_example_13\", \"ros2_control_demo_example_7\", \"ros2_control_demo_example_5\", \"ros2_control_demo_example_14\", \"ros2_control_demo_example_1\", \"ros2_control_demo_example_4\", \"ros2_control_demo_example_9\", \"ros2_control_demo_example_8\", \"ros2_control_demo_example_2\", \"ros2_control_demo_example_11\"], \"note\": \"This key was not found in rosdep base.yaml, python.yaml, or rosdistro.\"}",
+      "prompt_version": "v1",
+      "request_options": {
+        "temperature": 0,
+        "seed": 0,
+        "num_ctx": 4096,
+        "num_predict": 512
+      },
+      "elapsed_seconds": 16.059,
+      "raw_response": "{\n  \"ecosystem\": \"unknown\",\n  \"normalized_name\": \"ros2_control_demo_description\",\n  \"confidence\": 0.95,\n  \"reason\": \"The key 'ros2_control_demo_description' is explicitly reported as not found in the standard ROS 2 dependency sources (base.yaml, python.yaml, or rosdistro). While it resembles a ROS package name, its absence from all canonical repositories and the lack of a corresponding PyPI or Debian package indicate it may be a custom, internal, or non-standard package that cannot be resolved through standard ecosystem channels.\"\n}",
+      "eval_count": 125,
+      "prompt_eval_count": 313,
+      "total_duration_ns": 16056232061,
+      "done_reason": "stop",
+      "parsed": {
+        "ecosystem": "unknown",
+        "normalized_name": "ros2_control_demo_description",
+        "confidence": 0.95,
+        "reason": "The key 'ros2_control_demo_description' is explicitly reported as not found in the standard ROS 2 dependency sources (base.yaml, python.yaml, or rosdistro). While it resembles a ROS package name, its absence from all canonical repositories and the lack of a corresponding PyPI or Debian package indicate it may be a custom, internal, or non-standard package that cannot be resolved through standard ecosystem channels."
+      }
+    },
+    {
+      "prompt": "System: You classify ROS 2 rosdep dependency keys that failed to resolve. Decide whether the key refers to a PyPI package (pip), a Debian/Ubuntu apt package (apt), or a ROS 2 package distributed via source or a ROS repository (ros). Use 'unknown' only when genuinely undecidable. Also give the normalized upstream package name: for pip give the PyPI distribution name, for apt the Debian package name, for ros the package name. Return JSON only with keys: ecosystem, normalized_name, confidence, reason. Allowed ecosystem values: ['pip', 'apt', 'ros', 'unknown']\n\nUser: {\"rosdep_key\": \"ros2_control_demo_example_1\", \"required_by_packages\": [\"ros2_control_demo_example_15\", \"ros2_control_demos\"], \"note\": \"This key was not found in rosdep base.yaml, python.yaml, or rosdistro.\"}",
+      "prompt_version": "v1",
+      "request_options": {
+        "temperature": 0,
+        "seed": 0,
+        "num_ctx": 4096,
+        "num_predict": 512
+      },
+      "elapsed_seconds": 23.55,
+      "raw_response": "{\n  \"ecosystem\": \"unknown\",\n  \"normalized_name\": \"ros2_control_demo_example_1\",\n  \"confidence\": 0.95,\n  \"reason\": \"The key 'ros2_control_demo_example_1' was explicitly reported as not found in rosdep's base.yaml, python.yaml, or rosdistro repositories. It does not match the naming conventions of standard PyPI packages (which typically use underscores for multi-word names but are rarely prefixed with 'ros2_' unless it is a specific ROS 2 Python package, yet this one is missing from known sources) nor standard Debian/Ubuntu apt packages. Furthermore, it appears to be a ROS 2 package name rather than a dependency key that would normally resolve to an external ecosystem package. Since the system cannot verify its existence in any of the three ecosystems (pip, apt, ros), and the note confirms absence from primary discovery sources, the classification is unknown.\"\n}",
+      "eval_count": 198,
+      "prompt_eval_count": 201,
+      "total_duration_ns": 23547392805,
+      "done_reason": "stop",
+      "parsed": {
+        "ecosystem": "unknown",
+        "normalized_name": "ros2_control_demo_example_1",
+        "confidence": 0.95,
+        "reason": "The key 'ros2_control_demo_example_1' was explicitly reported as not found in rosdep's base.yaml, python.yaml, or rosdistro repositories. It does not match the naming conventions of standard PyPI packages (which typically use underscores for multi-word names but are rarely prefixed with 'ros2_' unless it is a specific ROS 2 Python package, yet this one is missing from known sources) nor standard Debian/Ubuntu apt packages. Furthermore, it appears to be a ROS 2 package name rather than a dependency key that would normally resolve to an external ecosystem package. Since the system cannot verify its existence in any of the three ecosystems (pip, apt, ros), and the note confirms absence from primary discovery sources, the classification is unknown."
+      }
+    },
+    {
+      "prompt": "System: You classify ROS 2 rosdep dependency keys that failed to resolve. Decide whether the key refers to a PyPI package (pip), a Debian/Ubuntu apt package (apt), or a ROS 2 package distributed via source or a ROS repository (ros). Use 'unknown' only when genuinely undecidable. Also give the normalized upstream package name: for pip give the PyPI distribution name, for apt the Debian package name, for ros the package name. Return JSON only with keys: ecosystem, normalized_name, confidence, reason. Allowed ecosystem values: ['pip', 'apt', 'ros', 'unknown']\n\nUser: {\"rosdep_key\": \"ros2_control_demo_example_10\", \"required_by_packages\": [\"ros2_control_demos\"], \"note\": \"This key was not found in rosdep base.yaml, python.yaml, or rosdistro.\"}",
+      "prompt_version": "v1",
+      "request_options": {
+        "temperature": 0,
+        "seed": 0,
+        "num_ctx": 4096,
+        "num_predict": 512
+      },
+      "elapsed_seconds": 13.165,
+      "raw_response": "{\n  \"ecosystem\": \"unknown\",\n  \"normalized_name\": \"ros2_control_demo_example_10\",\n  \"confidence\": 0.0,\n  \"reason\": \"The key 'ros2_control_demo_example_10' was explicitly reported as not found in rosdep's base.yaml, python.yaml, or rosdistro repositories. Without a matching entry in these canonical sources, it cannot be classified as a pip, apt, or standard ROS package.\"\n}",
+      "eval_count": 103,
+      "prompt_eval_count": 192,
+      "total_duration_ns": 13162293553,
+      "done_reason": "stop",
+      "parsed": {
+        "ecosystem": "unknown",
+        "normalized_name": "ros2_control_demo_example_10",
+        "confidence": 0.0,
+        "reason": "The key 'ros2_control_demo_example_10' was explicitly reported as not found in rosdep's base.yaml, python.yaml, or rosdistro repositories. Without a matching entry in these canonical sources, it cannot be classified as a pip, apt, or standard ROS package."
+      }
+    },
+    {
+      "prompt": "System: You classify ROS 2 rosdep dependency keys that failed to resolve. Decide whether the key refers to a PyPI package (pip), a Debian/Ubuntu apt package (apt), or a ROS 2 package distributed via source or a ROS repository (ros). Use 'unknown' only when genuinely undecidable. Also give the normalized upstream package name: for pip give the PyPI distribution name, for apt the Debian package name, for ros the package name. Return JSON only with keys: ecosystem, normalized_name, confidence, reason. Allowed ecosystem values: ['pip', 'apt', 'ros', 'unknown']\n\nUser: {\"rosdep_key\": \"ros2_control_demo_example_11\", \"required_by_packages\": [\"ros2_control_demos\"], \"note\": \"This key was not found in rosdep base.yaml, python.yaml, or rosdistro.\"}",
+      "prompt_version": "v1",
+      "request_options": {
+        "temperature": 0,
+        "seed": 0,
+        "num_ctx": 4096,
+        "num_predict": 512
+      },
+      "elapsed_seconds": 14.299,
+      "raw_response": "{\n  \"ecosystem\": \"unknown\",\n  \"normalized_name\": \"ros2_control_demo_example_11\",\n  \"confidence\": 0.0,\n  \"reason\": \"The key 'ros2_control_demo_example_11' was explicitly reported as not found in rosdep's base.yaml, python.yaml, or rosdistro repositories. It does not match the naming conventions of standard PyPI packages, Debian/Apt packages, or typical ROS 2 packages distributed via source or official repositories.\"\n}",
+      "eval_count": 110,
+      "prompt_eval_count": 192,
+      "total_duration_ns": 14294858765,
+      "done_reason": "stop",
+      "parsed": {
+        "ecosystem": "unknown",
+        "normalized_name": "ros2_control_demo_example_11",
+        "confidence": 0.0,
+        "reason": "The key 'ros2_control_demo_example_11' was explicitly reported as not found in rosdep's base.yaml, python.yaml, or rosdistro repositories. It does not match the naming conventions of standard PyPI packages, Debian/Apt packages, or typical ROS 2 packages distributed via source or official repositories."
+      }
+    },
+    {
+      "prompt": "System: You classify ROS 2 rosdep dependency keys that failed to resolve. Decide whether the key refers to a PyPI package (pip), a Debian/Ubuntu apt package (apt), or a ROS 2 package distributed via source or a ROS repository (ros). Use 'unknown' only when genuinely undecidable. Also give the normalized upstream package name: for pip give the PyPI distribution name, for apt the Debian package name, for ros the package name. Return JSON only with keys: ecosystem, normalized_name, confidence, reason. Allowed ecosystem values: ['pip', 'apt', 'ros', 'unknown']\n\nUser: {\"rosdep_key\": \"ros2_control_demo_example_12\", \"required_by_packages\": [\"ros2_control_demos\"], \"note\": \"This key was not found in rosdep base.yaml, python.yaml, or rosdistro.\"}",
+      "prompt_version": "v1",
+      "request_options": {
+        "temperature": 0,
+        "seed": 0,
+        "num_ctx": 4096,
+        "num_predict": 512
+      },
+      "elapsed_seconds": 15.897,
+      "raw_response": "{\n  \"ecosystem\": \"unknown\",\n  \"normalized_name\": \"ros2_control_demo_example_12\",\n  \"confidence\": 0.95,\n  \"reason\": \"The key 'ros2_control_demo_example_12' was explicitly reported as not found in rosdep's standard sources (base.yaml, python.yaml, or rosdistro). It does not match the naming conventions of standard PyPI packages, Debian/Apt packages, or typical ROS 2 distribution packages. Without access to a custom local source definition or specific documentation confirming its existence elsewhere, it cannot be classified with certainty.\"\n}",
+      "eval_count": 131,
+      "prompt_eval_count": 192,
+      "total_duration_ns": 15892106595,
+      "done_reason": "stop",
+      "parsed": {
+        "ecosystem": "unknown",
+        "normalized_name": "ros2_control_demo_example_12",
+        "confidence": 0.95,
+        "reason": "The key 'ros2_control_demo_example_12' was explicitly reported as not found in rosdep's standard sources (base.yaml, python.yaml, or rosdistro). It does not match the naming conventions of standard PyPI packages, Debian/Apt packages, or typical ROS 2 distribution packages. Without access to a custom local source definition or specific documentation confirming its existence elsewhere, it cannot be classified with certainty."
+      }
+    },
+    {
+      "prompt": "System: You classify ROS 2 rosdep dependency keys that failed to resolve. Decide whether the key refers to a PyPI package (pip), a Debian/Ubuntu apt package (apt), or a ROS 2 package distributed via source or a ROS repository (ros). Use 'unknown' only when genuinely undecidable. Also give the normalized upstream package name: for pip give the PyPI distribution name, for apt the Debian package name, for ros the package name. Return JSON only with keys: ecosystem, normalized_name, confidence, reason. Allowed ecosystem values: ['pip', 'apt', 'ros', 'unknown']\n\nUser: {\"rosdep_key\": \"ros2_control_demo_example_13\", \"required_by_packages\": [\"ros2_control_demos\"], \"note\": \"This key was not found in rosdep base.yaml, python.yaml, or rosdistro.\"}",
+      "prompt_version": "v1",
+      "request_options": {
+        "temperature": 0,
+        "seed": 0,
+        "num_ctx": 4096,
+        "num_predict": 512
+      },
+      "elapsed_seconds": 22.536,
+      "raw_response": "{\n  \"ecosystem\": \"unknown\",\n  \"normalized_name\": \"ros2_control_demo_example_13\",\n  \"confidence\": 0.95,\n  \"reason\": \"The key 'ros2_control_demo_example_13' was explicitly reported as not found in rosdep's base.yaml, python.yaml, or rosdistro repositories. It does not match the naming conventions of standard PyPI packages (which typically use underscores for multi-word names but rarely include version-like suffixes such as '_13' unless it is a specific version identifier, yet even then it would be listed in python.yaml) or standard Debian/Ubuntu apt packages (which follow strict naming rules and are indexed in rosdep's apt sources). Since the key was not resolved through any known upstream source and no matching package name exists in public repositories for this exact string, the ecosystem cannot be determined with certainty.\"\n}",
+      "eval_count": 189,
+      "prompt_eval_count": 192,
+      "total_duration_ns": 22529372662,
+      "done_reason": "stop",
+      "parsed": {
+        "ecosystem": "unknown",
+        "normalized_name": "ros2_control_demo_example_13",
+        "confidence": 0.95,
+        "reason": "The key 'ros2_control_demo_example_13' was explicitly reported as not found in rosdep's base.yaml, python.yaml, or rosdistro repositories. It does not match the naming conventions of standard PyPI packages (which typically use underscores for multi-word names but rarely include version-like suffixes such as '_13' unless it is a specific version identifier, yet even then it would be listed in python.yaml) or standard Debian/Ubuntu apt packages (which follow strict naming rules and are indexed in rosdep's apt sources). Since the key was not resolved through any known upstream source and no matching package name exists in public repositories for this exact string, the ecosystem cannot be determined with certainty."
+      }
+    },
+    {
+      "prompt": "System: You classify ROS 2 rosdep dependency keys that failed to resolve. Decide whether the key refers to a PyPI package (pip), a Debian/Ubuntu apt package (apt), or a ROS 2 package distributed via source or a ROS repository (ros). Use 'unknown' only when genuinely undecidable. Also give the normalized upstream package name: for pip give the PyPI distribution name, for apt the Debian package name, for ros the package name. Return JSON only with keys: ecosystem, normalized_name, confidence, reason. Allowed ecosystem values: ['pip', 'apt', 'ros', 'unknown']\n\nUser: {\"rosdep_key\": \"ros2_control_demo_example_14\", \"required_by_packages\": [\"ros2_control_demos\"], \"note\": \"This key was not found in rosdep base.yaml, python.yaml, or rosdistro.\"}",
+      "prompt_version": "v1",
+      "request_options": {
+        "temperature": 0,
+        "seed": 0,
+        "num_ctx": 4096,
+        "num_predict": 512
+      },
+      "elapsed_seconds": 16.212,
+      "raw_response": "{\n  \"ecosystem\": \"unknown\",\n  \"normalized_name\": \"ros2_control_demo_example_14\",\n  \"confidence\": 0.95,\n  \"reason\": \"The key 'ros2_control_demo_example_14' was explicitly reported as not found in rosdep's standard sources (base.yaml, python.yaml, or rosdistro). It does not match the naming conventions of standard PyPI packages, Debian/Apt packages, or typical ROS 2 distribution packages. Without access to a custom local source list or additional context about a specific non-standard repository, its origin cannot be determined.\"\n}",
+      "eval_count": 132,
+      "prompt_eval_count": 192,
+      "total_duration_ns": 16207732035,
+      "done_reason": "stop",
+      "parsed": {
+        "ecosystem": "unknown",
+        "normalized_name": "ros2_control_demo_example_14",
+        "confidence": 0.95,
+        "reason": "The key 'ros2_control_demo_example_14' was explicitly reported as not found in rosdep's standard sources (base.yaml, python.yaml, or rosdistro). It does not match the naming conventions of standard PyPI packages, Debian/Apt packages, or typical ROS 2 distribution packages. Without access to a custom local source list or additional context about a specific non-standard repository, its origin cannot be determined."
+      }
+    },
+    {
+      "prompt": "System: You classify ROS 2 rosdep dependency keys that failed to resolve. Decide whether the key refers to a PyPI package (pip), a Debian/Ubuntu apt package (apt), or a ROS 2 package distributed via source or a ROS repository (ros). Use 'unknown' only when genuinely undecidable. Also give the normalized upstream package name: for pip give the PyPI distribution name, for apt the Debian package name, for ros the package name. Return JSON only with keys: ecosystem, normalized_name, confidence, reason. Allowed ecosystem values: ['pip', 'apt', 'ros', 'unknown']\n\nUser: {\"rosdep_key\": \"ros2_control_demo_example_15\", \"required_by_packages\": [\"ros2_control_demos\"], \"note\": \"This key was not found in rosdep base.yaml, python.yaml, or rosdistro.\"}",
+      "prompt_version": "v1",
+      "request_options": {
+        "temperature": 0,
+        "seed": 0,
+        "num_ctx": 4096,
+        "num_predict": 512
+      },
+      "elapsed_seconds": 15.936,
+      "raw_response": "{\n  \"ecosystem\": \"unknown\",\n  \"normalized_name\": \"ros2_control_demo_example_15\",\n  \"confidence\": 0.95,\n  \"reason\": \"The key 'ros2_control_demo_example_15' was explicitly reported as not found in rosdep's standard sources (base.yaml, python.yaml, or rosdistro). It does not match the naming conventions of standard PyPI packages, Debian/Apt packages, or typical ROS 2 distribution packages. Without access to a custom local source list or additional context about a specific forked repository, its origin cannot be determined.\"\n}",
+      "eval_count": 132,
+      "prompt_eval_count": 192,
+      "total_duration_ns": 15929992927,
+      "done_reason": "stop",
+      "parsed": {
+        "ecosystem": "unknown",
+        "normalized_name": "ros2_control_demo_example_15",
+        "confidence": 0.95,
+        "reason": "The key 'ros2_control_demo_example_15' was explicitly reported as not found in rosdep's standard sources (base.yaml, python.yaml, or rosdistro). It does not match the naming conventions of standard PyPI packages, Debian/Apt packages, or typical ROS 2 distribution packages. Without access to a custom local source list or additional context about a specific forked repository, its origin cannot be determined."
+      }
+    },
+    {
+      "prompt": "System: You classify ROS 2 rosdep dependency keys that failed to resolve. Decide whether the key refers to a PyPI package (pip), a Debian/Ubuntu apt package (apt), or a ROS 2 package distributed via source or a ROS repository (ros). Use 'unknown' only when genuinely undecidable. Also give the normalized upstream package name: for pip give the PyPI distribution name, for apt the Debian package name, for ros the package name. Return JSON only with keys: ecosystem, normalized_name, confidence, reason. Allowed ecosystem values: ['pip', 'apt', 'ros', 'unknown']\n\nUser: {\"rosdep_key\": \"ros2_control_demo_example_2\", \"required_by_packages\": [\"ros2_control_demos\"], \"note\": \"This key was not found in rosdep base.yaml, python.yaml, or rosdistro.\"}",
+      "prompt_version": "v1",
+      "request_options": {
+        "temperature": 0,
+        "seed": 0,
+        "num_ctx": 4096,
+        "num_predict": 512
+      },
+      "elapsed_seconds": 19.582,
+      "raw_response": "{\n  \"ecosystem\": \"unknown\",\n  \"normalized_name\": \"ros2_control_demo_example_2\",\n  \"confidence\": 0.95,\n  \"reason\": \"The key 'ros2_control_demo_example_2' was explicitly reported as not found in rosdep's base.yaml, python.yaml, or rosdistro repositories. It does not match the naming conventions of standard PyPI packages (which typically use underscores for multi-word names but are rarely prefixed with 'ros2_' unless it is a specific ROS 2 Python package), nor standard Debian apt packages (which usually do not start with 'ros2_'). While it resembles a ROS 2 package name, its absence from the official ROS 2 dependency sources means its origin cannot be confirmed.\"\n}",
+      "eval_count": 163,
+      "prompt_eval_count": 191,
+      "total_duration_ns": 19579189318,
+      "done_reason": "stop",
+      "parsed": {
+        "ecosystem": "unknown",
+        "normalized_name": "ros2_control_demo_example_2",
+        "confidence": 0.95,
+        "reason": "The key 'ros2_control_demo_example_2' was explicitly reported as not found in rosdep's base.yaml, python.yaml, or rosdistro repositories. It does not match the naming conventions of standard PyPI packages (which typically use underscores for multi-word names but are rarely prefixed with 'ros2_' unless it is a specific ROS 2 Python package), nor standard Debian apt packages (which usually do not start with 'ros2_'). While it resembles a ROS 2 package name, its absence from the official ROS 2 dependency sources means its origin cannot be confirmed."
+      }
+    },
+    {
+      "prompt": "System: You classify ROS 2 rosdep dependency keys that failed to resolve. Decide whether the key refers to a PyPI package (pip), a Debian/Ubuntu apt package (apt), or a ROS 2 package distributed via source or a ROS repository (ros). Use 'unknown' only when genuinely undecidable. Also give the normalized upstream package name: for pip give the PyPI distribution name, for apt the Debian package name, for ros the package name. Return JSON only with keys: ecosystem, normalized_name, confidence, reason. Allowed ecosystem values: ['pip', 'apt', 'ros', 'unknown']\n\nUser: {\"rosdep_key\": \"ros2_control_demo_example_3\", \"required_by_packages\": [\"ros2_control_demos\"], \"note\": \"This key was not found in rosdep base.yaml, python.yaml, or rosdistro.\"}",
+      "prompt_version": "v1",
+      "request_options": {
+        "temperature": 0,
+        "seed": 0,
+        "num_ctx": 4096,
+        "num_predict": 512
+      },
+      "elapsed_seconds": 22.434,
+      "raw_response": "{\n  \"ecosystem\": \"unknown\",\n  \"normalized_name\": \"ros2_control_demo_example_3\",\n  \"confidence\": 0.95,\n  \"reason\": \"The key 'ros2_control_demo_example_3' was explicitly reported as not found in rosdep's base.yaml, python.yaml, or rosdistro repositories. It does not match the naming conventions of standard PyPI packages (which typically use underscores for multi-word names but rarely include version-like suffixes like '_3' unless it is a specific version identifier, yet even then it would be listed), nor standard Debian packages (which usually omit ROS-specific prefixes like 'ros2_'). Since it is not resolvable through the standard package registries and appears to be a custom or internal dependency key rather than a public distribution name, it cannot be classified with high confidence as pip, apt, or ros.\"\n}",
+      "eval_count": 187,
+      "prompt_eval_count": 191,
+      "total_duration_ns": 22429547850,
+      "done_reason": "stop",
+      "parsed": {
+        "ecosystem": "unknown",
+        "normalized_name": "ros2_control_demo_example_3",
+        "confidence": 0.95,
+        "reason": "The key 'ros2_control_demo_example_3' was explicitly reported as not found in rosdep's base.yaml, python.yaml, or rosdistro repositories. It does not match the naming conventions of standard PyPI packages (which typically use underscores for multi-word names but rarely include version-like suffixes like '_3' unless it is a specific version identifier, yet even then it would be listed), nor standard Debian packages (which usually omit ROS-specific prefixes like 'ros2_'). Since it is not resolvable through the standard package registries and appears to be a custom or internal dependency key rather than a public distribution name, it cannot be classified with high confidence as pip, apt, or ros."
+      }
+    },
+    {
+      "prompt": "System: You classify ROS 2 rosdep dependency keys that failed to resolve. Decide whether the key refers to a PyPI package (pip), a Debian/Ubuntu apt package (apt), or a ROS 2 package distributed via source or a ROS repository (ros). Use 'unknown' only when genuinely undecidable. Also give the normalized upstream package name: for pip give the PyPI distribution name, for apt the Debian package name, for ros the package name. Return JSON only with keys: ecosystem, normalized_name, confidence, reason. Allowed ecosystem values: ['pip', 'apt', 'ros', 'unknown']\n\nUser: {\"rosdep_key\": \"ros2_control_demo_example_4\", \"required_by_packages\": [\"ros2_control_demo_example_13\", \"ros2_control_demos\"], \"note\": \"This key was not found in rosdep base.yaml, python.yaml, or rosdistro.\"}",
+      "prompt_version": "v1",
+      "request_options": {
+        "temperature": 0,
+        "seed": 0,
+        "num_ctx": 4096,
+        "num_predict": 512
+      },
+      "elapsed_seconds": 12.668,
+      "raw_response": "{\n  \"ecosystem\": \"unknown\",\n  \"normalized_name\": \"ros2_control_demo_example_4\",\n  \"confidence\": 0.0,\n  \"reason\": \"The key 'ros2_control_demo_example_4' was explicitly reported as not found in rosdep's base.yaml, python.yaml, or rosdistro repositories. Without a matching entry in these canonical sources, it cannot be classified as a pip, apt, or standard ROS package.\"\n}",
+      "eval_count": 101,
+      "prompt_eval_count": 201,
+      "total_duration_ns": 12665842826,
+      "done_reason": "stop",
+      "parsed": {
+        "ecosystem": "unknown",
+        "normalized_name": "ros2_control_demo_example_4",
+        "confidence": 0.0,
+        "reason": "The key 'ros2_control_demo_example_4' was explicitly reported as not found in rosdep's base.yaml, python.yaml, or rosdistro repositories. Without a matching entry in these canonical sources, it cannot be classified as a pip, apt, or standard ROS package."
+      }
+    },
+    {
+      "prompt": "System: You classify ROS 2 rosdep dependency keys that failed to resolve. Decide whether the key refers to a PyPI package (pip), a Debian/Ubuntu apt package (apt), or a ROS 2 package distributed via source or a ROS repository (ros). Use 'unknown' only when genuinely undecidable. Also give the normalized upstream package name: for pip give the PyPI distribution name, for apt the Debian package name, for ros the package name. Return JSON only with keys: ecosystem, normalized_name, confidence, reason. Allowed ecosystem values: ['pip', 'apt', 'ros', 'unknown']\n\nUser: {\"rosdep_key\": \"ros2_control_demo_example_5\", \"required_by_packages\": [\"ros2_control_demo_example_15\", \"ros2_control_demo_example_13\", \"ros2_control_demos\"], \"note\": \"This key was not found in rosdep base.yaml, python.yaml, or rosdistro.\"}",
+      "prompt_version": "v1",
+      "request_options": {
+        "temperature": 0,
+        "seed": 0,
+        "num_ctx": 4096,
+        "num_predict": 512
+      },
+      "elapsed_seconds": 13.165,
+      "raw_response": "{\n  \"ecosystem\": \"unknown\",\n  \"normalized_name\": \"ros2_control_demo_example_5\",\n  \"confidence\": 0.1,\n  \"reason\": \"The key 'ros2_control_demo_example_5' was explicitly reported as not found in rosdep's base.yaml, python.yaml, or rosdistro repositories. Without a matching entry in these canonical sources, it cannot be classified as a pip, apt, or standard ROS package.\"\n}",
+      "eval_count": 101,
+      "prompt_eval_count": 211,
+      "total_duration_ns": 13162255990,
+      "done_reason": "stop",
+      "parsed": {
+        "ecosystem": "unknown",
+        "normalized_name": "ros2_control_demo_example_5",
+        "confidence": 0.1,
+        "reason": "The key 'ros2_control_demo_example_5' was explicitly reported as not found in rosdep's base.yaml, python.yaml, or rosdistro repositories. Without a matching entry in these canonical sources, it cannot be classified as a pip, apt, or standard ROS package."
+      }
+    },
+    {
+      "prompt": "System: You classify ROS 2 rosdep dependency keys that failed to resolve. Decide whether the key refers to a PyPI package (pip), a Debian/Ubuntu apt package (apt), or a ROS 2 package distributed via source or a ROS repository (ros). Use 'unknown' only when genuinely undecidable. Also give the normalized upstream package name: for pip give the PyPI distribution name, for apt the Debian package name, for ros the package name. Return JSON only with keys: ecosystem, normalized_name, confidence, reason. Allowed ecosystem values: ['pip', 'apt', 'ros', 'unknown']\n\nUser: {\"rosdep_key\": \"ros2_control_demo_example_6\", \"required_by_packages\": [\"ros2_control_demos\"], \"note\": \"This key was not found in rosdep base.yaml, python.yaml, or rosdistro.\"}",
+      "prompt_version": "v1",
+      "request_options": {
+        "temperature": 0,
+        "seed": 0,
+        "num_ctx": 4096,
+        "num_predict": 512
+      },
+      "elapsed_seconds": 20.4,
+      "raw_response": "{\n  \"ecosystem\": \"unknown\",\n  \"normalized_name\": \"ros2_control_demo_example_6\",\n  \"confidence\": 0.95,\n  \"reason\": \"The key 'ros2_control_demo_example_6' was explicitly reported as not found in rosdep's base.yaml, python.yaml, or rosdistro repositories. It does not match the naming conventions of standard PyPI packages (which typically use underscores for multi-word names but rarely include version-like suffixes such as '_6' unless it is a specific version identifier, yet even then, it would likely be listed in python.yaml if pip-based) nor standard ROS 2 package names found in official repositories. The presence of the note confirming its absence from all major dependency sources indicates it is not a resolvable upstream package.\"\n}",
+      "eval_count": 170,
+      "prompt_eval_count": 191,
+      "total_duration_ns": 20397662987,
+      "done_reason": "stop",
+      "parsed": {
+        "ecosystem": "unknown",
+        "normalized_name": "ros2_control_demo_example_6",
+        "confidence": 0.95,
+        "reason": "The key 'ros2_control_demo_example_6' was explicitly reported as not found in rosdep's base.yaml, python.yaml, or rosdistro repositories. It does not match the naming conventions of standard PyPI packages (which typically use underscores for multi-word names but rarely include version-like suffixes such as '_6' unless it is a specific version identifier, yet even then, it would likely be listed in python.yaml if pip-based) nor standard ROS 2 package names found in official repositories. The presence of the note confirming its absence from all major dependency sources indicates it is not a resolvable upstream package."
+      }
+    },
+    {
+      "prompt": "System: You classify ROS 2 rosdep dependency keys that failed to resolve. Decide whether the key refers to a PyPI package (pip), a Debian/Ubuntu apt package (apt), or a ROS 2 package distributed via source or a ROS repository (ros). Use 'unknown' only when genuinely undecidable. Also give the normalized upstream package name: for pip give the PyPI distribution name, for apt the Debian package name, for ros the package name. Return JSON only with keys: ecosystem, normalized_name, confidence, reason. Allowed ecosystem values: ['pip', 'apt', 'ros', 'unknown']\n\nUser: {\"rosdep_key\": \"ros2_control_demo_example_7\", \"required_by_packages\": [\"ros2_control_demos\"], \"note\": \"This key was not found in rosdep base.yaml, python.yaml, or rosdistro.\"}",
+      "prompt_version": "v1",
+      "request_options": {
+        "temperature": 0,
+        "seed": 0,
+        "num_ctx": 4096,
+        "num_predict": 512
+      },
+      "elapsed_seconds": 20.468,
+      "raw_response": "{\n  \"ecosystem\": \"unknown\",\n  \"normalized_name\": \"ros2_control_demo_example_7\",\n  \"confidence\": 0.95,\n  \"reason\": \"The key 'ros2_control_demo_example_7' was explicitly reported as not found in rosdep's base.yaml, python.yaml, or rosdistro repositories. It does not match the naming conventions of standard PyPI packages (which typically use underscores for multi-word names but rarely include version-like suffixes such as '_7'), nor Debian apt packages (which usually omit ROS-specific prefixes like 'ros2_'). While it resembles a ROS 2 package name, its absence from all known distribution sources and the lack of a corresponding entry in standard ROS repositories indicate it is likely a custom or internal key that failed to resolve.\"\n}",
+      "eval_count": 170,
+      "prompt_eval_count": 191,
+      "total_duration_ns": 20465511491,
+      "done_reason": "stop",
+      "parsed": {
+        "ecosystem": "unknown",
+        "normalized_name": "ros2_control_demo_example_7",
+        "confidence": 0.95,
+        "reason": "The key 'ros2_control_demo_example_7' was explicitly reported as not found in rosdep's base.yaml, python.yaml, or rosdistro repositories. It does not match the naming conventions of standard PyPI packages (which typically use underscores for multi-word names but rarely include version-like suffixes such as '_7'), nor Debian apt packages (which usually omit ROS-specific prefixes like 'ros2_'). While it resembles a ROS 2 package name, its absence from all known distribution sources and the lack of a corresponding entry in standard ROS repositories indicate it is likely a custom or internal key that failed to resolve."
+      }
+    },
+    {
+      "prompt": "System: You classify ROS 2 rosdep dependency keys that failed to resolve. Decide whether the key refers to a PyPI package (pip), a Debian/Ubuntu apt package (apt), or a ROS 2 package distributed via source or a ROS repository (ros). Use 'unknown' only when genuinely undecidable. Also give the normalized upstream package name: for pip give the PyPI distribution name, for apt the Debian package name, for ros the package name. Return JSON only with keys: ecosystem, normalized_name, confidence, reason. Allowed ecosystem values: ['pip', 'apt', 'ros', 'unknown']\n\nUser: {\"rosdep_key\": \"ros2_control_demo_example_8\", \"required_by_packages\": [\"ros2_control_demos\"], \"note\": \"This key was not found in rosdep base.yaml, python.yaml, or rosdistro.\"}",
+      "prompt_version": "v1",
+      "request_options": {
+        "temperature": 0,
+        "seed": 0,
+        "num_ctx": 4096,
+        "num_predict": 512
+      },
+      "elapsed_seconds": 23.255,
+      "raw_response": "{\n  \"ecosystem\": \"unknown\",\n  \"normalized_name\": \"ros2_control_demo_example_8\",\n  \"confidence\": 0.95,\n  \"reason\": \"The key 'ros2_control_demo_example_8' was explicitly reported as not found in rosdep's base.yaml, python.yaml, or rosdistro repositories. It does not match the naming conventions of standard PyPI packages (which typically use underscores for spaces but rarely include version-like suffixes such as '_8' unless it is a specific version identifier, yet even then it would be listed), nor standard Debian package names. Furthermore, ROS 2 packages distributed via official repositories usually follow a prefix like 'ros2-' or are part of the 'ros2_control' ecosystem with standardized demo names (e.g., 'ros2_control_demo'), but this specific key appears to be a non-standard or internal identifier that failed resolution across all known sources.\"\n}",
+      "eval_count": 196,
+      "prompt_eval_count": 191,
+      "total_duration_ns": 23251477571,
+      "done_reason": "stop",
+      "parsed": {
+        "ecosystem": "unknown",
+        "normalized_name": "ros2_control_demo_example_8",
+        "confidence": 0.95,
+        "reason": "The key 'ros2_control_demo_example_8' was explicitly reported as not found in rosdep's base.yaml, python.yaml, or rosdistro repositories. It does not match the naming conventions of standard PyPI packages (which typically use underscores for spaces but rarely include version-like suffixes such as '_8' unless it is a specific version identifier, yet even then it would be listed), nor standard Debian package names. Furthermore, ROS 2 packages distributed via official repositories usually follow a prefix like 'ros2-' or are part of the 'ros2_control' ecosystem with standardized demo names (e.g., 'ros2_control_demo'), but this specific key appears to be a non-standard or internal identifier that failed resolution across all known sources."
+      }
+    },
+    {
+      "prompt": "System: You classify ROS 2 rosdep dependency keys that failed to resolve. Decide whether the key refers to a PyPI package (pip), a Debian/Ubuntu apt package (apt), or a ROS 2 package distributed via source or a ROS repository (ros). Use 'unknown' only when genuinely undecidable. Also give the normalized upstream package name: for pip give the PyPI distribution name, for apt the Debian package name, for ros the package name. Return JSON only with keys: ecosystem, normalized_name, confidence, reason. Allowed ecosystem values: ['pip', 'apt', 'ros', 'unknown']\n\nUser: {\"rosdep_key\": \"ros2_control_demo_example_9\", \"required_by_packages\": [\"ros2_control_demos\"], \"note\": \"This key was not found in rosdep base.yaml, python.yaml, or rosdistro.\"}",
+      "prompt_version": "v1",
+      "request_options": {
+        "temperature": 0,
+        "seed": 0,
+        "num_ctx": 4096,
+        "num_predict": 512
+      },
+      "elapsed_seconds": 15.423,
+      "raw_response": "{\n  \"ecosystem\": \"unknown\",\n  \"normalized_name\": \"ros2_control_demo_example_9\",\n  \"confidence\": 0.0,\n  \"reason\": \"The key 'ros2_control_demo_example_9' was explicitly reported as not found in rosdep's base.yaml, python.yaml, or rosdistro repositories. It does not match the naming conventions of standard PyPI packages, Debian/Apt packages, or typical ROS 2 distribution packages (which usually follow a pattern like 'package_name'). Without an entry in any known source, the ecosystem cannot be determined.\"\n}",
+      "eval_count": 127,
+      "prompt_eval_count": 191,
+      "total_duration_ns": 15420228233,
+      "done_reason": "stop",
+      "parsed": {
+        "ecosystem": "unknown",
+        "normalized_name": "ros2_control_demo_example_9",
+        "confidence": 0.0,
+        "reason": "The key 'ros2_control_demo_example_9' was explicitly reported as not found in rosdep's base.yaml, python.yaml, or rosdistro repositories. It does not match the naming conventions of standard PyPI packages, Debian/Apt packages, or typical ROS 2 distribution packages (which usually follow a pattern like 'package_name'). Without an entry in any known source, the ecosystem cannot be determined."
+      }
+    },
+    {
+      "prompt": "System: You classify ROS 2 rosdep dependency keys that failed to resolve. Decide whether the key refers to a PyPI package (pip), a Debian/Ubuntu apt package (apt), or a ROS 2 package distributed via source or a ROS repository (ros). Use 'unknown' only when genuinely undecidable. Also give the normalized upstream package name: for pip give the PyPI distribution name, for apt the Debian package name, for ros the package name. Return JSON only with keys: ecosystem, normalized_name, confidence, reason. Allowed ecosystem values: ['pip', 'apt', 'ros', 'unknown']\n\nUser: {\"rosdep_key\": \"ros2_control_demo_test_utils\", \"required_by_packages\": [\"ros2_control_demo_example_1\"], \"note\": \"This key was not found in rosdep base.yaml, python.yaml, or rosdistro.\"}",
+      "prompt_version": "v1",
+      "request_options": {
+        "temperature": 0,
+        "seed": 0,
+        "num_ctx": 4096,
+        "num_predict": 512
+      },
+      "elapsed_seconds": 12.329,
+      "raw_response": "{\n  \"ecosystem\": \"unknown\",\n  \"normalized_name\": \"ros2_control_demo_test_utils\",\n  \"confidence\": 0.95,\n  \"reason\": \"The key was explicitly reported as not found in the standard ROS 2 dependency sources (rosdep base.yaml, python.yaml, and rosdistro), indicating it is likely a custom or internal package name rather than a standard PyPI, apt, or ROS repository package.\"\n}",
+      "eval_count": 98,
+      "prompt_eval_count": 192,
+      "total_duration_ns": 12326957295,
+      "done_reason": "stop",
+      "parsed": {
+        "ecosystem": "unknown",
+        "normalized_name": "ros2_control_demo_test_utils",
+        "confidence": 0.95,
+        "reason": "The key was explicitly reported as not found in the standard ROS 2 dependency sources (rosdep base.yaml, python.yaml, and rosdistro), indicating it is likely a custom or internal package name rather than a standard PyPI, apt, or ROS repository package."
+      }
+    },
+    {
+      "prompt": "System: You classify ROS 2 rosdep dependency keys that failed to resolve. Decide whether the key refers to a PyPI package (pip), a Debian/Ubuntu apt package (apt), or a ROS 2 package distributed via source or a ROS repository (ros). Use 'unknown' only when genuinely undecidable. Also give the normalized upstream package name: for pip give the PyPI distribution name, for apt the Debian package name, for ros the package name. Return JSON only with keys: ecosystem, normalized_name, confidence, reason. Allowed ecosystem values: ['pip', 'apt', 'ros', 'unknown']\n\nUser: {\"rosdep_key\": \"rosidl_pycommon\", \"required_by_packages\": [\"rosidl_generator_rs\"], \"note\": \"This key was not found in rosdep base.yaml, python.yaml, or rosdistro.\"}",
+      "prompt_version": "v1",
+      "request_options": {
+        "temperature": 0,
+        "seed": 0,
+        "num_ctx": 4096,
+        "num_predict": 512
+      },
+      "elapsed_seconds": 14.714,
+      "raw_response": "{\n  \"ecosystem\": \"unknown\",\n  \"normalized_name\": \"rosidl_pycommon\",\n  \"confidence\": 0.95,\n  \"reason\": \"The key 'rosidl_pycommon' was explicitly reported as not found in rosdep's base.yaml, python.yaml, or rosdistro repositories. While the name suggests a Python package related to ROS IDL generation (similar to 'rosidl_generator_py'), the absence of it in standard ROS 2 dependency sources means its ecosystem cannot be definitively classified without external verification beyond the provided context.\"\n}",
+      "eval_count": 121,
+      "prompt_eval_count": 187,
+      "total_duration_ns": 14711357404,
+      "done_reason": "stop",
+      "parsed": {
+        "ecosystem": "unknown",
+        "normalized_name": "rosidl_pycommon",
+        "confidence": 0.95,
+        "reason": "The key 'rosidl_pycommon' was explicitly reported as not found in rosdep's base.yaml, python.yaml, or rosdistro repositories. While the name suggests a Python package related to ROS IDL generation (similar to 'rosidl_generator_py'), the absence of it in standard ROS 2 dependency sources means its ecosystem cannot be definitively classified without external verification beyond the provided context."
+      }
+    },
+    {
+      "prompt": "System: You classify ROS 2 rosdep dependency keys that failed to resolve. Decide whether the key refers to a PyPI package (pip), a Debian/Ubuntu apt package (apt), or a ROS 2 package distributed via source or a ROS repository (ros). Use 'unknown' only when genuinely undecidable. Also give the normalized upstream package name: for pip give the PyPI distribution name, for apt the Debian package name, for ros the package name. Return JSON only with keys: ecosystem, normalized_name, confidence, reason. Allowed ecosystem values: ['pip', 'apt', 'ros', 'unknown']\n\nUser: {\"rosdep_key\": \"roslib\", \"required_by_packages\": [\"behaviortree_cpp_v3\"], \"note\": \"This key was not found in rosdep base.yaml, python.yaml, or rosdistro.\"}",
+      "prompt_version": "v1",
+      "request_options": {
+        "temperature": 0,
+        "seed": 0,
+        "num_ctx": 4096,
+        "num_predict": 512
+      },
+      "elapsed_seconds": 12.3,
+      "raw_response": "{\n  \"ecosystem\": \"unknown\",\n  \"normalized_name\": \"roslib\",\n  \"confidence\": 0.95,\n  \"reason\": \"The rosdep key 'roslib' was explicitly reported as not found in the standard rosdep sources (base.yaml, python.yaml, or rosdistro). Without a matching entry in these canonical repositories, it cannot be definitively classified as a pip, apt, or ROS package name.\"\n}",
+      "eval_count": 98,
+      "prompt_eval_count": 188,
+      "total_duration_ns": 12297895108,
+      "done_reason": "stop",
+      "parsed": {
+        "ecosystem": "unknown",
+        "normalized_name": "roslib",
+        "confidence": 0.95,
+        "reason": "The rosdep key 'roslib' was explicitly reported as not found in the standard rosdep sources (base.yaml, python.yaml, or rosdistro). Without a matching entry in these canonical repositories, it cannot be definitively classified as a pip, apt, or ROS package name."
+      }
+    },
+    {
+      "prompt": "System: You classify ROS 2 rosdep dependency keys that failed to resolve. Decide whether the key refers to a PyPI package (pip), a Debian/Ubuntu apt package (apt), or a ROS 2 package distributed via source or a ROS repository (ros). Use 'unknown' only when genuinely undecidable. Also give the normalized upstream package name: for pip give the PyPI distribution name, for apt the Debian package name, for ros the package name. Return JSON only with keys: ecosystem, normalized_name, confidence, reason. Allowed ecosystem values: ['pip', 'apt', 'ros', 'unknown']\n\nUser: {\"rosdep_key\": \"smart_diffbot_msgs\", \"required_by_packages\": [\"smart_diffbot_navigation\"], \"note\": \"This key was not found in rosdep base.yaml, python.yaml, or rosdistro.\"}",
+      "prompt_version": "v1",
+      "request_options": {
+        "temperature": 0,
+        "seed": 0,
+        "num_ctx": 4096,
+        "num_predict": 512
+      },
+      "elapsed_seconds": 13.585,
+      "raw_response": "{\n  \"ecosystem\": \"unknown\",\n  \"normalized_name\": \"smart_diffbot_msgs\",\n  \"confidence\": 0.1,\n  \"reason\": \"The rosdep key 'smart_diffbot_msgs' was explicitly reported as not found in the standard rosdep sources (base.yaml, python.yaml, or rosdistro). Without a matching entry in these canonical repositories, it cannot be definitively classified as a pip package, an apt package, or a ROS 2 package based on available metadata.\"\n}",
+      "eval_count": 110,
+      "prompt_eval_count": 187,
+      "total_duration_ns": 13582196355,
+      "done_reason": "stop",
+      "parsed": {
+        "ecosystem": "unknown",
+        "normalized_name": "smart_diffbot_msgs",
+        "confidence": 0.1,
+        "reason": "The rosdep key 'smart_diffbot_msgs' was explicitly reported as not found in the standard rosdep sources (base.yaml, python.yaml, or rosdistro). Without a matching entry in these canonical repositories, it cannot be definitively classified as a pip package, an apt package, or a ROS 2 package based on available metadata."
+      }
+    }
+  ]
+}

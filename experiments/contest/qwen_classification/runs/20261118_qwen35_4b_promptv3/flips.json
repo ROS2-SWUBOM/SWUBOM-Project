@@ -1,0 +1,30 @@
+[
+  {
+    "key": "micro_ros_agent",
+    "rule": "ros/micro_ros_agent@0.55",
+    "rule_llm": "unknown/micro_ros_agent@0.50",
+    "truth": "ros/micro_ros_agent",
+    "direction": "개악"
+  },
+  {
+    "key": "python3-pycollada",
+    "rule": "apt/python3-pycollada@0.60",
+    "rule_llm": "pip/pycollada@0.95",
+    "truth": "pip/pycollada",
+    "direction": "교정"
+  },
+  {
+    "key": "ros2_aruco_interfaces",
+    "rule": "ros/ros2_aruco_interfaces@0.55",
+    "rule_llm": "ros/aruco_interfaces@0.95",
+    "truth": "ros/ros2_aruco_interfaces",
+    "direction": "이름만 변경"
+  },
+  {
+    "key": "smart_diffbot_msgs",
+    "rule": "ros/smart_diffbot_msgs@0.55",
+    "rule_llm": "unknown/unknown@0.10",
+    "truth": "ros/smart_diffbot_msgs",
+    "direction": "개악"
+  }
+]

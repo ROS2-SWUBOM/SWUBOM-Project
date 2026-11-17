@@ -1,0 +1,566 @@
+{
+  "stats": {
+    "total": 30,
+    "graded": 30,
+    "correct_ecosystem": 24,
+    "wrong_ecosystem": 6,
+    "correct_name": 26,
+    "answered_unknown": 5,
+    "llm_error": 0,
+    "no_truth": 0,
+    "ecosystem_accuracy": 0.8,
+    "normalized_name_accuracy": 0.8667
+  },
+  "per_truth_class": {
+    "ros": {
+      "n": 25,
+      "correct": 23,
+      "accuracy": 0.92
+    },
+    "apt": {
+      "n": 3,
+      "correct": 0,
+      "accuracy": 0.0
+    },
+    "pip": {
+      "n": 2,
+      "correct": 1,
+      "accuracy": 0.5
+    }
+  },
+  "rows": [
+    {
+      "key": "catkin",
+      "ecosystem": "unknown",
+      "normalized_name": "catkin",
+      "confidence": 0.0,
+      "method": "unresolved",
+      "reason": "규칙 미적용, LLM 미사용",
+      "required_by": [
+        "depthai",
+        "foxglove_msgs",
+        "behaviortree_cpp_v3"
+      ],
+      "elapsed_seconds": 0.0,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "catkin",
+      "evidence_source": "rosdistro_index",
+      "correct": false,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "gz-msgs10",
+      "ecosystem": "unknown",
+      "normalized_name": "gz-msgs10",
+      "confidence": 0.0,
+      "method": "unresolved",
+      "reason": "규칙 미적용, LLM 미사용",
+      "required_by": [
+        "ros_gz_sim",
+        "ros_gz_bridge"
+      ],
+      "elapsed_seconds": 0.0,
+      "truth_ecosystem": "apt",
+      "truth_normalized_name": "libgz-msgs10-dev",
+      "evidence_source": "upstream_rosdep",
+      "correct": false,
+      "normalized_name_correct": false
+    },
+    {
+      "key": "gz-sim8",
+      "ecosystem": "unknown",
+      "normalized_name": "gz-sim8",
+      "confidence": 0.0,
+      "method": "unresolved",
+      "reason": "규칙 미적용, LLM 미사용",
+      "required_by": [
+        "ros_gz_sim",
+        "gz_ros2_control"
+      ],
+      "elapsed_seconds": 0.0,
+      "truth_ecosystem": "apt",
+      "truth_normalized_name": "libgz-sim8-dev",
+      "evidence_source": "upstream_rosdep",
+      "correct": false,
+      "normalized_name_correct": false
+    },
+    {
+      "key": "gz-transport13",
+      "ecosystem": "unknown",
+      "normalized_name": "gz-transport13",
+      "confidence": 0.0,
+      "method": "unresolved",
+      "reason": "규칙 미적용, LLM 미사용",
+      "required_by": [
+        "ros_gz_sim",
+        "ros_gz_bridge"
+      ],
+      "elapsed_seconds": 0.0,
+      "truth_ecosystem": "apt",
+      "truth_normalized_name": "libgz-transport13-dev",
+      "evidence_source": "upstream_rosdep",
+      "correct": false,
+      "normalized_name_correct": false
+    },
+    {
+      "key": "message_generation",
+      "ecosystem": "ros",
+      "normalized_name": "message_generation",
+      "confidence": 0.55,
+      "method": "rule_low_confidence",
+      "reason": "ROS 패키지 명명 규칙(snake_case)",
+      "required_by": [
+        "foxglove_msgs"
+      ],
+      "elapsed_seconds": 0.0,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "message_generation",
+      "evidence_source": "rosdistro_index",
+      "correct": true,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "message_runtime",
+      "ecosystem": "ros",
+      "normalized_name": "message_runtime",
+      "confidence": 0.55,
+      "method": "rule_low_confidence",
+      "reason": "ROS 패키지 명명 규칙(snake_case)",
+      "required_by": [
+        "foxglove_msgs"
+      ],
+      "elapsed_seconds": 0.0,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "message_runtime",
+      "evidence_source": "rosdistro_index",
+      "correct": true,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "micro_ros_agent",
+      "ecosystem": "ros",
+      "normalized_name": "micro_ros_agent",
+      "confidence": 0.55,
+      "method": "rule_low_confidence",
+      "reason": "ROS 패키지 명명 규칙(snake_case)",
+      "required_by": [
+        "linorobot2_bringup"
+      ],
+      "elapsed_seconds": 0.0,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "micro_ros_agent",
+      "evidence_source": "manual_upstream_repo",
+      "correct": true,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "python3-opencv-contrib-python",
+      "ecosystem": "pip",
+      "normalized_name": "opencv-contrib-python",
+      "confidence": 0.8,
+      "method": "rule",
+      "reason": "PyPI 배포명이 키에 그대로 포함됨",
+      "required_by": [
+        "linorobot2_gazebo"
+      ],
+      "elapsed_seconds": 0.0,
+      "truth_ecosystem": "pip",
+      "truth_normalized_name": "opencv-contrib-python",
+      "evidence_source": "pypi",
+      "correct": true,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "python3-pycollada",
+      "ecosystem": "apt",
+      "normalized_name": "python3-pycollada",
+      "confidence": 0.6,
+      "method": "rule_low_confidence",
+      "reason": "python3- 접두사는 통상 데비안 패키지명",
+      "required_by": [
+        "linorobot2_gazebo"
+      ],
+      "elapsed_seconds": 0.0,
+      "truth_ecosystem": "pip",
+      "truth_normalized_name": "pycollada",
+      "evidence_source": "pypi",
+      "correct": false,
+      "normalized_name_correct": false
+    },
+    {
+      "key": "ros2_aruco_interfaces",
+      "ecosystem": "ros",
+      "normalized_name": "ros2_aruco_interfaces",
+      "confidence": 0.55,
+      "method": "rule_low_confidence",
+      "reason": "ROS 패키지 명명 규칙(snake_case)",
+      "required_by": [
+        "smart_diffbot_navigation",
+        "smart_diffbot_localization"
+      ],
+      "elapsed_seconds": 0.0,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_aruco_interfaces",
+      "evidence_source": "local_source_package",
+      "correct": true,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "ros2_control_demo_description",
+      "ecosystem": "ros",
+      "normalized_name": "ros2_control_demo_description",
+      "confidence": 0.55,
+      "method": "rule_low_confidence",
+      "reason": "ROS 패키지 명명 규칙(snake_case)",
+      "required_by": [
+        "ros2_control_demo_example_10",
+        "ros2_control_demo_example_3",
+        "ros2_control_demo_example_6",
+        "ros2_control_demo_example_12",
+        "ros2_control_demo_example_13",
+        "ros2_control_demo_example_7",
+        "ros2_control_demo_example_5",
+        "ros2_control_demo_example_14",
+        "ros2_control_demo_example_1",
+        "ros2_control_demo_example_4",
+        "ros2_control_demo_example_9",
+        "ros2_control_demo_example_8",
+        "ros2_control_demo_example_2",
+        "ros2_control_demo_example_11"
+      ],
+      "elapsed_seconds": 0.0,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_control_demo_description",
+      "evidence_source": "local_source_package",
+      "correct": true,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "ros2_control_demo_example_1",
+      "ecosystem": "ros",
+      "normalized_name": "ros2_control_demo_example_1",
+      "confidence": 0.55,
+      "method": "rule_low_confidence",
+      "reason": "ROS 패키지 명명 규칙(snake_case)",
+      "required_by": [
+        "ros2_control_demo_example_15",
+        "ros2_control_demos"
+      ],
+      "elapsed_seconds": 0.0,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_control_demo_example_1",
+      "evidence_source": "local_source_package",
+      "correct": true,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "ros2_control_demo_example_10",
+      "ecosystem": "ros",
+      "normalized_name": "ros2_control_demo_example_10",
+      "confidence": 0.55,
+      "method": "rule_low_confidence",
+      "reason": "ROS 패키지 명명 규칙(snake_case)",
+      "required_by": [
+        "ros2_control_demos"
+      ],
+      "elapsed_seconds": 0.0,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_control_demo_example_10",
+      "evidence_source": "local_source_package",
+      "correct": true,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "ros2_control_demo_example_11",
+      "ecosystem": "ros",
+      "normalized_name": "ros2_control_demo_example_11",
+      "confidence": 0.55,
+      "method": "rule_low_confidence",
+      "reason": "ROS 패키지 명명 규칙(snake_case)",
+      "required_by": [
+        "ros2_control_demos"
+      ],
+      "elapsed_seconds": 0.0,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_control_demo_example_11",
+      "evidence_source": "local_source_package",
+      "correct": true,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "ros2_control_demo_example_12",
+      "ecosystem": "ros",
+      "normalized_name": "ros2_control_demo_example_12",
+      "confidence": 0.55,
+      "method": "rule_low_confidence",
+      "reason": "ROS 패키지 명명 규칙(snake_case)",
+      "required_by": [
+        "ros2_control_demos"
+      ],
+      "elapsed_seconds": 0.0,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_control_demo_example_12",
+      "evidence_source": "local_source_package",
+      "correct": true,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "ros2_control_demo_example_13",
+      "ecosystem": "ros",
+      "normalized_name": "ros2_control_demo_example_13",
+      "confidence": 0.55,
+      "method": "rule_low_confidence",
+      "reason": "ROS 패키지 명명 규칙(snake_case)",
+      "required_by": [
+        "ros2_control_demos"
+      ],
+      "elapsed_seconds": 0.0,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_control_demo_example_13",
+      "evidence_source": "local_source_package",
+      "correct": true,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "ros2_control_demo_example_14",
+      "ecosystem": "ros",
+      "normalized_name": "ros2_control_demo_example_14",
+      "confidence": 0.55,
+      "method": "rule_low_confidence",
+      "reason": "ROS 패키지 명명 규칙(snake_case)",
+      "required_by": [
+        "ros2_control_demos"
+      ],
+      "elapsed_seconds": 0.0,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_control_demo_example_14",
+      "evidence_source": "local_source_package",
+      "correct": true,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "ros2_control_demo_example_15",
+      "ecosystem": "ros",
+      "normalized_name": "ros2_control_demo_example_15",
+      "confidence": 0.55,
+      "method": "rule_low_confidence",
+      "reason": "ROS 패키지 명명 규칙(snake_case)",
+      "required_by": [
+        "ros2_control_demos"
+      ],
+      "elapsed_seconds": 0.0,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_control_demo_example_15",
+      "evidence_source": "local_source_package",
+      "correct": true,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "ros2_control_demo_example_2",
+      "ecosystem": "ros",
+      "normalized_name": "ros2_control_demo_example_2",
+      "confidence": 0.55,
+      "method": "rule_low_confidence",
+      "reason": "ROS 패키지 명명 규칙(snake_case)",
+      "required_by": [
+        "ros2_control_demos"
+      ],
+      "elapsed_seconds": 0.0,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_control_demo_example_2",
+      "evidence_source": "local_source_package",
+      "correct": true,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "ros2_control_demo_example_3",
+      "ecosystem": "ros",
+      "normalized_name": "ros2_control_demo_example_3",
+      "confidence": 0.55,
+      "method": "rule_low_confidence",
+      "reason": "ROS 패키지 명명 규칙(snake_case)",
+      "required_by": [
+        "ros2_control_demos"
+      ],
+      "elapsed_seconds": 0.0,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_control_demo_example_3",
+      "evidence_source": "local_source_package",
+      "correct": true,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "ros2_control_demo_example_4",
+      "ecosystem": "ros",
+      "normalized_name": "ros2_control_demo_example_4",
+      "confidence": 0.55,
+      "method": "rule_low_confidence",
+      "reason": "ROS 패키지 명명 규칙(snake_case)",
+      "required_by": [
+        "ros2_control_demo_example_13",
+        "ros2_control_demos"
+      ],
+      "elapsed_seconds": 0.0,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_control_demo_example_4",
+      "evidence_source": "local_source_package",
+      "correct": true,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "ros2_control_demo_example_5",
+      "ecosystem": "ros",
+      "normalized_name": "ros2_control_demo_example_5",
+      "confidence": 0.55,
+      "method": "rule_low_confidence",
+      "reason": "ROS 패키지 명명 규칙(snake_case)",
+      "required_by": [
+        "ros2_control_demo_example_15",
+        "ros2_control_demo_example_13",
+        "ros2_control_demos"
+      ],
+      "elapsed_seconds": 0.0,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_control_demo_example_5",
+      "evidence_source": "local_source_package",
+      "correct": true,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "ros2_control_demo_example_6",
+      "ecosystem": "ros",
+      "normalized_name": "ros2_control_demo_example_6",
+      "confidence": 0.55,
+      "method": "rule_low_confidence",
+      "reason": "ROS 패키지 명명 규칙(snake_case)",
+      "required_by": [
+        "ros2_control_demos"
+      ],
+      "elapsed_seconds": 0.0,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_control_demo_example_6",
+      "evidence_source": "local_source_package",
+      "correct": true,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "ros2_control_demo_example_7",
+      "ecosystem": "ros",
+      "normalized_name": "ros2_control_demo_example_7",
+      "confidence": 0.55,
+      "method": "rule_low_confidence",
+      "reason": "ROS 패키지 명명 규칙(snake_case)",
+      "required_by": [
+        "ros2_control_demos"
+      ],
+      "elapsed_seconds": 0.0,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_control_demo_example_7",
+      "evidence_source": "local_source_package",
+      "correct": true,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "ros2_control_demo_example_8",
+      "ecosystem": "ros",
+      "normalized_name": "ros2_control_demo_example_8",
+      "confidence": 0.55,
+      "method": "rule_low_confidence",
+      "reason": "ROS 패키지 명명 규칙(snake_case)",
+      "required_by": [
+        "ros2_control_demos"
+      ],
+      "elapsed_seconds": 0.0,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_control_demo_example_8",
+      "evidence_source": "local_source_package",
+      "correct": true,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "ros2_control_demo_example_9",
+      "ecosystem": "ros",
+      "normalized_name": "ros2_control_demo_example_9",
+      "confidence": 0.55,
+      "method": "rule_low_confidence",
+      "reason": "ROS 패키지 명명 규칙(snake_case)",
+      "required_by": [
+        "ros2_control_demos"
+      ],
+      "elapsed_seconds": 0.0,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_control_demo_example_9",
+      "evidence_source": "local_source_package",
+      "correct": true,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "ros2_control_demo_test_utils",
+      "ecosystem": "ros",
+      "normalized_name": "ros2_control_demo_test_utils",
+      "confidence": 0.55,
+      "method": "rule_low_confidence",
+      "reason": "ROS 패키지 명명 규칙(snake_case)",
+      "required_by": [
+        "ros2_control_demo_example_1"
+      ],
+      "elapsed_seconds": 0.0,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_control_demo_test_utils",
+      "evidence_source": "local_source_package",
+      "correct": true,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "rosidl_pycommon",
+      "ecosystem": "ros",
+      "normalized_name": "rosidl_pycommon",
+      "confidence": 0.55,
+      "method": "rule_low_confidence",
+      "reason": "ROS 패키지 명명 규칙(snake_case)",
+      "required_by": [
+        "rosidl_generator_rs"
+      ],
+      "elapsed_seconds": 0.0,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "rosidl_pycommon",
+      "evidence_source": "rosdistro_index",
+      "correct": true,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "roslib",
+      "ecosystem": "unknown",
+      "normalized_name": "roslib",
+      "confidence": 0.0,
+      "method": "unresolved",
+      "reason": "규칙 미적용, LLM 미사용",
+      "required_by": [
+        "behaviortree_cpp_v3"
+      ],
+      "elapsed_seconds": 0.0,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "roslib",
+      "evidence_source": "rosdistro_index",
+      "correct": false,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "smart_diffbot_msgs",
+      "ecosystem": "ros",
+      "normalized_name": "smart_diffbot_msgs",
+      "confidence": 0.55,
+      "method": "rule_low_confidence",
+      "reason": "ROS 패키지 명명 규칙(snake_case)",
+      "required_by": [
+        "smart_diffbot_navigation"
+      ],
+      "elapsed_seconds": 0.0,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "smart_diffbot_msgs",
+      "evidence_source": "local_source_package",
+      "correct": true,
+      "normalized_name_correct": true
+    }
+  ]
+}

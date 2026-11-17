@@ -1,0 +1,420 @@
+{
+  "stats": {
+    "total": 22,
+    "graded": 22,
+    "correct_ecosystem": 2,
+    "wrong_ecosystem": 20,
+    "correct_name": 22,
+    "answered_unknown": 20,
+    "llm_error": 0,
+    "no_truth": 0,
+    "ecosystem_accuracy": 0.0909,
+    "normalized_name_accuracy": 1.0
+  },
+  "per_truth_class": {
+    "ros": {
+      "n": 20,
+      "correct": 0,
+      "accuracy": 0.0
+    },
+    "pip": {
+      "n": 2,
+      "correct": 2,
+      "accuracy": 1.0
+    }
+  },
+  "rows": [
+    {
+      "key": "micro_ros_agent",
+      "ecosystem": "unknown",
+      "normalized_name": "micro_ros_agent",
+      "confidence": 0.1,
+      "method": "llm",
+      "reason": "[rule: ros@0.55] The rosdep key 'micro_ros_agent' was explicitly reported as not found in the standard rosdep sources (base.yaml, python.yaml, or rosdistro). Without a matching entry in these canonical repositories, it cannot be definitively classified as a pip, apt, or ROS package based on available metadata.",
+      "required_by": [
+        "linorobot2_bringup"
+      ],
+      "elapsed_seconds": 15.064,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "micro_ros_agent",
+      "evidence_source": "manual_upstream_repo",
+      "correct": false,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "python3-opencv-contrib-python",
+      "ecosystem": "pip",
+      "normalized_name": "opencv-contrib-python",
+      "confidence": 0.8,
+      "method": "rule",
+      "reason": "PyPI 배포명이 키에 그대로 포함됨",
+      "required_by": [
+        "linorobot2_gazebo"
+      ],
+      "elapsed_seconds": 0.0,
+      "truth_ecosystem": "pip",
+      "truth_normalized_name": "opencv-contrib-python",
+      "evidence_source": "pypi",
+      "correct": true,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "python3-pycollada",
+      "ecosystem": "pip",
+      "normalized_name": "pycollada",
+      "confidence": 0.95,
+      "method": "llm",
+      "reason": "[rule: apt@0.60] The key 'python3-pycollada' follows the standard rosdep naming convention for Python packages (prefixing with 'python3-'). The suffix 'pycollada' corresponds to a known PyPI package named 'pycollada', which provides bindings for the COLLADA format. Since it was not found in ROS-specific repositories",
+      "required_by": [
+        "linorobot2_gazebo"
+      ],
+      "elapsed_seconds": 14.657,
+      "truth_ecosystem": "pip",
+      "truth_normalized_name": "pycollada",
+      "evidence_source": "pypi",
+      "correct": true,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "ros2_aruco_interfaces",
+      "ecosystem": "unknown",
+      "normalized_name": "ros2_aruco_interfaces",
+      "confidence": 0.1,
+      "method": "llm",
+      "reason": "[rule: ros@0.55] The provided note explicitly states that the key was not found in rosdep's base.yaml, python.yaml, or rosdistro. Without a valid source definition (PyPI, apt, or ROS repository), the ecosystem cannot be determined.",
+      "required_by": [
+        "smart_diffbot_navigation",
+        "smart_diffbot_localization"
+      ],
+      "elapsed_seconds": 11.349,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_aruco_interfaces",
+      "evidence_source": "local_source_package",
+      "correct": false,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "ros2_control_demo_description",
+      "ecosystem": "unknown",
+      "normalized_name": "ros2_control_demo_description",
+      "confidence": 0.95,
+      "method": "llm",
+      "reason": "[rule: ros@0.55] The key 'ros2_control_demo_description' is explicitly reported as not found in the standard ROS 2 dependency sources (base.yaml, python.yaml, or rosdistro). While it resembles a ROS package name, its absence from all canonical repositories and the lack of a corresponding PyPI or Debian package indic",
+      "required_by": [
+        "ros2_control_demo_example_10",
+        "ros2_control_demo_example_3",
+        "ros2_control_demo_example_6",
+        "ros2_control_demo_example_12",
+        "ros2_control_demo_example_13",
+        "ros2_control_demo_example_7",
+        "ros2_control_demo_example_5",
+        "ros2_control_demo_example_14",
+        "ros2_control_demo_example_1",
+        "ros2_control_demo_example_4",
+        "ros2_control_demo_example_9",
+        "ros2_control_demo_example_8",
+        "ros2_control_demo_example_2",
+        "ros2_control_demo_example_11"
+      ],
+      "elapsed_seconds": 16.035,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_control_demo_description",
+      "evidence_source": "local_source_package",
+      "correct": false,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "ros2_control_demo_example_1",
+      "ecosystem": "unknown",
+      "normalized_name": "ros2_control_demo_example_1",
+      "confidence": 0.95,
+      "method": "llm",
+      "reason": "[rule: ros@0.55] The key 'ros2_control_demo_example_1' was explicitly reported as not found in rosdep's base.yaml, python.yaml, or rosdistro repositories. It does not match the naming conventions of standard PyPI packages (which typically use underscores for multi-word names but are rarely prefixed with 'ros2_' unle",
+      "required_by": [
+        "ros2_control_demo_example_15",
+        "ros2_control_demos"
+      ],
+      "elapsed_seconds": 23.325,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_control_demo_example_1",
+      "evidence_source": "local_source_package",
+      "correct": false,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "ros2_control_demo_example_10",
+      "ecosystem": "unknown",
+      "normalized_name": "ros2_control_demo_example_10",
+      "confidence": 0.0,
+      "method": "llm",
+      "reason": "[rule: ros@0.55] The key 'ros2_control_demo_example_10' was explicitly reported as not found in rosdep's base.yaml, python.yaml, or rosdistro repositories. Without a matching entry in these canonical sources, it cannot be classified as a pip, apt, or standard ROS package.",
+      "required_by": [
+        "ros2_control_demos"
+      ],
+      "elapsed_seconds": 12.813,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_control_demo_example_10",
+      "evidence_source": "local_source_package",
+      "correct": false,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "ros2_control_demo_example_11",
+      "ecosystem": "unknown",
+      "normalized_name": "ros2_control_demo_example_11",
+      "confidence": 0.0,
+      "method": "llm",
+      "reason": "[rule: ros@0.55] The key 'ros2_control_demo_example_11' was explicitly reported as not found in rosdep's base.yaml, python.yaml, or rosdistro repositories. It does not match the naming conventions of standard PyPI packages, Debian/Apt packages, or typical ROS 2 packages distributed via source or official repositorie",
+      "required_by": [
+        "ros2_control_demos"
+      ],
+      "elapsed_seconds": 13.485,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_control_demo_example_11",
+      "evidence_source": "local_source_package",
+      "correct": false,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "ros2_control_demo_example_12",
+      "ecosystem": "unknown",
+      "normalized_name": "ros2_control_demo_example_12",
+      "confidence": 0.95,
+      "method": "llm",
+      "reason": "[rule: ros@0.55] The key 'ros2_control_demo_example_12' was explicitly reported as not found in rosdep's standard sources (base.yaml, python.yaml, or rosdistro). It does not match the naming conventions of standard PyPI packages, Debian/Apt packages, or typical ROS 2 distribution packages. Without access to a custom",
+      "required_by": [
+        "ros2_control_demos"
+      ],
+      "elapsed_seconds": 15.879,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_control_demo_example_12",
+      "evidence_source": "local_source_package",
+      "correct": false,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "ros2_control_demo_example_13",
+      "ecosystem": "unknown",
+      "normalized_name": "ros2_control_demo_example_13",
+      "confidence": 0.95,
+      "method": "llm",
+      "reason": "[rule: ros@0.55] The key 'ros2_control_demo_example_13' was explicitly reported as not found in rosdep's base.yaml, python.yaml, or rosdistro repositories. It does not match the naming conventions of standard PyPI packages (which typically use underscores for multi-word names but rarely include version-like suffixes",
+      "required_by": [
+        "ros2_control_demos"
+      ],
+      "elapsed_seconds": 22.228,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_control_demo_example_13",
+      "evidence_source": "local_source_package",
+      "correct": false,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "ros2_control_demo_example_14",
+      "ecosystem": "unknown",
+      "normalized_name": "ros2_control_demo_example_14",
+      "confidence": 0.95,
+      "method": "llm",
+      "reason": "[rule: ros@0.55] The key 'ros2_control_demo_example_14' was explicitly reported as not found in rosdep's standard sources (base.yaml, python.yaml, or rosdistro). It does not match the naming conventions of standard PyPI packages, Debian/Apt packages, or typical ROS 2 distribution packages. Without access to a custom",
+      "required_by": [
+        "ros2_control_demos"
+      ],
+      "elapsed_seconds": 16.011,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_control_demo_example_14",
+      "evidence_source": "local_source_package",
+      "correct": false,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "ros2_control_demo_example_15",
+      "ecosystem": "unknown",
+      "normalized_name": "ros2_control_demo_example_15",
+      "confidence": 0.95,
+      "method": "llm",
+      "reason": "[rule: ros@0.55] The key 'ros2_control_demo_example_15' was explicitly reported as not found in rosdep's standard sources (base.yaml, python.yaml, or rosdistro). It does not match the naming conventions of standard PyPI packages, Debian/Apt packages, or typical ROS 2 distribution packages. Without access to a custom",
+      "required_by": [
+        "ros2_control_demos"
+      ],
+      "elapsed_seconds": 15.851,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_control_demo_example_15",
+      "evidence_source": "local_source_package",
+      "correct": false,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "ros2_control_demo_example_2",
+      "ecosystem": "unknown",
+      "normalized_name": "ros2_control_demo_example_2",
+      "confidence": 0.95,
+      "method": "llm",
+      "reason": "[rule: ros@0.55] The key 'ros2_control_demo_example_2' was explicitly reported as not found in rosdep's base.yaml, python.yaml, or rosdistro repositories. It does not match the naming conventions of standard PyPI packages (which typically use underscores for multi-word names but are rarely prefixed with 'ros2_' unle",
+      "required_by": [
+        "ros2_control_demos"
+      ],
+      "elapsed_seconds": 19.409,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_control_demo_example_2",
+      "evidence_source": "local_source_package",
+      "correct": false,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "ros2_control_demo_example_3",
+      "ecosystem": "unknown",
+      "normalized_name": "ros2_control_demo_example_3",
+      "confidence": 0.95,
+      "method": "llm",
+      "reason": "[rule: ros@0.55] The key 'ros2_control_demo_example_3' was explicitly reported as not found in rosdep's base.yaml, python.yaml, or rosdistro repositories. It does not match the naming conventions of standard PyPI packages (which typically use underscores for multi-word names but rarely include version-like suffixes ",
+      "required_by": [
+        "ros2_control_demos"
+      ],
+      "elapsed_seconds": 22.117,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_control_demo_example_3",
+      "evidence_source": "local_source_package",
+      "correct": false,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "ros2_control_demo_example_4",
+      "ecosystem": "unknown",
+      "normalized_name": "ros2_control_demo_example_4",
+      "confidence": 0.0,
+      "method": "llm",
+      "reason": "[rule: ros@0.55] The key 'ros2_control_demo_example_4' was explicitly reported as not found in rosdep's base.yaml, python.yaml, or rosdistro repositories. Without a matching entry in these canonical sources, it cannot be classified as a pip, apt, or standard ROS package.",
+      "required_by": [
+        "ros2_control_demo_example_13",
+        "ros2_control_demos"
+      ],
+      "elapsed_seconds": 12.639,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_control_demo_example_4",
+      "evidence_source": "local_source_package",
+      "correct": false,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "ros2_control_demo_example_5",
+      "ecosystem": "unknown",
+      "normalized_name": "ros2_control_demo_example_5",
+      "confidence": 0.1,
+      "method": "llm",
+      "reason": "[rule: ros@0.55] The key 'ros2_control_demo_example_5' was explicitly reported as not found in rosdep's base.yaml, python.yaml, or rosdistro repositories. Without a matching entry in these canonical sources, it cannot be classified as a pip, apt, or standard ROS package.",
+      "required_by": [
+        "ros2_control_demo_example_15",
+        "ros2_control_demo_example_13",
+        "ros2_control_demos"
+      ],
+      "elapsed_seconds": 12.655,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_control_demo_example_5",
+      "evidence_source": "local_source_package",
+      "correct": false,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "ros2_control_demo_example_6",
+      "ecosystem": "unknown",
+      "normalized_name": "ros2_control_demo_example_6",
+      "confidence": 0.95,
+      "method": "llm",
+      "reason": "[rule: ros@0.55] The key 'ros2_control_demo_example_6' was explicitly reported as not found in rosdep's base.yaml, python.yaml, or rosdistro repositories. It does not match the naming conventions of standard PyPI packages (which typically use underscores for multi-word names but rarely include version-like suffixes ",
+      "required_by": [
+        "ros2_control_demos"
+      ],
+      "elapsed_seconds": 20.018,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_control_demo_example_6",
+      "evidence_source": "local_source_package",
+      "correct": false,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "ros2_control_demo_example_7",
+      "ecosystem": "unknown",
+      "normalized_name": "ros2_control_demo_example_7",
+      "confidence": 0.95,
+      "method": "llm",
+      "reason": "[rule: ros@0.55] The key 'ros2_control_demo_example_7' was explicitly reported as not found in rosdep's base.yaml, python.yaml, or rosdistro repositories. It does not match the naming conventions of standard PyPI packages (which typically use underscores for multi-word names but rarely include version-like suffixes ",
+      "required_by": [
+        "ros2_control_demos"
+      ],
+      "elapsed_seconds": 20.122,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_control_demo_example_7",
+      "evidence_source": "local_source_package",
+      "correct": false,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "ros2_control_demo_example_8",
+      "ecosystem": "unknown",
+      "normalized_name": "ros2_control_demo_example_8",
+      "confidence": 0.95,
+      "method": "llm",
+      "reason": "[rule: ros@0.55] The key 'ros2_control_demo_example_8' was explicitly reported as not found in rosdep's base.yaml, python.yaml, or rosdistro repositories. It does not match the naming conventions of standard PyPI packages (which typically use underscores for spaces but rarely include version-like suffixes such as '_",
+      "required_by": [
+        "ros2_control_demos"
+      ],
+      "elapsed_seconds": 22.969,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_control_demo_example_8",
+      "evidence_source": "local_source_package",
+      "correct": false,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "ros2_control_demo_example_9",
+      "ecosystem": "unknown",
+      "normalized_name": "ros2_control_demo_example_9",
+      "confidence": 0.0,
+      "method": "llm",
+      "reason": "[rule: ros@0.55] The key 'ros2_control_demo_example_9' was explicitly reported as not found in rosdep's base.yaml, python.yaml, or rosdistro repositories. It does not match the naming conventions of standard PyPI packages, Debian/Apt packages, or typical ROS 2 distribution packages (which usually follow a pattern li",
+      "required_by": [
+        "ros2_control_demos"
+      ],
+      "elapsed_seconds": 15.326,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_control_demo_example_9",
+      "evidence_source": "local_source_package",
+      "correct": false,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "ros2_control_demo_test_utils",
+      "ecosystem": "unknown",
+      "normalized_name": "ros2_control_demo_test_utils",
+      "confidence": 0.95,
+      "method": "llm",
+      "reason": "[rule: ros@0.55] The key was explicitly reported as not found in the standard ROS 2 dependency sources (rosdep base.yaml, python.yaml, and rosdistro), indicating it is likely a custom or internal package name rather than a standard PyPI, apt, or ROS repository package.",
+      "required_by": [
+        "ros2_control_demo_example_1"
+      ],
+      "elapsed_seconds": 12.329,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_control_demo_test_utils",
+      "evidence_source": "local_source_package",
+      "correct": false,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "smart_diffbot_msgs",
+      "ecosystem": "unknown",
+      "normalized_name": "smart_diffbot_msgs",
+      "confidence": 0.1,
+      "method": "llm",
+      "reason": "[rule: ros@0.55] The rosdep key 'smart_diffbot_msgs' was explicitly reported as not found in the standard rosdep sources (base.yaml, python.yaml, or rosdistro). Without a matching entry in these canonical repositories, it cannot be definitively classified as a pip package, an apt package, or a ROS 2 package based on",
+      "required_by": [
+        "smart_diffbot_navigation"
+      ],
+      "elapsed_seconds": 13.717,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "smart_diffbot_msgs",
+      "evidence_source": "local_source_package",
+      "correct": false,
+      "normalized_name_correct": true
+    }
+  ]
+}

@@ -1,0 +1,644 @@
+{
+  "model": "qwen3.5:4b",
+  "prompt_version": "v2",
+  "calls": [
+    {
+      "prompt": "System: You classify ROS 2 rosdep dependency keys that failed to resolve. Decide whether the key refers to a PyPI package (pip), a Debian/Ubuntu apt package (apt), or a ROS 2 package distributed via source or a ROS repository (ros). The input states that the key was not found in rosdep base.yaml, python.yaml or rosdistro. That is the reason you are being asked; it is NOT evidence about which ecosystem the key belongs to. A key is routinely absent from those files because the rosdep snapshot is older than the package, because the package ships from its own repository, or because the maintainer wrote an upstream name directly. Judge from the key's naming convention and from what you know about the upstream project, not from its absence. Answer 'unknown' only when the key gives you no basis to prefer one ecosystem over another, or when you do not recognise the name at all. If you can name the upstream project the key refers to, do not answer 'unknown'. Also give the normalized upstream package name: for pip give the PyPI distribution name, for apt the Debian package name, for ros the package name. Set confidence to how sure you are of the ecosystem you chose. Return JSON only with keys: ecosystem, normalized_name, confidence, reason. Allowed ecosystem values: ['pip', 'apt', 'ros', 'unknown']\n\nUser: {\"rosdep_key\": \"catkin\", \"required_by_packages\": [\"depthai\", \"foxglove_msgs\", \"behaviortree_cpp_v3\"], \"note\": \"This key was not found in rosdep base.yaml, python.yaml, or rosdistro.\"}",
+      "prompt_version": "v2",
+      "request_options": {
+        "temperature": 0,
+        "seed": 0,
+        "num_ctx": 4096,
+        "num_predict": 512
+      },
+      "elapsed_seconds": 16.195,
+      "raw_response": "{\n  \"ecosystem\": \"ros\",\n  \"normalized_name\": \"catkin\",\n  \"confidence\": 0.95,\n  \"reason\": \"The key 'catkin' is the canonical name for the Catkin build system, which is a core component of the ROS ecosystem (specifically ROS 1 and historically used in ROS 2 workspaces). It is not a Python package nor a standard Debian/Ubuntu apt package. Although it was absent from the provided rosdep files due to versioning or upstream naming conventions, its identity as a ROS build tool is unambiguous.\"\n}",
+      "eval_count": 127,
+      "prompt_eval_count": 352,
+      "total_duration_ns": 16191239307,
+      "done_reason": "stop",
+      "parsed": {
+        "ecosystem": "ros",
+        "normalized_name": "catkin",
+        "confidence": 0.95,
+        "reason": "The key 'catkin' is the canonical name for the Catkin build system, which is a core component of the ROS ecosystem (specifically ROS 1 and historically used in ROS 2 workspaces). It is not a Python package nor a standard Debian/Ubuntu apt package. Although it was absent from the provided rosdep files due to versioning or upstream naming conventions, its identity as a ROS build tool is unambiguous."
+      }
+    },
+    {
+      "prompt": "System: You classify ROS 2 rosdep dependency keys that failed to resolve. Decide whether the key refers to a PyPI package (pip), a Debian/Ubuntu apt package (apt), or a ROS 2 package distributed via source or a ROS repository (ros). The input states that the key was not found in rosdep base.yaml, python.yaml or rosdistro. That is the reason you are being asked; it is NOT evidence about which ecosystem the key belongs to. A key is routinely absent from those files because the rosdep snapshot is older than the package, because the package ships from its own repository, or because the maintainer wrote an upstream name directly. Judge from the key's naming convention and from what you know about the upstream project, not from its absence. Answer 'unknown' only when the key gives you no basis to prefer one ecosystem over another, or when you do not recognise the name at all. If you can name the upstream project the key refers to, do not answer 'unknown'. Also give the normalized upstream package name: for pip give the PyPI distribution name, for apt the Debian package name, for ros the package name. Set confidence to how sure you are of the ecosystem you chose. Return JSON only with keys: ecosystem, normalized_name, confidence, reason. Allowed ecosystem values: ['pip', 'apt', 'ros', 'unknown']\n\nUser: {\"rosdep_key\": \"gz-msgs10\", \"required_by_packages\": [\"ros_gz_sim\", \"ros_gz_bridge\"], \"note\": \"This key was not found in rosdep base.yaml, python.yaml, or rosdistro.\"}",
+      "prompt_version": "v2",
+      "request_options": {
+        "temperature": 0,
+        "seed": 0,
+        "num_ctx": 4096,
+        "num_predict": 512
+      },
+      "elapsed_seconds": 22.649,
+      "raw_response": "{\n  \"ecosystem\": \"pip\",\n  \"normalized_name\": \"gz-msgs\",\n  \"confidence\": 0.95,\n  \"reason\": \"The key 'gz-msgs10' follows the naming convention of ROS 2 packages (e.g., gz-sensors, gz-transport), but the specific suffix '10' and the context of being required by `ros_gz_sim` and `ros_gz_bridge` indicate it is a Python dependency for message serialization. The upstream project is Gazebo Simulation, which provides a Python package named 'gz-msgs' on PyPI. This package is commonly used in ROS 2 simulation environments to handle message definitions via the gz-msgs-py library. Since the rosdep snapshot likely predates this specific version or naming variant being resolved through pip, it appears as an unresolved key.\"\n}",
+      "eval_count": 183,
+      "prompt_eval_count": 348,
+      "total_duration_ns": 22646030473,
+      "done_reason": "stop",
+      "parsed": {
+        "ecosystem": "pip",
+        "normalized_name": "gz-msgs",
+        "confidence": 0.95,
+        "reason": "The key 'gz-msgs10' follows the naming convention of ROS 2 packages (e.g., gz-sensors, gz-transport), but the specific suffix '10' and the context of being required by `ros_gz_sim` and `ros_gz_bridge` indicate it is a Python dependency for message serialization. The upstream project is Gazebo Simulation, which provides a Python package named 'gz-msgs' on PyPI. This package is commonly used in ROS 2 simulation environments to handle message definitions via the gz-msgs-py library. Since the rosdep snapshot likely predates this specific version or naming variant being resolved through pip, it appears as an unresolved key."
+      }
+    },
+    {
+      "prompt": "System: You classify ROS 2 rosdep dependency keys that failed to resolve. Decide whether the key refers to a PyPI package (pip), a Debian/Ubuntu apt package (apt), or a ROS 2 package distributed via source or a ROS repository (ros). The input states that the key was not found in rosdep base.yaml, python.yaml or rosdistro. That is the reason you are being asked; it is NOT evidence about which ecosystem the key belongs to. A key is routinely absent from those files because the rosdep snapshot is older than the package, because the package ships from its own repository, or because the maintainer wrote an upstream name directly. Judge from the key's naming convention and from what you know about the upstream project, not from its absence. Answer 'unknown' only when the key gives you no basis to prefer one ecosystem over another, or when you do not recognise the name at all. If you can name the upstream project the key refers to, do not answer 'unknown'. Also give the normalized upstream package name: for pip give the PyPI distribution name, for apt the Debian package name, for ros the package name. Set confidence to how sure you are of the ecosystem you chose. Return JSON only with keys: ecosystem, normalized_name, confidence, reason. Allowed ecosystem values: ['pip', 'apt', 'ros', 'unknown']\n\nUser: {\"rosdep_key\": \"gz-sim8\", \"required_by_packages\": [\"ros_gz_sim\", \"gz_ros2_control\"], \"note\": \"This key was not found in rosdep base.yaml, python.yaml, or rosdistro.\"}",
+      "prompt_version": "v2",
+      "request_options": {
+        "temperature": 0,
+        "seed": 0,
+        "num_ctx": 4096,
+        "num_predict": 512
+      },
+      "elapsed_seconds": 19.236,
+      "raw_response": "{\n  \"ecosystem\": \"pip\",\n  \"normalized_name\": \"gz-sim8\",\n  \"confidence\": 0.95,\n  \"reason\": \"The key 'gz-sim8' follows the naming convention of a ROS 2 package (prefix 'gz-', version suffix), but it is absent from standard rosdep sources because it is distributed via its own upstream repository and not through the official ROS 2 packages or Python wheels. The required_by_packages list includes 'ros_gz_sim', which explicitly depends on this key, indicating that the dependency resolution mechanism expects a pip package named 'gz-sim8' to be installed locally or via a specific source rather than a standard apt or rosdep entry.\"\n}",
+      "eval_count": 154,
+      "prompt_eval_count": 347,
+      "total_duration_ns": 19233410791,
+      "done_reason": "stop",
+      "parsed": {
+        "ecosystem": "pip",
+        "normalized_name": "gz-sim8",
+        "confidence": 0.95,
+        "reason": "The key 'gz-sim8' follows the naming convention of a ROS 2 package (prefix 'gz-', version suffix), but it is absent from standard rosdep sources because it is distributed via its own upstream repository and not through the official ROS 2 packages or Python wheels. The required_by_packages list includes 'ros_gz_sim', which explicitly depends on this key, indicating that the dependency resolution mechanism expects a pip package named 'gz-sim8' to be installed locally or via a specific source rather than a standard apt or rosdep entry."
+      }
+    },
+    {
+      "prompt": "System: You classify ROS 2 rosdep dependency keys that failed to resolve. Decide whether the key refers to a PyPI package (pip), a Debian/Ubuntu apt package (apt), or a ROS 2 package distributed via source or a ROS repository (ros). The input states that the key was not found in rosdep base.yaml, python.yaml or rosdistro. That is the reason you are being asked; it is NOT evidence about which ecosystem the key belongs to. A key is routinely absent from those files because the rosdep snapshot is older than the package, because the package ships from its own repository, or because the maintainer wrote an upstream name directly. Judge from the key's naming convention and from what you know about the upstream project, not from its absence. Answer 'unknown' only when the key gives you no basis to prefer one ecosystem over another, or when you do not recognise the name at all. If you can name the upstream project the key refers to, do not answer 'unknown'. Also give the normalized upstream package name: for pip give the PyPI distribution name, for apt the Debian package name, for ros the package name. Set confidence to how sure you are of the ecosystem you chose. Return JSON only with keys: ecosystem, normalized_name, confidence, reason. Allowed ecosystem values: ['pip', 'apt', 'ros', 'unknown']\n\nUser: {\"rosdep_key\": \"gz-transport13\", \"required_by_packages\": [\"ros_gz_sim\", \"ros_gz_bridge\"], \"note\": \"This key was not found in rosdep base.yaml, python.yaml, or rosdistro.\"}",
+      "prompt_version": "v2",
+      "request_options": {
+        "temperature": 0,
+        "seed": 0,
+        "num_ctx": 4096,
+        "num_predict": 512
+      },
+      "elapsed_seconds": 16.984,
+      "raw_response": "{\n  \"ecosystem\": \"pip\",\n  \"normalized_name\": \"gz-transport\",\n  \"confidence\": 0.95,\n  \"reason\": \"The key 'gz-transport13' follows the naming convention of the Gazebo Transport library, which is a Python package distributed via PyPI (package name: gz-transport). The suffix '13' likely indicates a specific version or branch used by ROS 2 packages like ros_gz_sim and ros_gz_bridge. Since the core Gazebo ecosystem provides this as a Python dependency for ROS 2 simulation bridges, it is classified as pip.\"\n}",
+      "eval_count": 135,
+      "prompt_eval_count": 348,
+      "total_duration_ns": 16980982281,
+      "done_reason": "stop",
+      "parsed": {
+        "ecosystem": "pip",
+        "normalized_name": "gz-transport",
+        "confidence": 0.95,
+        "reason": "The key 'gz-transport13' follows the naming convention of the Gazebo Transport library, which is a Python package distributed via PyPI (package name: gz-transport). The suffix '13' likely indicates a specific version or branch used by ROS 2 packages like ros_gz_sim and ros_gz_bridge. Since the core Gazebo ecosystem provides this as a Python dependency for ROS 2 simulation bridges, it is classified as pip."
+      }
+    },
+    {
+      "prompt": "System: You classify ROS 2 rosdep dependency keys that failed to resolve. Decide whether the key refers to a PyPI package (pip), a Debian/Ubuntu apt package (apt), or a ROS 2 package distributed via source or a ROS repository (ros). The input states that the key was not found in rosdep base.yaml, python.yaml or rosdistro. That is the reason you are being asked; it is NOT evidence about which ecosystem the key belongs to. A key is routinely absent from those files because the rosdep snapshot is older than the package, because the package ships from its own repository, or because the maintainer wrote an upstream name directly. Judge from the key's naming convention and from what you know about the upstream project, not from its absence. Answer 'unknown' only when the key gives you no basis to prefer one ecosystem over another, or when you do not recognise the name at all. If you can name the upstream project the key refers to, do not answer 'unknown'. Also give the normalized upstream package name: for pip give the PyPI distribution name, for apt the Debian package name, for ros the package name. Set confidence to how sure you are of the ecosystem you chose. Return JSON only with keys: ecosystem, normalized_name, confidence, reason. Allowed ecosystem values: ['pip', 'apt', 'ros', 'unknown']\n\nUser: {\"rosdep_key\": \"message_generation\", \"required_by_packages\": [\"foxglove_msgs\"], \"note\": \"This key was not found in rosdep base.yaml, python.yaml, or rosdistro.\"}",
+      "prompt_version": "v2",
+      "request_options": {
+        "temperature": 0,
+        "seed": 0,
+        "num_ctx": 4096,
+        "num_predict": 512
+      },
+      "elapsed_seconds": 18.297,
+      "raw_response": "{\n  \"ecosystem\": \"ros\",\n  \"normalized_name\": \"message_generation\",\n  \"confidence\": 0.95,\n  \"reason\": \"The key 'message_generation' is a standard ROS 2 dependency used to generate C++ code for message definitions (e.g., from .msg files). It corresponds to the `rosidl_generator_cpp` package in the upstream source tree, which is part of the ROS 2 ecosystem. While it has Python bindings available on PyPI under the same name, its primary role and usage context here (required by `foxglove_msgs`, a ROS 2 package) indicate it is intended as a ROS dependency for code generation.\"\n}",
+      "eval_count": 146,
+      "prompt_eval_count": 339,
+      "total_duration_ns": 18294193994,
+      "done_reason": "stop",
+      "parsed": {
+        "ecosystem": "ros",
+        "normalized_name": "message_generation",
+        "confidence": 0.95,
+        "reason": "The key 'message_generation' is a standard ROS 2 dependency used to generate C++ code for message definitions (e.g., from .msg files). It corresponds to the `rosidl_generator_cpp` package in the upstream source tree, which is part of the ROS 2 ecosystem. While it has Python bindings available on PyPI under the same name, its primary role and usage context here (required by `foxglove_msgs`, a ROS 2 package) indicate it is intended as a ROS dependency for code generation."
+      }
+    },
+    {
+      "prompt": "System: You classify ROS 2 rosdep dependency keys that failed to resolve. Decide whether the key refers to a PyPI package (pip), a Debian/Ubuntu apt package (apt), or a ROS 2 package distributed via source or a ROS repository (ros). The input states that the key was not found in rosdep base.yaml, python.yaml or rosdistro. That is the reason you are being asked; it is NOT evidence about which ecosystem the key belongs to. A key is routinely absent from those files because the rosdep snapshot is older than the package, because the package ships from its own repository, or because the maintainer wrote an upstream name directly. Judge from the key's naming convention and from what you know about the upstream project, not from its absence. Answer 'unknown' only when the key gives you no basis to prefer one ecosystem over another, or when you do not recognise the name at all. If you can name the upstream project the key refers to, do not answer 'unknown'. Also give the normalized upstream package name: for pip give the PyPI distribution name, for apt the Debian package name, for ros the package name. Set confidence to how sure you are of the ecosystem you chose. Return JSON only with keys: ecosystem, normalized_name, confidence, reason. Allowed ecosystem values: ['pip', 'apt', 'ros', 'unknown']\n\nUser: {\"rosdep_key\": \"message_runtime\", \"required_by_packages\": [\"foxglove_msgs\"], \"note\": \"This key was not found in rosdep base.yaml, python.yaml, or rosdistro.\"}",
+      "prompt_version": "v2",
+      "request_options": {
+        "temperature": 0,
+        "seed": 0,
+        "num_ctx": 4096,
+        "num_predict": 512
+      },
+      "elapsed_seconds": 20.742,
+      "raw_response": "{\n  \"ecosystem\": \"unknown\",\n  \"normalized_name\": \"message_runtime\",\n  \"confidence\": 0.1,\n  \"reason\": \"The key 'message_runtime' does not match standard naming conventions for major ecosystems. It is not a known PyPI package (no equivalent to `message-runtime` or similar), nor a common Debian package name. While it resembles ROS 2 message types (e.g., `std_msgs::msg::MessageRuntime`), the lack of a clear upstream project name and the specific context of being absent from rosdep files suggests it might be an internal utility, a custom library, or a typo for a known package like `rclcpp_components` or similar. Without a recognizable upstream project to map to a specific ecosystem, I cannot confidently classify it.\"\n}",
+      "eval_count": 169,
+      "prompt_eval_count": 339,
+      "total_duration_ns": 20738680232,
+      "done_reason": "stop",
+      "parsed": {
+        "ecosystem": "unknown",
+        "normalized_name": "message_runtime",
+        "confidence": 0.1,
+        "reason": "The key 'message_runtime' does not match standard naming conventions for major ecosystems. It is not a known PyPI package (no equivalent to `message-runtime` or similar), nor a common Debian package name. While it resembles ROS 2 message types (e.g., `std_msgs::msg::MessageRuntime`), the lack of a clear upstream project name and the specific context of being absent from rosdep files suggests it might be an internal utility, a custom library, or a typo for a known package like `rclcpp_components` or similar. Without a recognizable upstream project to map to a specific ecosystem, I cannot confidently classify it."
+      }
+    },
+    {
+      "prompt": "System: You classify ROS 2 rosdep dependency keys that failed to resolve. Decide whether the key refers to a PyPI package (pip), a Debian/Ubuntu apt package (apt), or a ROS 2 package distributed via source or a ROS repository (ros). The input states that the key was not found in rosdep base.yaml, python.yaml or rosdistro. That is the reason you are being asked; it is NOT evidence about which ecosystem the key belongs to. A key is routinely absent from those files because the rosdep snapshot is older than the package, because the package ships from its own repository, or because the maintainer wrote an upstream name directly. Judge from the key's naming convention and from what you know about the upstream project, not from its absence. Answer 'unknown' only when the key gives you no basis to prefer one ecosystem over another, or when you do not recognise the name at all. If you can name the upstream project the key refers to, do not answer 'unknown'. Also give the normalized upstream package name: for pip give the PyPI distribution name, for apt the Debian package name, for ros the package name. Set confidence to how sure you are of the ecosystem you chose. Return JSON only with keys: ecosystem, normalized_name, confidence, reason. Allowed ecosystem values: ['pip', 'apt', 'ros', 'unknown']\n\nUser: {\"rosdep_key\": \"micro_ros_agent\", \"required_by_packages\": [\"linorobot2_bringup\"], \"note\": \"This key was not found in rosdep base.yaml, python.yaml, or rosdistro.\"}",
+      "prompt_version": "v2",
+      "request_options": {
+        "temperature": 0,
+        "seed": 0,
+        "num_ctx": 4096,
+        "num_predict": 512
+      },
+      "elapsed_seconds": 19.619,
+      "raw_response": "{\n  \"ecosystem\": \"unknown\",\n  \"normalized_name\": \"micro_ros_agent\",\n  \"confidence\": 0.5,\n  \"reason\": \"The key 'micro_ros_agent' does not match standard naming conventions for major ecosystems. It is not a known PyPI package (no equivalent on pypi.org), nor is it a standard Debian/Ubuntu apt package. While it resembles a ROS 2 agent name, there is no widely recognized upstream project or repository specifically named 'micro_ros_agent'. The absence from rosdep files suggests it might be a custom key, a typo for 'micro_ros' (which exists), or a very niche internal package. Without external verification of the specific upstream source, the ecosystem cannot be determined with high confidence.\"\n}",
+      "eval_count": 160,
+      "prompt_eval_count": 343,
+      "total_duration_ns": 19616319194,
+      "done_reason": "stop",
+      "parsed": {
+        "ecosystem": "unknown",
+        "normalized_name": "micro_ros_agent",
+        "confidence": 0.5,
+        "reason": "The key 'micro_ros_agent' does not match standard naming conventions for major ecosystems. It is not a known PyPI package (no equivalent on pypi.org), nor is it a standard Debian/Ubuntu apt package. While it resembles a ROS 2 agent name, there is no widely recognized upstream project or repository specifically named 'micro_ros_agent'. The absence from rosdep files suggests it might be a custom key, a typo for 'micro_ros' (which exists), or a very niche internal package. Without external verification of the specific upstream source, the ecosystem cannot be determined with high confidence."
+      }
+    },
+    {
+      "prompt": "System: You classify ROS 2 rosdep dependency keys that failed to resolve. Decide whether the key refers to a PyPI package (pip), a Debian/Ubuntu apt package (apt), or a ROS 2 package distributed via source or a ROS repository (ros). The input states that the key was not found in rosdep base.yaml, python.yaml or rosdistro. That is the reason you are being asked; it is NOT evidence about which ecosystem the key belongs to. A key is routinely absent from those files because the rosdep snapshot is older than the package, because the package ships from its own repository, or because the maintainer wrote an upstream name directly. Judge from the key's naming convention and from what you know about the upstream project, not from its absence. Answer 'unknown' only when the key gives you no basis to prefer one ecosystem over another, or when you do not recognise the name at all. If you can name the upstream project the key refers to, do not answer 'unknown'. Also give the normalized upstream package name: for pip give the PyPI distribution name, for apt the Debian package name, for ros the package name. Set confidence to how sure you are of the ecosystem you chose. Return JSON only with keys: ecosystem, normalized_name, confidence, reason. Allowed ecosystem values: ['pip', 'apt', 'ros', 'unknown']\n\nUser: {\"rosdep_key\": \"python3-pycollada\", \"required_by_packages\": [\"linorobot2_gazebo\"], \"note\": \"This key was not found in rosdep base.yaml, python.yaml, or rosdistro.\"}",
+      "prompt_version": "v2",
+      "request_options": {
+        "temperature": 0,
+        "seed": 0,
+        "num_ctx": 4096,
+        "num_predict": 512
+      },
+      "elapsed_seconds": 18.648,
+      "raw_response": "{\n  \"ecosystem\": \"pip\",\n  \"normalized_name\": \"pycollada\",\n  \"confidence\": 0.95,\n  \"reason\": \"The key 'python3-pycollada' follows the standard rosdep convention for Python packages (prefixing with 'python3-'). The upstream project is Pycollada, a popular Python library for loading COLLADA files, which is hosted on PyPI under the name 'pycollada'. While it can be installed via apt as 'python3-pycolada', the rosdep key explicitly includes the 'p' from 'pyc', matching the PyPI distribution name rather than the Debian package name.\"\n}",
+      "eval_count": 146,
+      "prompt_eval_count": 346,
+      "total_duration_ns": 18644241622,
+      "done_reason": "stop",
+      "parsed": {
+        "ecosystem": "pip",
+        "normalized_name": "pycollada",
+        "confidence": 0.95,
+        "reason": "The key 'python3-pycollada' follows the standard rosdep convention for Python packages (prefixing with 'python3-'). The upstream project is Pycollada, a popular Python library for loading COLLADA files, which is hosted on PyPI under the name 'pycollada'. While it can be installed via apt as 'python3-pycolada', the rosdep key explicitly includes the 'p' from 'pyc', matching the PyPI distribution name rather than the Debian package name."
+      }
+    },
+    {
+      "prompt": "System: You classify ROS 2 rosdep dependency keys that failed to resolve. Decide whether the key refers to a PyPI package (pip), a Debian/Ubuntu apt package (apt), or a ROS 2 package distributed via source or a ROS repository (ros). The input states that the key was not found in rosdep base.yaml, python.yaml or rosdistro. That is the reason you are being asked; it is NOT evidence about which ecosystem the key belongs to. A key is routinely absent from those files because the rosdep snapshot is older than the package, because the package ships from its own repository, or because the maintainer wrote an upstream name directly. Judge from the key's naming convention and from what you know about the upstream project, not from its absence. Answer 'unknown' only when the key gives you no basis to prefer one ecosystem over another, or when you do not recognise the name at all. If you can name the upstream project the key refers to, do not answer 'unknown'. Also give the normalized upstream package name: for pip give the PyPI distribution name, for apt the Debian package name, for ros the package name. Set confidence to how sure you are of the ecosystem you chose. Return JSON only with keys: ecosystem, normalized_name, confidence, reason. Allowed ecosystem values: ['pip', 'apt', 'ros', 'unknown']\n\nUser: {\"rosdep_key\": \"ros2_aruco_interfaces\", \"required_by_packages\": [\"smart_diffbot_navigation\", \"smart_diffbot_localization\"], \"note\": \"This key was not found in rosdep base.yaml, python.yaml, or rosdistro.\"}",
+      "prompt_version": "v2",
+      "request_options": {
+        "temperature": 0,
+        "seed": 0,
+        "num_ctx": 4096,
+        "num_predict": 512
+      },
+      "elapsed_seconds": 19.684,
+      "raw_response": "{\n  \"ecosystem\": \"ros\",\n  \"normalized_name\": \"aruco_interfaces\",\n  \"confidence\": 0.95,\n  \"reason\": \"The key 'ros2_aruco_interfaces' follows the standard ROS 2 rosdep naming convention (prefixing with 'ros2_' and using underscores instead of hyphens). The suffix '_interfaces' is a strong indicator that this refers to a package providing C++ interface definitions, which are typically distributed via ROS repositories (like the official aruco_msgs or similar packages) rather than as standalone Python pip packages or Debian apt packages. While the specific upstream project name might vary slightly (e.g., 'aruco_interfaces' vs 'aruco_msgs'), the ecosystem is clearly ROS 2.\"\n}",
+      "eval_count": 160,
+      "prompt_eval_count": 349,
+      "total_duration_ns": 19678460320,
+      "done_reason": "stop",
+      "parsed": {
+        "ecosystem": "ros",
+        "normalized_name": "aruco_interfaces",
+        "confidence": 0.95,
+        "reason": "The key 'ros2_aruco_interfaces' follows the standard ROS 2 rosdep naming convention (prefixing with 'ros2_' and using underscores instead of hyphens). The suffix '_interfaces' is a strong indicator that this refers to a package providing C++ interface definitions, which are typically distributed via ROS repositories (like the official aruco_msgs or similar packages) rather than as standalone Python pip packages or Debian apt packages. While the specific upstream project name might vary slightly (e.g., 'aruco_interfaces' vs 'aruco_msgs'), the ecosystem is clearly ROS 2."
+      }
+    },
+    {
+      "prompt": "System: You classify ROS 2 rosdep dependency keys that failed to resolve. Decide whether the key refers to a PyPI package (pip), a Debian/Ubuntu apt package (apt), or a ROS 2 package distributed via source or a ROS repository (ros). The input states that the key was not found in rosdep base.yaml, python.yaml or rosdistro. That is the reason you are being asked; it is NOT evidence about which ecosystem the key belongs to. A key is routinely absent from those files because the rosdep snapshot is older than the package, because the package ships from its own repository, or because the maintainer wrote an upstream name directly. Judge from the key's naming convention and from what you know about the upstream project, not from its absence. Answer 'unknown' only when the key gives you no basis to prefer one ecosystem over another, or when you do not recognise the name at all. If you can name the upstream project the key refers to, do not answer 'unknown'. Also give the normalized upstream package name: for pip give the PyPI distribution name, for apt the Debian package name, for ros the package name. Set confidence to how sure you are of the ecosystem you chose. Return JSON only with keys: ecosystem, normalized_name, confidence, reason. Allowed ecosystem values: ['pip', 'apt', 'ros', 'unknown']\n\nUser: {\"rosdep_key\": \"ros2_control_demo_description\", \"required_by_packages\": [\"ros2_control_demo_example_10\", \"ros2_control_demo_example_3\", \"ros2_control_demo_example_6\", \"ros2_control_demo_example_12\", \"ros2_control_demo_example_13\", \"ros2_control_demo_example_7\", \"ros2_control_demo_example_5\", \"ros2_control_demo_example_14\", \"ros2_control_demo_example_1\", \"ros2_control_demo_example_4\", \"ros2_control_demo_example_9\", \"ros2_control_demo_example_8\", \"ros2_control_demo_example_2\", \"ros2_control_demo_example_11\"], \"note\": \"This key was not found in rosdep base.yaml, python.yaml, or rosdistro.\"}",
+      "prompt_version": "v2",
+      "request_options": {
+        "temperature": 0,
+        "seed": 0,
+        "num_ctx": 4096,
+        "num_predict": 512
+      },
+      "elapsed_seconds": 17.681,
+      "raw_response": "{\n  \"ecosystem\": \"ros\",\n  \"normalized_name\": \"ros2_control_demo_description\",\n  \"confidence\": 0.95,\n  \"reason\": \"The key 'ros2_control_demo_description' follows the standard ROS 2 package naming convention (prefix 'ros2_' followed by a descriptive name). It refers to a specific demo description package within the ros2_control ecosystem, which is distributed via the official ROS repositories (like the ros2_control repository) rather than as a standalone PyPI or Debian package. The absence from the snapshot is likely due to the version being newer than the cached data.\"\n}",
+      "eval_count": 133,
+      "prompt_eval_count": 467,
+      "total_duration_ns": 17676786469,
+      "done_reason": "stop",
+      "parsed": {
+        "ecosystem": "ros",
+        "normalized_name": "ros2_control_demo_description",
+        "confidence": 0.95,
+        "reason": "The key 'ros2_control_demo_description' follows the standard ROS 2 package naming convention (prefix 'ros2_' followed by a descriptive name). It refers to a specific demo description package within the ros2_control ecosystem, which is distributed via the official ROS repositories (like the ros2_control repository) rather than as a standalone PyPI or Debian package. The absence from the snapshot is likely due to the version being newer than the cached data."
+      }
+    },
+    {
+      "prompt": "System: You classify ROS 2 rosdep dependency keys that failed to resolve. Decide whether the key refers to a PyPI package (pip), a Debian/Ubuntu apt package (apt), or a ROS 2 package distributed via source or a ROS repository (ros). The input states that the key was not found in rosdep base.yaml, python.yaml or rosdistro. That is the reason you are being asked; it is NOT evidence about which ecosystem the key belongs to. A key is routinely absent from those files because the rosdep snapshot is older than the package, because the package ships from its own repository, or because the maintainer wrote an upstream name directly. Judge from the key's naming convention and from what you know about the upstream project, not from its absence. Answer 'unknown' only when the key gives you no basis to prefer one ecosystem over another, or when you do not recognise the name at all. If you can name the upstream project the key refers to, do not answer 'unknown'. Also give the normalized upstream package name: for pip give the PyPI distribution name, for apt the Debian package name, for ros the package name. Set confidence to how sure you are of the ecosystem you chose. Return JSON only with keys: ecosystem, normalized_name, confidence, reason. Allowed ecosystem values: ['pip', 'apt', 'ros', 'unknown']\n\nUser: {\"rosdep_key\": \"ros2_control_demo_example_1\", \"required_by_packages\": [\"ros2_control_demo_example_15\", \"ros2_control_demos\"], \"note\": \"This key was not found in rosdep base.yaml, python.yaml, or rosdistro.\"}",
+      "prompt_version": "v2",
+      "request_options": {
+        "temperature": 0,
+        "seed": 0,
+        "num_ctx": 4096,
+        "num_predict": 512
+      },
+      "elapsed_seconds": 25.72,
+      "raw_response": "{\n  \"ecosystem\": \"unknown\",\n  \"normalized_name\": \"ros2_control_demo_example_1\",\n  \"confidence\": 0.5,\n  \"reason\": \"The key 'ros2_control_demo_example_1' follows a naming convention typical of ROS 2 packages (e.g., starting with 'ros2_', containing underscores, and resembling a demo package name). However, the provided note explicitly states that this key was not found in rosdep base.yaml, python.yaml, or rosdistro. While the absence suggests it might be a custom package shipped via source rather than a standard ROS 2 package, it is also possible that the maintainer defined a direct upstream dependency with this exact name (e.g., a Python library named 'ros2_control_demo_example_1' or a Debian package). Without knowing the specific project context or being able to verify the key against current repositories, there is insufficient basis to definitively classify it as pip, apt, or ros. Therefore, the classification is unknown.\"\n}",
+      "eval_count": 214,
+      "prompt_eval_count": 355,
+      "total_duration_ns": 25714821744,
+      "done_reason": "stop",
+      "parsed": {
+        "ecosystem": "unknown",
+        "normalized_name": "ros2_control_demo_example_1",
+        "confidence": 0.5,
+        "reason": "The key 'ros2_control_demo_example_1' follows a naming convention typical of ROS 2 packages (e.g., starting with 'ros2_', containing underscores, and resembling a demo package name). However, the provided note explicitly states that this key was not found in rosdep base.yaml, python.yaml, or rosdistro. While the absence suggests it might be a custom package shipped via source rather than a standard ROS 2 package, it is also possible that the maintainer defined a direct upstream dependency with this exact name (e.g., a Python library named 'ros2_control_demo_example_1' or a Debian package). Without knowing the specific project context or being able to verify the key against current repositories, there is insufficient basis to definitively classify it as pip, apt, or ros. Therefore, the classification is unknown."
+      }
+    },
+    {
+      "prompt": "System: You classify ROS 2 rosdep dependency keys that failed to resolve. Decide whether the key refers to a PyPI package (pip), a Debian/Ubuntu apt package (apt), or a ROS 2 package distributed via source or a ROS repository (ros). The input states that the key was not found in rosdep base.yaml, python.yaml or rosdistro. That is the reason you are being asked; it is NOT evidence about which ecosystem the key belongs to. A key is routinely absent from those files because the rosdep snapshot is older than the package, because the package ships from its own repository, or because the maintainer wrote an upstream name directly. Judge from the key's naming convention and from what you know about the upstream project, not from its absence. Answer 'unknown' only when the key gives you no basis to prefer one ecosystem over another, or when you do not recognise the name at all. If you can name the upstream project the key refers to, do not answer 'unknown'. Also give the normalized upstream package name: for pip give the PyPI distribution name, for apt the Debian package name, for ros the package name. Set confidence to how sure you are of the ecosystem you chose. Return JSON only with keys: ecosystem, normalized_name, confidence, reason. Allowed ecosystem values: ['pip', 'apt', 'ros', 'unknown']\n\nUser: {\"rosdep_key\": \"ros2_control_demo_example_10\", \"required_by_packages\": [\"ros2_control_demos\"], \"note\": \"This key was not found in rosdep base.yaml, python.yaml, or rosdistro.\"}",
+      "prompt_version": "v2",
+      "request_options": {
+        "temperature": 0,
+        "seed": 0,
+        "num_ctx": 4096,
+        "num_predict": 512
+      },
+      "elapsed_seconds": 22.206,
+      "raw_response": "{\n  \"ecosystem\": \"unknown\",\n  \"normalized_name\": \"ros2_control_demo_example_10\",\n  \"confidence\": 0.5,\n  \"reason\": \"The key 'ros2_control_demo_example_10' does not follow standard naming conventions for major ecosystems. It lacks the typical 'py-' prefix or versioning seen in PyPI packages, nor the specific Debian package naming patterns (often lowercase with underscores). While it resembles a ROS 2 demo name, there is no known upstream project or repository that distributes a package by this exact name. The absence from rosdep files suggests it might be a custom internal key, a typo for 'ros2_control_demo', or a package distributed via a non-standard mechanism where the upstream name does not match the key. Without external verification of an upstream source, the ecosystem cannot be determined with high confidence.\"\n}",
+      "eval_count": 184,
+      "prompt_eval_count": 346,
+      "total_duration_ns": 22199281007,
+      "done_reason": "stop",
+      "parsed": {
+        "ecosystem": "unknown",
+        "normalized_name": "ros2_control_demo_example_10",
+        "confidence": 0.5,
+        "reason": "The key 'ros2_control_demo_example_10' does not follow standard naming conventions for major ecosystems. It lacks the typical 'py-' prefix or versioning seen in PyPI packages, nor the specific Debian package naming patterns (often lowercase with underscores). While it resembles a ROS 2 demo name, there is no known upstream project or repository that distributes a package by this exact name. The absence from rosdep files suggests it might be a custom internal key, a typo for 'ros2_control_demo', or a package distributed via a non-standard mechanism where the upstream name does not match the key. Without external verification of an upstream source, the ecosystem cannot be determined with high confidence."
+      }
+    },
+    {
+      "prompt": "System: You classify ROS 2 rosdep dependency keys that failed to resolve. Decide whether the key refers to a PyPI package (pip), a Debian/Ubuntu apt package (apt), or a ROS 2 package distributed via source or a ROS repository (ros). The input states that the key was not found in rosdep base.yaml, python.yaml or rosdistro. That is the reason you are being asked; it is NOT evidence about which ecosystem the key belongs to. A key is routinely absent from those files because the rosdep snapshot is older than the package, because the package ships from its own repository, or because the maintainer wrote an upstream name directly. Judge from the key's naming convention and from what you know about the upstream project, not from its absence. Answer 'unknown' only when the key gives you no basis to prefer one ecosystem over another, or when you do not recognise the name at all. If you can name the upstream project the key refers to, do not answer 'unknown'. Also give the normalized upstream package name: for pip give the PyPI distribution name, for apt the Debian package name, for ros the package name. Set confidence to how sure you are of the ecosystem you chose. Return JSON only with keys: ecosystem, normalized_name, confidence, reason. Allowed ecosystem values: ['pip', 'apt', 'ros', 'unknown']\n\nUser: {\"rosdep_key\": \"ros2_control_demo_example_11\", \"required_by_packages\": [\"ros2_control_demos\"], \"note\": \"This key was not found in rosdep base.yaml, python.yaml, or rosdistro.\"}",
+      "prompt_version": "v2",
+      "request_options": {
+        "temperature": 0,
+        "seed": 0,
+        "num_ctx": 4096,
+        "num_predict": 512
+      },
+      "elapsed_seconds": 25.651,
+      "raw_response": "{\n  \"ecosystem\": \"unknown\",\n  \"normalized_name\": \"ros2_control_demo_example_11\",\n  \"confidence\": 0.5,\n  \"reason\": \"The key 'ros2_control_demo_example_11' follows a naming convention typical of ROS 2 packages (starting with 'ros2_', using underscores, and resembling a demo package name). However, the specific identifier 'example_11' is not a standard naming pattern for well-known upstream projects like `rclpy`, `ament_cmake`, or common control demos. Without being able to definitively map this key to a known PyPI distribution, a specific Debian package, or an existing ROS 2 package in the main repositories (like the official ros2_control repo), it is impossible to confirm the ecosystem with high confidence. The absence from standard files suggests it might be a custom local package, a very new release not yet in snapshots, or a typo, making a definitive classification risky.\"\n}",
+      "eval_count": 207,
+      "prompt_eval_count": 346,
+      "total_duration_ns": 25647595096,
+      "done_reason": "stop",
+      "parsed": {
+        "ecosystem": "unknown",
+        "normalized_name": "ros2_control_demo_example_11",
+        "confidence": 0.5,
+        "reason": "The key 'ros2_control_demo_example_11' follows a naming convention typical of ROS 2 packages (starting with 'ros2_', using underscores, and resembling a demo package name). However, the specific identifier 'example_11' is not a standard naming pattern for well-known upstream projects like `rclpy`, `ament_cmake`, or common control demos. Without being able to definitively map this key to a known PyPI distribution, a specific Debian package, or an existing ROS 2 package in the main repositories (like the official ros2_control repo), it is impossible to confirm the ecosystem with high confidence. The absence from standard files suggests it might be a custom local package, a very new release not yet in snapshots, or a typo, making a definitive classification risky."
+      }
+    },
+    {
+      "prompt": "System: You classify ROS 2 rosdep dependency keys that failed to resolve. Decide whether the key refers to a PyPI package (pip), a Debian/Ubuntu apt package (apt), or a ROS 2 package distributed via source or a ROS repository (ros). The input states that the key was not found in rosdep base.yaml, python.yaml or rosdistro. That is the reason you are being asked; it is NOT evidence about which ecosystem the key belongs to. A key is routinely absent from those files because the rosdep snapshot is older than the package, because the package ships from its own repository, or because the maintainer wrote an upstream name directly. Judge from the key's naming convention and from what you know about the upstream project, not from its absence. Answer 'unknown' only when the key gives you no basis to prefer one ecosystem over another, or when you do not recognise the name at all. If you can name the upstream project the key refers to, do not answer 'unknown'. Also give the normalized upstream package name: for pip give the PyPI distribution name, for apt the Debian package name, for ros the package name. Set confidence to how sure you are of the ecosystem you chose. Return JSON only with keys: ecosystem, normalized_name, confidence, reason. Allowed ecosystem values: ['pip', 'apt', 'ros', 'unknown']\n\nUser: {\"rosdep_key\": \"ros2_control_demo_example_12\", \"required_by_packages\": [\"ros2_control_demos\"], \"note\": \"This key was not found in rosdep base.yaml, python.yaml, or rosdistro.\"}",
+      "prompt_version": "v2",
+      "request_options": {
+        "temperature": 0,
+        "seed": 0,
+        "num_ctx": 4096,
+        "num_predict": 512
+      },
+      "elapsed_seconds": 23.667,
+      "raw_response": "{\n  \"ecosystem\": \"unknown\",\n  \"normalized_name\": \"ros2_control_demo_example_12\",\n  \"confidence\": 0.5,\n  \"reason\": \"The key 'ros2_control_demo_example_12' does not follow standard naming conventions for major ecosystems. It lacks the typical 'python-' prefix or versioning seen in PyPI packages, nor the specific Debian package naming patterns (often lowercase with underscores). While it resembles a ROS 2 demo name, there is no known upstream project or repository that distributes a package with this exact name. The absence from rosdep files suggests it might be a custom internal key, a typo for 'ros2_control_demo', or a package distributed via a non-standard mechanism where the upstream name does not match the key. Without external verification of an upstream source, no ecosystem can be confidently assigned.\"\n}",
+      "eval_count": 182,
+      "prompt_eval_count": 346,
+      "total_duration_ns": 23662282963,
+      "done_reason": "stop",
+      "parsed": {
+        "ecosystem": "unknown",
+        "normalized_name": "ros2_control_demo_example_12",
+        "confidence": 0.5,
+        "reason": "The key 'ros2_control_demo_example_12' does not follow standard naming conventions for major ecosystems. It lacks the typical 'python-' prefix or versioning seen in PyPI packages, nor the specific Debian package naming patterns (often lowercase with underscores). While it resembles a ROS 2 demo name, there is no known upstream project or repository that distributes a package with this exact name. The absence from rosdep files suggests it might be a custom internal key, a typo for 'ros2_control_demo', or a package distributed via a non-standard mechanism where the upstream name does not match the key. Without external verification of an upstream source, no ecosystem can be confidently assigned."
+      }
+    },
+    {
+      "prompt": "System: You classify ROS 2 rosdep dependency keys that failed to resolve. Decide whether the key refers to a PyPI package (pip), a Debian/Ubuntu apt package (apt), or a ROS 2 package distributed via source or a ROS repository (ros). The input states that the key was not found in rosdep base.yaml, python.yaml or rosdistro. That is the reason you are being asked; it is NOT evidence about which ecosystem the key belongs to. A key is routinely absent from those files because the rosdep snapshot is older than the package, because the package ships from its own repository, or because the maintainer wrote an upstream name directly. Judge from the key's naming convention and from what you know about the upstream project, not from its absence. Answer 'unknown' only when the key gives you no basis to prefer one ecosystem over another, or when you do not recognise the name at all. If you can name the upstream project the key refers to, do not answer 'unknown'. Also give the normalized upstream package name: for pip give the PyPI distribution name, for apt the Debian package name, for ros the package name. Set confidence to how sure you are of the ecosystem you chose. Return JSON only with keys: ecosystem, normalized_name, confidence, reason. Allowed ecosystem values: ['pip', 'apt', 'ros', 'unknown']\n\nUser: {\"rosdep_key\": \"ros2_control_demo_example_13\", \"required_by_packages\": [\"ros2_control_demos\"], \"note\": \"This key was not found in rosdep base.yaml, python.yaml, or rosdistro.\"}",
+      "prompt_version": "v2",
+      "request_options": {
+        "temperature": 0,
+        "seed": 0,
+        "num_ctx": 4096,
+        "num_predict": 512
+      },
+      "elapsed_seconds": 26.055,
+      "raw_response": "{\n  \"ecosystem\": \"unknown\",\n  \"normalized_name\": \"ros2_control_demo_example_13\",\n  \"confidence\": 0.5,\n  \"reason\": \"The key 'ros2_control_demo_example_13' follows a naming convention typical of ROS 2 packages (starting with 'ros2_', using underscores, and resembling a demo package name). However, the specific identifier 'example_13' is not a standard, well-known package name in the ros2_control or any major ROS 2 ecosystem. It appears to be a custom or internal example key rather than a canonical package name found in official repositories (like `ros2_control_demo`). Without knowing the specific upstream project this key maps to, it is impossible to determine if it refers to a pip package, an apt package, or a standard ROS package. The absence from rosdep files suggests it might be a custom key or a very new/unofficial package, making the ecosystem ambiguous.\"\n}",
+      "eval_count": 205,
+      "prompt_eval_count": 346,
+      "total_duration_ns": 26052042338,
+      "done_reason": "stop",
+      "parsed": {
+        "ecosystem": "unknown",
+        "normalized_name": "ros2_control_demo_example_13",
+        "confidence": 0.5,
+        "reason": "The key 'ros2_control_demo_example_13' follows a naming convention typical of ROS 2 packages (starting with 'ros2_', using underscores, and resembling a demo package name). However, the specific identifier 'example_13' is not a standard, well-known package name in the ros2_control or any major ROS 2 ecosystem. It appears to be a custom or internal example key rather than a canonical package name found in official repositories (like `ros2_control_demo`). Without knowing the specific upstream project this key maps to, it is impossible to determine if it refers to a pip package, an apt package, or a standard ROS package. The absence from rosdep files suggests it might be a custom key or a very new/unofficial package, making the ecosystem ambiguous."
+      }
+    },
+    {
+      "prompt": "System: You classify ROS 2 rosdep dependency keys that failed to resolve. Decide whether the key refers to a PyPI package (pip), a Debian/Ubuntu apt package (apt), or a ROS 2 package distributed via source or a ROS repository (ros). The input states that the key was not found in rosdep base.yaml, python.yaml or rosdistro. That is the reason you are being asked; it is NOT evidence about which ecosystem the key belongs to. A key is routinely absent from those files because the rosdep snapshot is older than the package, because the package ships from its own repository, or because the maintainer wrote an upstream name directly. Judge from the key's naming convention and from what you know about the upstream project, not from its absence. Answer 'unknown' only when the key gives you no basis to prefer one ecosystem over another, or when you do not recognise the name at all. If you can name the upstream project the key refers to, do not answer 'unknown'. Also give the normalized upstream package name: for pip give the PyPI distribution name, for apt the Debian package name, for ros the package name. Set confidence to how sure you are of the ecosystem you chose. Return JSON only with keys: ecosystem, normalized_name, confidence, reason. Allowed ecosystem values: ['pip', 'apt', 'ros', 'unknown']\n\nUser: {\"rosdep_key\": \"ros2_control_demo_example_14\", \"required_by_packages\": [\"ros2_control_demos\"], \"note\": \"This key was not found in rosdep base.yaml, python.yaml, or rosdistro.\"}",
+      "prompt_version": "v2",
+      "request_options": {
+        "temperature": 0,
+        "seed": 0,
+        "num_ctx": 4096,
+        "num_predict": 512
+      },
+      "elapsed_seconds": 22.864,
+      "raw_response": "{\n  \"ecosystem\": \"unknown\",\n  \"normalized_name\": \"ros2_control_demo_example_14\",\n  \"confidence\": 0.5,\n  \"reason\": \"The key 'ros2_control_demo_example_14' follows a naming convention typical of ROS 2 packages (starting with 'ros2_', using underscores, and resembling a demo package name). However, the specific identifier 'example_14' is not a standard naming pattern for well-known upstream projects like `rclpy`, `ament_cmake`, or common control libraries. It appears to be an internal or custom key used by the `ros2_control_demos` package rather than a direct reference to a public PyPI, apt, or ROS repository package. Without knowing the specific maintainer's naming convention or the exact upstream project this key maps to, it is impossible to definitively classify the ecosystem.\"\n}",
+      "eval_count": 189,
+      "prompt_eval_count": 346,
+      "total_duration_ns": 22860592655,
+      "done_reason": "stop",
+      "parsed": {
+        "ecosystem": "unknown",
+        "normalized_name": "ros2_control_demo_example_14",
+        "confidence": 0.5,
+        "reason": "The key 'ros2_control_demo_example_14' follows a naming convention typical of ROS 2 packages (starting with 'ros2_', using underscores, and resembling a demo package name). However, the specific identifier 'example_14' is not a standard naming pattern for well-known upstream projects like `rclpy`, `ament_cmake`, or common control libraries. It appears to be an internal or custom key used by the `ros2_control_demos` package rather than a direct reference to a public PyPI, apt, or ROS repository package. Without knowing the specific maintainer's naming convention or the exact upstream project this key maps to, it is impossible to definitively classify the ecosystem."
+      }
+    },
+    {
+      "prompt": "System: You classify ROS 2 rosdep dependency keys that failed to resolve. Decide whether the key refers to a PyPI package (pip), a Debian/Ubuntu apt package (apt), or a ROS 2 package distributed via source or a ROS repository (ros). The input states that the key was not found in rosdep base.yaml, python.yaml or rosdistro. That is the reason you are being asked; it is NOT evidence about which ecosystem the key belongs to. A key is routinely absent from those files because the rosdep snapshot is older than the package, because the package ships from its own repository, or because the maintainer wrote an upstream name directly. Judge from the key's naming convention and from what you know about the upstream project, not from its absence. Answer 'unknown' only when the key gives you no basis to prefer one ecosystem over another, or when you do not recognise the name at all. If you can name the upstream project the key refers to, do not answer 'unknown'. Also give the normalized upstream package name: for pip give the PyPI distribution name, for apt the Debian package name, for ros the package name. Set confidence to how sure you are of the ecosystem you chose. Return JSON only with keys: ecosystem, normalized_name, confidence, reason. Allowed ecosystem values: ['pip', 'apt', 'ros', 'unknown']\n\nUser: {\"rosdep_key\": \"ros2_control_demo_example_15\", \"required_by_packages\": [\"ros2_control_demos\"], \"note\": \"This key was not found in rosdep base.yaml, python.yaml, or rosdistro.\"}",
+      "prompt_version": "v2",
+      "request_options": {
+        "temperature": 0,
+        "seed": 0,
+        "num_ctx": 4096,
+        "num_predict": 512
+      },
+      "elapsed_seconds": 25.005,
+      "raw_response": "{\n  \"ecosystem\": \"unknown\",\n  \"normalized_name\": \"ros2_control_demo_example_15\",\n  \"confidence\": 0.0,\n  \"reason\": \"The key 'ros2_control_demo_example_15' does not follow standard naming conventions for PyPI packages (which typically use underscores and avoid starting with 'ros2_' unless it's a specific library name), Debian apt packages (which usually omit the 'ros2_' prefix or use different casing), or standard ROS 2 package names (which generally do not include version-like suffixes such as '_15' in the key itself). While it appears to be related to the ros2_control_demos ecosystem, the specific naming pattern suggests it might be a custom example script, a local build artifact, or a non-standard dependency that does not map to a known upstream project in any of the major ecosystems. Without knowing the exact upstream repository or package name, no confident classification can be made.\"\n}",
+      "eval_count": 205,
+      "prompt_eval_count": 346,
+      "total_duration_ns": 25000022761,
+      "done_reason": "stop",
+      "parsed": {
+        "ecosystem": "unknown",
+        "normalized_name": "ros2_control_demo_example_15",
+        "confidence": 0.0,
+        "reason": "The key 'ros2_control_demo_example_15' does not follow standard naming conventions for PyPI packages (which typically use underscores and avoid starting with 'ros2_' unless it's a specific library name), Debian apt packages (which usually omit the 'ros2_' prefix or use different casing), or standard ROS 2 package names (which generally do not include version-like suffixes such as '_15' in the key itself). While it appears to be related to the ros2_control_demos ecosystem, the specific naming pattern suggests it might be a custom example script, a local build artifact, or a non-standard dependency that does not map to a known upstream project in any of the major ecosystems. Without knowing the exact upstream repository or package name, no confident classification can be made."
+      }
+    },
+    {
+      "prompt": "System: You classify ROS 2 rosdep dependency keys that failed to resolve. Decide whether the key refers to a PyPI package (pip), a Debian/Ubuntu apt package (apt), or a ROS 2 package distributed via source or a ROS repository (ros). The input states that the key was not found in rosdep base.yaml, python.yaml or rosdistro. That is the reason you are being asked; it is NOT evidence about which ecosystem the key belongs to. A key is routinely absent from those files because the rosdep snapshot is older than the package, because the package ships from its own repository, or because the maintainer wrote an upstream name directly. Judge from the key's naming convention and from what you know about the upstream project, not from its absence. Answer 'unknown' only when the key gives you no basis to prefer one ecosystem over another, or when you do not recognise the name at all. If you can name the upstream project the key refers to, do not answer 'unknown'. Also give the normalized upstream package name: for pip give the PyPI distribution name, for apt the Debian package name, for ros the package name. Set confidence to how sure you are of the ecosystem you chose. Return JSON only with keys: ecosystem, normalized_name, confidence, reason. Allowed ecosystem values: ['pip', 'apt', 'ros', 'unknown']\n\nUser: {\"rosdep_key\": \"ros2_control_demo_example_2\", \"required_by_packages\": [\"ros2_control_demos\"], \"note\": \"This key was not found in rosdep base.yaml, python.yaml, or rosdistro.\"}",
+      "prompt_version": "v2",
+      "request_options": {
+        "temperature": 0,
+        "seed": 0,
+        "num_ctx": 4096,
+        "num_predict": 512
+      },
+      "elapsed_seconds": 24.316,
+      "raw_response": "{\n  \"ecosystem\": \"unknown\",\n  \"normalized_name\": \"ros2_control_demo_example_2\",\n  \"confidence\": 0.1,\n  \"reason\": \"The key 'ros2_control_demo_example_2' does not follow standard naming conventions for major ecosystems. It lacks the typical 'python-' prefix or versioning seen in PyPI packages, nor the specific Debian package naming patterns (often lowercase with underscores). While it resembles a ROS 2 demo name, there is no known upstream project or repository that distributes a package by this exact name. The absence from rosdep base.yaml, python.yaml, and rosdistro suggests it might be a custom internal key, a typo for 'ros2_control_demo', or a package distributed via a non-standard mechanism where the maintainer expects a direct lookup rather than a dependency resolution entry. Without external verification of an upstream project using this exact name, no ecosystem can be confidently assigned.\"\n}",
+      "eval_count": 198,
+      "prompt_eval_count": 345,
+      "total_duration_ns": 24312718831,
+      "done_reason": "stop",
+      "parsed": {
+        "ecosystem": "unknown",
+        "normalized_name": "ros2_control_demo_example_2",
+        "confidence": 0.1,
+        "reason": "The key 'ros2_control_demo_example_2' does not follow standard naming conventions for major ecosystems. It lacks the typical 'python-' prefix or versioning seen in PyPI packages, nor the specific Debian package naming patterns (often lowercase with underscores). While it resembles a ROS 2 demo name, there is no known upstream project or repository that distributes a package by this exact name. The absence from rosdep base.yaml, python.yaml, and rosdistro suggests it might be a custom internal key, a typo for 'ros2_control_demo', or a package distributed via a non-standard mechanism where the maintainer expects a direct lookup rather than a dependency resolution entry. Without external verification of an upstream project using this exact name, no ecosystem can be confidently assigned."
+      }
+    },
+    {
+      "prompt": "System: You classify ROS 2 rosdep dependency keys that failed to resolve. Decide whether the key refers to a PyPI package (pip), a Debian/Ubuntu apt package (apt), or a ROS 2 package distributed via source or a ROS repository (ros). The input states that the key was not found in rosdep base.yaml, python.yaml or rosdistro. That is the reason you are being asked; it is NOT evidence about which ecosystem the key belongs to. A key is routinely absent from those files because the rosdep snapshot is older than the package, because the package ships from its own repository, or because the maintainer wrote an upstream name directly. Judge from the key's naming convention and from what you know about the upstream project, not from its absence. Answer 'unknown' only when the key gives you no basis to prefer one ecosystem over another, or when you do not recognise the name at all. If you can name the upstream project the key refers to, do not answer 'unknown'. Also give the normalized upstream package name: for pip give the PyPI distribution name, for apt the Debian package name, for ros the package name. Set confidence to how sure you are of the ecosystem you chose. Return JSON only with keys: ecosystem, normalized_name, confidence, reason. Allowed ecosystem values: ['pip', 'apt', 'ros', 'unknown']\n\nUser: {\"rosdep_key\": \"ros2_control_demo_example_3\", \"required_by_packages\": [\"ros2_control_demos\"], \"note\": \"This key was not found in rosdep base.yaml, python.yaml, or rosdistro.\"}",
+      "prompt_version": "v2",
+      "request_options": {
+        "temperature": 0,
+        "seed": 0,
+        "num_ctx": 4096,
+        "num_predict": 512
+      },
+      "elapsed_seconds": 21.454,
+      "raw_response": "{\n  \"ecosystem\": \"unknown\",\n  \"normalized_name\": \"ros2_control_demo_example_3\",\n  \"confidence\": 0.5,\n  \"reason\": \"The key 'ros2_control_demo_example_3' follows a naming convention typical of ROS 2 packages (starting with 'ros2_', using underscores, and resembling a demo package name). However, the specific package name is highly non-standard for official ROS 2 repositories (which usually follow patterns like 'ros2_control_examples'). It appears to be a custom or internal key rather than an official upstream package name. Without knowing the exact upstream project this key maps to, it is impossible to determine if it refers to a pip package, an apt package, or a specific ROS repository package. Therefore, the ecosystem cannot be determined with sufficient confidence.\"\n}",
+      "eval_count": 173,
+      "prompt_eval_count": 345,
+      "total_duration_ns": 21451372834,
+      "done_reason": "stop",
+      "parsed": {
+        "ecosystem": "unknown",
+        "normalized_name": "ros2_control_demo_example_3",
+        "confidence": 0.5,
+        "reason": "The key 'ros2_control_demo_example_3' follows a naming convention typical of ROS 2 packages (starting with 'ros2_', using underscores, and resembling a demo package name). However, the specific package name is highly non-standard for official ROS 2 repositories (which usually follow patterns like 'ros2_control_examples'). It appears to be a custom or internal key rather than an official upstream package name. Without knowing the exact upstream project this key maps to, it is impossible to determine if it refers to a pip package, an apt package, or a specific ROS repository package. Therefore, the ecosystem cannot be determined with sufficient confidence."
+      }
+    },
+    {
+      "prompt": "System: You classify ROS 2 rosdep dependency keys that failed to resolve. Decide whether the key refers to a PyPI package (pip), a Debian/Ubuntu apt package (apt), or a ROS 2 package distributed via source or a ROS repository (ros). The input states that the key was not found in rosdep base.yaml, python.yaml or rosdistro. That is the reason you are being asked; it is NOT evidence about which ecosystem the key belongs to. A key is routinely absent from those files because the rosdep snapshot is older than the package, because the package ships from its own repository, or because the maintainer wrote an upstream name directly. Judge from the key's naming convention and from what you know about the upstream project, not from its absence. Answer 'unknown' only when the key gives you no basis to prefer one ecosystem over another, or when you do not recognise the name at all. If you can name the upstream project the key refers to, do not answer 'unknown'. Also give the normalized upstream package name: for pip give the PyPI distribution name, for apt the Debian package name, for ros the package name. Set confidence to how sure you are of the ecosystem you chose. Return JSON only with keys: ecosystem, normalized_name, confidence, reason. Allowed ecosystem values: ['pip', 'apt', 'ros', 'unknown']\n\nUser: {\"rosdep_key\": \"ros2_control_demo_example_4\", \"required_by_packages\": [\"ros2_control_demo_example_13\", \"ros2_control_demos\"], \"note\": \"This key was not found in rosdep base.yaml, python.yaml, or rosdistro.\"}",
+      "prompt_version": "v2",
+      "request_options": {
+        "temperature": 0,
+        "seed": 0,
+        "num_ctx": 4096,
+        "num_predict": 512
+      },
+      "elapsed_seconds": 21.59,
+      "raw_response": "{\n  \"ecosystem\": \"unknown\",\n  \"normalized_name\": \"ros2_control_demo_example_4\",\n  \"confidence\": 0.1,\n  \"reason\": \"The key 'ros2_control_demo_example_4' follows a naming convention typical of ROS 2 packages (prefixed with 'ros2_', containing underscores, and resembling a demo package name). However, the input explicitly states this key was not found in rosdep base.yaml, python.yaml, or rosdistro. While the absence suggests it might be a custom package shipped via source rather than a standard one, there is no specific upstream project name provided to confirm if it exists as a PyPI package, an apt package, or a ROS repository package. Without knowing the actual upstream distribution, I cannot definitively classify the ecosystem.\"\n}",
+      "eval_count": 171,
+      "prompt_eval_count": 355,
+      "total_duration_ns": 21586828874,
+      "done_reason": "stop",
+      "parsed": {
+        "ecosystem": "unknown",
+        "normalized_name": "ros2_control_demo_example_4",
+        "confidence": 0.1,
+        "reason": "The key 'ros2_control_demo_example_4' follows a naming convention typical of ROS 2 packages (prefixed with 'ros2_', containing underscores, and resembling a demo package name). However, the input explicitly states this key was not found in rosdep base.yaml, python.yaml, or rosdistro. While the absence suggests it might be a custom package shipped via source rather than a standard one, there is no specific upstream project name provided to confirm if it exists as a PyPI package, an apt package, or a ROS repository package. Without knowing the actual upstream distribution, I cannot definitively classify the ecosystem."
+      }
+    },
+    {
+      "prompt": "System: You classify ROS 2 rosdep dependency keys that failed to resolve. Decide whether the key refers to a PyPI package (pip), a Debian/Ubuntu apt package (apt), or a ROS 2 package distributed via source or a ROS repository (ros). The input states that the key was not found in rosdep base.yaml, python.yaml or rosdistro. That is the reason you are being asked; it is NOT evidence about which ecosystem the key belongs to. A key is routinely absent from those files because the rosdep snapshot is older than the package, because the package ships from its own repository, or because the maintainer wrote an upstream name directly. Judge from the key's naming convention and from what you know about the upstream project, not from its absence. Answer 'unknown' only when the key gives you no basis to prefer one ecosystem over another, or when you do not recognise the name at all. If you can name the upstream project the key refers to, do not answer 'unknown'. Also give the normalized upstream package name: for pip give the PyPI distribution name, for apt the Debian package name, for ros the package name. Set confidence to how sure you are of the ecosystem you chose. Return JSON only with keys: ecosystem, normalized_name, confidence, reason. Allowed ecosystem values: ['pip', 'apt', 'ros', 'unknown']\n\nUser: {\"rosdep_key\": \"ros2_control_demo_example_5\", \"required_by_packages\": [\"ros2_control_demo_example_15\", \"ros2_control_demo_example_13\", \"ros2_control_demos\"], \"note\": \"This key was not found in rosdep base.yaml, python.yaml, or rosdistro.\"}",
+      "prompt_version": "v2",
+      "request_options": {
+        "temperature": 0,
+        "seed": 0,
+        "num_ctx": 4096,
+        "num_predict": 512
+      },
+      "elapsed_seconds": 24.632,
+      "raw_response": "{\n  \"ecosystem\": \"unknown\",\n  \"normalized_name\": \"ros2_control_demo_example_5\",\n  \"confidence\": 0.1,\n  \"reason\": \"The key 'ros2_control_demo_example_5' follows a naming convention typical of ROS 2 packages (e.g., starting with 'ros2_', using underscores for separation). However, the specific name does not correspond to any known standard package in the ros2_control or similar major repositories. It appears to be a custom or very niche demo package that might exist only in a specific fork, a local repository, or as a generated example file rather than a distributable package with its own upstream source. Without knowing the exact upstream project name or repository URL, it is impossible to determine if this key refers to a pip package (unlikely given the 'ros2_' prefix), an apt package (highly unlikely for such specific demo names), or a ROS package from a non-standard source.\"\n}",
+      "eval_count": 202,
+      "prompt_eval_count": 365,
+      "total_duration_ns": 24629034605,
+      "done_reason": "stop",
+      "parsed": {
+        "ecosystem": "unknown",
+        "normalized_name": "ros2_control_demo_example_5",
+        "confidence": 0.1,
+        "reason": "The key 'ros2_control_demo_example_5' follows a naming convention typical of ROS 2 packages (e.g., starting with 'ros2_', using underscores for separation). However, the specific name does not correspond to any known standard package in the ros2_control or similar major repositories. It appears to be a custom or very niche demo package that might exist only in a specific fork, a local repository, or as a generated example file rather than a distributable package with its own upstream source. Without knowing the exact upstream project name or repository URL, it is impossible to determine if this key refers to a pip package (unlikely given the 'ros2_' prefix), an apt package (highly unlikely for such specific demo names), or a ROS package from a non-standard source."
+      }
+    },
+    {
+      "prompt": "System: You classify ROS 2 rosdep dependency keys that failed to resolve. Decide whether the key refers to a PyPI package (pip), a Debian/Ubuntu apt package (apt), or a ROS 2 package distributed via source or a ROS repository (ros). The input states that the key was not found in rosdep base.yaml, python.yaml or rosdistro. That is the reason you are being asked; it is NOT evidence about which ecosystem the key belongs to. A key is routinely absent from those files because the rosdep snapshot is older than the package, because the package ships from its own repository, or because the maintainer wrote an upstream name directly. Judge from the key's naming convention and from what you know about the upstream project, not from its absence. Answer 'unknown' only when the key gives you no basis to prefer one ecosystem over another, or when you do not recognise the name at all. If you can name the upstream project the key refers to, do not answer 'unknown'. Also give the normalized upstream package name: for pip give the PyPI distribution name, for apt the Debian package name, for ros the package name. Set confidence to how sure you are of the ecosystem you chose. Return JSON only with keys: ecosystem, normalized_name, confidence, reason. Allowed ecosystem values: ['pip', 'apt', 'ros', 'unknown']\n\nUser: {\"rosdep_key\": \"ros2_control_demo_example_6\", \"required_by_packages\": [\"ros2_control_demos\"], \"note\": \"This key was not found in rosdep base.yaml, python.yaml, or rosdistro.\"}",
+      "prompt_version": "v2",
+      "request_options": {
+        "temperature": 0,
+        "seed": 0,
+        "num_ctx": 4096,
+        "num_predict": 512
+      },
+      "elapsed_seconds": 21.913,
+      "raw_response": "{\n  \"ecosystem\": \"unknown\",\n  \"normalized_name\": \"ros2_control_demo_example_6\",\n  \"confidence\": 0.1,\n  \"reason\": \"The key 'ros2_control_demo_example_6' does not follow standard naming conventions for major ecosystems. It lacks the typical 'python-' prefix or versioning seen in PyPI packages, nor the specific Debian package naming patterns (often lowercase with hyphens). While it resembles a ROS 2 demo name, the absence from rosdistro and the specific suffix '_example_6' suggest it might be a custom internal key, a typo for 'ros2_control_demo', or a package distributed via a non-standard mechanism where the upstream project name is not easily identifiable. Without recognizing the specific upstream project, I cannot confidently assign it to pip, apt, or ros.\"\n}",
+      "eval_count": 179,
+      "prompt_eval_count": 345,
+      "total_duration_ns": 21910048448,
+      "done_reason": "stop",
+      "parsed": {
+        "ecosystem": "unknown",
+        "normalized_name": "ros2_control_demo_example_6",
+        "confidence": 0.1,
+        "reason": "The key 'ros2_control_demo_example_6' does not follow standard naming conventions for major ecosystems. It lacks the typical 'python-' prefix or versioning seen in PyPI packages, nor the specific Debian package naming patterns (often lowercase with hyphens). While it resembles a ROS 2 demo name, the absence from rosdistro and the specific suffix '_example_6' suggest it might be a custom internal key, a typo for 'ros2_control_demo', or a package distributed via a non-standard mechanism where the upstream project name is not easily identifiable. Without recognizing the specific upstream project, I cannot confidently assign it to pip, apt, or ros."
+      }
+    },
+    {
+      "prompt": "System: You classify ROS 2 rosdep dependency keys that failed to resolve. Decide whether the key refers to a PyPI package (pip), a Debian/Ubuntu apt package (apt), or a ROS 2 package distributed via source or a ROS repository (ros). The input states that the key was not found in rosdep base.yaml, python.yaml or rosdistro. That is the reason you are being asked; it is NOT evidence about which ecosystem the key belongs to. A key is routinely absent from those files because the rosdep snapshot is older than the package, because the package ships from its own repository, or because the maintainer wrote an upstream name directly. Judge from the key's naming convention and from what you know about the upstream project, not from its absence. Answer 'unknown' only when the key gives you no basis to prefer one ecosystem over another, or when you do not recognise the name at all. If you can name the upstream project the key refers to, do not answer 'unknown'. Also give the normalized upstream package name: for pip give the PyPI distribution name, for apt the Debian package name, for ros the package name. Set confidence to how sure you are of the ecosystem you chose. Return JSON only with keys: ecosystem, normalized_name, confidence, reason. Allowed ecosystem values: ['pip', 'apt', 'ros', 'unknown']\n\nUser: {\"rosdep_key\": \"ros2_control_demo_example_7\", \"required_by_packages\": [\"ros2_control_demos\"], \"note\": \"This key was not found in rosdep base.yaml, python.yaml, or rosdistro.\"}",
+      "prompt_version": "v2",
+      "request_options": {
+        "temperature": 0,
+        "seed": 0,
+        "num_ctx": 4096,
+        "num_predict": 512
+      },
+      "elapsed_seconds": 20.406,
+      "raw_response": "{\n  \"ecosystem\": \"unknown\",\n  \"normalized_name\": \"ros2_control_demo_example_7\",\n  \"confidence\": 0.1,\n  \"reason\": \"The key 'ros2_control_demo_example_7' does not follow standard naming conventions for major ecosystems. It lacks the typical 'python-' prefix or versioning seen in PyPI packages, nor the specific Debian package naming patterns (often lowercase with underscores). While it resembles a ROS 2 demo name, there is no widely known upstream project or repository specifically named exactly this string that would be distributed via a standard ROS repository entry. Without knowing the specific maintainer's convention or the exact content of the 'ros2_control_demos' package to verify if this is an internal alias, it cannot be confidently classified.\"\n}",
+      "eval_count": 167,
+      "prompt_eval_count": 345,
+      "total_duration_ns": 20401263746,
+      "done_reason": "stop",
+      "parsed": {
+        "ecosystem": "unknown",
+        "normalized_name": "ros2_control_demo_example_7",
+        "confidence": 0.1,
+        "reason": "The key 'ros2_control_demo_example_7' does not follow standard naming conventions for major ecosystems. It lacks the typical 'python-' prefix or versioning seen in PyPI packages, nor the specific Debian package naming patterns (often lowercase with underscores). While it resembles a ROS 2 demo name, there is no widely known upstream project or repository specifically named exactly this string that would be distributed via a standard ROS repository entry. Without knowing the specific maintainer's convention or the exact content of the 'ros2_control_demos' package to verify if this is an internal alias, it cannot be confidently classified."
+      }
+    },
+    {
+      "prompt": "System: You classify ROS 2 rosdep dependency keys that failed to resolve. Decide whether the key refers to a PyPI package (pip), a Debian/Ubuntu apt package (apt), or a ROS 2 package distributed via source or a ROS repository (ros). The input states that the key was not found in rosdep base.yaml, python.yaml or rosdistro. That is the reason you are being asked; it is NOT evidence about which ecosystem the key belongs to. A key is routinely absent from those files because the rosdep snapshot is older than the package, because the package ships from its own repository, or because the maintainer wrote an upstream name directly. Judge from the key's naming convention and from what you know about the upstream project, not from its absence. Answer 'unknown' only when the key gives you no basis to prefer one ecosystem over another, or when you do not recognise the name at all. If you can name the upstream project the key refers to, do not answer 'unknown'. Also give the normalized upstream package name: for pip give the PyPI distribution name, for apt the Debian package name, for ros the package name. Set confidence to how sure you are of the ecosystem you chose. Return JSON only with keys: ecosystem, normalized_name, confidence, reason. Allowed ecosystem values: ['pip', 'apt', 'ros', 'unknown']\n\nUser: {\"rosdep_key\": \"ros2_control_demo_example_8\", \"required_by_packages\": [\"ros2_control_demos\"], \"note\": \"This key was not found in rosdep base.yaml, python.yaml, or rosdistro.\"}",
+      "prompt_version": "v2",
+      "request_options": {
+        "temperature": 0,
+        "seed": 0,
+        "num_ctx": 4096,
+        "num_predict": 512
+      },
+      "elapsed_seconds": 21.371,
+      "raw_response": "{\n  \"ecosystem\": \"unknown\",\n  \"normalized_name\": \"ros2_control_demo_example_8\",\n  \"confidence\": 0.1,\n  \"reason\": \"The key 'ros2_control_demo_example_8' does not follow standard naming conventions for major ecosystems. It lacks the typical 'python-' prefix or versioning seen in PyPI packages, nor the specific Debian package naming patterns (often lowercase with underscores). While it resembles a ROS 2 demo name, the absence from rosdistro and base.yaml suggests it might be a custom internal key, a typo, or a package distributed via a non-standard mechanism where the upstream project name is not easily identifiable from the key alone. Without knowing the specific upstream repository or maintainer intent, no definitive ecosystem can be assigned.\"\n}",
+      "eval_count": 167,
+      "prompt_eval_count": 345,
+      "total_duration_ns": 21368413136,
+      "done_reason": "stop",
+      "parsed": {
+        "ecosystem": "unknown",
+        "normalized_name": "ros2_control_demo_example_8",
+        "confidence": 0.1,
+        "reason": "The key 'ros2_control_demo_example_8' does not follow standard naming conventions for major ecosystems. It lacks the typical 'python-' prefix or versioning seen in PyPI packages, nor the specific Debian package naming patterns (often lowercase with underscores). While it resembles a ROS 2 demo name, the absence from rosdistro and base.yaml suggests it might be a custom internal key, a typo, or a package distributed via a non-standard mechanism where the upstream project name is not easily identifiable from the key alone. Without knowing the specific upstream repository or maintainer intent, no definitive ecosystem can be assigned."
+      }
+    },
+    {
+      "prompt": "System: You classify ROS 2 rosdep dependency keys that failed to resolve. Decide whether the key refers to a PyPI package (pip), a Debian/Ubuntu apt package (apt), or a ROS 2 package distributed via source or a ROS repository (ros). The input states that the key was not found in rosdep base.yaml, python.yaml or rosdistro. That is the reason you are being asked; it is NOT evidence about which ecosystem the key belongs to. A key is routinely absent from those files because the rosdep snapshot is older than the package, because the package ships from its own repository, or because the maintainer wrote an upstream name directly. Judge from the key's naming convention and from what you know about the upstream project, not from its absence. Answer 'unknown' only when the key gives you no basis to prefer one ecosystem over another, or when you do not recognise the name at all. If you can name the upstream project the key refers to, do not answer 'unknown'. Also give the normalized upstream package name: for pip give the PyPI distribution name, for apt the Debian package name, for ros the package name. Set confidence to how sure you are of the ecosystem you chose. Return JSON only with keys: ecosystem, normalized_name, confidence, reason. Allowed ecosystem values: ['pip', 'apt', 'ros', 'unknown']\n\nUser: {\"rosdep_key\": \"ros2_control_demo_example_9\", \"required_by_packages\": [\"ros2_control_demos\"], \"note\": \"This key was not found in rosdep base.yaml, python.yaml, or rosdistro.\"}",
+      "prompt_version": "v2",
+      "request_options": {
+        "temperature": 0,
+        "seed": 0,
+        "num_ctx": 4096,
+        "num_predict": 512
+      },
+      "elapsed_seconds": 25.575,
+      "raw_response": "{\n  \"ecosystem\": \"unknown\",\n  \"normalized_name\": \"ros2_control_demo_example_9\",\n  \"confidence\": 0.1,\n  \"reason\": \"The key 'ros2_control_demo_example_9' does not follow standard naming conventions for major ecosystems. It lacks the typical hyphenated lowercase style of PyPI packages (e.g., ros2-control-demo), the specific Debian package naming patterns (usually just 'ros2-control'), or the standard ROS 2 package naming (which typically omits version-like suffixes in the key itself unless it's a specific demo variant, but even then, keys are usually shorter like 'ros2_control_demo'). The presence of underscores and the numeric suffix '_9' strongly suggests this is an internal identifier for a specific example or tutorial within the ros2_control_demos repository rather than a distributable package name found in standard repositories. Without knowing the exact upstream project that uses this specific key, it cannot be confidently mapped to pip, apt, or ros.\"\n}",
+      "eval_count": 214,
+      "prompt_eval_count": 345,
+      "total_duration_ns": 25571333147,
+      "done_reason": "stop",
+      "parsed": {
+        "ecosystem": "unknown",
+        "normalized_name": "ros2_control_demo_example_9",
+        "confidence": 0.1,
+        "reason": "The key 'ros2_control_demo_example_9' does not follow standard naming conventions for major ecosystems. It lacks the typical hyphenated lowercase style of PyPI packages (e.g., ros2-control-demo), the specific Debian package naming patterns (usually just 'ros2-control'), or the standard ROS 2 package naming (which typically omits version-like suffixes in the key itself unless it's a specific demo variant, but even then, keys are usually shorter like 'ros2_control_demo'). The presence of underscores and the numeric suffix '_9' strongly suggests this is an internal identifier for a specific example or tutorial within the ros2_control_demos repository rather than a distributable package name found in standard repositories. Without knowing the exact upstream project that uses this specific key, it cannot be confidently mapped to pip, apt, or ros."
+      }
+    },
+    {
+      "prompt": "System: You classify ROS 2 rosdep dependency keys that failed to resolve. Decide whether the key refers to a PyPI package (pip), a Debian/Ubuntu apt package (apt), or a ROS 2 package distributed via source or a ROS repository (ros). The input states that the key was not found in rosdep base.yaml, python.yaml or rosdistro. That is the reason you are being asked; it is NOT evidence about which ecosystem the key belongs to. A key is routinely absent from those files because the rosdep snapshot is older than the package, because the package ships from its own repository, or because the maintainer wrote an upstream name directly. Judge from the key's naming convention and from what you know about the upstream project, not from its absence. Answer 'unknown' only when the key gives you no basis to prefer one ecosystem over another, or when you do not recognise the name at all. If you can name the upstream project the key refers to, do not answer 'unknown'. Also give the normalized upstream package name: for pip give the PyPI distribution name, for apt the Debian package name, for ros the package name. Set confidence to how sure you are of the ecosystem you chose. Return JSON only with keys: ecosystem, normalized_name, confidence, reason. Allowed ecosystem values: ['pip', 'apt', 'ros', 'unknown']\n\nUser: {\"rosdep_key\": \"ros2_control_demo_test_utils\", \"required_by_packages\": [\"ros2_control_demo_example_1\"], \"note\": \"This key was not found in rosdep base.yaml, python.yaml, or rosdistro.\"}",
+      "prompt_version": "v2",
+      "request_options": {
+        "temperature": 0,
+        "seed": 0,
+        "num_ctx": 4096,
+        "num_predict": 512
+      },
+      "elapsed_seconds": 22.656,
+      "raw_response": "{\n  \"ecosystem\": \"unknown\",\n  \"normalized_name\": \"ros2_control_demo_test_utils\",\n  \"confidence\": 0.1,\n  \"reason\": \"The key 'ros2_control_demo_test_utils' follows the naming convention of ROS 2 packages (prefix 'ros2_', hyphenated components). However, it is highly likely that this is a custom or internal utility package specific to the 'ros2_control_demo_example_1' repository rather than a standard package distributed via a public ROS repository (like `ros`), PyPI, or apt. Since the key was explicitly noted as missing from rosdep base.yaml, python.yaml, and rosdistro, and there is no clear indication of an upstream project name or a standard distribution mechanism for this specific string, I cannot confidently classify it into one of the three supported ecosystems without risking misclassification of a private/internal tool.\"\n}",
+      "eval_count": 189,
+      "prompt_eval_count": 346,
+      "total_duration_ns": 22653255410,
+      "done_reason": "stop",
+      "parsed": {
+        "ecosystem": "unknown",
+        "normalized_name": "ros2_control_demo_test_utils",
+        "confidence": 0.1,
+        "reason": "The key 'ros2_control_demo_test_utils' follows the naming convention of ROS 2 packages (prefix 'ros2_', hyphenated components). However, it is highly likely that this is a custom or internal utility package specific to the 'ros2_control_demo_example_1' repository rather than a standard package distributed via a public ROS repository (like `ros`), PyPI, or apt. Since the key was explicitly noted as missing from rosdep base.yaml, python.yaml, and rosdistro, and there is no clear indication of an upstream project name or a standard distribution mechanism for this specific string, I cannot confidently classify it into one of the three supported ecosystems without risking misclassification of a private/internal tool."
+      }
+    },
+    {
+      "prompt": "System: You classify ROS 2 rosdep dependency keys that failed to resolve. Decide whether the key refers to a PyPI package (pip), a Debian/Ubuntu apt package (apt), or a ROS 2 package distributed via source or a ROS repository (ros). The input states that the key was not found in rosdep base.yaml, python.yaml or rosdistro. That is the reason you are being asked; it is NOT evidence about which ecosystem the key belongs to. A key is routinely absent from those files because the rosdep snapshot is older than the package, because the package ships from its own repository, or because the maintainer wrote an upstream name directly. Judge from the key's naming convention and from what you know about the upstream project, not from its absence. Answer 'unknown' only when the key gives you no basis to prefer one ecosystem over another, or when you do not recognise the name at all. If you can name the upstream project the key refers to, do not answer 'unknown'. Also give the normalized upstream package name: for pip give the PyPI distribution name, for apt the Debian package name, for ros the package name. Set confidence to how sure you are of the ecosystem you chose. Return JSON only with keys: ecosystem, normalized_name, confidence, reason. Allowed ecosystem values: ['pip', 'apt', 'ros', 'unknown']\n\nUser: {\"rosdep_key\": \"rosidl_pycommon\", \"required_by_packages\": [\"rosidl_generator_rs\"], \"note\": \"This key was not found in rosdep base.yaml, python.yaml, or rosdistro.\"}",
+      "prompt_version": "v2",
+      "request_options": {
+        "temperature": 0,
+        "seed": 0,
+        "num_ctx": 4096,
+        "num_predict": 512
+      },
+      "elapsed_seconds": 17.571,
+      "raw_response": "{\n  \"ecosystem\": \"pip\",\n  \"normalized_name\": \"rosidl_pycommon\",\n  \"confidence\": 0.95,\n  \"reason\": \"The key 'rosidl_pycommon' follows the naming convention of Python packages (lowercase with underscores) and corresponds to a specific package in the ROS 2 ecosystem that provides Python bindings for common ROSIDL types. It is distributed via PyPI under the name 'rosidl_pycommon'. While it is used by ROS 2 tools, it is not an apt package nor a native ROS 2 library installed directly from a source repository in the same way; it is a dependency resolved through pip.\"\n}",
+      "eval_count": 142,
+      "prompt_eval_count": 341,
+      "total_duration_ns": 17568826172,
+      "done_reason": "stop",
+      "parsed": {
+        "ecosystem": "pip",
+        "normalized_name": "rosidl_pycommon",
+        "confidence": 0.95,
+        "reason": "The key 'rosidl_pycommon' follows the naming convention of Python packages (lowercase with underscores) and corresponds to a specific package in the ROS 2 ecosystem that provides Python bindings for common ROSIDL types. It is distributed via PyPI under the name 'rosidl_pycommon'. While it is used by ROS 2 tools, it is not an apt package nor a native ROS 2 library installed directly from a source repository in the same way; it is a dependency resolved through pip."
+      }
+    },
+    {
+      "prompt": "System: You classify ROS 2 rosdep dependency keys that failed to resolve. Decide whether the key refers to a PyPI package (pip), a Debian/Ubuntu apt package (apt), or a ROS 2 package distributed via source or a ROS repository (ros). The input states that the key was not found in rosdep base.yaml, python.yaml or rosdistro. That is the reason you are being asked; it is NOT evidence about which ecosystem the key belongs to. A key is routinely absent from those files because the rosdep snapshot is older than the package, because the package ships from its own repository, or because the maintainer wrote an upstream name directly. Judge from the key's naming convention and from what you know about the upstream project, not from its absence. Answer 'unknown' only when the key gives you no basis to prefer one ecosystem over another, or when you do not recognise the name at all. If you can name the upstream project the key refers to, do not answer 'unknown'. Also give the normalized upstream package name: for pip give the PyPI distribution name, for apt the Debian package name, for ros the package name. Set confidence to how sure you are of the ecosystem you chose. Return JSON only with keys: ecosystem, normalized_name, confidence, reason. Allowed ecosystem values: ['pip', 'apt', 'ros', 'unknown']\n\nUser: {\"rosdep_key\": \"roslib\", \"required_by_packages\": [\"behaviortree_cpp_v3\"], \"note\": \"This key was not found in rosdep base.yaml, python.yaml, or rosdistro.\"}",
+      "prompt_version": "v2",
+      "request_options": {
+        "temperature": 0,
+        "seed": 0,
+        "num_ctx": 4096,
+        "num_predict": 512
+      },
+      "elapsed_seconds": 20.803,
+      "raw_response": "{\n  \"ecosystem\": \"unknown\",\n  \"normalized_name\": \"roslib\",\n  \"confidence\": 0.5,\n  \"reason\": \"The key 'roslib' is not a standard ROS package name (which typically start with 'rcl', 'std_msgs', etc.), nor is it a common PyPI or Apt package name. While 'roslib' sounds like it could be a Python library for ROS, there is no well-known upstream project by that exact name in the major ecosystems. It could be a custom internal library, a typo for 'roslib2' (a known Python package), or a specific package from a niche repository. Without further context or recognition of the upstream project, it is safer to classify this as unknown rather than making an assumption about its ecosystem.\"\n}",
+      "eval_count": 169,
+      "prompt_eval_count": 342,
+      "total_duration_ns": 20800316026,
+      "done_reason": "stop",
+      "parsed": {
+        "ecosystem": "unknown",
+        "normalized_name": "roslib",
+        "confidence": 0.5,
+        "reason": "The key 'roslib' is not a standard ROS package name (which typically start with 'rcl', 'std_msgs', etc.), nor is it a common PyPI or Apt package name. While 'roslib' sounds like it could be a Python library for ROS, there is no well-known upstream project by that exact name in the major ecosystems. It could be a custom internal library, a typo for 'roslib2' (a known Python package), or a specific package from a niche repository. Without further context or recognition of the upstream project, it is safer to classify this as unknown rather than making an assumption about its ecosystem."
+      }
+    },
+    {
+      "prompt": "System: You classify ROS 2 rosdep dependency keys that failed to resolve. Decide whether the key refers to a PyPI package (pip), a Debian/Ubuntu apt package (apt), or a ROS 2 package distributed via source or a ROS repository (ros). The input states that the key was not found in rosdep base.yaml, python.yaml or rosdistro. That is the reason you are being asked; it is NOT evidence about which ecosystem the key belongs to. A key is routinely absent from those files because the rosdep snapshot is older than the package, because the package ships from its own repository, or because the maintainer wrote an upstream name directly. Judge from the key's naming convention and from what you know about the upstream project, not from its absence. Answer 'unknown' only when the key gives you no basis to prefer one ecosystem over another, or when you do not recognise the name at all. If you can name the upstream project the key refers to, do not answer 'unknown'. Also give the normalized upstream package name: for pip give the PyPI distribution name, for apt the Debian package name, for ros the package name. Set confidence to how sure you are of the ecosystem you chose. Return JSON only with keys: ecosystem, normalized_name, confidence, reason. Allowed ecosystem values: ['pip', 'apt', 'ros', 'unknown']\n\nUser: {\"rosdep_key\": \"smart_diffbot_msgs\", \"required_by_packages\": [\"smart_diffbot_navigation\"], \"note\": \"This key was not found in rosdep base.yaml, python.yaml, or rosdistro.\"}",
+      "prompt_version": "v2",
+      "request_options": {
+        "temperature": 0,
+        "seed": 0,
+        "num_ctx": 4096,
+        "num_predict": 512
+      },
+      "elapsed_seconds": 20.867,
+      "raw_response": "{\n  \"ecosystem\": \"unknown\",\n  \"normalized_name\": \"unknown\",\n  \"confidence\": 0.1,\n  \"reason\": \"The key 'smart_diffbot_msgs' follows the standard ROS 2 naming convention for message packages (suffix '_msgs'). However, the absence from rosdep base.yaml, python.yaml, and rosdistro indicates it is likely not a standard package in the main repositories or has a non-standard upstream name. While 'diffbot' suggests a Python library, the specific key format strongly implies a ROS 2 message definition rather than a standalone pip package or apt package. Without access to the specific source repository of 'smart_diffbot_navigation' to verify if this is a custom local package or a missing upstream definition, it is impossible to definitively classify the ecosystem with high confidence.\"\n}",
+      "eval_count": 173,
+      "prompt_eval_count": 341,
+      "total_duration_ns": 20864658939,
+      "done_reason": "stop",
+      "parsed": {
+        "ecosystem": "unknown",
+        "normalized_name": "unknown",
+        "confidence": 0.1,
+        "reason": "The key 'smart_diffbot_msgs' follows the standard ROS 2 naming convention for message packages (suffix '_msgs'). However, the absence from rosdep base.yaml, python.yaml, and rosdistro indicates it is likely not a standard package in the main repositories or has a non-standard upstream name. While 'diffbot' suggests a Python library, the specific key format strongly implies a ROS 2 message definition rather than a standalone pip package or apt package. Without access to the specific source repository of 'smart_diffbot_navigation' to verify if this is a custom local package or a missing upstream definition, it is impossible to definitively classify the ecosystem with high confidence."
+      }
+    }
+  ]
+}

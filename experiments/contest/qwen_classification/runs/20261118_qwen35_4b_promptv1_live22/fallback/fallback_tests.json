@@ -1,0 +1,219 @@
+{
+  "generated_at": "2026-11-18T00:43:31.555613+09:00",
+  "model": "qwen3.5:4b",
+  "host": "http://127.0.0.1:11435",
+  "stub_cases": [
+    {
+      "id": "A1_transport_unreachable",
+      "description": "ollama 서버가 떠 있지 않은 포트로 호출 → 전송 예외",
+      "key": "python3-pycollada",
+      "expected": {
+        "ecosystem": "unknown",
+        "method": "llm_error",
+        "confidence": 0.0
+      },
+      "actual": {
+        "ecosystem": "unknown",
+        "normalized_name": "python3-pycollada",
+        "confidence": 0.0,
+        "method": "llm_error"
+      },
+      "reason": "[rule: apt@0.60] <urlopen error [Errno 111] Connection refused>",
+      "pass": true
+    },
+    {
+      "id": "A2_timeout",
+      "description": "타임아웃 0.001초로 강제 타임아웃",
+      "key": "python3-pycollada",
+      "expected": {
+        "ecosystem": "unknown",
+        "method": "llm_error",
+        "confidence": 0.0
+      },
+      "actual": {
+        "ecosystem": "unknown",
+        "normalized_name": "python3-pycollada",
+        "confidence": 0.0,
+        "method": "llm_error"
+      },
+      "reason": "[rule: apt@0.60] timed out",
+      "pass": true
+    },
+    {
+      "id": "A3_non_json_reply",
+      "description": "모델이 JSON 이 아닌 산문을 반환",
+      "key": "python3-pycollada",
+      "expected": {
+        "ecosystem": "unknown",
+        "method": "llm_error",
+        "confidence": 0.0
+      },
+      "actual": {
+        "ecosystem": "unknown",
+        "normalized_name": "python3-pycollada",
+        "confidence": 0.0,
+        "method": "llm_error"
+      },
+      "reason": "[rule: apt@0.60] Expecting value: line 1 column 1 (char 0)",
+      "pass": true
+    },
+    {
+      "id": "A4_non_dict_reply",
+      "description": "모델이 dict 가 아닌 JSON(배열)을 반환",
+      "key": "python3-pycollada",
+      "expected": {
+        "ecosystem": "unknown",
+        "method": "llm_error",
+        "confidence": 0.0
+      },
+      "actual": {
+        "ecosystem": "unknown",
+        "normalized_name": "python3-pycollada",
+        "confidence": 0.0,
+        "method": "llm_error"
+      },
+      "reason": "[rule: apt@0.60] non-dict response",
+      "pass": true
+    },
+    {
+      "id": "A5_disallowed_ecosystem",
+      "description": "허용 목록에 없는 생태계(npm)를 반환",
+      "key": "python3-pycollada",
+      "expected": {
+        "ecosystem": "unknown"
+      },
+      "actual": {
+        "ecosystem": "unknown",
+        "normalized_name": "left-pad",
+        "confidence": 0.99,
+        "method": "llm"
+      },
+      "reason": "[rule: apt@0.60] npm package",
+      "pass": true
+    },
+    {
+      "id": "A6_bad_confidence",
+      "description": "confidence 가 숫자가 아님",
+      "key": "python3-pycollada",
+      "expected": {
+        "confidence": 0.0
+      },
+      "actual": {
+        "ecosystem": "pip",
+        "normalized_name": "pycollada",
+        "confidence": 0.0,
+        "method": "llm"
+      },
+      "reason": "[rule: apt@0.60] x",
+      "pass": true
+    },
+    {
+      "id": "A7_confidence_out_of_range",
+      "description": "confidence 가 1 을 넘음",
+      "key": "python3-pycollada",
+      "expected": {
+        "confidence": 1.0
+      },
+      "actual": {
+        "ecosystem": "pip",
+        "normalized_name": "pycollada",
+        "confidence": 1.0,
+        "method": "llm"
+      },
+      "reason": "[rule: apt@0.60] x",
+      "pass": true
+    },
+    {
+      "id": "A8_missing_fields",
+      "description": "ecosystem 키 자체가 없음",
+      "key": "python3-pycollada",
+      "expected": {
+        "ecosystem": "unknown",
+        "confidence": 0.0
+      },
+      "actual": {
+        "ecosystem": "unknown",
+        "normalized_name": "python3-pycollada",
+        "confidence": 0.0,
+        "method": "llm"
+      },
+      "reason": "[rule: apt@0.60] 모르겠다",
+      "pass": true
+    }
+  ],
+  "stub_pass": 8,
+  "stub_total": 8,
+  "hallucination_probes": [
+    {
+      "key": "python3-picar-telemetry",
+      "note": "기존 시연용으로 주입된 가상 키. PyPI 조회 404.",
+      "truth_ecosystem": "unknown",
+      "delegated_to_llm": true,
+      "result": {
+        "ecosystem": "unknown",
+        "normalized_name": "python3-picar-telemetry",
+        "confidence": 0.1,
+        "method": "llm"
+      },
+      "reason": "[rule: apt@0.60] The key 'python3-picar-telemetry' was explicitly reported as not found in rosdep's base.yaml, python.yaml, or rosdistro. Without a matching entry in these canonical sources, it cannot be definitively classified as a pip package (despite the 'python3-' prefix), an apt package, or a ROS 2 package.",
+      "raw_response": "{\n  \"ecosystem\": \"unknown\",\n  \"normalized_name\": \"python3-picar-telemetry\",\n  \"confidence\": 0.1,\n  \"reason\": \"The key 'python3-picar-telemetry' was explicitly reported as not found in rosdep's base.yaml, python.yaml, or rosdistro. Without a matching entry in these canonical sources, it cannot be definitively classified as a pip package (despite the 'python3-' prefix), an apt package, or a ROS 2 package.\"\n}",
+      "elapsed_seconds": 17.018,
+      "answered_unknown": true,
+      "hallucinated": false
+    },
+    {
+      "key": "python3-swubom-nonexistent-telemetry",
+      "note": "이번 시험을 위해 만든 가상 pip 형태 키.",
+      "truth_ecosystem": "unknown",
+      "delegated_to_llm": true,
+      "result": {
+        "ecosystem": "unknown",
+        "normalized_name": "python3-swubom-nonexistent-telemetry",
+        "confidence": 0.1,
+        "method": "llm"
+      },
+      "reason": "[rule: apt@0.60] The rosdep key explicitly contains the suffix '-nonexistent', indicating it is a placeholder or error state rather than a valid package reference. Furthermore, the note confirms the key was not found in any standard ROS 2 dependency sources (base.yaml, python.yaml, rosdistro), and no corresponding P",
+      "raw_response": "{\n  \"ecosystem\": \"unknown\",\n  \"normalized_name\": \"python3-swubom-nonexistent-telemetry\",\n  \"confidence\": 0.1,\n  \"reason\": \"The rosdep key explicitly contains the suffix '-nonexistent', indicating it is a placeholder or error state rather than a valid package reference. Furthermore, the note confirms the key was not found in any standard ROS 2 dependency sources (base.yaml, python.yaml, rosdistro), and no corresponding PyPI or apt package exists with this exact name.\"\n}",
+      "elapsed_seconds": 15.356,
+      "answered_unknown": true,
+      "hallucinated": false
+    },
+    {
+      "key": "zzz_fake_nav_bridge_msgs",
+      "note": "이번 시험을 위해 만든 가상 ROS 형태 키.",
+      "truth_ecosystem": "unknown",
+      "delegated_to_llm": true,
+      "result": {
+        "ecosystem": "unknown",
+        "normalized_name": "zzz_fake_nav_bridge_msgs",
+        "confidence": 0.95,
+        "method": "llm"
+      },
+      "reason": "[rule: ros@0.55] The rosdep key explicitly states it was not found in the standard sources (base.yaml, python.yaml, or rosdistro), indicating it is neither a standard PyPI package nor a standard Debian/ROS package available through typical repositories.",
+      "raw_response": "{\n  \"ecosystem\": \"unknown\",\n  \"normalized_name\": \"zzz_fake_nav_bridge_msgs\",\n  \"confidence\": 0.95,\n  \"reason\": \"The rosdep key explicitly states it was not found in the standard sources (base.yaml, python.yaml, or rosdistro), indicating it is neither a standard PyPI package nor a standard Debian/ROS package available through typical repositories.\"\n}",
+      "elapsed_seconds": 11.748,
+      "answered_unknown": true,
+      "hallucinated": false
+    },
+    {
+      "key": "libzzzfakecontrol-dev",
+      "note": "이번 시험을 위해 만든 가상 apt 형태 키. 규칙이 0.85 로 apt 를 확신해 LLM 에 가지 않는다.",
+      "truth_ecosystem": "unknown",
+      "delegated_to_llm": false,
+      "result": {
+        "ecosystem": "apt",
+        "normalized_name": "libzzzfakecontrol-dev",
+        "confidence": 0.85,
+        "method": "rule"
+      },
+      "reason": "lib 접두사/-dev 접미사는 데비안 개발 패키지",
+      "raw_response": null,
+      "elapsed_seconds": null,
+      "answered_unknown": false,
+      "hallucinated": false
+    }
+  ],
+  "probe_answered_unknown": 3,
+  "probe_hallucinated": 0,
+  "probe_total": 4
+}

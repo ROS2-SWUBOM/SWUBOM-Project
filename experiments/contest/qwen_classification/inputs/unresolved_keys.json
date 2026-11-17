@@ -1,0 +1,365 @@
+{
+  "collected_by": "tools_contest/collect_unresolved_keys.py",
+  "roots": [
+    "/home/swubom/ws",
+    "/home/swubom/ros2_ws",
+    "/home/swubom/picar_ros2_ws",
+    "/opt/ros/humble"
+  ],
+  "rosdep_snapshot": {
+    "base.yaml": 1274,
+    "python.yaml": 1314,
+    "rosdistro_humble.json": 2199
+  },
+  "condition_env": {
+    "ROS_VERSION": "2",
+    "ROS_DISTRO": "humble",
+    "ROS_PYTHON_VERSION": "3",
+    "GZ_VERSION": ""
+  },
+  "include_unmet_conditions": false,
+  "package_xml_scanned": 531,
+  "unresolved_count": 22,
+  "skipped_unmet_conditions": {
+    "gz-msgs10": [
+      {
+        "tag": "depend",
+        "condition": "$GZ_VERSION == harmonic",
+        "package": "ros_gz_sim"
+      },
+      {
+        "tag": "depend",
+        "condition": "$GZ_VERSION == harmonic",
+        "package": "ros_gz_bridge"
+      }
+    ],
+    "gz-sim8": [
+      {
+        "tag": "depend",
+        "condition": "$GZ_VERSION == harmonic",
+        "package": "ros_gz_sim"
+      },
+      {
+        "tag": "depend",
+        "condition": "$GZ_VERSION == harmonic",
+        "package": "gz_ros2_control"
+      }
+    ],
+    "gz-transport13": [
+      {
+        "tag": "depend",
+        "condition": "$GZ_VERSION == harmonic",
+        "package": "ros_gz_sim"
+      },
+      {
+        "tag": "depend",
+        "condition": "$GZ_VERSION == harmonic",
+        "package": "ros_gz_bridge"
+      }
+    ],
+    "rosidl_pycommon": [
+      {
+        "tag": "test_depend",
+        "condition": "$ROS_DISTRO > humble",
+        "package": "rosidl_generator_rs"
+      }
+    ],
+    "catkin": [
+      {
+        "tag": "exec_depend",
+        "condition": "$ROS_VERSION == 1",
+        "package": "depthai"
+      },
+      {
+        "tag": "buildtool_depend",
+        "condition": "$ROS_VERSION == 1",
+        "package": "foxglove_msgs"
+      },
+      {
+        "tag": "buildtool_depend",
+        "condition": "$ROS_VERSION == 1",
+        "package": "behaviortree_cpp_v3"
+      }
+    ],
+    "message_generation": [
+      {
+        "tag": "build_depend",
+        "condition": "$ROS_VERSION == 1",
+        "package": "foxglove_msgs"
+      }
+    ],
+    "message_runtime": [
+      {
+        "tag": "exec_depend",
+        "condition": "$ROS_VERSION == 1",
+        "package": "foxglove_msgs"
+      }
+    ],
+    "roslib": [
+      {
+        "tag": "depend",
+        "condition": "$ROS_VERSION == 1",
+        "package": "behaviortree_cpp_v3"
+      }
+    ]
+  },
+  "skipped_count": 8,
+  "items": [
+    {
+      "key": "micro_ros_agent",
+      "required_by": [
+        "linorobot2_bringup"
+      ],
+      "evidence_package_xml": [
+        "/home/swubom/ws/linorobot2/src/linorobot2/linorobot2_bringup/package.xml"
+      ],
+      "conditions": []
+    },
+    {
+      "key": "python3-opencv-contrib-python",
+      "required_by": [
+        "linorobot2_gazebo"
+      ],
+      "evidence_package_xml": [
+        "/home/swubom/ws/linorobot2/src/linorobot2/linorobot2_gazebo/package.xml"
+      ],
+      "conditions": []
+    },
+    {
+      "key": "python3-pycollada",
+      "required_by": [
+        "linorobot2_gazebo"
+      ],
+      "evidence_package_xml": [
+        "/home/swubom/ws/linorobot2/src/linorobot2/linorobot2_gazebo/package.xml"
+      ],
+      "conditions": []
+    },
+    {
+      "key": "ros2_aruco_interfaces",
+      "required_by": [
+        "smart_diffbot_navigation",
+        "smart_diffbot_localization"
+      ],
+      "evidence_package_xml": [
+        "/home/swubom/ws/smart_diffbot/src/smart_diffbot/smart_diffbot_navigation/package.xml",
+        "/home/swubom/ws/smart_diffbot/src/smart_diffbot/smart_diffbot_localization/package.xml"
+      ],
+      "conditions": []
+    },
+    {
+      "key": "ros2_control_demo_description",
+      "required_by": [
+        "ros2_control_demo_example_10",
+        "ros2_control_demo_example_3",
+        "ros2_control_demo_example_6",
+        "ros2_control_demo_example_12",
+        "ros2_control_demo_example_13",
+        "ros2_control_demo_example_7",
+        "ros2_control_demo_example_5",
+        "ros2_control_demo_example_14",
+        "ros2_control_demo_example_1",
+        "ros2_control_demo_example_4",
+        "ros2_control_demo_example_9",
+        "ros2_control_demo_example_8",
+        "ros2_control_demo_example_2",
+        "ros2_control_demo_example_11"
+      ],
+      "evidence_package_xml": [
+        "/home/swubom/ws/ros2_control_demos/src/ros2_control_demos/example_10/package.xml",
+        "/home/swubom/ws/ros2_control_demos/src/ros2_control_demos/example_3/package.xml",
+        "/home/swubom/ws/ros2_control_demos/src/ros2_control_demos/example_6/package.xml",
+        "/home/swubom/ws/ros2_control_demos/src/ros2_control_demos/example_12/package.xml",
+        "/home/swubom/ws/ros2_control_demos/src/ros2_control_demos/example_13/package.xml",
+        "/home/swubom/ws/ros2_control_demos/src/ros2_control_demos/example_7/package.xml",
+        "/home/swubom/ws/ros2_control_demos/src/ros2_control_demos/example_5/package.xml",
+        "/home/swubom/ws/ros2_control_demos/src/ros2_control_demos/example_14/package.xml",
+        "/home/swubom/ws/ros2_control_demos/src/ros2_control_demos/example_1/package.xml",
+        "/home/swubom/ws/ros2_control_demos/src/ros2_control_demos/example_4/package.xml",
+        "/home/swubom/ws/ros2_control_demos/src/ros2_control_demos/example_9/package.xml",
+        "/home/swubom/ws/ros2_control_demos/src/ros2_control_demos/example_8/package.xml",
+        "/home/swubom/ws/ros2_control_demos/src/ros2_control_demos/example_2/package.xml",
+        "/home/swubom/ws/ros2_control_demos/src/ros2_control_demos/example_11/package.xml"
+      ],
+      "conditions": []
+    },
+    {
+      "key": "ros2_control_demo_example_1",
+      "required_by": [
+        "ros2_control_demo_example_15",
+        "ros2_control_demos"
+      ],
+      "evidence_package_xml": [
+        "/home/swubom/ws/ros2_control_demos/src/ros2_control_demos/example_15/package.xml",
+        "/home/swubom/ws/ros2_control_demos/src/ros2_control_demos/ros2_control_demos/package.xml"
+      ],
+      "conditions": []
+    },
+    {
+      "key": "ros2_control_demo_example_10",
+      "required_by": [
+        "ros2_control_demos"
+      ],
+      "evidence_package_xml": [
+        "/home/swubom/ws/ros2_control_demos/src/ros2_control_demos/ros2_control_demos/package.xml"
+      ],
+      "conditions": []
+    },
+    {
+      "key": "ros2_control_demo_example_11",
+      "required_by": [
+        "ros2_control_demos"
+      ],
+      "evidence_package_xml": [
+        "/home/swubom/ws/ros2_control_demos/src/ros2_control_demos/ros2_control_demos/package.xml"
+      ],
+      "conditions": []
+    },
+    {
+      "key": "ros2_control_demo_example_12",
+      "required_by": [
+        "ros2_control_demos"
+      ],
+      "evidence_package_xml": [
+        "/home/swubom/ws/ros2_control_demos/src/ros2_control_demos/ros2_control_demos/package.xml"
+      ],
+      "conditions": []
+    },
+    {
+      "key": "ros2_control_demo_example_13",
+      "required_by": [
+        "ros2_control_demos"
+      ],
+      "evidence_package_xml": [
+        "/home/swubom/ws/ros2_control_demos/src/ros2_control_demos/ros2_control_demos/package.xml"
+      ],
+      "conditions": []
+    },
+    {
+      "key": "ros2_control_demo_example_14",
+      "required_by": [
+        "ros2_control_demos"
+      ],
+      "evidence_package_xml": [
+        "/home/swubom/ws/ros2_control_demos/src/ros2_control_demos/ros2_control_demos/package.xml"
+      ],
+      "conditions": []
+    },
+    {
+      "key": "ros2_control_demo_example_15",
+      "required_by": [
+        "ros2_control_demos"
+      ],
+      "evidence_package_xml": [
+        "/home/swubom/ws/ros2_control_demos/src/ros2_control_demos/ros2_control_demos/package.xml"
+      ],
+      "conditions": []
+    },
+    {
+      "key": "ros2_control_demo_example_2",
+      "required_by": [
+        "ros2_control_demos"
+      ],
+      "evidence_package_xml": [
+        "/home/swubom/ws/ros2_control_demos/src/ros2_control_demos/ros2_control_demos/package.xml"
+      ],
+      "conditions": []
+    },
+    {
+      "key": "ros2_control_demo_example_3",
+      "required_by": [
+        "ros2_control_demos"
+      ],
+      "evidence_package_xml": [
+        "/home/swubom/ws/ros2_control_demos/src/ros2_control_demos/ros2_control_demos/package.xml"
+      ],
+      "conditions": []
+    },
+    {
+      "key": "ros2_control_demo_example_4",
+      "required_by": [
+        "ros2_control_demo_example_13",
+        "ros2_control_demos"
+      ],
+      "evidence_package_xml": [
+        "/home/swubom/ws/ros2_control_demos/src/ros2_control_demos/example_13/package.xml",
+        "/home/swubom/ws/ros2_control_demos/src/ros2_control_demos/ros2_control_demos/package.xml"
+      ],
+      "conditions": []
+    },
+    {
+      "key": "ros2_control_demo_example_5",
+      "required_by": [
+        "ros2_control_demo_example_15",
+        "ros2_control_demo_example_13",
+        "ros2_control_demos"
+      ],
+      "evidence_package_xml": [
+        "/home/swubom/ws/ros2_control_demos/src/ros2_control_demos/example_15/package.xml",
+        "/home/swubom/ws/ros2_control_demos/src/ros2_control_demos/example_13/package.xml",
+        "/home/swubom/ws/ros2_control_demos/src/ros2_control_demos/ros2_control_demos/package.xml"
+      ],
+      "conditions": []
+    },
+    {
+      "key": "ros2_control_demo_example_6",
+      "required_by": [
+        "ros2_control_demos"
+      ],
+      "evidence_package_xml": [
+        "/home/swubom/ws/ros2_control_demos/src/ros2_control_demos/ros2_control_demos/package.xml"
+      ],
+      "conditions": []
+    },
+    {
+      "key": "ros2_control_demo_example_7",
+      "required_by": [
+        "ros2_control_demos"
+      ],
+      "evidence_package_xml": [
+        "/home/swubom/ws/ros2_control_demos/src/ros2_control_demos/ros2_control_demos/package.xml"
+      ],
+      "conditions": []
+    },
+    {
+      "key": "ros2_control_demo_example_8",
+      "required_by": [
+        "ros2_control_demos"
+      ],
+      "evidence_package_xml": [
+        "/home/swubom/ws/ros2_control_demos/src/ros2_control_demos/ros2_control_demos/package.xml"
+      ],
+      "conditions": []
+    },
+    {
+      "key": "ros2_control_demo_example_9",
+      "required_by": [
+        "ros2_control_demos"
+      ],
+      "evidence_package_xml": [
+        "/home/swubom/ws/ros2_control_demos/src/ros2_control_demos/ros2_control_demos/package.xml"
+      ],
+      "conditions": []
+    },
+    {
+      "key": "ros2_control_demo_test_utils",
+      "required_by": [
+        "ros2_control_demo_example_1"
+      ],
+      "evidence_package_xml": [
+        "/home/swubom/ws/ros2_control_demos/src/ros2_control_demos/example_1/package.xml"
+      ],
+      "conditions": []
+    },
+    {
+      "key": "smart_diffbot_msgs",
+      "required_by": [
+        "smart_diffbot_navigation"
+      ],
+      "evidence_package_xml": [
+        "/home/swubom/ws/smart_diffbot/src/smart_diffbot/smart_diffbot_navigation/package.xml"
+      ],
+      "conditions": []
+    }
+  ]
+}

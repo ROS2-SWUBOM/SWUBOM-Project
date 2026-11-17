@@ -1,0 +1,115 @@
+{
+  "purpose": "이번 측정이 '어느 브랜치의 어느 코드'를 돌린 것인지 확인한 기록",
+  "verified_at": "2026-11-17T23:57:48+09:00",
+  "verified_how": "git fetch --all 직후, origin 원격 브랜치 전수 대상",
+  "module": "ros2_sbom/resolver/unknown_dependency_classifier.py",
+  "run": {
+    "branch": "feature/week6-seyeon-final",
+    "commit": "6c348a1",
+    "note": "runs/*/run_meta.json 의 machine.git_commit 과 일치"
+  },
+  "run_branch_is_newest_remote": true,
+  "remote_branches_by_recency": [
+    {
+      "date": "2026-11-15",
+      "branch": "origin/feature/week6-seyeon-final"
+    },
+    {
+      "date": "2026-11-12",
+      "branch": "origin/feature/week6-minseo-integration"
+    },
+    {
+      "date": "2026-11-11",
+      "branch": "origin/feature/euna-scts"
+    },
+    {
+      "date": "2026-11-08",
+      "branch": "origin/feature/crg_v2-week5"
+    },
+    {
+      "date": "2026-11-06",
+      "branch": "origin/feature/week4-reconcile"
+    },
+    {
+      "date": "2026-10-27",
+      "branch": "origin/feature/week4-nav2-v2"
+    }
+  ],
+  "module_blob_in_worktree": "83665af5bb9d889cc16a72b76e0047a0291a2d36",
+  "module_blob_identical_across_branches_having_it": true,
+  "branches_having_module": [
+    {
+      "branch": "origin/backend",
+      "blob": "83665af5bb9d889cc16a72b76e0047a0291a2d36"
+    },
+    {
+      "branch": "origin/feature/crg-semantics-week2",
+      "blob": "83665af5bb9d889cc16a72b76e0047a0291a2d36"
+    },
+    {
+      "branch": "origin/feature/crg_v2-week5",
+      "blob": "83665af5bb9d889cc16a72b76e0047a0291a2d36"
+    },
+    {
+      "branch": "origin/feature/dashboard-v2",
+      "blob": "83665af5bb9d889cc16a72b76e0047a0291a2d36"
+    },
+    {
+      "branch": "origin/feature/euna-scts",
+      "blob": "83665af5bb9d889cc16a72b76e0047a0291a2d36"
+    },
+    {
+      "branch": "origin/feature/week2-reconcile",
+      "blob": "83665af5bb9d889cc16a72b76e0047a0291a2d36"
+    },
+    {
+      "branch": "origin/feature/week3-baseline-approval",
+      "blob": "83665af5bb9d889cc16a72b76e0047a0291a2d36"
+    },
+    {
+      "branch": "origin/feature/week3-reconcile",
+      "blob": "83665af5bb9d889cc16a72b76e0047a0291a2d36"
+    },
+    {
+      "branch": "origin/feature/week4-nav2-v2",
+      "blob": "83665af5bb9d889cc16a72b76e0047a0291a2d36"
+    },
+    {
+      "branch": "origin/feature/week4-reconcile",
+      "blob": "83665af5bb9d889cc16a72b76e0047a0291a2d36"
+    },
+    {
+      "branch": "origin/feature/week6-minseo-integration",
+      "blob": "83665af5bb9d889cc16a72b76e0047a0291a2d36"
+    },
+    {
+      "branch": "origin/feature/week6-seyeon-final",
+      "blob": "83665af5bb9d889cc16a72b76e0047a0291a2d36"
+    }
+  ],
+  "branches_without_module": [
+    "origin/0713_LimitAdjustment",
+    "origin/Stage2-v.1",
+    "origin/banda59",
+    "origin/cve-matching",
+    "origin/euna",
+    "origin/feature/cpp-interface",
+    "origin/feature/dashboard",
+    "origin/fix/rosdep-resolver",
+    "origin/main",
+    "origin/sbom/setup",
+    "origin/wogml"
+  ],
+  "origin_main_has_module": false,
+  "origin_main_tip_date": "2026-05-26",
+  "commits_touching_module": [
+    {
+      "commit": "be242f8",
+      "date": "2026-08-13",
+      "author": "violetkim33",
+      "subject": "feat(resolver): rosdep 미해석 의존성 키의 생태계 분류기 추가"
+    }
+  ],
+  "code_importing_module_any_branch": [],
+  "conclusion": "측정은 원격 최신 브랜치(feature/week6-seyeon-final, 2026-11-15)의 코드로 수행했다. 모듈을 가진 12개 브랜치에서 blob 해시가 전부 동일하고(83665af5bb9d…), 추가 커밋 이후 수정 이력이 없다. 따라서 다른 브랜치 기준으로 재측정할 필요가 없다."
+}

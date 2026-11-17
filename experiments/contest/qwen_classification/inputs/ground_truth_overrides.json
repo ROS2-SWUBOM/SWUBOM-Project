@@ -1,0 +1,12 @@
+{
+  "note": "자동 근거 사슬(로컬 소스 → upstream rosdep → rosdistro → PyPI)로 판정되지 않아 사람이 직접 근거를 확인하고 지정한 항목.",
+  "overrides": {
+    "micro_ros_agent": {
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "micro_ros_agent",
+      "evidence_source": "manual_upstream_repo",
+      "evidence_detail": "https://raw.githubusercontent.com/micro-ROS/micro-ROS-Agent/kilted/micro_ros_agent/package.xml 의 <name>micro_ros_agent</name> (version 6.1.1). rosdistro Humble 인덱스에는 없고 micro-ROS 저장소에서 소스로 배포된다.",
+      "checked_on": "2026-11-17"
+    }
+  }
+}

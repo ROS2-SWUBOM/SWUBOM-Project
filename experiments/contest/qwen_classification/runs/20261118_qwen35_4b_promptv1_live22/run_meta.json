@@ -1,0 +1,59 @@
+{
+  "started_at": "2026-11-18T00:35:11.589923+09:00",
+  "finished_at": "2026-11-18T00:40:59.592339+09:00",
+  "wall_seconds": 348.0,
+  "input_file": "experiments/contest/qwen_classification/inputs/unresolved_keys.json",
+  "truth_file": "experiments/contest/qwen_classification/inputs/ground_truth.json",
+  "classifier": "ros2_sbom/resolver/unknown_dependency_classifier.py::classify_dependency",
+  "classifier_modified": false,
+  "rule_confidence_threshold": 0.75,
+  "model": "qwen3.5:4b",
+  "prompt_version": "v1",
+  "prompt_source": "ros2_sbom/resolver/unknown_dependency_classifier.py::LLM_SYSTEM_PROMPT",
+  "ollama_host": "http://127.0.0.1:11435",
+  "ollama_server_version": "0.40.16",
+  "model_details": {
+    "family": "qwen35",
+    "parameter_size": "4.2B",
+    "quantization_level": "Q4_K_M",
+    "format": "gguf",
+    "digest": null
+  },
+  "decoding": {
+    "temperature": 0,
+    "seed": 0,
+    "num_ctx": 4096,
+    "num_predict": 512,
+    "think": false
+  },
+  "delegated_to_llm": [
+    "micro_ros_agent",
+    "python3-pycollada",
+    "ros2_aruco_interfaces",
+    "ros2_control_demo_description",
+    "ros2_control_demo_example_1",
+    "ros2_control_demo_example_10",
+    "ros2_control_demo_example_11",
+    "ros2_control_demo_example_12",
+    "ros2_control_demo_example_13",
+    "ros2_control_demo_example_14",
+    "ros2_control_demo_example_15",
+    "ros2_control_demo_example_2",
+    "ros2_control_demo_example_3",
+    "ros2_control_demo_example_4",
+    "ros2_control_demo_example_5",
+    "ros2_control_demo_example_6",
+    "ros2_control_demo_example_7",
+    "ros2_control_demo_example_8",
+    "ros2_control_demo_example_9",
+    "ros2_control_demo_test_utils",
+    "smart_diffbot_msgs"
+  ],
+  "delegated_count": 21,
+  "machine": {
+    "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.35",
+    "python": "3.10.12",
+    "cpu_count": 4,
+    "git_commit": "6c348a1"
+  }
+}

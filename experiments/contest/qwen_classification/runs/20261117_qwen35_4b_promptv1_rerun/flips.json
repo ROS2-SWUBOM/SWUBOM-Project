@@ -1,0 +1,170 @@
+[
+  {
+    "key": "message_generation",
+    "rule": "ros/message_generation@0.55",
+    "rule_llm": "unknown/message_generation@0.95",
+    "truth": "ros/message_generation",
+    "direction": "개악"
+  },
+  {
+    "key": "message_runtime",
+    "rule": "ros/message_runtime@0.55",
+    "rule_llm": "unknown/message_runtime@0.95",
+    "truth": "ros/message_runtime",
+    "direction": "개악"
+  },
+  {
+    "key": "micro_ros_agent",
+    "rule": "ros/micro_ros_agent@0.55",
+    "rule_llm": "unknown/micro_ros_agent@0.10",
+    "truth": "ros/micro_ros_agent",
+    "direction": "개악"
+  },
+  {
+    "key": "python3-pycollada",
+    "rule": "apt/python3-pycollada@0.60",
+    "rule_llm": "pip/pycollada@0.95",
+    "truth": "pip/pycollada",
+    "direction": "교정"
+  },
+  {
+    "key": "ros2_aruco_interfaces",
+    "rule": "ros/ros2_aruco_interfaces@0.55",
+    "rule_llm": "unknown/ros2_aruco_interfaces@0.10",
+    "truth": "ros/ros2_aruco_interfaces",
+    "direction": "개악"
+  },
+  {
+    "key": "ros2_control_demo_description",
+    "rule": "ros/ros2_control_demo_description@0.55",
+    "rule_llm": "unknown/ros2_control_demo_description@0.95",
+    "truth": "ros/ros2_control_demo_description",
+    "direction": "개악"
+  },
+  {
+    "key": "ros2_control_demo_example_1",
+    "rule": "ros/ros2_control_demo_example_1@0.55",
+    "rule_llm": "unknown/ros2_control_demo_example_1@0.95",
+    "truth": "ros/ros2_control_demo_example_1",
+    "direction": "개악"
+  },
+  {
+    "key": "ros2_control_demo_example_10",
+    "rule": "ros/ros2_control_demo_example_10@0.55",
+    "rule_llm": "unknown/ros2_control_demo_example_10@0.00",
+    "truth": "ros/ros2_control_demo_example_10",
+    "direction": "개악"
+  },
+  {
+    "key": "ros2_control_demo_example_11",
+    "rule": "ros/ros2_control_demo_example_11@0.55",
+    "rule_llm": "unknown/ros2_control_demo_example_11@0.00",
+    "truth": "ros/ros2_control_demo_example_11",
+    "direction": "개악"
+  },
+  {
+    "key": "ros2_control_demo_example_12",
+    "rule": "ros/ros2_control_demo_example_12@0.55",
+    "rule_llm": "unknown/ros2_control_demo_example_12@0.95",
+    "truth": "ros/ros2_control_demo_example_12",
+    "direction": "개악"
+  },
+  {
+    "key": "ros2_control_demo_example_13",
+    "rule": "ros/ros2_control_demo_example_13@0.55",
+    "rule_llm": "unknown/ros2_control_demo_example_13@0.95",
+    "truth": "ros/ros2_control_demo_example_13",
+    "direction": "개악"
+  },
+  {
+    "key": "ros2_control_demo_example_14",
+    "rule": "ros/ros2_control_demo_example_14@0.55",
+    "rule_llm": "unknown/ros2_control_demo_example_14@0.95",
+    "truth": "ros/ros2_control_demo_example_14",
+    "direction": "개악"
+  },
+  {
+    "key": "ros2_control_demo_example_15",
+    "rule": "ros/ros2_control_demo_example_15@0.55",
+    "rule_llm": "unknown/ros2_control_demo_example_15@0.95",
+    "truth": "ros/ros2_control_demo_example_15",
+    "direction": "개악"
+  },
+  {
+    "key": "ros2_control_demo_example_2",
+    "rule": "ros/ros2_control_demo_example_2@0.55",
+    "rule_llm": "unknown/ros2_control_demo_example_2@0.95",
+    "truth": "ros/ros2_control_demo_example_2",
+    "direction": "개악"
+  },
+  {
+    "key": "ros2_control_demo_example_3",
+    "rule": "ros/ros2_control_demo_example_3@0.55",
+    "rule_llm": "unknown/ros2_control_demo_example_3@0.95",
+    "truth": "ros/ros2_control_demo_example_3",
+    "direction": "개악"
+  },
+  {
+    "key": "ros2_control_demo_example_4",
+    "rule": "ros/ros2_control_demo_example_4@0.55",
+    "rule_llm": "unknown/ros2_control_demo_example_4@0.00",
+    "truth": "ros/ros2_control_demo_example_4",
+    "direction": "개악"
+  },
+  {
+    "key": "ros2_control_demo_example_5",
+    "rule": "ros/ros2_control_demo_example_5@0.55",
+    "rule_llm": "unknown/ros2_control_demo_example_5@0.10",
+    "truth": "ros/ros2_control_demo_example_5",
+    "direction": "개악"
+  },
+  {
+    "key": "ros2_control_demo_example_6",
+    "rule": "ros/ros2_control_demo_example_6@0.55",
+    "rule_llm": "unknown/ros2_control_demo_example_6@0.95",
+    "truth": "ros/ros2_control_demo_example_6",
+    "direction": "개악"
+  },
+  {
+    "key": "ros2_control_demo_example_7",
+    "rule": "ros/ros2_control_demo_example_7@0.55",
+    "rule_llm": "unknown/ros2_control_demo_example_7@0.95",
+    "truth": "ros/ros2_control_demo_example_7",
+    "direction": "개악"
+  },
+  {
+    "key": "ros2_control_demo_example_8",
+    "rule": "ros/ros2_control_demo_example_8@0.55",
+    "rule_llm": "unknown/ros2_control_demo_example_8@0.95",
+    "truth": "ros/ros2_control_demo_example_8",
+    "direction": "개악"
+  },
+  {
+    "key": "ros2_control_demo_example_9",
+    "rule": "ros/ros2_control_demo_example_9@0.55",
+    "rule_llm": "unknown/ros2_control_demo_example_9@0.00",
+    "truth": "ros/ros2_control_demo_example_9",
+    "direction": "개악"
+  },
+  {
+    "key": "ros2_control_demo_test_utils",
+    "rule": "ros/ros2_control_demo_test_utils@0.55",
+    "rule_llm": "unknown/ros2_control_demo_test_utils@0.95",
+    "truth": "ros/ros2_control_demo_test_utils",
+    "direction": "개악"
+  },
+  {
+    "key": "rosidl_pycommon",
+    "rule": "ros/rosidl_pycommon@0.55",
+    "rule_llm": "unknown/rosidl_pycommon@0.95",
+    "truth": "ros/rosidl_pycommon",
+    "direction": "개악"
+  },
+  {
+    "key": "smart_diffbot_msgs",
+    "rule": "ros/smart_diffbot_msgs@0.55",
+    "rule_llm": "unknown/smart_diffbot_msgs@0.10",
+    "truth": "ros/smart_diffbot_msgs",
+    "direction": "개악"
+  }
+]

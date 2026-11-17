@@ -1,0 +1,566 @@
+{
+  "stats": {
+    "total": 30,
+    "graded": 30,
+    "correct_ecosystem": 6,
+    "wrong_ecosystem": 24,
+    "correct_name": 25,
+    "answered_unknown": 20,
+    "llm_error": 0,
+    "no_truth": 0,
+    "ecosystem_accuracy": 0.2,
+    "normalized_name_accuracy": 0.8333
+  },
+  "per_truth_class": {
+    "ros": {
+      "n": 25,
+      "correct": 4,
+      "accuracy": 0.16
+    },
+    "apt": {
+      "n": 3,
+      "correct": 0,
+      "accuracy": 0.0
+    },
+    "pip": {
+      "n": 2,
+      "correct": 2,
+      "accuracy": 1.0
+    }
+  },
+  "rows": [
+    {
+      "key": "catkin",
+      "ecosystem": "ros",
+      "normalized_name": "catkin",
+      "confidence": 0.95,
+      "method": "llm",
+      "reason": "The key 'catkin' is the canonical name for the Catkin build system, which is a core component of the ROS ecosystem (specifically ROS 1 and historically used in ROS 2 workspaces). It is not a Python package nor a standard Debian/Ubuntu apt package. Although it was absent from the provided rosdep file",
+      "required_by": [
+        "depthai",
+        "foxglove_msgs",
+        "behaviortree_cpp_v3"
+      ],
+      "elapsed_seconds": 16.195,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "catkin",
+      "evidence_source": "rosdistro_index",
+      "correct": true,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "gz-msgs10",
+      "ecosystem": "pip",
+      "normalized_name": "gz-msgs",
+      "confidence": 0.95,
+      "method": "llm",
+      "reason": "The key 'gz-msgs10' follows the naming convention of ROS 2 packages (e.g., gz-sensors, gz-transport), but the specific suffix '10' and the context of being required by `ros_gz_sim` and `ros_gz_bridge` indicate it is a Python dependency for message serialization. The upstream project is Gazebo Simula",
+      "required_by": [
+        "ros_gz_sim",
+        "ros_gz_bridge"
+      ],
+      "elapsed_seconds": 22.649,
+      "truth_ecosystem": "apt",
+      "truth_normalized_name": "libgz-msgs10-dev",
+      "evidence_source": "upstream_rosdep",
+      "correct": false,
+      "normalized_name_correct": false
+    },
+    {
+      "key": "gz-sim8",
+      "ecosystem": "pip",
+      "normalized_name": "gz-sim8",
+      "confidence": 0.95,
+      "method": "llm",
+      "reason": "The key 'gz-sim8' follows the naming convention of a ROS 2 package (prefix 'gz-', version suffix), but it is absent from standard rosdep sources because it is distributed via its own upstream repository and not through the official ROS 2 packages or Python wheels. The required_by_packages list inclu",
+      "required_by": [
+        "ros_gz_sim",
+        "gz_ros2_control"
+      ],
+      "elapsed_seconds": 19.236,
+      "truth_ecosystem": "apt",
+      "truth_normalized_name": "libgz-sim8-dev",
+      "evidence_source": "upstream_rosdep",
+      "correct": false,
+      "normalized_name_correct": false
+    },
+    {
+      "key": "gz-transport13",
+      "ecosystem": "pip",
+      "normalized_name": "gz-transport",
+      "confidence": 0.95,
+      "method": "llm",
+      "reason": "The key 'gz-transport13' follows the naming convention of the Gazebo Transport library, which is a Python package distributed via PyPI (package name: gz-transport). The suffix '13' likely indicates a specific version or branch used by ROS 2 packages like ros_gz_sim and ros_gz_bridge. Since the core ",
+      "required_by": [
+        "ros_gz_sim",
+        "ros_gz_bridge"
+      ],
+      "elapsed_seconds": 16.984,
+      "truth_ecosystem": "apt",
+      "truth_normalized_name": "libgz-transport13-dev",
+      "evidence_source": "upstream_rosdep",
+      "correct": false,
+      "normalized_name_correct": false
+    },
+    {
+      "key": "message_generation",
+      "ecosystem": "ros",
+      "normalized_name": "message_generation",
+      "confidence": 0.95,
+      "method": "llm",
+      "reason": "[rule: ros@0.55] The key 'message_generation' is a standard ROS 2 dependency used to generate C++ code for message definitions (e.g., from .msg files). It corresponds to the `rosidl_generator_cpp` package in the upstream source tree, which is part of the ROS 2 ecosystem. While it has Python bindings available on PyP",
+      "required_by": [
+        "foxglove_msgs"
+      ],
+      "elapsed_seconds": 18.297,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "message_generation",
+      "evidence_source": "rosdistro_index",
+      "correct": true,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "message_runtime",
+      "ecosystem": "unknown",
+      "normalized_name": "message_runtime",
+      "confidence": 0.1,
+      "method": "llm",
+      "reason": "[rule: ros@0.55] The key 'message_runtime' does not match standard naming conventions for major ecosystems. It is not a known PyPI package (no equivalent to `message-runtime` or similar), nor a common Debian package name. While it resembles ROS 2 message types (e.g., `std_msgs::msg::MessageRuntime`), the lack of a c",
+      "required_by": [
+        "foxglove_msgs"
+      ],
+      "elapsed_seconds": 20.742,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "message_runtime",
+      "evidence_source": "rosdistro_index",
+      "correct": false,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "micro_ros_agent",
+      "ecosystem": "unknown",
+      "normalized_name": "micro_ros_agent",
+      "confidence": 0.5,
+      "method": "llm",
+      "reason": "[rule: ros@0.55] The key 'micro_ros_agent' does not match standard naming conventions for major ecosystems. It is not a known PyPI package (no equivalent on pypi.org), nor is it a standard Debian/Ubuntu apt package. While it resembles a ROS 2 agent name, there is no widely recognized upstream project or repository s",
+      "required_by": [
+        "linorobot2_bringup"
+      ],
+      "elapsed_seconds": 19.619,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "micro_ros_agent",
+      "evidence_source": "manual_upstream_repo",
+      "correct": false,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "python3-opencv-contrib-python",
+      "ecosystem": "pip",
+      "normalized_name": "opencv-contrib-python",
+      "confidence": 0.8,
+      "method": "rule",
+      "reason": "PyPI 배포명이 키에 그대로 포함됨",
+      "required_by": [
+        "linorobot2_gazebo"
+      ],
+      "elapsed_seconds": 0.0,
+      "truth_ecosystem": "pip",
+      "truth_normalized_name": "opencv-contrib-python",
+      "evidence_source": "pypi",
+      "correct": true,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "python3-pycollada",
+      "ecosystem": "pip",
+      "normalized_name": "pycollada",
+      "confidence": 0.95,
+      "method": "llm",
+      "reason": "[rule: apt@0.60] The key 'python3-pycollada' follows the standard rosdep convention for Python packages (prefixing with 'python3-'). The upstream project is Pycollada, a popular Python library for loading COLLADA files, which is hosted on PyPI under the name 'pycollada'. While it can be installed via apt as 'python3",
+      "required_by": [
+        "linorobot2_gazebo"
+      ],
+      "elapsed_seconds": 18.648,
+      "truth_ecosystem": "pip",
+      "truth_normalized_name": "pycollada",
+      "evidence_source": "pypi",
+      "correct": true,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "ros2_aruco_interfaces",
+      "ecosystem": "ros",
+      "normalized_name": "aruco_interfaces",
+      "confidence": 0.95,
+      "method": "llm",
+      "reason": "[rule: ros@0.55] The key 'ros2_aruco_interfaces' follows the standard ROS 2 rosdep naming convention (prefixing with 'ros2_' and using underscores instead of hyphens). The suffix '_interfaces' is a strong indicator that this refers to a package providing C++ interface definitions, which are typically distributed via",
+      "required_by": [
+        "smart_diffbot_navigation",
+        "smart_diffbot_localization"
+      ],
+      "elapsed_seconds": 19.684,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_aruco_interfaces",
+      "evidence_source": "local_source_package",
+      "correct": true,
+      "normalized_name_correct": false
+    },
+    {
+      "key": "ros2_control_demo_description",
+      "ecosystem": "ros",
+      "normalized_name": "ros2_control_demo_description",
+      "confidence": 0.95,
+      "method": "llm",
+      "reason": "[rule: ros@0.55] The key 'ros2_control_demo_description' follows the standard ROS 2 package naming convention (prefix 'ros2_' followed by a descriptive name). It refers to a specific demo description package within the ros2_control ecosystem, which is distributed via the official ROS repositories (like the ros2_cont",
+      "required_by": [
+        "ros2_control_demo_example_10",
+        "ros2_control_demo_example_3",
+        "ros2_control_demo_example_6",
+        "ros2_control_demo_example_12",
+        "ros2_control_demo_example_13",
+        "ros2_control_demo_example_7",
+        "ros2_control_demo_example_5",
+        "ros2_control_demo_example_14",
+        "ros2_control_demo_example_1",
+        "ros2_control_demo_example_4",
+        "ros2_control_demo_example_9",
+        "ros2_control_demo_example_8",
+        "ros2_control_demo_example_2",
+        "ros2_control_demo_example_11"
+      ],
+      "elapsed_seconds": 17.681,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_control_demo_description",
+      "evidence_source": "local_source_package",
+      "correct": true,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "ros2_control_demo_example_1",
+      "ecosystem": "unknown",
+      "normalized_name": "ros2_control_demo_example_1",
+      "confidence": 0.5,
+      "method": "llm",
+      "reason": "[rule: ros@0.55] The key 'ros2_control_demo_example_1' follows a naming convention typical of ROS 2 packages (e.g., starting with 'ros2_', containing underscores, and resembling a demo package name). However, the provided note explicitly states that this key was not found in rosdep base.yaml, python.yaml, or rosdist",
+      "required_by": [
+        "ros2_control_demo_example_15",
+        "ros2_control_demos"
+      ],
+      "elapsed_seconds": 25.72,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_control_demo_example_1",
+      "evidence_source": "local_source_package",
+      "correct": false,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "ros2_control_demo_example_10",
+      "ecosystem": "unknown",
+      "normalized_name": "ros2_control_demo_example_10",
+      "confidence": 0.5,
+      "method": "llm",
+      "reason": "[rule: ros@0.55] The key 'ros2_control_demo_example_10' does not follow standard naming conventions for major ecosystems. It lacks the typical 'py-' prefix or versioning seen in PyPI packages, nor the specific Debian package naming patterns (often lowercase with underscores). While it resembles a ROS 2 demo name, th",
+      "required_by": [
+        "ros2_control_demos"
+      ],
+      "elapsed_seconds": 22.206,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_control_demo_example_10",
+      "evidence_source": "local_source_package",
+      "correct": false,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "ros2_control_demo_example_11",
+      "ecosystem": "unknown",
+      "normalized_name": "ros2_control_demo_example_11",
+      "confidence": 0.5,
+      "method": "llm",
+      "reason": "[rule: ros@0.55] The key 'ros2_control_demo_example_11' follows a naming convention typical of ROS 2 packages (starting with 'ros2_', using underscores, and resembling a demo package name). However, the specific identifier 'example_11' is not a standard naming pattern for well-known upstream projects like `rclpy`, `",
+      "required_by": [
+        "ros2_control_demos"
+      ],
+      "elapsed_seconds": 25.651,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_control_demo_example_11",
+      "evidence_source": "local_source_package",
+      "correct": false,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "ros2_control_demo_example_12",
+      "ecosystem": "unknown",
+      "normalized_name": "ros2_control_demo_example_12",
+      "confidence": 0.5,
+      "method": "llm",
+      "reason": "[rule: ros@0.55] The key 'ros2_control_demo_example_12' does not follow standard naming conventions for major ecosystems. It lacks the typical 'python-' prefix or versioning seen in PyPI packages, nor the specific Debian package naming patterns (often lowercase with underscores). While it resembles a ROS 2 demo name",
+      "required_by": [
+        "ros2_control_demos"
+      ],
+      "elapsed_seconds": 23.667,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_control_demo_example_12",
+      "evidence_source": "local_source_package",
+      "correct": false,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "ros2_control_demo_example_13",
+      "ecosystem": "unknown",
+      "normalized_name": "ros2_control_demo_example_13",
+      "confidence": 0.5,
+      "method": "llm",
+      "reason": "[rule: ros@0.55] The key 'ros2_control_demo_example_13' follows a naming convention typical of ROS 2 packages (starting with 'ros2_', using underscores, and resembling a demo package name). However, the specific identifier 'example_13' is not a standard, well-known package name in the ros2_control or any major ROS 2",
+      "required_by": [
+        "ros2_control_demos"
+      ],
+      "elapsed_seconds": 26.055,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_control_demo_example_13",
+      "evidence_source": "local_source_package",
+      "correct": false,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "ros2_control_demo_example_14",
+      "ecosystem": "unknown",
+      "normalized_name": "ros2_control_demo_example_14",
+      "confidence": 0.5,
+      "method": "llm",
+      "reason": "[rule: ros@0.55] The key 'ros2_control_demo_example_14' follows a naming convention typical of ROS 2 packages (starting with 'ros2_', using underscores, and resembling a demo package name). However, the specific identifier 'example_14' is not a standard naming pattern for well-known upstream projects like `rclpy`, `",
+      "required_by": [
+        "ros2_control_demos"
+      ],
+      "elapsed_seconds": 22.864,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_control_demo_example_14",
+      "evidence_source": "local_source_package",
+      "correct": false,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "ros2_control_demo_example_15",
+      "ecosystem": "unknown",
+      "normalized_name": "ros2_control_demo_example_15",
+      "confidence": 0.0,
+      "method": "llm",
+      "reason": "[rule: ros@0.55] The key 'ros2_control_demo_example_15' does not follow standard naming conventions for PyPI packages (which typically use underscores and avoid starting with 'ros2_' unless it's a specific library name), Debian apt packages (which usually omit the 'ros2_' prefix or use different casing), or standard",
+      "required_by": [
+        "ros2_control_demos"
+      ],
+      "elapsed_seconds": 25.006,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_control_demo_example_15",
+      "evidence_source": "local_source_package",
+      "correct": false,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "ros2_control_demo_example_2",
+      "ecosystem": "unknown",
+      "normalized_name": "ros2_control_demo_example_2",
+      "confidence": 0.1,
+      "method": "llm",
+      "reason": "[rule: ros@0.55] The key 'ros2_control_demo_example_2' does not follow standard naming conventions for major ecosystems. It lacks the typical 'python-' prefix or versioning seen in PyPI packages, nor the specific Debian package naming patterns (often lowercase with underscores). While it resembles a ROS 2 demo name,",
+      "required_by": [
+        "ros2_control_demos"
+      ],
+      "elapsed_seconds": 24.316,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_control_demo_example_2",
+      "evidence_source": "local_source_package",
+      "correct": false,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "ros2_control_demo_example_3",
+      "ecosystem": "unknown",
+      "normalized_name": "ros2_control_demo_example_3",
+      "confidence": 0.5,
+      "method": "llm",
+      "reason": "[rule: ros@0.55] The key 'ros2_control_demo_example_3' follows a naming convention typical of ROS 2 packages (starting with 'ros2_', using underscores, and resembling a demo package name). However, the specific package name is highly non-standard for official ROS 2 repositories (which usually follow patterns like 'r",
+      "required_by": [
+        "ros2_control_demos"
+      ],
+      "elapsed_seconds": 21.455,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_control_demo_example_3",
+      "evidence_source": "local_source_package",
+      "correct": false,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "ros2_control_demo_example_4",
+      "ecosystem": "unknown",
+      "normalized_name": "ros2_control_demo_example_4",
+      "confidence": 0.1,
+      "method": "llm",
+      "reason": "[rule: ros@0.55] The key 'ros2_control_demo_example_4' follows a naming convention typical of ROS 2 packages (prefixed with 'ros2_', containing underscores, and resembling a demo package name). However, the input explicitly states this key was not found in rosdep base.yaml, python.yaml, or rosdistro. While the absen",
+      "required_by": [
+        "ros2_control_demo_example_13",
+        "ros2_control_demos"
+      ],
+      "elapsed_seconds": 21.59,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_control_demo_example_4",
+      "evidence_source": "local_source_package",
+      "correct": false,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "ros2_control_demo_example_5",
+      "ecosystem": "unknown",
+      "normalized_name": "ros2_control_demo_example_5",
+      "confidence": 0.1,
+      "method": "llm",
+      "reason": "[rule: ros@0.55] The key 'ros2_control_demo_example_5' follows a naming convention typical of ROS 2 packages (e.g., starting with 'ros2_', using underscores for separation). However, the specific name does not correspond to any known standard package in the ros2_control or similar major repositories. It appears to b",
+      "required_by": [
+        "ros2_control_demo_example_15",
+        "ros2_control_demo_example_13",
+        "ros2_control_demos"
+      ],
+      "elapsed_seconds": 24.632,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_control_demo_example_5",
+      "evidence_source": "local_source_package",
+      "correct": false,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "ros2_control_demo_example_6",
+      "ecosystem": "unknown",
+      "normalized_name": "ros2_control_demo_example_6",
+      "confidence": 0.1,
+      "method": "llm",
+      "reason": "[rule: ros@0.55] The key 'ros2_control_demo_example_6' does not follow standard naming conventions for major ecosystems. It lacks the typical 'python-' prefix or versioning seen in PyPI packages, nor the specific Debian package naming patterns (often lowercase with hyphens). While it resembles a ROS 2 demo name, the",
+      "required_by": [
+        "ros2_control_demos"
+      ],
+      "elapsed_seconds": 21.913,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_control_demo_example_6",
+      "evidence_source": "local_source_package",
+      "correct": false,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "ros2_control_demo_example_7",
+      "ecosystem": "unknown",
+      "normalized_name": "ros2_control_demo_example_7",
+      "confidence": 0.1,
+      "method": "llm",
+      "reason": "[rule: ros@0.55] The key 'ros2_control_demo_example_7' does not follow standard naming conventions for major ecosystems. It lacks the typical 'python-' prefix or versioning seen in PyPI packages, nor the specific Debian package naming patterns (often lowercase with underscores). While it resembles a ROS 2 demo name,",
+      "required_by": [
+        "ros2_control_demos"
+      ],
+      "elapsed_seconds": 20.406,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_control_demo_example_7",
+      "evidence_source": "local_source_package",
+      "correct": false,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "ros2_control_demo_example_8",
+      "ecosystem": "unknown",
+      "normalized_name": "ros2_control_demo_example_8",
+      "confidence": 0.1,
+      "method": "llm",
+      "reason": "[rule: ros@0.55] The key 'ros2_control_demo_example_8' does not follow standard naming conventions for major ecosystems. It lacks the typical 'python-' prefix or versioning seen in PyPI packages, nor the specific Debian package naming patterns (often lowercase with underscores). While it resembles a ROS 2 demo name,",
+      "required_by": [
+        "ros2_control_demos"
+      ],
+      "elapsed_seconds": 21.371,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_control_demo_example_8",
+      "evidence_source": "local_source_package",
+      "correct": false,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "ros2_control_demo_example_9",
+      "ecosystem": "unknown",
+      "normalized_name": "ros2_control_demo_example_9",
+      "confidence": 0.1,
+      "method": "llm",
+      "reason": "[rule: ros@0.55] The key 'ros2_control_demo_example_9' does not follow standard naming conventions for major ecosystems. It lacks the typical hyphenated lowercase style of PyPI packages (e.g., ros2-control-demo), the specific Debian package naming patterns (usually just 'ros2-control'), or the standard ROS 2 package",
+      "required_by": [
+        "ros2_control_demos"
+      ],
+      "elapsed_seconds": 25.575,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_control_demo_example_9",
+      "evidence_source": "local_source_package",
+      "correct": false,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "ros2_control_demo_test_utils",
+      "ecosystem": "unknown",
+      "normalized_name": "ros2_control_demo_test_utils",
+      "confidence": 0.1,
+      "method": "llm",
+      "reason": "[rule: ros@0.55] The key 'ros2_control_demo_test_utils' follows the naming convention of ROS 2 packages (prefix 'ros2_', hyphenated components). However, it is highly likely that this is a custom or internal utility package specific to the 'ros2_control_demo_example_1' repository rather than a standard package distr",
+      "required_by": [
+        "ros2_control_demo_example_1"
+      ],
+      "elapsed_seconds": 22.656,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_control_demo_test_utils",
+      "evidence_source": "local_source_package",
+      "correct": false,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "rosidl_pycommon",
+      "ecosystem": "pip",
+      "normalized_name": "rosidl_pycommon",
+      "confidence": 0.95,
+      "method": "llm",
+      "reason": "[rule: ros@0.55] The key 'rosidl_pycommon' follows the naming convention of Python packages (lowercase with underscores) and corresponds to a specific package in the ROS 2 ecosystem that provides Python bindings for common ROSIDL types. It is distributed via PyPI under the name 'rosidl_pycommon'. While it is used by",
+      "required_by": [
+        "rosidl_generator_rs"
+      ],
+      "elapsed_seconds": 17.571,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "rosidl_pycommon",
+      "evidence_source": "rosdistro_index",
+      "correct": false,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "roslib",
+      "ecosystem": "unknown",
+      "normalized_name": "roslib",
+      "confidence": 0.5,
+      "method": "llm",
+      "reason": "The key 'roslib' is not a standard ROS package name (which typically start with 'rcl', 'std_msgs', etc.), nor is it a common PyPI or Apt package name. While 'roslib' sounds like it could be a Python library for ROS, there is no well-known upstream project by that exact name in the major ecosystems. ",
+      "required_by": [
+        "behaviortree_cpp_v3"
+      ],
+      "elapsed_seconds": 20.803,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "roslib",
+      "evidence_source": "rosdistro_index",
+      "correct": false,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "smart_diffbot_msgs",
+      "ecosystem": "unknown",
+      "normalized_name": "unknown",
+      "confidence": 0.1,
+      "method": "llm",
+      "reason": "[rule: ros@0.55] The key 'smart_diffbot_msgs' follows the standard ROS 2 naming convention for message packages (suffix '_msgs'). However, the absence from rosdep base.yaml, python.yaml, and rosdistro indicates it is likely not a standard package in the main repositories or has a non-standard upstream name. While 'd",
+      "required_by": [
+        "smart_diffbot_navigation"
+      ],
+      "elapsed_seconds": 20.868,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "smart_diffbot_msgs",
+      "evidence_source": "local_source_package",
+      "correct": false,
+      "normalized_name_correct": false
+    }
+  ]
+}

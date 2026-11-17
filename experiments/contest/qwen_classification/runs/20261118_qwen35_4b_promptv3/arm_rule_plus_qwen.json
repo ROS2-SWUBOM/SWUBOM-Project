@@ -1,0 +1,420 @@
+{
+  "stats": {
+    "total": 22,
+    "graded": 22,
+    "correct_ecosystem": 20,
+    "wrong_ecosystem": 2,
+    "correct_name": 20,
+    "answered_unknown": 2,
+    "llm_error": 0,
+    "no_truth": 0,
+    "ecosystem_accuracy": 0.9091,
+    "normalized_name_accuracy": 0.9091
+  },
+  "per_truth_class": {
+    "ros": {
+      "n": 20,
+      "correct": 18,
+      "accuracy": 0.9
+    },
+    "pip": {
+      "n": 2,
+      "correct": 2,
+      "accuracy": 1.0
+    }
+  },
+  "rows": [
+    {
+      "key": "micro_ros_agent",
+      "ecosystem": "unknown",
+      "normalized_name": "micro_ros_agent",
+      "confidence": 0.5,
+      "method": "llm",
+      "reason": "[rule: ros@0.55] The key 'micro_ros_agent' follows the snake_case convention typical of ROS packages (lowercase with underscores). However, it also matches the naming pattern of Python libraries (e.g., `micro-ros-agent` on PyPI often maps to keys like `micro_ros_agent`). Without finding the key in rosdep base.yaml, ",
+      "required_by": [
+        "linorobot2_bringup"
+      ],
+      "elapsed_seconds": 28.972,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "micro_ros_agent",
+      "evidence_source": "manual_upstream_repo",
+      "correct": false,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "python3-opencv-contrib-python",
+      "ecosystem": "pip",
+      "normalized_name": "opencv-contrib-python",
+      "confidence": 0.8,
+      "method": "rule",
+      "reason": "PyPI 배포명이 키에 그대로 포함됨",
+      "required_by": [
+        "linorobot2_gazebo"
+      ],
+      "elapsed_seconds": 0.0,
+      "truth_ecosystem": "pip",
+      "truth_normalized_name": "opencv-contrib-python",
+      "evidence_source": "pypi",
+      "correct": true,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "python3-pycollada",
+      "ecosystem": "pip",
+      "normalized_name": "pycollada",
+      "confidence": 0.95,
+      "method": "llm",
+      "reason": "[rule: apt@0.60] The key 'python3-pycollada' follows the naming convention for Python packages where the prefix indicates the version of Python (python3) and the suffix is the PyPI package name. The upstream project is 'pycollada', a popular Python library for loading COLLADA files. Its absence from rosdep base.yaml",
+      "required_by": [
+        "linorobot2_gazebo"
+      ],
+      "elapsed_seconds": 20.1,
+      "truth_ecosystem": "pip",
+      "truth_normalized_name": "pycollada",
+      "evidence_source": "pypi",
+      "correct": true,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "ros2_aruco_interfaces",
+      "ecosystem": "ros",
+      "normalized_name": "aruco_interfaces",
+      "confidence": 0.95,
+      "method": "llm",
+      "reason": "[rule: ros@0.55] The key 'ros2_aruco_interfaces' follows the standard ROS package naming convention (snake_case with a 'ros2_' prefix indicating it is part of the ROS 2 ecosystem). Although the key was not found in the provided snapshots, this absence is expected for packages built from source within a workspace or ",
+      "required_by": [
+        "smart_diffbot_navigation",
+        "smart_diffbot_localization"
+      ],
+      "elapsed_seconds": 19.256,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_aruco_interfaces",
+      "evidence_source": "local_source_package",
+      "correct": true,
+      "normalized_name_correct": false
+    },
+    {
+      "key": "ros2_control_demo_description",
+      "ecosystem": "ros",
+      "normalized_name": "ros2_control_demo_description",
+      "confidence": 0.95,
+      "method": "llm",
+      "reason": "[rule: ros@0.55] The key 'ros2_control_demo_description' follows the snake_case naming convention typical for ROS packages (lowercase letters and underscores only). It lacks prefixes like 'python-' or 'lib', does not end in '-dev', and is not formatted as 'ros-<distro>-<name>'. The presence of related keys like 'ros",
+      "required_by": [
+        "ros2_control_demo_example_10",
+        "ros2_control_demo_example_3",
+        "ros2_control_demo_example_6",
+        "ros2_control_demo_example_12",
+        "ros2_control_demo_example_13",
+        "ros2_control_demo_example_7",
+        "ros2_control_demo_example_5",
+        "ros2_control_demo_example_14",
+        "ros2_control_demo_example_1",
+        "ros2_control_demo_example_4",
+        "ros2_control_demo_example_9",
+        "ros2_control_demo_example_8",
+        "ros2_control_demo_example_2",
+        "ros2_control_demo_example_11"
+      ],
+      "elapsed_seconds": 22.17,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_control_demo_description",
+      "evidence_source": "local_source_package",
+      "correct": true,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "ros2_control_demo_example_1",
+      "ecosystem": "ros",
+      "normalized_name": "ros2_control_demo_example_1",
+      "confidence": 0.95,
+      "method": "llm",
+      "reason": "[rule: ros@0.55] The key follows the strict snake_case naming convention typical of ROS packages (lowercase letters and underscores only). The name structure 'ros2_control_demo_example_1' strongly suggests it is a specific demo package within the ros2_control ecosystem. Its absence from standard repositories is expe",
+      "required_by": [
+        "ros2_control_demo_example_15",
+        "ros2_control_demos"
+      ],
+      "elapsed_seconds": 16.789,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_control_demo_example_1",
+      "evidence_source": "local_source_package",
+      "correct": true,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "ros2_control_demo_example_10",
+      "ecosystem": "ros",
+      "normalized_name": "ros2_control_demo_example_10",
+      "confidence": 0.95,
+      "method": "llm",
+      "reason": "[rule: ros@0.55] The key follows the strict snake_case convention typical of ROS package names (lowercase letters and underscores only). It lacks the 'python-' prefix (ruling out pip) and does not start with 'lib' or end with '-dev' (ruling out apt). The name explicitly references a known ROS 2 control demo example,",
+      "required_by": [
+        "ros2_control_demos"
+      ],
+      "elapsed_seconds": 19.494,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_control_demo_example_10",
+      "evidence_source": "local_source_package",
+      "correct": true,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "ros2_control_demo_example_11",
+      "ecosystem": "ros",
+      "normalized_name": "ros2_control_demo_example_11",
+      "confidence": 0.95,
+      "method": "llm",
+      "reason": "[rule: ros@0.55] The key follows the strict snake_case convention typical of ROS package names (lowercase letters and underscores only). It lacks the 'python-' prefix (ruling out pip) and does not start with 'lib' or end with '-dev' (ruling out apt). The name explicitly starts with 'ros2_', indicating it is a ROS 2 ",
+      "required_by": [
+        "ros2_control_demos"
+      ],
+      "elapsed_seconds": 19.391,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_control_demo_example_11",
+      "evidence_source": "local_source_package",
+      "correct": true,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "ros2_control_demo_example_12",
+      "ecosystem": "ros",
+      "normalized_name": "ros2_control_demo_example_12",
+      "confidence": 0.95,
+      "method": "llm",
+      "reason": "[rule: ros@0.55] The key follows the strict snake_case convention (lowercase letters and underscores only), which is the standard naming pattern for ROS packages. The absence from rosdep base.yaml or rosdistro is expected because this appears to be a demo package built within a specific workspace rather than one dis",
+      "required_by": [
+        "ros2_control_demos"
+      ],
+      "elapsed_seconds": 16.931,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_control_demo_example_12",
+      "evidence_source": "local_source_package",
+      "correct": true,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "ros2_control_demo_example_13",
+      "ecosystem": "ros",
+      "normalized_name": "ros2_control_demo_example_13",
+      "confidence": 0.95,
+      "method": "llm",
+      "reason": "[rule: ros@0.55] The key follows the strict snake_case convention (lowercase letters and underscores only), which is the standard naming pattern for ROS packages in rosdep. The absence from the provided files is expected because this appears to be a demo package built within a specific workspace rather than one dist",
+      "required_by": [
+        "ros2_control_demos"
+      ],
+      "elapsed_seconds": 15.507,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_control_demo_example_13",
+      "evidence_source": "local_source_package",
+      "correct": true,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "ros2_control_demo_example_14",
+      "ecosystem": "ros",
+      "normalized_name": "ros2_control_demo_example_14",
+      "confidence": 0.95,
+      "method": "llm",
+      "reason": "[rule: ros@0.55] The key follows the strict snake_case convention (lowercase letters and underscores only), which is the standard naming pattern for ROS packages in rosdep. The absence from base.yaml, python.yaml, or rosdistro is expected because this appears to be a demo package built from source within a workspace",
+      "required_by": [
+        "ros2_control_demos"
+      ],
+      "elapsed_seconds": 16.041,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_control_demo_example_14",
+      "evidence_source": "local_source_package",
+      "correct": true,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "ros2_control_demo_example_15",
+      "ecosystem": "ros",
+      "normalized_name": "ros2_control_demo_example_15",
+      "confidence": 0.95,
+      "method": "llm",
+      "reason": "[rule: ros@0.55] The key follows the strict snake_case convention (lowercase letters and underscores only), which is the standard naming pattern for ROS packages in rosdep. The absence from base.yaml, python.yaml, or rosdistro is expected because this appears to be a demo package built from source within a workspace",
+      "required_by": [
+        "ros2_control_demos"
+      ],
+      "elapsed_seconds": 16.388,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_control_demo_example_15",
+      "evidence_source": "local_source_package",
+      "correct": true,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "ros2_control_demo_example_2",
+      "ecosystem": "ros",
+      "normalized_name": "ros2_control_demo_example_2",
+      "confidence": 0.95,
+      "method": "llm",
+      "reason": "[rule: ros@0.55] The key follows the strict snake_case convention typical of ROS package names (lowercase letters and underscores only). It lacks the 'python-' prefix (ruling out pip) and does not start with 'lib' or end with '-dev' (ruling out apt). Although the note states the key is absent from standard repositor",
+      "required_by": [
+        "ros2_control_demos"
+      ],
+      "elapsed_seconds": 19.656,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_control_demo_example_2",
+      "evidence_source": "local_source_package",
+      "correct": true,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "ros2_control_demo_example_3",
+      "ecosystem": "ros",
+      "normalized_name": "ros2_control_demo_example_3",
+      "confidence": 0.95,
+      "method": "llm",
+      "reason": "[rule: ros@0.55] The key follows the strict snake_case convention typical of ROS package names (lowercase letters and underscores only). It lacks the 'python-' prefix (ruling out pip) and does not start with 'lib' or end with '-dev' (ruling out apt). Although the key is absent from the provided files, the prompt exp",
+      "required_by": [
+        "ros2_control_demos"
+      ],
+      "elapsed_seconds": 18.451,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_control_demo_example_3",
+      "evidence_source": "local_source_package",
+      "correct": true,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "ros2_control_demo_example_4",
+      "ecosystem": "ros",
+      "normalized_name": "ros2_control_demo_example_4",
+      "confidence": 0.95,
+      "method": "llm",
+      "reason": "[rule: ros@0.55] The key follows the strict snake_case convention (lowercase letters and underscores only) without any prefixes like 'python-' or suffixes like '-dev' or '-pip'. According to rosdep naming conventions, such keys almost always refer to ROS packages. The absence from the provided files is expected beca",
+      "required_by": [
+        "ros2_control_demo_example_13",
+        "ros2_control_demos"
+      ],
+      "elapsed_seconds": 17.272,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_control_demo_example_4",
+      "evidence_source": "local_source_package",
+      "correct": true,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "ros2_control_demo_example_5",
+      "ecosystem": "ros",
+      "normalized_name": "ros2_control_demo_example_5",
+      "confidence": 0.95,
+      "method": "llm",
+      "reason": "[rule: ros@0.55] The key follows the strict snake_case convention (lowercase letters and underscores only), which is the standard naming pattern for ROS packages. The presence of 'ros2_' in the name strongly indicates it is a ROS 2 package. Its absence from rosdep base.yaml or rosdistro is expected because it is lik",
+      "required_by": [
+        "ros2_control_demo_example_15",
+        "ros2_control_demo_example_13",
+        "ros2_control_demos"
+      ],
+      "elapsed_seconds": 17.053,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_control_demo_example_5",
+      "evidence_source": "local_source_package",
+      "correct": true,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "ros2_control_demo_example_6",
+      "ecosystem": "ros",
+      "normalized_name": "ros2_control_demo_example_6",
+      "confidence": 0.95,
+      "method": "llm",
+      "reason": "[rule: ros@0.55] The key follows the strict snake_case convention typical of ROS package names (lowercase letters and underscores only). It lacks the 'python-' prefix (ruling out pip) and does not start with 'lib' or end with '-dev' (ruling out apt). Although the note states the key is absent from standard repositor",
+      "required_by": [
+        "ros2_control_demos"
+      ],
+      "elapsed_seconds": 19.65,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_control_demo_example_6",
+      "evidence_source": "local_source_package",
+      "correct": true,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "ros2_control_demo_example_7",
+      "ecosystem": "ros",
+      "normalized_name": "ros2_control_demo_example_7",
+      "confidence": 0.95,
+      "method": "llm",
+      "reason": "[rule: ros@0.55] The key follows the strict snake_case convention (lowercase letters and underscores only), which is the standard naming pattern for ROS packages in rosdep. The absence from the provided files is expected because this appears to be a demo package built within a specific workspace rather than one dist",
+      "required_by": [
+        "ros2_control_demos"
+      ],
+      "elapsed_seconds": 15.287,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_control_demo_example_7",
+      "evidence_source": "local_source_package",
+      "correct": true,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "ros2_control_demo_example_8",
+      "ecosystem": "ros",
+      "normalized_name": "ros2_control_demo_example_8",
+      "confidence": 0.95,
+      "method": "llm",
+      "reason": "[rule: ros@0.55] The key follows the strict snake_case convention (lowercase letters and underscores only), which is the standard naming pattern for ROS packages in rosdep. The absence from the provided files is expected because this appears to be a demo package built within a specific workspace rather than one dist",
+      "required_by": [
+        "ros2_control_demos"
+      ],
+      "elapsed_seconds": 17.505,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_control_demo_example_8",
+      "evidence_source": "local_source_package",
+      "correct": true,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "ros2_control_demo_example_9",
+      "ecosystem": "ros",
+      "normalized_name": "ros2_control_demo_example_9",
+      "confidence": 0.95,
+      "method": "llm",
+      "reason": "[rule: ros@0.55] The key follows the strict snake_case convention typical of ROS package names (lowercase letters and underscores only). It lacks the 'python-' prefix (ruling out pip) and does not start with 'lib' or end with '-dev' (ruling out apt). The name explicitly references a known ROS 2 control demo example,",
+      "required_by": [
+        "ros2_control_demos"
+      ],
+      "elapsed_seconds": 19.357,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_control_demo_example_9",
+      "evidence_source": "local_source_package",
+      "correct": true,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "ros2_control_demo_test_utils",
+      "ecosystem": "ros",
+      "normalized_name": "ros2_control_demo_test_utils",
+      "confidence": 0.95,
+      "method": "llm",
+      "reason": "[rule: ros@0.55] The key follows the strict snake_case convention typical of ROS package names (lowercase letters and underscores only). It lacks the 'python-' prefix (ruling out pip based on naming convention) and does not start with 'lib' or end with '-dev' (ruling out apt development packages). Although it is abs",
+      "required_by": [
+        "ros2_control_demo_example_1"
+      ],
+      "elapsed_seconds": 18.829,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_control_demo_test_utils",
+      "evidence_source": "local_source_package",
+      "correct": true,
+      "normalized_name_correct": true
+    },
+    {
+      "key": "smart_diffbot_msgs",
+      "ecosystem": "unknown",
+      "normalized_name": "unknown",
+      "confidence": 0.1,
+      "method": "llm",
+      "reason": "[rule: ros@0.55] The key 'smart_diffbot_msgs' follows the snake_case convention typical of ROS packages (e.g., 'package_msgs'). However, the absence from rosdep base.yaml, python.yaml, and rosdistro suggests it might be a custom package built locally within a workspace, a package distributed via a non-standard repos",
+      "required_by": [
+        "smart_diffbot_navigation"
+      ],
+      "elapsed_seconds": 23.914,
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "smart_diffbot_msgs",
+      "evidence_source": "local_source_package",
+      "correct": false,
+      "normalized_name_correct": false
+    }
+  ]
+}

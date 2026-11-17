@@ -1,0 +1,261 @@
+{
+  "generated_at": "2026-11-17T21:17:47.256995+09:00",
+  "generated_by": "tools_contest/verify_ground_truth.py",
+  "llm_used": false,
+  "evidence_order": [
+    "local_source_package",
+    "upstream_rosdep",
+    "rosdistro_index",
+    "pypi",
+    "none"
+  ],
+  "overrides_file": "experiments/contest/qwen_classification/inputs/ground_truth_overrides.json",
+  "reviewed_by": null,
+  "reviewed_at": null,
+  "review_note": "근거 열을 사람이 직접 확인한 뒤 reviewed_by/reviewed_at 를 채운다.",
+  "class_counts": {
+    "ros": 20,
+    "pip": 2
+  },
+  "total": 22,
+  "items": [
+    {
+      "key": "micro_ros_agent",
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "micro_ros_agent",
+      "evidence_source": "manual_upstream_repo",
+      "evidence_detail": "https://raw.githubusercontent.com/micro-ROS/micro-ROS-Agent/kilted/micro_ros_agent/package.xml 의 <name>micro_ros_agent</name> (version 6.1.1). rosdistro Humble 인덱스에는 없고 micro-ROS 저장소에서 소스로 배포된다.",
+      "required_by": [
+        "linorobot2_bringup"
+      ]
+    },
+    {
+      "key": "python3-opencv-contrib-python",
+      "truth_ecosystem": "pip",
+      "truth_normalized_name": "opencv-contrib-python",
+      "evidence_source": "pypi",
+      "evidence_detail": "https://pypi.org/pypi/opencv-contrib-python/json -> 200",
+      "required_by": [
+        "linorobot2_gazebo"
+      ]
+    },
+    {
+      "key": "python3-pycollada",
+      "truth_ecosystem": "pip",
+      "truth_normalized_name": "pycollada",
+      "evidence_source": "pypi",
+      "evidence_detail": "https://pypi.org/pypi/pycollada/json -> 200",
+      "required_by": [
+        "linorobot2_gazebo"
+      ]
+    },
+    {
+      "key": "ros2_aruco_interfaces",
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_aruco_interfaces",
+      "evidence_source": "local_source_package",
+      "evidence_detail": "/home/swubom/ws/smart_diffbot/src/smart_diffbot/ros2_aruco/ros2_aruco_interfaces/package.xml",
+      "required_by": [
+        "smart_diffbot_navigation",
+        "smart_diffbot_localization"
+      ]
+    },
+    {
+      "key": "ros2_control_demo_description",
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_control_demo_description",
+      "evidence_source": "local_source_package",
+      "evidence_detail": "/home/swubom/ws/ros2_control_demos/src/ros2_control_demos/ros2_control_demo_description/package.xml",
+      "required_by": [
+        "ros2_control_demo_example_10",
+        "ros2_control_demo_example_3",
+        "ros2_control_demo_example_6",
+        "ros2_control_demo_example_12",
+        "ros2_control_demo_example_13",
+        "ros2_control_demo_example_7",
+        "ros2_control_demo_example_5",
+        "ros2_control_demo_example_14",
+        "ros2_control_demo_example_1",
+        "ros2_control_demo_example_4",
+        "ros2_control_demo_example_9",
+        "ros2_control_demo_example_8",
+        "ros2_control_demo_example_2",
+        "ros2_control_demo_example_11"
+      ]
+    },
+    {
+      "key": "ros2_control_demo_example_1",
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_control_demo_example_1",
+      "evidence_source": "local_source_package",
+      "evidence_detail": "/home/swubom/ws/ros2_control_demos/src/ros2_control_demos/example_1/package.xml",
+      "required_by": [
+        "ros2_control_demo_example_15",
+        "ros2_control_demos"
+      ]
+    },
+    {
+      "key": "ros2_control_demo_example_10",
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_control_demo_example_10",
+      "evidence_source": "local_source_package",
+      "evidence_detail": "/home/swubom/ws/ros2_control_demos/src/ros2_control_demos/example_10/package.xml",
+      "required_by": [
+        "ros2_control_demos"
+      ]
+    },
+    {
+      "key": "ros2_control_demo_example_11",
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_control_demo_example_11",
+      "evidence_source": "local_source_package",
+      "evidence_detail": "/home/swubom/ws/ros2_control_demos/src/ros2_control_demos/example_11/package.xml",
+      "required_by": [
+        "ros2_control_demos"
+      ]
+    },
+    {
+      "key": "ros2_control_demo_example_12",
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_control_demo_example_12",
+      "evidence_source": "local_source_package",
+      "evidence_detail": "/home/swubom/ws/ros2_control_demos/src/ros2_control_demos/example_12/package.xml",
+      "required_by": [
+        "ros2_control_demos"
+      ]
+    },
+    {
+      "key": "ros2_control_demo_example_13",
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_control_demo_example_13",
+      "evidence_source": "local_source_package",
+      "evidence_detail": "/home/swubom/ws/ros2_control_demos/src/ros2_control_demos/example_13/package.xml",
+      "required_by": [
+        "ros2_control_demos"
+      ]
+    },
+    {
+      "key": "ros2_control_demo_example_14",
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_control_demo_example_14",
+      "evidence_source": "local_source_package",
+      "evidence_detail": "/home/swubom/ws/ros2_control_demos/src/ros2_control_demos/example_14/package.xml",
+      "required_by": [
+        "ros2_control_demos"
+      ]
+    },
+    {
+      "key": "ros2_control_demo_example_15",
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_control_demo_example_15",
+      "evidence_source": "local_source_package",
+      "evidence_detail": "/home/swubom/ws/ros2_control_demos/src/ros2_control_demos/example_15/package.xml",
+      "required_by": [
+        "ros2_control_demos"
+      ]
+    },
+    {
+      "key": "ros2_control_demo_example_2",
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_control_demo_example_2",
+      "evidence_source": "local_source_package",
+      "evidence_detail": "/home/swubom/ws/ros2_control_demos/src/ros2_control_demos/example_2/package.xml",
+      "required_by": [
+        "ros2_control_demos"
+      ]
+    },
+    {
+      "key": "ros2_control_demo_example_3",
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_control_demo_example_3",
+      "evidence_source": "local_source_package",
+      "evidence_detail": "/home/swubom/ws/ros2_control_demos/src/ros2_control_demos/example_3/package.xml",
+      "required_by": [
+        "ros2_control_demos"
+      ]
+    },
+    {
+      "key": "ros2_control_demo_example_4",
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_control_demo_example_4",
+      "evidence_source": "local_source_package",
+      "evidence_detail": "/home/swubom/ws/ros2_control_demos/src/ros2_control_demos/example_4/package.xml",
+      "required_by": [
+        "ros2_control_demo_example_13",
+        "ros2_control_demos"
+      ]
+    },
+    {
+      "key": "ros2_control_demo_example_5",
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_control_demo_example_5",
+      "evidence_source": "local_source_package",
+      "evidence_detail": "/home/swubom/ws/ros2_control_demos/src/ros2_control_demos/example_5/package.xml",
+      "required_by": [
+        "ros2_control_demo_example_15",
+        "ros2_control_demo_example_13",
+        "ros2_control_demos"
+      ]
+    },
+    {
+      "key": "ros2_control_demo_example_6",
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_control_demo_example_6",
+      "evidence_source": "local_source_package",
+      "evidence_detail": "/home/swubom/ws/ros2_control_demos/src/ros2_control_demos/example_6/package.xml",
+      "required_by": [
+        "ros2_control_demos"
+      ]
+    },
+    {
+      "key": "ros2_control_demo_example_7",
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_control_demo_example_7",
+      "evidence_source": "local_source_package",
+      "evidence_detail": "/home/swubom/ws/ros2_control_demos/src/ros2_control_demos/example_7/package.xml",
+      "required_by": [
+        "ros2_control_demos"
+      ]
+    },
+    {
+      "key": "ros2_control_demo_example_8",
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_control_demo_example_8",
+      "evidence_source": "local_source_package",
+      "evidence_detail": "/home/swubom/ws/ros2_control_demos/src/ros2_control_demos/example_8/package.xml",
+      "required_by": [
+        "ros2_control_demos"
+      ]
+    },
+    {
+      "key": "ros2_control_demo_example_9",
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_control_demo_example_9",
+      "evidence_source": "local_source_package",
+      "evidence_detail": "/home/swubom/ws/ros2_control_demos/src/ros2_control_demos/example_9/package.xml",
+      "required_by": [
+        "ros2_control_demos"
+      ]
+    },
+    {
+      "key": "ros2_control_demo_test_utils",
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "ros2_control_demo_test_utils",
+      "evidence_source": "local_source_package",
+      "evidence_detail": "/home/swubom/ws/ros2_control_demos/src/ros2_control_demos/ros2_control_demo_test_utils/package.xml",
+      "required_by": [
+        "ros2_control_demo_example_1"
+      ]
+    },
+    {
+      "key": "smart_diffbot_msgs",
+      "truth_ecosystem": "ros",
+      "truth_normalized_name": "smart_diffbot_msgs",
+      "evidence_source": "local_source_package",
+      "evidence_detail": "/home/swubom/ws/smart_diffbot/src/smart_diffbot/smart_diffbot_msgs/package.xml",
+      "required_by": [
+        "smart_diffbot_navigation"
+      ]
+    }
+  ]
+}

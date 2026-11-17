@@ -1,0 +1,23 @@
+{
+  "purpose": "재채점의 타당성을 직접 실행으로 독립 검증한 기록",
+  "verified_at": "2026-11-18T00:48:30+09:00",
+  "run_a": {
+    "dir": "20261117_qwen35_4b_promptv1",
+    "executed_on": "조건 보정 전 30건 집합",
+    "primary_22_figures_from": "재채점"
+  },
+  "run_b": {
+    "dir": "20261118_qwen35_4b_promptv1_live22",
+    "executed_on": "주 집합 22건 직접",
+    "note": "세연이 터미널에서 직접 실행. tee 없이 돌려 .log 는 없고 스크린샷이 증거"
+  },
+  "keys_compared": 22,
+  "identical_ecosystem": true,
+  "identical_normalized_name": true,
+  "identical_confidence": true,
+  "identical_grading": true,
+  "llm_calls_compared": 21,
+  "identical_prompts": true,
+  "identical_raw_responses": true,
+  "conclusion": "22건 직접 실행이 30건 실행의 재채점 결과와 키·이름·신뢰도·채점·프롬프트·응답 원문까지 전부 일치했다. 따라서 주 집합 수치는 재채점 산물이 아니라 직접 실행으로도 확인된 값이다."
+}
