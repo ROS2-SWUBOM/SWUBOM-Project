@@ -147,6 +147,13 @@ def main(argv: list[str] | None = None) -> int:
         ),
         "runtime_graph_sha256": _sha256(args.runtime_graph) if args.runtime_graph else None,
         "runtime_capture": runtime_graph.get("capture") if isinstance(runtime_graph, dict) else None,
+        # Week 7: dependency findings propagate only through their own package
+        # unless the critical config sets finding_scoped_dependencies: false.
+        "dependency_traversal": (
+            "finding_scoped"
+            if critical_cfg.get("finding_scoped_dependencies", True)
+            else "shared"
+        ),
     }
 
     from scripts.analysis_mode import classify

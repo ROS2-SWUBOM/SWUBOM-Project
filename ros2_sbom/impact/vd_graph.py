@@ -143,6 +143,11 @@ class VDGraph:
         self._unresolved_type_only: set[tuple[str, str, str]] = set()
         self._unresolved_param_defaults: set[tuple[str, str]] = set()
         self._finding_bound_runtime_nodes: dict[str, set[str]] = {}
+        # True (default): a dependency finding propagates only through its own
+        # package.  False reproduces the pre-Week-7 shared-dependency traversal.
+        self.finding_scoped_dependencies = bool(
+            self.critical_config.get("finding_scoped_dependencies", True)
+        )
 
     def build_from_stage2(self, stage2_data: dict[str, Any]) -> None:
         for pkg in stage2_data.get("packages", []):
@@ -294,6 +299,17 @@ class VDGraph:
             + [actuator.weight for actuator in self._actuator_by_node.values()],
             default=0.0,
         )
+        # Finding attribution: a finding raised against package P that names a
+        # shared dependency D (e.g. PyYAML) is attributed to P's use of D, not to
+        # every package that happens to depend on the same D.  Without this, the
+        # path finding -> D -> other_pkg -> /cmd_vel lets an isolated package's
+        # finding borrow another package's control path (Week 7 Trivy case).
+        # The dependency identifier (PURL) is kept unchanged; only the traversal
+        # out of the finding's own dependency node is scoped.
+        attributed_pkg = None
+        if self.finding_scoped_dependencies:
+            name = str(self.nodes[start_id].meta.get("package_name") or "").strip()
+            attributed_pkg = f"pkg:{name}" if name else None
         candidates: list[ImpactPath] = []
         best_scores: list[float] = []  # 현재 top-k 점수의 min-heap → best_scores[0] 이 하한
         stack: list[tuple[str, list[str], list[VDEdge], float]] = [(start_id, [start_id], [], 1.0)]
@@ -345,6 +361,14 @@ class VDGraph:
                 if edge.kind in {"package_depends_on", "node_subscribes_topic"}:
                     continue
                 if edge.dst in nodes:
+                    continue
+                if (
+                    attributed_pkg
+                    and edge.kind == "dependency_used_by"
+                    and edges
+                    and edges[-1].kind == "finding_affects_dependency"
+                    and edge.dst != attributed_pkg
+                ):
                     continue
                 stack.append((edge.dst, nodes + [edge.dst], edges + [edge], path_confidence * edge.confidence))
 

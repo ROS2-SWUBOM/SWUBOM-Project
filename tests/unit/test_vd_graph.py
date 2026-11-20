@@ -911,3 +911,65 @@ def test_d11_keyword_uses_only_node_bearing_artifacts():
     assert cmd_vel_sources == {
         "node:real_controller:controller_server"
     }
+
+
+# --- Week 7: shared dependency attribution (Trivy PyYAML CVE-2020-14343 case) ---
+
+PYYAML = {"name": "pyyaml", "purl": "pkg:pypi/pyyaml@5.3.1"}
+
+
+def _shared_pyyaml_stage2():
+    return {
+        "packages": [
+            {
+                "name": "reachable_pkg",
+                "runtime_surface": {"executables": ["drive_node"], "published_topics": ["/cmd_vel"]},
+                "depends": {"exec": [dict(PYYAML)]},
+            },
+            {
+                "name": "isolated_pkg",
+                "runtime_surface": {"executables": ["helper_node"]},
+                "depends": {"exec": [dict(PYYAML)]},
+            },
+        ]
+    }
+
+
+def _cve_finding(report_id, package_name):
+    return {
+        "report_id": report_id,
+        "finding_id": "known_vulnerability",
+        "package_name": package_name,
+        "severity": "critical",
+        "affected_components": [{"type": "pip_dependency", **PYYAML}],
+    }
+
+
+def test_dependency_finding_does_not_borrow_sibling_control_path():
+    graph = VDGraph(CRITICAL_CONFIG)
+    graph.build_from_stage2(_shared_pyyaml_stage2())
+    graph.add_findings([_cve_finding("iso", "isolated_pkg"), _cve_finding("reach", "reachable_pkg")])
+
+    assert graph.top_k_paths("finding:iso") == []
+    reach = graph.top_k_paths("finding:reach")
+    assert reach and reach[0].target_interface == "/cmd_vel"
+    assert "pkg:reachable_pkg" in reach[0].nodes
+
+
+def test_dependency_finding_keeps_shared_purl_identifier():
+    graph = VDGraph(CRITICAL_CONFIG)
+    graph.build_from_stage2(_shared_pyyaml_stage2())
+    graph.add_findings([_cve_finding("iso", "isolated_pkg")])
+
+    dep_nodes = [n for n in graph.nodes if n.startswith("dep:")]
+    assert dep_nodes == ["dep:pkg:pypi/pyyaml@5.3.1"]
+
+
+def test_unscoped_dependency_traversal_reproduces_cross_propagation():
+    config = dict(CRITICAL_CONFIG, finding_scoped_dependencies=False)
+    graph = VDGraph(config)
+    graph.build_from_stage2(_shared_pyyaml_stage2())
+    graph.add_findings([_cve_finding("iso", "isolated_pkg")])
+
+    paths = graph.top_k_paths("finding:iso")
+    assert paths and "pkg:reachable_pkg" in paths[0].nodes
