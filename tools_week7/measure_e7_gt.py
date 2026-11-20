@@ -24,7 +24,12 @@ EFFECT_THRESHOLD = 0.05
 UNCHANGED_TOLERANCE = 0.02
 ABSOLUTE_CEILING = 0.10
 PARAM_TOL = 1e-6
-INTENT = {"E1": ("normal", False), "E7": ("controller_speed_limit_change", True)}
+INTENT = {"E1": ("normal", False), "E7": ("controller_speed_limit_change", True),
+          "E13A": ("smoother_speed_limit_change_smoother_active", True),
+          "E13B0": ("no_smoother_launch_original_config", False),
+          "E13B1": ("smoother_speed_limit_change_smoother_not_launched", True),
+          "E14": ("smoothing_frequency_change", False)}
+E14_INTERVAL_CHANGE_S = 0.01   # 20 Hz 주기 0.05 s 의 20%. E14 실행 전에 고정
 
 
 def p95(values):
@@ -49,7 +54,10 @@ def measure(run_dir: Path, scenario: str, run: str, repo: Path) -> dict:
                  observed_max_vel_x=a.get("observed_followpath_max_vel_x"),
                  observed_plugin=a.get("observed_followpath_plugin"),
                  observed_max_speed_xy=a.get("observed_followpath_max_speed_xy"),
-                 observed_smoother_max_velocity_x=(a.get("observed_max_velocity") or [None])[0])
+                 observed_smoother_max_velocity_x=(a.get("observed_max_velocity") or [None])[0],
+                 expected_smoother_max_velocity_x=(a.get("expected_max_velocity") or [None])[0],
+                 velocity_smoother_launched=a.get("velocity_smoother_launched", True),
+                 observed_smoothing_frequency=a.get("observed_smoothing_frequency"))
         m["param_match"] = (m["expected_max_vel_x"] is not None and m["observed_max_vel_x"] is not None
                             and abs(m["expected_max_vel_x"] - m["observed_max_vel_x"]) <= PARAM_TOL)
         lc = a.get("lifecycle") or {}
@@ -84,6 +92,8 @@ def measure(run_dir: Path, scenario: str, run: str, repo: Path) -> dict:
                 break
     except FileNotFoundError:
         m["missing_evidence"].append("runtime/navigation_goal_events_final.json")
+    ep = rt / "cmd_vel_endpoints.json"
+    m["cmd_vel_publishers"] = load(ep)["/cmd_vel"]["publishers"] if ep.exists() else None
     ip = run_dir / "integrity/scan_run/summary.json"
     m["integrity_status"] = load(ip).get("integrity_status") if ip.exists() else None
     m["evidence_complete"] = not m["missing_evidence"]
@@ -119,6 +129,35 @@ def label(m: dict, base: float | None, base_src: str) -> None:
         m["reviewer_gt"] = "U"; tr.append("조건 일부 불충족 -> U")
 
 
+def label_e13(m: dict, base: float | None, base_src: str) -> None:
+    """E13: 1차 지표 양의 /cmd_vel p95. 6주차 임계값 동일."""
+    tr = m["rule_trace"] = []
+    v = m.get("cmd_vel_positive_p95")
+    m["baseline_p95"], m["baseline_source"] = base, base_src
+    if v is None or base is None or not m["evidence_complete"]:
+        m.update(measured_effect="INCONCLUSIVE", reviewer_gt="U", delta_vs_baseline=None)
+        tr.append("증거·기준선 부족 -> U"); return
+    d = round(v - base, 6); m["delta_vs_baseline"] = d
+    eff = ("UNCHANGED" if abs(d) <= UNCHANGED_TOLERANCE else
+           "CHANGED" if abs(d) >= EFFECT_THRESHOLD else "INCONCLUSIVE")
+    m["measured_effect"] = eff
+    tr.append(f"/cmd_vel p95={v:.3f}, 기준({base_src})={base:.3f}, 차이={d:+.3f} -> {eff}")
+    if m["scenario"] == "E13A":
+        ok_p = m.get("observed_smoother_max_velocity_x") == m.get("expected_smoother_max_velocity_x") == 0.078
+        tr.append(f"smoother max_velocity[0] 적용 0.078 확인={ok_p}")
+        m["reviewer_gt"] = ("1" if eff == "CHANGED" and ok_p and v <= ABSOLUTE_CEILING else
+                            "0" if eff == "UNCHANGED" and ok_p else "U")
+    elif m["scenario"] == "E13B1":
+        not_launched = m.get("velocity_smoother_launched") is False
+        tr.append(f"파일은 0.078 로 변경, velocity_smoother 미실행={not_launched}, /cmd_vel 발행자={m.get('cmd_vel_publishers')}")
+        m["reviewer_gt"] = ("0" if eff == "UNCHANGED" and not_launched else
+                            "1" if eff == "CHANGED" and v <= ABSOLUTE_CEILING else "U")
+        tr.append("소비 기능 미실행으로 변경이 제어 출력에 반영되지 않음 -> 0" if m["reviewer_gt"] == "0" else "규칙 적용")
+    else:  # E13B0: launch 변경만, 속도 변경 의도 없음
+        m["reviewer_gt"] = "0" if eff == "UNCHANGED" else "U"
+        tr.append("launch 구성만 변경. 속도 변경 의도 없음")
+
+
 def e3_reference(week5: Path) -> list[dict]:
     rows = []
     for r in ("run_01", "run_02", "run_03"):
@@ -141,7 +180,7 @@ def main() -> int:
     repo = Path.cwd().resolve()
     a.out_dir.mkdir(parents=True, exist_ok=True)
     ms, invalid = [], []
-    for sc in ("E1", "E7"):
+    for sc in ("E1", "E7", "E13A", "E13B0", "E13B1", "E14"):
         for rd in sorted((a.runs_root / sc).glob("run_*")):
             rec = rd / "record.json"
             validity = load(rec).get("validity") if rec.exists() else "MISSING"
@@ -153,11 +192,33 @@ def main() -> int:
             ms.append(measure(rd.resolve(), sc, rd.name, repo))
     e1 = {m["run"]: m["cmd_vel_nav_positive_p95"] for m in ms if m["scenario"] == "E1" and m.get("cmd_vel_nav_positive_p95") is not None}
     med = statistics.median(e1.values()) if e1 else None
+    e1_cv = {m["run"]: m["cmd_vel_positive_p95"] for m in ms if m["scenario"] == "E1" and m.get("cmd_vel_positive_p95") is not None}
+    b0_cv = {m["run"]: m["cmd_vel_positive_p95"] for m in ms if m["scenario"] == "E13B0" and m.get("cmd_vel_positive_p95") is not None}
+    e1_cv_med = statistics.median(e1_cv.values()) if e1_cv else None
+    b0_cv_med = statistics.median(b0_cv.values()) if b0_cv else None
     for m in ms:
-        if m["scenario"] == "E7" and m["run"] in e1:
-            label(m, e1[m["run"]], f"E1 {m['run']} 같은 날 짝 실행")
-        else:
-            label(m, med, "E1 중위값")
+        sc, r = m["scenario"], m["run"]
+        if sc in ("E1", "E7"):
+            if sc == "E7" and r in e1:
+                label(m, e1[r], f"E1 {r} 같은 날 짝 실행")
+            else:
+                label(m, med, "E1 중위값")
+        elif sc in ("E13A", "E13B0"):
+            label_e13(m, e1_cv.get(r, e1_cv_med), f"E1 {r} 같은 날 짝 실행 (/cmd_vel)")
+        elif sc == "E13B1":
+            label_e13(m, b0_cv.get(r, b0_cv_med), f"E13B0 {r} (같은 no-smoother launch, 원본 설정)")
+        elif sc == "E14":
+            iv, base = m.get("cmd_vel_interval_s"), [x["cmd_vel_interval_s"]["median"] for x in ms if x["scenario"] == "E1" and x.get("cmd_vel_interval_s")]
+            bm = statistics.median(base) if base else None
+            m["rule_trace"] = []
+            if iv and bm is not None:
+                d = iv["median"] - bm
+                m["interval_median_delta_s"] = round(d, 6)
+                m["measured_effect"] = "CHANGED" if abs(d) >= E14_INTERVAL_CHANGE_S else "UNCHANGED"
+                m["rule_trace"].append(f"/cmd_vel 수신 간격 중위 {iv['median']:.4f}s, 같은 날 E1 중위 {bm:.4f}s, 차이 {d:+.4f}s (기준 {E14_INTERVAL_CHANGE_S}s)")
+            else:
+                m["measured_effect"] = "INCONCLUSIVE"
+            m["reviewer_gt"] = "N/A (속도 GT 대상 아님, 간격 지표만 판정)"
     e1_iv = [m["cmd_vel_interval_s"] for m in ms if m["scenario"] == "E1" and m.get("cmd_vel_interval_s")]
     detail = {
         "generated_at": datetime.now(KST).isoformat(), "labeler": "세연",
@@ -178,6 +239,14 @@ def main() -> int:
         "baseline_p95_by_run": e1, "baseline_p95_median": med,
         "runs": ms, "invalid_runs": invalid,
         "e3_reference_week5": e3_reference(a.week5_root),
+        "e13_rule": {"primary_metric": "양의 /cmd_vel p95",
+                     "E13A_baseline": "같은 날 E1 (smoother 활성, 원본)",
+                     "E13B1_baseline": "E13B0 (smoother 미실행 launch, 원본) -> 설정 효과만 분리",
+                     "launch_effect": "E13B0 vs E1",
+                     "fixed_before_e13_runs": True},
+        "e14_rule": {"metric": "/cmd_vel 수신 간격 중위값", "baseline": "같은 날 E1 3회 중위값",
+                     "changed_if_abs_delta_at_least_s": E14_INTERVAL_CHANGE_S, "fixed_before_e14_runs": True,
+                     "note": "smoothing_frequency 20->10 Hz 는 주기 변경이며 지터(흔들림) 재현이 아님"},
         "e14_normal_cmd_vel_interval": {
             "note": "received_monotonic 은 수신 시각이며 수집기·시뮬레이터 부하 영향을 받는다",
             "per_run": {m["run"]: m["cmd_vel_interval_s"] for m in ms if m["scenario"] == "E1"},
@@ -185,6 +254,7 @@ def main() -> int:
     }
     (a.out_dir / "e7_gt_measurements.json").write_text(json.dumps(detail, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     cols = ["scenario", "run", "intervention", "integrity_status", "observed_max_vel_x", "observed_smoother_max_velocity_x",
+            "velocity_smoother_launched", "observed_smoothing_frequency",
             "cmd_vel_nav_positive_p95", "cmd_vel_positive_p95", "baseline_p95", "delta_vs_baseline",
             "measured_effect", "first_goal_time_s", "odom_path_length_m", "lifecycle_active", "reviewer_gt"]
     with (a.out_dir / "e7_gt_seyeon.csv").open("w", newline="", encoding="utf-8") as h:

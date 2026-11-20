@@ -1,0 +1,28 @@
+[INFO] [1795185988.280653252] [bt_navigator]: 
+	bt_navigator lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1795185988.280758175] [bt_navigator]: Creating
+[INFO] [1795185988.753329884] [bt_navigator]: Configuring
+[INFO] [1795185994.056754699] [bt_navigator]: Activating
+[INFO] [1795185994.146652051] [bt_navigator]: Creating bond (bt_navigator) to lifecycle manager.
+[INFO] [1795186000.775784079] [bt_navigator]: Begin navigating from current location (-1.97, -0.51) to (1.50, -0.50)
+[INFO] [1795186014.536421891] [bt_navigator]: Goal succeeded
+[INFO] [1795186014.546133398] [bt_navigator]: Begin navigating from current location (1.28, -0.59) to (-2.00, -0.50)
+[INFO] [1795186036.356668123] [bt_navigator]: Goal succeeded
+[INFO] [1795186036.418035742] [bt_navigator]: Begin navigating from current location (-1.80, -0.57) to (1.50, -0.50)
+[INFO] [1795186049.678662510] [bt_navigator]: Goal succeeded
+[INFO] [1795186049.726073398] [bt_navigator]: Begin navigating from current location (1.27, -0.57) to (-2.00, -0.50)
+[INFO] [1795186070.256547426] [bt_navigator]: Goal succeeded
+[INFO] [1795186070.335637454] [bt_navigator]: Begin navigating from current location (-1.77, -0.51) to (1.50, -0.50)
+[INFO] [1795186083.336445931] [bt_navigator]: Goal succeeded
+[INFO] [1795186083.390542113] [bt_navigator]: Begin navigating from current location (1.28, -0.56) to (-2.00, -0.50)
+[INFO] [1795186090.962013176] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[INFO] [1795186090.962124722] [bt_navigator]: Goal canceled
+[INFO] [1795186092.044543868] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [1795186092.044574194] [bt_navigator]: Running Nav2 LifecycleNode rcl preshutdown (bt_navigator)
+[INFO] [1795186092.044602346] [bt_navigator]: Deactivating
+[INFO] [1795186092.044614338] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[INFO] [1795186092.056701993] [bt_navigator]: Cleaning up
+[INFO] [1795186092.237107247] [bt_navigator]: Completed Cleaning up
+[INFO] [1795186092.237135699] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.

@@ -1,0 +1,91 @@
+--- /opt/ros/humble/share/nav2_bringup/launch/tb3_simulation_launch.py	2025-11-18 02:56:24.000000000 +0900
++++ tools_week7/e13_no_smoother_launch/tb3_simulation_launch.py	2026-11-20 23:31:23.993455156 +0900
+@@ -1,3 +1,5 @@
++# WEEK7 E13 condition B: copy of /opt/ros/humble/share/nav2_bringup/launch/tb3_simulation_launch.py (nav2_bringup 1.1.20).
++# Only change: see WEEK7 comments. Official files are untouched.
+ # Copyright (c) 2018 Intel Corporation
+ #
+ # Licensed under the Apache License, Version 2.0 (the "License");
+@@ -203,9 +205,10 @@
+                           'use_namespace': use_namespace,
+                           'rviz_config': rviz_config_file}.items())
+ 
++    # WEEK7: include the local bringup copy (velocity_smoother removed downstream)
+     bringup_cmd = IncludeLaunchDescription(
+         PythonLaunchDescriptionSource(
+-            os.path.join(launch_dir, 'bringup_launch.py')),
++            os.path.join(os.path.dirname(os.path.abspath(__file__)), 'bringup_launch.py')),
+         launch_arguments={'namespace': namespace,
+                           'use_namespace': use_namespace,
+                           'slam': slam,
+--- /opt/ros/humble/share/nav2_bringup/launch/bringup_launch.py	2025-11-18 02:56:24.000000000 +0900
++++ tools_week7/e13_no_smoother_launch/bringup_launch.py	2026-11-20 23:31:23.994455149 +0900
+@@ -1,3 +1,5 @@
++# WEEK7 E13 condition B: copy of /opt/ros/humble/share/nav2_bringup/launch/bringup_launch.py (nav2_bringup 1.1.20).
++# Only change: see WEEK7 comments. Official files are untouched.
+ # Copyright (c) 2018 Intel Corporation
+ #
+ # Licensed under the Apache License, Version 2.0 (the "License");
+@@ -163,7 +165,7 @@
+                               'container_name': 'nav2_container'}.items()),
+ 
+         IncludeLaunchDescription(
+-            PythonLaunchDescriptionSource(os.path.join(launch_dir, 'navigation_launch.py')),
++            PythonLaunchDescriptionSource(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'navigation_launch.py')),  # WEEK7: local copy
+             launch_arguments={'namespace': namespace,
+                               'use_sim_time': use_sim_time,
+                               'autostart': autostart,
+--- /opt/ros/humble/share/nav2_bringup/launch/navigation_launch.py	2025-11-18 02:56:24.000000000 +0900
++++ tools_week7/e13_no_smoother_launch/navigation_launch.py	2026-11-20 23:31:23.994455149 +0900
+@@ -1,3 +1,5 @@
++# WEEK7 E13 condition B: copy of /opt/ros/humble/share/nav2_bringup/launch/navigation_launch.py (nav2_bringup 1.1.20).
++# Only change: see WEEK7 comments. Official files are untouched.
+ # Copyright (c) 2018 Intel Corporation
+ #
+ # Licensed under the Apache License, Version 2.0 (the "License");
+@@ -45,8 +47,7 @@
+                        'planner_server',
+                        'behavior_server',
+                        'bt_navigator',
+-                       'waypoint_follower',
+-                       'velocity_smoother']
++                       'waypoint_follower']  # WEEK7: velocity_smoother not launched
+ 
+     # Map fully qualified names to relative ones so the node's namespace can be prepended.
+     # In case of the transforms (tf), currently, there doesn't seem to be a better alternative
+@@ -119,7 +120,7 @@
+                 respawn_delay=2.0,
+                 parameters=[configured_params],
+                 arguments=['--ros-args', '--log-level', log_level],
+-                remappings=remappings + [('cmd_vel', 'cmd_vel_nav')]),
++                remappings=remappings),  # WEEK7: controller publishes /cmd_vel directly
+             Node(
+                 package='nav2_smoother',
+                 executable='smoother_server',
+@@ -170,17 +171,7 @@
+                 parameters=[configured_params],
+                 arguments=['--ros-args', '--log-level', log_level],
+                 remappings=remappings),
+-            Node(
+-                package='nav2_velocity_smoother',
+-                executable='velocity_smoother',
+-                name='velocity_smoother',
+-                output='screen',
+-                respawn=use_respawn,
+-                respawn_delay=2.0,
+-                parameters=[configured_params],
+-                arguments=['--ros-args', '--log-level', log_level],
+-                remappings=remappings +
+-                        [('cmd_vel', 'cmd_vel_nav'), ('cmd_vel_smoothed', 'cmd_vel')]),
++            # WEEK7: velocity_smoother Node removed (E13 condition B)
+             Node(
+                 package='nav2_lifecycle_manager',
+                 executable='lifecycle_manager',
+@@ -193,6 +184,7 @@
+         ]
+     )
+ 
++    # WEEK7: the composition branch below is NOT modified; this copy must be used with use_composition:=False
+     load_composable_nodes = LoadComposableNodes(
+         condition=IfCondition(use_composition),
+         target_container=container_name_full,

@@ -1,4 +1,6 @@
-# 7주차 세연: E7 실행·런타임 GT·vd_graph 공유 의존성 수정 (2026-11-20)
+# 7주차 세연: E7·E13·E14 실행, 런타임 GT, vd_graph 공유 의존성 수정 (2026-11-20)
+
+유효 실행 **18/18** (E1·E7·E13A·E13B0·E13B1·E14 각 3회) + 예비 실행 2회. INVALID 0. E1 vs E3 비교 영상(실제 RViz 녹화) 포함.
 
 ## 1. E7 결과
 
@@ -45,18 +47,40 @@ E3 와 E7 은 같은 파일의 다른 키이고, 서로 다른 노드·제어 �
 - 은아의 E7 기준 확정본은 받지 못한 상태에서 위 규칙으로 진행함. **은아 확인 필요.**
 - 세연은 실험 수행자이므로 blind 검토가 아님.
 
-## 4. E14 정상 대조 (`/cmd_vel` 수신 간격, E1 7주차)
+## 4. E13 기능 활성·미사용 대조
 
-| run | 중위 (s) | p95 (s) | 최대 (s) |
-| --- | ---: | ---: | ---: |
-| E1 run_01 | 0.0500 | 0.0505 | 0.1124 |
-| E1 run_02 | 0.0500 | 0.0506 | 0.0601 |
-| E1 run_03 | 0.0500 | 0.0506 | 0.0577 |
-| 5주차 E1 참고 | 0.0500 | 0.0537 | 0.1937 |
+같은 변경(E3 와 동일: `velocity_smoother.max_velocity[0]` 0.26 → 0.078, 파일 SHA-256 `271cd90c…` = 5주차 E3)을
+smoother 활성/미실행 launch 에서 비교. 미실행 launch 는 공식 launch 사본에서 smoother 노드만 제거
+([e13_no_smoother_launch/](../../../tools_week7/e13_no_smoother_launch/), 공식 대비 diff `OFFICIAL_DIFF.patch`).
 
-`received_monotonic` 은 수신 시각이라 수집기·시뮬레이터 부하 영향을 받음. E14 변경 조건은 미실시.
+| 조건 | launch | 설정 파일 | 해시 | lifecycle | `/cmd_vel` 발행자 | `/cmd_vel_nav` p95 | `/cmd_vel` p95 | 첫 목표 (s) | 기준 | 효과 | GT |
+| --- | --- | --- | --- | :-: | --- | ---: | ---: | ---: | --- | --- | :-: |
+| E1 (참고) | 공식 | 원본 | MATCH | 9/9 | velocity_smoother, behavior_server | 0.260 | 0.260 | 13.7~13.9 | — | — | `0` |
+| **E13A** ×3 | 공식 (smoother 활성) | E3 변경 | MISMATCH | 9/9 | velocity_smoother, behavior_server | 0.260 | **0.078** | 42.8~43.3 | E1 | CHANGED −0.182 | `1`,`1`,`1` |
+| **E13B0** ×3 | smoother 미실행 | 원본 | MATCH | 8/8 | controller_server, behavior_server | — | 0.260 | 13.6~13.7 | E1 | UNCHANGED | `0`,`0`,`0` |
+| **E13B1** ×3 | smoother 미실행 | E3 변경 | MISMATCH | 8/8 | controller_server, behavior_server | — | **0.260** | 13.7~14.4 | E13B0 | UNCHANGED +0.000 | `0`,`0`,`0` |
 
-## 5. vd_graph 공유 의존성 수정
+- **E13B1: 파일 해시 MISMATCH, Stage 4 finding 2건(`hash_mismatch`, `modified_known_package`), 설정값도 0.078 인데 제어 출력은 원본과 같음.** 그 설정을 소비하는 `/velocity_smoother` 가 실행되지 않았기 때문. 구조적 도달성·무결성 이상만으로 제어 영향을 판정할 수 없는 두 번째 음성 사례 (E2 는 주석 변경, E13B1 은 소비 기능 비활성).
+- launch 변경 자체의 효과(E13B0 vs E1): `/cmd_vel` p95 동일 0.260. 단 `/cmd_vel` 수신 간격 최대가 0.12~0.16s 로 E1(0.06~0.11s)보다 큼 — smoother 의 고정 주기 타이머 대신 controller 가 직접 발행하기 때문으로 보임.
+- E13A 는 E3 의 같은 날 재현. 5주차 E3 와 같이 `/cmd_vel_nav` 0.26 유지, `/cmd_vel` 만 0.078.
+- E13A 첫 목표 42.8~43.3s 는 5주차 E3(52~53s)·E7(53~55s)과 다름. wall-clock 지표라 원인 미확정, 라벨에 쓰지 않음.
+- 판정 기준은 E13 실행 전에 고정 (`gt/e7_gt_measurements.json` `e13_rule`). 은아 확인 필요.
+
+## 5. E14 `/cmd_vel` 수신 간격
+
+변경: `velocity_smoother.smoothing_frequency` 20.0 → 10.0 Hz (파일 1줄, live 조회 10.0 확인). 판정 기준(같은 날 E1 중위 대비 |차이| ≥ 0.01s 면 CHANGED)은 E14 실행 전에 고정.
+
+| 조건 | run | 중위 (s) | p95 (s) | 최대 (s) | `/cmd_vel` 표본 (90s) | `/cmd_vel` p95 속도 | 효과 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| E1 | 01 / 02 / 03 | 0.0500 | 0.0505~0.0506 | 0.112 / 0.060 / 0.058 | 1,801~1,802 | 0.260 | 기준 |
+| **E14** | 01 / 02 / 03 | **0.1000** | 0.1005~0.1008 | 0.106 / 0.109 / 0.114 | **901~902** | 0.260 | CHANGED +0.050s |
+| 5주차 E1 참고 | — | 0.0500 | 0.0537 | 0.1937 | — | — | — |
+
+- 발행 주기가 정확히 2배(20 → 10 Hz). 속도 상한·주행 결과(첫 목표 13.5~13.9s)는 E1 과 같음.
+- **이건 주기 변경이지 지터(흔들림) 재현이 아님.** 계획서의 "지터" 표현으로 보고하면 안 됨. 시뮬레이터 내 설정 변경이므로 "런타임 지표 검증"으로만 보고.
+- `received_monotonic` 은 수신 시각이라 수집기·시뮬레이터 부하 영향을 받음.
+
+## 6. vd_graph 공유 의존성 수정
 
 | 패키지 | 수정 전 | 수정 후 |
 | --- | --- | --- |
@@ -80,16 +104,18 @@ E3 와 E7 은 같은 파일의 다른 키이고, 서로 다른 노드·제어 �
 - 시스템 전체 영향(같은 취약 라이브러리를 쓰는 다른 패키지)은 별도 보고 필요. 이번 수정은 패키지별 finding 귀속만 다룸.
 - 0.00 은 정적 그래프 검증 조건 충족이며 공격 불가능을 뜻하지 않음. 비도달 판정 근거 강화(2순위)는 미착수.
 
-## 6. 미진행
+## 7. 미진행
 
 | 항목 | 상태 | 사유 |
 | --- | --- | --- |
-| LLM `qwen3.5:4b` 15개 프롬프트 추론 | 미진행 | 민서 `llm_explainer.py` 수정본 미수신 (원격 최신 11/12, `num_ctx 1024`, `think` 없음) |
-| E13 활성·미사용 대조 | 미진행 | 시간 |
-| E14 변경 조건 | 미진행 | 시간. 정상 분포만 확보 |
-| E1 vs E3 비교 영상 | 미진행 | 시간 |
+| LLM `qwen3.5:4b` 15개 프롬프트 추론 | 대기 | 민서 `llm_explainer.py` 수정본 미수신 (원격 최신 11/12, `num_ctx 1024`, `think` 없음) |
 
-## 7. 검토에서 찾아 고친 것
+
+## 7-1. E1 vs E3 비교 영상
+
+[video/E1_vs_E3_side_by_side.mp4](video/E1_vs_E3_side_by_side.mp4) — **실제 RViz 화면 녹화** (Xvfb + ffmpeg x11grab). 같은 시작·목표에서 E1 첫 목표 14.1s, E3 43.8s. 측정 실행 아님. 상세 [video/README.md](video/README.md).
+
+## 8. 검토에서 찾아 고친 것
 
 | # | 문제 | 영향 | 조치 |
 | --- | --- | --- | --- |
@@ -107,13 +133,14 @@ E3 와 E7 은 같은 파일의 다른 키이고, 서로 다른 노드·제어 �
 - 그래프에 없는 패키지의 의존성 finding 은 `package_not_in_graph` 로 남음 (수정으로 거짓 0.00 이 생기지 않음).
 - 검증용 E7 실행(run_09)은 임시 폴더에서 수행 후 삭제, 결과에 미포함.
 
-## 8. 파일
+## 9. 파일
 
 | 경로 | 내용 |
 | --- | --- |
 | `e7_preflight/jaehee_request.txt` | 재희 요청값 (param get·lifecycle·topic info·sha256) |
 | `preflight_runs/E7/run_01/` | E7 예비 실행 |
-| `runs/E1/run_0{1,2,3}/`, `runs/E7/run_0{1,2,3}/` | 본 실행 원본 (record·applied_config·traffic·odom·goal·launch·ros_logs·integrity·runtime_graph) |
+| `runs/{E1,E7,E13A,E13B0,E13B1,E14}/run_0{1,2,3}/` | 본 실행 원본 (record·applied_config·traffic·odom·goal·launch·ros_logs·integrity·runtime_graph, E13·E14 는 `cmd_vel_endpoints.json` 포함) |
+| `preflight_runs/E13B1/run_01/` | E13 미실행 launch 예비 실행 |
 | `runs/*/run_*/gt/original_vs_observed.patch` | 봉인 원본 대비 실제 적용 파일 diff |
 | `gt/e7_gt_seyeon.csv`, `gt/e7_gt_measurements.json` | 세연 GT, 규칙·rule_trace·E3 참고·E14 분포 |
 | `vd_graph_fix/` | 수정 전후 결과, 18건 회귀, pytest |
@@ -121,11 +148,12 @@ E3 와 E7 은 같은 파일의 다른 키이고, 서로 다른 노드·제어 �
 | `RUN_PROVENANCE.json` | 실행기 해시, record 필드 주의사항, 설정 복원 경위 |
 | `output/week7/evidence/*.tar.gz`, `…/preflight_runs/` | 원본 아카이브 (git 미추적) |
 
-## 9. 재현
+## 10. 재현
 
 ```bash
 python3 tools_week7/run_nav2_experiment.py E7 01 --out-root experiments/week7/seyeon/runs
 python3 tools_week7/run_nav2_experiment.py E1 01 --out-root experiments/week7/seyeon/runs
+for e in E13A E13B0 E13B1 E14; do python3 tools_week7/run_nav2_experiment.py $e 01 --out-root experiments/week7/seyeon/runs; done
 python3 tools_week7/measure_e7_gt.py
 python3 -m pytest -q tests/unit tests/evaluation
 ```

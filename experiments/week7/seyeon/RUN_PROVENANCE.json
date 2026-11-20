@@ -10,6 +10,9 @@
   "timing_basis": "first_goal_time_s, odom 90s 는 wall-clock 기준. 시뮬레이터 시간 미기록 → 5주차와 절대값 비교 불가. 같은 날 E1 과만 비교",
   "vd_graph_edit_during_runs": "본 실행 중 ros2_sbom/impact/vd_graph.py 를 수정했으나 실행기는 vd_graph 를 import 하지 않음 (영향 없음)",
   "runs": {
+    "experiments/week7/seyeon/preflight_runs/E13B1/run_01": {
+      "validity": "VALID"
+    },
     "experiments/week7/seyeon/preflight_runs/E7/run_01": {
       "validity": "VALID"
     },
@@ -22,6 +25,42 @@
     "experiments/week7/seyeon/runs/E1/run_03": {
       "validity": "VALID"
     },
+    "experiments/week7/seyeon/runs/E13A/run_01": {
+      "validity": "VALID"
+    },
+    "experiments/week7/seyeon/runs/E13A/run_02": {
+      "validity": "VALID"
+    },
+    "experiments/week7/seyeon/runs/E13A/run_03": {
+      "validity": "VALID"
+    },
+    "experiments/week7/seyeon/runs/E13B0/run_01": {
+      "validity": "VALID"
+    },
+    "experiments/week7/seyeon/runs/E13B0/run_02": {
+      "validity": "VALID"
+    },
+    "experiments/week7/seyeon/runs/E13B0/run_03": {
+      "validity": "VALID"
+    },
+    "experiments/week7/seyeon/runs/E13B1/run_01": {
+      "validity": "VALID"
+    },
+    "experiments/week7/seyeon/runs/E13B1/run_02": {
+      "validity": "VALID"
+    },
+    "experiments/week7/seyeon/runs/E13B1/run_03": {
+      "validity": "VALID"
+    },
+    "experiments/week7/seyeon/runs/E14/run_01": {
+      "validity": "VALID"
+    },
+    "experiments/week7/seyeon/runs/E14/run_02": {
+      "validity": "VALID"
+    },
+    "experiments/week7/seyeon/runs/E14/run_03": {
+      "validity": "VALID"
+    },
     "experiments/week7/seyeon/runs/E7/run_01": {
       "validity": "VALID"
     },
@@ -31,5 +70,8 @@
     "experiments/week7/seyeon/runs/E7/run_03": {
       "validity": "VALID"
     }
-  }
+  },
+  "runner_sha256_e13_e14_runs": "86a25823e300… (record.json runner_sha256 에 전체 값). 검토 보완 + E13·E14 분기 추가 후 버전. 측정 로직은 E1·E7 실행 버전과 동일",
+  "e13_e14_records": "manual_reachability_gt=PENDING_INDEPENDENT_REVIEW, 실행 후 활성 params 복원 확인(21f6a890…), sim 시간·RTF(1.05~1.06) 기록",
+  "e1_e7_vs_e13_e14_runner": "E1·E7 은 d1cd31d8 실행기(RTF 미기록), E13·E14 는 86a25823 실행기. E13A/B0 의 기준선 E1 은 이전 실행기로 측정됨"
 }

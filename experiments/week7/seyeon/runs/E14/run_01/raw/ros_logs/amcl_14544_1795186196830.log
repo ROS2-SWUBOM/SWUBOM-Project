@@ -1,0 +1,26 @@
+[INFO] [1795186196.958242733] [amcl]: 
+	amcl lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1795186196.958554320] [amcl]: Creating
+[INFO] [1795186197.054972404] [amcl]: Configuring
+[INFO] [1795186197.055062161] [amcl]: initTransforms
+[INFO] [1795186197.068077513] [amcl]: initPubSub
+[INFO] [1795186197.075069757] [amcl]: Subscribed to map topic.
+[INFO] [1795186197.083903747] [amcl]: Received a 384 X 384 map @ 0.050 m/pix
+[INFO] [1795186197.192713637] [amcl]: Activating
+[INFO] [1795186197.192739144] [amcl]: Creating bond (amcl) to lifecycle manager.
+[INFO] [1795186198.275150933] [amcl]: initialPoseReceived
+[INFO] [1795186198.275223006] [amcl]: Setting pose (0.400000): -2.000 -0.500 0.000
+[INFO] [1795186198.344657406] [amcl]: createLaserObject
+[INFO] [1795186199.303098287] [amcl]: initialPoseReceived
+[INFO] [1795186199.303165371] [amcl]: Setting pose (1.400000): -2.000 -0.500 0.000
+[INFO] [1795186200.325536227] [amcl]: initialPoseReceived
+[WARN] [1795186200.325644427] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 2.500000 but the latest data is at time 2.468000, when looking up transform from frame [base_footprint] to frame [odom])
+[INFO] [1795186200.325654676] [amcl]: Setting pose (2.500000): -2.000 -0.500 0.000
+[INFO] [1795186298.975369635] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [1795186298.975408588] [amcl]: Running Nav2 LifecycleNode rcl preshutdown (amcl)
+[INFO] [1795186298.975581409] [amcl]: Deactivating
+[INFO] [1795186298.975603440] [amcl]: Destroying bond (amcl) to lifecycle manager.
+[INFO] [1795186298.986213835] [amcl]: Cleaning up
+[INFO] [1795186299.005138396] [amcl]: Destroying bond (amcl) to lifecycle manager.

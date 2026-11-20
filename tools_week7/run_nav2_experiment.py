@@ -11,6 +11,10 @@ unchanged because its hash is part of the Week 5 evidence. Additions:
   * record.json carries this runner's SHA-256 and whether the repo had uncommitted changes
   * navigation_summary.json carries simulator-clock elapsed time and real-time factor
   * E7 manual structural reachability is left PENDING for the independent CRG reviewer
+  * E13: same velocity_smoother change with the smoother active (E13A) or not launched
+    (E13B1), plus the no-smoother launch with the original file (E13B0) to separate the
+    launch effect from the configuration effect. /cmd_vel and /cmd_vel_nav endpoints
+    are recorded for every run.
 """
 from __future__ import annotations
 
@@ -33,13 +37,19 @@ sys.path.insert(0, str(ROOT))
 from ros2_sbom.collectors.hash_collector import compute_sha256
 from scripts.capture_official_nav2 import isolated_env, runtime_bindings, sha, stamp, write
 from tools_week5.scan_integrity import scan
+PROBE_NAME = "official_nav2_capture_probe"
 
 BASELINE = ROOT / "experiments/week5/_sealed/E1_original/nav2_params.yaml"
 PINNED_SHA256 = "21f6a890657da341a854efce403c895304a3ebc1a8f91f466348e720f2641380"
 E5_BASELINE = ROOT / "experiments/week5/_sealed/E5_original/waffle.model"
 E5_PINNED_SHA256 = "4c57fc31210114cef24ec88408c07a53ece8497c32a0377666e9bc18a3eca30c"
-EXPECTED_MAX = {"E1": 0.26, "E2": 0.26, "E3": 0.078, "E4": 0.26, "E5": 0.26, "E7": 0.26}
-EXPECTED_MAX_VEL_X = {"E1": 0.26, "E2": 0.26, "E3": 0.26, "E4": 0.26, "E5": 0.26, "E7": 0.078}
+EXPECTED_MAX = {"E1": 0.26, "E2": 0.26, "E3": 0.078, "E4": 0.26, "E5": 0.26, "E7": 0.26,
+                "E13A": 0.078, "E13B0": 0.26, "E13B1": 0.078, "E14": 0.26}
+EXPECTED_MAX_VEL_X = {"E1": 0.26, "E2": 0.26, "E3": 0.26, "E4": 0.26, "E5": 0.26, "E7": 0.078,
+                      "E13A": 0.26, "E13B0": 0.26, "E13B1": 0.26, "E14": 0.26}
+EXPECTED_SMOOTHING_HZ = {"E14": 10.0}  # all other conditions: 20.0
+NO_SMOOTHER = {"E13B0", "E13B1"}
+NO_SMOOTHER_LAUNCH = Path(__file__).resolve().parent / "e13_no_smoother_launch/tb3_simulation_launch.py"
 
 
 def capture_crg_runtime_graph(run_dir: Path, coverage: str,
@@ -100,7 +110,13 @@ def prepare_target(experiment, target):
         if original.count(before) != 1:
             raise ValueError("E7 source FollowPath.max_vel_x is not unique")
         result = original.replace(before, after)
-    elif experiment == "E3":
+    elif experiment == "E14":
+        before = b"    smoothing_frequency: 20.0\n"
+        after = b"    smoothing_frequency: 10.0\n"
+        if original.count(before) != 1:
+            raise ValueError("E14 source smoothing_frequency is not unique")
+        result = original.replace(before, after)
+    elif experiment in {"E3", "E13A", "E13B1"}:
         before = b"    max_velocity: [0.26, 0.0, 1.0]"
         after = b"    max_velocity: [0.078, 0.0, 1.0]"
         if original.count(before) != 1:
@@ -115,7 +131,7 @@ def prepare_target(experiment, target):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("experiment", choices=["E1", "E2", "E3", "E4", "E5", "E7"])
+    parser.add_argument("experiment", choices=["E1", "E2", "E3", "E4", "E5", "E7", "E13A", "E13B0", "E13B1", "E14"])
     parser.add_argument("run", choices=[f"{n:02d}" for n in range(1, 10)])
     parser.add_argument("--out-root", type=Path, default=ROOT / "experiments/week5",
                         help="directory that receives <experiment>/run_<nn>")
@@ -169,7 +185,8 @@ def main():
         finding_origin="REAL", crg_version_id="crg-v2", integrity_status="UNKNOWN",
         manual_reachability_gt=("NOT_APPLICABLE" if args.experiment in {"E1", "E4"} else
                                 "NOT_REACHABLE" if args.experiment == "E5" else
-                                "PENDING_INDEPENDENT_REVIEW" if args.experiment == "E7" else "REACHABLE"),
+                                "PENDING_INDEPENDENT_REVIEW" if args.experiment in {"E7", "E13A", "E13B0", "E13B1", "E14"}
+                                else "REACHABLE"),
         crg_reachability="", gt_label="", runtime_effect_gt="", validity="INVALID",
         invalid_reason="run_incomplete", evidence_source="RUN_LOG", evidence_paths=[],
         navigation_result="NOT_APPLICABLE")
@@ -180,6 +197,12 @@ def main():
         "File owner nav2_bringup; changed SDF region is consumed by "
         "/turtlebot3_imu. CRG output and independent GT pending."
         if args.experiment == "E5"
+        else "E13 condition B: velocity_smoother not launched (tools_week7/e13_no_smoother_launch); "
+             "controller_server publishes /cmd_vel directly. CRG output and independent GT pending."
+        if args.experiment in NO_SMOOTHER
+        else "File owner nav2_bringup; changed key velocity_smoother.smoothing_frequency 20->10 Hz, "
+             "actual consumer /velocity_smoother. CRG output and independent GT pending."
+        if args.experiment == "E14"
         else "File owner nav2_bringup; changed key controller_server.FollowPath.max_vel_x, "
              "actual consumer /controller_server. CRG output and independent GT pending."
         if args.experiment == "E7"
@@ -204,7 +227,9 @@ def main():
         record["integrity_status"] = integrity["integrity_status"]
         record["finding_id"] = ",".join(integrity["finding_ids"])
         write(record_path, record)
-        command = ["ros2", "launch", "nav2_bringup", "tb3_simulation_launch.py", "headless:=True",
+        launch_target = ([str(NO_SMOOTHER_LAUNCH)] if args.experiment in NO_SMOOTHER
+                         else ["nav2_bringup", "tb3_simulation_launch.py"])
+        command = ["ros2", "launch", *launch_target, "headless:=True",
                    "use_rviz:=False", "use_composition:=False", "use_sim_time:=True",
                    f"params_file:={params_file.resolve()}"]
         if args.experiment == "E5":
@@ -214,7 +239,9 @@ def main():
         with (run_dir / "raw/launch.log").open("w") as log:
             process = subprocess.Popen(command, env=env, stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
         print(f"{args.experiment} run_{args.run}: waiting for Nav2 readiness", flush=True)
-        observer = Observer()
+        from scripts.official_nav2_observer import LIFECYCLE
+        observer = Observer(lifecycle_nodes=tuple(n for n in LIFECYCLE if n != "velocity_smoother")
+                            if args.experiment in NO_SMOOTHER else LIFECYCLE)
         observer.initialize()
         deadline = time.monotonic() + 60
         states = observer.lifecycle()
@@ -225,9 +252,18 @@ def main():
             states = observer.lifecycle()
         if any(s["id"] != 3 for s in states.values()):
             raise RuntimeError(f"Lifecycle not active: {states}")
-        observed = observer.parameter("/velocity_smoother", "max_velocity")
-        if observed != expected:
-            raise RuntimeError(f"Applied max_velocity differs: {observed} != {expected}")
+        if args.experiment in NO_SMOOTHER:
+            node_names = {n for n, _ in observer.node.get_node_names_and_namespaces()}
+            if "velocity_smoother" in node_names:
+                raise RuntimeError("velocity_smoother is running in a no-smoother condition")
+            observed = None
+        else:
+            observed = observer.parameter("/velocity_smoother", "max_velocity")
+            if observed != expected:
+                raise RuntimeError(f"Applied max_velocity differs: {observed} != {expected}")
+            observed_hz = observer.parameter("/velocity_smoother", "smoothing_frequency")
+            if observed_hz != EXPECTED_SMOOTHING_HZ.get(args.experiment, 20.0):
+                raise RuntimeError(f"Applied smoothing_frequency differs: {observed_hz}")
         observed_vel_x = observer.parameter("/controller_server", "FollowPath.max_vel_x")
         observed_plugin = observer.parameter("/controller_server", "FollowPath.plugin")
         observed_speed_xy = observer.parameter("/controller_server", "FollowPath.max_speed_xy")
@@ -235,9 +271,11 @@ def main():
             raise RuntimeError(f"Applied FollowPath.max_vel_x differs: {observed_vel_x} != {expected_vel_x}")
         runtime_bindings(run_dir / "runtime", process)
         processes = json.loads((run_dir / "runtime/live_processes.json").read_text())
-        smoother = [p for p in processes if p["executable"].endswith("/nav2_velocity_smoother/velocity_smoother")]
+        param_exe = ("/nav2_controller/controller_server" if args.experiment in NO_SMOOTHER
+                     else "/nav2_velocity_smoother/velocity_smoother")
+        smoother = [p for p in processes if p["executable"].endswith(param_exe)]
         if len(smoother) != 1:
-            raise RuntimeError("Cannot identify launched velocity_smoother process")
+            raise RuntimeError(f"Cannot identify launched {param_exe} process")
         params = []
         argv = smoother[0]["argv"]
         for index, arg in enumerate(argv[:-1]):
@@ -248,6 +286,9 @@ def main():
                 params.append({"runtime_path": str(source), "copy": dest.name, "sha256": sha(dest)})
         write(run_dir / "runtime/applied_config.json", {"expected_max_velocity": expected,
               "observed_max_velocity": observed,
+              "velocity_smoother_launched": args.experiment not in NO_SMOOTHER,
+              "observed_smoothing_frequency": None if args.experiment in NO_SMOOTHER else observed_hz,
+              "parameter_file_source_process": param_exe,
               "expected_followpath_max_vel_x": expected_vel_x, "observed_followpath_max_vel_x": observed_vel_x,
               "observed_followpath_plugin": observed_plugin, "observed_followpath_max_speed_xy": observed_speed_xy,
               "parameter_files": params, "lifecycle": states,
@@ -321,6 +362,13 @@ def main():
                   "subscriber_count_before_probe": 0})
             if not 0.10 < imu_mean < 0.30:
                 raise RuntimeError(f"Changed IMU noise mean was not observed: {imu_mean}")
+        endpoints = {}
+        for topic in ("/cmd_vel", "/cmd_vel_nav"):
+            endpoints[topic] = {
+                "publishers": sorted(e.node_name for e in observer.node.get_publishers_info_by_topic(topic)),
+                "subscribers": sorted(e.node_name for e in observer.node.get_subscriptions_info_by_topic(topic)
+                                      if e.node_name != PROBE_NAME)}
+        write(run_dir / "runtime/cmd_vel_endpoints.json", endpoints)
         observer.samples.clear()
         observer.odometry_samples.clear()
         navigation_start = stamp()

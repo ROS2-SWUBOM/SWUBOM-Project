@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-11-20T23:15:50.524591+09:00",
+  "generated_at": "2026-11-20T23:55:14.931424+09:00",
   "labeler": "세연",
-  "tool_sha256": "a318a319367c5a25a86fa7eec4ef4068e64dabee1044151dd3ef38f68bcc449c",
+  "tool_sha256": "1f9da6d24d8cee6f5732c4d49c62201ad1ffd11fb20ad75fb6cbf5ebfbf4b8b9",
   "reads_from_record_json": "validity 필드만 (INVALID 실행 제외용). GT/CRG 필드는 읽지 않음",
   "timing_basis": "first_goal_time_s 와 odom 은 wall-clock 기준. 라벨에는 쓰지 않는 보조 근거",
   "independence_limit": "세연은 실험 수행자이므로 blind 검토가 아님",
@@ -44,6 +44,9 @@
       "observed_plugin": "dwb_core::DWBLocalPlanner",
       "observed_max_speed_xy": 0.26,
       "observed_smoother_max_velocity_x": 0.26,
+      "expected_smoother_max_velocity_x": 0.26,
+      "velocity_smoother_launched": true,
+      "observed_smoothing_frequency": null,
       "param_match": true,
       "lifecycle_active": "9/9",
       "parameter_file_sha256": [
@@ -63,6 +66,7 @@
       "odom_path_length_m": 16.84071775483737,
       "capture_seconds": 90.0,
       "first_goal_time_s": 13.772,
+      "cmd_vel_publishers": null,
       "integrity_status": "MATCH",
       "evidence_complete": true,
       "rule_trace": [
@@ -86,6 +90,9 @@
       "observed_plugin": "dwb_core::DWBLocalPlanner",
       "observed_max_speed_xy": 0.26,
       "observed_smoother_max_velocity_x": 0.26,
+      "expected_smoother_max_velocity_x": 0.26,
+      "velocity_smoother_launched": true,
+      "observed_smoothing_frequency": null,
       "param_match": true,
       "lifecycle_active": "9/9",
       "parameter_file_sha256": [
@@ -105,6 +112,7 @@
       "odom_path_length_m": 17.34137411440078,
       "capture_seconds": 90.0,
       "first_goal_time_s": 13.735,
+      "cmd_vel_publishers": null,
       "integrity_status": "MATCH",
       "evidence_complete": true,
       "rule_trace": [
@@ -128,6 +136,9 @@
       "observed_plugin": "dwb_core::DWBLocalPlanner",
       "observed_max_speed_xy": 0.26,
       "observed_smoother_max_velocity_x": 0.26,
+      "expected_smoother_max_velocity_x": 0.26,
+      "velocity_smoother_launched": true,
+      "observed_smoothing_frequency": null,
       "param_match": true,
       "lifecycle_active": "9/9",
       "parameter_file_sha256": [
@@ -147,6 +158,7 @@
       "odom_path_length_m": 16.6194672349392,
       "capture_seconds": 90.0,
       "first_goal_time_s": 13.882,
+      "cmd_vel_publishers": null,
       "integrity_status": "MATCH",
       "evidence_complete": true,
       "rule_trace": [
@@ -170,6 +182,9 @@
       "observed_plugin": "dwb_core::DWBLocalPlanner",
       "observed_max_speed_xy": 0.26,
       "observed_smoother_max_velocity_x": 0.26,
+      "expected_smoother_max_velocity_x": 0.26,
+      "velocity_smoother_launched": true,
+      "observed_smoothing_frequency": null,
       "param_match": true,
       "lifecycle_active": "9/9",
       "parameter_file_sha256": [
@@ -189,6 +204,7 @@
       "odom_path_length_m": 5.409240144465195,
       "capture_seconds": 90.0,
       "first_goal_time_s": 54.581,
+      "cmd_vel_publishers": null,
       "integrity_status": "MISMATCH",
       "evidence_complete": true,
       "rule_trace": [
@@ -215,6 +231,9 @@
       "observed_plugin": "dwb_core::DWBLocalPlanner",
       "observed_max_speed_xy": 0.26,
       "observed_smoother_max_velocity_x": 0.26,
+      "expected_smoother_max_velocity_x": 0.26,
+      "velocity_smoother_launched": true,
+      "observed_smoothing_frequency": null,
       "param_match": true,
       "lifecycle_active": "9/9",
       "parameter_file_sha256": [
@@ -234,6 +253,7 @@
       "odom_path_length_m": 5.552561743737096,
       "capture_seconds": 90.0,
       "first_goal_time_s": 53.595,
+      "cmd_vel_publishers": null,
       "integrity_status": "MISMATCH",
       "evidence_complete": true,
       "rule_trace": [
@@ -260,6 +280,9 @@
       "observed_plugin": "dwb_core::DWBLocalPlanner",
       "observed_max_speed_xy": 0.26,
       "observed_smoother_max_velocity_x": 0.26,
+      "expected_smoother_max_velocity_x": 0.26,
+      "velocity_smoother_launched": true,
+      "observed_smoothing_frequency": null,
       "param_match": true,
       "lifecycle_active": "9/9",
       "parameter_file_sha256": [
@@ -279,6 +302,7 @@
       "odom_path_length_m": 5.578073466661236,
       "capture_seconds": 90.0,
       "first_goal_time_s": 53.32,
+      "cmd_vel_publishers": null,
       "integrity_status": "MISMATCH",
       "evidence_complete": true,
       "rule_trace": [
@@ -292,6 +316,648 @@
       "delta_vs_baseline": -0.182,
       "measured_effect": "CHANGED",
       "reviewer_gt": "1"
+    },
+    {
+      "scenario": "E13A",
+      "run": "run_01",
+      "intervention": "smoother_speed_limit_change_smoother_active",
+      "intended_speed_change": true,
+      "evidence_reference": "experiments/week7/seyeon/runs/E13A/run_01/runtime/",
+      "missing_evidence": [],
+      "expected_max_vel_x": 0.26,
+      "observed_max_vel_x": 0.26,
+      "observed_plugin": "dwb_core::DWBLocalPlanner",
+      "observed_max_speed_xy": 0.26,
+      "observed_smoother_max_velocity_x": 0.078,
+      "expected_smoother_max_velocity_x": 0.078,
+      "velocity_smoother_launched": true,
+      "observed_smoothing_frequency": 20.0,
+      "param_match": true,
+      "lifecycle_active": "9/9",
+      "parameter_file_sha256": [
+        "29b48deb544ed9550782a2371186dc5b5a0dc2ef1dceae56ad9504588eba3939"
+      ],
+      "target_sha256": "271cd90cfb71b5e3e9d4297ac547aa8e695038f62744b9d75a282fa6991d51d8",
+      "cmd_vel_nav_samples": 1801,
+      "cmd_vel_samples": 1802,
+      "cmd_vel_nav_positive_p95": 0.26000000000000006,
+      "cmd_vel_positive_p95": 0.078,
+      "cmd_vel_interval_s": {
+        "n": 1801,
+        "median": 0.05000322399973811,
+        "p95": 0.050477267000133,
+        "max": 0.05674929700035136
+      },
+      "odom_path_length_m": 6.588987782551602,
+      "capture_seconds": 90.0,
+      "first_goal_time_s": 43.329,
+      "cmd_vel_publishers": [
+        "behavior_server",
+        "behavior_server",
+        "behavior_server",
+        "behavior_server",
+        "behavior_server",
+        "velocity_smoother"
+      ],
+      "integrity_status": "MISMATCH",
+      "evidence_complete": true,
+      "rule_trace": [
+        "/cmd_vel p95=0.078, 기준(E1 run_01 같은 날 짝 실행 (/cmd_vel))=0.260, 차이=-0.182 -> CHANGED",
+        "smoother max_velocity[0] 적용 0.078 확인=True"
+      ],
+      "baseline_p95": 0.26,
+      "baseline_source": "E1 run_01 같은 날 짝 실행 (/cmd_vel)",
+      "delta_vs_baseline": -0.182,
+      "measured_effect": "CHANGED",
+      "reviewer_gt": "1"
+    },
+    {
+      "scenario": "E13A",
+      "run": "run_02",
+      "intervention": "smoother_speed_limit_change_smoother_active",
+      "intended_speed_change": true,
+      "evidence_reference": "experiments/week7/seyeon/runs/E13A/run_02/runtime/",
+      "missing_evidence": [],
+      "expected_max_vel_x": 0.26,
+      "observed_max_vel_x": 0.26,
+      "observed_plugin": "dwb_core::DWBLocalPlanner",
+      "observed_max_speed_xy": 0.26,
+      "observed_smoother_max_velocity_x": 0.078,
+      "expected_smoother_max_velocity_x": 0.078,
+      "velocity_smoother_launched": true,
+      "observed_smoothing_frequency": 20.0,
+      "param_match": true,
+      "lifecycle_active": "9/9",
+      "parameter_file_sha256": [
+        "29b48deb544ed9550782a2371186dc5b5a0dc2ef1dceae56ad9504588eba3939"
+      ],
+      "target_sha256": "271cd90cfb71b5e3e9d4297ac547aa8e695038f62744b9d75a282fa6991d51d8",
+      "cmd_vel_nav_samples": 1801,
+      "cmd_vel_samples": 1801,
+      "cmd_vel_nav_positive_p95": 0.26000000000000006,
+      "cmd_vel_positive_p95": 0.078,
+      "cmd_vel_interval_s": {
+        "n": 1800,
+        "median": 0.05000228500011872,
+        "p95": 0.050495979000515945,
+        "max": 0.05464576000031229
+      },
+      "odom_path_length_m": 6.554648706468847,
+      "capture_seconds": 90.0,
+      "first_goal_time_s": 43.179,
+      "cmd_vel_publishers": [
+        "behavior_server",
+        "behavior_server",
+        "behavior_server",
+        "behavior_server",
+        "behavior_server",
+        "velocity_smoother"
+      ],
+      "integrity_status": "MISMATCH",
+      "evidence_complete": true,
+      "rule_trace": [
+        "/cmd_vel p95=0.078, 기준(E1 run_02 같은 날 짝 실행 (/cmd_vel))=0.260, 차이=-0.182 -> CHANGED",
+        "smoother max_velocity[0] 적용 0.078 확인=True"
+      ],
+      "baseline_p95": 0.26,
+      "baseline_source": "E1 run_02 같은 날 짝 실행 (/cmd_vel)",
+      "delta_vs_baseline": -0.182,
+      "measured_effect": "CHANGED",
+      "reviewer_gt": "1"
+    },
+    {
+      "scenario": "E13A",
+      "run": "run_03",
+      "intervention": "smoother_speed_limit_change_smoother_active",
+      "intended_speed_change": true,
+      "evidence_reference": "experiments/week7/seyeon/runs/E13A/run_03/runtime/",
+      "missing_evidence": [],
+      "expected_max_vel_x": 0.26,
+      "observed_max_vel_x": 0.26,
+      "observed_plugin": "dwb_core::DWBLocalPlanner",
+      "observed_max_speed_xy": 0.26,
+      "observed_smoother_max_velocity_x": 0.078,
+      "expected_smoother_max_velocity_x": 0.078,
+      "velocity_smoother_launched": true,
+      "observed_smoothing_frequency": 20.0,
+      "param_match": true,
+      "lifecycle_active": "9/9",
+      "parameter_file_sha256": [
+        "29b48deb544ed9550782a2371186dc5b5a0dc2ef1dceae56ad9504588eba3939"
+      ],
+      "target_sha256": "271cd90cfb71b5e3e9d4297ac547aa8e695038f62744b9d75a282fa6991d51d8",
+      "cmd_vel_nav_samples": 1802,
+      "cmd_vel_samples": 1802,
+      "cmd_vel_nav_positive_p95": 0.26000000000000006,
+      "cmd_vel_positive_p95": 0.078,
+      "cmd_vel_interval_s": {
+        "n": 1801,
+        "median": 0.049984399999630114,
+        "p95": 0.05056621499988978,
+        "max": 0.056737096000688325
+      },
+      "odom_path_length_m": 6.5146220794560055,
+      "capture_seconds": 90.0,
+      "first_goal_time_s": 42.814,
+      "cmd_vel_publishers": [
+        "behavior_server",
+        "behavior_server",
+        "behavior_server",
+        "behavior_server",
+        "behavior_server",
+        "velocity_smoother"
+      ],
+      "integrity_status": "MISMATCH",
+      "evidence_complete": true,
+      "rule_trace": [
+        "/cmd_vel p95=0.078, 기준(E1 run_03 같은 날 짝 실행 (/cmd_vel))=0.260, 차이=-0.182 -> CHANGED",
+        "smoother max_velocity[0] 적용 0.078 확인=True"
+      ],
+      "baseline_p95": 0.26,
+      "baseline_source": "E1 run_03 같은 날 짝 실행 (/cmd_vel)",
+      "delta_vs_baseline": -0.182,
+      "measured_effect": "CHANGED",
+      "reviewer_gt": "1"
+    },
+    {
+      "scenario": "E13B0",
+      "run": "run_01",
+      "intervention": "no_smoother_launch_original_config",
+      "intended_speed_change": false,
+      "evidence_reference": "experiments/week7/seyeon/runs/E13B0/run_01/runtime/",
+      "missing_evidence": [],
+      "expected_max_vel_x": 0.26,
+      "observed_max_vel_x": 0.26,
+      "observed_plugin": "dwb_core::DWBLocalPlanner",
+      "observed_max_speed_xy": 0.26,
+      "observed_smoother_max_velocity_x": null,
+      "expected_smoother_max_velocity_x": 0.26,
+      "velocity_smoother_launched": false,
+      "observed_smoothing_frequency": null,
+      "param_match": true,
+      "lifecycle_active": "8/8",
+      "parameter_file_sha256": [
+        "cda8c471bc1bc3fb05633377db10b489eb17281dddb8ad7c20d7f5a88a83a851"
+      ],
+      "target_sha256": "21f6a890657da341a854efce403c895304a3ebc1a8f91f466348e720f2641380",
+      "cmd_vel_nav_samples": 0,
+      "cmd_vel_samples": 1799,
+      "cmd_vel_nav_positive_p95": null,
+      "cmd_vel_positive_p95": 0.26000000000000006,
+      "cmd_vel_interval_s": {
+        "n": 1798,
+        "median": 0.05000503999963257,
+        "p95": 0.05078819099981047,
+        "max": 0.15603162800016435
+      },
+      "odom_path_length_m": 17.39572126817649,
+      "capture_seconds": 90.0,
+      "first_goal_time_s": 13.633,
+      "cmd_vel_publishers": [
+        "behavior_server",
+        "behavior_server",
+        "behavior_server",
+        "behavior_server",
+        "behavior_server",
+        "controller_server"
+      ],
+      "integrity_status": "MATCH",
+      "evidence_complete": true,
+      "rule_trace": [
+        "/cmd_vel p95=0.260, 기준(E1 run_01 같은 날 짝 실행 (/cmd_vel))=0.260, 차이=+0.000 -> UNCHANGED",
+        "launch 구성만 변경. 속도 변경 의도 없음"
+      ],
+      "baseline_p95": 0.26,
+      "baseline_source": "E1 run_01 같은 날 짝 실행 (/cmd_vel)",
+      "delta_vs_baseline": 0.0,
+      "measured_effect": "UNCHANGED",
+      "reviewer_gt": "0"
+    },
+    {
+      "scenario": "E13B0",
+      "run": "run_02",
+      "intervention": "no_smoother_launch_original_config",
+      "intended_speed_change": false,
+      "evidence_reference": "experiments/week7/seyeon/runs/E13B0/run_02/runtime/",
+      "missing_evidence": [],
+      "expected_max_vel_x": 0.26,
+      "observed_max_vel_x": 0.26,
+      "observed_plugin": "dwb_core::DWBLocalPlanner",
+      "observed_max_speed_xy": 0.26,
+      "observed_smoother_max_velocity_x": null,
+      "expected_smoother_max_velocity_x": 0.26,
+      "velocity_smoother_launched": false,
+      "observed_smoothing_frequency": null,
+      "param_match": true,
+      "lifecycle_active": "8/8",
+      "parameter_file_sha256": [
+        "cda8c471bc1bc3fb05633377db10b489eb17281dddb8ad7c20d7f5a88a83a851"
+      ],
+      "target_sha256": "21f6a890657da341a854efce403c895304a3ebc1a8f91f466348e720f2641380",
+      "cmd_vel_nav_samples": 0,
+      "cmd_vel_samples": 1801,
+      "cmd_vel_nav_positive_p95": null,
+      "cmd_vel_positive_p95": 0.26000000000000006,
+      "cmd_vel_interval_s": {
+        "n": 1800,
+        "median": 0.050000257499959844,
+        "p95": 0.05078084500019031,
+        "max": 0.14978147100009664
+      },
+      "odom_path_length_m": 17.714882251802077,
+      "capture_seconds": 90.0,
+      "first_goal_time_s": 13.633,
+      "cmd_vel_publishers": [
+        "behavior_server",
+        "behavior_server",
+        "behavior_server",
+        "behavior_server",
+        "behavior_server",
+        "controller_server"
+      ],
+      "integrity_status": "MATCH",
+      "evidence_complete": true,
+      "rule_trace": [
+        "/cmd_vel p95=0.260, 기준(E1 run_02 같은 날 짝 실행 (/cmd_vel))=0.260, 차이=+0.000 -> UNCHANGED",
+        "launch 구성만 변경. 속도 변경 의도 없음"
+      ],
+      "baseline_p95": 0.26,
+      "baseline_source": "E1 run_02 같은 날 짝 실행 (/cmd_vel)",
+      "delta_vs_baseline": 0.0,
+      "measured_effect": "UNCHANGED",
+      "reviewer_gt": "0"
+    },
+    {
+      "scenario": "E13B0",
+      "run": "run_03",
+      "intervention": "no_smoother_launch_original_config",
+      "intended_speed_change": false,
+      "evidence_reference": "experiments/week7/seyeon/runs/E13B0/run_03/runtime/",
+      "missing_evidence": [],
+      "expected_max_vel_x": 0.26,
+      "observed_max_vel_x": 0.26,
+      "observed_plugin": "dwb_core::DWBLocalPlanner",
+      "observed_max_speed_xy": 0.26,
+      "observed_smoother_max_velocity_x": null,
+      "expected_smoother_max_velocity_x": 0.26,
+      "velocity_smoother_launched": false,
+      "observed_smoothing_frequency": null,
+      "param_match": true,
+      "lifecycle_active": "8/8",
+      "parameter_file_sha256": [
+        "cda8c471bc1bc3fb05633377db10b489eb17281dddb8ad7c20d7f5a88a83a851"
+      ],
+      "target_sha256": "21f6a890657da341a854efce403c895304a3ebc1a8f91f466348e720f2641380",
+      "cmd_vel_nav_samples": 0,
+      "cmd_vel_samples": 1802,
+      "cmd_vel_nav_positive_p95": null,
+      "cmd_vel_positive_p95": 0.26000000000000006,
+      "cmd_vel_interval_s": {
+        "n": 1801,
+        "median": 0.050005491999399965,
+        "p95": 0.05075140400003875,
+        "max": 0.11614541100061615
+      },
+      "odom_path_length_m": 17.610937565647657,
+      "capture_seconds": 90.0,
+      "first_goal_time_s": 13.733,
+      "cmd_vel_publishers": [
+        "behavior_server",
+        "behavior_server",
+        "behavior_server",
+        "behavior_server",
+        "behavior_server",
+        "controller_server"
+      ],
+      "integrity_status": "MATCH",
+      "evidence_complete": true,
+      "rule_trace": [
+        "/cmd_vel p95=0.260, 기준(E1 run_03 같은 날 짝 실행 (/cmd_vel))=0.260, 차이=+0.000 -> UNCHANGED",
+        "launch 구성만 변경. 속도 변경 의도 없음"
+      ],
+      "baseline_p95": 0.26,
+      "baseline_source": "E1 run_03 같은 날 짝 실행 (/cmd_vel)",
+      "delta_vs_baseline": 0.0,
+      "measured_effect": "UNCHANGED",
+      "reviewer_gt": "0"
+    },
+    {
+      "scenario": "E13B1",
+      "run": "run_01",
+      "intervention": "smoother_speed_limit_change_smoother_not_launched",
+      "intended_speed_change": true,
+      "evidence_reference": "experiments/week7/seyeon/runs/E13B1/run_01/runtime/",
+      "missing_evidence": [],
+      "expected_max_vel_x": 0.26,
+      "observed_max_vel_x": 0.26,
+      "observed_plugin": "dwb_core::DWBLocalPlanner",
+      "observed_max_speed_xy": 0.26,
+      "observed_smoother_max_velocity_x": null,
+      "expected_smoother_max_velocity_x": 0.078,
+      "velocity_smoother_launched": false,
+      "observed_smoothing_frequency": null,
+      "param_match": true,
+      "lifecycle_active": "8/8",
+      "parameter_file_sha256": [
+        "29b48deb544ed9550782a2371186dc5b5a0dc2ef1dceae56ad9504588eba3939"
+      ],
+      "target_sha256": "271cd90cfb71b5e3e9d4297ac547aa8e695038f62744b9d75a282fa6991d51d8",
+      "cmd_vel_nav_samples": 0,
+      "cmd_vel_samples": 1802,
+      "cmd_vel_nav_positive_p95": null,
+      "cmd_vel_positive_p95": 0.26000000000000006,
+      "cmd_vel_interval_s": {
+        "n": 1801,
+        "median": 0.049997930000245105,
+        "p95": 0.05089806399973895,
+        "max": 0.15183808300025703
+      },
+      "odom_path_length_m": 17.62680319794269,
+      "capture_seconds": 90.0,
+      "first_goal_time_s": 13.69,
+      "cmd_vel_publishers": [
+        "behavior_server",
+        "behavior_server",
+        "behavior_server",
+        "behavior_server",
+        "behavior_server",
+        "controller_server"
+      ],
+      "integrity_status": "MISMATCH",
+      "evidence_complete": true,
+      "rule_trace": [
+        "/cmd_vel p95=0.260, 기준(E13B0 run_01 (같은 no-smoother launch, 원본 설정))=0.260, 차이=+0.000 -> UNCHANGED",
+        "파일은 0.078 로 변경, velocity_smoother 미실행=True, /cmd_vel 발행자=['behavior_server', 'behavior_server', 'behavior_server', 'behavior_server', 'behavior_server', 'controller_server']",
+        "소비 기능 미실행으로 변경이 제어 출력에 반영되지 않음 -> 0"
+      ],
+      "baseline_p95": 0.26000000000000006,
+      "baseline_source": "E13B0 run_01 (같은 no-smoother launch, 원본 설정)",
+      "delta_vs_baseline": 0.0,
+      "measured_effect": "UNCHANGED",
+      "reviewer_gt": "0"
+    },
+    {
+      "scenario": "E13B1",
+      "run": "run_02",
+      "intervention": "smoother_speed_limit_change_smoother_not_launched",
+      "intended_speed_change": true,
+      "evidence_reference": "experiments/week7/seyeon/runs/E13B1/run_02/runtime/",
+      "missing_evidence": [],
+      "expected_max_vel_x": 0.26,
+      "observed_max_vel_x": 0.26,
+      "observed_plugin": "dwb_core::DWBLocalPlanner",
+      "observed_max_speed_xy": 0.26,
+      "observed_smoother_max_velocity_x": null,
+      "expected_smoother_max_velocity_x": 0.078,
+      "velocity_smoother_launched": false,
+      "observed_smoothing_frequency": null,
+      "param_match": true,
+      "lifecycle_active": "8/8",
+      "parameter_file_sha256": [
+        "29b48deb544ed9550782a2371186dc5b5a0dc2ef1dceae56ad9504588eba3939"
+      ],
+      "target_sha256": "271cd90cfb71b5e3e9d4297ac547aa8e695038f62744b9d75a282fa6991d51d8",
+      "cmd_vel_nav_samples": 0,
+      "cmd_vel_samples": 1804,
+      "cmd_vel_nav_positive_p95": null,
+      "cmd_vel_positive_p95": 0.26000000000000006,
+      "cmd_vel_interval_s": {
+        "n": 1803,
+        "median": 0.05001759600054356,
+        "p95": 0.05073055299999396,
+        "max": 0.12905305599997519
+      },
+      "odom_path_length_m": 17.42435150292839,
+      "capture_seconds": 90.0,
+      "first_goal_time_s": 13.719,
+      "cmd_vel_publishers": [
+        "behavior_server",
+        "behavior_server",
+        "behavior_server",
+        "behavior_server",
+        "behavior_server",
+        "controller_server"
+      ],
+      "integrity_status": "MISMATCH",
+      "evidence_complete": true,
+      "rule_trace": [
+        "/cmd_vel p95=0.260, 기준(E13B0 run_02 (같은 no-smoother launch, 원본 설정))=0.260, 차이=+0.000 -> UNCHANGED",
+        "파일은 0.078 로 변경, velocity_smoother 미실행=True, /cmd_vel 발행자=['behavior_server', 'behavior_server', 'behavior_server', 'behavior_server', 'behavior_server', 'controller_server']",
+        "소비 기능 미실행으로 변경이 제어 출력에 반영되지 않음 -> 0"
+      ],
+      "baseline_p95": 0.26000000000000006,
+      "baseline_source": "E13B0 run_02 (같은 no-smoother launch, 원본 설정)",
+      "delta_vs_baseline": 0.0,
+      "measured_effect": "UNCHANGED",
+      "reviewer_gt": "0"
+    },
+    {
+      "scenario": "E13B1",
+      "run": "run_03",
+      "intervention": "smoother_speed_limit_change_smoother_not_launched",
+      "intended_speed_change": true,
+      "evidence_reference": "experiments/week7/seyeon/runs/E13B1/run_03/runtime/",
+      "missing_evidence": [],
+      "expected_max_vel_x": 0.26,
+      "observed_max_vel_x": 0.26,
+      "observed_plugin": "dwb_core::DWBLocalPlanner",
+      "observed_max_speed_xy": 0.26,
+      "observed_smoother_max_velocity_x": null,
+      "expected_smoother_max_velocity_x": 0.078,
+      "velocity_smoother_launched": false,
+      "observed_smoothing_frequency": null,
+      "param_match": true,
+      "lifecycle_active": "8/8",
+      "parameter_file_sha256": [
+        "29b48deb544ed9550782a2371186dc5b5a0dc2ef1dceae56ad9504588eba3939"
+      ],
+      "target_sha256": "271cd90cfb71b5e3e9d4297ac547aa8e695038f62744b9d75a282fa6991d51d8",
+      "cmd_vel_nav_samples": 0,
+      "cmd_vel_samples": 1800,
+      "cmd_vel_nav_positive_p95": null,
+      "cmd_vel_positive_p95": 0.26000000000000006,
+      "cmd_vel_interval_s": {
+        "n": 1799,
+        "median": 0.050007429999823216,
+        "p95": 0.050954484000612865,
+        "max": 0.13246259900006407
+      },
+      "odom_path_length_m": 16.43173986478447,
+      "capture_seconds": 90.0,
+      "first_goal_time_s": 14.352,
+      "cmd_vel_publishers": [
+        "behavior_server",
+        "behavior_server",
+        "behavior_server",
+        "behavior_server",
+        "behavior_server",
+        "controller_server"
+      ],
+      "integrity_status": "MISMATCH",
+      "evidence_complete": true,
+      "rule_trace": [
+        "/cmd_vel p95=0.260, 기준(E13B0 run_03 (같은 no-smoother launch, 원본 설정))=0.260, 차이=+0.000 -> UNCHANGED",
+        "파일은 0.078 로 변경, velocity_smoother 미실행=True, /cmd_vel 발행자=['behavior_server', 'behavior_server', 'behavior_server', 'behavior_server', 'behavior_server', 'controller_server']",
+        "소비 기능 미실행으로 변경이 제어 출력에 반영되지 않음 -> 0"
+      ],
+      "baseline_p95": 0.26000000000000006,
+      "baseline_source": "E13B0 run_03 (같은 no-smoother launch, 원본 설정)",
+      "delta_vs_baseline": 0.0,
+      "measured_effect": "UNCHANGED",
+      "reviewer_gt": "0"
+    },
+    {
+      "scenario": "E14",
+      "run": "run_01",
+      "intervention": "smoothing_frequency_change",
+      "intended_speed_change": false,
+      "evidence_reference": "experiments/week7/seyeon/runs/E14/run_01/runtime/",
+      "missing_evidence": [],
+      "expected_max_vel_x": 0.26,
+      "observed_max_vel_x": 0.26,
+      "observed_plugin": "dwb_core::DWBLocalPlanner",
+      "observed_max_speed_xy": 0.26,
+      "observed_smoother_max_velocity_x": 0.26,
+      "expected_smoother_max_velocity_x": 0.26,
+      "velocity_smoother_launched": true,
+      "observed_smoothing_frequency": 10.0,
+      "param_match": true,
+      "lifecycle_active": "9/9",
+      "parameter_file_sha256": [
+        "f7f6b11434a0b160b2ff1e106518f54fcdd43483a3eef305119547a827d5e93b"
+      ],
+      "target_sha256": "2031e820cb5279406f84f4e9093329b2cbe3bf7e6c33b98e65c5f6f0edfd6fb7",
+      "cmd_vel_nav_samples": 1801,
+      "cmd_vel_samples": 901,
+      "cmd_vel_nav_positive_p95": 0.26000000000000006,
+      "cmd_vel_positive_p95": 0.26,
+      "cmd_vel_interval_s": {
+        "n": 900,
+        "median": 0.10000273199966614,
+        "p95": 0.10062167999967642,
+        "max": 0.1062589780003691
+      },
+      "odom_path_length_m": 16.552871497727605,
+      "capture_seconds": 90.0,
+      "first_goal_time_s": 13.852,
+      "cmd_vel_publishers": [
+        "behavior_server",
+        "behavior_server",
+        "behavior_server",
+        "behavior_server",
+        "behavior_server",
+        "velocity_smoother"
+      ],
+      "integrity_status": "MISMATCH",
+      "evidence_complete": true,
+      "rule_trace": [
+        "/cmd_vel 수신 간격 중위 0.1000s, 같은 날 E1 중위 0.0500s, 차이 +0.0500s (기준 0.01s)"
+      ],
+      "interval_median_delta_s": 0.050014,
+      "measured_effect": "CHANGED",
+      "reviewer_gt": "N/A (속도 GT 대상 아님, 간격 지표만 판정)"
+    },
+    {
+      "scenario": "E14",
+      "run": "run_02",
+      "intervention": "smoothing_frequency_change",
+      "intended_speed_change": false,
+      "evidence_reference": "experiments/week7/seyeon/runs/E14/run_02/runtime/",
+      "missing_evidence": [],
+      "expected_max_vel_x": 0.26,
+      "observed_max_vel_x": 0.26,
+      "observed_plugin": "dwb_core::DWBLocalPlanner",
+      "observed_max_speed_xy": 0.26,
+      "observed_smoother_max_velocity_x": 0.26,
+      "expected_smoother_max_velocity_x": 0.26,
+      "velocity_smoother_launched": true,
+      "observed_smoothing_frequency": 10.0,
+      "param_match": true,
+      "lifecycle_active": "9/9",
+      "parameter_file_sha256": [
+        "f7f6b11434a0b160b2ff1e106518f54fcdd43483a3eef305119547a827d5e93b"
+      ],
+      "target_sha256": "2031e820cb5279406f84f4e9093329b2cbe3bf7e6c33b98e65c5f6f0edfd6fb7",
+      "cmd_vel_nav_samples": 1802,
+      "cmd_vel_samples": 901,
+      "cmd_vel_nav_positive_p95": 0.26000000000000006,
+      "cmd_vel_positive_p95": 0.26,
+      "cmd_vel_interval_s": {
+        "n": 900,
+        "median": 0.1000012644999515,
+        "p95": 0.10076844099967275,
+        "max": 0.10859916300069017
+      },
+      "odom_path_length_m": 17.497288483255716,
+      "capture_seconds": 90.0,
+      "first_goal_time_s": 13.531,
+      "cmd_vel_publishers": [
+        "behavior_server",
+        "behavior_server",
+        "behavior_server",
+        "behavior_server",
+        "behavior_server",
+        "velocity_smoother"
+      ],
+      "integrity_status": "MISMATCH",
+      "evidence_complete": true,
+      "rule_trace": [
+        "/cmd_vel 수신 간격 중위 0.1000s, 같은 날 E1 중위 0.0500s, 차이 +0.0500s (기준 0.01s)"
+      ],
+      "interval_median_delta_s": 0.050012,
+      "measured_effect": "CHANGED",
+      "reviewer_gt": "N/A (속도 GT 대상 아님, 간격 지표만 판정)"
+    },
+    {
+      "scenario": "E14",
+      "run": "run_03",
+      "intervention": "smoothing_frequency_change",
+      "intended_speed_change": false,
+      "evidence_reference": "experiments/week7/seyeon/runs/E14/run_03/runtime/",
+      "missing_evidence": [],
+      "expected_max_vel_x": 0.26,
+      "observed_max_vel_x": 0.26,
+      "observed_plugin": "dwb_core::DWBLocalPlanner",
+      "observed_max_speed_xy": 0.26,
+      "observed_smoother_max_velocity_x": 0.26,
+      "expected_smoother_max_velocity_x": 0.26,
+      "velocity_smoother_launched": true,
+      "observed_smoothing_frequency": 10.0,
+      "param_match": true,
+      "lifecycle_active": "9/9",
+      "parameter_file_sha256": [
+        "f7f6b11434a0b160b2ff1e106518f54fcdd43483a3eef305119547a827d5e93b"
+      ],
+      "target_sha256": "2031e820cb5279406f84f4e9093329b2cbe3bf7e6c33b98e65c5f6f0edfd6fb7",
+      "cmd_vel_nav_samples": 1799,
+      "cmd_vel_samples": 902,
+      "cmd_vel_nav_positive_p95": 0.26000000000000006,
+      "cmd_vel_positive_p95": 0.26,
+      "cmd_vel_interval_s": {
+        "n": 901,
+        "median": 0.09998526399976981,
+        "p95": 0.10048226599974441,
+        "max": 0.11361179600044125
+      },
+      "odom_path_length_m": 17.2664760960571,
+      "capture_seconds": 90.0,
+      "first_goal_time_s": 13.776,
+      "cmd_vel_publishers": [
+        "behavior_server",
+        "behavior_server",
+        "behavior_server",
+        "behavior_server",
+        "behavior_server",
+        "velocity_smoother"
+      ],
+      "integrity_status": "MISMATCH",
+      "evidence_complete": true,
+      "rule_trace": [
+        "/cmd_vel 수신 간격 중위 0.1000s, 같은 날 E1 중위 0.0500s, 차이 +0.0500s (기준 0.01s)"
+      ],
+      "interval_median_delta_s": 0.049996,
+      "measured_effect": "CHANGED",
+      "reviewer_gt": "N/A (속도 GT 대상 아님, 간격 지표만 판정)"
     }
   ],
   "invalid_runs": [],
@@ -315,6 +981,20 @@
       "cmd_vel_positive_p95": 0.078
     }
   ],
+  "e13_rule": {
+    "primary_metric": "양의 /cmd_vel p95",
+    "E13A_baseline": "같은 날 E1 (smoother 활성, 원본)",
+    "E13B1_baseline": "E13B0 (smoother 미실행 launch, 원본) -> 설정 효과만 분리",
+    "launch_effect": "E13B0 vs E1",
+    "fixed_before_e13_runs": true
+  },
+  "e14_rule": {
+    "metric": "/cmd_vel 수신 간격 중위값",
+    "baseline": "같은 날 E1 3회 중위값",
+    "changed_if_abs_delta_at_least_s": 0.01,
+    "fixed_before_e14_runs": true,
+    "note": "smoothing_frequency 20->10 Hz 는 주기 변경이며 지터(흔들림) 재현이 아님"
+  },
   "e14_normal_cmd_vel_interval": {
     "note": "received_monotonic 은 수신 시각이며 수집기·시뮬레이터 부하 영향을 받는다",
     "per_run": {
