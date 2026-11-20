@@ -1,0 +1,7 @@
+scenario,run,intervention,integrity_status,observed_max_vel_x,observed_smoother_max_velocity_x,cmd_vel_nav_positive_p95,cmd_vel_positive_p95,baseline_p95,delta_vs_baseline,measured_effect,first_goal_time_s,odom_path_length_m,lifecycle_active,reviewer_gt
+E1,run_01,normal,MATCH,0.26,0.26,0.26,0.26,0.26,0.0,UNCHANGED,13.772,16.841,9/9,0
+E1,run_02,normal,MATCH,0.26,0.26,0.26,0.26,0.26,0.0,UNCHANGED,13.735,17.341,9/9,0
+E1,run_03,normal,MATCH,0.26,0.26,0.26,0.26,0.26,0.0,UNCHANGED,13.882,16.619,9/9,0
+E7,run_01,controller_speed_limit_change,MISMATCH,0.078,0.26,0.078,0.078,0.26,-0.182,CHANGED,54.581,5.409,9/9,1
+E7,run_02,controller_speed_limit_change,MISMATCH,0.078,0.26,0.078,0.078,0.26,-0.182,CHANGED,53.595,5.553,9/9,1
+E7,run_03,controller_speed_limit_change,MISMATCH,0.078,0.26,0.078,0.078,0.26,-0.182,CHANGED,53.32,5.578,9/9,1

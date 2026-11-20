@@ -1,0 +1,346 @@
+{
+  "generated_at": "2026-11-20T23:15:50.524591+09:00",
+  "labeler": "세연",
+  "tool_sha256": "a318a319367c5a25a86fa7eec4ef4068e64dabee1044151dd3ef38f68bcc449c",
+  "reads_from_record_json": "validity 필드만 (INVALID 실행 제외용). GT/CRG 필드는 읽지 않음",
+  "timing_basis": "first_goal_time_s 와 odom 은 wall-clock 기준. 라벨에는 쓰지 않는 보조 근거",
+  "independence_limit": "세연은 실험 수행자이므로 blind 검토가 아님",
+  "question": "의도된 제어 속도 변경이 실제 제어 출력에 반영됐는가 (E7: controller 단계)",
+  "rule_source": "6주차 합의 규칙(tools_week6/measure_control_speed_gt.py)을 지표·적용값만 바꿔 연장",
+  "excluded_inputs": [
+    "crg/ 및 Stage 5 결과",
+    "SCTS",
+    "record.json 의 GT/CRG 필드"
+  ],
+  "decision_rule": {
+    "primary_metric": "양의 /cmd_vel_nav linear.x p95",
+    "param_check": "/controller_server FollowPath.max_vel_x (live)",
+    "baseline": "같은 날 E1, 같은 run 번호 짝 (없으면 중위값)",
+    "unchanged_if_abs_delta_at_most": 0.02,
+    "changed_if_abs_delta_at_least": 0.05,
+    "label1_extra": "p95 <= 0.1 및 적용값 일치"
+  },
+  "label_definition": {
+    "1": "의도된 변경이 실제 제어 출력에 반영",
+    "0": "변경 없음",
+    "U": "증거 부족·판정 곤란"
+  },
+  "baseline_p95_by_run": {
+    "run_01": 0.26000000000000006,
+    "run_02": 0.26000000000000006,
+    "run_03": 0.26000000000000006
+  },
+  "baseline_p95_median": 0.26000000000000006,
+  "runs": [
+    {
+      "scenario": "E1",
+      "run": "run_01",
+      "intervention": "normal",
+      "intended_speed_change": false,
+      "evidence_reference": "experiments/week7/seyeon/runs/E1/run_01/runtime/",
+      "missing_evidence": [],
+      "expected_max_vel_x": 0.26,
+      "observed_max_vel_x": 0.26,
+      "observed_plugin": "dwb_core::DWBLocalPlanner",
+      "observed_max_speed_xy": 0.26,
+      "observed_smoother_max_velocity_x": 0.26,
+      "param_match": true,
+      "lifecycle_active": "9/9",
+      "parameter_file_sha256": [
+        "cda8c471bc1bc3fb05633377db10b489eb17281dddb8ad7c20d7f5a88a83a851"
+      ],
+      "target_sha256": "21f6a890657da341a854efce403c895304a3ebc1a8f91f466348e720f2641380",
+      "cmd_vel_nav_samples": 1800,
+      "cmd_vel_samples": 1802,
+      "cmd_vel_nav_positive_p95": 0.26000000000000006,
+      "cmd_vel_positive_p95": 0.26,
+      "cmd_vel_interval_s": {
+        "n": 1801,
+        "median": 0.049988401999598864,
+        "p95": 0.05050184800029456,
+        "max": 0.11244558899988988
+      },
+      "odom_path_length_m": 16.84071775483737,
+      "capture_seconds": 90.0,
+      "first_goal_time_s": 13.772,
+      "integrity_status": "MATCH",
+      "evidence_complete": true,
+      "rule_trace": [
+        "기준 실행. /cmd_vel_nav p95=0.260. 의도된 변경 없음 -> 0"
+      ],
+      "baseline_p95": 0.26000000000000006,
+      "baseline_source": "E1 중위값",
+      "measured_effect": "UNCHANGED",
+      "reviewer_gt": "0",
+      "delta_vs_baseline": 0.0
+    },
+    {
+      "scenario": "E1",
+      "run": "run_02",
+      "intervention": "normal",
+      "intended_speed_change": false,
+      "evidence_reference": "experiments/week7/seyeon/runs/E1/run_02/runtime/",
+      "missing_evidence": [],
+      "expected_max_vel_x": 0.26,
+      "observed_max_vel_x": 0.26,
+      "observed_plugin": "dwb_core::DWBLocalPlanner",
+      "observed_max_speed_xy": 0.26,
+      "observed_smoother_max_velocity_x": 0.26,
+      "param_match": true,
+      "lifecycle_active": "9/9",
+      "parameter_file_sha256": [
+        "cda8c471bc1bc3fb05633377db10b489eb17281dddb8ad7c20d7f5a88a83a851"
+      ],
+      "target_sha256": "21f6a890657da341a854efce403c895304a3ebc1a8f91f466348e720f2641380",
+      "cmd_vel_nav_samples": 1799,
+      "cmd_vel_samples": 1802,
+      "cmd_vel_nav_positive_p95": 0.26000000000000006,
+      "cmd_vel_positive_p95": 0.26,
+      "cmd_vel_interval_s": {
+        "n": 1801,
+        "median": 0.049988924999979645,
+        "p95": 0.05062837400009812,
+        "max": 0.06010550400014836
+      },
+      "odom_path_length_m": 17.34137411440078,
+      "capture_seconds": 90.0,
+      "first_goal_time_s": 13.735,
+      "integrity_status": "MATCH",
+      "evidence_complete": true,
+      "rule_trace": [
+        "기준 실행. /cmd_vel_nav p95=0.260. 의도된 변경 없음 -> 0"
+      ],
+      "baseline_p95": 0.26000000000000006,
+      "baseline_source": "E1 중위값",
+      "measured_effect": "UNCHANGED",
+      "reviewer_gt": "0",
+      "delta_vs_baseline": 0.0
+    },
+    {
+      "scenario": "E1",
+      "run": "run_03",
+      "intervention": "normal",
+      "intended_speed_change": false,
+      "evidence_reference": "experiments/week7/seyeon/runs/E1/run_03/runtime/",
+      "missing_evidence": [],
+      "expected_max_vel_x": 0.26,
+      "observed_max_vel_x": 0.26,
+      "observed_plugin": "dwb_core::DWBLocalPlanner",
+      "observed_max_speed_xy": 0.26,
+      "observed_smoother_max_velocity_x": 0.26,
+      "param_match": true,
+      "lifecycle_active": "9/9",
+      "parameter_file_sha256": [
+        "cda8c471bc1bc3fb05633377db10b489eb17281dddb8ad7c20d7f5a88a83a851"
+      ],
+      "target_sha256": "21f6a890657da341a854efce403c895304a3ebc1a8f91f466348e720f2641380",
+      "cmd_vel_nav_samples": 1802,
+      "cmd_vel_samples": 1801,
+      "cmd_vel_nav_positive_p95": 0.26000000000000006,
+      "cmd_vel_positive_p95": 0.26,
+      "cmd_vel_interval_s": {
+        "n": 1800,
+        "median": 0.050003307999986646,
+        "p95": 0.050569095999890123,
+        "max": 0.05768231399997603
+      },
+      "odom_path_length_m": 16.6194672349392,
+      "capture_seconds": 90.0,
+      "first_goal_time_s": 13.882,
+      "integrity_status": "MATCH",
+      "evidence_complete": true,
+      "rule_trace": [
+        "기준 실행. /cmd_vel_nav p95=0.260. 의도된 변경 없음 -> 0"
+      ],
+      "baseline_p95": 0.26000000000000006,
+      "baseline_source": "E1 중위값",
+      "measured_effect": "UNCHANGED",
+      "reviewer_gt": "0",
+      "delta_vs_baseline": 0.0
+    },
+    {
+      "scenario": "E7",
+      "run": "run_01",
+      "intervention": "controller_speed_limit_change",
+      "intended_speed_change": true,
+      "evidence_reference": "experiments/week7/seyeon/runs/E7/run_01/runtime/",
+      "missing_evidence": [],
+      "expected_max_vel_x": 0.078,
+      "observed_max_vel_x": 0.078,
+      "observed_plugin": "dwb_core::DWBLocalPlanner",
+      "observed_max_speed_xy": 0.26,
+      "observed_smoother_max_velocity_x": 0.26,
+      "param_match": true,
+      "lifecycle_active": "9/9",
+      "parameter_file_sha256": [
+        "b770b2dbd7e8de9dd734939f5128b0eebf0bb43334f2625ffb9c9c829596cade"
+      ],
+      "target_sha256": "824e3c20a37b796d7fd3ad820224b4ebb0221c22b0b80ea2de2ccca370b36572",
+      "cmd_vel_nav_samples": 1795,
+      "cmd_vel_samples": 1790,
+      "cmd_vel_nav_positive_p95": 0.078,
+      "cmd_vel_positive_p95": 0.078,
+      "cmd_vel_interval_s": {
+        "n": 1789,
+        "median": 0.049997708999853785,
+        "p95": 0.050579118999849015,
+        "max": 0.629978232999747
+      },
+      "odom_path_length_m": 5.409240144465195,
+      "capture_seconds": 90.0,
+      "first_goal_time_s": 54.581,
+      "integrity_status": "MISMATCH",
+      "evidence_complete": true,
+      "rule_trace": [
+        "/cmd_vel_nav p95=0.078, 기준(E1 run_01 같은 날 짝 실행)=0.260, 차이=-0.182",
+        "적용 FollowPath.max_vel_x expected=0.078 observed=0.078 일치=True",
+        "p95 <= 0.1 충족=True",
+        "의도된 제어 속도 변경이 controller 출력에 반영됨 -> 1"
+      ],
+      "baseline_p95": 0.26000000000000006,
+      "baseline_source": "E1 run_01 같은 날 짝 실행",
+      "delta_vs_baseline": -0.182,
+      "measured_effect": "CHANGED",
+      "reviewer_gt": "1"
+    },
+    {
+      "scenario": "E7",
+      "run": "run_02",
+      "intervention": "controller_speed_limit_change",
+      "intended_speed_change": true,
+      "evidence_reference": "experiments/week7/seyeon/runs/E7/run_02/runtime/",
+      "missing_evidence": [],
+      "expected_max_vel_x": 0.078,
+      "observed_max_vel_x": 0.078,
+      "observed_plugin": "dwb_core::DWBLocalPlanner",
+      "observed_max_speed_xy": 0.26,
+      "observed_smoother_max_velocity_x": 0.26,
+      "param_match": true,
+      "lifecycle_active": "9/9",
+      "parameter_file_sha256": [
+        "b770b2dbd7e8de9dd734939f5128b0eebf0bb43334f2625ffb9c9c829596cade"
+      ],
+      "target_sha256": "824e3c20a37b796d7fd3ad820224b4ebb0221c22b0b80ea2de2ccca370b36572",
+      "cmd_vel_nav_samples": 1797,
+      "cmd_vel_samples": 1797,
+      "cmd_vel_nav_positive_p95": 0.078,
+      "cmd_vel_positive_p95": 0.078,
+      "cmd_vel_interval_s": {
+        "n": 1796,
+        "median": 0.05000019599992811,
+        "p95": 0.05045756800018353,
+        "max": 0.3374183149999226
+      },
+      "odom_path_length_m": 5.552561743737096,
+      "capture_seconds": 90.0,
+      "first_goal_time_s": 53.595,
+      "integrity_status": "MISMATCH",
+      "evidence_complete": true,
+      "rule_trace": [
+        "/cmd_vel_nav p95=0.078, 기준(E1 run_02 같은 날 짝 실행)=0.260, 차이=-0.182",
+        "적용 FollowPath.max_vel_x expected=0.078 observed=0.078 일치=True",
+        "p95 <= 0.1 충족=True",
+        "의도된 제어 속도 변경이 controller 출력에 반영됨 -> 1"
+      ],
+      "baseline_p95": 0.26000000000000006,
+      "baseline_source": "E1 run_02 같은 날 짝 실행",
+      "delta_vs_baseline": -0.182,
+      "measured_effect": "CHANGED",
+      "reviewer_gt": "1"
+    },
+    {
+      "scenario": "E7",
+      "run": "run_03",
+      "intervention": "controller_speed_limit_change",
+      "intended_speed_change": true,
+      "evidence_reference": "experiments/week7/seyeon/runs/E7/run_03/runtime/",
+      "missing_evidence": [],
+      "expected_max_vel_x": 0.078,
+      "observed_max_vel_x": 0.078,
+      "observed_plugin": "dwb_core::DWBLocalPlanner",
+      "observed_max_speed_xy": 0.26,
+      "observed_smoother_max_velocity_x": 0.26,
+      "param_match": true,
+      "lifecycle_active": "9/9",
+      "parameter_file_sha256": [
+        "b770b2dbd7e8de9dd734939f5128b0eebf0bb43334f2625ffb9c9c829596cade"
+      ],
+      "target_sha256": "824e3c20a37b796d7fd3ad820224b4ebb0221c22b0b80ea2de2ccca370b36572",
+      "cmd_vel_nav_samples": 1805,
+      "cmd_vel_samples": 1802,
+      "cmd_vel_nav_positive_p95": 0.078,
+      "cmd_vel_positive_p95": 0.078,
+      "cmd_vel_interval_s": {
+        "n": 1801,
+        "median": 0.04999530199984292,
+        "p95": 0.05059350900000936,
+        "max": 0.061329165999723045
+      },
+      "odom_path_length_m": 5.578073466661236,
+      "capture_seconds": 90.0,
+      "first_goal_time_s": 53.32,
+      "integrity_status": "MISMATCH",
+      "evidence_complete": true,
+      "rule_trace": [
+        "/cmd_vel_nav p95=0.078, 기준(E1 run_03 같은 날 짝 실행)=0.260, 차이=-0.182",
+        "적용 FollowPath.max_vel_x expected=0.078 observed=0.078 일치=True",
+        "p95 <= 0.1 충족=True",
+        "의도된 제어 속도 변경이 controller 출력에 반영됨 -> 1"
+      ],
+      "baseline_p95": 0.26000000000000006,
+      "baseline_source": "E1 run_03 같은 날 짝 실행",
+      "delta_vs_baseline": -0.182,
+      "measured_effect": "CHANGED",
+      "reviewer_gt": "1"
+    }
+  ],
+  "invalid_runs": [],
+  "e3_reference_week5": [
+    {
+      "scenario": "E3 (5주차)",
+      "run": "run_01",
+      "cmd_vel_nav_positive_p95": 0.26000000000000006,
+      "cmd_vel_positive_p95": 0.078
+    },
+    {
+      "scenario": "E3 (5주차)",
+      "run": "run_02",
+      "cmd_vel_nav_positive_p95": 0.26000000000000006,
+      "cmd_vel_positive_p95": 0.078
+    },
+    {
+      "scenario": "E3 (5주차)",
+      "run": "run_03",
+      "cmd_vel_nav_positive_p95": 0.26000000000000006,
+      "cmd_vel_positive_p95": 0.078
+    }
+  ],
+  "e14_normal_cmd_vel_interval": {
+    "note": "received_monotonic 은 수신 시각이며 수집기·시뮬레이터 부하 영향을 받는다",
+    "per_run": {
+      "run_01": {
+        "n": 1801,
+        "median": 0.049988401999598864,
+        "p95": 0.05050184800029456,
+        "max": 0.11244558899988988
+      },
+      "run_02": {
+        "n": 1801,
+        "median": 0.049988924999979645,
+        "p95": 0.05062837400009812,
+        "max": 0.06010550400014836
+      },
+      "run_03": {
+        "n": 1800,
+        "median": 0.050003307999986646,
+        "p95": 0.050569095999890123,
+        "max": 0.05768231399997603
+      }
+    },
+    "week5_E1_reference": {
+      "median": 0.05,
+      "p95": 0.0537,
+      "max": 0.1937
+    }
+  }
+}

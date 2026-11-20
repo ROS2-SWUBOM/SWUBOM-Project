@@ -1,0 +1,176 @@
+# E7 사전 확인 — 원본(E1) 설정으로 Nav2 실행 중 수집
+collected_at: 2026-11-20T22:43:59+09:00
+host: 세연 실험 PC / ROS_DOMAIN_ID=105 / nav2_bringup 1.1.20-1jammy.20260804.225407
+
+## launch
+ros2 launch nav2_bringup tb3_simulation_launch.py headless:=True use_rviz:=False use_composition:=False use_sim_time:=True params_file:=/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml
+
+## params_file sha256
+21f6a890657da341a854efce403c895304a3ebc1a8f91f466348e720f2641380  /home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml
+21f6a890657da341a854efce403c895304a3ebc1a8f91f466348e720f2641380  /home/swubom/ros2_sbom_project/experiments/week5/_sealed/E1_original/nav2_params.yaml
+
+## params_file 해당 행
+142:      plugin: "dwb_core::DWBLocalPlanner"
+146:      max_vel_x: 0.26
+150:      max_speed_xy: 0.26
+343:    max_velocity: [0.26, 0.0, 1.0]
+
+## ros2 param get /controller_server FollowPath.plugin
+String value is: dwb_core::DWBLocalPlanner
+
+## ros2 param get /controller_server FollowPath.max_vel_x
+Double value is: 0.26
+
+## ros2 param get /controller_server FollowPath.max_speed_xy
+Double value is: 0.26
+
+## ros2 param get /velocity_smoother max_velocity
+Double values are: array('d', [0.26, 0.0, 1.0])
+
+## ros2 lifecycle get /controller_server
+active [3]
+
+## ros2 lifecycle get /velocity_smoother
+active [3]
+
+## ros2 topic info -v /cmd_vel_nav
+Type: geometry_msgs/msg/Twist
+
+Publisher count: 1
+
+Node name: controller_server
+Node namespace: /
+Topic type: geometry_msgs/msg/Twist
+Endpoint type: PUBLISHER
+GID: 01.0f.88.36.a6.0f.1d.62.00.00.00.00.00.00.54.03.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: RELIABLE
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+Subscription count: 1
+
+Node name: velocity_smoother
+Node namespace: /
+Topic type: geometry_msgs/msg/Twist
+Endpoint type: SUBSCRIPTION
+GID: 01.0f.88.36.b2.0f.5e.4b.00.00.00.00.00.00.1f.04.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: RELIABLE
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+
+## ros2 topic info -v /cmd_vel
+Type: geometry_msgs/msg/Twist
+
+Publisher count: 6
+
+Node name: behavior_server
+Node namespace: /
+Topic type: geometry_msgs/msg/Twist
+Endpoint type: PUBLISHER
+GID: 01.0f.88.36.ac.0f.17.ef.00.00.00.00.00.00.2c.03.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: RELIABLE
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+Node name: behavior_server
+Node namespace: /
+Topic type: geometry_msgs/msg/Twist
+Endpoint type: PUBLISHER
+GID: 01.0f.88.36.ac.0f.17.ef.00.00.00.00.00.00.35.03.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: RELIABLE
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+Node name: behavior_server
+Node namespace: /
+Topic type: geometry_msgs/msg/Twist
+Endpoint type: PUBLISHER
+GID: 01.0f.88.36.ac.0f.17.ef.00.00.00.00.00.00.3e.03.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: RELIABLE
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+Node name: behavior_server
+Node namespace: /
+Topic type: geometry_msgs/msg/Twist
+Endpoint type: PUBLISHER
+GID: 01.0f.88.36.ac.0f.17.ef.00.00.00.00.00.00.47.03.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: RELIABLE
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+Node name: behavior_server
+Node namespace: /
+Topic type: geometry_msgs/msg/Twist
+Endpoint type: PUBLISHER
+GID: 01.0f.88.36.ac.0f.17.ef.00.00.00.00.00.00.52.03.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: RELIABLE
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+Node name: velocity_smoother
+Node namespace: /
+Topic type: geometry_msgs/msg/Twist
+Endpoint type: PUBLISHER
+GID: 01.0f.88.36.b2.0f.5e.4b.00.00.00.00.00.00.1e.03.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: RELIABLE
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+Subscription count: 1
+
+Node name: turtlebot3_diff_drive
+Node namespace: /
+Topic type: geometry_msgs/msg/Twist
+Endpoint type: SUBSCRIPTION
+GID: 01.0f.88.36.9a.0f.e5.79.00.00.00.00.00.00.54.04.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: RELIABLE
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+

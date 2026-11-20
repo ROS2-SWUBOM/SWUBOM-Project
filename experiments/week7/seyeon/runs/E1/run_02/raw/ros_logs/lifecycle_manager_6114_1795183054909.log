@@ -1,0 +1,14 @@
+[INFO] [1795183054.985913780] [lifecycle_manager_localization]: Creating
+[INFO] [1795183054.987407289] [lifecycle_manager_localization]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[INFO] [1795183055.030047764] [lifecycle_manager_localization]: [34m[1mStarting managed nodes bringup...[0m[0m
+[INFO] [1795183055.030099453] [lifecycle_manager_localization]: [34m[1mConfiguring map_server[0m[0m
+[INFO] [1795183055.110975678] [lifecycle_manager_localization]: [34m[1mConfiguring amcl[0m[0m
+[INFO] [1795183055.174560081] [lifecycle_manager_localization]: [34m[1mActivating map_server[0m[0m
+[INFO] [1795183055.285242484] [lifecycle_manager_localization]: Server map_server connected with bond.
+[INFO] [1795183055.285273012] [lifecycle_manager_localization]: [34m[1mActivating amcl[0m[0m
+[INFO] [1795183055.413401251] [lifecycle_manager_localization]: Server amcl connected with bond.
+[INFO] [1795183055.413470002] [lifecycle_manager_localization]: [34m[1mManaged nodes are active[0m[0m
+[INFO] [1795183055.413481012] [lifecycle_manager_localization]: [34m[1mCreating bond timer...[0m[0m
+[INFO] [1795183157.452968544] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [1795183157.453059156] [lifecycle_manager_localization]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_localization)
+[INFO] [1795183157.453082060] [lifecycle_manager_localization]: [34m[1mTerminating bond timer...[0m[0m
