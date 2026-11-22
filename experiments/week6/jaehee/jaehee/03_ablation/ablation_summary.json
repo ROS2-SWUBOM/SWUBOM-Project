@@ -1,0 +1,22 @@
+{
+  "version": "crg-v2-week5",
+  "full": {
+    "E2_E3": {
+      "critical_interface_reachable": 12
+    },
+    "E5": {
+      "verified_not_reachable": 6
+    }
+  },
+  "ablation": {
+    "consumer_binding_removed": {
+      "graph_evidence_missing": 12
+    },
+    "sdf_region_binding_removed": {
+      "graph_evidence_missing": 6
+    },
+    "scoped_completeness_removed": {
+      "graph_evidence_missing": 6
+    }
+  }
+}

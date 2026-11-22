@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-11-08T11:01:36.521554+00:00",
+  "analysis_mode": "runtime_observed_only",
+  "input_provenance": {
+    "stage2_sha256": "b548629667aa8c10c79dd475f913778a8857f7582a03217c53c837402aecdc10",
+    "stage4_sha256": "afffcdcfece69407346f781d699ed03491f4541014e99c605a576c7094893a84",
+    "critical_config_sha256": "e42f99ef373adb59cd7d12cb27df10d5ed54df78a2386b8f903ef001a1b484ca",
+    "node_package_map_sha256": null,
+    "effective_remappings_sha256": null,
+    "reconciliation_scope_sha256": null,
+    "artifact_consumer_map_sha256": null,
+    "artifact_region_map_sha256": null,
+    "runtime_graph_sha256": "0a76103ba739118966d6f5ad6b4cf42123f6af94c3bdcd47a60dca81d5107baa",
+    "runtime_capture": {
+      "coverage": "partial",
+      "launch_profile": "nav2_navigating",
+      "missing_components": [],
+      "observation_window_seconds": 120.0126148830168,
+      "metadata": "evidence/nav2_official_apt/2026-10-16_run09/nav2_navigating/metadata.yaml",
+      "mapping_unresolved": [
+        "/transform_listener_impl_559cb05451d0",
+        "/transform_listener_impl_5a2202b9f8e0",
+        "/transform_listener_impl_5afd80ccb690",
+        "/transform_listener_impl_5ddd0096bc80",
+        "/transform_listener_impl_65112055f770"
+      ],
+      "stage2_sha256": "7c20e9e4ef8ce0e3b9f681f1bdf13ae90e41efacbbdd8ca024bea947a47d074c"
+    }
+  },
+  "coverage": {
+    "total_findings": 2,
+    "findings_mapped_to_file": 2,
+    "findings_mapped_to_package_only": 0,
+    "packages_in_graph": 13,
+    "runtime_nodes_observed": 15,
+    "explicit_interface_edges": 12,
+    "inferred_interface_edges": 0,
+    "source_call_interface_edges": 0,
+    "type_inferred_interface_edges": 0,
+    "unresolved_type_only_interfaces": 0,
+    "unresolved_param_default_topics": 0
+  },
+  "graph_summary": {
+    "node_count": 165,
+    "edge_count": 282
+  },
+  "analysis_limitations": [
+    "runtime graph capture is partial; absent paths are inconclusive"
+  ],
+  "package_classification": {
+    "analyzed_packages": 1,
+    "reachable_packages": 0,
+    "unreachable_packages": 0,
+    "unknown_packages": 1
+  },
+  "packages": {
+    "nav2_bringup": [
+      {
+        "report_id": "nav2_bringup:hash_mismatch@13756c",
+        "finding_id": "hash_mismatch",
+        "package_name": "nav2_bringup",
+        "severity": "high",
+        "finding_confidence": 0.95,
+        "impact_status": "graph_evidence_missing",
+        "impact_score": null,
+        "risk_band": "none",
+        "factor": {
+          "severity_weight": 0.8,
+          "finding_confidence": 0.95,
+          "criticality_weight": 0.0,
+          "path_confidence": 0.0,
+          "distance": 0,
+          "distance_decay": 1.0,
+          "impact_score": 0.0
+        },
+        "best_path": null,
+        "alternative_paths": [],
+        "analysis_limitations": [
+          "runtime graph capture is partial; absent path is inconclusive"
+        ]
+      },
+      {
+        "report_id": "nav2_bringup:modified_known_package@13756c",
+        "finding_id": "modified_known_package",
+        "package_name": "nav2_bringup",
+        "severity": "critical",
+        "finding_confidence": 0.98,
+        "impact_status": "graph_evidence_missing",
+        "impact_score": null,
+        "risk_band": "none",
+        "factor": {
+          "severity_weight": 1.0,
+          "finding_confidence": 0.98,
+          "criticality_weight": 0.0,
+          "path_confidence": 0.0,
+          "distance": 0,
+          "distance_decay": 1.0,
+          "impact_score": 0.0
+        },
+        "best_path": null,
+        "alternative_paths": [],
+        "analysis_limitations": [
+          "runtime graph capture is partial; absent path is inconclusive"
+        ]
+      }
+    ]
+  },
+  "unmapped_findings": [],
+  "analysis_mode_legacy": "hybrid",
+  "analysis_mode_evidence": {
+    "reported_analysis_mode": "runtime_observed_only",
+    "recommended_analysis_mode": "runtime_observed_only",
+    "consistent": true,
+    "runtime_nodes_observed": 15,
+    "static_interface_evidence_edges": 0,
+    "provenance_linked": true,
+    "reasons": [
+      "정적 인터페이스 근거 엣지 0 (source_call·inferred·type_inferred 모두 0) → hybrid 조건 ② 미충족"
+    ]
+  }
+}

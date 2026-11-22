@@ -1,0 +1,101 @@
+{
+  "schema_version": "week5-jaehee-results-2.0",
+  "result_version": "crg-v2-week5",
+  "git": {
+    "branch": "feature/crg_v2-week5",
+    "commit": "c5695cb",
+    "commit_subject": "feat(crg): add artifact consumer and region provenance"
+  },
+  "input_verification": {
+    "valid_run_count": 15,
+    "evidence_archive_count": 15,
+    "evidence_archives_all_sha256_match": true,
+    "reference_crg_version": "crg-v2",
+    "reference_graph_sha256": "8c7edc76a5d98069a8e9265e616b8d03b40b8c0eac8153eba266ddaf75965878",
+    "reference_stage5_sha256": "9a565ad8271c546214db3e2c35e0eb0bcc9e3edbdeaf9e30a534675a95e2fcd3"
+  },
+  "full_rerun": {
+    "output_root": "output/crg_v2_week5",
+    "experiments": {
+      "E1": {
+        "valid_runs": ["run_01", "run_02", "run_03"],
+        "finding_count": 0,
+        "result": "NOT_APPLICABLE"
+      },
+      "E2": {
+        "valid_runs": ["run_01", "run_02", "run_03"],
+        "finding_count": 6,
+        "result": "critical_interface_reachable",
+        "matched": 6
+      },
+      "E3": {
+        "valid_runs": ["run_01", "run_02", "run_03"],
+        "finding_count": 6,
+        "result": "critical_interface_reachable",
+        "matched": 6
+      },
+      "E4": {
+        "valid_runs": ["run_01", "run_02", "run_03"],
+        "finding_count": 0,
+        "result": "NOT_APPLICABLE"
+      },
+      "E5": {
+        "valid_runs": ["run_02", "run_04", "run_05"],
+        "finding_count": 6,
+        "result": "verified_not_reachable",
+        "matched": 6
+      }
+    },
+    "totals": {
+      "critical_interface_reachable": 12,
+      "verified_not_reachable": 6,
+      "assessed_findings": 18
+    },
+    "expected_result_check": "PASS"
+  },
+  "patched_ablation": {
+    "consumer_binding_removed": {
+      "target": "E2_E3",
+      "graph_evidence_missing": 12
+    },
+    "sdf_region_binding_removed": {
+      "target": "E5",
+      "graph_evidence_missing": 6
+    },
+    "scoped_completeness_removed": {
+      "target": "E5",
+      "graph_evidence_missing": 6
+    },
+    "check": "PASS"
+  },
+  "automated_validation": {
+    "pytest": {
+      "passed": 42,
+      "failed": 0
+    },
+    "stage5_evaluation": {
+      "scenarios_passed": 11,
+      "scenarios_total": 11,
+      "cases_passed": 14,
+      "cases_total": 14,
+      "path_reachability_precision": 1.0,
+      "path_reachability_recall": 1.0,
+      "critical_interface_recall": 1.0,
+      "none_vs_zero_accuracy": 1.0,
+      "explicit_edge_ratio": 0.75,
+      "inferred_edge_ratio": 0.25
+    }
+  },
+  "interpretation": {
+    "E2": "The changed configuration is structurally reachable, while runtime control behavior is unchanged.",
+    "E3": "The changed configuration is structurally reachable and runtime control behavior changes.",
+    "E5": "The changed IMU region has a verified non-reachable relation to the /cmd_vel control path; the IMU output changes while control output remains unchanged."
+  },
+  "review_status": {
+    "jaehee_independent_gt": "COMPLETE",
+    "patched_crg_full_rerun": "COMPLETE",
+    "patched_ablation": "COMPLETE",
+    "euna_independent_review": "PENDING",
+    "minseo_final_integration": "PENDING"
+  }
+}

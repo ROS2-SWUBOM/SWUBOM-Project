@@ -1,0 +1,278 @@
+{
+  "nodes": [
+    {
+      "id": "pkg:nav2_bringup",
+      "kind": "package",
+      "meta": {
+        "name": "nav2_bringup",
+        "ecosystem": "ros"
+      }
+    },
+    {
+      "id": "pkg:gazebo_plugins",
+      "kind": "package",
+      "meta": {
+        "name": "gazebo_plugins"
+      }
+    },
+    {
+      "id": "node:/turtlebot3_imu",
+      "kind": "node",
+      "meta": {
+        "name": "/turtlebot3_imu",
+        "package": "gazebo_plugins",
+        "runtime": true,
+        "actuator": false
+      }
+    },
+    {
+      "id": "topic:/imu",
+      "kind": "topic",
+      "meta": {
+        "name": "/imu",
+        "runtime": true
+      }
+    },
+    {
+      "id": "topic:/parameter_events",
+      "kind": "topic",
+      "meta": {
+        "name": "/parameter_events",
+        "runtime": true
+      }
+    },
+    {
+      "id": "topic:/rosout",
+      "kind": "topic",
+      "meta": {
+        "name": "/rosout",
+        "runtime": true
+      }
+    },
+    {
+      "id": "node:/turtlebot3_diff_drive",
+      "kind": "node",
+      "meta": {
+        "name": "/turtlebot3_diff_drive",
+        "package": "gazebo_plugins",
+        "runtime": true,
+        "actuator": false
+      }
+    },
+    {
+      "id": "topic:/clock",
+      "kind": "topic",
+      "meta": {
+        "name": "/clock",
+        "runtime": true
+      }
+    },
+    {
+      "id": "topic:/cmd_vel",
+      "kind": "topic",
+      "meta": {
+        "name": "/cmd_vel",
+        "runtime": true
+      }
+    },
+    {
+      "id": "finding:nav2_bringup:hash_mismatch@482952",
+      "kind": "finding",
+      "meta": {
+        "report_id": "nav2_bringup:hash_mismatch@482952",
+        "finding_id": "hash_mismatch",
+        "package_name": "nav2_bringup",
+        "severity": "high",
+        "confidence": 0.95
+      }
+    },
+    {
+      "id": "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/waffle.model",
+      "kind": "file",
+      "meta": {
+        "path": "/home/swubom/ros2_sbom_project/output/week5/active/waffle.model",
+        "package": "nav2_bringup"
+      }
+    },
+    {
+      "id": "region:file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/waffle.model:imu.angular_velocity.z.noise.mean",
+      "kind": "artifact_region",
+      "meta": {
+        "region_id": "imu.angular_velocity.z.noise.mean",
+        "path": "/home/swubom/ros2_sbom_project/output/week5/active/waffle.model",
+        "owner_package": "nav2_bringup"
+      }
+    },
+    {
+      "id": "finding:nav2_bringup:modified_known_package@482952",
+      "kind": "finding",
+      "meta": {
+        "report_id": "nav2_bringup:modified_known_package@482952",
+        "finding_id": "modified_known_package",
+        "package_name": "nav2_bringup",
+        "severity": "critical",
+        "confidence": 0.98
+      }
+    }
+  ],
+  "edges": [
+    {
+      "src": "pkg:gazebo_plugins",
+      "dst": "node:/turtlebot3_imu",
+      "kind": "package_runs_node",
+      "confidence": 1.0,
+      "evidence_source": "week5_recorded_imu_graph",
+      "inference_method": "explicit"
+    },
+    {
+      "src": "node:/turtlebot3_imu",
+      "dst": "topic:/imu",
+      "kind": "node_publishes_topic",
+      "confidence": 1.0,
+      "evidence_source": "week5_recorded_imu_graph",
+      "inference_method": "explicit"
+    },
+    {
+      "src": "node:/turtlebot3_imu",
+      "dst": "topic:/parameter_events",
+      "kind": "node_publishes_topic",
+      "confidence": 1.0,
+      "evidence_source": "week5_recorded_imu_graph",
+      "inference_method": "explicit"
+    },
+    {
+      "src": "node:/turtlebot3_imu",
+      "dst": "topic:/rosout",
+      "kind": "node_publishes_topic",
+      "confidence": 1.0,
+      "evidence_source": "week5_recorded_imu_graph",
+      "inference_method": "explicit"
+    },
+    {
+      "src": "pkg:gazebo_plugins",
+      "dst": "node:/turtlebot3_diff_drive",
+      "kind": "package_runs_node",
+      "confidence": 1.0,
+      "evidence_source": "week5_recorded_imu_graph",
+      "inference_method": "explicit"
+    },
+    {
+      "src": "node:/turtlebot3_diff_drive",
+      "dst": "topic:/clock",
+      "kind": "node_subscribes_topic",
+      "confidence": 1.0,
+      "evidence_source": "week5_recorded_imu_graph",
+      "inference_method": "explicit"
+    },
+    {
+      "src": "topic:/clock",
+      "dst": "node:/turtlebot3_diff_drive",
+      "kind": "topic_subscribed_by_node",
+      "confidence": 1.0,
+      "evidence_source": "week5_recorded_imu_graph",
+      "inference_method": "explicit"
+    },
+    {
+      "src": "node:/turtlebot3_diff_drive",
+      "dst": "topic:/cmd_vel",
+      "kind": "node_subscribes_topic",
+      "confidence": 1.0,
+      "evidence_source": "week5_recorded_imu_graph",
+      "inference_method": "explicit"
+    },
+    {
+      "src": "topic:/cmd_vel",
+      "dst": "node:/turtlebot3_diff_drive",
+      "kind": "topic_subscribed_by_node",
+      "confidence": 1.0,
+      "evidence_source": "week5_recorded_imu_graph",
+      "inference_method": "explicit"
+    },
+    {
+      "src": "node:/turtlebot3_diff_drive",
+      "dst": "topic:/parameter_events",
+      "kind": "node_subscribes_topic",
+      "confidence": 1.0,
+      "evidence_source": "week5_recorded_imu_graph",
+      "inference_method": "explicit"
+    },
+    {
+      "src": "topic:/parameter_events",
+      "dst": "node:/turtlebot3_diff_drive",
+      "kind": "topic_subscribed_by_node",
+      "confidence": 1.0,
+      "evidence_source": "week5_recorded_imu_graph",
+      "inference_method": "explicit"
+    },
+    {
+      "src": "finding:nav2_bringup:hash_mismatch@482952",
+      "dst": "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/waffle.model",
+      "kind": "finding_affects_file",
+      "confidence": 0.95,
+      "evidence_source": "stage4_affected_files",
+      "inference_method": "explicit"
+    },
+    {
+      "src": "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/waffle.model",
+      "dst": "pkg:nav2_bringup",
+      "kind": "file_belongs_to_package",
+      "confidence": 1.0,
+      "evidence_source": "stage4_affected_files",
+      "inference_method": "explicit"
+    },
+    {
+      "src": "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/waffle.model",
+      "dst": "region:file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/waffle.model:imu.angular_velocity.z.noise.mean",
+      "kind": "file_contains_affected_region",
+      "confidence": 1.0,
+      "evidence_source": "stage4_affected_regions",
+      "inference_method": "explicit"
+    },
+    {
+      "src": "region:file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/waffle.model:imu.angular_velocity.z.noise.mean",
+      "dst": "node:/turtlebot3_imu",
+      "kind": "artifact_region_loaded_by_node",
+      "confidence": 1.0,
+      "evidence_source": "artifact_region_map",
+      "inference_method": "explicit"
+    },
+    {
+      "src": "finding:nav2_bringup:modified_known_package@482952",
+      "dst": "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/waffle.model",
+      "kind": "finding_affects_file",
+      "confidence": 0.98,
+      "evidence_source": "stage4_affected_files",
+      "inference_method": "explicit"
+    }
+  ],
+  "input_provenance": {
+    "stage2_sha256": "2a460ff6b6901b6ab1e9bfac73c526b9b79cc71abf6e4f866f68e3ce8148fbe2",
+    "stage4_sha256": "53c7d1f2df4d847fafa5c1194453ac89ecf45620fe048fccafd60a30cfd8b9a4",
+    "critical_config_sha256": "e42f99ef373adb59cd7d12cb27df10d5ed54df78a2386b8f903ef001a1b484ca",
+    "node_package_map_sha256": null,
+    "effective_remappings_sha256": null,
+    "reconciliation_scope_sha256": null,
+    "artifact_consumer_map_sha256": null,
+    "artifact_region_map_sha256": "775396781cda9248ddfff56c652da46974472363dc0fe9fd8cf0ad7cd77e3f25",
+    "runtime_graph_sha256": "917b75c404689b8e994bd054bcc442821f4d978c1a24bc0f62751f7c1547aa52",
+    "runtime_capture": {
+      "coverage": "scoped_complete",
+      "launch_profile": "tb3_simulation_launch",
+      "missing_components": [],
+      "scope": {
+        "nodes": [
+          "/turtlebot3_imu",
+          "/turtlebot3_diff_drive"
+        ],
+        "interfaces": [
+          "/imu",
+          "/cmd_vel"
+        ],
+        "assertions": {
+          "imu_subscriber_count": 0,
+          "diff_drive_subscribes_cmd_vel": true
+        }
+      }
+    }
+  }
+}
