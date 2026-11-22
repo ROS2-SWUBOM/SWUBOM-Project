@@ -1,0 +1,19 @@
+﻿condition,run,independent_structural_gt,crg_status,crg_target_interface,stage4_findings,runtime_effect,runtime_speed_gt,cmd_vel_nav_positive_p95,cmd_vel_positive_p95,runtime_label_source,runtime_label_is_crg_gt
+E1,run_01,NO_FINDING,NO_FINDING,,0,UNCHANGED,0,0.26,0.26,Se-yeon e7_gt_seyeon.csv; prior to CRG review,NO
+E1,run_02,NO_FINDING,NO_FINDING,,0,UNCHANGED,0,0.26,0.26,Se-yeon e7_gt_seyeon.csv; prior to CRG review,NO
+E1,run_03,NO_FINDING,NO_FINDING,,0,UNCHANGED,0,0.26,0.26,Se-yeon e7_gt_seyeon.csv; prior to CRG review,NO
+E7,run_01,REACHABLE_IN_OBSERVED_LAUNCH,critical_interface_reachable,/cmd_vel_nav,2,CHANGED,1,0.078,0.078,Se-yeon e7_gt_seyeon.csv; prior to CRG review,NO
+E7,run_02,REACHABLE_IN_OBSERVED_LAUNCH,critical_interface_reachable,/cmd_vel_nav,2,CHANGED,1,0.078,0.078,Se-yeon e7_gt_seyeon.csv; prior to CRG review,NO
+E7,run_03,REACHABLE_IN_OBSERVED_LAUNCH,critical_interface_reachable,/cmd_vel_nav,2,CHANGED,1,0.078,0.078,Se-yeon e7_gt_seyeon.csv; prior to CRG review,NO
+E13A,run_01,REACHABLE_IN_OBSERVED_LAUNCH,critical_interface_reachable,/cmd_vel,2,CHANGED,1,0.26,0.078,Se-yeon e7_gt_seyeon.csv; prior to CRG review,NO
+E13A,run_02,REACHABLE_IN_OBSERVED_LAUNCH,critical_interface_reachable,/cmd_vel,2,CHANGED,1,0.26,0.078,Se-yeon e7_gt_seyeon.csv; prior to CRG review,NO
+E13A,run_03,REACHABLE_IN_OBSERVED_LAUNCH,critical_interface_reachable,/cmd_vel,2,CHANGED,1,0.26,0.078,Se-yeon e7_gt_seyeon.csv; prior to CRG review,NO
+E13B0,run_01,NO_FINDING,NO_FINDING,,0,UNCHANGED,0,,0.26,Se-yeon e7_gt_seyeon.csv; prior to CRG review,NO
+E13B0,run_02,NO_FINDING,NO_FINDING,,0,UNCHANGED,0,,0.26,Se-yeon e7_gt_seyeon.csv; prior to CRG review,NO
+E13B0,run_03,NO_FINDING,NO_FINDING,,0,UNCHANGED,0,,0.26,Se-yeon e7_gt_seyeon.csv; prior to CRG review,NO
+E13B1,run_01,NO_ACTIVE_CONSUMER_IN_OBSERVED_LAUNCH,graph_evidence_missing,,2,UNCHANGED,0,,0.26,Se-yeon e7_gt_seyeon.csv; prior to CRG review,NO
+E13B1,run_02,NO_ACTIVE_CONSUMER_IN_OBSERVED_LAUNCH,graph_evidence_missing,,2,UNCHANGED,0,,0.26,Se-yeon e7_gt_seyeon.csv; prior to CRG review,NO
+E13B1,run_03,NO_ACTIVE_CONSUMER_IN_OBSERVED_LAUNCH,graph_evidence_missing,,2,UNCHANGED,0,,0.26,Se-yeon e7_gt_seyeon.csv; prior to CRG review,NO
+E14,run_01,REACHABLE_IN_OBSERVED_LAUNCH,critical_interface_reachable,/cmd_vel,2,CHANGED,"N/A (속도 GT 대상 아님, 간격 지표만 판정)",0.26,0.26,Se-yeon e7_gt_seyeon.csv; prior to CRG review,NO
+E14,run_02,REACHABLE_IN_OBSERVED_LAUNCH,critical_interface_reachable,/cmd_vel,2,CHANGED,"N/A (속도 GT 대상 아님, 간격 지표만 판정)",0.26,0.26,Se-yeon e7_gt_seyeon.csv; prior to CRG review,NO
+E14,run_03,REACHABLE_IN_OBSERVED_LAUNCH,critical_interface_reachable,/cmd_vel,2,CHANGED,"N/A (속도 GT 대상 아님, 간격 지표만 판정)",0.26,0.26,Se-yeon e7_gt_seyeon.csv; prior to CRG review,NO
