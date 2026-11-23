@@ -1,0 +1,4521 @@
+{
+  "experiment_id": "E2",
+  "run_id": "run_01",
+  "supply_chain_risk": {
+    "source": "stage5.json",
+    "evidence": {
+      "schema_version": "1.0",
+      "generated_at": "2026-11-08T11:00:38.792090+00:00",
+      "analysis_mode": "runtime_observed_only",
+      "input_provenance": {
+        "stage2_sha256": "d4083ce509e748fc0a1f872781078e9b2b256d529e757a84a31e0caca4b81724",
+        "stage4_sha256": "d165a8f91586e0a52c61f9c18cadec1688fbc3f46cb44cb21cdeb40229d68a94",
+        "critical_config_sha256": "e42f99ef373adb59cd7d12cb27df10d5ed54df78a2386b8f903ef001a1b484ca",
+        "node_package_map_sha256": null,
+        "effective_remappings_sha256": null,
+        "reconciliation_scope_sha256": null,
+        "artifact_consumer_map_sha256": "8c92286a8c88e3bf21301e529f019f929de089736e23dd01ee57f7c58ee156d8",
+        "artifact_region_map_sha256": null,
+        "runtime_graph_sha256": "0a76103ba739118966d6f5ad6b4cf42123f6af94c3bdcd47a60dca81d5107baa",
+        "runtime_capture": {
+          "coverage": "partial",
+          "launch_profile": "nav2_navigating",
+          "missing_components": [],
+          "observation_window_seconds": 120.0126148830168,
+          "metadata": "evidence/nav2_official_apt/2026-10-16_run09/nav2_navigating/metadata.yaml",
+          "mapping_unresolved": [
+            "/transform_listener_impl_559cb05451d0",
+            "/transform_listener_impl_5a2202b9f8e0",
+            "/transform_listener_impl_5afd80ccb690",
+            "/transform_listener_impl_5ddd0096bc80",
+            "/transform_listener_impl_65112055f770"
+          ],
+          "stage2_sha256": "7c20e9e4ef8ce0e3b9f681f1bdf13ae90e41efacbbdd8ca024bea947a47d074c"
+        }
+      },
+      "coverage": {
+        "total_findings": 2,
+        "findings_mapped_to_file": 2,
+        "findings_mapped_to_package_only": 0,
+        "packages_in_graph": 13,
+        "runtime_nodes_observed": 15,
+        "explicit_interface_edges": 12,
+        "inferred_interface_edges": 0,
+        "source_call_interface_edges": 0,
+        "type_inferred_interface_edges": 0,
+        "unresolved_type_only_interfaces": 0,
+        "unresolved_param_default_topics": 0
+      },
+      "graph_summary": {
+        "node_count": 165,
+        "edge_count": 283
+      },
+      "analysis_limitations": [
+        "runtime graph capture is partial; absent paths are inconclusive"
+      ],
+      "package_classification": {
+        "analyzed_packages": 1,
+        "reachable_packages": 1,
+        "unreachable_packages": 0,
+        "unknown_packages": 0
+      },
+      "packages": {
+        "nav2_bringup": [
+          {
+            "report_id": "nav2_bringup:hash_mismatch@13756c",
+            "finding_id": "hash_mismatch",
+            "package_name": "nav2_bringup",
+            "severity": "high",
+            "finding_confidence": 0.95,
+            "impact_status": "critical_interface_reachable",
+            "impact_score": 0.722,
+            "risk_band": "critical",
+            "factor": {
+              "severity_weight": 0.8,
+              "finding_confidence": 0.95,
+              "criticality_weight": 1.0,
+              "path_confidence": 0.95,
+              "distance": 3,
+              "distance_decay": 1.0,
+              "impact_score": 0.722
+            },
+            "best_path": {
+              "target_interface": "/cmd_vel",
+              "interface_kind": "topic",
+              "nodes": [
+                "finding:nav2_bringup:hash_mismatch@13756c",
+                "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+                "node:/velocity_smoother",
+                "topic:/cmd_vel"
+              ],
+              "edges": [
+                {
+                  "src": "finding:nav2_bringup:hash_mismatch@13756c",
+                  "dst": "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+                  "kind": "finding_affects_file",
+                  "confidence": 0.95,
+                  "evidence_source": "stage4_affected_files",
+                  "inference_method": "explicit"
+                },
+                {
+                  "src": "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+                  "dst": "node:/velocity_smoother",
+                  "kind": "configuration_consumed_by_node",
+                  "confidence": 1.0,
+                  "evidence_source": "runtime/applied_config.json",
+                  "inference_method": "explicit"
+                },
+                {
+                  "src": "node:/velocity_smoother",
+                  "dst": "topic:/cmd_vel",
+                  "kind": "node_publishes_topic",
+                  "confidence": 1.0,
+                  "evidence_source": "runtime_ros_graph",
+                  "inference_method": "explicit"
+                }
+              ],
+              "path_confidence": 0.95,
+              "distance": 3,
+              "inferred_only": false
+            },
+            "alternative_paths": [
+              {
+                "target_interface": "/cmd_vel",
+                "interface_kind": "topic",
+                "nodes": [
+                  "finding:nav2_bringup:hash_mismatch@13756c",
+                  "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+                  "node:/velocity_smoother",
+                  "topic:/bond",
+                  "node:/behavior_server",
+                  "topic:/cmd_vel"
+                ],
+                "edges": [
+                  {
+                    "src": "finding:nav2_bringup:hash_mismatch@13756c",
+                    "dst": "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+                    "kind": "finding_affects_file",
+                    "confidence": 0.95,
+                    "evidence_source": "stage4_affected_files",
+                    "inference_method": "explicit"
+                  },
+                  {
+                    "src": "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+                    "dst": "node:/velocity_smoother",
+                    "kind": "configuration_consumed_by_node",
+                    "confidence": 1.0,
+                    "evidence_source": "runtime/applied_config.json",
+                    "inference_method": "explicit"
+                  },
+                  {
+                    "src": "node:/velocity_smoother",
+                    "dst": "topic:/bond",
+                    "kind": "node_publishes_topic",
+                    "confidence": 1.0,
+                    "evidence_source": "runtime_ros_graph",
+                    "inference_method": "explicit"
+                  },
+                  {
+                    "src": "topic:/bond",
+                    "dst": "node:/behavior_server",
+                    "kind": "topic_subscribed_by_node",
+                    "confidence": 1.0,
+                    "evidence_source": "runtime_ros_graph",
+                    "inference_method": "explicit"
+                  },
+                  {
+                    "src": "node:/behavior_server",
+                    "dst": "topic:/cmd_vel",
+                    "kind": "node_publishes_topic",
+                    "confidence": 1.0,
+                    "evidence_source": "runtime_ros_graph",
+                    "inference_method": "explicit"
+                  }
+                ],
+                "path_confidence": 0.95,
+                "distance": 5,
+                "inferred_only": false
+              },
+              {
+                "target_interface": "/cmd_vel_nav",
+                "interface_kind": "topic",
+                "nodes": [
+                  "finding:nav2_bringup:hash_mismatch@13756c",
+                  "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+                  "node:/velocity_smoother",
+                  "topic:/bond",
+                  "node:/controller_server",
+                  "topic:/cmd_vel_nav"
+                ],
+                "edges": [
+                  {
+                    "src": "finding:nav2_bringup:hash_mismatch@13756c",
+                    "dst": "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+                    "kind": "finding_affects_file",
+                    "confidence": 0.95,
+                    "evidence_source": "stage4_affected_files",
+                    "inference_method": "explicit"
+                  },
+                  {
+                    "src": "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+                    "dst": "node:/velocity_smoother",
+                    "kind": "configuration_consumed_by_node",
+                    "confidence": 1.0,
+                    "evidence_source": "runtime/applied_config.json",
+                    "inference_method": "explicit"
+                  },
+                  {
+                    "src": "node:/velocity_smoother",
+                    "dst": "topic:/bond",
+                    "kind": "node_publishes_topic",
+                    "confidence": 1.0,
+                    "evidence_source": "runtime_ros_graph",
+                    "inference_method": "explicit"
+                  },
+                  {
+                    "src": "topic:/bond",
+                    "dst": "node:/controller_server",
+                    "kind": "topic_subscribed_by_node",
+                    "confidence": 1.0,
+                    "evidence_source": "runtime_ros_graph",
+                    "inference_method": "explicit"
+                  },
+                  {
+                    "src": "node:/controller_server",
+                    "dst": "topic:/cmd_vel_nav",
+                    "kind": "node_publishes_topic",
+                    "confidence": 1.0,
+                    "evidence_source": "runtime_ros_graph",
+                    "inference_method": "explicit"
+                  }
+                ],
+                "path_confidence": 0.95,
+                "distance": 5,
+                "inferred_only": false
+              }
+            ],
+            "analysis_limitations": []
+          },
+          {
+            "report_id": "nav2_bringup:modified_known_package@13756c",
+            "finding_id": "modified_known_package",
+            "package_name": "nav2_bringup",
+            "severity": "critical",
+            "finding_confidence": 0.98,
+            "impact_status": "critical_interface_reachable",
+            "impact_score": 0.9604,
+            "risk_band": "critical",
+            "factor": {
+              "severity_weight": 1.0,
+              "finding_confidence": 0.98,
+              "criticality_weight": 1.0,
+              "path_confidence": 0.98,
+              "distance": 3,
+              "distance_decay": 1.0,
+              "impact_score": 0.9604
+            },
+            "best_path": {
+              "target_interface": "/cmd_vel",
+              "interface_kind": "topic",
+              "nodes": [
+                "finding:nav2_bringup:modified_known_package@13756c",
+                "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+                "node:/velocity_smoother",
+                "topic:/cmd_vel"
+              ],
+              "edges": [
+                {
+                  "src": "finding:nav2_bringup:modified_known_package@13756c",
+                  "dst": "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+                  "kind": "finding_affects_file",
+                  "confidence": 0.98,
+                  "evidence_source": "stage4_affected_files",
+                  "inference_method": "explicit"
+                },
+                {
+                  "src": "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+                  "dst": "node:/velocity_smoother",
+                  "kind": "configuration_consumed_by_node",
+                  "confidence": 1.0,
+                  "evidence_source": "runtime/applied_config.json",
+                  "inference_method": "explicit"
+                },
+                {
+                  "src": "node:/velocity_smoother",
+                  "dst": "topic:/cmd_vel",
+                  "kind": "node_publishes_topic",
+                  "confidence": 1.0,
+                  "evidence_source": "runtime_ros_graph",
+                  "inference_method": "explicit"
+                }
+              ],
+              "path_confidence": 0.98,
+              "distance": 3,
+              "inferred_only": false
+            },
+            "alternative_paths": [
+              {
+                "target_interface": "/cmd_vel",
+                "interface_kind": "topic",
+                "nodes": [
+                  "finding:nav2_bringup:modified_known_package@13756c",
+                  "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+                  "node:/velocity_smoother",
+                  "topic:/bond",
+                  "node:/behavior_server",
+                  "topic:/cmd_vel"
+                ],
+                "edges": [
+                  {
+                    "src": "finding:nav2_bringup:modified_known_package@13756c",
+                    "dst": "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+                    "kind": "finding_affects_file",
+                    "confidence": 0.98,
+                    "evidence_source": "stage4_affected_files",
+                    "inference_method": "explicit"
+                  },
+                  {
+                    "src": "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+                    "dst": "node:/velocity_smoother",
+                    "kind": "configuration_consumed_by_node",
+                    "confidence": 1.0,
+                    "evidence_source": "runtime/applied_config.json",
+                    "inference_method": "explicit"
+                  },
+                  {
+                    "src": "node:/velocity_smoother",
+                    "dst": "topic:/bond",
+                    "kind": "node_publishes_topic",
+                    "confidence": 1.0,
+                    "evidence_source": "runtime_ros_graph",
+                    "inference_method": "explicit"
+                  },
+                  {
+                    "src": "topic:/bond",
+                    "dst": "node:/behavior_server",
+                    "kind": "topic_subscribed_by_node",
+                    "confidence": 1.0,
+                    "evidence_source": "runtime_ros_graph",
+                    "inference_method": "explicit"
+                  },
+                  {
+                    "src": "node:/behavior_server",
+                    "dst": "topic:/cmd_vel",
+                    "kind": "node_publishes_topic",
+                    "confidence": 1.0,
+                    "evidence_source": "runtime_ros_graph",
+                    "inference_method": "explicit"
+                  }
+                ],
+                "path_confidence": 0.98,
+                "distance": 5,
+                "inferred_only": false
+              },
+              {
+                "target_interface": "/cmd_vel_nav",
+                "interface_kind": "topic",
+                "nodes": [
+                  "finding:nav2_bringup:modified_known_package@13756c",
+                  "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+                  "node:/velocity_smoother",
+                  "topic:/bond",
+                  "node:/controller_server",
+                  "topic:/cmd_vel_nav"
+                ],
+                "edges": [
+                  {
+                    "src": "finding:nav2_bringup:modified_known_package@13756c",
+                    "dst": "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+                    "kind": "finding_affects_file",
+                    "confidence": 0.98,
+                    "evidence_source": "stage4_affected_files",
+                    "inference_method": "explicit"
+                  },
+                  {
+                    "src": "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+                    "dst": "node:/velocity_smoother",
+                    "kind": "configuration_consumed_by_node",
+                    "confidence": 1.0,
+                    "evidence_source": "runtime/applied_config.json",
+                    "inference_method": "explicit"
+                  },
+                  {
+                    "src": "node:/velocity_smoother",
+                    "dst": "topic:/bond",
+                    "kind": "node_publishes_topic",
+                    "confidence": 1.0,
+                    "evidence_source": "runtime_ros_graph",
+                    "inference_method": "explicit"
+                  },
+                  {
+                    "src": "topic:/bond",
+                    "dst": "node:/controller_server",
+                    "kind": "topic_subscribed_by_node",
+                    "confidence": 1.0,
+                    "evidence_source": "runtime_ros_graph",
+                    "inference_method": "explicit"
+                  },
+                  {
+                    "src": "node:/controller_server",
+                    "dst": "topic:/cmd_vel_nav",
+                    "kind": "node_publishes_topic",
+                    "confidence": 1.0,
+                    "evidence_source": "runtime_ros_graph",
+                    "inference_method": "explicit"
+                  }
+                ],
+                "path_confidence": 0.98,
+                "distance": 5,
+                "inferred_only": false
+              }
+            ],
+            "analysis_limitations": []
+          }
+        ]
+      },
+      "unmapped_findings": [],
+      "analysis_mode_legacy": "hybrid",
+      "analysis_mode_evidence": {
+        "reported_analysis_mode": "runtime_observed_only",
+        "recommended_analysis_mode": "runtime_observed_only",
+        "consistent": true,
+        "runtime_nodes_observed": 15,
+        "static_interface_evidence_edges": 0,
+        "provenance_linked": true,
+        "reasons": [
+          "정적 인터페이스 근거 엣지 0 (source_call·inferred·type_inferred 모두 0) → hybrid 조건 ② 미충족"
+        ]
+      }
+    }
+  },
+  "control_impact": {
+    "source": "graph.json",
+    "node_count": 165,
+    "edge_count": 283,
+    "critical_interface": "/cmd_vel",
+    "graph_evidence": {
+      "nodes": [
+        {
+          "id": "pkg:nav2_bringup",
+          "kind": "package",
+          "meta": {
+            "name": "nav2_bringup",
+            "ecosystem": "ros"
+          }
+        },
+        {
+          "id": "pkg:nav2_amcl",
+          "kind": "package",
+          "meta": {
+            "name": "nav2_amcl"
+          }
+        },
+        {
+          "id": "node:/amcl",
+          "kind": "node",
+          "meta": {
+            "name": "/amcl",
+            "package": "nav2_amcl",
+            "runtime": true,
+            "actuator": false
+          }
+        },
+        {
+          "id": "topic:/amcl/transition_event",
+          "kind": "topic",
+          "meta": {
+            "name": "/amcl/transition_event",
+            "runtime": true
+          }
+        },
+        {
+          "id": "topic:/amcl_pose",
+          "kind": "topic",
+          "meta": {
+            "name": "/amcl_pose",
+            "runtime": true
+          }
+        },
+        {
+          "id": "topic:/bond",
+          "kind": "topic",
+          "meta": {
+            "name": "/bond",
+            "runtime": true
+          }
+        },
+        {
+          "id": "topic:/particle_cloud",
+          "kind": "topic",
+          "meta": {
+            "name": "/particle_cloud",
+            "runtime": true
+          }
+        },
+        {
+          "id": "topic:/tf",
+          "kind": "topic",
+          "meta": {
+            "name": "/tf",
+            "runtime": true
+          }
+        },
+        {
+          "id": "topic:/clock",
+          "kind": "topic",
+          "meta": {
+            "name": "/clock",
+            "runtime": true
+          }
+        },
+        {
+          "id": "topic:/initialpose",
+          "kind": "topic",
+          "meta": {
+            "name": "/initialpose",
+            "runtime": true
+          }
+        },
+        {
+          "id": "topic:/map",
+          "kind": "topic",
+          "meta": {
+            "name": "/map",
+            "runtime": true
+          }
+        },
+        {
+          "id": "topic:/scan",
+          "kind": "topic",
+          "meta": {
+            "name": "/scan",
+            "runtime": true
+          }
+        },
+        {
+          "id": "service:/amcl/change_state",
+          "kind": "service",
+          "meta": {
+            "name": "/amcl/change_state",
+            "runtime": true
+          }
+        },
+        {
+          "id": "service:/amcl/get_available_states",
+          "kind": "service",
+          "meta": {
+            "name": "/amcl/get_available_states",
+            "runtime": true
+          }
+        },
+        {
+          "id": "service:/amcl/get_available_transitions",
+          "kind": "service",
+          "meta": {
+            "name": "/amcl/get_available_transitions",
+            "runtime": true
+          }
+        },
+        {
+          "id": "service:/amcl/get_state",
+          "kind": "service",
+          "meta": {
+            "name": "/amcl/get_state",
+            "runtime": true
+          }
+        },
+        {
+          "id": "service:/amcl/get_transition_graph",
+          "kind": "service",
+          "meta": {
+            "name": "/amcl/get_transition_graph",
+            "runtime": true
+          }
+        },
+        {
+          "id": "service:/reinitialize_global_localization",
+          "kind": "service",
+          "meta": {
+            "name": "/reinitialize_global_localization",
+            "runtime": true
+          }
+        },
+        {
+          "id": "service:/request_nomotion_update",
+          "kind": "service",
+          "meta": {
+            "name": "/request_nomotion_update",
+            "runtime": true
+          }
+        },
+        {
+          "id": "service:/set_initial_pose",
+          "kind": "service",
+          "meta": {
+            "name": "/set_initial_pose",
+            "runtime": true
+          }
+        },
+        {
+          "id": "pkg:nav2_behaviors",
+          "kind": "package",
+          "meta": {
+            "name": "nav2_behaviors"
+          }
+        },
+        {
+          "id": "node:/behavior_server",
+          "kind": "node",
+          "meta": {
+            "name": "/behavior_server",
+            "package": "nav2_behaviors",
+            "runtime": true,
+            "actuator": false
+          }
+        },
+        {
+          "id": "topic:/behavior_server/transition_event",
+          "kind": "topic",
+          "meta": {
+            "name": "/behavior_server/transition_event",
+            "runtime": true
+          }
+        },
+        {
+          "id": "topic:/cmd_vel",
+          "kind": "topic",
+          "meta": {
+            "name": "/cmd_vel",
+            "runtime": true
+          }
+        },
+        {
+          "id": "topic:/cmd_vel_teleop",
+          "kind": "topic",
+          "meta": {
+            "name": "/cmd_vel_teleop",
+            "runtime": true
+          }
+        },
+        {
+          "id": "topic:/local_costmap/costmap_raw",
+          "kind": "topic",
+          "meta": {
+            "name": "/local_costmap/costmap_raw",
+            "runtime": true
+          }
+        },
+        {
+          "id": "topic:/local_costmap/published_footprint",
+          "kind": "topic",
+          "meta": {
+            "name": "/local_costmap/published_footprint",
+            "runtime": true
+          }
+        },
+        {
+          "id": "topic:/preempt_teleop",
+          "kind": "topic",
+          "meta": {
+            "name": "/preempt_teleop",
+            "runtime": true
+          }
+        },
+        {
+          "id": "service:/behavior_server/change_state",
+          "kind": "service",
+          "meta": {
+            "name": "/behavior_server/change_state",
+            "runtime": true
+          }
+        },
+        {
+          "id": "service:/behavior_server/get_available_states",
+          "kind": "service",
+          "meta": {
+            "name": "/behavior_server/get_available_states",
+            "runtime": true
+          }
+        },
+        {
+          "id": "service:/behavior_server/get_available_transitions",
+          "kind": "service",
+          "meta": {
+            "name": "/behavior_server/get_available_transitions",
+            "runtime": true
+          }
+        },
+        {
+          "id": "service:/behavior_server/get_state",
+          "kind": "service",
+          "meta": {
+            "name": "/behavior_server/get_state",
+            "runtime": true
+          }
+        },
+        {
+          "id": "service:/behavior_server/get_transition_graph",
+          "kind": "service",
+          "meta": {
+            "name": "/behavior_server/get_transition_graph",
+            "runtime": true
+          }
+        },
+        {
+          "id": "action:/assisted_teleop",
+          "kind": "action",
+          "meta": {
+            "name": "/assisted_teleop",
+            "runtime": true
+          }
+        },
+        {
+          "id": "action:/backup",
+          "kind": "action",
+          "meta": {
+            "name": "/backup",
+            "runtime": true
+          }
+        },
+        {
+          "id": "action:/drive_on_heading",
+          "kind": "action",
+          "meta": {
+            "name": "/drive_on_heading",
+            "runtime": true
+          }
+        },
+        {
+          "id": "action:/spin",
+          "kind": "action",
+          "meta": {
+            "name": "/spin",
+            "runtime": true
+          }
+        },
+        {
+          "id": "action:/wait",
+          "kind": "action",
+          "meta": {
+            "name": "/wait",
+            "runtime": true
+          }
+        },
+        {
+          "id": "pkg:nav2_bt_navigator",
+          "kind": "package",
+          "meta": {
+            "name": "nav2_bt_navigator"
+          }
+        },
+        {
+          "id": "node:/bt_navigator",
+          "kind": "node",
+          "meta": {
+            "name": "/bt_navigator",
+            "package": "nav2_bt_navigator",
+            "runtime": true,
+            "actuator": false
+          }
+        },
+        {
+          "id": "topic:/bt_navigator/transition_event",
+          "kind": "topic",
+          "meta": {
+            "name": "/bt_navigator/transition_event",
+            "runtime": true
+          }
+        },
+        {
+          "id": "topic:/goal_pose",
+          "kind": "topic",
+          "meta": {
+            "name": "/goal_pose",
+            "runtime": true
+          }
+        },
+        {
+          "id": "topic:/odom",
+          "kind": "topic",
+          "meta": {
+            "name": "/odom",
+            "runtime": true
+          }
+        },
+        {
+          "id": "topic:/tf_static",
+          "kind": "topic",
+          "meta": {
+            "name": "/tf_static",
+            "runtime": true
+          }
+        },
+        {
+          "id": "service:/bt_navigator/change_state",
+          "kind": "service",
+          "meta": {
+            "name": "/bt_navigator/change_state",
+            "runtime": true
+          }
+        },
+        {
+          "id": "service:/bt_navigator/get_available_states",
+          "kind": "service",
+          "meta": {
+            "name": "/bt_navigator/get_available_states",
+            "runtime": true
+          }
+        },
+        {
+          "id": "service:/bt_navigator/get_available_transitions",
+          "kind": "service",
+          "meta": {
+            "name": "/bt_navigator/get_available_transitions",
+            "runtime": true
+          }
+        },
+        {
+          "id": "service:/bt_navigator/get_state",
+          "kind": "service",
+          "meta": {
+            "name": "/bt_navigator/get_state",
+            "runtime": true
+          }
+        },
+        {
+          "id": "service:/bt_navigator/get_transition_graph",
+          "kind": "service",
+          "meta": {
+            "name": "/bt_navigator/get_transition_graph",
+            "runtime": true
+          }
+        },
+        {
+          "id": "action:/navigate_through_poses",
+          "kind": "action",
+          "meta": {
+            "name": "/navigate_through_poses",
+            "runtime": true
+          }
+        },
+        {
+          "id": "action:/navigate_to_pose",
+          "kind": "action",
+          "meta": {
+            "name": "/navigate_to_pose",
+            "runtime": true
+          }
+        },
+        {
+          "id": "pkg:nav2_behavior_tree",
+          "kind": "package",
+          "meta": {
+            "name": "nav2_behavior_tree"
+          }
+        },
+        {
+          "id": "node:/bt_navigator_navigate_through_poses_rclcpp_node",
+          "kind": "node",
+          "meta": {
+            "name": "/bt_navigator_navigate_through_poses_rclcpp_node",
+            "package": "nav2_behavior_tree",
+            "runtime": true,
+            "actuator": false
+          }
+        },
+        {
+          "id": "topic:/behavior_tree_log",
+          "kind": "topic",
+          "meta": {
+            "name": "/behavior_tree_log",
+            "runtime": true
+          }
+        },
+        {
+          "id": "service:/global_costmap/clear_entirely_global_costmap",
+          "kind": "service",
+          "meta": {
+            "name": "/global_costmap/clear_entirely_global_costmap",
+            "runtime": true
+          }
+        },
+        {
+          "id": "service:/local_costmap/clear_entirely_local_costmap",
+          "kind": "service",
+          "meta": {
+            "name": "/local_costmap/clear_entirely_local_costmap",
+            "runtime": true
+          }
+        },
+        {
+          "id": "action:/compute_path_through_poses",
+          "kind": "action",
+          "meta": {
+            "name": "/compute_path_through_poses",
+            "runtime": true
+          }
+        },
+        {
+          "id": "action:/follow_path",
+          "kind": "action",
+          "meta": {
+            "name": "/follow_path",
+            "runtime": true
+          }
+        },
+        {
+          "id": "node:/bt_navigator_navigate_to_pose_rclcpp_node",
+          "kind": "node",
+          "meta": {
+            "name": "/bt_navigator_navigate_to_pose_rclcpp_node",
+            "package": "nav2_behavior_tree",
+            "runtime": true,
+            "actuator": false
+          }
+        },
+        {
+          "id": "action:/compute_path_to_pose",
+          "kind": "action",
+          "meta": {
+            "name": "/compute_path_to_pose",
+            "runtime": true
+          }
+        },
+        {
+          "id": "pkg:nav2_controller",
+          "kind": "package",
+          "meta": {
+            "name": "nav2_controller"
+          }
+        },
+        {
+          "id": "node:/controller_server",
+          "kind": "node",
+          "meta": {
+            "name": "/controller_server",
+            "package": "nav2_controller",
+            "runtime": true,
+            "actuator": false
+          }
+        },
+        {
+          "id": "topic:/cmd_vel_nav",
+          "kind": "topic",
+          "meta": {
+            "name": "/cmd_vel_nav",
+            "runtime": true
+          }
+        },
+        {
+          "id": "topic:/controller_server/transition_event",
+          "kind": "topic",
+          "meta": {
+            "name": "/controller_server/transition_event",
+            "runtime": true
+          }
+        },
+        {
+          "id": "topic:/cost_cloud",
+          "kind": "topic",
+          "meta": {
+            "name": "/cost_cloud",
+            "runtime": true
+          }
+        },
+        {
+          "id": "topic:/evaluation",
+          "kind": "topic",
+          "meta": {
+            "name": "/evaluation",
+            "runtime": true
+          }
+        },
+        {
+          "id": "topic:/local_plan",
+          "kind": "topic",
+          "meta": {
+            "name": "/local_plan",
+            "runtime": true
+          }
+        },
+        {
+          "id": "topic:/marker",
+          "kind": "topic",
+          "meta": {
+            "name": "/marker",
+            "runtime": true
+          }
+        },
+        {
+          "id": "topic:/received_global_plan",
+          "kind": "topic",
+          "meta": {
+            "name": "/received_global_plan",
+            "runtime": true
+          }
+        },
+        {
+          "id": "topic:/transformed_global_plan",
+          "kind": "topic",
+          "meta": {
+            "name": "/transformed_global_plan",
+            "runtime": true
+          }
+        },
+        {
+          "id": "topic:/speed_limit",
+          "kind": "topic",
+          "meta": {
+            "name": "/speed_limit",
+            "runtime": true
+          }
+        },
+        {
+          "id": "service:/controller_server/change_state",
+          "kind": "service",
+          "meta": {
+            "name": "/controller_server/change_state",
+            "runtime": true
+          }
+        },
+        {
+          "id": "service:/controller_server/get_available_states",
+          "kind": "service",
+          "meta": {
+            "name": "/controller_server/get_available_states",
+            "runtime": true
+          }
+        },
+        {
+          "id": "service:/controller_server/get_available_transitions",
+          "kind": "service",
+          "meta": {
+            "name": "/controller_server/get_available_transitions",
+            "runtime": true
+          }
+        },
+        {
+          "id": "service:/controller_server/get_state",
+          "kind": "service",
+          "meta": {
+            "name": "/controller_server/get_state",
+            "runtime": true
+          }
+        },
+        {
+          "id": "service:/controller_server/get_transition_graph",
+          "kind": "service",
+          "meta": {
+            "name": "/controller_server/get_transition_graph",
+            "runtime": true
+          }
+        },
+        {
+          "id": "pkg:nav2_costmap_2d",
+          "kind": "package",
+          "meta": {
+            "name": "nav2_costmap_2d"
+          }
+        },
+        {
+          "id": "node:/global_costmap/global_costmap",
+          "kind": "node",
+          "meta": {
+            "name": "/global_costmap/global_costmap",
+            "package": "nav2_costmap_2d",
+            "runtime": true,
+            "actuator": false
+          }
+        },
+        {
+          "id": "topic:/global_costmap/costmap",
+          "kind": "topic",
+          "meta": {
+            "name": "/global_costmap/costmap",
+            "runtime": true
+          }
+        },
+        {
+          "id": "topic:/global_costmap/costmap_raw",
+          "kind": "topic",
+          "meta": {
+            "name": "/global_costmap/costmap_raw",
+            "runtime": true
+          }
+        },
+        {
+          "id": "topic:/global_costmap/costmap_updates",
+          "kind": "topic",
+          "meta": {
+            "name": "/global_costmap/costmap_updates",
+            "runtime": true
+          }
+        },
+        {
+          "id": "topic:/global_costmap/global_costmap/transition_event",
+          "kind": "topic",
+          "meta": {
+            "name": "/global_costmap/global_costmap/transition_event",
+            "runtime": true
+          }
+        },
+        {
+          "id": "topic:/global_costmap/published_footprint",
+          "kind": "topic",
+          "meta": {
+            "name": "/global_costmap/published_footprint",
+            "runtime": true
+          }
+        },
+        {
+          "id": "topic:/global_costmap/footprint",
+          "kind": "topic",
+          "meta": {
+            "name": "/global_costmap/footprint",
+            "runtime": true
+          }
+        },
+        {
+          "id": "service:/global_costmap/clear_around_global_costmap",
+          "kind": "service",
+          "meta": {
+            "name": "/global_costmap/clear_around_global_costmap",
+            "runtime": true
+          }
+        },
+        {
+          "id": "service:/global_costmap/clear_except_global_costmap",
+          "kind": "service",
+          "meta": {
+            "name": "/global_costmap/clear_except_global_costmap",
+            "runtime": true
+          }
+        },
+        {
+          "id": "service:/global_costmap/get_costmap",
+          "kind": "service",
+          "meta": {
+            "name": "/global_costmap/get_costmap",
+            "runtime": true
+          }
+        },
+        {
+          "id": "service:/global_costmap/global_costmap/change_state",
+          "kind": "service",
+          "meta": {
+            "name": "/global_costmap/global_costmap/change_state",
+            "runtime": true
+          }
+        },
+        {
+          "id": "service:/global_costmap/global_costmap/get_available_states",
+          "kind": "service",
+          "meta": {
+            "name": "/global_costmap/global_costmap/get_available_states",
+            "runtime": true
+          }
+        },
+        {
+          "id": "service:/global_costmap/global_costmap/get_available_transitions",
+          "kind": "service",
+          "meta": {
+            "name": "/global_costmap/global_costmap/get_available_transitions",
+            "runtime": true
+          }
+        },
+        {
+          "id": "service:/global_costmap/global_costmap/get_state",
+          "kind": "service",
+          "meta": {
+            "name": "/global_costmap/global_costmap/get_state",
+            "runtime": true
+          }
+        },
+        {
+          "id": "service:/global_costmap/global_costmap/get_transition_graph",
+          "kind": "service",
+          "meta": {
+            "name": "/global_costmap/global_costmap/get_transition_graph",
+            "runtime": true
+          }
+        },
+        {
+          "id": "pkg:nav2_lifecycle_manager",
+          "kind": "package",
+          "meta": {
+            "name": "nav2_lifecycle_manager"
+          }
+        },
+        {
+          "id": "node:/lifecycle_manager_localization",
+          "kind": "node",
+          "meta": {
+            "name": "/lifecycle_manager_localization",
+            "package": "nav2_lifecycle_manager",
+            "runtime": true,
+            "actuator": false
+          }
+        },
+        {
+          "id": "topic:/diagnostics",
+          "kind": "topic",
+          "meta": {
+            "name": "/diagnostics",
+            "runtime": true
+          }
+        },
+        {
+          "id": "service:/lifecycle_manager_localization/is_active",
+          "kind": "service",
+          "meta": {
+            "name": "/lifecycle_manager_localization/is_active",
+            "runtime": true
+          }
+        },
+        {
+          "id": "service:/lifecycle_manager_localization/manage_nodes",
+          "kind": "service",
+          "meta": {
+            "name": "/lifecycle_manager_localization/manage_nodes",
+            "runtime": true
+          }
+        },
+        {
+          "id": "service:/map_server/change_state",
+          "kind": "service",
+          "meta": {
+            "name": "/map_server/change_state",
+            "runtime": true
+          }
+        },
+        {
+          "id": "service:/map_server/get_state",
+          "kind": "service",
+          "meta": {
+            "name": "/map_server/get_state",
+            "runtime": true
+          }
+        },
+        {
+          "id": "node:/lifecycle_manager_navigation",
+          "kind": "node",
+          "meta": {
+            "name": "/lifecycle_manager_navigation",
+            "package": "nav2_lifecycle_manager",
+            "runtime": true,
+            "actuator": false
+          }
+        },
+        {
+          "id": "service:/lifecycle_manager_navigation/is_active",
+          "kind": "service",
+          "meta": {
+            "name": "/lifecycle_manager_navigation/is_active",
+            "runtime": true
+          }
+        },
+        {
+          "id": "service:/lifecycle_manager_navigation/manage_nodes",
+          "kind": "service",
+          "meta": {
+            "name": "/lifecycle_manager_navigation/manage_nodes",
+            "runtime": true
+          }
+        },
+        {
+          "id": "service:/planner_server/change_state",
+          "kind": "service",
+          "meta": {
+            "name": "/planner_server/change_state",
+            "runtime": true
+          }
+        },
+        {
+          "id": "service:/planner_server/get_state",
+          "kind": "service",
+          "meta": {
+            "name": "/planner_server/get_state",
+            "runtime": true
+          }
+        },
+        {
+          "id": "service:/smoother_server/change_state",
+          "kind": "service",
+          "meta": {
+            "name": "/smoother_server/change_state",
+            "runtime": true
+          }
+        },
+        {
+          "id": "service:/smoother_server/get_state",
+          "kind": "service",
+          "meta": {
+            "name": "/smoother_server/get_state",
+            "runtime": true
+          }
+        },
+        {
+          "id": "service:/velocity_smoother/change_state",
+          "kind": "service",
+          "meta": {
+            "name": "/velocity_smoother/change_state",
+            "runtime": true
+          }
+        },
+        {
+          "id": "service:/velocity_smoother/get_state",
+          "kind": "service",
+          "meta": {
+            "name": "/velocity_smoother/get_state",
+            "runtime": true
+          }
+        },
+        {
+          "id": "service:/waypoint_follower/change_state",
+          "kind": "service",
+          "meta": {
+            "name": "/waypoint_follower/change_state",
+            "runtime": true
+          }
+        },
+        {
+          "id": "service:/waypoint_follower/get_state",
+          "kind": "service",
+          "meta": {
+            "name": "/waypoint_follower/get_state",
+            "runtime": true
+          }
+        },
+        {
+          "id": "node:/local_costmap/local_costmap",
+          "kind": "node",
+          "meta": {
+            "name": "/local_costmap/local_costmap",
+            "package": "nav2_costmap_2d",
+            "runtime": true,
+            "actuator": false
+          }
+        },
+        {
+          "id": "topic:/local_costmap/clearing_endpoints",
+          "kind": "topic",
+          "meta": {
+            "name": "/local_costmap/clearing_endpoints",
+            "runtime": true
+          }
+        },
+        {
+          "id": "topic:/local_costmap/costmap",
+          "kind": "topic",
+          "meta": {
+            "name": "/local_costmap/costmap",
+            "runtime": true
+          }
+        },
+        {
+          "id": "topic:/local_costmap/costmap_updates",
+          "kind": "topic",
+          "meta": {
+            "name": "/local_costmap/costmap_updates",
+            "runtime": true
+          }
+        },
+        {
+          "id": "topic:/local_costmap/local_costmap/transition_event",
+          "kind": "topic",
+          "meta": {
+            "name": "/local_costmap/local_costmap/transition_event",
+            "runtime": true
+          }
+        },
+        {
+          "id": "topic:/local_costmap/voxel_grid",
+          "kind": "topic",
+          "meta": {
+            "name": "/local_costmap/voxel_grid",
+            "runtime": true
+          }
+        },
+        {
+          "id": "topic:/local_costmap/footprint",
+          "kind": "topic",
+          "meta": {
+            "name": "/local_costmap/footprint",
+            "runtime": true
+          }
+        },
+        {
+          "id": "service:/local_costmap/clear_around_local_costmap",
+          "kind": "service",
+          "meta": {
+            "name": "/local_costmap/clear_around_local_costmap",
+            "runtime": true
+          }
+        },
+        {
+          "id": "service:/local_costmap/clear_except_local_costmap",
+          "kind": "service",
+          "meta": {
+            "name": "/local_costmap/clear_except_local_costmap",
+            "runtime": true
+          }
+        },
+        {
+          "id": "service:/local_costmap/get_costmap",
+          "kind": "service",
+          "meta": {
+            "name": "/local_costmap/get_costmap",
+            "runtime": true
+          }
+        },
+        {
+          "id": "service:/local_costmap/local_costmap/change_state",
+          "kind": "service",
+          "meta": {
+            "name": "/local_costmap/local_costmap/change_state",
+            "runtime": true
+          }
+        },
+        {
+          "id": "service:/local_costmap/local_costmap/get_available_states",
+          "kind": "service",
+          "meta": {
+            "name": "/local_costmap/local_costmap/get_available_states",
+            "runtime": true
+          }
+        },
+        {
+          "id": "service:/local_costmap/local_costmap/get_available_transitions",
+          "kind": "service",
+          "meta": {
+            "name": "/local_costmap/local_costmap/get_available_transitions",
+            "runtime": true
+          }
+        },
+        {
+          "id": "service:/local_costmap/local_costmap/get_state",
+          "kind": "service",
+          "meta": {
+            "name": "/local_costmap/local_costmap/get_state",
+            "runtime": true
+          }
+        },
+        {
+          "id": "service:/local_costmap/local_costmap/get_transition_graph",
+          "kind": "service",
+          "meta": {
+            "name": "/local_costmap/local_costmap/get_transition_graph",
+            "runtime": true
+          }
+        },
+        {
+          "id": "pkg:nav2_map_server",
+          "kind": "package",
+          "meta": {
+            "name": "nav2_map_server"
+          }
+        },
+        {
+          "id": "node:/map_server",
+          "kind": "node",
+          "meta": {
+            "name": "/map_server",
+            "package": "nav2_map_server",
+            "runtime": true,
+            "actuator": false
+          }
+        },
+        {
+          "id": "topic:/map_server/transition_event",
+          "kind": "topic",
+          "meta": {
+            "name": "/map_server/transition_event",
+            "runtime": true
+          }
+        },
+        {
+          "id": "service:/map_server/get_available_states",
+          "kind": "service",
+          "meta": {
+            "name": "/map_server/get_available_states",
+            "runtime": true
+          }
+        },
+        {
+          "id": "service:/map_server/get_available_transitions",
+          "kind": "service",
+          "meta": {
+            "name": "/map_server/get_available_transitions",
+            "runtime": true
+          }
+        },
+        {
+          "id": "service:/map_server/get_transition_graph",
+          "kind": "service",
+          "meta": {
+            "name": "/map_server/get_transition_graph",
+            "runtime": true
+          }
+        },
+        {
+          "id": "service:/map_server/load_map",
+          "kind": "service",
+          "meta": {
+            "name": "/map_server/load_map",
+            "runtime": true
+          }
+        },
+        {
+          "id": "service:/map_server/map",
+          "kind": "service",
+          "meta": {
+            "name": "/map_server/map",
+            "runtime": true
+          }
+        },
+        {
+          "id": "pkg:nav2_planner",
+          "kind": "package",
+          "meta": {
+            "name": "nav2_planner"
+          }
+        },
+        {
+          "id": "node:/planner_server",
+          "kind": "node",
+          "meta": {
+            "name": "/planner_server",
+            "package": "nav2_planner",
+            "runtime": true,
+            "actuator": false
+          }
+        },
+        {
+          "id": "topic:/plan",
+          "kind": "topic",
+          "meta": {
+            "name": "/plan",
+            "runtime": true
+          }
+        },
+        {
+          "id": "topic:/planner_server/transition_event",
+          "kind": "topic",
+          "meta": {
+            "name": "/planner_server/transition_event",
+            "runtime": true
+          }
+        },
+        {
+          "id": "service:/is_path_valid",
+          "kind": "service",
+          "meta": {
+            "name": "/is_path_valid",
+            "runtime": true
+          }
+        },
+        {
+          "id": "service:/planner_server/get_available_states",
+          "kind": "service",
+          "meta": {
+            "name": "/planner_server/get_available_states",
+            "runtime": true
+          }
+        },
+        {
+          "id": "service:/planner_server/get_available_transitions",
+          "kind": "service",
+          "meta": {
+            "name": "/planner_server/get_available_transitions",
+            "runtime": true
+          }
+        },
+        {
+          "id": "service:/planner_server/get_transition_graph",
+          "kind": "service",
+          "meta": {
+            "name": "/planner_server/get_transition_graph",
+            "runtime": true
+          }
+        },
+        {
+          "id": "pkg:nav2_smoother",
+          "kind": "package",
+          "meta": {
+            "name": "nav2_smoother"
+          }
+        },
+        {
+          "id": "node:/smoother_server",
+          "kind": "node",
+          "meta": {
+            "name": "/smoother_server",
+            "package": "nav2_smoother",
+            "runtime": true,
+            "actuator": false
+          }
+        },
+        {
+          "id": "topic:/plan_smoothed",
+          "kind": "topic",
+          "meta": {
+            "name": "/plan_smoothed",
+            "runtime": true
+          }
+        },
+        {
+          "id": "topic:/smoother_server/transition_event",
+          "kind": "topic",
+          "meta": {
+            "name": "/smoother_server/transition_event",
+            "runtime": true
+          }
+        },
+        {
+          "id": "service:/smoother_server/get_available_states",
+          "kind": "service",
+          "meta": {
+            "name": "/smoother_server/get_available_states",
+            "runtime": true
+          }
+        },
+        {
+          "id": "service:/smoother_server/get_available_transitions",
+          "kind": "service",
+          "meta": {
+            "name": "/smoother_server/get_available_transitions",
+            "runtime": true
+          }
+        },
+        {
+          "id": "service:/smoother_server/get_transition_graph",
+          "kind": "service",
+          "meta": {
+            "name": "/smoother_server/get_transition_graph",
+            "runtime": true
+          }
+        },
+        {
+          "id": "action:/smooth_path",
+          "kind": "action",
+          "meta": {
+            "name": "/smooth_path",
+            "runtime": true
+          }
+        },
+        {
+          "id": "pkg:nav2_velocity_smoother",
+          "kind": "package",
+          "meta": {
+            "name": "nav2_velocity_smoother"
+          }
+        },
+        {
+          "id": "node:/velocity_smoother",
+          "kind": "node",
+          "meta": {
+            "name": "/velocity_smoother",
+            "package": "nav2_velocity_smoother",
+            "runtime": true,
+            "actuator": false
+          }
+        },
+        {
+          "id": "topic:/velocity_smoother/transition_event",
+          "kind": "topic",
+          "meta": {
+            "name": "/velocity_smoother/transition_event",
+            "runtime": true
+          }
+        },
+        {
+          "id": "service:/velocity_smoother/get_available_states",
+          "kind": "service",
+          "meta": {
+            "name": "/velocity_smoother/get_available_states",
+            "runtime": true
+          }
+        },
+        {
+          "id": "service:/velocity_smoother/get_available_transitions",
+          "kind": "service",
+          "meta": {
+            "name": "/velocity_smoother/get_available_transitions",
+            "runtime": true
+          }
+        },
+        {
+          "id": "service:/velocity_smoother/get_transition_graph",
+          "kind": "service",
+          "meta": {
+            "name": "/velocity_smoother/get_transition_graph",
+            "runtime": true
+          }
+        },
+        {
+          "id": "pkg:nav2_waypoint_follower",
+          "kind": "package",
+          "meta": {
+            "name": "nav2_waypoint_follower"
+          }
+        },
+        {
+          "id": "node:/waypoint_follower",
+          "kind": "node",
+          "meta": {
+            "name": "/waypoint_follower",
+            "package": "nav2_waypoint_follower",
+            "runtime": true,
+            "actuator": false
+          }
+        },
+        {
+          "id": "topic:/waypoint_follower/transition_event",
+          "kind": "topic",
+          "meta": {
+            "name": "/waypoint_follower/transition_event",
+            "runtime": true
+          }
+        },
+        {
+          "id": "service:/waypoint_follower/get_available_states",
+          "kind": "service",
+          "meta": {
+            "name": "/waypoint_follower/get_available_states",
+            "runtime": true
+          }
+        },
+        {
+          "id": "service:/waypoint_follower/get_available_transitions",
+          "kind": "service",
+          "meta": {
+            "name": "/waypoint_follower/get_available_transitions",
+            "runtime": true
+          }
+        },
+        {
+          "id": "service:/waypoint_follower/get_transition_graph",
+          "kind": "service",
+          "meta": {
+            "name": "/waypoint_follower/get_transition_graph",
+            "runtime": true
+          }
+        },
+        {
+          "id": "action:/follow_waypoints",
+          "kind": "action",
+          "meta": {
+            "name": "/follow_waypoints",
+            "runtime": true
+          }
+        },
+        {
+          "id": "finding:nav2_bringup:hash_mismatch@13756c",
+          "kind": "finding",
+          "meta": {
+            "report_id": "nav2_bringup:hash_mismatch@13756c",
+            "finding_id": "hash_mismatch",
+            "package_name": "nav2_bringup",
+            "severity": "high",
+            "confidence": 0.95
+          }
+        },
+        {
+          "id": "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+          "kind": "file",
+          "meta": {
+            "path": "/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+            "package": "nav2_bringup"
+          }
+        },
+        {
+          "id": "finding:nav2_bringup:modified_known_package@13756c",
+          "kind": "finding",
+          "meta": {
+            "report_id": "nav2_bringup:modified_known_package@13756c",
+            "finding_id": "modified_known_package",
+            "package_name": "nav2_bringup",
+            "severity": "critical",
+            "confidence": 0.98
+          }
+        }
+      ],
+      "edges": [
+        {
+          "src": "pkg:nav2_amcl",
+          "dst": "node:/amcl",
+          "kind": "package_runs_node",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/amcl",
+          "dst": "topic:/amcl/transition_event",
+          "kind": "node_publishes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/amcl",
+          "dst": "topic:/amcl_pose",
+          "kind": "node_publishes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/amcl",
+          "dst": "topic:/bond",
+          "kind": "node_publishes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/amcl",
+          "dst": "topic:/particle_cloud",
+          "kind": "node_publishes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/amcl",
+          "dst": "topic:/tf",
+          "kind": "node_publishes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/amcl",
+          "dst": "topic:/bond",
+          "kind": "node_subscribes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "topic:/bond",
+          "dst": "node:/amcl",
+          "kind": "topic_subscribed_by_node",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/amcl",
+          "dst": "topic:/clock",
+          "kind": "node_subscribes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "topic:/clock",
+          "dst": "node:/amcl",
+          "kind": "topic_subscribed_by_node",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/amcl",
+          "dst": "topic:/initialpose",
+          "kind": "node_subscribes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "topic:/initialpose",
+          "dst": "node:/amcl",
+          "kind": "topic_subscribed_by_node",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/amcl",
+          "dst": "topic:/map",
+          "kind": "node_subscribes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "topic:/map",
+          "dst": "node:/amcl",
+          "kind": "topic_subscribed_by_node",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/amcl",
+          "dst": "topic:/scan",
+          "kind": "node_subscribes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "topic:/scan",
+          "dst": "node:/amcl",
+          "kind": "topic_subscribed_by_node",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/amcl",
+          "dst": "service:/amcl/change_state",
+          "kind": "node_provides_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/amcl",
+          "dst": "service:/amcl/get_available_states",
+          "kind": "node_provides_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/amcl",
+          "dst": "service:/amcl/get_available_transitions",
+          "kind": "node_provides_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/amcl",
+          "dst": "service:/amcl/get_state",
+          "kind": "node_provides_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/amcl",
+          "dst": "service:/amcl/get_transition_graph",
+          "kind": "node_provides_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/amcl",
+          "dst": "service:/reinitialize_global_localization",
+          "kind": "node_provides_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/amcl",
+          "dst": "service:/request_nomotion_update",
+          "kind": "node_provides_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/amcl",
+          "dst": "service:/set_initial_pose",
+          "kind": "node_provides_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "pkg:nav2_behaviors",
+          "dst": "node:/behavior_server",
+          "kind": "package_runs_node",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/behavior_server",
+          "dst": "topic:/behavior_server/transition_event",
+          "kind": "node_publishes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/behavior_server",
+          "dst": "topic:/bond",
+          "kind": "node_publishes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/behavior_server",
+          "dst": "topic:/cmd_vel",
+          "kind": "node_publishes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/behavior_server",
+          "dst": "topic:/bond",
+          "kind": "node_subscribes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "topic:/bond",
+          "dst": "node:/behavior_server",
+          "kind": "topic_subscribed_by_node",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/behavior_server",
+          "dst": "topic:/clock",
+          "kind": "node_subscribes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "topic:/clock",
+          "dst": "node:/behavior_server",
+          "kind": "topic_subscribed_by_node",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/behavior_server",
+          "dst": "topic:/cmd_vel_teleop",
+          "kind": "node_subscribes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "topic:/cmd_vel_teleop",
+          "dst": "node:/behavior_server",
+          "kind": "topic_subscribed_by_node",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/behavior_server",
+          "dst": "topic:/local_costmap/costmap_raw",
+          "kind": "node_subscribes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "topic:/local_costmap/costmap_raw",
+          "dst": "node:/behavior_server",
+          "kind": "topic_subscribed_by_node",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/behavior_server",
+          "dst": "topic:/local_costmap/published_footprint",
+          "kind": "node_subscribes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "topic:/local_costmap/published_footprint",
+          "dst": "node:/behavior_server",
+          "kind": "topic_subscribed_by_node",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/behavior_server",
+          "dst": "topic:/preempt_teleop",
+          "kind": "node_subscribes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "topic:/preempt_teleop",
+          "dst": "node:/behavior_server",
+          "kind": "topic_subscribed_by_node",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/behavior_server",
+          "dst": "service:/behavior_server/change_state",
+          "kind": "node_provides_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/behavior_server",
+          "dst": "service:/behavior_server/get_available_states",
+          "kind": "node_provides_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/behavior_server",
+          "dst": "service:/behavior_server/get_available_transitions",
+          "kind": "node_provides_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/behavior_server",
+          "dst": "service:/behavior_server/get_state",
+          "kind": "node_provides_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/behavior_server",
+          "dst": "service:/behavior_server/get_transition_graph",
+          "kind": "node_provides_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/behavior_server",
+          "dst": "action:/assisted_teleop",
+          "kind": "node_provides_action",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/behavior_server",
+          "dst": "action:/backup",
+          "kind": "node_provides_action",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/behavior_server",
+          "dst": "action:/drive_on_heading",
+          "kind": "node_provides_action",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/behavior_server",
+          "dst": "action:/spin",
+          "kind": "node_provides_action",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/behavior_server",
+          "dst": "action:/wait",
+          "kind": "node_provides_action",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "pkg:nav2_bt_navigator",
+          "dst": "node:/bt_navigator",
+          "kind": "package_runs_node",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/bt_navigator",
+          "dst": "topic:/bond",
+          "kind": "node_publishes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/bt_navigator",
+          "dst": "topic:/bt_navigator/transition_event",
+          "kind": "node_publishes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/bt_navigator",
+          "dst": "topic:/bond",
+          "kind": "node_subscribes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "topic:/bond",
+          "dst": "node:/bt_navigator",
+          "kind": "topic_subscribed_by_node",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/bt_navigator",
+          "dst": "topic:/clock",
+          "kind": "node_subscribes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "topic:/clock",
+          "dst": "node:/bt_navigator",
+          "kind": "topic_subscribed_by_node",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/bt_navigator",
+          "dst": "topic:/goal_pose",
+          "kind": "node_subscribes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "topic:/goal_pose",
+          "dst": "node:/bt_navigator",
+          "kind": "topic_subscribed_by_node",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/bt_navigator",
+          "dst": "topic:/odom",
+          "kind": "node_subscribes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "topic:/odom",
+          "dst": "node:/bt_navigator",
+          "kind": "topic_subscribed_by_node",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/bt_navigator",
+          "dst": "topic:/tf",
+          "kind": "node_subscribes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "topic:/tf",
+          "dst": "node:/bt_navigator",
+          "kind": "topic_subscribed_by_node",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/bt_navigator",
+          "dst": "topic:/tf_static",
+          "kind": "node_subscribes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "topic:/tf_static",
+          "dst": "node:/bt_navigator",
+          "kind": "topic_subscribed_by_node",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/bt_navigator",
+          "dst": "service:/bt_navigator/change_state",
+          "kind": "node_provides_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/bt_navigator",
+          "dst": "service:/bt_navigator/get_available_states",
+          "kind": "node_provides_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/bt_navigator",
+          "dst": "service:/bt_navigator/get_available_transitions",
+          "kind": "node_provides_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/bt_navigator",
+          "dst": "service:/bt_navigator/get_state",
+          "kind": "node_provides_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/bt_navigator",
+          "dst": "service:/bt_navigator/get_transition_graph",
+          "kind": "node_provides_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/bt_navigator",
+          "dst": "action:/navigate_through_poses",
+          "kind": "node_provides_action",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/bt_navigator",
+          "dst": "action:/navigate_to_pose",
+          "kind": "node_provides_action",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/bt_navigator",
+          "dst": "action:/navigate_to_pose",
+          "kind": "node_calls_action",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "pkg:nav2_behavior_tree",
+          "dst": "node:/bt_navigator_navigate_through_poses_rclcpp_node",
+          "kind": "package_runs_node",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/bt_navigator_navigate_through_poses_rclcpp_node",
+          "dst": "topic:/behavior_tree_log",
+          "kind": "node_publishes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/bt_navigator_navigate_through_poses_rclcpp_node",
+          "dst": "topic:/clock",
+          "kind": "node_subscribes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "topic:/clock",
+          "dst": "node:/bt_navigator_navigate_through_poses_rclcpp_node",
+          "kind": "topic_subscribed_by_node",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/bt_navigator_navigate_through_poses_rclcpp_node",
+          "dst": "service:/global_costmap/clear_entirely_global_costmap",
+          "kind": "node_calls_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/bt_navigator_navigate_through_poses_rclcpp_node",
+          "dst": "service:/local_costmap/clear_entirely_local_costmap",
+          "kind": "node_calls_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/bt_navigator_navigate_through_poses_rclcpp_node",
+          "dst": "action:/backup",
+          "kind": "node_calls_action",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/bt_navigator_navigate_through_poses_rclcpp_node",
+          "dst": "action:/compute_path_through_poses",
+          "kind": "node_calls_action",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/bt_navigator_navigate_through_poses_rclcpp_node",
+          "dst": "action:/follow_path",
+          "kind": "node_calls_action",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/bt_navigator_navigate_through_poses_rclcpp_node",
+          "dst": "action:/spin",
+          "kind": "node_calls_action",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/bt_navigator_navigate_through_poses_rclcpp_node",
+          "dst": "action:/wait",
+          "kind": "node_calls_action",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "pkg:nav2_behavior_tree",
+          "dst": "node:/bt_navigator_navigate_to_pose_rclcpp_node",
+          "kind": "package_runs_node",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/bt_navigator_navigate_to_pose_rclcpp_node",
+          "dst": "topic:/behavior_tree_log",
+          "kind": "node_publishes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/bt_navigator_navigate_to_pose_rclcpp_node",
+          "dst": "topic:/clock",
+          "kind": "node_subscribes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "topic:/clock",
+          "dst": "node:/bt_navigator_navigate_to_pose_rclcpp_node",
+          "kind": "topic_subscribed_by_node",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/bt_navigator_navigate_to_pose_rclcpp_node",
+          "dst": "service:/global_costmap/clear_entirely_global_costmap",
+          "kind": "node_calls_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/bt_navigator_navigate_to_pose_rclcpp_node",
+          "dst": "service:/local_costmap/clear_entirely_local_costmap",
+          "kind": "node_calls_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/bt_navigator_navigate_to_pose_rclcpp_node",
+          "dst": "action:/backup",
+          "kind": "node_calls_action",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/bt_navigator_navigate_to_pose_rclcpp_node",
+          "dst": "action:/compute_path_to_pose",
+          "kind": "node_calls_action",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/bt_navigator_navigate_to_pose_rclcpp_node",
+          "dst": "action:/follow_path",
+          "kind": "node_calls_action",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/bt_navigator_navigate_to_pose_rclcpp_node",
+          "dst": "action:/spin",
+          "kind": "node_calls_action",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/bt_navigator_navigate_to_pose_rclcpp_node",
+          "dst": "action:/wait",
+          "kind": "node_calls_action",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "pkg:nav2_controller",
+          "dst": "node:/controller_server",
+          "kind": "package_runs_node",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/controller_server",
+          "dst": "topic:/bond",
+          "kind": "node_publishes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/controller_server",
+          "dst": "topic:/cmd_vel_nav",
+          "kind": "node_publishes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/controller_server",
+          "dst": "topic:/controller_server/transition_event",
+          "kind": "node_publishes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/controller_server",
+          "dst": "topic:/cost_cloud",
+          "kind": "node_publishes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/controller_server",
+          "dst": "topic:/evaluation",
+          "kind": "node_publishes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/controller_server",
+          "dst": "topic:/local_plan",
+          "kind": "node_publishes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/controller_server",
+          "dst": "topic:/marker",
+          "kind": "node_publishes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/controller_server",
+          "dst": "topic:/received_global_plan",
+          "kind": "node_publishes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/controller_server",
+          "dst": "topic:/transformed_global_plan",
+          "kind": "node_publishes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/controller_server",
+          "dst": "topic:/bond",
+          "kind": "node_subscribes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "topic:/bond",
+          "dst": "node:/controller_server",
+          "kind": "topic_subscribed_by_node",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/controller_server",
+          "dst": "topic:/clock",
+          "kind": "node_subscribes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "topic:/clock",
+          "dst": "node:/controller_server",
+          "kind": "topic_subscribed_by_node",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/controller_server",
+          "dst": "topic:/odom",
+          "kind": "node_subscribes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "topic:/odom",
+          "dst": "node:/controller_server",
+          "kind": "topic_subscribed_by_node",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/controller_server",
+          "dst": "topic:/speed_limit",
+          "kind": "node_subscribes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "topic:/speed_limit",
+          "dst": "node:/controller_server",
+          "kind": "topic_subscribed_by_node",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/controller_server",
+          "dst": "service:/controller_server/change_state",
+          "kind": "node_provides_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/controller_server",
+          "dst": "service:/controller_server/get_available_states",
+          "kind": "node_provides_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/controller_server",
+          "dst": "service:/controller_server/get_available_transitions",
+          "kind": "node_provides_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/controller_server",
+          "dst": "service:/controller_server/get_state",
+          "kind": "node_provides_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/controller_server",
+          "dst": "service:/controller_server/get_transition_graph",
+          "kind": "node_provides_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/controller_server",
+          "dst": "action:/follow_path",
+          "kind": "node_provides_action",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "pkg:nav2_costmap_2d",
+          "dst": "node:/global_costmap/global_costmap",
+          "kind": "package_runs_node",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/global_costmap/global_costmap",
+          "dst": "topic:/global_costmap/costmap",
+          "kind": "node_publishes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/global_costmap/global_costmap",
+          "dst": "topic:/global_costmap/costmap_raw",
+          "kind": "node_publishes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/global_costmap/global_costmap",
+          "dst": "topic:/global_costmap/costmap_updates",
+          "kind": "node_publishes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/global_costmap/global_costmap",
+          "dst": "topic:/global_costmap/global_costmap/transition_event",
+          "kind": "node_publishes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/global_costmap/global_costmap",
+          "dst": "topic:/global_costmap/published_footprint",
+          "kind": "node_publishes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/global_costmap/global_costmap",
+          "dst": "topic:/clock",
+          "kind": "node_subscribes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "topic:/clock",
+          "dst": "node:/global_costmap/global_costmap",
+          "kind": "topic_subscribed_by_node",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/global_costmap/global_costmap",
+          "dst": "topic:/global_costmap/footprint",
+          "kind": "node_subscribes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "topic:/global_costmap/footprint",
+          "dst": "node:/global_costmap/global_costmap",
+          "kind": "topic_subscribed_by_node",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/global_costmap/global_costmap",
+          "dst": "topic:/map",
+          "kind": "node_subscribes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "topic:/map",
+          "dst": "node:/global_costmap/global_costmap",
+          "kind": "topic_subscribed_by_node",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/global_costmap/global_costmap",
+          "dst": "topic:/scan",
+          "kind": "node_subscribes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "topic:/scan",
+          "dst": "node:/global_costmap/global_costmap",
+          "kind": "topic_subscribed_by_node",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/global_costmap/global_costmap",
+          "dst": "service:/global_costmap/clear_around_global_costmap",
+          "kind": "node_provides_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/global_costmap/global_costmap",
+          "dst": "service:/global_costmap/clear_entirely_global_costmap",
+          "kind": "node_provides_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/global_costmap/global_costmap",
+          "dst": "service:/global_costmap/clear_except_global_costmap",
+          "kind": "node_provides_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/global_costmap/global_costmap",
+          "dst": "service:/global_costmap/get_costmap",
+          "kind": "node_provides_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/global_costmap/global_costmap",
+          "dst": "service:/global_costmap/global_costmap/change_state",
+          "kind": "node_provides_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/global_costmap/global_costmap",
+          "dst": "service:/global_costmap/global_costmap/get_available_states",
+          "kind": "node_provides_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/global_costmap/global_costmap",
+          "dst": "service:/global_costmap/global_costmap/get_available_transitions",
+          "kind": "node_provides_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/global_costmap/global_costmap",
+          "dst": "service:/global_costmap/global_costmap/get_state",
+          "kind": "node_provides_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/global_costmap/global_costmap",
+          "dst": "service:/global_costmap/global_costmap/get_transition_graph",
+          "kind": "node_provides_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "pkg:nav2_lifecycle_manager",
+          "dst": "node:/lifecycle_manager_localization",
+          "kind": "package_runs_node",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/lifecycle_manager_localization",
+          "dst": "topic:/bond",
+          "kind": "node_publishes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/lifecycle_manager_localization",
+          "dst": "topic:/diagnostics",
+          "kind": "node_publishes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/lifecycle_manager_localization",
+          "dst": "topic:/bond",
+          "kind": "node_subscribes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "topic:/bond",
+          "dst": "node:/lifecycle_manager_localization",
+          "kind": "topic_subscribed_by_node",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/lifecycle_manager_localization",
+          "dst": "topic:/clock",
+          "kind": "node_subscribes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "topic:/clock",
+          "dst": "node:/lifecycle_manager_localization",
+          "kind": "topic_subscribed_by_node",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/lifecycle_manager_localization",
+          "dst": "service:/lifecycle_manager_localization/is_active",
+          "kind": "node_provides_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/lifecycle_manager_localization",
+          "dst": "service:/lifecycle_manager_localization/manage_nodes",
+          "kind": "node_provides_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/lifecycle_manager_localization",
+          "dst": "service:/amcl/change_state",
+          "kind": "node_calls_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/lifecycle_manager_localization",
+          "dst": "service:/amcl/get_state",
+          "kind": "node_calls_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/lifecycle_manager_localization",
+          "dst": "service:/map_server/change_state",
+          "kind": "node_calls_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/lifecycle_manager_localization",
+          "dst": "service:/map_server/get_state",
+          "kind": "node_calls_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "pkg:nav2_lifecycle_manager",
+          "dst": "node:/lifecycle_manager_navigation",
+          "kind": "package_runs_node",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/lifecycle_manager_navigation",
+          "dst": "topic:/bond",
+          "kind": "node_publishes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/lifecycle_manager_navigation",
+          "dst": "topic:/diagnostics",
+          "kind": "node_publishes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/lifecycle_manager_navigation",
+          "dst": "topic:/bond",
+          "kind": "node_subscribes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "topic:/bond",
+          "dst": "node:/lifecycle_manager_navigation",
+          "kind": "topic_subscribed_by_node",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/lifecycle_manager_navigation",
+          "dst": "topic:/clock",
+          "kind": "node_subscribes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "topic:/clock",
+          "dst": "node:/lifecycle_manager_navigation",
+          "kind": "topic_subscribed_by_node",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/lifecycle_manager_navigation",
+          "dst": "service:/lifecycle_manager_navigation/is_active",
+          "kind": "node_provides_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/lifecycle_manager_navigation",
+          "dst": "service:/lifecycle_manager_navigation/manage_nodes",
+          "kind": "node_provides_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/lifecycle_manager_navigation",
+          "dst": "service:/behavior_server/change_state",
+          "kind": "node_calls_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/lifecycle_manager_navigation",
+          "dst": "service:/behavior_server/get_state",
+          "kind": "node_calls_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/lifecycle_manager_navigation",
+          "dst": "service:/bt_navigator/change_state",
+          "kind": "node_calls_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/lifecycle_manager_navigation",
+          "dst": "service:/bt_navigator/get_state",
+          "kind": "node_calls_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/lifecycle_manager_navigation",
+          "dst": "service:/controller_server/change_state",
+          "kind": "node_calls_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/lifecycle_manager_navigation",
+          "dst": "service:/controller_server/get_state",
+          "kind": "node_calls_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/lifecycle_manager_navigation",
+          "dst": "service:/planner_server/change_state",
+          "kind": "node_calls_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/lifecycle_manager_navigation",
+          "dst": "service:/planner_server/get_state",
+          "kind": "node_calls_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/lifecycle_manager_navigation",
+          "dst": "service:/smoother_server/change_state",
+          "kind": "node_calls_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/lifecycle_manager_navigation",
+          "dst": "service:/smoother_server/get_state",
+          "kind": "node_calls_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/lifecycle_manager_navigation",
+          "dst": "service:/velocity_smoother/change_state",
+          "kind": "node_calls_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/lifecycle_manager_navigation",
+          "dst": "service:/velocity_smoother/get_state",
+          "kind": "node_calls_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/lifecycle_manager_navigation",
+          "dst": "service:/waypoint_follower/change_state",
+          "kind": "node_calls_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/lifecycle_manager_navigation",
+          "dst": "service:/waypoint_follower/get_state",
+          "kind": "node_calls_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "pkg:nav2_costmap_2d",
+          "dst": "node:/local_costmap/local_costmap",
+          "kind": "package_runs_node",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/local_costmap/local_costmap",
+          "dst": "topic:/local_costmap/clearing_endpoints",
+          "kind": "node_publishes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/local_costmap/local_costmap",
+          "dst": "topic:/local_costmap/costmap",
+          "kind": "node_publishes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/local_costmap/local_costmap",
+          "dst": "topic:/local_costmap/costmap_raw",
+          "kind": "node_publishes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/local_costmap/local_costmap",
+          "dst": "topic:/local_costmap/costmap_updates",
+          "kind": "node_publishes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/local_costmap/local_costmap",
+          "dst": "topic:/local_costmap/local_costmap/transition_event",
+          "kind": "node_publishes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/local_costmap/local_costmap",
+          "dst": "topic:/local_costmap/published_footprint",
+          "kind": "node_publishes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/local_costmap/local_costmap",
+          "dst": "topic:/local_costmap/voxel_grid",
+          "kind": "node_publishes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/local_costmap/local_costmap",
+          "dst": "topic:/clock",
+          "kind": "node_subscribes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "topic:/clock",
+          "dst": "node:/local_costmap/local_costmap",
+          "kind": "topic_subscribed_by_node",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/local_costmap/local_costmap",
+          "dst": "topic:/local_costmap/footprint",
+          "kind": "node_subscribes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "topic:/local_costmap/footprint",
+          "dst": "node:/local_costmap/local_costmap",
+          "kind": "topic_subscribed_by_node",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/local_costmap/local_costmap",
+          "dst": "topic:/scan",
+          "kind": "node_subscribes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "topic:/scan",
+          "dst": "node:/local_costmap/local_costmap",
+          "kind": "topic_subscribed_by_node",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/local_costmap/local_costmap",
+          "dst": "service:/local_costmap/clear_around_local_costmap",
+          "kind": "node_provides_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/local_costmap/local_costmap",
+          "dst": "service:/local_costmap/clear_entirely_local_costmap",
+          "kind": "node_provides_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/local_costmap/local_costmap",
+          "dst": "service:/local_costmap/clear_except_local_costmap",
+          "kind": "node_provides_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/local_costmap/local_costmap",
+          "dst": "service:/local_costmap/get_costmap",
+          "kind": "node_provides_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/local_costmap/local_costmap",
+          "dst": "service:/local_costmap/local_costmap/change_state",
+          "kind": "node_provides_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/local_costmap/local_costmap",
+          "dst": "service:/local_costmap/local_costmap/get_available_states",
+          "kind": "node_provides_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/local_costmap/local_costmap",
+          "dst": "service:/local_costmap/local_costmap/get_available_transitions",
+          "kind": "node_provides_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/local_costmap/local_costmap",
+          "dst": "service:/local_costmap/local_costmap/get_state",
+          "kind": "node_provides_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/local_costmap/local_costmap",
+          "dst": "service:/local_costmap/local_costmap/get_transition_graph",
+          "kind": "node_provides_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "pkg:nav2_map_server",
+          "dst": "node:/map_server",
+          "kind": "package_runs_node",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/map_server",
+          "dst": "topic:/bond",
+          "kind": "node_publishes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/map_server",
+          "dst": "topic:/map",
+          "kind": "node_publishes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/map_server",
+          "dst": "topic:/map_server/transition_event",
+          "kind": "node_publishes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/map_server",
+          "dst": "topic:/bond",
+          "kind": "node_subscribes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "topic:/bond",
+          "dst": "node:/map_server",
+          "kind": "topic_subscribed_by_node",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/map_server",
+          "dst": "topic:/clock",
+          "kind": "node_subscribes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "topic:/clock",
+          "dst": "node:/map_server",
+          "kind": "topic_subscribed_by_node",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/map_server",
+          "dst": "service:/map_server/change_state",
+          "kind": "node_provides_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/map_server",
+          "dst": "service:/map_server/get_available_states",
+          "kind": "node_provides_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/map_server",
+          "dst": "service:/map_server/get_available_transitions",
+          "kind": "node_provides_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/map_server",
+          "dst": "service:/map_server/get_state",
+          "kind": "node_provides_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/map_server",
+          "dst": "service:/map_server/get_transition_graph",
+          "kind": "node_provides_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/map_server",
+          "dst": "service:/map_server/load_map",
+          "kind": "node_provides_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/map_server",
+          "dst": "service:/map_server/map",
+          "kind": "node_provides_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "pkg:nav2_planner",
+          "dst": "node:/planner_server",
+          "kind": "package_runs_node",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/planner_server",
+          "dst": "topic:/bond",
+          "kind": "node_publishes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/planner_server",
+          "dst": "topic:/plan",
+          "kind": "node_publishes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/planner_server",
+          "dst": "topic:/planner_server/transition_event",
+          "kind": "node_publishes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/planner_server",
+          "dst": "topic:/bond",
+          "kind": "node_subscribes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "topic:/bond",
+          "dst": "node:/planner_server",
+          "kind": "topic_subscribed_by_node",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/planner_server",
+          "dst": "topic:/clock",
+          "kind": "node_subscribes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "topic:/clock",
+          "dst": "node:/planner_server",
+          "kind": "topic_subscribed_by_node",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/planner_server",
+          "dst": "service:/is_path_valid",
+          "kind": "node_provides_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/planner_server",
+          "dst": "service:/planner_server/change_state",
+          "kind": "node_provides_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/planner_server",
+          "dst": "service:/planner_server/get_available_states",
+          "kind": "node_provides_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/planner_server",
+          "dst": "service:/planner_server/get_available_transitions",
+          "kind": "node_provides_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/planner_server",
+          "dst": "service:/planner_server/get_state",
+          "kind": "node_provides_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/planner_server",
+          "dst": "service:/planner_server/get_transition_graph",
+          "kind": "node_provides_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/planner_server",
+          "dst": "action:/compute_path_through_poses",
+          "kind": "node_provides_action",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/planner_server",
+          "dst": "action:/compute_path_to_pose",
+          "kind": "node_provides_action",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "pkg:nav2_smoother",
+          "dst": "node:/smoother_server",
+          "kind": "package_runs_node",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/smoother_server",
+          "dst": "topic:/bond",
+          "kind": "node_publishes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/smoother_server",
+          "dst": "topic:/plan_smoothed",
+          "kind": "node_publishes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/smoother_server",
+          "dst": "topic:/smoother_server/transition_event",
+          "kind": "node_publishes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/smoother_server",
+          "dst": "topic:/bond",
+          "kind": "node_subscribes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "topic:/bond",
+          "dst": "node:/smoother_server",
+          "kind": "topic_subscribed_by_node",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/smoother_server",
+          "dst": "topic:/clock",
+          "kind": "node_subscribes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "topic:/clock",
+          "dst": "node:/smoother_server",
+          "kind": "topic_subscribed_by_node",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/smoother_server",
+          "dst": "topic:/global_costmap/costmap_raw",
+          "kind": "node_subscribes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "topic:/global_costmap/costmap_raw",
+          "dst": "node:/smoother_server",
+          "kind": "topic_subscribed_by_node",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/smoother_server",
+          "dst": "topic:/global_costmap/published_footprint",
+          "kind": "node_subscribes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "topic:/global_costmap/published_footprint",
+          "dst": "node:/smoother_server",
+          "kind": "topic_subscribed_by_node",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/smoother_server",
+          "dst": "service:/smoother_server/change_state",
+          "kind": "node_provides_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/smoother_server",
+          "dst": "service:/smoother_server/get_available_states",
+          "kind": "node_provides_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/smoother_server",
+          "dst": "service:/smoother_server/get_available_transitions",
+          "kind": "node_provides_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/smoother_server",
+          "dst": "service:/smoother_server/get_state",
+          "kind": "node_provides_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/smoother_server",
+          "dst": "service:/smoother_server/get_transition_graph",
+          "kind": "node_provides_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/smoother_server",
+          "dst": "action:/smooth_path",
+          "kind": "node_provides_action",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "pkg:nav2_velocity_smoother",
+          "dst": "node:/velocity_smoother",
+          "kind": "package_runs_node",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/velocity_smoother",
+          "dst": "topic:/bond",
+          "kind": "node_publishes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/velocity_smoother",
+          "dst": "topic:/cmd_vel",
+          "kind": "node_publishes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/velocity_smoother",
+          "dst": "topic:/velocity_smoother/transition_event",
+          "kind": "node_publishes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/velocity_smoother",
+          "dst": "topic:/bond",
+          "kind": "node_subscribes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "topic:/bond",
+          "dst": "node:/velocity_smoother",
+          "kind": "topic_subscribed_by_node",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/velocity_smoother",
+          "dst": "topic:/clock",
+          "kind": "node_subscribes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "topic:/clock",
+          "dst": "node:/velocity_smoother",
+          "kind": "topic_subscribed_by_node",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/velocity_smoother",
+          "dst": "topic:/cmd_vel_nav",
+          "kind": "node_subscribes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "topic:/cmd_vel_nav",
+          "dst": "node:/velocity_smoother",
+          "kind": "topic_subscribed_by_node",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/velocity_smoother",
+          "dst": "service:/velocity_smoother/change_state",
+          "kind": "node_provides_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/velocity_smoother",
+          "dst": "service:/velocity_smoother/get_available_states",
+          "kind": "node_provides_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/velocity_smoother",
+          "dst": "service:/velocity_smoother/get_available_transitions",
+          "kind": "node_provides_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/velocity_smoother",
+          "dst": "service:/velocity_smoother/get_state",
+          "kind": "node_provides_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/velocity_smoother",
+          "dst": "service:/velocity_smoother/get_transition_graph",
+          "kind": "node_provides_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "pkg:nav2_waypoint_follower",
+          "dst": "node:/waypoint_follower",
+          "kind": "package_runs_node",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/waypoint_follower",
+          "dst": "topic:/bond",
+          "kind": "node_publishes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/waypoint_follower",
+          "dst": "topic:/waypoint_follower/transition_event",
+          "kind": "node_publishes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/waypoint_follower",
+          "dst": "topic:/bond",
+          "kind": "node_subscribes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "topic:/bond",
+          "dst": "node:/waypoint_follower",
+          "kind": "topic_subscribed_by_node",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/waypoint_follower",
+          "dst": "topic:/clock",
+          "kind": "node_subscribes_topic",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "topic:/clock",
+          "dst": "node:/waypoint_follower",
+          "kind": "topic_subscribed_by_node",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/waypoint_follower",
+          "dst": "service:/waypoint_follower/change_state",
+          "kind": "node_provides_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/waypoint_follower",
+          "dst": "service:/waypoint_follower/get_available_states",
+          "kind": "node_provides_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/waypoint_follower",
+          "dst": "service:/waypoint_follower/get_available_transitions",
+          "kind": "node_provides_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/waypoint_follower",
+          "dst": "service:/waypoint_follower/get_state",
+          "kind": "node_provides_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/waypoint_follower",
+          "dst": "service:/waypoint_follower/get_transition_graph",
+          "kind": "node_provides_service",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/waypoint_follower",
+          "dst": "action:/follow_waypoints",
+          "kind": "node_provides_action",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "node:/waypoint_follower",
+          "dst": "action:/navigate_to_pose",
+          "kind": "node_calls_action",
+          "confidence": 1.0,
+          "evidence_source": "runtime_ros_graph",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "finding:nav2_bringup:hash_mismatch@13756c",
+          "dst": "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+          "kind": "finding_affects_file",
+          "confidence": 0.95,
+          "evidence_source": "stage4_affected_files",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+          "dst": "pkg:nav2_bringup",
+          "kind": "file_belongs_to_package",
+          "confidence": 1.0,
+          "evidence_source": "stage4_affected_files",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+          "dst": "node:/velocity_smoother",
+          "kind": "configuration_consumed_by_node",
+          "confidence": 1.0,
+          "evidence_source": "runtime/applied_config.json",
+          "inference_method": "explicit"
+        },
+        {
+          "src": "finding:nav2_bringup:modified_known_package@13756c",
+          "dst": "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+          "kind": "finding_affects_file",
+          "confidence": 0.98,
+          "evidence_source": "stage4_affected_files",
+          "inference_method": "explicit"
+        }
+      ],
+      "input_provenance": {
+        "stage2_sha256": "d4083ce509e748fc0a1f872781078e9b2b256d529e757a84a31e0caca4b81724",
+        "stage4_sha256": "d165a8f91586e0a52c61f9c18cadec1688fbc3f46cb44cb21cdeb40229d68a94",
+        "critical_config_sha256": "e42f99ef373adb59cd7d12cb27df10d5ed54df78a2386b8f903ef001a1b484ca",
+        "node_package_map_sha256": null,
+        "effective_remappings_sha256": null,
+        "reconciliation_scope_sha256": null,
+        "artifact_consumer_map_sha256": "8c92286a8c88e3bf21301e529f019f929de089736e23dd01ee57f7c58ee156d8",
+        "artifact_region_map_sha256": null,
+        "runtime_graph_sha256": "0a76103ba739118966d6f5ad6b4cf42123f6af94c3bdcd47a60dca81d5107baa",
+        "runtime_capture": {
+          "coverage": "partial",
+          "launch_profile": "nav2_navigating",
+          "missing_components": [],
+          "observation_window_seconds": 120.0126148830168,
+          "metadata": "evidence/nav2_official_apt/2026-10-16_run09/nav2_navigating/metadata.yaml",
+          "mapping_unresolved": [
+            "/transform_listener_impl_559cb05451d0",
+            "/transform_listener_impl_5a2202b9f8e0",
+            "/transform_listener_impl_5afd80ccb690",
+            "/transform_listener_impl_5ddd0096bc80",
+            "/transform_listener_impl_65112055f770"
+          ],
+          "stage2_sha256": "7c20e9e4ef8ce0e3b9f681f1bdf13ae90e41efacbbdd8ca024bea947a47d074c"
+        }
+      }
+    }
+  },
+  "SCTS": {
+    "source": "stage5.json",
+    "evidence": {
+      "schema_version": "1.0",
+      "generated_at": "2026-11-08T11:00:38.792090+00:00",
+      "analysis_mode": "runtime_observed_only",
+      "input_provenance": {
+        "stage2_sha256": "d4083ce509e748fc0a1f872781078e9b2b256d529e757a84a31e0caca4b81724",
+        "stage4_sha256": "d165a8f91586e0a52c61f9c18cadec1688fbc3f46cb44cb21cdeb40229d68a94",
+        "critical_config_sha256": "e42f99ef373adb59cd7d12cb27df10d5ed54df78a2386b8f903ef001a1b484ca",
+        "node_package_map_sha256": null,
+        "effective_remappings_sha256": null,
+        "reconciliation_scope_sha256": null,
+        "artifact_consumer_map_sha256": "8c92286a8c88e3bf21301e529f019f929de089736e23dd01ee57f7c58ee156d8",
+        "artifact_region_map_sha256": null,
+        "runtime_graph_sha256": "0a76103ba739118966d6f5ad6b4cf42123f6af94c3bdcd47a60dca81d5107baa",
+        "runtime_capture": {
+          "coverage": "partial",
+          "launch_profile": "nav2_navigating",
+          "missing_components": [],
+          "observation_window_seconds": 120.0126148830168,
+          "metadata": "evidence/nav2_official_apt/2026-10-16_run09/nav2_navigating/metadata.yaml",
+          "mapping_unresolved": [
+            "/transform_listener_impl_559cb05451d0",
+            "/transform_listener_impl_5a2202b9f8e0",
+            "/transform_listener_impl_5afd80ccb690",
+            "/transform_listener_impl_5ddd0096bc80",
+            "/transform_listener_impl_65112055f770"
+          ],
+          "stage2_sha256": "7c20e9e4ef8ce0e3b9f681f1bdf13ae90e41efacbbdd8ca024bea947a47d074c"
+        }
+      },
+      "coverage": {
+        "total_findings": 2,
+        "findings_mapped_to_file": 2,
+        "findings_mapped_to_package_only": 0,
+        "packages_in_graph": 13,
+        "runtime_nodes_observed": 15,
+        "explicit_interface_edges": 12,
+        "inferred_interface_edges": 0,
+        "source_call_interface_edges": 0,
+        "type_inferred_interface_edges": 0,
+        "unresolved_type_only_interfaces": 0,
+        "unresolved_param_default_topics": 0
+      },
+      "graph_summary": {
+        "node_count": 165,
+        "edge_count": 283
+      },
+      "analysis_limitations": [
+        "runtime graph capture is partial; absent paths are inconclusive"
+      ],
+      "package_classification": {
+        "analyzed_packages": 1,
+        "reachable_packages": 1,
+        "unreachable_packages": 0,
+        "unknown_packages": 0
+      },
+      "packages": {
+        "nav2_bringup": [
+          {
+            "report_id": "nav2_bringup:hash_mismatch@13756c",
+            "finding_id": "hash_mismatch",
+            "package_name": "nav2_bringup",
+            "severity": "high",
+            "finding_confidence": 0.95,
+            "impact_status": "critical_interface_reachable",
+            "impact_score": 0.722,
+            "risk_band": "critical",
+            "factor": {
+              "severity_weight": 0.8,
+              "finding_confidence": 0.95,
+              "criticality_weight": 1.0,
+              "path_confidence": 0.95,
+              "distance": 3,
+              "distance_decay": 1.0,
+              "impact_score": 0.722
+            },
+            "best_path": {
+              "target_interface": "/cmd_vel",
+              "interface_kind": "topic",
+              "nodes": [
+                "finding:nav2_bringup:hash_mismatch@13756c",
+                "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+                "node:/velocity_smoother",
+                "topic:/cmd_vel"
+              ],
+              "edges": [
+                {
+                  "src": "finding:nav2_bringup:hash_mismatch@13756c",
+                  "dst": "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+                  "kind": "finding_affects_file",
+                  "confidence": 0.95,
+                  "evidence_source": "stage4_affected_files",
+                  "inference_method": "explicit"
+                },
+                {
+                  "src": "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+                  "dst": "node:/velocity_smoother",
+                  "kind": "configuration_consumed_by_node",
+                  "confidence": 1.0,
+                  "evidence_source": "runtime/applied_config.json",
+                  "inference_method": "explicit"
+                },
+                {
+                  "src": "node:/velocity_smoother",
+                  "dst": "topic:/cmd_vel",
+                  "kind": "node_publishes_topic",
+                  "confidence": 1.0,
+                  "evidence_source": "runtime_ros_graph",
+                  "inference_method": "explicit"
+                }
+              ],
+              "path_confidence": 0.95,
+              "distance": 3,
+              "inferred_only": false
+            },
+            "alternative_paths": [
+              {
+                "target_interface": "/cmd_vel",
+                "interface_kind": "topic",
+                "nodes": [
+                  "finding:nav2_bringup:hash_mismatch@13756c",
+                  "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+                  "node:/velocity_smoother",
+                  "topic:/bond",
+                  "node:/behavior_server",
+                  "topic:/cmd_vel"
+                ],
+                "edges": [
+                  {
+                    "src": "finding:nav2_bringup:hash_mismatch@13756c",
+                    "dst": "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+                    "kind": "finding_affects_file",
+                    "confidence": 0.95,
+                    "evidence_source": "stage4_affected_files",
+                    "inference_method": "explicit"
+                  },
+                  {
+                    "src": "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+                    "dst": "node:/velocity_smoother",
+                    "kind": "configuration_consumed_by_node",
+                    "confidence": 1.0,
+                    "evidence_source": "runtime/applied_config.json",
+                    "inference_method": "explicit"
+                  },
+                  {
+                    "src": "node:/velocity_smoother",
+                    "dst": "topic:/bond",
+                    "kind": "node_publishes_topic",
+                    "confidence": 1.0,
+                    "evidence_source": "runtime_ros_graph",
+                    "inference_method": "explicit"
+                  },
+                  {
+                    "src": "topic:/bond",
+                    "dst": "node:/behavior_server",
+                    "kind": "topic_subscribed_by_node",
+                    "confidence": 1.0,
+                    "evidence_source": "runtime_ros_graph",
+                    "inference_method": "explicit"
+                  },
+                  {
+                    "src": "node:/behavior_server",
+                    "dst": "topic:/cmd_vel",
+                    "kind": "node_publishes_topic",
+                    "confidence": 1.0,
+                    "evidence_source": "runtime_ros_graph",
+                    "inference_method": "explicit"
+                  }
+                ],
+                "path_confidence": 0.95,
+                "distance": 5,
+                "inferred_only": false
+              },
+              {
+                "target_interface": "/cmd_vel_nav",
+                "interface_kind": "topic",
+                "nodes": [
+                  "finding:nav2_bringup:hash_mismatch@13756c",
+                  "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+                  "node:/velocity_smoother",
+                  "topic:/bond",
+                  "node:/controller_server",
+                  "topic:/cmd_vel_nav"
+                ],
+                "edges": [
+                  {
+                    "src": "finding:nav2_bringup:hash_mismatch@13756c",
+                    "dst": "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+                    "kind": "finding_affects_file",
+                    "confidence": 0.95,
+                    "evidence_source": "stage4_affected_files",
+                    "inference_method": "explicit"
+                  },
+                  {
+                    "src": "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+                    "dst": "node:/velocity_smoother",
+                    "kind": "configuration_consumed_by_node",
+                    "confidence": 1.0,
+                    "evidence_source": "runtime/applied_config.json",
+                    "inference_method": "explicit"
+                  },
+                  {
+                    "src": "node:/velocity_smoother",
+                    "dst": "topic:/bond",
+                    "kind": "node_publishes_topic",
+                    "confidence": 1.0,
+                    "evidence_source": "runtime_ros_graph",
+                    "inference_method": "explicit"
+                  },
+                  {
+                    "src": "topic:/bond",
+                    "dst": "node:/controller_server",
+                    "kind": "topic_subscribed_by_node",
+                    "confidence": 1.0,
+                    "evidence_source": "runtime_ros_graph",
+                    "inference_method": "explicit"
+                  },
+                  {
+                    "src": "node:/controller_server",
+                    "dst": "topic:/cmd_vel_nav",
+                    "kind": "node_publishes_topic",
+                    "confidence": 1.0,
+                    "evidence_source": "runtime_ros_graph",
+                    "inference_method": "explicit"
+                  }
+                ],
+                "path_confidence": 0.95,
+                "distance": 5,
+                "inferred_only": false
+              }
+            ],
+            "analysis_limitations": []
+          },
+          {
+            "report_id": "nav2_bringup:modified_known_package@13756c",
+            "finding_id": "modified_known_package",
+            "package_name": "nav2_bringup",
+            "severity": "critical",
+            "finding_confidence": 0.98,
+            "impact_status": "critical_interface_reachable",
+            "impact_score": 0.9604,
+            "risk_band": "critical",
+            "factor": {
+              "severity_weight": 1.0,
+              "finding_confidence": 0.98,
+              "criticality_weight": 1.0,
+              "path_confidence": 0.98,
+              "distance": 3,
+              "distance_decay": 1.0,
+              "impact_score": 0.9604
+            },
+            "best_path": {
+              "target_interface": "/cmd_vel",
+              "interface_kind": "topic",
+              "nodes": [
+                "finding:nav2_bringup:modified_known_package@13756c",
+                "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+                "node:/velocity_smoother",
+                "topic:/cmd_vel"
+              ],
+              "edges": [
+                {
+                  "src": "finding:nav2_bringup:modified_known_package@13756c",
+                  "dst": "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+                  "kind": "finding_affects_file",
+                  "confidence": 0.98,
+                  "evidence_source": "stage4_affected_files",
+                  "inference_method": "explicit"
+                },
+                {
+                  "src": "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+                  "dst": "node:/velocity_smoother",
+                  "kind": "configuration_consumed_by_node",
+                  "confidence": 1.0,
+                  "evidence_source": "runtime/applied_config.json",
+                  "inference_method": "explicit"
+                },
+                {
+                  "src": "node:/velocity_smoother",
+                  "dst": "topic:/cmd_vel",
+                  "kind": "node_publishes_topic",
+                  "confidence": 1.0,
+                  "evidence_source": "runtime_ros_graph",
+                  "inference_method": "explicit"
+                }
+              ],
+              "path_confidence": 0.98,
+              "distance": 3,
+              "inferred_only": false
+            },
+            "alternative_paths": [
+              {
+                "target_interface": "/cmd_vel",
+                "interface_kind": "topic",
+                "nodes": [
+                  "finding:nav2_bringup:modified_known_package@13756c",
+                  "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+                  "node:/velocity_smoother",
+                  "topic:/bond",
+                  "node:/behavior_server",
+                  "topic:/cmd_vel"
+                ],
+                "edges": [
+                  {
+                    "src": "finding:nav2_bringup:modified_known_package@13756c",
+                    "dst": "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+                    "kind": "finding_affects_file",
+                    "confidence": 0.98,
+                    "evidence_source": "stage4_affected_files",
+                    "inference_method": "explicit"
+                  },
+                  {
+                    "src": "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+                    "dst": "node:/velocity_smoother",
+                    "kind": "configuration_consumed_by_node",
+                    "confidence": 1.0,
+                    "evidence_source": "runtime/applied_config.json",
+                    "inference_method": "explicit"
+                  },
+                  {
+                    "src": "node:/velocity_smoother",
+                    "dst": "topic:/bond",
+                    "kind": "node_publishes_topic",
+                    "confidence": 1.0,
+                    "evidence_source": "runtime_ros_graph",
+                    "inference_method": "explicit"
+                  },
+                  {
+                    "src": "topic:/bond",
+                    "dst": "node:/behavior_server",
+                    "kind": "topic_subscribed_by_node",
+                    "confidence": 1.0,
+                    "evidence_source": "runtime_ros_graph",
+                    "inference_method": "explicit"
+                  },
+                  {
+                    "src": "node:/behavior_server",
+                    "dst": "topic:/cmd_vel",
+                    "kind": "node_publishes_topic",
+                    "confidence": 1.0,
+                    "evidence_source": "runtime_ros_graph",
+                    "inference_method": "explicit"
+                  }
+                ],
+                "path_confidence": 0.98,
+                "distance": 5,
+                "inferred_only": false
+              },
+              {
+                "target_interface": "/cmd_vel_nav",
+                "interface_kind": "topic",
+                "nodes": [
+                  "finding:nav2_bringup:modified_known_package@13756c",
+                  "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+                  "node:/velocity_smoother",
+                  "topic:/bond",
+                  "node:/controller_server",
+                  "topic:/cmd_vel_nav"
+                ],
+                "edges": [
+                  {
+                    "src": "finding:nav2_bringup:modified_known_package@13756c",
+                    "dst": "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+                    "kind": "finding_affects_file",
+                    "confidence": 0.98,
+                    "evidence_source": "stage4_affected_files",
+                    "inference_method": "explicit"
+                  },
+                  {
+                    "src": "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+                    "dst": "node:/velocity_smoother",
+                    "kind": "configuration_consumed_by_node",
+                    "confidence": 1.0,
+                    "evidence_source": "runtime/applied_config.json",
+                    "inference_method": "explicit"
+                  },
+                  {
+                    "src": "node:/velocity_smoother",
+                    "dst": "topic:/bond",
+                    "kind": "node_publishes_topic",
+                    "confidence": 1.0,
+                    "evidence_source": "runtime_ros_graph",
+                    "inference_method": "explicit"
+                  },
+                  {
+                    "src": "topic:/bond",
+                    "dst": "node:/controller_server",
+                    "kind": "topic_subscribed_by_node",
+                    "confidence": 1.0,
+                    "evidence_source": "runtime_ros_graph",
+                    "inference_method": "explicit"
+                  },
+                  {
+                    "src": "node:/controller_server",
+                    "dst": "topic:/cmd_vel_nav",
+                    "kind": "node_publishes_topic",
+                    "confidence": 1.0,
+                    "evidence_source": "runtime_ros_graph",
+                    "inference_method": "explicit"
+                  }
+                ],
+                "path_confidence": 0.98,
+                "distance": 5,
+                "inferred_only": false
+              }
+            ],
+            "analysis_limitations": []
+          }
+        ]
+      },
+      "unmapped_findings": [],
+      "analysis_mode_legacy": "hybrid",
+      "analysis_mode_evidence": {
+        "reported_analysis_mode": "runtime_observed_only",
+        "recommended_analysis_mode": "runtime_observed_only",
+        "consistent": true,
+        "runtime_nodes_observed": 15,
+        "static_interface_evidence_edges": 0,
+        "provenance_linked": true,
+        "reasons": [
+          "정적 인터페이스 근거 엣지 0 (source_call·inferred·type_inferred 모두 0) → hybrid 조건 ② 미충족"
+        ]
+      }
+    }
+  },
+  "GNN": {
+    "status": "experimental_poc",
+    "prediction": null,
+    "probability": null,
+    "warning": "No validated GNN prediction available"
+  },
+  "provenance": {
+    "stage5_file": "experiments/week5/_handoff/jaehee/02_full_results/E2/run_01/stage5.json",
+    "graph_file": "experiments/week5/_handoff/jaehee/02_full_results/E2/run_01/graph.json",
+    "stage5_available": true,
+    "graph_available": true
+  },
+  "unknowns": [
+    "Values not explicitly present in source evidence must not be inferred.",
+    "Structural reachability does not prove successful runtime attack.",
+    "GNN experimental results must not be represented as validated predictions."
+  ]
+}
