@@ -1,0 +1,24 @@
+{
+  "summary": "제공된 JSON 데이터는 ROS2 공급망 분석 실험 (E1, run_02) 의 결과를 나타내며, 정적 메타데이터 기반 분석 모드에서 모든 발견이 0 개로 보고되었습니다. GNN 예측은 실험적 POC 단계에 해당하며 검증되지 않았습니다. SCTS 점수는 명시적으로 제공되지 않았으므로 추출되지 않으며, 제어 영향력은 `/cmd_vel` 인터페이스를 포함하고 있으나 관련 엣지 수는 0 입니다.",
+  "supply_chain_explanation": "정적 분석 모드 (`static_metadata_only`) 에서 패키지는 1 개만 그래프에 포함되어 있지만, 런타임 노드나 인터페이스 엣지는 관찰되지 않았습니다. 이는 정적 분석이 런타임에서 생성된 인터페이스를 관측할 수 없기 때문입니다. 모든 발견 (0 개) 은 파일, 패키지 또는 패키지에만 매핑되지 않았습니다.",
+  "control_impact_explanation": "분석은 `/cmd_vel` 이 제어 인터페이스로 식별되었으나, 관련 엣지 수는 0 입니다. 이는 그래프에 엣지가 존재하지 않기 때문입니다. 노드 유형은 'package' 로만 구성됩니다.",
+  "evidence_used": [
+    "experiment_id: E1",
+    "run_id: run_02",
+    "supply_chain_risk.analysis_mode: static_metadata_only",
+    "supply_chain_risk.coverage.total_findings: 0",
+    "GNN.status: experimental_poc",
+    "control_impact.critical_interface: /cmd_vel",
+    "control_impact.relevant_edge_count: 0"
+  ],
+  "limitations": [
+    "정적 분석은 런타임에서 생성된 인터페이스를 관측할 수 없습니다.",
+    "SCTS 점수는 소스 데이터에 명시적으로 제공되지 않았으므로 추출되지 않았습니다.",
+    "GNN 예측은 실험적 POC 단계이며 검증되지 않았습니다."
+  ],
+  "unknowns": [
+    "SCTS score",
+    "Structural reachability 가 런타임 공격 성공을 증명하지는 않습니다.",
+    "GNN experimental results 는 검증된 예측으로 표현할 수 없습니다."
+  ]
+}

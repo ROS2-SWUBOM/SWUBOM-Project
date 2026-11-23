@@ -1,0 +1,23 @@
+{
+  "summary": "실험 E4 (run_01) 는 정적 메타데이터 분석 모드에서 수행되었으며, ROS2 공급망 위험 분석 결과 모든 지표가 0 으로 기록되었습니다. 단일 패키지만 그래프에 포함되었으나 노드 간 엣지나 인터페이스는 발견되지 않았습니다. SCTS 점수는 명시적으로 제공되지 않아 추출되지 않았으며, GNN 예측은 실험적 POC 단계로 검증되지 않았습니다.",
+  "supply_chain_explanation": "정적 분석 모드에서 총 0 개의 발견 사항이 보고되었으며, 이는 파일, 패키지 또는 패키지만에 매핑된 발견 사항 모두 0 입니다. 그래프에는 1 개의 노드와 0 개의 엣지가 포함되어 있으며, 명시적이거나 추론된 인터페이스 엣지는 존재하지 않습니다. 분석된 패키지와 도달 가능한 패키지는 0 개로 기록되어 전체 공급망의 연결성이 정적 데이터로는 확인되지 않았습니다.",
+  "control_impact_explanation": "/cmd_vel 인터페이스가 제어 영향력의 핵심 인터페이스로 지정되었으나, 관련 엣지나 노드 유형은 단일 패키지 노드만 존재합니다. 실제 제어 영향력 분석을 위한 엣지는 발견되지 않았으며, 이는 정적 분석이 런타임 생성 인터페이스를 관찰할 수 없기 때문입니다.",
+  "evidence_used": [
+    "supply_chain_risk.analysis_mode_evidence.reported_analysis_mode",
+    "supply_chain_risk.coverage.total_findings",
+    "supply_chain_risk.graph_summary.node_count",
+    "control_impact.critical_interface",
+    "GNN.status"
+  ],
+  "limitations": [
+    "정적 분석은 런타임에서 생성된 인터페이스를 관찰할 수 없습니다.",
+    "SCTS 점수는 소스 데이터에 명시적으로 제공되지 않아 추출되지 않았습니다.",
+    "REACHABLE 상태는 공격 성공을 의미하지 않습니다.",
+    "GNN 예측은 실험적 POC 단계로 검증되지 않았습니다."
+  ],
+  "unknowns": [
+    "SCTS score",
+    "CRG impact_score",
+    "Structural reachability does not prove successful runtime attack"
+  ]
+}
