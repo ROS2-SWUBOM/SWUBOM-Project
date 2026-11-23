@@ -249,19 +249,27 @@ class ImpactFactor:
 
     @staticmethod
     def dependency_hops(edges) -> int:
-        """경로에서 패키지 간 의존성 전파 횟수.
-
-        depends_on 과 used_by 가 쌍으로 나타나므로 2로 나눈다.
-        같은 패키지 내부에 머무르면 0 이 되어 감쇠가 발생하지 않는다.
         """
+        SCTS v2.1
+
+        실제 영향 전파 경로에서 의존성이
+        소비 패키지로 전달되는 횟수를 계산한다.
+
+        dependency_used_by 1개 = 1 hop
+        """
+
         count = 0
+
         for edge in edges:
             kind = getattr(edge, "kind", None)
+
             if kind is None and isinstance(edge, dict):
                 kind = edge.get("kind")
-            if kind in ImpactFactor.DEPENDENCY_EDGE_KINDS:
+
+            if kind == "dependency_used_by":
                 count += 1
-        return count // 2
+
+        return count
 
     @staticmethod
     def hop_decay_value(hops: int) -> float:
