@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import heapq
 import json
+from collections.abc import Iterator
 from dataclasses import dataclass, field
 from pathlib import PurePath, PurePosixPath
 from typing import Any
@@ -936,13 +937,15 @@ class VDGraph:
         node_ids = self._add_executables(
             pkg_id, pkg_name, surface, install_metadata, artifact, package_locator
         )
-        node_ids |= self._add_launch_files(pkg_id, pkg_name, surface)
+        node_ids |= self._add_launch_files(
+            pkg_id, pkg_name, surface, artifact, package_locator
+        )
         configured_node_ids = self._add_configured_nodes(pkg_id, pkg_name)
         composition_host_ids = self._add_configured_plugin_composition(
             pkg_id, pkg_name
         )
-        self._add_plugins(pkg_id, pkg_name, surface)
-        self._add_dependencies(pkg_id, pkg)
+        self._add_plugins(pkg_id, pkg_name, surface, artifact, package_locator)
+        self._add_dependencies(pkg_id, pkg, artifact, package_locator)
 
         inferred_interfaces = _infer_critical_interfaces(
             pkg, surface, install_metadata, self.critical_interfaces
@@ -1088,6 +1091,7 @@ class VDGraph:
                 InferenceMethod.EXPLICIT,
                 evidence=evidence,
                 verification_status=verification_status,
+                observation_status="STATIC_ONLY",
             )
             node_ids.add(node_id)
         return node_ids
@@ -1209,6 +1213,7 @@ class VDGraph:
                 InferenceMethod.EXPLICIT,
                 evidence=ownership_records,
                 verification_status=ownership_status,
+                observation_status="STATIC_ONLY" if ownership_records else "NOT_ASSESSED",
             )
             self.add_edge(
                 exe_id,
@@ -1223,25 +1228,96 @@ class VDGraph:
             node_ids.add(node_id)
         return node_ids
 
-    def _add_launch_files(self, pkg_id: str, pkg_name: str, surface: dict[str, Any]) -> set[str]:
+    def _add_launch_files(
+        self,
+        pkg_id: str,
+        pkg_name: str,
+        surface: dict[str, Any],
+        artifact: str,
+        package_locator: str,
+    ) -> set[str]:
         node_ids: set[str] = set()
-        for launch_file in _list_values(surface.get("launch_files")):
+        for launch_file, locator in _located_values(
+            surface.get("launch_files"), f"{package_locator}.runtime_surface.launch_files"
+        ):
             launch_name = _name_from_path(launch_file)
             launch_id = f"launch:{pkg_name}:{launch_name}"
             node_id = f"node:{pkg_name}:{_node_name(launch_name)}"
             self.add_node(launch_id, "launch", {"path": str(launch_file), "package": pkg_name})
             self.add_node(node_id, "node", {"name": _node_name(launch_name), "package": pkg_name})
-            self.add_edge(pkg_id, launch_id, "package_has_launch", 1.0, "stage2_runtime_surface", InferenceMethod.EXPLICIT)
-            self.add_edge(launch_id, node_id, "launch_starts_node", 0.8, "launch_file", InferenceMethod.LAUNCH)
+
+            launch_path = _optional_text(launch_file)
+            ownership_evidence = []
+            startup_evidence = []
+            ownership_status = "UNRESOLVED"
+            if launch_path:
+                parts = PurePosixPath(launch_path.replace("\\", "/")).parts
+                ownership_verified = (
+                    len(parts) > 3
+                    and parts[:3] == ("share", pkg_name, "launch")
+                    and ".." not in parts
+                )
+                ownership_status = "CONFIRMED" if ownership_verified else "POSSIBLE"
+                ownership_evidence.append(
+                    _stage2_evidence(
+                        artifact, locator, "package_has_launch", pkg_id, launch_id,
+                        verified=ownership_verified,
+                    )
+                )
+                # The legacy node is derived from the filename; the file inventory
+                # does not establish the node declaration or a runtime start.
+                startup_evidence.append(
+                    _stage2_evidence(
+                        artifact, locator, "launch_starts_node", launch_id, node_id,
+                        evidence_type="INFERRED",
+                    )
+                )
+            self.add_edge(
+                pkg_id, launch_id, "package_has_launch", 1.0,
+                "stage2_runtime_surface", InferenceMethod.EXPLICIT,
+                evidence=ownership_evidence,
+                verification_status=ownership_status,
+                observation_status="STATIC_ONLY" if ownership_evidence else "NOT_ASSESSED",
+            )
+            self.add_edge(
+                launch_id, node_id, "launch_starts_node", 0.8,
+                "launch_file", InferenceMethod.LAUNCH,
+                evidence=startup_evidence,
+                verification_status="POSSIBLE" if startup_evidence else "UNRESOLVED",
+            )
             node_ids.add(node_id)
         return node_ids
 
-    def _add_plugins(self, pkg_id: str, pkg_name: str, surface: dict[str, Any]) -> None:
-        for plugin in _list_values(surface.get("plugin_libraries")) + _list_values(surface.get("plugin_xml_files")):
-            plugin_name = _name_from_path(plugin)
-            plugin_id = f"plugin:{pkg_name}:{plugin_name}"
-            self.add_node(plugin_id, "plugin", {"name": plugin_name, "package": pkg_name})
-            self.add_edge(pkg_id, plugin_id, "plugin_loaded_by_package", 0.6, "stage2_runtime_surface", InferenceMethod.PLUGIN)
+    def _add_plugins(
+        self,
+        pkg_id: str,
+        pkg_name: str,
+        surface: dict[str, Any],
+        artifact: str,
+        package_locator: str,
+    ) -> None:
+        for field_name in ("plugin_libraries", "plugin_xml_files"):
+            for plugin, locator in _located_values(
+                surface.get(field_name), f"{package_locator}.runtime_surface.{field_name}"
+            ):
+                plugin_name = _name_from_path(plugin)
+                plugin_id = f"plugin:{pkg_name}:{plugin_name}"
+                self.add_node(plugin_id, "plugin", {"name": plugin_name, "package": pkg_name})
+                evidence = []
+                if _optional_text(plugin):
+                    evidence.append(
+                        _stage2_evidence(
+                            artifact, locator, "plugin_loaded_by_package", pkg_id, plugin_id,
+                            evidence_type="PLUGIN_METADATA",
+                        )
+                    )
+                self.add_edge(
+                    pkg_id, plugin_id, "plugin_loaded_by_package", 0.6,
+                    "stage2_runtime_surface", InferenceMethod.PLUGIN,
+                    evidence=evidence,
+                    verification_status="POSSIBLE" if evidence else "UNRESOLVED",
+                    observation_status="STATIC_ONLY" if evidence else "NOT_ASSESSED",
+                )
 
     def _add_configured_plugin_composition(
         self,
@@ -1362,14 +1438,28 @@ class VDGraph:
 
         return host_ids
 
-    def _add_dependencies(self, pkg_id: str, pkg: dict[str, Any]) -> None:
-        for dep in _dependency_values(pkg):
+    def _add_dependencies(
+        self,
+        pkg_id: str,
+        pkg: dict[str, Any],
+        artifact: str,
+        package_locator: str,
+    ) -> None:
+        for dep, locator in _located_dependencies(pkg, package_locator):
             dep_id = _dependency_id(dep)
             if not dep_id:
                 continue
             self.add_node(dep_id, "dependency", {"name": _dependency_name(dep), "purl": _dependency_purl(dep)})
-            self.add_edge(pkg_id, dep_id, "package_depends_on", 0.9, "stage2_dependencies", InferenceMethod.EXPLICIT)
-            self.add_edge(dep_id, pkg_id, "dependency_used_by", 0.9, "stage2_dependencies", InferenceMethod.EXPLICIT)
+            for src, dst, relation in (
+                (pkg_id, dep_id, "package_depends_on"),
+                (dep_id, pkg_id, "dependency_used_by"),
+            ):
+                self.add_edge(
+                    src, dst, relation, 0.9, "stage2_dependencies", InferenceMethod.EXPLICIT,
+                    evidence=[_stage2_evidence(artifact, locator, relation, src, dst)],
+                    verification_status="POSSIBLE",
+                    observation_status="STATIC_ONLY",
+                )
 
     def _add_finding_file_edges(
         self,
@@ -1930,19 +2020,49 @@ def _infer_critical_interfaces(
     return matches
 
 
-def _dependency_values(pkg: dict[str, Any]) -> list[Any]:
-    values: list[Any] = []
+def _located_values(value: Any, locator: str) -> Iterator[tuple[Any, str]]:
+    for index, item in enumerate(_list_values(value)):
+        item_locator = f"{locator}[{index}]" if isinstance(value, (list, tuple)) else locator
+        yield item, item_locator
+
+
+def _located_dependencies(
+    pkg: dict[str, Any], package_locator: str
+) -> Iterator[tuple[Any, str]]:
     depends = _mapping(pkg.get("depends"))
     for key in ("exec", "run", "build"):
-        values.extend(_list_values(depends.get(key)))
+        yield from _located_values(depends.get(key), f"{package_locator}.depends.{key}")
 
-    classified = pkg.get("classified_deps") or pkg.get("resolved_deps") or []
-    if isinstance(classified, dict):
-        for value in classified.values():
-            values.extend(_list_values(value))
+    source = "classified_deps" if pkg.get("classified_deps") else "resolved_deps"
+    dependencies = pkg.get(source) or []
+    locator = f"{package_locator}.{source}"
+    if isinstance(dependencies, dict):
+        for key, value in dependencies.items():
+            yield from _located_values(value, f"{locator}[{json.dumps(str(key))}]")
     else:
-        values.extend(_list_values(classified))
-    return values
+        yield from _located_values(dependencies, locator)
+
+
+def _stage2_evidence(
+    artifact: str,
+    locator: str,
+    relation: str,
+    src: str,
+    dst: str,
+    *,
+    evidence_type: str = "SBOM_METADATA",
+    verified: bool = False,
+) -> dict[str, Any]:
+    return {
+        "evidence_id": f"ev:stage2:{artifact}:{locator}:{relation}:{src}:{dst}",
+        "type": evidence_type,
+        "artifact": artifact,
+        "locator": locator,
+        "observed": False,
+        "run_id": None,
+        "collected_at": None,
+        "validation": "VERIFIED" if verified else "UNVERIFIED",
+    }
 
 
 def _dependency_id(value: Any) -> str | None:
