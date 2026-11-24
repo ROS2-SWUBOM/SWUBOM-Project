@@ -1,0 +1,23 @@
+{
+  "summary": "실험 E5 (run_02) 는 'runtime_observed_only' 분석 모드로 수행되었으며, nav2_bringup 패키지에 대한 두 가지 발견 (hash_mismatch, modified_known_package) 이 확인되었습니다. 모든 발견은 'verified_not_reachable' 상태로 분류되어 실제 공격 경로가 존재하지 않음을 의미하며, 이에 따라 위험 등급은 'none'입니다. 정적 인터페이스 근거 엣지가 부족하여 hybrid 분석 모드로의 전환이 권장되지 않았습니다.",
+  "supply_chain_explanation": "실험 E5 는 런타임 관찰만 기반으로 한 분석을 수행했습니다. 총 2 개의 발견이 있으며, 모두 해당 파일 및 패키지에 매핑되었습니다. 그래프에는 13 개의 노드와 16 개의 엣지가 포함되어 있으며, nav2_bringup 패키지는 분석 대상이지만 도달 불가능 (unreachable) 상태로 분류되었습니다. 두 발견 모두 'verified_not_reachable' 상태이며, 이는 발견 범위의 런타임 증거가 완전하고 임의의 공격 경로를 형성하지 못함을 의미합니다. 정적 인터페이스 근거 엣지 (source_call, inferred, type_inferred) 가 0 개로 기록되어 hybrid 분석 모드를 충족하는 조건이 미충족되었습니다.",
+  "control_impact_explanation": "제어 영향 분석은 /cmd_vel 인터페이스를 핵심 인터페이스로 식별했습니다. turtlebot3_diff_drive 노드는 /cmd_vel 토픽을 구독하며, 이는 런타임 기록에 의해 명시적으로 확인된 관계입니다. 해당 경로의 신뢰도는 1.0 입니다. 그러나 nav2_bringup 패키지의 발견들은 모두 도달 불가능 상태이므로, 이 제어 인터페이스를 통한 실제 공격 영향은 발생하지 않았습니다.",
+  "evidence_used": [
+    "supply_chain_risk.analysis_mode_evidence.reported_analysis_mode: runtime_observed_only",
+    "supply_chain_risk.packages.nav2_bringup.finding_confidence: 0.95 (hash_mismatch)",
+    "supply_chain_risk.packages.nav2_bringup.finding_confidence: 0.98 (modified_known_package)",
+    "supply_chain_risk.packages.nav2_bringup.impact_status: verified_not_reachable",
+    "control_impact.critical_interface: /cmd_vel",
+    "control_impact.relevant_edges.src: node:/turtlebot3_diff_drive",
+    "SCTS.source.stage5.json.generated_at: 2026-11-08T11:01:12.765739+00:00"
+  ],
+  "limitations": [
+    "정적 인터페이스 근거 엣지가 부족하여 hybrid 분석 모드로의 전환이 불가능함.",
+    "GNN 예측은 실험적 POC 단계이며 검증되지 않음.",
+    "SCTS 점수는 명시적으로 제공되지 않았으므로 추출 불가."
+  ],
+  "unknowns": [
+    "GNN experimental_poc 결과에 대한 확정적인 예측값 없음.",
+    "정적 인터페이스 근거 엣지 (source_call, inferred, type_inferred) 가 존재하지 않아 hybrid 조건 미충족 여부 확인 불가."
+  ]
+}

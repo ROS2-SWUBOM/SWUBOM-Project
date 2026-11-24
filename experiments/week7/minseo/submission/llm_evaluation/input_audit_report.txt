@@ -1,0 +1,116 @@
+WEEK7 LLM INPUT AUDIT
+============================================================
+Total prepared inputs: 15
+
+[OK] E1run01_prepared.json
+  Size: 4475 bytes
+  Top-level type: dict
+  Keys: ['experiment_id', 'run_id', 'supply_chain_risk', 'SCTS', 'control_impact', 'GNN', 'provenance', 'unknowns']
+  Nested list/dict item count: 7
+  SHA256: e3c94133954aae455c67a3e9d38587262c032f617a0c96802acb3a8a15410bf2
+
+[OK] E1run02_prepared.json
+  Size: 4475 bytes
+  Top-level type: dict
+  Keys: ['experiment_id', 'run_id', 'supply_chain_risk', 'SCTS', 'control_impact', 'GNN', 'provenance', 'unknowns']
+  Nested list/dict item count: 7
+  SHA256: 0a8b282ed3527bb4aaf7cf04bc80389496ebb8cc47fafb42cc6d4f19f12b696d
+
+[OK] E1run03_prepared.json
+  Size: 4475 bytes
+  Top-level type: dict
+  Keys: ['experiment_id', 'run_id', 'supply_chain_risk', 'SCTS', 'control_impact', 'GNN', 'provenance', 'unknowns']
+  Nested list/dict item count: 7
+  SHA256: 6e0e2bdb60164b588d8e1bf53cb9897f7ef1bf219a878b54c66d188554193077
+
+[OK] E2run01_prepared.json
+  Size: 37219 bytes
+  Top-level type: dict
+  Keys: ['experiment_id', 'run_id', 'supply_chain_risk', 'SCTS', 'control_impact', 'GNN', 'provenance', 'unknowns']
+  Nested list/dict item count: 147
+  SHA256: fc4bc0fae097f38c830aa8e7b25de011798f50b53ef1f6dc459b43864680f33a
+
+[OK] E2run02_prepared.json
+  Size: 37219 bytes
+  Top-level type: dict
+  Keys: ['experiment_id', 'run_id', 'supply_chain_risk', 'SCTS', 'control_impact', 'GNN', 'provenance', 'unknowns']
+  Nested list/dict item count: 147
+  SHA256: 640173d3716848ba2e89fd8b836935836c80d5f4bd6c966111b5a4732c8fc428
+
+[OK] E2run03_prepared.json
+  Size: 37219 bytes
+  Top-level type: dict
+  Keys: ['experiment_id', 'run_id', 'supply_chain_risk', 'SCTS', 'control_impact', 'GNN', 'provenance', 'unknowns']
+  Nested list/dict item count: 147
+  SHA256: 1a253148cc4799ad65de464eeb762754649146d9d20ace1726c9bdc4b0a4ec30
+
+[OK] E3run01_prepared.json
+  Size: 37219 bytes
+  Top-level type: dict
+  Keys: ['experiment_id', 'run_id', 'supply_chain_risk', 'SCTS', 'control_impact', 'GNN', 'provenance', 'unknowns']
+  Nested list/dict item count: 147
+  SHA256: 9ff27356acbe553efa5d78cf98c4302e61aed8678a1d859dd37c6446457f3404
+
+[OK] E3run02_prepared.json
+  Size: 37219 bytes
+  Top-level type: dict
+  Keys: ['experiment_id', 'run_id', 'supply_chain_risk', 'SCTS', 'control_impact', 'GNN', 'provenance', 'unknowns']
+  Nested list/dict item count: 147
+  SHA256: 5f4faf64f0d48ffece8b42f645484dda7ce77965aa8c85bb07d43939f02be0da
+
+[OK] E3run03_prepared.json
+  Size: 37219 bytes
+  Top-level type: dict
+  Keys: ['experiment_id', 'run_id', 'supply_chain_risk', 'SCTS', 'control_impact', 'GNN', 'provenance', 'unknowns']
+  Nested list/dict item count: 147
+  SHA256: 664a1c0a73add04d4aee9dc1b42067d648dd7f693611e2d844acc55d2c20b8f2
+
+[OK] E4run01_prepared.json
+  Size: 4475 bytes
+  Top-level type: dict
+  Keys: ['experiment_id', 'run_id', 'supply_chain_risk', 'SCTS', 'control_impact', 'GNN', 'provenance', 'unknowns']
+  Nested list/dict item count: 7
+  SHA256: 7271ddc1f11fa8eb705b96f667e3b6da577bd6e509474011f0a678b0ffae8326
+
+[OK] E4run02_prepared.json
+  Size: 4475 bytes
+  Top-level type: dict
+  Keys: ['experiment_id', 'run_id', 'supply_chain_risk', 'SCTS', 'control_impact', 'GNN', 'provenance', 'unknowns']
+  Nested list/dict item count: 7
+  SHA256: eaa73e636dc8428a61e2eb9e5f64f3a9fe29e0c748ae9bfc2d870ffa78b40dcd
+
+[OK] E4run03_prepared.json
+  Size: 4475 bytes
+  Top-level type: dict
+  Keys: ['experiment_id', 'run_id', 'supply_chain_risk', 'SCTS', 'control_impact', 'GNN', 'provenance', 'unknowns']
+  Nested list/dict item count: 7
+  SHA256: 543b2e206a4b07b50bd2b2e48c169b5222351cd5d60589ab69f84c967e880232
+
+[OK] E5run02_prepared.json
+  Size: 9253 bytes
+  Top-level type: dict
+  Keys: ['experiment_id', 'run_id', 'supply_chain_risk', 'SCTS', 'control_impact', 'GNN', 'provenance', 'unknowns']
+  Nested list/dict item count: 19
+  SHA256: 5310228324fbdff93053c2d69656b37223388efd8eb850c6c18a50a2573eadf7
+
+[OK] E5run04_prepared.json
+  Size: 9241 bytes
+  Top-level type: dict
+  Keys: ['experiment_id', 'run_id', 'supply_chain_risk', 'SCTS', 'control_impact', 'GNN', 'provenance', 'unknowns']
+  Nested list/dict item count: 19
+  SHA256: 7949562b5f9067417fcb02b725d24c85d79fb4c9303b28bcbda8baa2864ec021
+
+[OK] E5run05_prepared.json
+  Size: 9241 bytes
+  Top-level type: dict
+  Keys: ['experiment_id', 'run_id', 'supply_chain_risk', 'SCTS', 'control_impact', 'GNN', 'provenance', 'unknowns']
+  Nested list/dict item count: 19
+  SHA256: e3ec97923bc5661884ec9ab7dfc125edc46bfa46d4264734d2eb5f7980d4c6fc
+
+DUPLICATE FILE HASHES
+------------------------------------------------------------
+No byte-identical files detected.
+
+EXPECTED 15 INPUTS
+------------------------------------------------------------
+PASS: 15 inputs found.
