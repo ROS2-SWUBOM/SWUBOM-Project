@@ -119,8 +119,11 @@ def test_runtime_topic_observation_keeps_package_attribution_separate():
     assert publisher["observation_status"] == "RUNTIME_ONLY"
     assert publisher["evidence"][0]["locator"] == "$.nodes[0].publishers[0]"
     assert publisher["evidence"][0]["run_id"] == RUN_ID
-    assert binding["verification_status"] == "UNRESOLVED"
-    assert binding["evidence"] == []
+    assert binding["verification_status"] == "POSSIBLE"
+    record, = binding["evidence"]
+    assert record["locator"] == "$.nodes[0].package"
+    assert record["validation"] == "UNVERIFIED"
+    assert record["observed"] is False
 
 
 def test_both_preserves_both_records_on_separate_node_ids():

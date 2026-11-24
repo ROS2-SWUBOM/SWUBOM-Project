@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import heapq
 import json
+import re
 from collections.abc import Iterator
 from dataclasses import dataclass, field
 from pathlib import PurePath, PurePosixPath
@@ -109,14 +110,16 @@ class NodePackageMapping:
     launch_profile: str | None = None
     validation: str = "UNVERIFIED"
 
-    def to_evidence(self, package_id: str, node_id: str, validation: str) -> dict[str, Any]:
+    def to_evidence(
+        self, package_id: str, node_id: str, validation: str, *, artifact: str
+    ) -> dict[str, Any]:
         return {
             "evidence_id": (
-                f"ev:binding:node_package_map:{self.locator}:{self.run_id or ''}:"
+                f"ev:binding:{artifact}:{self.locator}:{self.run_id or ''}:"
                 f"{package_id}:{node_id}"
             ),
             "type": "APPROVED_NODE_PACKAGE_MAP",
-            "artifact": "node_package_map",
+            "artifact": artifact,
             "locator": self.locator,
             "observed": False,
             "run_id": self.run_id,
@@ -130,6 +133,36 @@ class EffectiveRemapping:
     effective_name: str
     locator: str
     run_id: str | None = None
+
+
+@dataclass(frozen=True)
+class EvidenceArtifact:
+    artifact: str
+    run_id: str | None = None
+    collected_at: str | None = None
+
+    def record(
+        self,
+        evidence_type: str,
+        locator: str,
+        src: str,
+        dst: str,
+        *,
+        observed: bool = False,
+    ) -> dict[str, Any]:
+        return {
+            "evidence_id": (
+                f"ev:{evidence_type}:{self.artifact}:{self.run_id or ''}:"
+                f"{self.collected_at or ''}:{locator}:{src}:{dst}"
+            ),
+            "type": evidence_type,
+            "artifact": self.artifact,
+            "locator": locator,
+            "observed": observed,
+            "run_id": self.run_id,
+            "collected_at": self.collected_at,
+            "validation": "VERIFIED" if observed else "UNVERIFIED",
+        }
 
 
 @dataclass(frozen=True)
@@ -185,6 +218,7 @@ class VDGraph:
 
     def __init__(self, critical_config: dict[str, Any] | None = None) -> None:
         self.critical_config = critical_config or {}
+        self._evidence_artifacts = _mapping(self.critical_config.get("_evidence_artifacts"))
         self.nodes: dict[str, VDNode] = {}
         self.edges: list[VDEdge] = []
         self._adjacency: dict[str, list[VDEdge]] = {}
@@ -214,12 +248,15 @@ class VDGraph:
         self._effective_remappings = _load_effective_remappings(
             self.critical_config
         )
-        self._artifact_consumers = _load_artifact_consumer_map(
-            self.critical_config
+        self._artifact_consumers = _load_artifact_mappings(
+            self.critical_config, "artifact_consumer_map"
         )
-        self._artifact_regions = _load_artifact_region_map(
-            self.critical_config
+        self._artifact_regions = _load_artifact_mappings(
+            self.critical_config, "artifact_region_map"
         )
+        self._observed_artifact_bindings: dict[
+            tuple[str, PurePosixPath, str | None], list[tuple[EvidenceArtifact, str]]
+        ] = {}
         self._runtime_graph_added = False
         self._runtime_capture: dict[str, Any] = {}
         self._restored_from_json = False
@@ -231,6 +268,9 @@ class VDGraph:
         self.finding_scoped_dependencies = bool(
             self.critical_config.get("finding_scoped_dependencies", True)
         )
+
+    def _evidence_artifact(self, name: str) -> str:
+        return _optional_text(self._evidence_artifacts.get(name)) or name
 
     def build_from_stage2(
         self,
@@ -246,17 +286,22 @@ class VDGraph:
         self,
         runtime_graph: dict[str, Any] | None,
         *,
-        artifact: str = "runtime_graph",
+        artifact: str | None = None,
     ) -> None:
         if not runtime_graph:
             return
 
         self._runtime_graph_added = True
         self._runtime_capture = _mapping(runtime_graph.get("capture"))
+        self._observed_artifact_bindings.clear()
+        scoped_nodes = None
+        if self._runtime_capture.get("coverage") == "scoped_complete":
+            scope = _mapping(self._runtime_capture.get("scope"))
+            scoped_nodes = {name for name in _list_values(scope.get("nodes")) if isinstance(name, str)}
 
         remappings = {
-            str(item.get("from")): str(item.get("to"))
-            for item in _list_values(runtime_graph.get("remappings"))
+            str(item.get("from")): (str(item.get("to")), locator)
+            for item, locator in _located_values(runtime_graph.get("remappings"), "$.remappings")
             if isinstance(item, dict) and item.get("from") and item.get("to")
         }
         source = str(runtime_graph.get("source") or "runtime_ros_graph")
@@ -266,7 +311,7 @@ class VDGraph:
             else InferenceMethod.EXPLICIT
         )
         source_confidence = INFERENCE_CONFIDENCE[source_method]
-        is_runtime_snapshot = runtime_graph.get("source") == "runtime_ros_graph"
+        is_runtime_snapshot = _is_observed_runtime_source(runtime_graph.get("source"))
         run_id = runtime_graph.get("run_id") or self._runtime_capture.get("run_id")
         collected_at = runtime_graph.get("collected_at") or self._runtime_capture.get("collected_at")
         launch_profile = _optional_text(
@@ -274,9 +319,11 @@ class VDGraph:
         )
         run_id = _optional_text(run_id)
         collected_at = collected_at if isinstance(collected_at, str) else None
+        snapshot_artifact = EvidenceArtifact(
+            artifact or self._evidence_artifact("runtime_graph"), run_id, collected_at
+        )
 
-        raw_nodes = runtime_graph.get("nodes")
-        for node_index, item in enumerate(_list_values(raw_nodes)):
+        for item, node_locator in _located_values(runtime_graph.get("nodes"), "$.nodes"):
             if not isinstance(item, dict):
                 continue
             package_name = str(item.get("package") or "").strip()
@@ -306,10 +353,31 @@ class VDGraph:
                 and isinstance(recorded_node, str)
                 and bool(recorded_node.strip())
             )
-            binding_evidence = []
-            if has_observed_node and node_name.startswith("/") and run_id:
-                binding_evidence = self._scoped_node_binding_evidence(
-                    package_name, node_name, node_id, run_id, launch_profile
+            binding_evidence = [
+                snapshot_artifact.record(
+                    "RUNTIME_ROS_GRAPH" if is_runtime_snapshot else "INFERRED",
+                    f"{node_locator}.package", pkg_id, node_id,
+                )
+            ]
+            in_capture_scope = scoped_nodes is None or node_name in scoped_nodes
+            if has_observed_node and node_name.startswith("/") and in_capture_scope:
+                if _observed_package_binding(
+                    item.get("package_binding"), package_name, node_name, run_id
+                ):
+                    binding_evidence.append(
+                        snapshot_artifact.record(
+                            "RUNTIME_ROS_GRAPH", f"{node_locator}.package_binding",
+                            pkg_id, node_id, observed=True,
+                        )
+                    )
+                if run_id:
+                    binding_evidence.extend(
+                        self._scoped_node_binding_evidence(
+                            package_name, node_name, node_id, run_id, launch_profile
+                        )
+                    )
+                self._record_observed_artifact_bindings(
+                    item, node_id, node_locator, snapshot_artifact
                 )
             self.add_edge(
                 pkg_id,
@@ -322,13 +390,13 @@ class VDGraph:
                 verification_status=(
                     "CONFIRMED"
                     if any(record["validation"] == "VERIFIED" for record in binding_evidence)
-                    else "UNRESOLVED"
+                    else "POSSIBLE"
+                ),
+                observation_status=(
+                    "RUNTIME_ONLY" if any(record["observed"] for record in binding_evidence)
+                    else "NOT_ASSESSED"
                 ),
             )
-
-            node_locator = "$.nodes"
-            if isinstance(raw_nodes, (list, tuple)):
-                node_locator += f"[{node_index}]"
 
             for key, kind, edge_kind in (
                 ("publishers", "topic", "node_publishes_topic"),
@@ -338,40 +406,32 @@ class VDGraph:
                 ("action_servers", "action", "node_provides_action"),
                 ("action_clients", "action", "node_calls_action"),
             ):
-                raw_interfaces = item.get(key)
-                for interface_index, name in enumerate(_list_values(raw_interfaces)):
+                for name, locator in _located_values(item.get(key), f"{node_locator}.{key}"):
                     raw_name = str(name)
-                    interface_name = remappings.get(raw_name, raw_name)
+                    interface_name, remap_locator = remappings.get(raw_name, (raw_name, None))
                     interface_id = f"{kind}:{interface_name}"
                     self.add_node(interface_id, kind, {"name": interface_name, "runtime": True})
 
                     evidence = []
-                    if (
-                        has_observed_node
-                        and isinstance(name, str)
-                        and bool(name.strip())
-                        and raw_name == interface_name
-                    ):
-                        locator = f"{node_locator}.{key}"
-                        if isinstance(raw_interfaces, (list, tuple)):
-                            locator += f"[{interface_index}]"
+                    has_endpoint_record = has_observed_node and bool(_optional_text(name))
+                    observed = has_endpoint_record and raw_name == interface_name
+                    if has_endpoint_record:
                         evidence.append(
-                            {
-                                "evidence_id": (
-                                    f"ev:runtime:{artifact}:{run_id or ''}:{collected_at or ''}:"
-                                    f"{locator}:{node_id}:{interface_id}"
-                                ),
-                                "type": "RUNTIME_ROS_GRAPH",
-                                "artifact": artifact,
-                                "locator": locator,
-                                "observed": True,
-                                "run_id": run_id,
-                                "collected_at": collected_at,
-                                "validation": "VERIFIED",
-                            }
+                            snapshot_artifact.record(
+                                "RUNTIME_ROS_GRAPH", locator, node_id, interface_id,
+                                observed=observed,
+                            )
                         )
-                    verification = "CONFIRMED" if evidence else "UNRESOLVED"
-                    observation = "RUNTIME_ONLY" if evidence else "NOT_ASSESSED"
+                        if not observed and remap_locator:
+                            evidence.append(
+                                snapshot_artifact.record(
+                                    "INFERRED", remap_locator, node_id, interface_id
+                                )
+                            )
+                    verification = (
+                        "CONFIRMED" if observed else "POSSIBLE" if evidence else "UNRESOLVED"
+                    )
+                    observation = "RUNTIME_ONLY" if observed else "NOT_ASSESSED"
                     self.add_edge(
                         node_id,
                         interface_id,
@@ -395,7 +455,7 @@ class VDGraph:
                             verification_status=verification,
                             observation_status=observation,
                         )
-                    if evidence and run_id and node_name.startswith("/"):
+                    if observed and run_id and node_name.startswith("/"):
                         scope = InterfaceScope(
                             package_name, node_name, edge_kind, interface_id, run_id, launch_profile
                         )
@@ -424,8 +484,9 @@ class VDGraph:
         self,
         findings: list[dict[str, Any]],
         *,
-        artifact: str = "stage4_findings",
+        artifact: str | None = None,
     ) -> dict[str, str]:
+        artifact = artifact or self._evidence_artifact("stage4_findings")
         start_nodes: dict[str, str] = {}
         for index, finding in enumerate(findings):
             pkg_name = str(finding.get("package_name") or "").strip()
@@ -689,7 +750,7 @@ class VDGraph:
             PurePath(path).suffix.lower() in artifact_suffixes
             or any(
                 _artifact_path_matches(path, mapping)
-                for mapping in (*self._artifact_consumers, *self._artifact_regions)
+                for mapping, _ in (*self._artifact_consumers, *self._artifact_regions)
             )
             for path in affected_paths
             if path
@@ -1074,7 +1135,9 @@ class VDGraph:
                 },
             )
             evidence = [
-                mapping.to_evidence(pkg_id, node_id, "UNVERIFIED")
+                mapping.to_evidence(
+                    pkg_id, node_id, "UNVERIFIED", artifact=self._evidence_artifact("node_package_map")
+                )
                 for mapping in mappings
             ]
             verification_status = (
@@ -1121,7 +1184,10 @@ class VDGraph:
             return []
 
         return [
-            mapping.to_evidence(f"pkg:{package_name}", node_id, mapping.validation)
+            mapping.to_evidence(
+                f"pkg:{package_name}", node_id, mapping.validation,
+                artifact=self._evidence_artifact("node_package_map"),
+            )
             for mapping in applicable[package_name]
             if mapping.node_name == node_name
             and mapping.run_id == run_id
@@ -1497,59 +1563,70 @@ class VDGraph:
                 evidence=[source.record(field, file_id, pkg_id)],
                 verification_status="POSSIBLE" if verified and self.has_package(pkg_name) else "UNRESOLVED",
             )
-            self._add_artifact_consumer_edges(
-                finding_id, file_id, path, finding
-            )
-            self._add_artifact_region_edges(
-                finding_id, file_id, path, finding
-            )
+            self._add_artifact_consumer_edges(file_id, path, finding, source)
+            self._add_artifact_region_edges(file_id, path, finding, source)
         return file_nodes
 
     def _add_artifact_consumer_edges(
         self,
-        finding_id: str,
         file_id: str,
         path: str,
         finding: dict[str, Any],
+        source: FindingEvidenceSource,
     ) -> None:
-        for mapping in self._artifact_consumers:
+        artifact = EvidenceArtifact(self._evidence_artifact("artifact_consumer_map"))
+        for mapping, locator in self._artifact_consumers:
             if not _artifact_path_matches(path, mapping):
                 continue
-            node_id = self._resolve_consumer_node(mapping)
+            node_id = self._resolve_consumer_node(mapping, artifact, locator)
             if node_id is None:
                 continue
-            confidence = _confidence(mapping, 1.0)
+
+            relation = str(mapping.get("relationship") or "configuration_consumed_by_node")
+            observed = (
+                self._observed_binding_records(
+                    file_id, path, node_id, finding_run_id=source.run_id,
+                    mapping_run_id=_optional_text(mapping.get("run_id")),
+                )
+                if relation == "configuration_consumed_by_node" else []
+            )
             self.add_edge(
                 file_id,
                 node_id,
-                str(mapping.get("relationship") or "configuration_consumed_by_node"),
-                confidence,
+                relation,
+                _confidence(mapping, 1.0),
                 str(mapping.get("evidence") or "artifact_consumer_map"),
                 InferenceMethod.EXPLICIT,
+                evidence=[artifact.record("STATIC_LAUNCH_CONFIG", locator, file_id, node_id), *observed],
+                verification_status="CONFIRMED" if observed else "POSSIBLE",
+                observation_status="NOT_ASSESSED" if observed else "STATIC_ONLY",
             )
             self._record_runtime_binding(finding, node_id)
 
     def _add_artifact_region_edges(
         self,
-        finding_id: str,
         file_id: str,
         path: str,
         finding: dict[str, Any],
+        source: FindingEvidenceSource,
     ) -> None:
-        affected = {
-            str(item.get("region_id") or "").strip()
-            for item in _list_values(finding.get("affected_regions"))
-            if isinstance(item, dict)
-            and item.get("region_id")
-            and _affected_region_matches_path(path, item)
-        }
+        affected: dict[str, list[tuple[str, bool]]] = {}
+        for item, field in _located_values(finding.get("affected_regions"), "affected_regions"):
+            if not isinstance(item, dict) or not _affected_region_matches_path(path, item):
+                continue
+            region_id = str(item.get("region_id") or "").strip()
+            if region_id:
+                region_path = _optional_text(item.get("file"))
+                exact_path = bool(region_path and PurePath(region_path) == PurePath(path))
+                affected.setdefault(region_id, []).append((field, exact_path))
         if not affected:
             return
 
-        for artifact in self._artifact_regions:
+        artifact_source = EvidenceArtifact(self._evidence_artifact("artifact_region_map"))
+        for artifact, artifact_locator in self._artifact_regions:
             if not _artifact_path_matches(path, artifact):
                 continue
-            for region in _list_values(artifact.get("regions")):
+            for region, locator in _located_values(artifact.get("regions"), f"{artifact_locator}.regions"):
                 if not isinstance(region, dict):
                     continue
                 region_id = str(region.get("region_id") or "").strip()
@@ -1565,6 +1642,10 @@ class VDGraph:
                         "owner_package": artifact.get("owner_package"),
                     },
                 )
+                affected_records = [
+                    source.record(field, file_id, region_node_id, verified=exact)
+                    for field, exact in affected[region_id]
+                ]
                 self.add_edge(
                     file_id,
                     region_node_id,
@@ -1572,10 +1653,22 @@ class VDGraph:
                     1.0,
                     "stage4_affected_regions",
                     InferenceMethod.EXPLICIT,
+                    evidence=[
+                        *affected_records,
+                        artifact_source.record("STATIC_LAUNCH_CONFIG", locator, file_id, region_node_id),
+                    ],
+                    verification_status=(
+                        "CONFIRMED" if any(exact for _, exact in affected[region_id]) else "POSSIBLE"
+                    ),
+                    observation_status="STATIC_ONLY",
                 )
-                node_id = self._resolve_consumer_node(region)
+                node_id = self._resolve_consumer_node(region, artifact_source, locator)
                 if node_id is None:
                     continue
+                observed = self._observed_binding_records(
+                    region_node_id, path, node_id, region_id,
+                    finding_run_id=source.run_id, mapping_run_id=_optional_text(region.get("run_id")),
+                )
                 self.add_edge(
                     region_node_id,
                     node_id,
@@ -1583,10 +1676,18 @@ class VDGraph:
                     _confidence(region, 1.0),
                     str(region.get("evidence") or "artifact_region_map"),
                     InferenceMethod.EXPLICIT,
+                    evidence=[
+                        artifact_source.record("STATIC_LAUNCH_CONFIG", locator, region_node_id, node_id),
+                        *observed,
+                    ],
+                    verification_status="CONFIRMED" if observed else "POSSIBLE",
+                    observation_status="NOT_ASSESSED" if observed else "STATIC_ONLY",
                 )
                 self._record_runtime_binding(finding, node_id)
 
-    def _resolve_consumer_node(self, mapping: dict[str, Any]) -> str | None:
+    def _resolve_consumer_node(
+        self, mapping: dict[str, Any], artifact: EvidenceArtifact, locator: str
+    ) -> str | None:
         node_name = _normalize_node_name(mapping.get("consumer_node"))
         package_name = str(mapping.get("consumer_package") or "").strip()
         if not node_name or not package_name:
@@ -1621,8 +1722,49 @@ class VDGraph:
             1.0,
             "artifact_provenance_config",
             InferenceMethod.EXPLICIT,
+            evidence=[artifact.record("STATIC_LAUNCH_CONFIG", locator, pkg_id, node_id)],
+            verification_status="POSSIBLE",
+            observation_status="STATIC_ONLY",
         )
         return node_id
+
+    def _record_observed_artifact_bindings(
+        self,
+        node: dict[str, Any],
+        node_id: str,
+        node_locator: str,
+        artifact: EvidenceArtifact,
+    ) -> None:
+        # Only a capture of the actual artifact use can corroborate the map.
+        for item, locator in _located_values(node.get("artifact_bindings"), f"{node_locator}.artifact_bindings"):
+            if not isinstance(item, dict) or item.get("observed") is not True:
+                continue
+            path = _optional_text(item.get("path"))
+            if not path or not PurePosixPath(path).is_absolute():
+                continue
+            region_id = _optional_text(item.get("region_id"))
+            self._observed_artifact_bindings.setdefault(
+                (node_id, PurePosixPath(path), region_id), []
+            ).append((artifact, locator))
+
+    def _observed_binding_records(
+        self,
+        src: str,
+        path: str,
+        node_id: str,
+        region_id: str | None = None,
+        *,
+        finding_run_id: str | None = None,
+        mapping_run_id: str | None = None,
+    ) -> list[dict[str, Any]]:
+        required_runs = {run for run in (finding_run_id, mapping_run_id) if run}
+        return [
+            artifact.record("RUNTIME_ROS_GRAPH", locator, src, node_id, observed=True)
+            for artifact, locator in self._observed_artifact_bindings.get(
+                (node_id, PurePosixPath(path), region_id), ()
+            )
+            if not required_runs or required_runs == {artifact.run_id}
+        ]
 
     def _record_runtime_binding(
         self,
@@ -2173,26 +2315,40 @@ def _load_effective_remappings(
     return remappings
 
 
-def _load_artifact_consumer_map(
-    config: dict[str, Any],
-) -> tuple[dict[str, Any], ...]:
-    raw = _mapping(config.get("artifact_consumer_map"))
+def _load_artifact_mappings(
+    config: dict[str, Any], name: str
+) -> tuple[tuple[dict[str, Any], str], ...]:
+    raw = _mapping(config.get(name))
     return tuple(
-        dict(item)
-        for item in _list_values(raw.get("mappings"))
+        (dict(item), locator)
+        for item, locator in _located_values(raw.get("mappings"), "$.mappings")
         if isinstance(item, dict)
     )
 
 
-def _load_artifact_region_map(
-    config: dict[str, Any],
-) -> tuple[dict[str, Any], ...]:
-    raw = _mapping(config.get("artifact_region_map"))
-    return tuple(
-        dict(item)
-        for item in _list_values(raw.get("mappings"))
-        if isinstance(item, dict)
+def _is_observed_runtime_source(value: Any) -> bool:
+    return isinstance(value, str) and (
+        value in {"runtime_ros_graph", "runtime", "week5_live_ros_graph"}
+        or re.fullmatch(r"week[0-9]+_run[0-9]+_recorded_node_info", value) is not None
     )
+
+
+def _observed_package_binding(
+    value: Any, package_name: str, node_name: str, run_id: str | None
+) -> bool:
+    record = _mapping(value)
+    executable = _optional_text(record.get("executable"))
+    binding_run_id = _optional_text(record.get("run_id"))
+    if (
+        record.get("observed") is not True
+        or record.get("package") != package_name
+        or record.get("node") != node_name
+        or (binding_run_id is not None and binding_run_id != run_id)
+        or not executable
+    ):
+        return False
+    path = PurePosixPath(executable)
+    return path.is_absolute() and path.parts[-3:-1] == ("lib", package_name) and ".." not in path.parts
 
 
 def _artifact_path_matches(path: str, mapping: dict[str, Any]) -> bool:

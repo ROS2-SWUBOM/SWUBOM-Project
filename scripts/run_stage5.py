@@ -110,6 +110,16 @@ def main(argv: list[str] | None = None) -> int:
         reconciliation_scope = load_json(reconciliation_scope_path)
         critical_cfg["reconciliation_scope"] = reconciliation_scope
     runtime_graph = load_json(args.runtime_graph) if args.runtime_graph else None
+    evidence_artifacts = {
+        "runtime_graph": args.runtime_graph,
+        "stage4_findings": args.findings,
+        "node_package_map": node_package_map_path,
+        "artifact_consumer_map": artifact_consumer_map_path,
+        "artifact_region_map": artifact_region_map_path,
+    }
+    critical_cfg["_evidence_artifacts"] = {
+        name: path.as_posix() for name, path in evidence_artifacts.items() if path is not None
+    }
 
     if args.mode == "runtime" and runtime_graph is None:
         raise ValueError("--mode runtime requires --runtime-graph.")
