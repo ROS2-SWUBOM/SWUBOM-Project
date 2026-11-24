@@ -20,7 +20,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from enum import Enum
-from typing import List, Optional
+from typing import Any, List, Optional
 
 
 # ---------------------------------------------------------------------------
@@ -117,6 +117,9 @@ class PathEdge:
     confidence: float = 1.0
     evidence_source: str = ""       # 예: runtime_ros_graph, executable_name
     inference_method: InferenceMethod = InferenceMethod.EXPLICIT
+    evidence: List[dict[str, Any]] = field(default_factory=list)
+    verification_status: str = "UNRESOLVED"
+    observation_status: str = "NOT_ASSESSED"
 
     def to_dict(self) -> dict:
         return {
@@ -126,6 +129,9 @@ class PathEdge:
             "confidence": round(self.confidence, 4),
             "evidence_source": self.evidence_source,
             "inference_method": self.inference_method.value,
+            "evidence": [dict(record) for record in self.evidence],
+            "verification_status": self.verification_status,
+            "observation_status": self.observation_status,
         }
 
     @staticmethod
@@ -137,6 +143,9 @@ class PathEdge:
             confidence=float(d.get("confidence", 1.0)),
             evidence_source=d.get("evidence_source", ""),
             inference_method=InferenceMethod(d.get("inference_method", "explicit")),
+            evidence=[dict(record) for record in (d.get("evidence") or [])],
+            verification_status=d.get("verification_status") or "UNRESOLVED",
+            observation_status=d.get("observation_status") or "NOT_ASSESSED",
         )
 
 
@@ -157,6 +166,19 @@ class ImpactPath:
     path_confidence: float = 1.0                 # 경로 전체 신뢰도(edge곱 등)
     distance: int = 0                            # 홉 수
     inferred_only: bool = False                  # keyword 추론만으로 구성됐는가 (#9)
+    evidence_status: Optional[str] = None
+
+    def __post_init__(self) -> None:
+        if self.evidence_status is not None:
+            return
+
+        statuses = {edge.verification_status for edge in self.edges}
+        if statuses == {"CONFIRMED"}:
+            self.evidence_status = "CONFIRMED"
+        elif statuses and statuses <= {"CONFIRMED", "POSSIBLE"}:
+            self.evidence_status = "POSSIBLE"
+        else:
+            self.evidence_status = "UNRESOLVED"
 
     def to_dict(self) -> dict:
         return {
@@ -167,6 +189,7 @@ class ImpactPath:
             "path_confidence": round(self.path_confidence, 4),
             "distance": self.distance,
             "inferred_only": self.inferred_only,
+            "evidence_status": self.evidence_status,
         }
 
     @staticmethod
@@ -179,6 +202,7 @@ class ImpactPath:
             path_confidence=float(d.get("path_confidence", 1.0)),
             distance=int(d.get("distance", 0)),
             inferred_only=bool(d.get("inferred_only", False)),
+            evidence_status=d.get("evidence_status"),
         )
 
 
@@ -288,11 +312,22 @@ class ImpactResult:
     best_path: Optional[ImpactPath] = None
     alternative_paths: List[ImpactPath] = field(default_factory=list)
     analysis_limitations: List[str] = field(default_factory=list)
+    evidence_status: Optional[str] = field(default=None, init=False)
 
-    def __post_init__(self):
+    def __post_init__(self) -> None:
         # risk_band 를 score 로부터 자동 동기화
         if self.risk_band == RiskBand.NONE and self.impact_score is not None:
             self.risk_band = RiskBand.from_score(self.impact_score)
+
+        # Stage 5 supplies the score-ranked Top-K paths. Their order stays intact.
+        paths = [self.best_path, *self.alternative_paths]
+        statuses = {path.evidence_status for path in paths if path is not None}
+        if "CONFIRMED" in statuses:
+            self.evidence_status = "CONFIRMED"
+        elif "POSSIBLE" in statuses:
+            self.evidence_status = "POSSIBLE"
+        elif statuses:
+            self.evidence_status = "UNRESOLVED"
 
     def to_dict(self) -> dict:
         return {
@@ -310,6 +345,7 @@ class ImpactResult:
             "best_path": self.best_path.to_dict() if self.best_path else None,
             "alternative_paths": [p.to_dict() for p in self.alternative_paths],
             "analysis_limitations": self.analysis_limitations,
+            "evidence_status": self.evidence_status,
         }
 
     @staticmethod
