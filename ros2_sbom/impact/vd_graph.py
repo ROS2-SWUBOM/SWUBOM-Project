@@ -135,6 +135,38 @@ class EffectiveRemapping:
     run_id: str | None = None
 
 
+RECORDED_IMU_SOURCE = "week5_recorded_imu_graph"
+_RECORDED_IMU_FIELDS = {
+    ("/turtlebot3_imu", "publishers"): "imu_publishers",
+    ("/turtlebot3_diff_drive", "subscribers"): "diff_drive_subscribers",
+}
+
+
+@dataclass(frozen=True)
+class RecordedImuEvidence:
+    artifact: str
+    scoped_artifact: str
+    capture: dict[str, Any]
+
+    def endpoint_locator(self, node_name: str, relation_field: str, name: str) -> str | None:
+        field = _RECORDED_IMU_FIELDS.get((node_name, relation_field))
+        if not field:
+            return None
+        rows = self.capture.get(field)
+        if not isinstance(rows, list):
+            return None
+        for index, row in enumerate(rows):
+            if (
+                isinstance(row, list)
+                and len(row) == 2
+                and row[0] == name
+                and isinstance(row[1], list)
+                and any(_optional_text(message_type) for message_type in row[1])
+            ):
+                return f"$.{field}[{index}][0]"
+        return None
+
+
 @dataclass(frozen=True)
 class EvidenceArtifact:
     artifact: str
@@ -312,6 +344,7 @@ class VDGraph:
         )
         source_confidence = INFERENCE_CONFIDENCE[source_method]
         is_runtime_snapshot = _is_observed_runtime_source(runtime_graph.get("source"))
+        is_recorded_imu = runtime_graph.get("source") == RECORDED_IMU_SOURCE
         run_id = runtime_graph.get("run_id") or self._runtime_capture.get("run_id")
         collected_at = runtime_graph.get("collected_at") or self._runtime_capture.get("collected_at")
         launch_profile = _optional_text(
@@ -322,6 +355,13 @@ class VDGraph:
         snapshot_artifact = EvidenceArtifact(
             artifact or self._evidence_artifact("runtime_graph"), run_id, collected_at
         )
+        recorded_imu = self.critical_config.get("_recorded_imu_evidence")
+        if not (
+            is_recorded_imu
+            and isinstance(recorded_imu, RecordedImuEvidence)
+            and recorded_imu.scoped_artifact == snapshot_artifact.artifact
+        ):
+            recorded_imu = None
 
         for item, node_locator in _located_values(runtime_graph.get("nodes"), "$.nodes"):
             if not isinstance(item, dict):
@@ -413,8 +453,29 @@ class VDGraph:
                     self.add_node(interface_id, kind, {"name": interface_name, "runtime": True})
 
                     evidence = []
-                    has_endpoint_record = has_observed_node and bool(_optional_text(name))
-                    observed = has_endpoint_record and raw_name == interface_name
+                    is_derived_imu_endpoint = (
+                        is_recorded_imu
+                        and recorded_node == node_name
+                        and (node_name, key) in _RECORDED_IMU_FIELDS
+                    )
+                    has_endpoint_record = (
+                        (has_observed_node or is_derived_imu_endpoint)
+                        and bool(_optional_text(name))
+                    )
+                    origin_locator = None
+                    if (
+                        recorded_imu is not None
+                        and has_endpoint_record
+                        and scoped_nodes is not None
+                        and in_capture_scope
+                        and raw_name == interface_name
+                    ):
+                        origin_locator = recorded_imu.endpoint_locator(node_name, key, raw_name)
+                    observed = (
+                        has_endpoint_record
+                        and raw_name == interface_name
+                        and (has_observed_node or origin_locator is not None)
+                    )
                     if has_endpoint_record:
                         evidence.append(
                             snapshot_artifact.record(
@@ -422,6 +483,14 @@ class VDGraph:
                                 observed=observed,
                             )
                         )
+                        if origin_locator is not None and recorded_imu is not None:
+                            # The original capture does not attest a separate run ID.
+                            evidence.append(
+                                EvidenceArtifact(recorded_imu.artifact).record(
+                                    "RUNTIME_ROS_GRAPH", origin_locator, node_id, interface_id,
+                                    observed=True,
+                                )
+                            )
                         if not observed and remap_locator:
                             evidence.append(
                                 snapshot_artifact.record(
