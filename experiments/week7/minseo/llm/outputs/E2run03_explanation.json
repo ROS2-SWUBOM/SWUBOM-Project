@@ -1,0 +1,70 @@
+{
+  "experiment_id": "E2",
+  "run_id": "run_03",
+  "summary": "runtime_observed_only 분석 모드에서 nav2_bringup 패키지의 두 가지 주요 취약점 (hash_mismatch, modified_known_package) 이 runtime graph 를 통해 발견되었으며, 모두 critical 또는 high severity 의 /cmd_vel 인터페이스에 도달하는 경로를 가짐. 정적 인터페이스 근거가 없으므로 hybrid 분석 모드가 권장되지 않음.",
+  "evidence": [
+    {
+      "field": "supply_chain_risk.analysis_mode_evidence.consistent",
+      "value": true
+    },
+    {
+      "field": "supply_chain_risk.analysis_mode_evidence.reasons[0]",
+      "value": "정적 인터페이스 근거 엣지 0 (source_call·inferred·type_inferred 모두 0) → hybrid 조건 ② 미충족"
+    },
+    {
+      "field": "supply_chain_risk.packages.nav2_bringup[0].finding_id",
+      "value": "hash_mismatch"
+    },
+    {
+      "field": "supply_chain_risk.packages.nav2_bringup[0].severity",
+      "value": "high"
+    },
+    {
+      "field": "supply_chain_risk.packages.nav2_bringup[0].best_path.target_interface",
+      "value": "/cmd_vel"
+    },
+    {
+      "field": "supply_chain_risk.packages.nav2_bringup[1].finding_id",
+      "value": "modified_known_package"
+    },
+    {
+      "field": "supply_chain_risk.packages.nav2_bringup[1].severity",
+      "value": "critical"
+    },
+    {
+      "field": "supply_chain_risk.packages.nav2_bringup[1].best_path.target_interface",
+      "value": "/cmd_vel"
+    },
+    {
+      "field": "SCTS.coverage.total_findings",
+      "value": 2
+    },
+    {
+      "field": "supply_chain_risk.graph_summary.node_count",
+      "value": 165
+    }
+  ],
+  "alternative_paths": [
+    {
+      "finding_id": "hash_mismatch",
+      "path_description": "/cmd_vel 경로 (behavior_server 를 통한 간접 전달)"
+    },
+    {
+      "finding_id": "hash_mismatch",
+      "path_description": "/cmd_vel_nav 경로 (controller_server 를 통한 간접 전달)"
+    },
+    {
+      "finding_id": "modified_known_package",
+      "path_description": "/cmd_vel 경로 (behavior_server 를 통한 간접 전달)"
+    },
+    {
+      "finding_id": "modified_known_package",
+      "path_description": "/cmd_vel_nav 경로 (controller_server 를 통한 간접 전달)"
+    }
+  ],
+  "limitations": [
+    "runtime graph capture is partial; absent paths are inconclusive",
+    "Structural reachability does not prove successful runtime attack.",
+    "Values not explicitly present in source evidence must not be inferred."
+  ]
+}

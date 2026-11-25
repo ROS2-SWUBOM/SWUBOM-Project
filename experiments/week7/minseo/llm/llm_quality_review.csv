@@ -1,13 +1,13 @@
-experiment,run,evidence_consistency,factual_correctness,reachability_interpretation,uncertainty_handling,output_completeness,total_score_10,hallucination,review_notes
+﻿experiment,run,evidence_consistency,factual_correctness,reachability_interpretation,uncertainty_handling,output_completeness,total_score_10,hallucination,review_notes
 E1,run01,2,1,2,2,2,9,UNCERTAIN,SCTS 설명의 경미한 모호성. 1차 평가
 E1,run02,2,2,2,2,2,10,NO,핵심 수치와 제한사항을 정확히 설명
 E1,run03,1,1,1,2,2,7,YES,analyzed_packages와 graph package 혼동
-E2,run01,,,,,,,,
-E2,run02,,,,,,,,
-E2,run03,,,,,,,,
-E3,run01,,,,,,,,
-E3,run02,,,,,,,,
-E3,run03,,,,,,,,
+E2,run01,2,2,2,2,2,10,NO,근거 7개 모두 원본과 일치. 분석 모드와 대안 경로 설명이 적절함
+E2,run02,1,2,2,2,2,9,YES,reportsed_analysis_mode 경로 오타 1건. 핵심 수치와 제한사항은 적절함
+E2,run03,1,2,2,2,2,9,YES,SCTS.coverage.total_findings 경로 오류 1건. 나머지 근거와 도달성 해석은 적절함
+E3,run01,2,2,2,2,2,10,NO,근거 8개 모두 원본과 일치. 영향 상태 및 제한사항 설명이 적절함
+E3,run02,1,1,2,2,2,8,YES,근거 경로 5건 오류. packages 배열 인덱스 누락 및 두 번째 패키지 대안 경로 연결 오류
+E3,run03,1,2,1,2,2,8,YES,reports_analysis_mode 경로 오타. 구조적 도달성과 실제 공격 성공의 구분을 summary에서 더 명확히 할 필요
 E4,run01,2,2,2,2,2,10,NO,원본 핵심 수치 및 분석 한계를 정확히 설명
 E4,run02,1,1,1,2,2,7,YES,analyzed_packages 0인데 패키지가 분석되었다고 서술
 E4,run03,2,2,2,2,2,10,NO,패키지 수와 도달성 수치 구분
