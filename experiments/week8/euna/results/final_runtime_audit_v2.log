@@ -1,0 +1,20 @@
+=== RUNTIME RELATION AUDIT ===
+Records: 6294
+Counter({'MATCH': 6294})
+Match rate: 100.0
+
+=== BY MODEL VALIDATION ===
+('VERIFIED', 'MATCH') 6294
+
+=== BY RELATION ===
+('node_calls_action', 'MATCH') 218
+('node_calls_service', 'MATCH') 400
+('node_provides_action', 'MATCH') 220
+('node_provides_service', 'MATCH') 1558
+('node_publishes_topic', 'MATCH') 1186
+('node_subscribes_topic', 'MATCH') 1356
+('topic_subscribed_by_node', 'MATCH') 1356
+
+=== NON-MATCH RECORDS ===
+
+Saved: experiments/week8/euna/results/model_comparison/final_week8_v2/full_runtime_relation_audit.csv

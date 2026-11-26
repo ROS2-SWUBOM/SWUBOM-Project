@@ -1,0 +1,53 @@
+{
+  "source": "week5_recorded_imu_graph",
+  "capture": {
+    "coverage": "scoped_complete",
+    "launch_profile": "tb3_simulation_launch",
+    "missing_components": [],
+    "scope": {
+      "nodes": [
+        "/turtlebot3_imu",
+        "/turtlebot3_diff_drive"
+      ],
+      "interfaces": [
+        "/imu",
+        "/cmd_vel"
+      ],
+      "assertions": {
+        "imu_subscriber_count": 0,
+        "diff_drive_subscribes_cmd_vel": true
+      }
+    }
+  },
+  "nodes": [
+    {
+      "package": "gazebo_plugins",
+      "node": "/turtlebot3_imu",
+      "publishers": [
+        "/imu",
+        "/parameter_events",
+        "/rosout"
+      ],
+      "subscribers": [],
+      "services": [],
+      "service_clients": [],
+      "action_servers": [],
+      "action_clients": []
+    },
+    {
+      "package": "gazebo_plugins",
+      "node": "/turtlebot3_diff_drive",
+      "publishers": [],
+      "subscribers": [
+        "/clock",
+        "/cmd_vel",
+        "/parameter_events"
+      ],
+      "services": [],
+      "service_clients": [],
+      "action_servers": [],
+      "action_clients": []
+    }
+  ],
+  "remappings": []
+}

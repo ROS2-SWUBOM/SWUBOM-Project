@@ -1,0 +1,164 @@
+{
+  "freeze_version": "week8-gt-v1",
+  "status": "FROZEN",
+  "frozen_at": "2026-11-24T06:59:33.911283+00:00",
+  "reviewer": "Euna",
+  "evaluation_commit": "c2ba672a434a5a466109e05eebd830b19ba34fca",
+  "model_versions": {
+    "B2_PRE_V3": "8d5c7813758356acbf7174430986e57ef031518d",
+    "B3_CRG_V3": "c2ba672a434a5a466109e05eebd830b19ba34fca"
+  },
+  "crg_v3_predictions_used": false,
+  "run_count": 33,
+  "finding_count": 42,
+  "run_reachability": {
+    "NOT_APPLICABLE": 12,
+    "REACHABLE": 15,
+    "NOT_REACHABLE": 3,
+    "UNKNOWN": 3
+  },
+  "finding_reachability": {
+    "REACHABLE": 30,
+    "NOT_REACHABLE": 6,
+    "UNKNOWN": 6
+  },
+  "source_audit_counts": {
+    "VERIFIED": 146,
+    "UNKNOWN": 22
+  },
+  "limitations": [
+    "Repeated runs and findings are not independent interventions",
+    "E2 and E3 lack same-run direct runtime graphs",
+    "E5 nonreachability is region and observation scoped",
+    "E13B1 global reachability remains unknown",
+    "Week7 consumer bindings are supplied",
+    "Source audit is not CRG edge accuracy",
+    "Node instance identity is not established"
+  ],
+  "files": [
+    {
+      "path": "experiments/week8/euna/ground_truth/combined_finding_gt.csv",
+      "sha256": "78dfb21fb817d65e2d67dcbc93ab05348fa9bbaced42fbcdd2750cfe104b0dbd"
+    },
+    {
+      "path": "experiments/week8/euna/ground_truth/combined_run_gt.csv",
+      "sha256": "f9ef667ba4f3de3f29ecf434ee935e1d4fb9d9125ad0a6847582002925987c50"
+    },
+    {
+      "path": "experiments/week8/euna/ground_truth/reviewed_finding_gt.csv",
+      "sha256": "55463ee2db0bf5a70968579ed9a7c469cfb72a931de242f51a6bef81f6b6e0b5"
+    },
+    {
+      "path": "experiments/week8/euna/ground_truth/reviewed_run_gt.csv",
+      "sha256": "a596270ef7d6e83f010d6c1b54dcade5aaf349d486cdd4f4f636003ef8dc4b19"
+    },
+    {
+      "path": "experiments/week8/euna/ground_truth/source/week5_behavior_gt.csv",
+      "sha256": "06f0cdebf499482de6f2d192034176b0490bb028e73376c50009a2f68628a4b0"
+    },
+    {
+      "path": "experiments/week8/euna/ground_truth/source/week5_jaehee_review.csv",
+      "sha256": "7f3982bd5c19825e811f90f39f85b0b2aa68e11417820100de37aaed60b27659"
+    },
+    {
+      "path": "experiments/week8/euna/ground_truth/source/week5_seyeon_review.csv",
+      "sha256": "bf4eeb53f449d4f31bd9c9aee6f29c6283a2963eb9dafadb55e2040953049c57"
+    },
+    {
+      "path": "experiments/week8/euna/ground_truth/source/week5_structural_gt.json",
+      "sha256": "91cfb5a3d1d36da77534963f4b0a517da4a34baf522c753158db66c8615141a6"
+    },
+    {
+      "path": "experiments/week8/euna/ground_truth/source/week7_structural_gt.csv",
+      "sha256": "cbfeab8c28b5954c2b081b08fcc0bb43419682e9adb2cf142db6a833c1162336"
+    },
+    {
+      "path": "experiments/week8/euna/ground_truth/source_sha256.txt",
+      "sha256": "82e6b1801a6debb07d6bca18b43f59ee53f43b4fdc754be50d2c5e13726a9f25"
+    },
+    {
+      "path": "experiments/week8/euna/ground_truth/stage4_input_inventory.csv",
+      "sha256": "f247849a07746cc50d9760eab5496adc31012bc79a138aa91e9d4454ce8726cc"
+    },
+    {
+      "path": "experiments/week8/euna/ground_truth/week5_run_gt.csv",
+      "sha256": "da55738273a4da21bdfd98952b48507ce9c104db2fdd28b6da779ee28153d492"
+    },
+    {
+      "path": "experiments/week8/euna/ground_truth/week7_run_gt.csv",
+      "sha256": "ab3fa4fc25becb5cf8e0c7052da9c747ca2fb3842a9a54d20dbf2295c0f3e2eb"
+    },
+    {
+      "path": "experiments/week8/euna/evidence/week7_relation_audit.csv",
+      "sha256": "2aa89a64be9a97a5f5e81f7ed0756a1b75f300c95f12fb583256b7d68abfecaf"
+    },
+    {
+      "path": "experiments/week8/euna/evidence/week5_e5_relation_audit.csv",
+      "sha256": "6460511da1e9320a5390dfe7f924aeaab724673253c09bc49119568bc23137d4"
+    },
+    {
+      "path": "experiments/week8/euna/evidence/week5_e2_e3_relation_audit.csv",
+      "sha256": "f79ab59ffbd1d2a8e9abf924aaf2572acd224bbbda7a74694b7e39d0e7a09ec4"
+    },
+    {
+      "path": "experiments/week8/euna/evidence/week5_e5_imu_graph_audit.csv",
+      "sha256": "0acd87c6fef35390985f92cd92ebd27a7c0ad3c4a45f1f75555b7408a98fde1d"
+    },
+    {
+      "path": "experiments/week8/euna/evidence/week7_relation_audit_strict.csv",
+      "sha256": "5fc281a239cbacadc9e1ac6a5378d5f2922c7002ad33bcf69a51bfbb66aad857"
+    },
+    {
+      "path": "experiments/week8/euna/docs/evaluation_protocol.md",
+      "sha256": "ce290f9cd86b56e2d691394b084a487842f1c30f71e88c05c034b2ceb1bbedc1"
+    },
+    {
+      "path": "experiments/week8/euna/docs/model_versions.txt",
+      "sha256": "98e655f0b45d5af5b14dfa7e197da0cb5399a764e3ecde4998d852086b3f6269"
+    },
+    {
+      "path": "experiments/week8/euna/docs/evaluation_commit.txt",
+      "sha256": "3c9022b28204084e7594bbc06c532b80d1a6162c889d719100315372a455b053"
+    },
+    {
+      "path": "experiments/week8/euna/scripts/audit_week5_e2_e3.py",
+      "sha256": "b1991c8e597929626c5de2bfe7ff0aaab770993f08b582bf77135debc9806197"
+    },
+    {
+      "path": "experiments/week8/euna/scripts/audit_week5_e5.py",
+      "sha256": "a98617d2aa650888da7e0d9dfc5cddbc1ea5bfedbc62e9a152058da21aab4161"
+    },
+    {
+      "path": "experiments/week8/euna/scripts/audit_week7_evidence.py",
+      "sha256": "7efc2560985d55d36a972bf4c87c8674dbfe9196ad9b8650663fb69ce2d5dc6d"
+    },
+    {
+      "path": "experiments/week8/euna/scripts/audit_week7_evidence_strict.py",
+      "sha256": "b34b760ef2dc8a7efb31cb6dee831440eb803dda789d125951fb7e978f9d4645"
+    },
+    {
+      "path": "experiments/week8/euna/scripts/build_finding_gt.py",
+      "sha256": "0f50c632467150967782db1745334c0b5a7831d05df4c6bb28d3c22f6759e6e5"
+    },
+    {
+      "path": "experiments/week8/euna/scripts/build_week5_gt.py",
+      "sha256": "2d190114da6fe736994a3eb8f2cf3e5cbf693e84c23aa9d8f6cbd610174afdbd"
+    },
+    {
+      "path": "experiments/week8/euna/scripts/build_week7_gt.py",
+      "sha256": "71bf2851c3b94a593cb3edd4cf4ad241d9c0a8a647854aaee5724d2afd7523bc"
+    },
+    {
+      "path": "experiments/week8/euna/scripts/finalize_gt_review.py",
+      "sha256": "2dbcb564b49cf05b22c6c2ba9332144aee85d2531a43c2393fd2b21b5b193e28"
+    },
+    {
+      "path": "experiments/week8/euna/scripts/freeze_gt.py",
+      "sha256": "b05457423b65e70a63314c8219f6cecd6ec9c83b2f45f2ca2201addb02d74f6e"
+    },
+    {
+      "path": "experiments/week8/euna/scripts/merge_run_gt.py",
+      "sha256": "7d4438eb69c51c693faee13d2282feef08b5f428f15955c885572aed9ad1253f"
+    }
+  ]
+}

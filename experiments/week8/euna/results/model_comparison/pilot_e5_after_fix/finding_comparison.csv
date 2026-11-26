@@ -1,0 +1,3 @@
+dataset,scenario,run,report_id,gt_reachability,evaluation_scope,b2_status,b3_status,b2_score,b3_score,status_preserved,score_preserved,best_path_preserved,alternative_paths_preserved,legacy_result_preserved,b3_evidence_status,best_path_evidence_status,best_path_edges,best_path_edges_with_evidence,best_path_evidence_completeness
+week5,E5,run_02,nav2_bringup:hash_mismatch@482952,NOT_REACHABLE,MODIFIED_REGION_OBSERVED_LAUNCH,verified_not_reachable,verified_not_reachable,0.0,0.0,True,True,True,True,True,,,0,0,
+week5,E5,run_02,nav2_bringup:modified_known_package@482952,NOT_REACHABLE,MODIFIED_REGION_OBSERVED_LAUNCH,verified_not_reachable,verified_not_reachable,0.0,0.0,True,True,True,True,True,,,0,0,

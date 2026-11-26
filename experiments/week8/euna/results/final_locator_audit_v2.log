@@ -1,0 +1,54 @@
+week5 E1 run_01 records: 0 missing edges: 0 {}
+week5 E1 run_02 records: 0 missing edges: 0 {}
+week5 E1 run_03 records: 0 missing edges: 0 {}
+week5 E2 run_01 records: 6 missing edges: 0 {'RESOLVED': 6}
+week5 E2 run_02 records: 6 missing edges: 0 {'RESOLVED': 6}
+week5 E2 run_03 records: 6 missing edges: 0 {'RESOLVED': 6}
+week5 E3 run_01 records: 6 missing edges: 0 {'RESOLVED': 6}
+week5 E3 run_02 records: 6 missing edges: 0 {'RESOLVED': 6}
+week5 E3 run_03 records: 6 missing edges: 0 {'RESOLVED': 6}
+week5 E4 run_01 records: 0 missing edges: 0 {}
+week5 E4 run_02 records: 0 missing edges: 0 {}
+week5 E4 run_03 records: 0 missing edges: 0 {}
+week5 E5 run_02 records: 19 missing edges: 0 {'RESOLVED': 19}
+week5 E5 run_04 records: 28 missing edges: 0 {'RESOLVED': 28}
+week5 E5 run_05 records: 28 missing edges: 0 {'RESOLVED': 28}
+week7 E1 run_01 records: 1202 missing edges: 0 {'RESOLVED': 1202}
+week7 E1 run_02 records: 1187 missing edges: 0 {'RESOLVED': 1187}
+week7 E1 run_03 records: 1187 missing edges: 0 {'RESOLVED': 1187}
+week7 E13A run_01 records: 1207 missing edges: 0 {'RESOLVED': 1207}
+week7 E13A run_02 records: 1253 missing edges: 0 {'RESOLVED': 1253}
+week7 E13A run_03 records: 1206 missing edges: 0 {'RESOLVED': 1206}
+week7 E13B0 run_01 records: 1170 missing edges: 0 {'RESOLVED': 1170}
+week7 E13B0 run_02 records: 1230 missing edges: 0 {'RESOLVED': 1230}
+week7 E13B0 run_03 records: 1222 missing edges: 0 {'RESOLVED': 1222}
+week7 E13B1 run_01 records: 1164 missing edges: 0 {'RESOLVED': 1164}
+week7 E13B1 run_02 records: 1204 missing edges: 0 {'RESOLVED': 1204}
+week7 E13B1 run_03 records: 1176 missing edges: 0 {'RESOLVED': 1176}
+week7 E14 run_01 records: 1192 missing edges: 0 {'RESOLVED': 1192}
+week7 E14 run_02 records: 1246 missing edges: 0 {'RESOLVED': 1246}
+week7 E14 run_03 records: 1207 missing edges: 0 {'RESOLVED': 1207}
+week7 E7 run_01 records: 1273 missing edges: 0 {'RESOLVED': 1273}
+week7 E7 run_02 records: 1192 missing edges: 0 {'RESOLVED': 1192}
+week7 E7 run_03 records: 1207 missing edges: 0 {'RESOLVED': 1207}
+
+=== FULL LOCATOR AUDIT ===
+Runs: 33
+Total edges: 21365
+Missing evidence edges: 0
+Evidence records: 21836
+Locator status: {'RESOLVED': 21836}
+Manifest binding: {'MANIFEST_BOUND': 21836}
+Source hash status: {'MATCH': 21836}
+Evidence types: {'STAGE4_FINDING': 90, 'STATIC_LAUNCH_CONFIG': 33, 'RUNTIME_ROS_GRAPH': 6805, 'INFERRED': 4, 'SBOM_METADATA': 14904}
+Model validation: {'VERIFIED': 6342, 'UNVERIFIED': 15494}
+Locator resolution rate: 100.0
+
+=== NON-RESOLVED REFERENCES ===
+
+=== UNBOUND REFERENCES ===
+
+=== HASH MISMATCHES ===
+
+Saved: experiments/week8/euna/results/model_comparison/final_week8_v2/full_locator_audit.csv
+Saved: experiments/week8/euna/results/model_comparison/final_week8_v2/full_locator_run_summary.csv

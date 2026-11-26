@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "mappings": [
+    {
+      "basename": "waffle.model",
+      "owner_package": "nav2_bringup",
+      "regions": [
+        {
+          "region_id": "imu.angular_velocity.z.noise.mean",
+          "consumer_package": "gazebo_plugins",
+          "consumer_node": "/turtlebot3_imu",
+          "output_interfaces": [
+            {
+              "kind": "topic",
+              "name": "/imu",
+              "direction": "publish"
+            }
+          ]
+        },
+        {
+          "region_id": "diff_drive",
+          "consumer_package": "gazebo_plugins",
+          "consumer_node": "/turtlebot3_diff_drive",
+          "input_interfaces": [
+            {
+              "kind": "topic",
+              "name": "/cmd_vel",
+              "direction": "subscribe"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

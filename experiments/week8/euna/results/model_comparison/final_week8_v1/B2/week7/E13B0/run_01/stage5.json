@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-11-25T03:12:05.589871+00:00",
+  "analysis_mode": "runtime_observed_only",
+  "input_provenance": {
+    "stage2_sha256": "085f4cb4f586a7352970b8abfb0959a1cfea300a47bc1a0a3296046fdf451708",
+    "stage4_sha256": "0146b4cf13e0f4ff344fb734067ae16c23eb4ff79a80f392f95534a835c65039",
+    "critical_config_sha256": "e42f99ef373adb59cd7d12cb27df10d5ed54df78a2386b8f903ef001a1b484ca",
+    "node_package_map_sha256": null,
+    "effective_remappings_sha256": null,
+    "reconciliation_scope_sha256": null,
+    "artifact_consumer_map_sha256": "c448e81acc25d76dba8bec811ffff7f03208c8064675b2c34f9e4c71379f7020",
+    "artifact_region_map_sha256": null,
+    "runtime_graph_sha256": "ecdaaaf42c485f709f10053afd5056cf95f0f9c676d3ef9c9c44e04f2cf7985a",
+    "runtime_capture": {
+      "coverage": "partial",
+      "launch_profile": "tb3_simulation_launch",
+      "missing_components": []
+    },
+    "dependency_traversal": "finding_scoped"
+  },
+  "coverage": {
+    "total_findings": 0,
+    "findings_mapped_to_file": 0,
+    "findings_mapped_to_package_only": 0,
+    "packages_in_graph": 47,
+    "runtime_nodes_observed": 26,
+    "explicit_interface_edges": 13,
+    "inferred_interface_edges": 0,
+    "source_call_interface_edges": 0,
+    "type_inferred_interface_edges": 0,
+    "unresolved_type_only_interfaces": 0,
+    "unresolved_param_default_topics": 0
+  },
+  "graph_summary": {
+    "node_count": 311,
+    "edge_count": 1170
+  },
+  "analysis_limitations": [
+    "runtime graph capture is partial; absent paths are inconclusive"
+  ],
+  "package_classification": {
+    "analyzed_packages": 0,
+    "reachable_packages": 0,
+    "unreachable_packages": 0,
+    "unknown_packages": 0
+  },
+  "packages": {},
+  "unmapped_findings": [],
+  "analysis_mode_legacy": "hybrid",
+  "analysis_mode_evidence": {
+    "reported_analysis_mode": "runtime_observed_only",
+    "recommended_analysis_mode": "runtime_observed_only",
+    "consistent": true,
+    "runtime_nodes_observed": 26,
+    "static_interface_evidence_edges": 0,
+    "provenance_linked": true,
+    "reasons": [
+      "정적 인터페이스 근거 엣지 0 (source_call·inferred·type_inferred 모두 0) → hybrid 조건 ② 미충족"
+    ]
+  }
+}

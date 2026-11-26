@@ -1,0 +1,20 @@
+[
+  "/home/swubom/ros2_sbom_project/.venv/bin/python",
+  "/home/swubom/ros2_sbom_project/scripts/run_stage5.py",
+  "--stage2",
+  "/home/swubom/ros2_sbom_project/experiments/week5/E4/run_02/integrity/scan_run/stage2_metadata.json",
+  "--findings",
+  "/home/swubom/ros2_sbom_project/experiments/week5/E4/run_02/integrity/scan_run/stage4_findings.json",
+  "--critical-config",
+  "/home/swubom/ros2_sbom_project/config/critical_interfaces.yaml",
+  "--mode",
+  "static",
+  "--max-depth",
+  "8",
+  "--top-k",
+  "3",
+  "--output",
+  "/home/swubom/ros2_sbom_project/experiments/week8/euna/results/model_comparison/final_week8_v2/B3/week5/E4/run_02/stage5.json",
+  "--graph-output",
+  "/home/swubom/ros2_sbom_project/experiments/week8/euna/results/model_comparison/final_week8_v2/B3/week5/E4/run_02/graph.json"
+]

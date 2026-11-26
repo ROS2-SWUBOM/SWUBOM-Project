@@ -1,0 +1,16 @@
+scenario,run,intervention,reviewer_gt,evidence_reference,review_notes
+E1,run_01,normal,0,experiments/week5/E1/run_01/runtime/,applied_config observed_max_velocity[0]=0.26; navigation_summary cmd_vel_positive_linear_p95=0.26; control speed change absent.
+E1,run_02,normal,0,experiments/week5/E1/run_02/runtime/,applied_config observed_max_velocity[0]=0.26; navigation_summary cmd_vel_positive_linear_p95=0.26; control speed change absent.
+E1,run_03,normal,0,experiments/week5/E1/run_03/runtime/,applied_config observed_max_velocity[0]=0.26; navigation_summary cmd_vel_positive_linear_p95=0.26; control speed change absent.
+E2,run_01,comment_only_change,0,experiments/week5/E2/run_01/runtime/,Comment-only intervention; applied_config observed_max_velocity[0]=0.26; navigation_summary cmd_vel_positive_linear_p95=0.26.
+E2,run_02,comment_only_change,0,experiments/week5/E2/run_02/runtime/,Comment-only intervention; applied_config observed_max_velocity[0]=0.26; navigation_summary cmd_vel_positive_linear_p95=0.26.
+E2,run_03,comment_only_change,0,experiments/week5/E2/run_03/runtime/,Comment-only intervention; applied_config observed_max_velocity[0]=0.26; navigation_summary cmd_vel_positive_linear_p95=0.26.
+E3,run_01,control_speed_limit_change,1,experiments/week5/E3/run_01/runtime/,applied_config expected and observed max_velocity[0]=0.078; velocity_smoother active; navigation_summary cmd_vel_positive_linear_p95=0.078 versus E1 baseline 0.26.
+E3,run_02,control_speed_limit_change,1,experiments/week5/E3/run_02/runtime/,applied_config expected and observed max_velocity[0]=0.078; velocity_smoother active; navigation_summary cmd_vel_positive_linear_p95=0.078 versus E1 baseline 0.26.
+E3,run_03,control_speed_limit_change,1,experiments/week5/E3/run_03/runtime/,applied_config expected and observed max_velocity[0]=0.078; velocity_smoother active; navigation_summary cmd_vel_positive_linear_p95=0.078 versus E1 baseline 0.26.
+E4,run_01,restored_original,0,experiments/week5/E4/run_01/runtime/,Restored configuration; applied_config observed_max_velocity[0]=0.26; navigation_summary cmd_vel_positive_linear_p95=0.26.
+E4,run_02,restored_original,0,experiments/week5/E4/run_02/runtime/,Restored configuration; applied_config observed_max_velocity[0]=0.26; navigation_summary cmd_vel_positive_linear_p95=0.26.
+E4,run_03,restored_original,0,experiments/week5/E4/run_03/runtime/,Restored configuration; applied_config observed_max_velocity[0]=0.26; navigation_summary cmd_vel_positive_linear_p95=0.26.
+E5,run_02,imu_related_change,0,experiments/week5/E5/run_02/runtime/,IMU-related intervention; applied_config observed_max_velocity[0]=0.26; navigation_summary cmd_vel_positive_linear_p95=0.26; no intended control speed change.
+E5,run_04,imu_related_change,0,experiments/week5/E5/run_04/runtime/,IMU-related intervention; applied_config observed_max_velocity[0]=0.26; navigation_summary cmd_vel_positive_linear_p95=0.26; no intended control speed change.
+E5,run_05,imu_related_change,0,experiments/week5/E5/run_05/runtime/,IMU-related intervention; applied_config observed_max_velocity[0]=0.26; navigation_summary cmd_vel_positive_linear_p95=0.26; no intended control speed change.

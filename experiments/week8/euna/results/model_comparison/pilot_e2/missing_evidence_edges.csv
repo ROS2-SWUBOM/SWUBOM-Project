@@ -1,0 +1,3 @@
+dataset,scenario,run,src,dst,kind,evidence_source
+week5,E2,run_01,pkg:nav2_velocity_smoother,node:nav2_velocity_smoother:velocity_smoother,package_runs_node,artifact_provenance_config
+week5,E2,run_01,file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml,node:nav2_velocity_smoother:velocity_smoother,configuration_consumed_by_node,runtime/applied_config.json
