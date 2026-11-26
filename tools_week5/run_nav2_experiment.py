@@ -32,6 +32,7 @@ E5_PINNED_SHA256 = "4c57fc31210114cef24ec88408c07a53ece8497c32a0377666e9bc18a3ec
 EXPECTED_MAX = {"E1": 0.26, "E2": 0.26, "E3": 0.078, "E4": 0.26, "E5": 0.26}
 DEFAULT_OUT_ROOT = ROOT / "experiments/week5"
 # Consumer of the mutated region (velocity_smoother) and its upstream control producer.
+CLI_WORKERS = 2  # 6 parallel probes starved TF on the 4-core VM
 PARAM_DUMP_NODES = ("/velocity_smoother", "/controller_server")
 # Code whose state must be committed for a run outside week5 to be reproducible.
 CODE_PATHS = ("tools_week5", "scripts", "ros2_sbom", "config")
@@ -132,7 +133,10 @@ def dump_ros_cli(dest: Path, timeout: float = 20.0) -> dict:
     def run(cmd, out, attempts=3):
         for attempt in range(1, attempts + 1):
             try:
-                done = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
+                # Lowest CPU priority: on a 4-core VM the CLI probes otherwise
+                # starve AMCL/TF and Nav2 aborts the goal (E3 run_02 failure).
+                done = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout,
+                                      preexec_fn=lambda: os.nice(19))
             except subprocess.TimeoutExpired:
                 done = None
             if done is not None and done.returncode == 0:
@@ -149,7 +153,7 @@ def dump_ros_cli(dest: Path, timeout: float = 20.0) -> dict:
     nodes = [line.strip() for line in run(["ros2", "node", "list", *direct], dest / "node_list.txt").splitlines()
              if line.strip()]
     # First line of `ros2 node info` is the node name; collect_from_dir trusts it.
-    with ThreadPoolExecutor(max_workers=6) as pool:
+    with ThreadPoolExecutor(max_workers=CLI_WORKERS) as pool:
         list(pool.map(lambda node: run(["ros2", "node", "info", node, *direct],
                                        info_dir / (node.strip("/").replace("/", "__") + ".txt")),
                       nodes))
