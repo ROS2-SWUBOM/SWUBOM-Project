@@ -1,0 +1,23 @@
+{
+  "/cmd_vel": {
+    "publishers": [
+      "behavior_server",
+      "behavior_server",
+      "behavior_server",
+      "behavior_server",
+      "behavior_server",
+      "velocity_smoother"
+    ],
+    "subscribers": [
+      "turtlebot3_diff_drive"
+    ]
+  },
+  "/cmd_vel_nav": {
+    "publishers": [
+      "controller_server"
+    ],
+    "subscribers": [
+      "velocity_smoother"
+    ]
+  }
+}

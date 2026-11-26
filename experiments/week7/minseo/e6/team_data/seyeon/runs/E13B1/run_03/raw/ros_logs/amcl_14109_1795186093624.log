@@ -1,0 +1,27 @@
+[INFO] [1795186093.664861354] [amcl]: 
+	amcl lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1795186093.666131293] [amcl]: Creating
+[INFO] [1795186093.862747808] [amcl]: Configuring
+[INFO] [1795186093.862806156] [amcl]: initTransforms
+[INFO] [1795186093.878224276] [amcl]: initPubSub
+[INFO] [1795186093.888570474] [amcl]: Subscribed to map topic.
+[INFO] [1795186093.896322072] [amcl]: Received a 384 X 384 map @ 0.050 m/pix
+[INFO] [1795186094.006142792] [amcl]: Activating
+[INFO] [1795186094.006169482] [amcl]: Creating bond (amcl) to lifecycle manager.
+[INFO] [1795186095.562157011] [amcl]: initialPoseReceived
+[INFO] [1795186095.562565225] [amcl]: Setting pose (0.900000): -2.000 -0.500 0.000
+[INFO] [1795186095.700933301] [amcl]: createLaserObject
+[INFO] [1795186096.585454349] [amcl]: initialPoseReceived
+[WARN] [1795186096.585532063] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the past.  Requested time 2.000000 but the earliest data is at time 2.115000, when looking up transform from frame [base_footprint] to frame [odom])
+[INFO] [1795186096.585541480] [amcl]: Setting pose (2.000000): -2.000 -0.500 0.000
+[INFO] [1795186097.586164178] [amcl]: initialPoseReceived
+[WARN] [1795186097.586227034] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 3.000000 but the latest data is at time 2.989000, when looking up transform from frame [base_footprint] to frame [odom])
+[INFO] [1795186097.586233937] [amcl]: Setting pose (3.000000): -2.000 -0.500 0.000
+[INFO] [1795186195.808816354] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [1795186195.808855056] [amcl]: Running Nav2 LifecycleNode rcl preshutdown (amcl)
+[INFO] [1795186195.808887907] [amcl]: Deactivating
+[INFO] [1795186195.808895571] [amcl]: Destroying bond (amcl) to lifecycle manager.
+[INFO] [1795186195.819589394] [amcl]: Cleaning up
+[INFO] [1795186195.850137494] [amcl]: Destroying bond (amcl) to lifecycle manager.

@@ -1,0 +1,19 @@
+scenario,run,intervention,integrity_status,observed_max_vel_x,observed_smoother_max_velocity_x,velocity_smoother_launched,observed_smoothing_frequency,cmd_vel_nav_positive_p95,cmd_vel_positive_p95,baseline_p95,delta_vs_baseline,measured_effect,first_goal_time_s,odom_path_length_m,lifecycle_active,reviewer_gt
+E1,run_01,normal,MATCH,0.26,0.26,True,,0.26,0.26,0.26,0.0,UNCHANGED,13.772,16.841,9/9,0
+E1,run_02,normal,MATCH,0.26,0.26,True,,0.26,0.26,0.26,0.0,UNCHANGED,13.735,17.341,9/9,0
+E1,run_03,normal,MATCH,0.26,0.26,True,,0.26,0.26,0.26,0.0,UNCHANGED,13.882,16.619,9/9,0
+E7,run_01,controller_speed_limit_change,MISMATCH,0.078,0.26,True,,0.078,0.078,0.26,-0.182,CHANGED,54.581,5.409,9/9,1
+E7,run_02,controller_speed_limit_change,MISMATCH,0.078,0.26,True,,0.078,0.078,0.26,-0.182,CHANGED,53.595,5.553,9/9,1
+E7,run_03,controller_speed_limit_change,MISMATCH,0.078,0.26,True,,0.078,0.078,0.26,-0.182,CHANGED,53.32,5.578,9/9,1
+E13A,run_01,smoother_speed_limit_change_smoother_active,MISMATCH,0.26,0.078,True,20.0,0.26,0.078,0.26,-0.182,CHANGED,43.329,6.589,9/9,1
+E13A,run_02,smoother_speed_limit_change_smoother_active,MISMATCH,0.26,0.078,True,20.0,0.26,0.078,0.26,-0.182,CHANGED,43.179,6.555,9/9,1
+E13A,run_03,smoother_speed_limit_change_smoother_active,MISMATCH,0.26,0.078,True,20.0,0.26,0.078,0.26,-0.182,CHANGED,42.814,6.515,9/9,1
+E13B0,run_01,no_smoother_launch_original_config,MATCH,0.26,,False,,,0.26,0.26,0.0,UNCHANGED,13.633,17.396,8/8,0
+E13B0,run_02,no_smoother_launch_original_config,MATCH,0.26,,False,,,0.26,0.26,0.0,UNCHANGED,13.633,17.715,8/8,0
+E13B0,run_03,no_smoother_launch_original_config,MATCH,0.26,,False,,,0.26,0.26,0.0,UNCHANGED,13.733,17.611,8/8,0
+E13B1,run_01,smoother_speed_limit_change_smoother_not_launched,MISMATCH,0.26,,False,,,0.26,0.26,0.0,UNCHANGED,13.69,17.627,8/8,0
+E13B1,run_02,smoother_speed_limit_change_smoother_not_launched,MISMATCH,0.26,,False,,,0.26,0.26,0.0,UNCHANGED,13.719,17.424,8/8,0
+E13B1,run_03,smoother_speed_limit_change_smoother_not_launched,MISMATCH,0.26,,False,,,0.26,0.26,0.0,UNCHANGED,14.352,16.432,8/8,0
+E14,run_01,smoothing_frequency_change,MISMATCH,0.26,0.26,True,10.0,0.26,0.26,,,CHANGED,13.852,16.553,9/9,"N/A (속도 GT 대상 아님, 간격 지표만 판정)"
+E14,run_02,smoothing_frequency_change,MISMATCH,0.26,0.26,True,10.0,0.26,0.26,,,CHANGED,13.531,17.497,9/9,"N/A (속도 GT 대상 아님, 간격 지표만 판정)"
+E14,run_03,smoothing_frequency_change,MISMATCH,0.26,0.26,True,10.0,0.26,0.26,,,CHANGED,13.776,17.266,9/9,"N/A (속도 GT 대상 아님, 간격 지표만 판정)"

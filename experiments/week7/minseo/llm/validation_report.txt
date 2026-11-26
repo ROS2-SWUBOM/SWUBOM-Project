@@ -1,14 +1,15 @@
 Week7 LLM Output Validation
-Total output files: 15
-JSON parseable: 15
-Legacy schema outputs: 9
-New schema outputs: 6
-E2/E3 required-key validation: 6/6 PASS
+Total: 15
+Passed: 9
+Failed: 6
 
-Validation notes:
-- Legacy and new output schemas were checked separately.
-- Structural validation does not establish factual correctness.
-- Evidence path/value comparison for E2/E3 is documented in WEEK7_LLM_EVALUATION.md.
+Missing files:
+
 
 Errors:
-None
+E2run01_prepared.json | missing key: supply_chain_explanation; missing key: control_impact_explanation; missing key: evidence_used; missing key: unknowns
+E2run02_prepared.json | missing key: supply_chain_explanation; missing key: control_impact_explanation; missing key: evidence_used; missing key: unknowns
+E2run03_prepared.json | missing key: supply_chain_explanation; missing key: control_impact_explanation; missing key: evidence_used; missing key: unknowns
+E3run01_prepared.json | missing key: supply_chain_explanation; missing key: control_impact_explanation; missing key: evidence_used; missing key: unknowns
+E3run02_prepared.json | missing key: supply_chain_explanation; missing key: control_impact_explanation; missing key: evidence_used; missing key: unknowns
+E3run03_prepared.json | missing key: supply_chain_explanation; missing key: control_impact_explanation; missing key: evidence_used; missing key: unknowns

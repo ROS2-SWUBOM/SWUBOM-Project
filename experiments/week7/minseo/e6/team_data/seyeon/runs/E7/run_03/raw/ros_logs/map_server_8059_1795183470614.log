@@ -1,0 +1,25 @@
+[INFO] [1795183470.680675316] [map_server]: 
+	map_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1795183470.680793861] [map_server]: Creating
+[INFO] [1795183470.781321230] [map_server]: Configuring
+[INFO] [1795183470.781364939] [map_io]: Loading yaml file: /opt/ros/humble/share/nav2_bringup/maps/turtlebot3_world.yaml
+[INFO] [1795183470.781564281] [map_io]: resolution: 0.05
+[INFO] [1795183470.781573668] [map_io]: origin[0]: -10
+[INFO] [1795183470.781575902] [map_io]: origin[1]: -10
+[INFO] [1795183470.781577916] [map_io]: origin[2]: 0
+[INFO] [1795183470.781580050] [map_io]: free_thresh: 0.196
+[INFO] [1795183470.781582053] [map_io]: occupied_thresh: 0.65
+[INFO] [1795183470.781584398] [map_io]: mode: trinary
+[INFO] [1795183470.781586471] [map_io]: negate: 0
+[INFO] [1795183470.781771327] [map_io]: Loading image_file: /opt/ros/humble/share/nav2_bringup/maps/turtlebot3_world.pgm
+[INFO] [1795183470.798033326] [map_io]: Read map /opt/ros/humble/share/nav2_bringup/maps/turtlebot3_world.pgm: 384 X 384 map @ 0.05 m/cell
+[INFO] [1795183470.831877548] [map_server]: Activating
+[INFO] [1795183470.832057234] [map_server]: Creating bond (map_server) to lifecycle manager.
+[INFO] [1795183573.485208142] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [1795183573.485316170] [map_server]: Running Nav2 LifecycleNode rcl preshutdown (map_server)
+[INFO] [1795183573.485422133] [map_server]: Deactivating
+[INFO] [1795183573.485441559] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[INFO] [1795183573.500864223] [map_server]: Cleaning up
+[INFO] [1795183573.500903384] [map_server]: Destroying bond (map_server) to lifecycle manager.

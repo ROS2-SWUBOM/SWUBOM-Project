@@ -125,3 +125,96 @@ Dedup과 Compact는 Prepared보다 입력 토큰 및 실행 시간이 낮게
 - 단일 입력 최적화 비교 결과를 일반화하지 않는다.
 - 독립 검증에서 확인된 수정 필요 사항은 실제 수정 및 재검증 전까지
   완료된 작업으로 표시하지 않는다.
+
+
+## 9. E5 Evidence 복원 및 독립 재검증 (2026-11-26)
+
+### E5 run_04 / run_05 재실행
+- 재희 CRG v3 수정본을 반영한 Stage 5 재실행 완료.
+- 입력 Stage 2, Stage 4, Runtime graph 해시 검증 통과.
+- 두 실행 모두 기존 그래프 Node 13개와 Edge 16개 보존.
+- 기존 누락 관계: run_04 9개, run_05 9개. 총 18개 복원 확인.
+- 복원된 관계는 `node_publishes_topic`, `node_subscribes_topic`, `topic_subscribed_by_node` 각 3개씩.
+- 두 실행 모두 Runtime Evidence 연결 관계 9개가 `CONFIRMED`, `RUNTIME_ONLY`로 판정됨.
+- Stage 5 실행 중 `nav2_bringup`의 권장 `rosdep` 필드 누락 경고 1건이 있었으나 결과 파일 생성은 정상 완료.
+
+### 검증 제한사항
+- run_04와 run_05의 IMU 원본 그래프 SHA-256이 동일함. 따라서 두 실행의 독립적인 원본 캡처 여부는 입증되지 않음.
+- Evidence 복원은 기록된 그래프와 입력 파일의 무결성 및 관계 연결을 기준으로 확인함.
+- 서로 다른 시점의 독립적인 실측 결과라고 확대 해석하지 않음.
+
+## 10. Baseline 및 Ablation 결과 통합
+
+### Dependency Baseline vs CRG
+- 총 18건: E2 6건, E3 6건, E5 6건.
+- Dependency Baseline은 18건 모두 `ASSOCIATED_WITH_CONTROL_PACKAGE`로 분류.
+- CRG는 `critical_interface_reachable` 12건, `verified_not_reachable` 6건으로 구분.
+- CRG 상태 및 점수는 archived 결과와 각각 18/18 일치.
+- Dependency Baseline은 인과적 도달성을 주장하지 않는 비교 기준임.
+
+### CRG Ablation
+- 총 24건: Consumer Binding 제거 12건, SDF Region Binding 제거 6건, Scoped Completeness 제거 6건.
+- Full CRG의 판정 24건은 Ablation 적용 후 모두 `graph_evidence_missing`으로 변경.
+- Consumer Binding 및 SDF Region Binding은 도달 가능 판정 사례에서, Scoped Completeness는 비도달 판정 사례에서 근거 기반 판정 유지에 기여함.
+- Ablation 결과는 구성요소 제거 시 근거 부족 상태로 전환됨을 보여주며, 각 요소의 독립적인 인과 효과로 과장하지 않음.
+
+### 해석상 제한
+- Baseline/Ablation은 현재 확보된 CSV 18건 및 24건 기준.
+- B1/B2/B3라는 명칭별 정의는 현재 확인된 자료에서 찾지 못했으므로 임의로 대응시키지 않음.
+
+## 11. CRG v3 최종 독립 평가 결과 반영 (2026-11-26)
+
+### 11.1 평가 환경 및 실행 결과
+- 평가 보고서: `experiments/week8/euna/docs/crg_v3_final_evaluation_report.md`
+- 평가 대상: B2(Pre-v3 CRG), B3(CRG v3 Final)
+- B3 최종 코드: `4974eae`
+- 독립 회귀 테스트: 55/55 PASS
+- B2 실행: 33/33 PASS
+- B3 실행: 33/33 PASS
+- 전체 실행: 66/66 PASS
+
+### 11.2 기존 분석 결과 및 Evidence 보존
+| 평가 항목 | 결과 |
+|---|---:|
+| Node 보존 | 33/33 (100%) |
+| 기존 Edge 보존 | 33/33 (100%) |
+| Finding 상태 보존 | 42/42 (100%) |
+| Finding 점수 보존 | 42/42 (100%) |
+| Edge Evidence 완전성 | 21,365/21,365 (100%) |
+| Locator 상태 | 21,836/21,836 (100%) |
+| Verified Relation Source Match | 6,342/6,342 (100%) |
+| Runtime Relation Match | 6,294/6,294 (100%) |
+| Stage4 Relation Match | 48/48 (100%) |
+| Best Path Evidence 완전성 | 54/54 (100%) |
+| Graph-Path Evidence Match | 234/234 (100%) |
+
+### 11.3 Ground Truth 기반 도달성 평가
+| 지표 | B2 | B3 |
+|---|---:|---:|
+| Precision | 100% | 100% |
+| Recall (positive abstention 포함) | 60% | 60% |
+| F1-score | 75% | 75% |
+| Selective Accuracy | 100% | 100% |
+| Decision Coverage | 66.67% | 66.67% |
+
+- B2와 B3의 도달성 판정 성능은 동일하게 측정되었다.
+- 따라서 CRG v3의 기여를 도달성 정확도 향상으로 해석하지 않는다.
+- 주요 기여는 기존 분석 결과 보존, Evidence 추적성 및 판정 근거의 일관성 확보에 있다.
+- CONFIRMED 도달성 Finding은 0/18이다. 모든 경로가 POSSIBLE로 평가되었으므로 실제 도달성이 확정되었다고 주장하지 않는다.
+
+### 11.4 민서 담당 통합 및 검증 사항
+- Stage5 결과 `stage5_impact.json`이 Stage 4.5 SCTS 실행 시 `--impact` 인자로 전달되는 것을 확인하였다.
+- 실제 SCTS 집계는 provenance 0.25, integrity 0.25, runtime_surface 0.20, behavior_evidence 0.15, dependency_completeness 0.10, impact_exposure 0.05의 가중치를 사용한다.
+- 위 가중치 합계는 1.0이다.
+- E7 run_01_with_consumer에서 Stage 4.5 SCTS 실제 집계를 실행하고 결과 파일을 생성하였다.
+- Stage2 입력은 Stage5 input_provenance의 stage2_sha256과 SHA256이 일치하는 원본을 사용하였다.
+- 대상 패키지 nav2_bringup의 통합 SCTS 점수는 0.4520이다.
+- 세부 점수: provenance 0.0000, integrity 0.0000, runtime_surface 1.0000, behavior_evidence 1.0000, dependency_completeness 1.0000, impact_exposure 0.0396.
+- 가중치: 0.25, 0.25, 0.20, 0.15, 0.10, 0.05이며 가중 합산 결과는 0.45198로, 표시 점수 0.4520과 일치한다.
+- 결과 파일: experiments/week7/minseo/crg_v3_integration/E7/run_01_with_consumer/scts_report.json
+- 이 결과는 E7 단일 실행의 패키지 점수이며, 전체 시나리오 평균이나 CRG v3 전체 성능으로 일반화하지 않는다.
+
+### 11.5 평가 범위 및 해석상 주의
+- 이번 독립 평가의 최종 비교 대상은 B2와 B3이다. 기존 Dependency Baseline 및 CRG v2 Ablation 자료를 B1 또는 CRG v3 Ablation 결과로 간주하지 않는다.
+- Evidence 완전성 100%는 Evidence가 평가 대상 관계에 연결되었다는 의미이며, 도달성 판정의 정확도가 100%라는 의미는 아니다.
+- LLM 설명 품질 점수와 CRG 도달성 평가지표는 서로 다른 평가 항목이므로 별도로 보고한다.

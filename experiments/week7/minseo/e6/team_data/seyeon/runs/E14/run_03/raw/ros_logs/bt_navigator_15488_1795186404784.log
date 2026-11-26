@@ -1,0 +1,29 @@
+[INFO] [1795186404.952061708] [bt_navigator]: 
+	bt_navigator lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1795186404.952453768] [bt_navigator]: Creating
+[INFO] [1795186405.539496765] [bt_navigator]: Configuring
+[INFO] [1795186408.809409040] [bt_navigator]: Activating
+[INFO] [1795186408.911284294] [bt_navigator]: Creating bond (bt_navigator) to lifecycle manager.
+[INFO] [1795186415.602082723] [bt_navigator]: Begin navigating from current location (-1.97, -0.51) to (1.50, -0.50)
+[WARN] [1795186429.343890765] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[INFO] [1795186429.412660625] [bt_navigator]: Goal succeeded
+[INFO] [1795186429.430164126] [bt_navigator]: Begin navigating from current location (1.28, -0.57) to (-2.00, -0.50)
+[INFO] [1795186451.340868160] [bt_navigator]: Goal succeeded
+[INFO] [1795186451.419373033] [bt_navigator]: Begin navigating from current location (-1.78, -0.55) to (1.50, -0.50)
+[INFO] [1795186464.579631309] [bt_navigator]: Goal succeeded
+[INFO] [1795186464.644206306] [bt_navigator]: Begin navigating from current location (1.28, -0.57) to (-2.00, -0.50)
+[INFO] [1795186485.704920495] [bt_navigator]: Goal succeeded
+[INFO] [1795186485.799089809] [bt_navigator]: Begin navigating from current location (-1.81, -0.59) to (1.50, -0.50)
+[INFO] [1795186498.909663687] [bt_navigator]: Goal succeeded
+[INFO] [1795186499.009763816] [bt_navigator]: Begin navigating from current location (1.28, -0.56) to (-2.00, -0.50)
+[INFO] [1795186505.782273232] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[INFO] [1795186505.782373168] [bt_navigator]: Goal canceled
+[INFO] [1795186506.847965340] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [1795186506.847998803] [bt_navigator]: Running Nav2 LifecycleNode rcl preshutdown (bt_navigator)
+[INFO] [1795186506.848071208] [bt_navigator]: Deactivating
+[INFO] [1795186506.848090624] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[INFO] [1795186506.862416509] [bt_navigator]: Cleaning up
+[INFO] [1795186509.101882694] [bt_navigator]: Completed Cleaning up
+[INFO] [1795186509.101940211] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.

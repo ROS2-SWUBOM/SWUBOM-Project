@@ -1,0 +1,20 @@
+{
+  "finding_origin": "REAL",
+  "scope": "explicit_configuration_file_only",
+  "recorded_at": "2026-11-20T23:53:24.405829+09:00",
+  "project_commit": "1798d1f93e8e1f7bda145c22b3aeba8047c456c6",
+  "working_tree_dirty": true,
+  "target_file": "/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+  "baseline_file": "/home/swubom/ros2_sbom_project/experiments/week5/_sealed/E1_original/nav2_params.yaml",
+  "baseline_sha256": "21f6a890657da341a854efce403c895304a3ebc1a8f91f466348e720f2641380",
+  "observed_sha256": "2031e820cb5279406f84f4e9093329b2cbe3bf7e6c33b98e65c5f6f0edfd6fb7",
+  "package_attribution": "caller-supplied; corroborate with recorded dpkg/launch evidence",
+  "scanner_sha256": "ace7b63dacabca7f3b62355b1c40f1ff31d19365cd022f9c1b4ed5509031a14f",
+  "integrity_status": "MISMATCH",
+  "finding_ids": [
+    "hash_mismatch",
+    "modified_known_package"
+  ],
+  "stage2_sha256": "c2955a68ac84d1db6ac17cee990086f2c0cba26cd8808e2b8bc171d81a76c4d4",
+  "stage4_sha256": "58cb7a65fe6f7155ded82385463c5ee8af8b94264f6a588ed7341f277761bdae"
+}

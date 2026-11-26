@@ -1,0 +1,29 @@
+[INFO] [1795183367.179524222] [lifecycle_manager_navigation]: Creating
+[INFO] [1795183367.189452395] [lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[INFO] [1795183367.246919641] [lifecycle_manager_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m
+[INFO] [1795183367.246968273] [lifecycle_manager_navigation]: [34m[1mConfiguring controller_server[0m[0m
+[INFO] [1795183367.323859920] [lifecycle_manager_navigation]: [34m[1mConfiguring smoother_server[0m[0m
+[INFO] [1795183367.527399065] [lifecycle_manager_navigation]: [34m[1mConfiguring planner_server[0m[0m
+[INFO] [1795183367.631029661] [lifecycle_manager_navigation]: [34m[1mConfiguring behavior_server[0m[0m
+[INFO] [1795183367.712749623] [lifecycle_manager_navigation]: [34m[1mConfiguring bt_navigator[0m[0m
+[INFO] [1795183367.818137248] [lifecycle_manager_navigation]: [34m[1mConfiguring waypoint_follower[0m[0m
+[INFO] [1795183367.837142178] [lifecycle_manager_navigation]: [34m[1mConfiguring velocity_smoother[0m[0m
+[INFO] [1795183367.848926955] [lifecycle_manager_navigation]: [34m[1mActivating controller_server[0m[0m
+[INFO] [1795183369.161845333] [lifecycle_manager_navigation]: Server controller_server connected with bond.
+[INFO] [1795183369.161887083] [lifecycle_manager_navigation]: [34m[1mActivating smoother_server[0m[0m
+[INFO] [1795183369.271863142] [lifecycle_manager_navigation]: Server smoother_server connected with bond.
+[INFO] [1795183369.271921985] [lifecycle_manager_navigation]: [34m[1mActivating planner_server[0m[0m
+[INFO] [1795183370.884108320] [lifecycle_manager_navigation]: Server planner_server connected with bond.
+[INFO] [1795183370.884166200] [lifecycle_manager_navigation]: [34m[1mActivating behavior_server[0m[0m
+[INFO] [1795183370.993110607] [lifecycle_manager_navigation]: Server behavior_server connected with bond.
+[INFO] [1795183370.993152397] [lifecycle_manager_navigation]: [34m[1mActivating bt_navigator[0m[0m
+[INFO] [1795183371.199296086] [lifecycle_manager_navigation]: Server bt_navigator connected with bond.
+[INFO] [1795183371.199419982] [lifecycle_manager_navigation]: [34m[1mActivating waypoint_follower[0m[0m
+[INFO] [1795183371.309467375] [lifecycle_manager_navigation]: Server waypoint_follower connected with bond.
+[INFO] [1795183371.309554473] [lifecycle_manager_navigation]: [34m[1mActivating velocity_smoother[0m[0m
+[INFO] [1795183371.417481669] [lifecycle_manager_navigation]: Server velocity_smoother connected with bond.
+[INFO] [1795183371.417527707] [lifecycle_manager_navigation]: [34m[1mManaged nodes are active[0m[0m
+[INFO] [1795183371.417534820] [lifecycle_manager_navigation]: [34m[1mCreating bond timer...[0m[0m
+[INFO] [1795183468.975569683] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [1795183468.975628970] [lifecycle_manager_navigation]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_navigation)
+[INFO] [1795183468.975711290] [lifecycle_manager_navigation]: [34m[1mTerminating bond timer...[0m[0m

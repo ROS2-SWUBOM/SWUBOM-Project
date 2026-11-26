@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "mappings": [
+    {
+      "basename": "nav2_params.yaml",
+      "consumer_package": "nav2_controller",
+      "consumer_node": "/controller_server",
+      "relationship": "configuration_consumed_by_node",
+      "confidence": 1.0,
+      "evidence": "E7/run_01/original_vs_observed.patch + applied_config.json; key-specific mapping for this run"
+    }
+  ]
+}

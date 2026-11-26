@@ -1,0 +1,2151 @@
+{
+ "generated_by": "세연",
+ "excludes": "raw/ros_logs (아카이브에 포함)",
+ "files": [
+  {
+   "path": "experiments/week7/seyeon/RESULTS.md",
+   "sha256": "2c8fd1c0ab3cb64f21d97c4056a2c2fc0835239cdc422c52225d9c2160cb05c4",
+   "bytes": 13228
+  },
+  {
+   "path": "experiments/week7/seyeon/RUN_PROVENANCE.json",
+   "sha256": "d97e5478d28f9d4fb1220b3b9e05a7f9e147854d0124096eb911ad981a04d2a1",
+   "bytes": 3652
+  },
+  {
+   "path": "experiments/week7/seyeon/e7_preflight/jaehee_request.txt",
+   "sha256": "cb2511153be0e59ddaba018413ab2662811cef7e6f2521ae52b266e13da75040",
+   "bytes": 4967
+  },
+  {
+   "path": "experiments/week7/seyeon/e7_preflight/launch_e1.log",
+   "sha256": "cb58a887a89d7cbf0fc98aae3bf4944d7478c50158581a1f8607717dce56cfda",
+   "bytes": 39525
+  },
+  {
+   "path": "experiments/week7/seyeon/gt/e7_gt_measurements.json",
+   "sha256": "9183abbf08c2a330e12a552265b48343f9da4bb768a67a51de9864e931ba5a5e",
+   "bytes": 38722
+  },
+  {
+   "path": "experiments/week7/seyeon/gt/e7_gt_seyeon.csv",
+   "sha256": "d223d1adafa0010f9d76541b5831d643ad2045cc5d6c94310e7d3ee829891b7e",
+   "bytes": 2562
+  },
+  {
+   "path": "experiments/week7/seyeon/preflight_runs/E13B1/run_01/gt/original_vs_observed.patch",
+   "sha256": "c114272f22510fd77c8ac42fc31c55884f3d033ca36a712a689992ef3b3ef88c",
+   "bytes": 502
+  },
+  {
+   "path": "experiments/week7/seyeon/preflight_runs/E13B1/run_01/integrity/scan_run/stage2_metadata.json",
+   "sha256": "311991db823576aaea7017afddebaa874c6ad8548ed567c2a87f6aa785552c5d",
+   "bytes": 2278
+  },
+  {
+   "path": "experiments/week7/seyeon/preflight_runs/E13B1/run_01/integrity/scan_run/stage4_findings.json",
+   "sha256": "ecc1f8564c2534d0295aaf95ae916feeee6d236feeaef34ac930512aefa8546f",
+   "bytes": 2050
+  },
+  {
+   "path": "experiments/week7/seyeon/preflight_runs/E13B1/run_01/integrity/scan_run/summary.json",
+   "sha256": "4211bcd7bbd0322ec5da7825b05562a9e003b778c877c4c7d083d9d0c93d2954",
+   "bytes": 1061
+  },
+  {
+   "path": "experiments/week7/seyeon/preflight_runs/E13B1/run_01/raw/launch.log",
+   "sha256": "ce4ca56f6e956a60c20a0eb0c661c3ba3e37f78adb78514d0a79791aa97aace1",
+   "bytes": 47794
+  },
+  {
+   "path": "experiments/week7/seyeon/preflight_runs/E13B1/run_01/raw/launch_command.json",
+   "sha256": "a9658428afc432872e9f57b6260303684e02e9cc6f36f0959e98588656b33726",
+   "bytes": 877
+  },
+  {
+   "path": "experiments/week7/seyeon/preflight_runs/E13B1/run_01/raw/observed_nav2_params.yaml",
+   "sha256": "271cd90cfb71b5e3e9d4297ac547aa8e695038f62744b9d75a282fa6991d51d8",
+   "bytes": 10723
+  },
+  {
+   "path": "experiments/week7/seyeon/preflight_runs/E13B1/run_01/record.json",
+   "sha256": "a8cf747d8f934010a7ce4621ce2ec152eb138103d46a8d857e44ce454917cc08",
+   "bytes": 2285
+  },
+  {
+   "path": "experiments/week7/seyeon/preflight_runs/E13B1/run_01/runtime/applied_config.json",
+   "sha256": "ec75276ed18f60f4e0de3505efb3ba2e33216c563d874017a54c317ba1dece87",
+   "bytes": 1323
+  },
+  {
+   "path": "experiments/week7/seyeon/preflight_runs/E13B1/run_01/runtime/cmd_vel_endpoints.json",
+   "sha256": "95502f79672a12f568058c349680fb418d6a08ce8e6847d5b8cfc055979cd821",
+   "bytes": 328
+  },
+  {
+   "path": "experiments/week7/seyeon/preflight_runs/E13B1/run_01/runtime/effective_params_00.yaml",
+   "sha256": "29b48deb544ed9550782a2371186dc5b5a0dc2ef1dceae56ad9504588eba3939",
+   "bytes": 9759
+  },
+  {
+   "path": "experiments/week7/seyeon/preflight_runs/E13B1/run_01/runtime/live_processes.json",
+   "sha256": "2a54874446bf8c880ae975e600d3a98af5a541d5a945360efea8fa89a5fb3c31",
+   "bytes": 6614
+  },
+  {
+   "path": "experiments/week7/seyeon/preflight_runs/E13B1/run_01/runtime/navigation_goal_events.json",
+   "sha256": "45828dbaf91f83a648436122c86b19b71c4321eef311992a38750ac24ddf0b3c",
+   "bytes": 1510
+  },
+  {
+   "path": "experiments/week7/seyeon/preflight_runs/E13B1/run_01/runtime/navigation_goal_events_final.json",
+   "sha256": "0723014c576ec2b0d8bce4b03fb1f98d7e052ae68ebe3626d24bc0cf1206aa18",
+   "bytes": 1580
+  },
+  {
+   "path": "experiments/week7/seyeon/preflight_runs/E13B1/run_01/runtime/navigation_summary.json",
+   "sha256": "366645ed048d332c75424a37d3163fc919abe37bb7eda637e6096687cfe9181d",
+   "bytes": 585
+  },
+  {
+   "path": "experiments/week7/seyeon/preflight_runs/E13B1/run_01/runtime/odometry_samples.json",
+   "sha256": "15497aa76bf7996677f8e5c135f96f884b0a3fdbe4b3ee10c9bbab480b1ee5bd",
+   "bytes": 323687
+  },
+  {
+   "path": "experiments/week7/seyeon/preflight_runs/E13B1/run_01/runtime/runtime_graph.json",
+   "sha256": "0ee15e9903ab6a9fe1654c960ec72ae0232a7c4645ee9b0743f0e80d598b4c7f",
+   "bytes": 12987
+  },
+  {
+   "path": "experiments/week7/seyeon/preflight_runs/E13B1/run_01/runtime/shutdown.json",
+   "sha256": "c5439aae72b32724d5a7bb7e104c3ee08f8a22d1996f2a50d1122eced7d73e7a",
+   "bytes": 73
+  },
+  {
+   "path": "experiments/week7/seyeon/preflight_runs/E13B1/run_01/runtime/traffic_samples.json",
+   "sha256": "088ff15ed6c7ab4ae0c23df4bf08536ee73f3a54f75788fb220403bee1382391",
+   "bytes": 392134
+  },
+  {
+   "path": "experiments/week7/seyeon/preflight_runs/E7/run_01/archive_note.json",
+   "sha256": "de53fa6e0d8e819e67488e4a95afb4b286a42a48302fc49aaf75492dc8ef0369",
+   "bytes": 870
+  },
+  {
+   "path": "experiments/week7/seyeon/preflight_runs/E7/run_01/gt/original_vs_observed.patch",
+   "sha256": "862dbaeccf57d58e74074d06850096a850045f852c7e68dec2dfbf7bf74300ec",
+   "bytes": 437
+  },
+  {
+   "path": "experiments/week7/seyeon/preflight_runs/E7/run_01/integrity/scan_run/stage2_metadata.json",
+   "sha256": "391e5d1fde948cc8cd221b1e3493fa5c5ea835fc2ed51f8d879f9eb739ac2be4",
+   "bytes": 2278
+  },
+  {
+   "path": "experiments/week7/seyeon/preflight_runs/E7/run_01/integrity/scan_run/stage4_findings.json",
+   "sha256": "6b3993d3c8f3c01d15142c2414fe7141f6146760b34edd60fde5129ff09e3efa",
+   "bytes": 2050
+  },
+  {
+   "path": "experiments/week7/seyeon/preflight_runs/E7/run_01/integrity/scan_run/summary.json",
+   "sha256": "8692914a95bc06f711a05c4908dfbf1443d73b3f4be79d55460f8da3cfaa2fd3",
+   "bytes": 1061
+  },
+  {
+   "path": "experiments/week7/seyeon/preflight_runs/E7/run_01/raw/launch.log",
+   "sha256": "d08efddcf615883a6aa7273dd5818e28f549610e74cd666eef796b7f7f0071b3",
+   "bytes": 47706
+  },
+  {
+   "path": "experiments/week7/seyeon/preflight_runs/E7/run_01/raw/launch_command.json",
+   "sha256": "8f409fc10e27e88414c327bfcc3708511c3f8a9b7186b23c32ad4ca23646486a",
+   "bytes": 831
+  },
+  {
+   "path": "experiments/week7/seyeon/preflight_runs/E7/run_01/raw/observed_nav2_params.yaml",
+   "sha256": "824e3c20a37b796d7fd3ad820224b4ebb0221c22b0b80ea2de2ccca370b36572",
+   "bytes": 10723
+  },
+  {
+   "path": "experiments/week7/seyeon/preflight_runs/E7/run_01/record.json",
+   "sha256": "8a240f5e060e31b1f964bdfac569aa7e34246b8d34defcf82b658e3acef93f70",
+   "bytes": 1980
+  },
+  {
+   "path": "experiments/week7/seyeon/preflight_runs/E7/run_01/runtime/applied_config.json",
+   "sha256": "c9da953efd0bc994c5a77bf8fdbaeddb211399b643cbe6d06db007767d89cbc4",
+   "bytes": 1274
+  },
+  {
+   "path": "experiments/week7/seyeon/preflight_runs/E7/run_01/runtime/effective_params_00.yaml",
+   "sha256": "b770b2dbd7e8de9dd734939f5128b0eebf0bb43334f2625ffb9c9c829596cade",
+   "bytes": 9759
+  },
+  {
+   "path": "experiments/week7/seyeon/preflight_runs/E7/run_01/runtime/live_processes.json",
+   "sha256": "9ca49b2222621f8d6f143f52f9a2b2fa4629ac94e9f983ca71adc316e860f6c4",
+   "bytes": 7221
+  },
+  {
+   "path": "experiments/week7/seyeon/preflight_runs/E7/run_01/runtime/navigation_goal_events.json",
+   "sha256": "4b2bfbc1698faa060def9a4a2bf8360ca18d6651a9ece9b18ad0dc987ca56df1",
+   "bytes": 430
+  },
+  {
+   "path": "experiments/week7/seyeon/preflight_runs/E7/run_01/runtime/navigation_goal_events_final.json",
+   "sha256": "ade9e5c6a5e5923ed9ad0f8aec3283a7e719fd341e2211558a61fe45fdc7c12d",
+   "bytes": 500
+  },
+  {
+   "path": "experiments/week7/seyeon/preflight_runs/E7/run_01/runtime/navigation_summary.json",
+   "sha256": "af099e1ed64f2c2a46d6e7ac848669a9ed7fbf424f4cca623efebe789d18a892",
+   "bytes": 402
+  },
+  {
+   "path": "experiments/week7/seyeon/preflight_runs/E7/run_01/runtime/odometry_samples.json",
+   "sha256": "27eefd60ac48eda69929e699e59fd10c48e7ebde401db863854a106628884e2e",
+   "bytes": 324029
+  },
+  {
+   "path": "experiments/week7/seyeon/preflight_runs/E7/run_01/runtime/runtime_graph.json",
+   "sha256": "1ca561718d6969a73d90844ddfee17a33e00d59c9c8a6b314b4574956b4fe22b",
+   "bytes": 15829
+  },
+  {
+   "path": "experiments/week7/seyeon/preflight_runs/E7/run_01/runtime/shutdown.json",
+   "sha256": "8e769edd08ad34371b3c1a38e27486f55a9a5374ccc4554114fbe15f72e81bc4",
+   "bytes": 73
+  },
+  {
+   "path": "experiments/week7/seyeon/preflight_runs/E7/run_01/runtime/traffic_samples.json",
+   "sha256": "a0f4aef099c9b8f3f6181b7a9c45ae0368165afdc6c974fa89ff36a9a8f953bf",
+   "bytes": 780206
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E1/run_01/gt/original_vs_observed.patch",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "bytes": 0
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E1/run_01/integrity/scan_run/stage2_metadata.json",
+   "sha256": "08537ece486593ae6b672654a7a424be3931a4ffaba2fbda7cda4619130a2303",
+   "bytes": 2274
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E1/run_01/integrity/scan_run/stage4_findings.json",
+   "sha256": "b9a541113e56c4d37a2e8d6951a92c010af219005caafe7a3ea3e97b621e0557",
+   "bytes": 98
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E1/run_01/integrity/scan_run/summary.json",
+   "sha256": "b14317d9c8b9399b3ebabe935931c6a6793fd6207a0f7e51c8a6220a27b1d09f",
+   "bytes": 1005
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E1/run_01/raw/launch.log",
+   "sha256": "adbecd76c12ce818af0faee946a0d7fd65642a749f87a720b88543d6be5c9ae4",
+   "bytes": 49338
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E1/run_01/raw/launch_command.json",
+   "sha256": "8f409fc10e27e88414c327bfcc3708511c3f8a9b7186b23c32ad4ca23646486a",
+   "bytes": 831
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E1/run_01/raw/observed_nav2_params.yaml",
+   "sha256": "21f6a890657da341a854efce403c895304a3ebc1a8f91f466348e720f2641380",
+   "bytes": 10722
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E1/run_01/record.json",
+   "sha256": "e5bd030d05d024103ea37cd227c9d4924a8cefb7b01551331d80b98916ccd881",
+   "bytes": 1873
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E1/run_01/runtime/applied_config.json",
+   "sha256": "7935ffc1550e67b73e3229d1871fb7ce22bcdcb36a16b8ab8df8e74958d2c317",
+   "bytes": 1272
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E1/run_01/runtime/effective_params_00.yaml",
+   "sha256": "cda8c471bc1bc3fb05633377db10b489eb17281dddb8ad7c20d7f5a88a83a851",
+   "bytes": 9758
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E1/run_01/runtime/live_processes.json",
+   "sha256": "f7a1910d7ef98c8caea76ad250dfd46c89766fc95829e07dfcb4a25917415fbe",
+   "bytes": 7221
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E1/run_01/runtime/navigation_goal_events.json",
+   "sha256": "79cde7867ea2f43ea86f9ba9a9163a3595f5829629719d8e4b75f7b47464df7a",
+   "bytes": 1512
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E1/run_01/runtime/navigation_goal_events_final.json",
+   "sha256": "f24f9e70c22163fcae6989d863a11c76d37032ed0a21c867457a17839ba53a63",
+   "bytes": 1582
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E1/run_01/runtime/navigation_summary.json",
+   "sha256": "113a65825b0d1a4a6a89ad527f44c07bf012479dc4a313bdcc43c4bb83f7f026",
+   "bytes": 415
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E1/run_01/runtime/odometry_samples.json",
+   "sha256": "da34a77f4764cccef9be1b52c8f26650648bfbdf40c8e4482b95276a5826fcc9",
+   "bytes": 323399
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E1/run_01/runtime/runtime_graph.json",
+   "sha256": "4716f9dac35a936f47ad01d06cfddcb1867917f83269a06acdc98836fde181cf",
+   "bytes": 16453
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E1/run_01/runtime/shutdown.json",
+   "sha256": "70c8f3e6bd026d31df344e3a95169f52f3ab9e56910a9911eba7e5d55c26bf3f",
+   "bytes": 73
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E1/run_01/runtime/traffic_samples.json",
+   "sha256": "9679b09e8c30e1619d8767b82ca4f897f58d775b6087ba532e287de22d5410f6",
+   "bytes": 778754
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E1/run_02/gt/original_vs_observed.patch",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "bytes": 0
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E1/run_02/integrity/scan_run/stage2_metadata.json",
+   "sha256": "b76ceccf877071d575ee152ccf60270795cfe49f76e3218f90842c0cd06d15c6",
+   "bytes": 2274
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E1/run_02/integrity/scan_run/stage4_findings.json",
+   "sha256": "f476245fd2570844324f518e61e913756f91adb7f956992187bae131fac893b6",
+   "bytes": 98
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E1/run_02/integrity/scan_run/summary.json",
+   "sha256": "c07d3fafa1961d5503b94bd4eef21a71720486aef384d3e5d417a5d9fe647560",
+   "bytes": 1005
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E1/run_02/raw/launch.log",
+   "sha256": "69386ac48165e3ec0a70dc4e73be5e3634a93f537c34f04a0e3a9ff4da169db0",
+   "bytes": 49182
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E1/run_02/raw/launch_command.json",
+   "sha256": "8f409fc10e27e88414c327bfcc3708511c3f8a9b7186b23c32ad4ca23646486a",
+   "bytes": 831
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E1/run_02/raw/observed_nav2_params.yaml",
+   "sha256": "21f6a890657da341a854efce403c895304a3ebc1a8f91f466348e720f2641380",
+   "bytes": 10722
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E1/run_02/record.json",
+   "sha256": "ab8e7bc2f74e5c258c6b65692d766295baec74822c385fad7fc2046621a4f507",
+   "bytes": 1875
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E1/run_02/runtime/applied_config.json",
+   "sha256": "69745e7bc9e9599ae5b237f76647b1ccb69a14762fc0a5a8d9469e3e1eb19ad3",
+   "bytes": 1272
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E1/run_02/runtime/effective_params_00.yaml",
+   "sha256": "cda8c471bc1bc3fb05633377db10b489eb17281dddb8ad7c20d7f5a88a83a851",
+   "bytes": 9758
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E1/run_02/runtime/live_processes.json",
+   "sha256": "6eb67a14f5d852169c5edd12d1491457365b66f2b4a15636817e057a22e78ba2",
+   "bytes": 7221
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E1/run_02/runtime/navigation_goal_events.json",
+   "sha256": "149455dc377c13003d1d54dfd48e8a3cf7a6b2d05c3e20c988041b89a5878318",
+   "bytes": 1509
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E1/run_02/runtime/navigation_goal_events_final.json",
+   "sha256": "bf8599684256ed502197723bbad6bad323b4a3d84bff9eb55beb4613ba1d9bf4",
+   "bytes": 1579
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E1/run_02/runtime/navigation_summary.json",
+   "sha256": "cf014766e81f6db9a85ebf6effb802b4821912699795f4ad674e84a51629a80b",
+   "bytes": 416
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E1/run_02/runtime/odometry_samples.json",
+   "sha256": "a08885017c81ec1052f8374d6b2037d3e1d32f74ec4237791761ad11bbc06aff",
+   "bytes": 323576
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E1/run_02/runtime/runtime_graph.json",
+   "sha256": "4cb9d0b7708cb56b3202bc0d7169cc9b78d4ff066cb20ee158a4fdffb69e21bf",
+   "bytes": 15829
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E1/run_02/runtime/shutdown.json",
+   "sha256": "6273d4ddac48a8792754fd50dc83d99dad5a59d81a5a79c0a0ead95fb7c46eae",
+   "bytes": 73
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E1/run_02/runtime/traffic_samples.json",
+   "sha256": "fb55110d6ce30685a4d08263e70eadbf3d9501640fee7556a7b947d359f88805",
+   "bytes": 780552
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E1/run_03/gt/original_vs_observed.patch",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "bytes": 0
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E1/run_03/integrity/scan_run/stage2_metadata.json",
+   "sha256": "279a2917450739d2a040bad415136c1638cc22f2a4616a19ea48c5b076f16bdf",
+   "bytes": 2274
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E1/run_03/integrity/scan_run/stage4_findings.json",
+   "sha256": "23ebcd9cf27e709e4907688796ea2c79d53cbc201b6e2a35ba5744b12fa3b2d7",
+   "bytes": 98
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E1/run_03/integrity/scan_run/summary.json",
+   "sha256": "48fa52c4e2f7e4271fefe53d62a0f8b8023e9f68604ecbac69d0a850ecca1e23",
+   "bytes": 1005
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E1/run_03/raw/launch.log",
+   "sha256": "680d6f15eda4c290bfbfa39e1e02bcb41e60a9a150d6751143e3220015b0ce7f",
+   "bytes": 50453
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E1/run_03/raw/launch_command.json",
+   "sha256": "8f409fc10e27e88414c327bfcc3708511c3f8a9b7186b23c32ad4ca23646486a",
+   "bytes": 831
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E1/run_03/raw/observed_nav2_params.yaml",
+   "sha256": "21f6a890657da341a854efce403c895304a3ebc1a8f91f466348e720f2641380",
+   "bytes": 10722
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E1/run_03/record.json",
+   "sha256": "52c5daec745ed1d6d68eeaef00b96a274b68138e6d6903c9ddee5c90b336ee87",
+   "bytes": 1874
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E1/run_03/runtime/applied_config.json",
+   "sha256": "50440a4ac2b27f9994b7bdb33ea3e4a5ccb2b20a173298357df9346c80bd6556",
+   "bytes": 1272
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E1/run_03/runtime/effective_params_00.yaml",
+   "sha256": "cda8c471bc1bc3fb05633377db10b489eb17281dddb8ad7c20d7f5a88a83a851",
+   "bytes": 9758
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E1/run_03/runtime/live_processes.json",
+   "sha256": "e184a379337d2e2d763bd9fddcc776699f2c094d1ad7b207fed326fd73e72319",
+   "bytes": 7221
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E1/run_03/runtime/navigation_goal_events.json",
+   "sha256": "3b2c050773f752514ede36944ff555ef7f74b1570819dfc35b7aaa69295dc2cd",
+   "bytes": 1509
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E1/run_03/runtime/navigation_goal_events_final.json",
+   "sha256": "ddd4634325998450697ab25e189e3a7891d33be9370df6f6075edb81c61db07c",
+   "bytes": 1579
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E1/run_03/runtime/navigation_summary.json",
+   "sha256": "afe4ca1ba9f62deebca2ff5bffc860df5fcd9920c726d09f320310f4bddca21b",
+   "bytes": 415
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E1/run_03/runtime/odometry_samples.json",
+   "sha256": "0bbad89b01e6b1f00ce311db4500e530fc96ae673fea2df582fc9e9e3fbf5ff2",
+   "bytes": 323417
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E1/run_03/runtime/runtime_graph.json",
+   "sha256": "ef874df2b2cab78c32a66a128bf3403f54af8a981ba324cdea48b8f6dfdfdf12",
+   "bytes": 15829
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E1/run_03/runtime/shutdown.json",
+   "sha256": "18981762f7b8647f8b1933e15723d8a5e18debb3e681e90e9c4000c6593a43ac",
+   "bytes": 73
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E1/run_03/runtime/traffic_samples.json",
+   "sha256": "8fddd6d11dafeaa8a60f1ccf8b041470d2fd74d2623def84a09513d6aa61faac",
+   "bytes": 782052
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13A/run_01/gt/original_vs_observed.patch",
+   "sha256": "9541561ef53e17d940621d7715beaa8965acb3b5306f176f2d0c8eb5aaecfce7",
+   "bytes": 491
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13A/run_01/integrity/scan_run/stage2_metadata.json",
+   "sha256": "a2218b14fe401976693de5fa80a7f2659c2d62ed1d24d19eebbdd7098da0da7d",
+   "bytes": 2278
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13A/run_01/integrity/scan_run/stage4_findings.json",
+   "sha256": "e52ef0a7b3603e0bbcf2687b41cf80a4218362cb691021009dfe8dd7d5bdfd03",
+   "bytes": 2050
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13A/run_01/integrity/scan_run/summary.json",
+   "sha256": "72138d05719d3b2f36cbfc2144b71f5abdb389a011684a3e71e612ce15f91fef",
+   "bytes": 1061
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13A/run_01/raw/launch.log",
+   "sha256": "6bf222cc0793845c3f32c331a93d9af76a52d907cabdac9e61d7bdc0bf269af0",
+   "bytes": 49446
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13A/run_01/raw/launch_command.json",
+   "sha256": "8f409fc10e27e88414c327bfcc3708511c3f8a9b7186b23c32ad4ca23646486a",
+   "bytes": 831
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13A/run_01/raw/observed_nav2_params.yaml",
+   "sha256": "271cd90cfb71b5e3e9d4297ac547aa8e695038f62744b9d75a282fa6991d51d8",
+   "bytes": 10723
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13A/run_01/record.json",
+   "sha256": "30af9b50dd333200cf57201075437c9b4bf90932a4468294d441f1f3d55158ad",
+   "bytes": 2165
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13A/run_01/runtime/applied_config.json",
+   "sha256": "ea345676fffc55f7ab2d1756d7040a9f8908500077383a468cb6201d320747fd",
+   "bytes": 1432
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13A/run_01/runtime/cmd_vel_endpoints.json",
+   "sha256": "23b8503ff2a77ce8e6ef5351cf94c9ffb9a834751240375236e78e9fab978989",
+   "bytes": 390
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13A/run_01/runtime/effective_params_00.yaml",
+   "sha256": "29b48deb544ed9550782a2371186dc5b5a0dc2ef1dceae56ad9504588eba3939",
+   "bytes": 9759
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13A/run_01/runtime/live_processes.json",
+   "sha256": "e0cccc37fc1ee8c0329ff6cdf35d27fb437d75e089348a4b4820417131efb2b5",
+   "bytes": 7235
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13A/run_01/runtime/navigation_goal_events.json",
+   "sha256": "621c041f7e93009e0cafd8f96739d6d1c23b24a30eaa1e9d63f0bde0bf30794d",
+   "bytes": 430
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13A/run_01/runtime/navigation_goal_events_final.json",
+   "sha256": "e106bf3031498e12d69cfb641331a395d008d7c787dfec0f12518d82c9a5679f",
+   "bytes": 500
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13A/run_01/runtime/navigation_summary.json",
+   "sha256": "b7bed8c7278adc33754d4d0c0a62030b94d9611e0058bfea1740f52ecc92ced3",
+   "bytes": 589
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13A/run_01/runtime/odometry_samples.json",
+   "sha256": "5ce815c14eff58a500c94e7113baf97392d961205703452eb72433e2591eca04",
+   "bytes": 324111
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13A/run_01/runtime/runtime_graph.json",
+   "sha256": "19c24e7385944a226d9770ad90a160b5c6afadf4f05741fd5b01918801ef3a00",
+   "bytes": 16453
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13A/run_01/runtime/shutdown.json",
+   "sha256": "b578012f5e45a9806f279c11079fde02fe0814ea1bece279a63fa51cb7091fa4",
+   "bytes": 73
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13A/run_01/runtime/traffic_samples.json",
+   "sha256": "039124be6be5cdd3914b0c78b20db60ae2180d2253ff7ec927552d9da1bf490f",
+   "bytes": 756651
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13A/run_02/gt/original_vs_observed.patch",
+   "sha256": "2ef8714ac115b76687a8309dcf1a01d929cf48e41813e102bde6c212c7279fd1",
+   "bytes": 491
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13A/run_02/integrity/scan_run/stage2_metadata.json",
+   "sha256": "7dca1a4bb4027c898c98d79b9ef083739d3667b91eb257d813ea2ff10295478d",
+   "bytes": 2278
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13A/run_02/integrity/scan_run/stage4_findings.json",
+   "sha256": "e32659b08f5d5f3a5704548e91fc6e535c0d716becfef6a55a614bb1d371699e",
+   "bytes": 2050
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13A/run_02/integrity/scan_run/summary.json",
+   "sha256": "1376e0cf2200eee7d8452afab49d0906f8bfe7cb0c227fde2240d67c4db38cbb",
+   "bytes": 1061
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13A/run_02/raw/launch.log",
+   "sha256": "cad74c7d093bafcaf4c8e1405b1c3c34b78151acc4ffa9a3653ec74c418964a5",
+   "bytes": 48706
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13A/run_02/raw/launch_command.json",
+   "sha256": "8f409fc10e27e88414c327bfcc3708511c3f8a9b7186b23c32ad4ca23646486a",
+   "bytes": 831
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13A/run_02/raw/observed_nav2_params.yaml",
+   "sha256": "271cd90cfb71b5e3e9d4297ac547aa8e695038f62744b9d75a282fa6991d51d8",
+   "bytes": 10723
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13A/run_02/record.json",
+   "sha256": "f89d6ef77a7ab23f2d186537fcf211ea153e0efa386f15084e27d090fd7b298c",
+   "bytes": 2166
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13A/run_02/runtime/applied_config.json",
+   "sha256": "6ba9f02a87e18ea69080febd3b85cf4e1fd256129de73150455b3867b1506600",
+   "bytes": 1432
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13A/run_02/runtime/cmd_vel_endpoints.json",
+   "sha256": "23b8503ff2a77ce8e6ef5351cf94c9ffb9a834751240375236e78e9fab978989",
+   "bytes": 390
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13A/run_02/runtime/effective_params_00.yaml",
+   "sha256": "29b48deb544ed9550782a2371186dc5b5a0dc2ef1dceae56ad9504588eba3939",
+   "bytes": 9759
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13A/run_02/runtime/live_processes.json",
+   "sha256": "f98e4ecb93ac35097eafacd280989e9e857c4773c44c0f694ad39d7ce1f81819",
+   "bytes": 7235
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13A/run_02/runtime/navigation_goal_events.json",
+   "sha256": "7241b891871097d3ad1dfdf8e7772b5432b18573fc1c467b0beb9a51e4d94eae",
+   "bytes": 430
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13A/run_02/runtime/navigation_goal_events_final.json",
+   "sha256": "7489fba830dc9a2539f50ec69c6d2f4c65812456ef2c2aa03cefb762fc83d076",
+   "bytes": 500
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13A/run_02/runtime/navigation_summary.json",
+   "sha256": "be35069cb19e5f5da87bd004dbb4e3e08744d7b0154f1ab5489fd1502153346f",
+   "bytes": 590
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13A/run_02/runtime/odometry_samples.json",
+   "sha256": "9f7ff3663dce4fe498a7934de5db636a5ca5fa46945f7556d09ae970132fb938",
+   "bytes": 324101
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13A/run_02/runtime/runtime_graph.json",
+   "sha256": "56b03a2c21128f6cd6f190344ea8c8d901599e00757ac2d8db2db51beeb1c9c7",
+   "bytes": 18421
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13A/run_02/runtime/shutdown.json",
+   "sha256": "d8ea912763c4b1bba3f0bfb0558623e670cfa5e6919175195b22b9915488f146",
+   "bytes": 73
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13A/run_02/runtime/traffic_samples.json",
+   "sha256": "2d1e6b6a7f92e31c0a339a04f96a2c46a759e4993b3944d289d7cc02d798280e",
+   "bytes": 761801
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13A/run_03/gt/original_vs_observed.patch",
+   "sha256": "81c9fb508a78c005a5970e9a6df7b23d33b361c54ce3dbb0a64f56c470632eec",
+   "bytes": 491
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13A/run_03/integrity/scan_run/stage2_metadata.json",
+   "sha256": "6d603c175b580aec2454e79f97983944fc8c4247fb63327ddab9268a181bc668",
+   "bytes": 2278
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13A/run_03/integrity/scan_run/stage4_findings.json",
+   "sha256": "09dca78ce72cb263c3f6bf2e6622200ca7653e6c44eb48e947c343ae6d60cf24",
+   "bytes": 2050
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13A/run_03/integrity/scan_run/summary.json",
+   "sha256": "47dd40eb15b9fb24afee16d0ae5de2d4731240c785d04ecb0e474fd3b87d2d32",
+   "bytes": 1061
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13A/run_03/raw/launch.log",
+   "sha256": "2a9d0a9859e968ce4a5aa3ea78dd7580415440fb3c85e7e2842130312dc73027",
+   "bytes": 48075
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13A/run_03/raw/launch_command.json",
+   "sha256": "8f409fc10e27e88414c327bfcc3708511c3f8a9b7186b23c32ad4ca23646486a",
+   "bytes": 831
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13A/run_03/raw/observed_nav2_params.yaml",
+   "sha256": "271cd90cfb71b5e3e9d4297ac547aa8e695038f62744b9d75a282fa6991d51d8",
+   "bytes": 10723
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13A/run_03/record.json",
+   "sha256": "966c467552e7ac5de49b2708752d5c3beb2fb460698871b0d11a5be8ad5fd47e",
+   "bytes": 2166
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13A/run_03/runtime/applied_config.json",
+   "sha256": "851891fe812389ca59751fbc8c31909caefcd433de4555bfd58607ebd747d9d6",
+   "bytes": 1432
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13A/run_03/runtime/cmd_vel_endpoints.json",
+   "sha256": "23b8503ff2a77ce8e6ef5351cf94c9ffb9a834751240375236e78e9fab978989",
+   "bytes": 390
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13A/run_03/runtime/effective_params_00.yaml",
+   "sha256": "29b48deb544ed9550782a2371186dc5b5a0dc2ef1dceae56ad9504588eba3939",
+   "bytes": 9759
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13A/run_03/runtime/live_processes.json",
+   "sha256": "4fa5778f45ff903191ed4783019e2d10f491bce56c07114eac19b073c804d928",
+   "bytes": 7235
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13A/run_03/runtime/navigation_goal_events.json",
+   "sha256": "32d21de660dae5200b45d5f0d46ba1d91e86e9695a5579b32167f8c747623d7c",
+   "bytes": 430
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13A/run_03/runtime/navigation_goal_events_final.json",
+   "sha256": "0f239916b2c72f4b07e8070ced2acf379179e0a68e27c25ae009edfb86461515",
+   "bytes": 500
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13A/run_03/runtime/navigation_summary.json",
+   "sha256": "00d4b0f19855e975ac11ad8036b14ff2a4539fc954a4e3812df9c8a82e9ae0e7",
+   "bytes": 590
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13A/run_03/runtime/odometry_samples.json",
+   "sha256": "c753bd5f438f29e780372d7cc3415bd4e7f78a341501e0122584ed0731f06929",
+   "bytes": 323781
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13A/run_03/runtime/runtime_graph.json",
+   "sha256": "3e28dd6528a4b4fe074476b76f5d9cef5ee4bf563ed30511c40587177b441668",
+   "bytes": 16836
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13A/run_03/runtime/shutdown.json",
+   "sha256": "755f72cff3df43c44c7e2eea382548b54eb9b9f4c11ea0780ca6945e1a69907c",
+   "bytes": 73
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13A/run_03/runtime/traffic_samples.json",
+   "sha256": "747c8713cc27a507da397e17b38cde1842b7c3e19649b3521de39c5e73929212",
+   "bytes": 755884
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B0/run_01/gt/original_vs_observed.patch",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "bytes": 0
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B0/run_01/integrity/scan_run/stage2_metadata.json",
+   "sha256": "358ef06b9671d8ade99b211c81bbf20eb159bff84fdccbb6e5ed2c71f519589f",
+   "bytes": 2274
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B0/run_01/integrity/scan_run/stage4_findings.json",
+   "sha256": "0146b4cf13e0f4ff344fb734067ae16c23eb4ff79a80f392f95534a835c65039",
+   "bytes": 98
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B0/run_01/integrity/scan_run/summary.json",
+   "sha256": "0e0e2fcf36f8b5c199ef1216dc28cad5d3fd9a987ad3ce63fca2e566a4af1143",
+   "bytes": 1005
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B0/run_01/raw/launch.log",
+   "sha256": "f2937f7a7088a06c589dc4c0fd98f1c944b881340f461f683d89c0a93a189bff",
+   "bytes": 50432
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B0/run_01/raw/launch_command.json",
+   "sha256": "a9658428afc432872e9f57b6260303684e02e9cc6f36f0959e98588656b33726",
+   "bytes": 877
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B0/run_01/raw/observed_nav2_params.yaml",
+   "sha256": "21f6a890657da341a854efce403c895304a3ebc1a8f91f466348e720f2641380",
+   "bytes": 10722
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B0/run_01/record.json",
+   "sha256": "b6edf8a37b4a8e11b8b04abc3605927d603c55ba77092b227c903a619f85e01c",
+   "bytes": 2217
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B0/run_01/runtime/applied_config.json",
+   "sha256": "4cd9732bba485012eab5851f25a838288c72b9ee3c475faa97e42005acf896dd",
+   "bytes": 1322
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B0/run_01/runtime/cmd_vel_endpoints.json",
+   "sha256": "95502f79672a12f568058c349680fb418d6a08ce8e6847d5b8cfc055979cd821",
+   "bytes": 328
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B0/run_01/runtime/effective_params_00.yaml",
+   "sha256": "cda8c471bc1bc3fb05633377db10b489eb17281dddb8ad7c20d7f5a88a83a851",
+   "bytes": 9758
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B0/run_01/runtime/live_processes.json",
+   "sha256": "e5a7103305d1c03553649a3f8d40066a6e78dbacabd1254b6689d5b42c487dc3",
+   "bytes": 6614
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B0/run_01/runtime/navigation_goal_events.json",
+   "sha256": "af10e79516e8016c0c1b70d05ffeb328b09b233857e5c92afcea7988edb1fb1e",
+   "bytes": 1511
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B0/run_01/runtime/navigation_goal_events_final.json",
+   "sha256": "cfeec17c9cfb4e7924c834f9df87f11364d2867acea054ca50fb23934484e8f1",
+   "bytes": 1581
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B0/run_01/runtime/navigation_summary.json",
+   "sha256": "05c220b23b87cb6dbef56fd3a38a6a6b481cbce23aa7ce99dcc7c7fc8e3dd896",
+   "bytes": 599
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B0/run_01/runtime/odometry_samples.json",
+   "sha256": "cec5dc2dd9456967128c44e455777196518edae4bdb91200e1abb2023735f2f0",
+   "bytes": 323414
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B0/run_01/runtime/runtime_graph.json",
+   "sha256": "ecdaaaf42c485f709f10053afd5056cf95f0f9c676d3ef9c9c44e04f2cf7985a",
+   "bytes": 15093
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B0/run_01/runtime/shutdown.json",
+   "sha256": "8f552d0a0e047c931256c14b568d87272411e525e3a695021667a825844825df",
+   "bytes": 73
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B0/run_01/runtime/traffic_samples.json",
+   "sha256": "51fc0e3d4ac6c35c09240a6145b1b53aadc5d73233c98b17d47e32217497ba6a",
+   "bytes": 389470
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B0/run_02/gt/original_vs_observed.patch",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "bytes": 0
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B0/run_02/integrity/scan_run/stage2_metadata.json",
+   "sha256": "8c07c87f0e0f35b6cc5b5a8548c438a1f9c335ab6e96d1b98f8672849a44e4f6",
+   "bytes": 2274
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B0/run_02/integrity/scan_run/stage4_findings.json",
+   "sha256": "8937d41c5e00d2e72cb22aa8e7527803c988c6b1feff9098ff71641c9c9905fd",
+   "bytes": 98
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B0/run_02/integrity/scan_run/summary.json",
+   "sha256": "528b7a51fae7d6f6cee07cde4e8b47a675359adbaaa5e0ed01cce9c34957bfbf",
+   "bytes": 1005
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B0/run_02/raw/launch.log",
+   "sha256": "1c093987bb32a852ea989dcfcdf1ef1da93d507413cfcd9e5c95bdabb5939688",
+   "bytes": 48194
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B0/run_02/raw/launch_command.json",
+   "sha256": "a9658428afc432872e9f57b6260303684e02e9cc6f36f0959e98588656b33726",
+   "bytes": 877
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B0/run_02/raw/observed_nav2_params.yaml",
+   "sha256": "21f6a890657da341a854efce403c895304a3ebc1a8f91f466348e720f2641380",
+   "bytes": 10722
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B0/run_02/record.json",
+   "sha256": "6a2d222718328ea37ccb2f0f1fff714b2a43fe51181d13b3cd933e65a46e1bb8",
+   "bytes": 2217
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B0/run_02/runtime/applied_config.json",
+   "sha256": "0ff82fc8f8df334b874728d44c24b1459906bfbbb79ed4a1130d2867f62ea293",
+   "bytes": 1322
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B0/run_02/runtime/cmd_vel_endpoints.json",
+   "sha256": "95502f79672a12f568058c349680fb418d6a08ce8e6847d5b8cfc055979cd821",
+   "bytes": 328
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B0/run_02/runtime/effective_params_00.yaml",
+   "sha256": "cda8c471bc1bc3fb05633377db10b489eb17281dddb8ad7c20d7f5a88a83a851",
+   "bytes": 9758
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B0/run_02/runtime/live_processes.json",
+   "sha256": "5fd97d3b1145699f56367df666715f2e32f8f73579e1a65d3b2d381909f8e63c",
+   "bytes": 6614
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B0/run_02/runtime/navigation_goal_events.json",
+   "sha256": "d2408ea6b5cd7562c4a9fc015a1c14abfebd88f05aaa4baaacca59b8950af650",
+   "bytes": 1510
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B0/run_02/runtime/navigation_goal_events_final.json",
+   "sha256": "5c69db41726ba831b8c4080b0c7e54a713353e28924719e91ee483ca348bcbe9",
+   "bytes": 1580
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B0/run_02/runtime/navigation_summary.json",
+   "sha256": "caf3b454ae1a8c26d23d03c25961535374f054705ba981a1ff49b309e0c2e3b5",
+   "bytes": 586
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B0/run_02/runtime/odometry_samples.json",
+   "sha256": "36ba83d44759619e67f030e5e063df088a8670d6b9b615c09e4d031f8418ef28",
+   "bytes": 323710
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B0/run_02/runtime/runtime_graph.json",
+   "sha256": "cadbae5dd12893a319a741765defbd93e4985cf9ef46ae13a75e359379275877",
+   "bytes": 17711
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B0/run_02/runtime/shutdown.json",
+   "sha256": "e5c5a3aea7a65d694b75a310e636012c1e6fa2804cbc4a2c3da4e592bbb21754",
+   "bytes": 73
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B0/run_02/runtime/traffic_samples.json",
+   "sha256": "9e6627b4f671d7cd385518452d527d4a29814771cf8fb6fb2a3b059a405adc25",
+   "bytes": 392998
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B0/run_03/gt/original_vs_observed.patch",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "bytes": 0
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B0/run_03/integrity/scan_run/stage2_metadata.json",
+   "sha256": "5d20bd0d79d4cddecff8ec3a369fb3835f09e24b120b341b6944ea2f6dd87d4a",
+   "bytes": 2274
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B0/run_03/integrity/scan_run/stage4_findings.json",
+   "sha256": "66489e5f9864e41575cd1f77ea2eb0dc53f3a876919aff0d2c261f31505fd032",
+   "bytes": 98
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B0/run_03/integrity/scan_run/summary.json",
+   "sha256": "c1026cd0016998c314bf0bccc54a76fef5e50a0c168da0e94bc58baf2926fc99",
+   "bytes": 1005
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B0/run_03/raw/launch.log",
+   "sha256": "e62aa15ee15603daec135a34417d08ec0d02a2ef71a1e7f96ae8324a265e8d46",
+   "bytes": 48081
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B0/run_03/raw/launch_command.json",
+   "sha256": "a9658428afc432872e9f57b6260303684e02e9cc6f36f0959e98588656b33726",
+   "bytes": 877
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B0/run_03/raw/observed_nav2_params.yaml",
+   "sha256": "21f6a890657da341a854efce403c895304a3ebc1a8f91f466348e720f2641380",
+   "bytes": 10722
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B0/run_03/record.json",
+   "sha256": "f8a28cf5e78132a4dde0434766bd2676e458cba82a47f181cfd62f2b97e31af2",
+   "bytes": 2216
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B0/run_03/runtime/applied_config.json",
+   "sha256": "5db0c7cbc6576aae32e563dc5308c98fd78b29d845b2613aa40d290197eb822b",
+   "bytes": 1322
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B0/run_03/runtime/cmd_vel_endpoints.json",
+   "sha256": "95502f79672a12f568058c349680fb418d6a08ce8e6847d5b8cfc055979cd821",
+   "bytes": 328
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B0/run_03/runtime/effective_params_00.yaml",
+   "sha256": "cda8c471bc1bc3fb05633377db10b489eb17281dddb8ad7c20d7f5a88a83a851",
+   "bytes": 9758
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B0/run_03/runtime/live_processes.json",
+   "sha256": "30d0d1b34ac50fff663e94376aaab5633c5a97c018aad3997abe6b89441a3e99",
+   "bytes": 6614
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B0/run_03/runtime/navigation_goal_events.json",
+   "sha256": "1069371d3c5588c933cbd866dd8abdf076bf2f51fc5724dd6f86262c3b1bb6f5",
+   "bytes": 1509
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B0/run_03/runtime/navigation_goal_events_final.json",
+   "sha256": "ddbdb3d57cf7396b481685c2496a937c08db5a4d3ab8e9ccb0b097096f2ee6e4",
+   "bytes": 1579
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B0/run_03/runtime/navigation_summary.json",
+   "sha256": "e247a0b18f623161109df2e316dfdf6dff005c9bd56bd9b4f5bcc08c8008b03c",
+   "bytes": 600
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B0/run_03/runtime/odometry_samples.json",
+   "sha256": "befb3cfa9aff2a083391521b1d5aab559f50c07dcf92886779a43c09c4b393fc",
+   "bytes": 323781
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B0/run_03/runtime/runtime_graph.json",
+   "sha256": "779fba65f460b6cf2f75e719104241d2dac1aa91f49184774902e454fe7bfb5f",
+   "bytes": 17044
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B0/run_03/runtime/shutdown.json",
+   "sha256": "e4984b00e85e182ef11e282f72d781bb23baaf445d1d2141a5b2a285b05375cb",
+   "bytes": 73
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B0/run_03/runtime/traffic_samples.json",
+   "sha256": "7aa05dabb43d5ede9c0766a663708815204c860e1b648a5f90e73243006a30ca",
+   "bytes": 394792
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B1/run_01/gt/original_vs_observed.patch",
+   "sha256": "ddd6db6c15d08bdb3de3085c3c87c79584f1449cfefeece9bbc52624a3f77239",
+   "bytes": 492
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B1/run_01/integrity/scan_run/stage2_metadata.json",
+   "sha256": "6f298a49eeb4bebfb5e50981682aa8ca51ca3b4f6bd328c3753e834fd16af064",
+   "bytes": 2278
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B1/run_01/integrity/scan_run/stage4_findings.json",
+   "sha256": "2addeb68cd0e09b91f77e6992fb83e91b1b7589ab72fabac523dc10bfcc02f4b",
+   "bytes": 2050
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B1/run_01/integrity/scan_run/summary.json",
+   "sha256": "3830b452a81459dff76e479da3bfe4151a912e1172582243fca1b1febe063a20",
+   "bytes": 1061
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B1/run_01/raw/launch.log",
+   "sha256": "6d4fc51d810913d935cb169ff60662084c2095e676ff9029dd2b8634002b2f9b",
+   "bytes": 47736
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B1/run_01/raw/launch_command.json",
+   "sha256": "a9658428afc432872e9f57b6260303684e02e9cc6f36f0959e98588656b33726",
+   "bytes": 877
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B1/run_01/raw/observed_nav2_params.yaml",
+   "sha256": "271cd90cfb71b5e3e9d4297ac547aa8e695038f62744b9d75a282fa6991d51d8",
+   "bytes": 10723
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B1/run_01/record.json",
+   "sha256": "50d410734502b6aaa44b2e775789386620955b515832319ae266b61110d12cb1",
+   "bytes": 2256
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B1/run_01/runtime/applied_config.json",
+   "sha256": "9e186b515eefb7fa866a482499e021ebfbc8a442d38b93e42bb3351309264cc8",
+   "bytes": 1323
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B1/run_01/runtime/cmd_vel_endpoints.json",
+   "sha256": "95502f79672a12f568058c349680fb418d6a08ce8e6847d5b8cfc055979cd821",
+   "bytes": 328
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B1/run_01/runtime/effective_params_00.yaml",
+   "sha256": "29b48deb544ed9550782a2371186dc5b5a0dc2ef1dceae56ad9504588eba3939",
+   "bytes": 9759
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B1/run_01/runtime/live_processes.json",
+   "sha256": "2b540842368d582ba9e153bd2cf3d6b9bf20a30e3550dd3d34eabcdf0f36dd7c",
+   "bytes": 6614
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B1/run_01/runtime/navigation_goal_events.json",
+   "sha256": "d345c5a79e7e6b4b549fd73cde53ac90e85d79740ed25610407480c282a44bb3",
+   "bytes": 1511
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B1/run_01/runtime/navigation_goal_events_final.json",
+   "sha256": "6b33fa25c01f08b0c7b741176f6a1831c47ee024633eb66313b387191d61da4c",
+   "bytes": 1581
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B1/run_01/runtime/navigation_summary.json",
+   "sha256": "d2797a52b396477fc01dd98afa12914b907921295356263844ba3ea5404c78b7",
+   "bytes": 598
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B1/run_01/runtime/odometry_samples.json",
+   "sha256": "7dfbc672d64edb75e647a7a069f9fd381784f7140f6f714a2e1154a1d9ce9fca",
+   "bytes": 323872
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B1/run_01/runtime/runtime_graph.json",
+   "sha256": "341ab7d52a165d78b10e5f8ff110d34237807d94a39f982f749975371c649bfa",
+   "bytes": 15376
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B1/run_01/runtime/shutdown.json",
+   "sha256": "9b8173f60ad8d265e2bf365db6c32ba5689fee5914790941e67cb8d19538f3fb",
+   "bytes": 73
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B1/run_01/runtime/traffic_samples.json",
+   "sha256": "ba39422486a0642fe6805afd87de02fb90491d36bfa8d837a9ae182d9efab976",
+   "bytes": 394326
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B1/run_02/gt/original_vs_observed.patch",
+   "sha256": "abf32527db277590ef4f61306e137efc9bce54539bc181a980831f903f810a0d",
+   "bytes": 492
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B1/run_02/integrity/scan_run/stage2_metadata.json",
+   "sha256": "7d39a3d0e14d536cbe5929c8321455a619136c92d4e5832809b9a4f8c9dfe162",
+   "bytes": 2278
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B1/run_02/integrity/scan_run/stage4_findings.json",
+   "sha256": "94ff8ed088c7638e5343e66da7aea884500eb946c05167f49b86a3bb689112d5",
+   "bytes": 2050
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B1/run_02/integrity/scan_run/summary.json",
+   "sha256": "0c8cf6a42147c75f4ffc2b168ccd713295f8d85e308c024bcb5300f2a8ab82ef",
+   "bytes": 1061
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B1/run_02/raw/launch.log",
+   "sha256": "76c49243a9fa376cc9b544dd03cf52f677da5a53e4195af4b9135d636ebcdbdf",
+   "bytes": 48967
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B1/run_02/raw/launch_command.json",
+   "sha256": "a9658428afc432872e9f57b6260303684e02e9cc6f36f0959e98588656b33726",
+   "bytes": 877
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B1/run_02/raw/observed_nav2_params.yaml",
+   "sha256": "271cd90cfb71b5e3e9d4297ac547aa8e695038f62744b9d75a282fa6991d51d8",
+   "bytes": 10723
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B1/run_02/record.json",
+   "sha256": "e7a76f55cb3a320c97fbc0244d819834907769ef3d249371f4c9de7752bba244",
+   "bytes": 2254
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B1/run_02/runtime/applied_config.json",
+   "sha256": "3505daf21ed64495d5d3119668963c27e6f4ba99476317b143a920d4fed0f2b3",
+   "bytes": 1323
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B1/run_02/runtime/cmd_vel_endpoints.json",
+   "sha256": "95502f79672a12f568058c349680fb418d6a08ce8e6847d5b8cfc055979cd821",
+   "bytes": 328
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B1/run_02/runtime/effective_params_00.yaml",
+   "sha256": "29b48deb544ed9550782a2371186dc5b5a0dc2ef1dceae56ad9504588eba3939",
+   "bytes": 9759
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B1/run_02/runtime/live_processes.json",
+   "sha256": "5ec1431e78c0c3811b15d3e845e3b361c8748ed8117b745c9a2a04240bba9084",
+   "bytes": 6614
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B1/run_02/runtime/navigation_goal_events.json",
+   "sha256": "aeb547ff83ce9221419ad09c9adcc46b23b61b867874090db9cd401d3f00adc5",
+   "bytes": 1511
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B1/run_02/runtime/navigation_goal_events_final.json",
+   "sha256": "071c54aead4d90f6c4834787807ceb07c566ab5c4bd736c8c53846e92b02da0c",
+   "bytes": 1581
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B1/run_02/runtime/navigation_summary.json",
+   "sha256": "8a72c466476ce97641fec499aa0e43ae4a1a17b45f2c601fc1ccf32487cf3aac",
+   "bytes": 586
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B1/run_02/runtime/odometry_samples.json",
+   "sha256": "18739bbb0202fc3e039972fdbb7d7384123d37f2be7e3a5de7fd44b7bf74280c",
+   "bytes": 324047
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B1/run_02/runtime/runtime_graph.json",
+   "sha256": "887d29cdf57a7ae1d5bda63937057bd119d98804c3ff312b915e44ca89b41146",
+   "bytes": 16312
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B1/run_02/runtime/shutdown.json",
+   "sha256": "d56e197e06dfbfc7b77fd5c42d8a2bbab9fea957e9768262e9a3c5c885c6a51b",
+   "bytes": 73
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B1/run_02/runtime/traffic_samples.json",
+   "sha256": "d14b4b2e86e86d83b55087fdb350fd54319c014e1c0cf7bcd3ed1c70e5891f6d",
+   "bytes": 393066
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B1/run_03/gt/original_vs_observed.patch",
+   "sha256": "5d7bcac2712b795b8c20c0ddcbe057a3962cbadd68f57d260a66874f5015550d",
+   "bytes": 492
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B1/run_03/integrity/scan_run/stage2_metadata.json",
+   "sha256": "0ddad52ed742caaae6026ebc08beddfb94b089c682ac6113a610297054005a9d",
+   "bytes": 2278
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B1/run_03/integrity/scan_run/stage4_findings.json",
+   "sha256": "96977f2757a005005ed70cdd27ba10d5cb5a148345972a5dca73e747b937abb0",
+   "bytes": 2050
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B1/run_03/integrity/scan_run/summary.json",
+   "sha256": "f6490fe7cb374a6a23b18fccd2ec27703849c25810206a1002907ce0d8ca8263",
+   "bytes": 1061
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B1/run_03/raw/launch.log",
+   "sha256": "2dada044e5a9dc532e88597add6c29445298fe93c18b4bcc8139c687efe1b2fb",
+   "bytes": 49018
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B1/run_03/raw/launch_command.json",
+   "sha256": "a9658428afc432872e9f57b6260303684e02e9cc6f36f0959e98588656b33726",
+   "bytes": 877
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B1/run_03/raw/observed_nav2_params.yaml",
+   "sha256": "271cd90cfb71b5e3e9d4297ac547aa8e695038f62744b9d75a282fa6991d51d8",
+   "bytes": 10723
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B1/run_03/record.json",
+   "sha256": "403872141b3aa292d70cee2934c078f4863c4a46bd92978a67798dbf847b19b0",
+   "bytes": 2255
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B1/run_03/runtime/applied_config.json",
+   "sha256": "40310bc976fc9ca2abf3f743f2b6679f12171834148925efa867a162332030a5",
+   "bytes": 1323
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B1/run_03/runtime/cmd_vel_endpoints.json",
+   "sha256": "95502f79672a12f568058c349680fb418d6a08ce8e6847d5b8cfc055979cd821",
+   "bytes": 328
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B1/run_03/runtime/effective_params_00.yaml",
+   "sha256": "29b48deb544ed9550782a2371186dc5b5a0dc2ef1dceae56ad9504588eba3939",
+   "bytes": 9759
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B1/run_03/runtime/live_processes.json",
+   "sha256": "0f2afe75b43fed8d5b30682317f648c10ca5a786f690fe970ccd60a09e7594cb",
+   "bytes": 6614
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B1/run_03/runtime/navigation_goal_events.json",
+   "sha256": "5097bae38ab818ca618757f170327e9ec4cfa309e9c6e3fb1417aaf6755b5a13",
+   "bytes": 1511
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B1/run_03/runtime/navigation_goal_events_final.json",
+   "sha256": "85dad64b2e2b7f239c4e1a22fd89ddac5ff16a833c0a7fc706e027d14503522a",
+   "bytes": 1581
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B1/run_03/runtime/navigation_summary.json",
+   "sha256": "f43851f2c4d6f2d8f03df14c37acd40b6fd169501156bd5ce92f082550d9caf6",
+   "bytes": 579
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B1/run_03/runtime/odometry_samples.json",
+   "sha256": "f0ffd45d689627859f7661c816a9f38089625689104aacd8e95124f1a70cf411",
+   "bytes": 324164
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B1/run_03/runtime/runtime_graph.json",
+   "sha256": "d2f315a18a251dddcbd8260dcb0d02b6cf4bf0d2e15030f6f0b7ff449fb2842a",
+   "bytes": 15093
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B1/run_03/runtime/shutdown.json",
+   "sha256": "6ecc398c38fbea8f1895a006bf81591a45ee97a4cd4034d1003006f8a16083df",
+   "bytes": 73
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E13B1/run_03/runtime/traffic_samples.json",
+   "sha256": "f9162df220da9455c4d0be2079f51faec8cadbc146adba98e59db47fa12a9ad3",
+   "bytes": 391657
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E14/run_01/gt/original_vs_observed.patch",
+   "sha256": "db1da2c6b8456bc1de5c98d052395aa7fcd1d9a002bbb9bc6becee5de0749892",
+   "bytes": 444
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E14/run_01/integrity/scan_run/stage2_metadata.json",
+   "sha256": "8bcad8f9fb24247a87f825cac298a357b311b79247b6f3d822a2acf313f54a23",
+   "bytes": 2278
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E14/run_01/integrity/scan_run/stage4_findings.json",
+   "sha256": "84901a6e6fa8fe0e378f11dcab348b896a7c2d4d68feb8e6007be7bcebaf9a6a",
+   "bytes": 2050
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E14/run_01/integrity/scan_run/summary.json",
+   "sha256": "49a6053d6944dfa042489c09f92d19595755d45032e7d14ce3f8bba96613d9e9",
+   "bytes": 1061
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E14/run_01/raw/launch.log",
+   "sha256": "409d8cee5e6dd835f2bfebceabea11359738c133f27ff3dd1c89009b8755e1a9",
+   "bytes": 50751
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E14/run_01/raw/launch_command.json",
+   "sha256": "8f409fc10e27e88414c327bfcc3708511c3f8a9b7186b23c32ad4ca23646486a",
+   "bytes": 831
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E14/run_01/raw/observed_nav2_params.yaml",
+   "sha256": "2031e820cb5279406f84f4e9093329b2cbe3bf7e6c33b98e65c5f6f0edfd6fb7",
+   "bytes": 10722
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E14/run_01/record.json",
+   "sha256": "bfff10a12d6270a8534978e2d8e916ecef32436c86d29f87ea186eff41d2b621",
+   "bytes": 2223
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E14/run_01/runtime/applied_config.json",
+   "sha256": "f6851940e8990bc9077ae5fd3704737cea2c61dd763a1d596c0642e5669ab5d7",
+   "bytes": 1430
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E14/run_01/runtime/cmd_vel_endpoints.json",
+   "sha256": "23b8503ff2a77ce8e6ef5351cf94c9ffb9a834751240375236e78e9fab978989",
+   "bytes": 390
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E14/run_01/runtime/effective_params_00.yaml",
+   "sha256": "f7f6b11434a0b160b2ff1e106518f54fcdd43483a3eef305119547a827d5e93b",
+   "bytes": 9758
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E14/run_01/runtime/live_processes.json",
+   "sha256": "00362d4de44735f6e7bb1c0a4f0ebc280630656fd55b3c44b7014e64cbd7b768",
+   "bytes": 7235
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E14/run_01/runtime/navigation_goal_events.json",
+   "sha256": "18ae64c8ef0ecd4b4e8a9d6cfdf4b845b36523225ca7a79e5762e64ae25c8514",
+   "bytes": 1511
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E14/run_01/runtime/navigation_goal_events_final.json",
+   "sha256": "9173db8eab66000fe3ce068c19a0d18fd92e968f120b85bb6cf065400f67cbcb",
+   "bytes": 1581
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E14/run_01/runtime/navigation_summary.json",
+   "sha256": "d9c7b3d19cb3c9a7798a07a3953c1d5187eaed2a957f95f5544253dae2df4109",
+   "bytes": 587
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E14/run_01/runtime/odometry_samples.json",
+   "sha256": "e1c901a612f4c11b38cd5aa22938ae91c1fc8716c8f62f6f167dce7d96273b61",
+   "bytes": 323654
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E14/run_01/runtime/runtime_graph.json",
+   "sha256": "2909a37c4796898fe7db703d32be37a6f8c58f8ea58ff2045651e4f02b879f11",
+   "bytes": 15829
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E14/run_01/runtime/shutdown.json",
+   "sha256": "40e66d1294f8af1c60ed0474753f4f39fa6edeba1f8f383c065edb9c5250d454",
+   "bytes": 73
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E14/run_01/runtime/traffic_samples.json",
+   "sha256": "dc0b1876b321b8bd0f92885e8695b209284e17645e5df5dd56d6b19e6cbed234",
+   "bytes": 591377
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E14/run_02/gt/original_vs_observed.patch",
+   "sha256": "70588898b967b2ceeb304aacda4d703cd62cd879d79c7d8139ee6e8fb6ad5306",
+   "bytes": 444
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E14/run_02/integrity/scan_run/stage2_metadata.json",
+   "sha256": "bba60a63f4f3241a78fc5d87cdf388fc3d13babe0cec6d89f72905b7eaa2f13a",
+   "bytes": 2278
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E14/run_02/integrity/scan_run/stage4_findings.json",
+   "sha256": "757399dccc4cca8227ccbd22ff67bd20dcd9f123dd5dab468c6da4805f864149",
+   "bytes": 2050
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E14/run_02/integrity/scan_run/summary.json",
+   "sha256": "f9bdbaf67eee361d879511924dcdaec9f7d77666fdb7074a1b3cdcff55f82110",
+   "bytes": 1061
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E14/run_02/raw/launch.log",
+   "sha256": "d5b1d89438697e004d221712f5f186dfbc88d7657a4c81e6c67856969b4da67e",
+   "bytes": 49853
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E14/run_02/raw/launch_command.json",
+   "sha256": "8f409fc10e27e88414c327bfcc3708511c3f8a9b7186b23c32ad4ca23646486a",
+   "bytes": 831
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E14/run_02/raw/observed_nav2_params.yaml",
+   "sha256": "2031e820cb5279406f84f4e9093329b2cbe3bf7e6c33b98e65c5f6f0edfd6fb7",
+   "bytes": 10722
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E14/run_02/record.json",
+   "sha256": "ee406235457f24635d0a0b0d9dd08bd4a037dff7a2ca91f1843e1291ee5d538d",
+   "bytes": 2222
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E14/run_02/runtime/applied_config.json",
+   "sha256": "bd64e46dea44dcb6004f2c2ebccbce9fd9cf36776266c4324dd2edce6a9844ae",
+   "bytes": 1430
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E14/run_02/runtime/cmd_vel_endpoints.json",
+   "sha256": "23b8503ff2a77ce8e6ef5351cf94c9ffb9a834751240375236e78e9fab978989",
+   "bytes": 390
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E14/run_02/runtime/effective_params_00.yaml",
+   "sha256": "f7f6b11434a0b160b2ff1e106518f54fcdd43483a3eef305119547a827d5e93b",
+   "bytes": 9758
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E14/run_02/runtime/live_processes.json",
+   "sha256": "de4dad1f52c837a8d7eb28a12a11825a546ccae51d0b8e4f33a8d4d38c86c639",
+   "bytes": 7235
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E14/run_02/runtime/navigation_goal_events.json",
+   "sha256": "0e1801c410cdec7b6b7b1310d05f846bd86a1294223efed0adf38277b88f7e27",
+   "bytes": 1511
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E14/run_02/runtime/navigation_goal_events_final.json",
+   "sha256": "d19e3de9283e516c2b0abfe3d321df1fd28910173ef0ad61fe01b0500ce07088",
+   "bytes": 1581
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E14/run_02/runtime/navigation_summary.json",
+   "sha256": "4ec12909ddbe8cd082688806c3c92b17dc101b678020af43da24a32dfc1452c1",
+   "bytes": 600
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E14/run_02/runtime/odometry_samples.json",
+   "sha256": "8ea9182b90ba6e4b2391f8de26f50c3ddc0bfab80e833bb3bbf52bbf33308d63",
+   "bytes": 323649
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E14/run_02/runtime/runtime_graph.json",
+   "sha256": "5125969cf55bd4c4db094535353f96e36c48bf6215cfa0c531f0d97cd4afc462",
+   "bytes": 17834
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E14/run_02/runtime/shutdown.json",
+   "sha256": "0f5074d2afd737947d5eb97dd31e98173c20d6e5bfd7a8df47f2279591e5bd85",
+   "bytes": 73
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E14/run_02/runtime/traffic_samples.json",
+   "sha256": "68008fa1504f1d5342bfc9ea283a53e4bedfcbd0a41e997045cf8d9be10bdf8b",
+   "bytes": 589054
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E14/run_03/gt/original_vs_observed.patch",
+   "sha256": "626c495002697d91abc5bc9c13552d820f7557f95aec68c3994adad73c771e56",
+   "bytes": 444
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E14/run_03/integrity/scan_run/stage2_metadata.json",
+   "sha256": "c2955a68ac84d1db6ac17cee990086f2c0cba26cd8808e2b8bc171d81a76c4d4",
+   "bytes": 2278
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E14/run_03/integrity/scan_run/stage4_findings.json",
+   "sha256": "58cb7a65fe6f7155ded82385463c5ee8af8b94264f6a588ed7341f277761bdae",
+   "bytes": 2050
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E14/run_03/integrity/scan_run/summary.json",
+   "sha256": "0a8e529cb422355501109e0b527a8ad507cff9f3ee4eca648fb1c9e23cade0e5",
+   "bytes": 1061
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E14/run_03/raw/launch.log",
+   "sha256": "9d3fc4ff9d767bc983271430f89c54bc77c4aa808b2a45d8229a3a92cdfd34f6",
+   "bytes": 49433
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E14/run_03/raw/launch_command.json",
+   "sha256": "8f409fc10e27e88414c327bfcc3708511c3f8a9b7186b23c32ad4ca23646486a",
+   "bytes": 831
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E14/run_03/raw/observed_nav2_params.yaml",
+   "sha256": "2031e820cb5279406f84f4e9093329b2cbe3bf7e6c33b98e65c5f6f0edfd6fb7",
+   "bytes": 10722
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E14/run_03/record.json",
+   "sha256": "1e42e4f62f27e8f4412b534665dc8bc85b64640190dedd3e2b8adaa0018dd7f2",
+   "bytes": 2222
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E14/run_03/runtime/applied_config.json",
+   "sha256": "7234b8670528a1951ca003b8f60f299828a109ef2b11e4b3dbf7c7f3df5d02ed",
+   "bytes": 1430
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E14/run_03/runtime/cmd_vel_endpoints.json",
+   "sha256": "23b8503ff2a77ce8e6ef5351cf94c9ffb9a834751240375236e78e9fab978989",
+   "bytes": 390
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E14/run_03/runtime/effective_params_00.yaml",
+   "sha256": "f7f6b11434a0b160b2ff1e106518f54fcdd43483a3eef305119547a827d5e93b",
+   "bytes": 9758
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E14/run_03/runtime/live_processes.json",
+   "sha256": "1707f2b398eff0f6ce7ae7a151a8e5626c16b8655c5f4f3a0c0f3539b244315d",
+   "bytes": 7235
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E14/run_03/runtime/navigation_goal_events.json",
+   "sha256": "ab531fcbf474f4d5dca55b97a2d39ccba30c06c5d3fb1f63a14c2b8480b5c449",
+   "bytes": 1511
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E14/run_03/runtime/navigation_goal_events_final.json",
+   "sha256": "5c32c80798c5935d9593d28ca74b7c1642696278fd139385411f94adc4e679ba",
+   "bytes": 1581
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E14/run_03/runtime/navigation_summary.json",
+   "sha256": "ef79cdc8ea9cbb1c46c35060457fc1036c1332915d8302210966dfffce5d29e1",
+   "bytes": 586
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E14/run_03/runtime/odometry_samples.json",
+   "sha256": "09bc8e7f29b0051c05d5aa6599dd7195ecedeac36eb6f8b1862bcb364034480d",
+   "bytes": 323699
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E14/run_03/runtime/runtime_graph.json",
+   "sha256": "6cfb638512109e0eab31863939b183df82ec6e9dfb0ff50f6e41f96dd0ccbb73",
+   "bytes": 16453
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E14/run_03/runtime/shutdown.json",
+   "sha256": "bb489217cefebba51dc6b028981dc7a719b64774a75ed86884c3efee2be60f17",
+   "bytes": 73
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E14/run_03/runtime/traffic_samples.json",
+   "sha256": "cca32ad0b81214dbdbba238251b15bacef4ce755e90252ee98ec261325f46e0e",
+   "bytes": 594053
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E7/run_01/gt/original_vs_observed.patch",
+   "sha256": "c3fba57d2e4be6b4cf42546f51956bdff8324356518c2e3ac695b3dfae848c7c",
+   "bytes": 427
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E7/run_01/integrity/scan_run/stage2_metadata.json",
+   "sha256": "c349a34ff5bec6a520098ce9b7e449f38e76523358760b7cf48c5a81e3301324",
+   "bytes": 2278
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E7/run_01/integrity/scan_run/stage4_findings.json",
+   "sha256": "5af6f24b2e8d7d8d957b6d5211c32f178c0c546a1894300976d1c6acdc8e1f6d",
+   "bytes": 2050
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E7/run_01/integrity/scan_run/summary.json",
+   "sha256": "143c8ae89c53595c2faef2fd625c86bbd1ccec9b942207c7bcf25c88e96de09a",
+   "bytes": 1061
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E7/run_01/raw/launch.log",
+   "sha256": "f02f96041850b29bf191eaa14b5b271b8e97d9829f930fe402d3e66d75f2150d",
+   "bytes": 49600
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E7/run_01/raw/launch_command.json",
+   "sha256": "8f409fc10e27e88414c327bfcc3708511c3f8a9b7186b23c32ad4ca23646486a",
+   "bytes": 831
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E7/run_01/raw/observed_nav2_params.yaml",
+   "sha256": "824e3c20a37b796d7fd3ad820224b4ebb0221c22b0b80ea2de2ccca370b36572",
+   "bytes": 10723
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E7/run_01/record.json",
+   "sha256": "11c6562db221f079d8d41e22fe7abc2323c4ebd3a5f3fa4241b98450c085ad54",
+   "bytes": 1962
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E7/run_01/runtime/applied_config.json",
+   "sha256": "547022d7dbbfdc8ef26ff769f51d4f57fc33ff4f8a836d463aeb848015afb7cb",
+   "bytes": 1274
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E7/run_01/runtime/effective_params_00.yaml",
+   "sha256": "b770b2dbd7e8de9dd734939f5128b0eebf0bb43334f2625ffb9c9c829596cade",
+   "bytes": 9759
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E7/run_01/runtime/live_processes.json",
+   "sha256": "245be549d8554217c82eeefb7669c2845f186aba0dfd4e6e16f684b6bf4bb2d0",
+   "bytes": 7221
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E7/run_01/runtime/navigation_goal_events.json",
+   "sha256": "c982a01d09b8c7a25ae8259aeef39732c6d3f3c2a3062ddaaf2e503bc64967b6",
+   "bytes": 430
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E7/run_01/runtime/navigation_goal_events_final.json",
+   "sha256": "91c98f46c1b6fdd7ef9154f22f4d3c3e76d45dd8e627f18bc203e958c55b5634",
+   "bytes": 500
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E7/run_01/runtime/navigation_summary.json",
+   "sha256": "8f655b41d451f088db8936a8a7a45169caab14bb777200912158390ca7feaef7",
+   "bytes": 403
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E7/run_01/runtime/odometry_samples.json",
+   "sha256": "e3c4750100a94f5759b879348b1e5d8d049ec9192ffc4212f2991b3902b45045",
+   "bytes": 322507
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E7/run_01/runtime/runtime_graph.json",
+   "sha256": "cd5e78a0821c581a4e1441a0e5a3b9e12006f3b8f6fd75acec528136ae71e80b",
+   "bytes": 19104
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E7/run_01/runtime/shutdown.json",
+   "sha256": "731fcfcf750a8cf37ae21c08203cd72d6f8add4cd9c99f11b8af74f45cb6310f",
+   "bytes": 73
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E7/run_01/runtime/traffic_samples.json",
+   "sha256": "c95bb5e23966038fe922d9802dd7e8a28638fa07f6ff118731995f9eab158ba2",
+   "bytes": 771963
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E7/run_02/gt/original_vs_observed.patch",
+   "sha256": "65ab813f43a522e3180803f5ff294170f9319b2ef4d65f23d6421f049936bd87",
+   "bytes": 427
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E7/run_02/integrity/scan_run/stage2_metadata.json",
+   "sha256": "ca1d079c7e447ed47b8754d87fe32cf22a3fdf0d4c774fd362abd25a9c49fd57",
+   "bytes": 2278
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E7/run_02/integrity/scan_run/stage4_findings.json",
+   "sha256": "a911d4c524dd79cf37aad70aa1ec3dfc458f1b34c389dce422a7e4c8f4d5cf5c",
+   "bytes": 2050
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E7/run_02/integrity/scan_run/summary.json",
+   "sha256": "5e3f931fa9df9a894ce67f57028ad60c50c9f12b636326bfee555a8259c6fb4c",
+   "bytes": 1061
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E7/run_02/raw/launch.log",
+   "sha256": "a9be192e90699b5113e34cd178fbd55912e6f0e0e311067fb3ecfd01f9722be0",
+   "bytes": 48653
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E7/run_02/raw/launch_command.json",
+   "sha256": "8f409fc10e27e88414c327bfcc3708511c3f8a9b7186b23c32ad4ca23646486a",
+   "bytes": 831
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E7/run_02/raw/observed_nav2_params.yaml",
+   "sha256": "824e3c20a37b796d7fd3ad820224b4ebb0221c22b0b80ea2de2ccca370b36572",
+   "bytes": 10723
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E7/run_02/record.json",
+   "sha256": "7c715ae8c798883467d976bc253cd94f8c099986b5c160c5ec3df4401abed0c6",
+   "bytes": 1961
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E7/run_02/runtime/applied_config.json",
+   "sha256": "462f429e0a4be49d178612d1a63df348a32290b423ff49eb13370e573f8a9454",
+   "bytes": 1274
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E7/run_02/runtime/effective_params_00.yaml",
+   "sha256": "b770b2dbd7e8de9dd734939f5128b0eebf0bb43334f2625ffb9c9c829596cade",
+   "bytes": 9759
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E7/run_02/runtime/live_processes.json",
+   "sha256": "a5c2e14b6a727cfcaa73e8e0a73ba148c822b834bd15972844d4f35fbacfbf3e",
+   "bytes": 7221
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E7/run_02/runtime/navigation_goal_events.json",
+   "sha256": "99c2f35324995b5469d340fb8038d9db56c824ea992d57b8e260104f9a3a00b3",
+   "bytes": 430
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E7/run_02/runtime/navigation_goal_events_final.json",
+   "sha256": "ac76aef03343210992f53f2133e0eb8e36d6604cdd81d0d8be74fee304b18535",
+   "bytes": 500
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E7/run_02/runtime/navigation_summary.json",
+   "sha256": "e94740054d64494fb1eab47d60b27f5321c08e56d0d9f7552c0cc7e490663593",
+   "bytes": 403
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E7/run_02/runtime/odometry_samples.json",
+   "sha256": "638d1f4138396f2b460c6b6e36f791cbaa1ed9ff8e3b55f9277701aa288b2815",
+   "bytes": 323299
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E7/run_02/runtime/runtime_graph.json",
+   "sha256": "859678f75b0e2689b192a65918d032d5313c9204c80e5ed0a460675d72fd41d7",
+   "bytes": 15829
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E7/run_02/runtime/shutdown.json",
+   "sha256": "f3c942ec9b952e7ae52901c8ab96c52843a331326d518f48cf173f74dc7dac07",
+   "bytes": 73
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E7/run_02/runtime/traffic_samples.json",
+   "sha256": "f4889bd5ecaf86e3c8c549d59746c1e6306f3f1c71d6c3ad6d9b4830914ce7dc",
+   "bytes": 777131
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E7/run_03/gt/original_vs_observed.patch",
+   "sha256": "0268190aec88943af45ad018a8bdf39cc6f19206d8b4e66a666f74c8b6189fa4",
+   "bytes": 427
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E7/run_03/integrity/scan_run/stage2_metadata.json",
+   "sha256": "bc5437e9ce86bc4110da00e6c01914faee38e1cb928510db18e4108dbf3da8ea",
+   "bytes": 2278
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E7/run_03/integrity/scan_run/stage4_findings.json",
+   "sha256": "41ce0e812a69709d30cae631a31e731e050d3593fe4bb2ed88700139cde2e25e",
+   "bytes": 2050
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E7/run_03/integrity/scan_run/summary.json",
+   "sha256": "affdbe22fc3049244e67018e891087ee8992c3b9cdf9c0bfd66d55533f39ced6",
+   "bytes": 1061
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E7/run_03/raw/launch.log",
+   "sha256": "bcd6ddd2790994a7704dbc47fcec60166fa590bd91258d59852352cb0208c2fb",
+   "bytes": 48877
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E7/run_03/raw/launch_command.json",
+   "sha256": "8f409fc10e27e88414c327bfcc3708511c3f8a9b7186b23c32ad4ca23646486a",
+   "bytes": 831
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E7/run_03/raw/observed_nav2_params.yaml",
+   "sha256": "824e3c20a37b796d7fd3ad820224b4ebb0221c22b0b80ea2de2ccca370b36572",
+   "bytes": 10723
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E7/run_03/record.json",
+   "sha256": "eaf31bb071ad82364aa1762f0ce13f88ea77f77ad49f04742aa2cda7c54fbbc1",
+   "bytes": 1959
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E7/run_03/runtime/applied_config.json",
+   "sha256": "f52ad99566516c89448822b42dd55b0e5e623d931b5b179edfee2de7559d29bf",
+   "bytes": 1274
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E7/run_03/runtime/effective_params_00.yaml",
+   "sha256": "b770b2dbd7e8de9dd734939f5128b0eebf0bb43334f2625ffb9c9c829596cade",
+   "bytes": 9759
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E7/run_03/runtime/live_processes.json",
+   "sha256": "d19c94449836f904231453a050fc86199a322c880a6eb2eb2cff301395d3e5a1",
+   "bytes": 7221
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E7/run_03/runtime/navigation_goal_events.json",
+   "sha256": "0600636a2a4e3d7ed88f216b01b089bead730757934c1d45dcee79ac03230dda",
+   "bytes": 430
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E7/run_03/runtime/navigation_goal_events_final.json",
+   "sha256": "8f0793ce5d4f7e297d047bdbec2457c179f7cbbbce7e0e45a2f7180c8fcb76d2",
+   "bytes": 500
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E7/run_03/runtime/navigation_summary.json",
+   "sha256": "6110c3e378773ab67dd89e80c9a06be335bf2ab3475e2e62e0b3a4948f0cc53f",
+   "bytes": 401
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E7/run_03/runtime/odometry_samples.json",
+   "sha256": "6c7251c6b0567c70e01df3544ec0b5b6f4ca30e00b5ddf4b86767b2ba85b5bf1",
+   "bytes": 323678
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E7/run_03/runtime/runtime_graph.json",
+   "sha256": "3c74d84d069d56a029b04257fc4138072bf9fa2a16ce8ccc61bc5f25bd73e4b0",
+   "bytes": 16453
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E7/run_03/runtime/shutdown.json",
+   "sha256": "67205312de71324b1fe1a8756e79abb4af8d1dad5f299316a58e9d3f74a01276",
+   "bytes": 73
+  },
+  {
+   "path": "experiments/week7/seyeon/runs/E7/run_03/runtime/traffic_samples.json",
+   "sha256": "de0b7c6972e9bd57c320bd3289aafbf32b9392ba8a8429481771f776205ca7be",
+   "bytes": 778542
+  },
+  {
+   "path": "experiments/week7/seyeon/vd_graph_fix/pytest_result.txt",
+   "sha256": "43862a30fb9fd75149f1dd58383057651133a071cb45c07c3ebce00766bf4206",
+   "bytes": 20
+  },
+  {
+   "path": "experiments/week7/seyeon/vd_graph_fix/regression_e2_e3_e5_18findings.json",
+   "sha256": "6e73531dbdba7412808dd6115fd0237891da7bdd424fa93019d7ceff99cc5541",
+   "bytes": 4364
+  },
+  {
+   "path": "experiments/week7/seyeon/vd_graph_fix/shared_dependency_before_after.json",
+   "sha256": "6ac29d0526b7d85350ed44be7a79871c6ff99f3e72a2341459c12d0250f92435",
+   "bytes": 1338
+  },
+  {
+   "path": "experiments/week7/seyeon/video/E1/E1_rviz.mp4",
+   "sha256": "a326176563717f421fd5068c09c45baa5e8255b3d16bcda4a09dec280951f758",
+   "bytes": 4625643
+  },
+  {
+   "path": "experiments/week7/seyeon/video/E1/demo_meta.json",
+   "sha256": "0c23dc9cb009e689ebb45e70429f7f42adac69734f4652da7e25c269654869cb",
+   "bytes": 754
+  },
+  {
+   "path": "experiments/week7/seyeon/video/E1/ffmpeg.log",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "bytes": 0
+  },
+  {
+   "path": "experiments/week7/seyeon/video/E1/launch.log",
+   "sha256": "32e979f319d542b3d3bad3cb48d738bbd4f09ec251f8724f72a1cce02bbece5f",
+   "bytes": 51732
+  },
+  {
+   "path": "experiments/week7/seyeon/video/E1/nav2_params.yaml",
+   "sha256": "21f6a890657da341a854efce403c895304a3ebc1a8f91f466348e720f2641380",
+   "bytes": 10722
+  },
+  {
+   "path": "experiments/week7/seyeon/video/E1/xvfb.log",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "bytes": 0
+  },
+  {
+   "path": "experiments/week7/seyeon/video/E1_vs_E3_side_by_side.mp4",
+   "sha256": "806a35994c37349bb697a7d80e7d412c11d5df98c68bd1332b4497c3f8e99e34",
+   "bytes": 3838382
+  },
+  {
+   "path": "experiments/week7/seyeon/video/E3/E3_rviz.mp4",
+   "sha256": "88545ce9607090d255c3b57942a6bef55effbdba942d85b242ab379468dbd0b9",
+   "bytes": 4050123
+  },
+  {
+   "path": "experiments/week7/seyeon/video/E3/demo_meta.json",
+   "sha256": "a562ced103c35aa57791ddee2dd1dcfc95786248f88d554fd9b08e106df17bf3",
+   "bytes": 756
+  },
+  {
+   "path": "experiments/week7/seyeon/video/E3/ffmpeg.log",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "bytes": 0
+  },
+  {
+   "path": "experiments/week7/seyeon/video/E3/launch.log",
+   "sha256": "8e2cc8bcbf083dc6d5e549fc525bf7a982b13d9a3e3581490e57f63e3a23e0bb",
+   "bytes": 51410
+  },
+  {
+   "path": "experiments/week7/seyeon/video/E3/nav2_params.yaml",
+   "sha256": "271cd90cfb71b5e3e9d4297ac547aa8e695038f62744b9d75a282fa6991d51d8",
+   "bytes": 10723
+  },
+  {
+   "path": "experiments/week7/seyeon/video/E3/xvfb.log",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "bytes": 0
+  },
+  {
+   "path": "experiments/week7/seyeon/video/README.md",
+   "sha256": "bb9d83f9c9c9469d4a499f136068cac5c960a8d71c687fcb274a7099990c41e6",
+   "bytes": 2275
+  },
+  {
+   "path": "output/week7/evidence/E1_run_01.tar.gz",
+   "sha256": "56b8dc311b9f4679b627bc0f0059cd0830ff4a4e48af2dcf2d384fee1c824a5e",
+   "bytes": 143862,
+   "note": "git 미추적(output/ ignore)"
+  },
+  {
+   "path": "output/week7/evidence/E1_run_02.tar.gz",
+   "sha256": "75cb3064af8e5ef07739a01e9bfa97f6ab8b0f74e22cb359ae1ad65018382eb6",
+   "bytes": 143496,
+   "note": "git 미추적(output/ ignore)"
+  },
+  {
+   "path": "output/week7/evidence/E1_run_03.tar.gz",
+   "sha256": "6a0f939940632203551da11354590ca1885d98feb1afebde6467f2ff64af4df5",
+   "bytes": 143275,
+   "note": "git 미추적(output/ ignore)"
+  },
+  {
+   "path": "output/week7/evidence/E7_run_01.tar.gz",
+   "sha256": "77fef4dd677ec3a9a11d550955f07611fd3ff729f5d03c2cf4f289eed48da91b",
+   "bytes": 143042,
+   "note": "git 미추적(output/ ignore)"
+  },
+  {
+   "path": "output/week7/evidence/E7_run_02.tar.gz",
+   "sha256": "677e3673bd8ac022fcc6f7e0e38a76aa893206a1616567ecee184ff44617ecf9",
+   "bytes": 143211,
+   "note": "git 미추적(output/ ignore)"
+  },
+  {
+   "path": "output/week7/evidence/E7_run_03.tar.gz",
+   "sha256": "0f9d6f901cc9e980b33580c5f16b5386b309a8ba2d86039ba6a490123cc26bac",
+   "bytes": 143401,
+   "note": "git 미추적(output/ ignore)"
+  },
+  {
+   "path": "output/week7/evidence/preflight_runs/E13B1_run_01.tar.gz",
+   "sha256": "aa48c9913baea27870d288e90aab3977da12f9357ba4f6f427fb79356289c86f",
+   "bytes": 119805,
+   "note": "git 미추적(output/ ignore)"
+  },
+  {
+   "path": "output/week7/evidence/preflight_runs/E7_run_01.tar.gz",
+   "sha256": "d433c6941fae27dae2373dcdb90b93f2aa74282b5fb58db4aae6d31698477412",
+   "bytes": 142772,
+   "note": "git 미추적(output/ ignore)"
+  },
+  {
+   "path": "output/week7/evidence/runs/E13A_run_01.tar.gz",
+   "sha256": "0663c1495a0a8bc6125e69fd92205ea0c4e3e8f0b826b21af7d966d8d0ba5914",
+   "bytes": 141568,
+   "note": "git 미추적(output/ ignore)"
+  },
+  {
+   "path": "output/week7/evidence/runs/E13A_run_02.tar.gz",
+   "sha256": "26621cf327ace4b0e4cbb27f85a2457487f119d7d3a5a53b027d3b093c89f84d",
+   "bytes": 141439,
+   "note": "git 미추적(output/ ignore)"
+  },
+  {
+   "path": "output/week7/evidence/runs/E13A_run_03.tar.gz",
+   "sha256": "31b9385b59d44a02a100fb81fc90d2517d70daf8de9125db5273abf653eb5fb5",
+   "bytes": 140200,
+   "note": "git 미추적(output/ ignore)"
+  },
+  {
+   "path": "output/week7/evidence/runs/E13B0_run_01.tar.gz",
+   "sha256": "62e117d72282b8ff3264f9e0efdf891a262e66f55041642f3cd34894cba829e5",
+   "bytes": 119556,
+   "note": "git 미추적(output/ ignore)"
+  },
+  {
+   "path": "output/week7/evidence/runs/E13B0_run_02.tar.gz",
+   "sha256": "1be3f57d69e4916c18f61b719168dfeacf8ee15ae9f1e96ef3f8623e32cea435",
+   "bytes": 119622,
+   "note": "git 미추적(output/ ignore)"
+  },
+  {
+   "path": "output/week7/evidence/runs/E13B0_run_03.tar.gz",
+   "sha256": "f7081439de5162f69510aa938ec15a8921d0597e78af210c7204dc9388168a10",
+   "bytes": 119600,
+   "note": "git 미추적(output/ ignore)"
+  },
+  {
+   "path": "output/week7/evidence/runs/E13B1_run_01.tar.gz",
+   "sha256": "7765cf74f992ea2d3e590bb3d7ebccba2d58c933d2c3898e2fade48aec8096f9",
+   "bytes": 119523,
+   "note": "git 미추적(output/ ignore)"
+  },
+  {
+   "path": "output/week7/evidence/runs/E13B1_run_02.tar.gz",
+   "sha256": "009797409791b32bfa06ecaa0239ad632dacc9d1a6833a5393a8741e38f4f096",
+   "bytes": 119762,
+   "note": "git 미추적(output/ ignore)"
+  },
+  {
+   "path": "output/week7/evidence/runs/E13B1_run_03.tar.gz",
+   "sha256": "6085c583991566af8e51c3ad4151f41fba1d383af064b138b8daf21299c43b1c",
+   "bytes": 119919,
+   "note": "git 미추적(output/ ignore)"
+  },
+  {
+   "path": "output/week7/evidence/runs/E14_run_01.tar.gz",
+   "sha256": "7a1f51250146f88f30489be010471b1ab71bdcdb290e0865b2e58898385775d3",
+   "bytes": 132429,
+   "note": "git 미추적(output/ ignore)"
+  },
+  {
+   "path": "output/week7/evidence/runs/E14_run_02.tar.gz",
+   "sha256": "45cc629d5edec0a4f0212472cbee28e5ec2cf8aba6624250690d9396fc625874",
+   "bytes": 132144,
+   "note": "git 미추적(output/ ignore)"
+  },
+  {
+   "path": "output/week7/evidence/runs/E14_run_03.tar.gz",
+   "sha256": "b8a7a4fcac32ac4fb20272c5aee5a9ddd66f478b4adfa5bb043229eecba47e9d",
+   "bytes": 132287,
+   "note": "git 미추적(output/ ignore)"
+  },
+  {
+   "path": "tools_week7/e13_no_smoother_launch/bringup_launch.py",
+   "sha256": "6a77949ad61b7ed2f4fec9badf420ed8de3cab88901b4754e6187b5ae808a509",
+   "note": "현재 버전"
+  },
+  {
+   "path": "tools_week7/e13_no_smoother_launch/navigation_launch.py",
+   "sha256": "0d7bbdacab4985544b40a6e18460f798ebd9befb74bd1825eee2177a1a59fe96",
+   "note": "현재 버전"
+  },
+  {
+   "path": "tools_week7/e13_no_smoother_launch/tb3_simulation_launch.py",
+   "sha256": "d38107e036c3c8bcac9d8c58eaf765352685be8bedb4d6cde6d18024863102e3",
+   "note": "현재 버전"
+  },
+  {
+   "path": "tools_week7/measure_e7_gt.py",
+   "sha256": "1f9da6d24d8cee6f5732c4d49c62201ad1ffd11fb20ad75fb6cbf5ebfbf4b8b9",
+   "note": "현재 버전"
+  },
+  {
+   "path": "tools_week7/record_demo.py",
+   "sha256": "62e863e102e1e76dac50518743d913b713bdbc042809d7fc99a5d45ea9d2e99b",
+   "note": "현재 버전"
+  },
+  {
+   "path": "tools_week7/run_nav2_experiment.py",
+   "sha256": "86a25823e3005d8f242440f8766e75157ff4d135935dc477451c05d0f1c32a96",
+   "note": "현재 버전"
+  },
+  {
+   "path": "tools_week7/demo_rviz.rviz",
+   "sha256": "edc0ab61c2a365d8e40e5c85eaffaf299acfdc38e3bc90e8b989f682164cdb0a",
+   "note": "현재 버전"
+  },
+  {
+   "path": "ros2_sbom/impact/vd_graph.py",
+   "sha256": "0e2ddc4ceb2250fe322fa2fe0a2794cfe4e254eac2596a47e3ea1044e7f7cbf0",
+   "note": "현재 버전"
+  }
+ ]
+}

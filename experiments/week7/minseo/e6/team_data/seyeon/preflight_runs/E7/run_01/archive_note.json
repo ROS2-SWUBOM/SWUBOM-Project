@@ -1,0 +1,10 @@
+{
+  "written_at": "2026-11-20T23:12:47.804962+09:00",
+  "issue": "예비 실행과 본 실행 E7 run_01 이 같은 아카이브 경로(output/week7/evidence/E7_run_01.tar.gz)를 써서 본 실행이 예비 실행 아카이브를 덮어씀",
+  "record_json_archive_sha256_prefix": "4e1be00b067232567bc4cccbb983898fdf0523bb9909ea82b7deb90ed7fda395",
+  "record_json_archive_path_now_holds": "본 실행 runs/E7/run_01 의 아카이브",
+  "rebuilt_archive": "output/week7/evidence/preflight_runs/E7_run_01.tar.gz",
+  "rebuilt_archive_sha256": "d433c6941fae27dae2373dcdb90b93f2aa74282b5fb58db4aae6d31698477412",
+  "rebuilt_from": "이 폴더의 raw/ runtime/ integrity/ (실행 후 수정 없음). tar 메타데이터가 달라 해시는 원래 값과 다름",
+  "fix": "tools_week7/run_nav2_experiment.py 가 이후 --out-root 이름으로 아카이브 폴더를 나눔"
+}
