@@ -1,0 +1,14 @@
+{
+  "command": [
+    "dpkg",
+    "--root=/dev/shm/swubom_dpkg_27tegcee/root",
+    "--admindir=/dev/shm/swubom_dpkg_27tegcee/root/var/lib/dpkg",
+    "-V",
+    "ros-humble-nav2-map-server"
+  ],
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "",
+  "target_mismatch_detected": false,
+  "valid_execution": true
+}

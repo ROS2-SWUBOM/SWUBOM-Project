@@ -1,0 +1,15 @@
+{
+  "condition": "D2",
+  "description": "COMMENT_ONLY",
+  "apt_version": "1.1.20-1jammy.20260915.212154",
+  "expected_changed": true,
+  "observed_md5": "5ffba48c1da7fcc44f7a9c6bcd6cc333",
+  "observed_sha256": "173e973c207aa82428f5c8f2b5cb9d5b29b00e2f5a00831eb508df5829d2c8f6",
+  "dpkg_exit_code": 0,
+  "dpkg_detected": true,
+  "dpkg_valid": true,
+  "swubom_status": "MISMATCH",
+  "swubom_detected": true,
+  "swubom_finding_ids": "hash_mismatch;modified_known_package",
+  "result": "PASS"
+}

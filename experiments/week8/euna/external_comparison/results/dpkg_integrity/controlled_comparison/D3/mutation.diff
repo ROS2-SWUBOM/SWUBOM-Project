@@ -1,0 +1,11 @@
+--- baseline
++++ D3
+@@ -23,7 +23,7 @@
+     lifecycle_nodes = ['map_saver']
+     use_sim_time = True
+     autostart = True
+-    save_map_timeout = 2.0
++    save_map_timeout = 4.0
+     free_thresh_default = 0.25
+     occupied_thresh_default = 0.65
+ 

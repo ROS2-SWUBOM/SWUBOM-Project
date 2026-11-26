@@ -1,0 +1,15 @@
+{
+  "condition": "D1",
+  "description": "NORMAL",
+  "apt_version": "1.1.20-1jammy.20260915.212154",
+  "expected_changed": false,
+  "observed_md5": "7364cd45de46b17c7062894648850cba",
+  "observed_sha256": "c6d4d6ba4d7930b6eeb2dc9a27a688f33349df7f2082d982c56bd0d924f588b8",
+  "dpkg_exit_code": 0,
+  "dpkg_detected": false,
+  "dpkg_valid": true,
+  "swubom_status": "MATCH",
+  "swubom_detected": false,
+  "swubom_finding_ids": "",
+  "result": "PASS"
+}

@@ -1,0 +1,19 @@
+{
+  "collection_method": "controlled_experiment_fixture",
+  "package_count": 1,
+  "packages": [
+    {
+      "name": "demo_nodes_cpp",
+      "version": "0.20.10",
+      "ecosystem": "ros",
+      "runtime_surface": {
+        "executables": [],
+        "libraries": [],
+        "launch_files": [],
+        "plugin_xml_files": [],
+        "plugin_libraries": [],
+        "python_files": []
+      }
+    }
+  ]
+}

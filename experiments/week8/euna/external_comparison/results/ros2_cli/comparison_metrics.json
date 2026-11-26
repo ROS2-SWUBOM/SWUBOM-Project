@@ -1,0 +1,27 @@
+{
+  "case_count": 3,
+  "passed_cases": 3,
+  "cli_relations": 6,
+  "cli_collector_matched": 6,
+  "expected_crg_edges": 7,
+  "matched_crg_edges": 7,
+  "missing_crg_edges": 0,
+  "extra_crg_edges": 0,
+  "evidence_pass": 7,
+  "confirmed": 7,
+  "runtime_only": 7,
+  "package_bindings": 6,
+  "binding_pass_cases": 3,
+  "input_hash_pass_cases": 3,
+  "independent_detection_benchmark": false,
+  "limitations": [
+    "Shared ROS2 CLI observation source",
+    "Three small controlled communication scenarios",
+    "One capture per scenario",
+    "Infrastructure interfaces excluded",
+    "Researcher-supplied package mapping",
+    "Minimal Stage2 fixture and empty findings",
+    "No robot control impact validation",
+    "Reverse subscription edge is derived"
+  ]
+}

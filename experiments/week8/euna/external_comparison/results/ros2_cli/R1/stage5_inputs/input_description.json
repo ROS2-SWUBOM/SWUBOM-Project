@@ -1,0 +1,11 @@
+{
+  "case": "R1",
+  "purpose": "runtime_relation_preservation",
+  "stage2_origin": "minimal_experimental_fixture",
+  "stage4_origin": "empty_findings_fixture",
+  "runtime_origin": "live_ros2_cli_capture",
+  "external_experiment_version": "synthetic_placeholder",
+  "critical_interface": "experimental_endpoint_only",
+  "security_criticality_validated": false,
+  "full_sbom_collection_performed": false
+}

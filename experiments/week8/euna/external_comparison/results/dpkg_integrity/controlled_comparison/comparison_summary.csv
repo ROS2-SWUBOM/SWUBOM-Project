@@ -1,0 +1,5 @@
+condition,description,apt_version,expected_changed,observed_md5,observed_sha256,dpkg_exit_code,dpkg_detected,dpkg_valid,swubom_status,swubom_detected,swubom_finding_ids,result
+D1,NORMAL,1.1.20-1jammy.20260915.212154,False,7364cd45de46b17c7062894648850cba,c6d4d6ba4d7930b6eeb2dc9a27a688f33349df7f2082d982c56bd0d924f588b8,0,False,True,MATCH,False,,PASS
+D2,COMMENT_ONLY,1.1.20-1jammy.20260915.212154,True,5ffba48c1da7fcc44f7a9c6bcd6cc333,173e973c207aa82428f5c8f2b5cb9d5b29b00e2f5a00831eb508df5829d2c8f6,0,True,True,MISMATCH,True,hash_mismatch;modified_known_package,PASS
+D3,CONFIGURATION_CHANGED,1.1.20-1jammy.20260915.212154,True,470b6cdbb33a4e96b000cb3bdf50066d,ec8ff78f28c264fe87b79470687665fa0f576037889d463720be7b5b56fe6692,0,True,True,MISMATCH,True,hash_mismatch;modified_known_package,PASS
+D4,RESTORED,1.1.20-1jammy.20260915.212154,False,7364cd45de46b17c7062894648850cba,c6d4d6ba4d7930b6eeb2dc9a27a688f33349df7f2082d982c56bd0d924f588b8,0,False,True,MATCH,False,,PASS

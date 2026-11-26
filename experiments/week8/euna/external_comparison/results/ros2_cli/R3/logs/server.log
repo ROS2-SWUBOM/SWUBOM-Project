@@ -1,0 +1,19 @@
+[INFO] [1795670037.345743839] [minimal_action_server]: Received goal request
+[INFO] [1795670037.349276573] [minimal_action_server]: Executing goal...
+[INFO] [1795670037.349892271] [minimal_action_server]: Publishing feedback: array('i', [0, 1, 1])
+[INFO] [1795670038.352268483] [minimal_action_server]: Publishing feedback: array('i', [0, 1, 1, 2])
+[INFO] [1795670039.353864049] [minimal_action_server]: Publishing feedback: array('i', [0, 1, 1, 2, 3])
+[INFO] [1795670040.356659161] [minimal_action_server]: Publishing feedback: array('i', [0, 1, 1, 2, 3, 5])
+[INFO] [1795670041.360890744] [minimal_action_server]: Returning result: array('i', [0, 1, 1, 2, 3, 5])
+Traceback (most recent call last):
+  File "/opt/ros/humble/lib/examples_rclpy_minimal_action_server/server", line 33, in <module>
+    sys.exit(load_entry_point('examples-rclpy-minimal-action-server==0.15.5', 'console_scripts', 'server')())
+  File "/opt/ros/humble/lib/python3.10/site-packages/examples_rclpy_minimal_action_server/server.py", line 103, in main
+    rclpy.shutdown()
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 130, in shutdown
+    _shutdown(context=context)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/utilities.py", line 58, in shutdown
+    return context.shutdown()
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/context.py", line 102, in shutdown
+    self.__context.shutdown()
+rclpy._rclpy_pybind11.RCLError: failed to shutdown: rcl_shutdown already called on the given context, at ./src/rcl/init.c:241

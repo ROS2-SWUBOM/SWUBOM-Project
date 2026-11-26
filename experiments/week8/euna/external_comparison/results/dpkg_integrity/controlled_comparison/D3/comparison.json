@@ -1,0 +1,15 @@
+{
+  "condition": "D3",
+  "description": "CONFIGURATION_CHANGED",
+  "apt_version": "1.1.20-1jammy.20260915.212154",
+  "expected_changed": true,
+  "observed_md5": "470b6cdbb33a4e96b000cb3bdf50066d",
+  "observed_sha256": "ec8ff78f28c264fe87b79470687665fa0f576037889d463720be7b5b56fe6692",
+  "dpkg_exit_code": 0,
+  "dpkg_detected": true,
+  "dpkg_valid": true,
+  "swubom_status": "MISMATCH",
+  "swubom_detected": true,
+  "swubom_finding_ids": "hash_mismatch;modified_known_package",
+  "result": "PASS"
+}

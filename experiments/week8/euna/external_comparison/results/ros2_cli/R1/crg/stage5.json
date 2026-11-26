@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-11-26T05:17:53.239990+00:00",
+  "analysis_mode": "runtime_observed_only",
+  "input_provenance": {
+    "stage2_sha256": "0201fd4cd4876a302700d71937cfc54b84ad193a1c0c985a59f670a232e9d884",
+    "stage4_sha256": "8aa973100a15bf817985395637131e838cf84e427be4792583def923f020f5fa",
+    "critical_config_sha256": "402073bc2944483c572f91df558a581de1537da41c0237c92643f872eb21ca58",
+    "node_package_map_sha256": null,
+    "effective_remappings_sha256": null,
+    "reconciliation_scope_sha256": null,
+    "artifact_consumer_map_sha256": null,
+    "artifact_region_map_sha256": null,
+    "runtime_graph_sha256": "f2c96e93d8cc1969dad570972ccc9057654fa2a24d3dec651baeaae775380885",
+    "runtime_capture": {
+      "coverage": "partial",
+      "launch_profile": "external_cli_R1",
+      "missing_components": []
+    },
+    "dependency_traversal": "finding_scoped"
+  },
+  "coverage": {
+    "total_findings": 0,
+    "findings_mapped_to_file": 0,
+    "findings_mapped_to_package_only": 0,
+    "packages_in_graph": 1,
+    "runtime_nodes_observed": 2,
+    "explicit_interface_edges": 2,
+    "inferred_interface_edges": 0,
+    "source_call_interface_edges": 0,
+    "type_inferred_interface_edges": 0,
+    "unresolved_type_only_interfaces": 0,
+    "unresolved_param_default_topics": 0
+  },
+  "graph_summary": {
+    "node_count": 4,
+    "edge_count": 5
+  },
+  "analysis_limitations": [
+    "runtime graph capture is partial; absent paths are inconclusive"
+  ],
+  "package_classification": {
+    "analyzed_packages": 0,
+    "reachable_packages": 0,
+    "unreachable_packages": 0,
+    "unknown_packages": 0
+  },
+  "packages": {},
+  "unmapped_findings": [],
+  "analysis_mode_legacy": "hybrid",
+  "analysis_mode_evidence": {
+    "reported_analysis_mode": "runtime_observed_only",
+    "recommended_analysis_mode": "runtime_observed_only",
+    "consistent": true,
+    "runtime_nodes_observed": 2,
+    "static_interface_evidence_edges": 0,
+    "provenance_linked": true,
+    "reasons": [
+      "정적 인터페이스 근거 엣지 0 (source_call·inferred·type_inferred 모두 0) → hybrid 조건 ② 미충족"
+    ]
+  }
+}

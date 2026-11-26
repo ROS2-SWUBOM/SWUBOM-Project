@@ -1,0 +1,20 @@
+{
+  "experiment": "controlled_same_file_comparison",
+  "condition_count": 4,
+  "passed_conditions": 4,
+  "dpkg_correct_conditions": 4,
+  "swubom_correct_conditions": 4,
+  "host_target_unchanged": true,
+  "sandbox_target_restored": true,
+  "runtime_execution_performed": false,
+  "limitations": [
+    "Single target file",
+    "One execution per condition",
+    "Controlled synthetic mutations",
+    "dpkg checks 35 reference files",
+    "SWUBOM scans one explicit target file",
+    "SHA256 baseline derived from installed file",
+    "No runtime behavior or control reachability validation",
+    "No general detection accuracy claim"
+  ]
+}

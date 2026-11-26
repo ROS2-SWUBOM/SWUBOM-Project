@@ -1,0 +1,8 @@
+--- baseline
++++ D2
+@@ -53,3 +53,5 @@
+     ld.add_action(start_lifecycle_manager_cmd)
+ 
+     return ld
++
++# Controlled integrity experiment

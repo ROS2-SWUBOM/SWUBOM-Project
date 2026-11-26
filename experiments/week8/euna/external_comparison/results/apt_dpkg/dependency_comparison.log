@@ -1,0 +1,58 @@
+
+=== nav2_bringup ===
+Stage2: 4
+APT: 5
+Matched: 4
+APT-only: ['ros_workspace']
+Stage2-only: []
+Stage2 agreement: 1.0
+Jaccard: 0.8
+
+=== navigation2 ===
+Stage2: 28
+APT: 29
+Matched: 28
+APT-only: ['ros_workspace']
+Stage2-only: []
+Stage2 agreement: 1.0
+Jaccard: 0.9655172413793104
+
+=== nav2_controller ===
+Stage2: 10
+APT: 11
+Matched: 10
+APT-only: ['ros_workspace']
+Stage2-only: []
+Stage2 agreement: 1.0
+Jaccard: 0.9090909090909091
+
+=== nav2_velocity_smoother ===
+Stage2: 4
+APT: 5
+Matched: 4
+APT-only: ['ros_workspace']
+Stage2-only: []
+Stage2 agreement: 1.0
+Jaccard: 0.8
+
+=== nav2_map_server ===
+Stage2: 11
+APT: 11
+Matched: 10
+APT-only: ['ros_workspace']
+Stage2-only: ['graphicsmagick']
+Stage2 agreement: 0.9090909090909091
+Jaccard: 0.8333333333333334
+
+=== TOTAL RESULTS ===
+{
+  "stage2_count": 57,
+  "apt_count": 61,
+  "matched_count": 56,
+  "apt_only_count": 5,
+  "stage2_only_count": 1,
+  "stage2_agreement": 0.9824561403508771,
+  "jaccard_similarity": 0.9032258064516129
+}
+
+Saved summary, details and metrics.

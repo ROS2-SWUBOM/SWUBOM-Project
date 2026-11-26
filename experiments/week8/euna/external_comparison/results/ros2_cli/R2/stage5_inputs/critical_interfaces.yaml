@@ -1,0 +1,17 @@
+{
+  "version": "1.0",
+  "profile": "external_cli_R2",
+  "remapping": {
+    "apply": false,
+    "match_base_name": false
+  },
+  "actuator_nodes": [],
+  "interfaces": [
+    {
+      "name": "/add_two_ints",
+      "kind": "service",
+      "criticality": "low",
+      "weight": 0.2
+    }
+  ]
+}

@@ -1,0 +1,290 @@
+{
+  "launch_ros": {
+    "apt_package": "ros-humble-launch-ros",
+    "returncode": 0,
+    "package_record_found": true,
+    "stderr": ""
+  },
+  "nav2_common": {
+    "apt_package": "ros-humble-nav2-common",
+    "returncode": 0,
+    "package_record_found": true,
+    "stderr": ""
+  },
+  "navigation2": {
+    "apt_package": "ros-humble-navigation2",
+    "returncode": 0,
+    "package_record_found": true,
+    "stderr": ""
+  },
+  "ros_workspace": {
+    "apt_package": "ros-humble-ros-workspace",
+    "returncode": 0,
+    "package_record_found": true,
+    "stderr": ""
+  },
+  "slam_toolbox": {
+    "apt_package": "ros-humble-slam-toolbox",
+    "returncode": 0,
+    "package_record_found": true,
+    "stderr": ""
+  },
+  "nav2_amcl": {
+    "apt_package": "ros-humble-nav2-amcl",
+    "returncode": 0,
+    "package_record_found": true,
+    "stderr": ""
+  },
+  "nav2_behavior_tree": {
+    "apt_package": "ros-humble-nav2-behavior-tree",
+    "returncode": 0,
+    "package_record_found": true,
+    "stderr": ""
+  },
+  "nav2_behaviors": {
+    "apt_package": "ros-humble-nav2-behaviors",
+    "returncode": 0,
+    "package_record_found": true,
+    "stderr": ""
+  },
+  "nav2_bt_navigator": {
+    "apt_package": "ros-humble-nav2-bt-navigator",
+    "returncode": 0,
+    "package_record_found": true,
+    "stderr": ""
+  },
+  "nav2_collision_monitor": {
+    "apt_package": "ros-humble-nav2-collision-monitor",
+    "returncode": 0,
+    "package_record_found": true,
+    "stderr": ""
+  },
+  "nav2_constrained_smoother": {
+    "apt_package": "ros-humble-nav2-constrained-smoother",
+    "returncode": 0,
+    "package_record_found": true,
+    "stderr": ""
+  },
+  "nav2_controller": {
+    "apt_package": "ros-humble-nav2-controller",
+    "returncode": 0,
+    "package_record_found": true,
+    "stderr": ""
+  },
+  "nav2_core": {
+    "apt_package": "ros-humble-nav2-core",
+    "returncode": 0,
+    "package_record_found": true,
+    "stderr": ""
+  },
+  "nav2_costmap_2d": {
+    "apt_package": "ros-humble-nav2-costmap-2d",
+    "returncode": 0,
+    "package_record_found": true,
+    "stderr": ""
+  },
+  "nav2_dwb_controller": {
+    "apt_package": "ros-humble-nav2-dwb-controller",
+    "returncode": 0,
+    "package_record_found": true,
+    "stderr": ""
+  },
+  "nav2_lifecycle_manager": {
+    "apt_package": "ros-humble-nav2-lifecycle-manager",
+    "returncode": 0,
+    "package_record_found": true,
+    "stderr": ""
+  },
+  "nav2_map_server": {
+    "apt_package": "ros-humble-nav2-map-server",
+    "returncode": 0,
+    "package_record_found": true,
+    "stderr": ""
+  },
+  "nav2_mppi_controller": {
+    "apt_package": "ros-humble-nav2-mppi-controller",
+    "returncode": 0,
+    "package_record_found": true,
+    "stderr": ""
+  },
+  "nav2_msgs": {
+    "apt_package": "ros-humble-nav2-msgs",
+    "returncode": 0,
+    "package_record_found": true,
+    "stderr": ""
+  },
+  "nav2_navfn_planner": {
+    "apt_package": "ros-humble-nav2-navfn-planner",
+    "returncode": 0,
+    "package_record_found": true,
+    "stderr": ""
+  },
+  "nav2_planner": {
+    "apt_package": "ros-humble-nav2-planner",
+    "returncode": 0,
+    "package_record_found": true,
+    "stderr": ""
+  },
+  "nav2_regulated_pure_pursuit_controller": {
+    "apt_package": "ros-humble-nav2-regulated-pure-pursuit-controller",
+    "returncode": 0,
+    "package_record_found": true,
+    "stderr": ""
+  },
+  "nav2_rotation_shim_controller": {
+    "apt_package": "ros-humble-nav2-rotation-shim-controller",
+    "returncode": 0,
+    "package_record_found": true,
+    "stderr": ""
+  },
+  "nav2_route": {
+    "apt_package": "ros-humble-nav2-route",
+    "returncode": 0,
+    "package_record_found": true,
+    "stderr": ""
+  },
+  "nav2_rviz_plugins": {
+    "apt_package": "ros-humble-nav2-rviz-plugins",
+    "returncode": 0,
+    "package_record_found": true,
+    "stderr": ""
+  },
+  "nav2_simple_commander": {
+    "apt_package": "ros-humble-nav2-simple-commander",
+    "returncode": 0,
+    "package_record_found": true,
+    "stderr": ""
+  },
+  "nav2_smac_planner": {
+    "apt_package": "ros-humble-nav2-smac-planner",
+    "returncode": 0,
+    "package_record_found": true,
+    "stderr": ""
+  },
+  "nav2_smoother": {
+    "apt_package": "ros-humble-nav2-smoother",
+    "returncode": 0,
+    "package_record_found": true,
+    "stderr": ""
+  },
+  "nav2_theta_star_planner": {
+    "apt_package": "ros-humble-nav2-theta-star-planner",
+    "returncode": 0,
+    "package_record_found": true,
+    "stderr": ""
+  },
+  "nav2_util": {
+    "apt_package": "ros-humble-nav2-util",
+    "returncode": 0,
+    "package_record_found": true,
+    "stderr": ""
+  },
+  "nav2_velocity_smoother": {
+    "apt_package": "ros-humble-nav2-velocity-smoother",
+    "returncode": 0,
+    "package_record_found": true,
+    "stderr": ""
+  },
+  "nav2_voxel_grid": {
+    "apt_package": "ros-humble-nav2-voxel-grid",
+    "returncode": 0,
+    "package_record_found": true,
+    "stderr": ""
+  },
+  "nav2_waypoint_follower": {
+    "apt_package": "ros-humble-nav2-waypoint-follower",
+    "returncode": 0,
+    "package_record_found": true,
+    "stderr": ""
+  },
+  "angles": {
+    "apt_package": "ros-humble-angles",
+    "returncode": 0,
+    "package_record_found": true,
+    "stderr": ""
+  },
+  "nav_2d_msgs": {
+    "apt_package": "ros-humble-nav-2d-msgs",
+    "returncode": 0,
+    "package_record_found": true,
+    "stderr": ""
+  },
+  "nav_2d_utils": {
+    "apt_package": "ros-humble-nav-2d-utils",
+    "returncode": 0,
+    "package_record_found": true,
+    "stderr": ""
+  },
+  "pluginlib": {
+    "apt_package": "ros-humble-pluginlib",
+    "returncode": 0,
+    "package_record_found": true,
+    "stderr": ""
+  },
+  "rclcpp": {
+    "apt_package": "ros-humble-rclcpp",
+    "returncode": 0,
+    "package_record_found": true,
+    "stderr": ""
+  },
+  "rclcpp_action": {
+    "apt_package": "ros-humble-rclcpp-action",
+    "returncode": 0,
+    "package_record_found": true,
+    "stderr": ""
+  },
+  "std_msgs": {
+    "apt_package": "ros-humble-std-msgs",
+    "returncode": 0,
+    "package_record_found": true,
+    "stderr": ""
+  },
+  "geometry_msgs": {
+    "apt_package": "ros-humble-geometry-msgs",
+    "returncode": 0,
+    "package_record_found": true,
+    "stderr": ""
+  },
+  "rclcpp_components": {
+    "apt_package": "ros-humble-rclcpp-components",
+    "returncode": 0,
+    "package_record_found": true,
+    "stderr": ""
+  },
+  "graphicsmagick": {
+    "apt_package": "ros-humble-graphicsmagick",
+    "returncode": 100,
+    "package_record_found": false,
+    "stderr": "E: No packages found"
+  },
+  "launch_testing": {
+    "apt_package": "ros-humble-launch-testing",
+    "returncode": 0,
+    "package_record_found": true,
+    "stderr": ""
+  },
+  "nav_msgs": {
+    "apt_package": "ros-humble-nav-msgs",
+    "returncode": 0,
+    "package_record_found": true,
+    "stderr": ""
+  },
+  "rclcpp_lifecycle": {
+    "apt_package": "ros-humble-rclcpp-lifecycle",
+    "returncode": 0,
+    "package_record_found": true,
+    "stderr": ""
+  },
+  "tf2": {
+    "apt_package": "ros-humble-tf2",
+    "returncode": 0,
+    "package_record_found": true,
+    "stderr": ""
+  },
+  "yaml_cpp_vendor": {
+    "apt_package": "ros-humble-yaml-cpp-vendor",
+    "returncode": 0,
+    "package_record_found": true,
+    "stderr": ""
+  }
+}

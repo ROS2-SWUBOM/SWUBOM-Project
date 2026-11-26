@@ -1,0 +1,21 @@
+=== INTEGRATED METRICS ===
+APT        stage2_agreement_original                56/57 (98.25%)
+APT        jaccard_original                         56/62 (90.32%)
+APT        stage2_agreement_scope_aligned           56/56 (100.00%)
+APT        jaccard_scope_aligned                    56/61 (91.80%)
+dpkg       installed_packages_without_discrepancy   4/4 (100.00%)
+dpkg       controlled_dpkg_correct                  4/4 (100.00%)
+SWUBOM     controlled_swubom_correct                4/4 (100.00%)
+ROS2 CLI   collector_relation_agreement             6/6 (100.00%)
+CRG        runtime_edge_agreement                   7/7 (100.00%)
+CRG        runtime_evidence_validity                7/7 (100.00%)
+CRG        runtime_confirmed_status                 7/7 (100.00%)
+CRG        runtime_only_status                      7/7 (100.00%)
+CRG        binding_status_case_pass                 3/3 (100.00%)
+CRG        input_hash_case_pass                     3/3 (100.00%)
+
+Summary: experiments/week8/euna/external_comparison/results/external_comparison_summary.csv
+Metrics: experiments/week8/euna/external_comparison/results/external_comparison_metrics.json
+B3 code consistency: PASS
+Tracked file consistency: PASS
+ALL INTEGRATION CHECKS PASS

@@ -1,0 +1,17 @@
+{
+  "version": "1.0",
+  "profile": "external_cli_R3",
+  "remapping": {
+    "apply": false,
+    "match_base_name": false
+  },
+  "actuator_nodes": [],
+  "interfaces": [
+    {
+      "name": "/fibonacci",
+      "kind": "action",
+      "criticality": "low",
+      "weight": 0.2
+    }
+  ]
+}

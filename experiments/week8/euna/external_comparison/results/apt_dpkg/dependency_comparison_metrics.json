@@ -1,0 +1,90 @@
+{
+  "comparison_type": "cross_version_metadata_agreement",
+  "package_count": 5,
+  "reference_sha256_verified": true,
+  "reference_baseline_eligible": false,
+  "scope": "Direct ROS exec vs concrete ROS Humble APT Depends",
+  "limitations": [
+    "Different Debian build versions",
+    "ROS exec and Debian Depends have different semantics",
+    "Non-ROS dependencies excluded from APT comparison",
+    "Alternative and virtual dependencies excluded",
+    "Not an independent accuracy benchmark"
+  ],
+  "totals": {
+    "stage2_count": 57,
+    "apt_count": 61,
+    "matched_count": 56,
+    "apt_only_count": 5,
+    "stage2_only_count": 1,
+    "stage2_agreement": 0.9824561403508771,
+    "jaccard_similarity": 0.9032258064516129
+  },
+  "packages": [
+    {
+      "package": "nav2_bringup",
+      "stage2_apt_version": "1.1.20-1jammy.20260804.225407",
+      "current_apt_candidate": "1.1.20-1jammy.20261123.224650",
+      "same_apt_version": false,
+      "stage2_count": 4,
+      "apt_count": 5,
+      "matched_count": 4,
+      "apt_only_count": 1,
+      "stage2_only_count": 0,
+      "stage2_agreement": 1.0,
+      "jaccard_similarity": 0.8
+    },
+    {
+      "package": "navigation2",
+      "stage2_apt_version": "1.1.20-1jammy.20260804.223401",
+      "current_apt_candidate": "1.1.20-1jammy.20261123.222744",
+      "same_apt_version": false,
+      "stage2_count": 28,
+      "apt_count": 29,
+      "matched_count": 28,
+      "apt_only_count": 1,
+      "stage2_only_count": 0,
+      "stage2_agreement": 1.0,
+      "jaccard_similarity": 0.9655172413793104
+    },
+    {
+      "package": "nav2_controller",
+      "stage2_apt_version": "1.1.20-1jammy.20260804.211701",
+      "current_apt_candidate": "1.1.20-1jammy.20261110.121111",
+      "same_apt_version": false,
+      "stage2_count": 10,
+      "apt_count": 11,
+      "matched_count": 10,
+      "apt_only_count": 1,
+      "stage2_only_count": 0,
+      "stage2_agreement": 1.0,
+      "jaccard_similarity": 0.9090909090909091
+    },
+    {
+      "package": "nav2_velocity_smoother",
+      "stage2_apt_version": "1.1.20-1jammy.20260804.204625",
+      "current_apt_candidate": "1.1.20-1jammy.20261110.104623",
+      "same_apt_version": false,
+      "stage2_count": 4,
+      "apt_count": 5,
+      "matched_count": 4,
+      "apt_only_count": 1,
+      "stage2_only_count": 0,
+      "stage2_agreement": 1.0,
+      "jaccard_similarity": 0.8
+    },
+    {
+      "package": "nav2_map_server",
+      "stage2_apt_version": "1.1.20-1jammy.20260326.003002",
+      "current_apt_candidate": "1.1.20-1jammy.20261110.104635",
+      "same_apt_version": false,
+      "stage2_count": 11,
+      "apt_count": 11,
+      "matched_count": 10,
+      "apt_only_count": 1,
+      "stage2_only_count": 1,
+      "stage2_agreement": 0.9090909090909091,
+      "jaccard_similarity": 0.8333333333333334
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "version": "1.0",
+  "profile": "external_cli_R1",
+  "remapping": {
+    "apply": false,
+    "match_base_name": false
+  },
+  "actuator_nodes": [],
+  "interfaces": [
+    {
+      "name": "/chatter",
+      "kind": "topic",
+      "criticality": "low",
+      "weight": 0.2
+    }
+  ]
+}

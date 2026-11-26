@@ -1,0 +1,15 @@
+group,metric,numerator,denominator,percentage,interpretation
+APT,stage2_agreement_original,56,57,98.245614,Cross-version metadata agreement
+APT,jaccard_original,56,62,90.322581,Dependency set similarity
+APT,stage2_agreement_scope_aligned,56,56,100.0,Post-hoc scope alignment
+APT,jaccard_scope_aligned,56,61,91.803279,Post-hoc dependency set similarity
+dpkg,installed_packages_without_discrepancy,4,4,100.0,No discrepancy reported; not detection accuracy
+dpkg,controlled_dpkg_correct,4,4,100.0,Single-file controlled conditions
+SWUBOM,controlled_swubom_correct,4,4,100.0,Single-file controlled conditions
+ROS2 CLI,collector_relation_agreement,6,6,100.0,Shared observation source
+CRG,runtime_edge_agreement,7,7,100.0,Includes derived reverse subscription edge
+CRG,runtime_evidence_validity,7,7,100.0,Artifact and locator match
+CRG,runtime_confirmed_status,7,7,100.0,Expected status consistency
+CRG,runtime_only_status,7,7,100.0,Expected observation status
+CRG,binding_status_case_pass,3,3,100.0,Supplied package mapping; POSSIBLE status
+CRG,input_hash_case_pass,3,3,100.0,Four input hashes checked per case

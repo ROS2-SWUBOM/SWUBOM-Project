@@ -1,0 +1,17 @@
+{
+  "finding_origin": "REAL",
+  "scope": "explicit_configuration_file_only",
+  "recorded_at": "2026-11-26T14:04:28.595764+09:00",
+  "project_commit": "2aa53b608e7ed6c91d5ac05463935d192efc6be2",
+  "working_tree_dirty": true,
+  "target_file": "/dev/shm/swubom_dpkg_27tegcee/root/opt/ros/humble/share/nav2_map_server/launch/map_saver_server.launch.py",
+  "baseline_file": "/dev/shm/swubom_dpkg_27tegcee/baseline.launch.py",
+  "baseline_sha256": "c6d4d6ba4d7930b6eeb2dc9a27a688f33349df7f2082d982c56bd0d924f588b8",
+  "observed_sha256": "c6d4d6ba4d7930b6eeb2dc9a27a688f33349df7f2082d982c56bd0d924f588b8",
+  "package_attribution": "caller-supplied; corroborate with recorded dpkg/launch evidence",
+  "scanner_sha256": "ace7b63dacabca7f3b62355b1c40f1ff31d19365cd022f9c1b4ed5509031a14f",
+  "integrity_status": "MATCH",
+  "finding_ids": [],
+  "stage2_sha256": "73b1a10382dd6893950b66d3c80555ce93935b57e0af4a7c0f5c934e046f58ca",
+  "stage4_sha256": "830c564a113e4ad0fe7684058b0b9c55efc13071be43be343632314234077bf3"
+}
