@@ -1,0 +1,21 @@
+/turtlebot3_joint_state
+  Subscribers:
+    /clock: rosgraph_msgs/msg/Clock
+    /parameter_events: rcl_interfaces/msg/ParameterEvent
+  Publishers:
+    /joint_states: sensor_msgs/msg/JointState
+    /parameter_events: rcl_interfaces/msg/ParameterEvent
+    /rosout: rcl_interfaces/msg/Log
+  Service Servers:
+    /turtlebot3_joint_state/describe_parameters: rcl_interfaces/srv/DescribeParameters
+    /turtlebot3_joint_state/get_parameter_types: rcl_interfaces/srv/GetParameterTypes
+    /turtlebot3_joint_state/get_parameters: rcl_interfaces/srv/GetParameters
+    /turtlebot3_joint_state/list_parameters: rcl_interfaces/srv/ListParameters
+    /turtlebot3_joint_state/set_parameters: rcl_interfaces/srv/SetParameters
+    /turtlebot3_joint_state/set_parameters_atomically: rcl_interfaces/srv/SetParametersAtomically
+  Service Clients:
+
+  Action Servers:
+
+  Action Clients:
+

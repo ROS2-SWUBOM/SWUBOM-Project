@@ -1,0 +1,23 @@
+/turtlebot3_diff_drive
+  Subscribers:
+    /clock: rosgraph_msgs/msg/Clock
+    /cmd_vel: geometry_msgs/msg/Twist
+    /parameter_events: rcl_interfaces/msg/ParameterEvent
+  Publishers:
+    /odom: nav_msgs/msg/Odometry
+    /parameter_events: rcl_interfaces/msg/ParameterEvent
+    /rosout: rcl_interfaces/msg/Log
+    /tf: tf2_msgs/msg/TFMessage
+  Service Servers:
+    /turtlebot3_diff_drive/describe_parameters: rcl_interfaces/srv/DescribeParameters
+    /turtlebot3_diff_drive/get_parameter_types: rcl_interfaces/srv/GetParameterTypes
+    /turtlebot3_diff_drive/get_parameters: rcl_interfaces/srv/GetParameters
+    /turtlebot3_diff_drive/list_parameters: rcl_interfaces/srv/ListParameters
+    /turtlebot3_diff_drive/set_parameters: rcl_interfaces/srv/SetParameters
+    /turtlebot3_diff_drive/set_parameters_atomically: rcl_interfaces/srv/SetParametersAtomically
+  Service Clients:
+
+  Action Servers:
+
+  Action Clients:
+

@@ -1,0 +1,49 @@
+{
+  "started_at": "2026-11-26T23:46:24.301035+09:00",
+  "finished_at": "2026-11-26T23:46:28.096235+09:00",
+  "started_monotonic": 523648.670909371,
+  "finished_monotonic": 523652.466116691,
+  "node_count": 5,
+  "errors": [
+    {
+      "argv": [
+        "ros2",
+        "node",
+        "info",
+        "/controller_server"
+      ],
+      "returncode": 1,
+      "stderr": "Unable to find node '/controller_server'"
+    },
+    {
+      "argv": [
+        "ros2",
+        "node",
+        "info",
+        "/local_costmap/local_costmap"
+      ],
+      "returncode": 1,
+      "stderr": "Unable to find node '/local_costmap/local_costmap'"
+    },
+    {
+      "argv": [
+        "ros2",
+        "node",
+        "info",
+        "/robot_state_publisher"
+      ],
+      "returncode": 1,
+      "stderr": "Unable to find node '/robot_state_publisher'"
+    },
+    {
+      "argv": [
+        "ros2",
+        "node",
+        "info",
+        "/transform_listener_impl_57b83a5daaf0"
+      ],
+      "returncode": 1,
+      "stderr": "Unable to find node '/transform_listener_impl_57b83a5daaf0'"
+    }
+  ]
+}

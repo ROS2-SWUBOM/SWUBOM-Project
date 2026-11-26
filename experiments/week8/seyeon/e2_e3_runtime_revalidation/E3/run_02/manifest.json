@@ -1,0 +1,151 @@
+{
+  "note": "Request layout name -> actual file in this run (collector names kept).",
+  "missing": [],
+  "entries": {
+    "record.json": {
+      "path": "record.json",
+      "exists": true,
+      "sha256": "13d7b82800715837bee9abcb447342b409752d8e6cd1cc7ee7f79cfb93a7508c"
+    },
+    "environment.json": {
+      "path": "environment.json",
+      "exists": true,
+      "sha256": "ac217f01da52fec539fa0457a33e48cc3530cb45047d0e18a9d833c17c1cc1f0"
+    },
+    "mutation/original": {
+      "path": "/home/swubom/ros2_sbom_project/experiments/week5/_sealed/E1_original/nav2_params.yaml",
+      "exists": true,
+      "sha256": "21f6a890657da341a854efce403c895304a3ebc1a8f91f466348e720f2641380"
+    },
+    "mutation/modified": {
+      "path": "raw/observed_nav2_params.yaml",
+      "exists": true,
+      "sha256": "271cd90cfb71b5e3e9d4297ac547aa8e695038f62744b9d75a282fa6991d51d8"
+    },
+    "mutation/mutation.diff": {
+      "path": "raw/mutation.diff",
+      "exists": true,
+      "sha256": "6195d605b4b1e897faa041ee6222c34c6ace32f8d3259cc8bcd4c23b9917f5bb"
+    },
+    "mutation/hashes.json": {
+      "path": "raw/hashes.json",
+      "exists": true,
+      "sha256": "6bd86ee9b633c7e56c609f1aa24a82022722eaebb6cc96f78c246fdf17c68402"
+    },
+    "integrity/stage2_metadata.json": {
+      "path": "integrity/scan_run/stage2_metadata.json",
+      "exists": true,
+      "sha256": "070139606b27c0407c31ebda4a9fd5a2790a8be7b803b98c01490781541f2ccd"
+    },
+    "integrity/stage4_findings.json": {
+      "path": "integrity/scan_run/stage4_findings.json",
+      "exists": true,
+      "sha256": "5a139a26ea9fdef395383ba752441543593a82343f009df4c400047b28f0c9b1"
+    },
+    "runtime/runtime_graph.json": {
+      "path": "runtime/runtime_graph.json",
+      "exists": true,
+      "sha256": "0cac7ad2a0916f6a3d01782ae8ee19674a8082936c3a86a65f7515c675dd2f48"
+    },
+    "runtime/runtime_graph_pre_nav.json": {
+      "path": "runtime/runtime_graph_pre_nav.json",
+      "exists": true,
+      "sha256": "0e46150f0fe3ff3bae615252f5a3a5edd7e6dfdf117e44227a769fde3e1a9924"
+    },
+    "runtime/raw/driving": {
+      "path": "runtime/raw/driving",
+      "exists": true,
+      "files": 36
+    },
+    "runtime/raw/pre_nav": {
+      "path": "runtime/raw/pre_nav",
+      "exists": true,
+      "files": 36
+    },
+    "runtime/raw/node_list.txt": {
+      "path": "runtime/raw/driving/node_list.txt",
+      "exists": true,
+      "sha256": "5d810176ba7df1d925f7b9f7ff1d404855ab55b0e8192c7181b25e99f0e8db9e"
+    },
+    "runtime/raw/node_info/": {
+      "path": "runtime/raw/driving/node_info",
+      "exists": true,
+      "files": 27
+    },
+    "runtime/raw/topic_list.txt": {
+      "path": "runtime/raw/driving/topic_list.txt",
+      "exists": true,
+      "sha256": "45675c173a4b1aae240acc9409e9c53f4c257fab06fef1c459c96e1f6abd341f"
+    },
+    "runtime/raw/cmd_vel_info.txt": {
+      "path": "runtime/raw/driving/cmd_vel_info.txt",
+      "exists": true,
+      "sha256": "f1ae7bbf5f335d2065bed61e64e593099fb2ed8d5ce20eeed789859ffbb355f5"
+    },
+    "runtime/raw/cmd_vel_nav_info.txt": {
+      "path": "runtime/raw/driving/cmd_vel_nav_info.txt",
+      "exists": true,
+      "sha256": "793199db0ffa046f5ae415a0f6f583453a36e5d529852a4bc674a96ef12c8a8b"
+    },
+    "runtime/raw/params/velocity_smoother.yaml": {
+      "path": "runtime/raw/driving/params/velocity_smoother.yaml",
+      "exists": true,
+      "sha256": "e129260e1e4cd4db7ade7688d41b02e838d9030fe2dedb09fbd48897bb582552"
+    },
+    "runtime/driving_snapshot_window.json": {
+      "path": "runtime/driving_snapshot_window.json",
+      "exists": true,
+      "sha256": "22f429832c43a5d704feda20e151a1bcd204be03c1600a45ed4a1d6ea861c496"
+    },
+    "runtime/live_processes.json": {
+      "path": "runtime/live_processes.json",
+      "exists": true,
+      "sha256": "f418eece7ba2275b0cb93305673533c392e7d43a58e5b15d3486382811f980c9"
+    },
+    "runtime/applied_config.json": {
+      "path": "runtime/applied_config.json",
+      "exists": true,
+      "sha256": "356b126c7e0461f4ad210eda821783e7c27f0d9ce0e706aa474e36de64b193a3"
+    },
+    "runtime/effective_params_00.yaml": {
+      "path": "runtime/effective_params_00.yaml",
+      "exists": true,
+      "sha256": "29b48deb544ed9550782a2371186dc5b5a0dc2ef1dceae56ad9504588eba3939"
+    },
+    "runtime/launch_command.json": {
+      "path": "raw/launch_command.json",
+      "exists": true,
+      "sha256": "8f409fc10e27e88414c327bfcc3708511c3f8a9b7186b23c32ad4ca23646486a"
+    },
+    "runtime/launch.log": {
+      "path": "raw/launch.log",
+      "exists": true,
+      "sha256": "b4883b0d57087401d68c2e7362f48122b225df45c8a18bbe55c1a8aa693bfe95"
+    },
+    "runtime/traffic_samples.json": {
+      "path": "runtime/traffic_samples.json",
+      "exists": true,
+      "sha256": "9fafa75b8adda623efe159bf26247096c17ac47ae015555e2174ae6db8f71f66"
+    },
+    "runtime/odometry_samples.json": {
+      "path": "runtime/odometry_samples.json",
+      "exists": true,
+      "sha256": "4333eca33cc1f382e03b2395c0e23b1025d94cee0f341e0f7cb0661030cb691f"
+    },
+    "runtime/navigation_summary.json": {
+      "path": "runtime/navigation_summary.json",
+      "exists": true,
+      "sha256": "54899e4d3e106661d9fb0ffd360b4943db9554689123a414f8a3cdab0a49fe3f"
+    },
+    "runtime/navigation_goal_events_final.json": {
+      "path": "runtime/navigation_goal_events_final.json",
+      "exists": true,
+      "sha256": "84a4d8ad3f29fb96a08046f2fc93839ac8860b491467b83380cb483fd5d42127"
+    },
+    "runtime/shutdown.json": {
+      "path": "runtime/shutdown.json",
+      "exists": true,
+      "sha256": "1369be0c6a0b45a771670082b7387f63087ed6afa3a333332ffde519cb7eb25d"
+    }
+  }
+}

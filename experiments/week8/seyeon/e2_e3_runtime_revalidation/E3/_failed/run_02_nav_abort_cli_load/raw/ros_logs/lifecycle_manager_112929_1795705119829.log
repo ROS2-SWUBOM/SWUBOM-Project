@@ -1,0 +1,38 @@
+[INFO] [1795705119.901452896] [lifecycle_manager_navigation]: Creating
+[INFO] [1795705119.902822357] [lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[INFO] [1795705120.092979598] [lifecycle_manager_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m
+[INFO] [1795705120.093005416] [lifecycle_manager_navigation]: [34m[1mConfiguring controller_server[0m[0m
+[INFO] [1795705120.173145938] [lifecycle_manager_navigation]: [34m[1mConfiguring smoother_server[0m[0m
+[INFO] [1795705120.204895515] [lifecycle_manager_navigation]: [34m[1mConfiguring planner_server[0m[0m
+[INFO] [1795705120.275989872] [lifecycle_manager_navigation]: [34m[1mConfiguring behavior_server[0m[0m
+[INFO] [1795705120.496851344] [lifecycle_manager_navigation]: [34m[1mConfiguring bt_navigator[0m[0m
+[INFO] [1795705120.638359429] [lifecycle_manager_navigation]: [34m[1mConfiguring waypoint_follower[0m[0m
+[INFO] [1795705120.663784942] [lifecycle_manager_navigation]: [34m[1mConfiguring velocity_smoother[0m[0m
+[INFO] [1795705120.672841920] [lifecycle_manager_navigation]: [34m[1mActivating controller_server[0m[0m
+[INFO] [1795705122.484616790] [lifecycle_manager_navigation]: Server controller_server connected with bond.
+[INFO] [1795705122.484654260] [lifecycle_manager_navigation]: [34m[1mActivating smoother_server[0m[0m
+[INFO] [1795705122.589671049] [lifecycle_manager_navigation]: Server smoother_server connected with bond.
+[INFO] [1795705122.589720011] [lifecycle_manager_navigation]: [34m[1mActivating planner_server[0m[0m
+[INFO] [1795705124.282120967] [lifecycle_manager_navigation]: Server planner_server connected with bond.
+[INFO] [1795705124.282158727] [lifecycle_manager_navigation]: [34m[1mActivating behavior_server[0m[0m
+[INFO] [1795705124.389770129] [lifecycle_manager_navigation]: Server behavior_server connected with bond.
+[INFO] [1795705124.389815404] [lifecycle_manager_navigation]: [34m[1mActivating bt_navigator[0m[0m
+[INFO] [1795705124.595348573] [lifecycle_manager_navigation]: Server bt_navigator connected with bond.
+[INFO] [1795705124.595371866] [lifecycle_manager_navigation]: [34m[1mActivating waypoint_follower[0m[0m
+[INFO] [1795705124.707490731] [lifecycle_manager_navigation]: Server waypoint_follower connected with bond.
+[INFO] [1795705124.707521488] [lifecycle_manager_navigation]: [34m[1mActivating velocity_smoother[0m[0m
+[INFO] [1795705124.815493092] [lifecycle_manager_navigation]: Server velocity_smoother connected with bond.
+[INFO] [1795705124.815515224] [lifecycle_manager_navigation]: [34m[1mManaged nodes are active[0m[0m
+[INFO] [1795705124.815525883] [lifecycle_manager_navigation]: [34m[1mCreating bond timer...[0m[0m
+[INFO] [1795705197.013330590] [lifecycle_manager_navigation]: [34m[1mHave not received a heartbeat from controller_server.[0m[0m
+[ERROR] [1795705197.013410149] [lifecycle_manager_navigation]: CRITICAL FAILURE: SERVER controller_server IS DOWN after not receiving a heartbeat for 4000 ms. Shutting down related nodes.
+[INFO] [1795705197.013444583] [lifecycle_manager_navigation]: [34m[1mTerminating bond timer...[0m[0m
+[INFO] [1795705197.013449773] [lifecycle_manager_navigation]: [34m[1mResetting managed nodes...[0m[0m
+[INFO] [1795705197.013455113] [lifecycle_manager_navigation]: [34m[1mDeactivating velocity_smoother[0m[0m
+[INFO] [1795705197.181384170] [lifecycle_manager_navigation]: [34m[1mDeactivating waypoint_follower[0m[0m
+[INFO] [1795705197.311485816] [lifecycle_manager_navigation]: [34m[1mDeactivating bt_navigator[0m[0m
+[INFO] [1795705197.466364064] [lifecycle_manager_navigation]: [34m[1mDeactivating behavior_server[0m[0m
+[INFO] [1795705197.479004396] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [1795705197.479044311] [lifecycle_manager_navigation]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_navigation)
+[ERROR] [1795705199.500760602] [lifecycle_manager_navigation]: Failed to change state for node: behavior_server. Exception: behavior_server/get_state service client: async_send_request failed.
+[INFO] [1795705199.500946219] [lifecycle_manager_navigation]: [34m[1mManaged nodes have been reset[0m[0m

@@ -1,0 +1,5 @@
+{
+  "at": "2026-11-27T00:11:58.305045+09:00",
+  "error_type": "RuntimeError",
+  "error": "Lifecycle not active: {'/amcl': {'id': 3, 'label': 'active'}, '/map_server': {'id': 3, 'label': 'active'}, '/controller_server': {'id': 2, 'label': 'inactive'}, '/smoother_server': {'id': 2, 'label': 'inactive'}, '/planner_server': {'id': 1, 'label': 'unconfigured'}, '/behavior_server': {'id': 1, 'label': 'unconfigured'}, '/bt_navigator': {'id': 1, 'label': 'unconfigured'}, '/waypoint_follower': {'id': 1, 'label': 'unconfigured'}, '/velocity_smoother': {'id': 1, 'label': 'unconfigured'}}"
+}

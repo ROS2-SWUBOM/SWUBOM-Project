@@ -1,0 +1,15 @@
+{
+  "original": {
+    "path": "/home/swubom/ros2_sbom_project/experiments/week5/_sealed/E1_original/nav2_params.yaml",
+    "sha256": "21f6a890657da341a854efce403c895304a3ebc1a8f91f466348e720f2641380"
+  },
+  "modified": {
+    "path": "/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+    "sha256": "271cd90cfb71b5e3e9d4297ac547aa8e695038f62744b9d75a282fa6991d51d8"
+  },
+  "restored": {
+    "path": "/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+    "sha256": "21f6a890657da341a854efce403c895304a3ebc1a8f91f466348e720f2641380",
+    "matches_original": true
+  }
+}
