@@ -1,0 +1,28 @@
+{
+  "paired_runs": 6,
+  "passed_runs": 6,
+  "total_checks": 102,
+  "passed_checks": 102,
+  "week5_runtime_graph_count": 0,
+  "week8_runtime_graph_count": 6,
+  "scenario_metrics": {
+    "E2": {
+      "week5_cmd_vel_p95": 0.26,
+      "week8_cmd_vel_p95": 0.26,
+      "week5_goal_time_s": 16.819382105666893,
+      "week8_goal_time_s": 14.26059624234525,
+      "week5_odom_distance_m": 14.16783724570636,
+      "week8_odom_distance_m": 16.25559624612973
+    },
+    "E3": {
+      "week5_cmd_vel_p95": 0.078,
+      "week8_cmd_vel_p95": 0.078,
+      "week5_goal_time_s": 52.663392851333505,
+      "week8_goal_time_s": 45.62631899034992,
+      "week5_odom_distance_m": 5.447548099965698,
+      "week8_odom_distance_m": 6.523578838410719
+    }
+  },
+  "errors": [],
+  "status": "PASS"
+}

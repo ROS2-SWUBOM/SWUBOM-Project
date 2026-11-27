@@ -1,0 +1,133 @@
+{
+  "nodes": [
+    {
+      "id": "pkg:nav2_bringup",
+      "kind": "package",
+      "meta": {
+        "name": "nav2_bringup",
+        "ecosystem": "ros"
+      }
+    },
+    {
+      "id": "finding:nav2_bringup:hash_mismatch@13756c",
+      "kind": "finding",
+      "meta": {
+        "report_id": "nav2_bringup:hash_mismatch@13756c",
+        "finding_id": "hash_mismatch",
+        "package_name": "nav2_bringup",
+        "severity": "high",
+        "confidence": 0.95
+      }
+    },
+    {
+      "id": "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+      "kind": "file",
+      "meta": {
+        "path": "/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+        "package": "nav2_bringup"
+      }
+    },
+    {
+      "id": "finding:nav2_bringup:modified_known_package@13756c",
+      "kind": "finding",
+      "meta": {
+        "report_id": "nav2_bringup:modified_known_package@13756c",
+        "finding_id": "modified_known_package",
+        "package_name": "nav2_bringup",
+        "severity": "critical",
+        "confidence": 0.98
+      }
+    }
+  ],
+  "edges": [
+    {
+      "src": "finding:nav2_bringup:hash_mismatch@13756c",
+      "dst": "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+      "kind": "finding_affects_file",
+      "confidence": 0.95,
+      "evidence_source": "stage4_affected_files",
+      "inference_method": "explicit",
+      "evidence": [
+        {
+          "evidence_id": "ev:stage4:/home/swubom/ros2_sbom_project/experiments/week8/euna/e2_e3_revalidation/source/E2/run_01/integrity/scan_run/stage4_findings.json:$.findings[0].affected_files[0]::finding:nav2_bringup:hash_mismatch@13756c:file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+          "type": "STAGE4_FINDING",
+          "artifact": "/home/swubom/ros2_sbom_project/experiments/week8/euna/e2_e3_revalidation/source/E2/run_01/integrity/scan_run/stage4_findings.json",
+          "locator": "$.findings[0].affected_files[0]",
+          "observed": false,
+          "run_id": null,
+          "collected_at": null,
+          "validation": "VERIFIED"
+        }
+      ],
+      "verification_status": "CONFIRMED",
+      "observation_status": "NOT_ASSESSED"
+    },
+    {
+      "src": "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+      "dst": "pkg:nav2_bringup",
+      "kind": "file_belongs_to_package",
+      "confidence": 1.0,
+      "evidence_source": "stage4_affected_files",
+      "inference_method": "explicit",
+      "evidence": [
+        {
+          "evidence_id": "ev:stage4:/home/swubom/ros2_sbom_project/experiments/week8/euna/e2_e3_revalidation/source/E2/run_01/integrity/scan_run/stage4_findings.json:$.findings[0].affected_files[0]::file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml:pkg:nav2_bringup",
+          "type": "STAGE4_FINDING",
+          "artifact": "/home/swubom/ros2_sbom_project/experiments/week8/euna/e2_e3_revalidation/source/E2/run_01/integrity/scan_run/stage4_findings.json",
+          "locator": "$.findings[0].affected_files[0]",
+          "observed": false,
+          "run_id": null,
+          "collected_at": null,
+          "validation": "UNVERIFIED"
+        },
+        {
+          "evidence_id": "ev:stage4:/home/swubom/ros2_sbom_project/experiments/week8/euna/e2_e3_revalidation/source/E2/run_01/integrity/scan_run/stage4_findings.json:$.findings[1].affected_files[0]::file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml:pkg:nav2_bringup",
+          "type": "STAGE4_FINDING",
+          "artifact": "/home/swubom/ros2_sbom_project/experiments/week8/euna/e2_e3_revalidation/source/E2/run_01/integrity/scan_run/stage4_findings.json",
+          "locator": "$.findings[1].affected_files[0]",
+          "observed": false,
+          "run_id": null,
+          "collected_at": null,
+          "validation": "UNVERIFIED"
+        }
+      ],
+      "verification_status": "POSSIBLE",
+      "observation_status": "NOT_ASSESSED"
+    },
+    {
+      "src": "finding:nav2_bringup:modified_known_package@13756c",
+      "dst": "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+      "kind": "finding_affects_file",
+      "confidence": 0.98,
+      "evidence_source": "stage4_affected_files",
+      "inference_method": "explicit",
+      "evidence": [
+        {
+          "evidence_id": "ev:stage4:/home/swubom/ros2_sbom_project/experiments/week8/euna/e2_e3_revalidation/source/E2/run_01/integrity/scan_run/stage4_findings.json:$.findings[1].affected_files[0]::finding:nav2_bringup:modified_known_package@13756c:file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+          "type": "STAGE4_FINDING",
+          "artifact": "/home/swubom/ros2_sbom_project/experiments/week8/euna/e2_e3_revalidation/source/E2/run_01/integrity/scan_run/stage4_findings.json",
+          "locator": "$.findings[1].affected_files[0]",
+          "observed": false,
+          "run_id": null,
+          "collected_at": null,
+          "validation": "VERIFIED"
+        }
+      ],
+      "verification_status": "CONFIRMED",
+      "observation_status": "NOT_ASSESSED"
+    }
+  ],
+  "input_provenance": {
+    "stage2_sha256": "a16e38883d01149b70ec717ec416356ff08aa11372b3c84017e7b6805328e455",
+    "stage4_sha256": "790be699e3a1e05a80d1ba93b9eb90d8c1dafbdf6b3197e2feb502b90aaf850b",
+    "critical_config_sha256": "e42f99ef373adb59cd7d12cb27df10d5ed54df78a2386b8f903ef001a1b484ca",
+    "node_package_map_sha256": null,
+    "effective_remappings_sha256": null,
+    "reconciliation_scope_sha256": null,
+    "artifact_consumer_map_sha256": "db40d3f0ff31b60f2676d4fd34f74835b089eaecbba8a57d949b7698fa055b2f",
+    "artifact_region_map_sha256": "db40d3f0ff31b60f2676d4fd34f74835b089eaecbba8a57d949b7698fa055b2f",
+    "runtime_graph_sha256": null,
+    "runtime_capture": null,
+    "dependency_traversal": "finding_scoped"
+  }
+}

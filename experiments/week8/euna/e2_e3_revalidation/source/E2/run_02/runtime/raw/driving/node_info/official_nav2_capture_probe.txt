@@ -1,0 +1,26 @@
+/official_nav2_capture_probe
+  Subscribers:
+    /amcl_pose: geometry_msgs/msg/PoseWithCovarianceStamped
+    /clock: rosgraph_msgs/msg/Clock
+    /cmd_vel: geometry_msgs/msg/Twist
+    /cmd_vel_nav: geometry_msgs/msg/Twist
+    /odom: nav_msgs/msg/Odometry
+    /tf: tf2_msgs/msg/TFMessage
+    /tf_static: tf2_msgs/msg/TFMessage
+  Publishers:
+    /initialpose: geometry_msgs/msg/PoseWithCovarianceStamped
+    /parameter_events: rcl_interfaces/msg/ParameterEvent
+    /rosout: rcl_interfaces/msg/Log
+  Service Servers:
+    /official_nav2_capture_probe/describe_parameters: rcl_interfaces/srv/DescribeParameters
+    /official_nav2_capture_probe/get_parameter_types: rcl_interfaces/srv/GetParameterTypes
+    /official_nav2_capture_probe/get_parameters: rcl_interfaces/srv/GetParameters
+    /official_nav2_capture_probe/list_parameters: rcl_interfaces/srv/ListParameters
+    /official_nav2_capture_probe/set_parameters: rcl_interfaces/srv/SetParameters
+    /official_nav2_capture_probe/set_parameters_atomically: rcl_interfaces/srv/SetParametersAtomically
+  Service Clients:
+
+  Action Servers:
+
+  Action Clients:
+    /navigate_to_pose: nav2_msgs/action/NavigateToPose

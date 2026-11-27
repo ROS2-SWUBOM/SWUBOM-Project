@@ -1,0 +1,44 @@
+{
+  "generated_at": "2026-11-26T14:58:39.450560+00:00",
+  "total_findings": 2,
+  "findings": [
+    {
+      "report_id": "nav2_bringup:hash_mismatch@13756c",
+      "finding_id": "hash_mismatch",
+      "package_name": "nav2_bringup",
+      "severity": "high",
+      "confidence": 0.95,
+      "evidence": [
+        {
+          "kind": "hash_mismatch",
+          "source": "/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+          "detail": "baseline_sha256=21f6a890657da341a854efce403c895304a3ebc1a8f91f466348e720f2641380; observed_sha256=271cd90cfb71b5e3e9d4297ac547aa8e695038f62744b9d75a282fa6991d51d8; baseline_source=/home/swubom/ros2_sbom_project/experiments/week5/_sealed/E1_original/nav2_params.yaml",
+          "confidence": 0.95
+        }
+      ],
+      "description": "Package 'nav2_bringup' has a file hash mismatch. The inspected file differs from the recorded baseline, indicating possible tampering.",
+      "affected_files": [
+        "/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml"
+      ]
+    },
+    {
+      "report_id": "nav2_bringup:modified_known_package@13756c",
+      "finding_id": "modified_known_package",
+      "package_name": "nav2_bringup",
+      "severity": "critical",
+      "confidence": 0.98,
+      "evidence": [
+        {
+          "kind": "hash_mismatch",
+          "source": "/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+          "detail": "baseline_sha256=21f6a890657da341a854efce403c895304a3ebc1a8f91f466348e720f2641380; observed_sha256=271cd90cfb71b5e3e9d4297ac547aa8e695038f62744b9d75a282fa6991d51d8; baseline_source=/home/swubom/ros2_sbom_project/experiments/week5/_sealed/E1_original/nav2_params.yaml",
+          "confidence": 0.95
+        }
+      ],
+      "description": "Package 'nav2_bringup' is a known package but its inspected files differ from the recorded baseline. This does not establish malicious intent.",
+      "affected_files": [
+        "/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml"
+      ]
+    }
+  ]
+}

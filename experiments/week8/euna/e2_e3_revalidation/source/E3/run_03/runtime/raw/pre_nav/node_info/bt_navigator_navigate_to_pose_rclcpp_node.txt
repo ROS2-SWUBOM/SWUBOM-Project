@@ -1,0 +1,26 @@
+/bt_navigator_navigate_to_pose_rclcpp_node
+  Subscribers:
+    /clock: rosgraph_msgs/msg/Clock
+    /parameter_events: rcl_interfaces/msg/ParameterEvent
+  Publishers:
+    /behavior_tree_log: nav2_msgs/msg/BehaviorTreeLog
+    /parameter_events: rcl_interfaces/msg/ParameterEvent
+    /rosout: rcl_interfaces/msg/Log
+  Service Servers:
+    /bt_navigator_navigate_to_pose_rclcpp_node/describe_parameters: rcl_interfaces/srv/DescribeParameters
+    /bt_navigator_navigate_to_pose_rclcpp_node/get_parameter_types: rcl_interfaces/srv/GetParameterTypes
+    /bt_navigator_navigate_to_pose_rclcpp_node/get_parameters: rcl_interfaces/srv/GetParameters
+    /bt_navigator_navigate_to_pose_rclcpp_node/list_parameters: rcl_interfaces/srv/ListParameters
+    /bt_navigator_navigate_to_pose_rclcpp_node/set_parameters: rcl_interfaces/srv/SetParameters
+    /bt_navigator_navigate_to_pose_rclcpp_node/set_parameters_atomically: rcl_interfaces/srv/SetParametersAtomically
+  Service Clients:
+    /global_costmap/clear_entirely_global_costmap: nav2_msgs/srv/ClearEntireCostmap
+    /local_costmap/clear_entirely_local_costmap: nav2_msgs/srv/ClearEntireCostmap
+  Action Servers:
+
+  Action Clients:
+    /backup: nav2_msgs/action/BackUp
+    /compute_path_to_pose: nav2_msgs/action/ComputePathToPose
+    /follow_path: nav2_msgs/action/FollowPath
+    /spin: nav2_msgs/action/Spin
+    /wait: nav2_msgs/action/Wait

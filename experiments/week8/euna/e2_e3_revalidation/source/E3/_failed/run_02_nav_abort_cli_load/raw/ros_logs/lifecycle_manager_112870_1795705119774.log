@@ -1,0 +1,22 @@
+[INFO] [1795705119.842512262] [lifecycle_manager_localization]: Creating
+[INFO] [1795705119.866507260] [lifecycle_manager_localization]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[INFO] [1795705119.970034313] [lifecycle_manager_localization]: [34m[1mStarting managed nodes bringup...[0m[0m
+[INFO] [1795705119.970118651] [lifecycle_manager_localization]: [34m[1mConfiguring map_server[0m[0m
+[INFO] [1795705120.024974667] [lifecycle_manager_localization]: [34m[1mConfiguring amcl[0m[0m
+[INFO] [1795705120.061863415] [lifecycle_manager_localization]: [34m[1mActivating map_server[0m[0m
+[INFO] [1795705120.169911571] [lifecycle_manager_localization]: Server map_server connected with bond.
+[INFO] [1795705120.169962055] [lifecycle_manager_localization]: [34m[1mActivating amcl[0m[0m
+[INFO] [1795705120.281458979] [lifecycle_manager_localization]: Server amcl connected with bond.
+[INFO] [1795705120.281506537] [lifecycle_manager_localization]: [34m[1mManaged nodes are active[0m[0m
+[INFO] [1795705120.281514602] [lifecycle_manager_localization]: [34m[1mCreating bond timer...[0m[0m
+[INFO] [1795705196.879476000] [lifecycle_manager_localization]: [34m[1mHave not received a heartbeat from map_server.[0m[0m
+[ERROR] [1795705196.879583170] [lifecycle_manager_localization]: CRITICAL FAILURE: SERVER map_server IS DOWN after not receiving a heartbeat for 4000 ms. Shutting down related nodes.
+[INFO] [1795705196.879604419] [lifecycle_manager_localization]: [34m[1mTerminating bond timer...[0m[0m
+[INFO] [1795705196.879608607] [lifecycle_manager_localization]: [34m[1mResetting managed nodes...[0m[0m
+[INFO] [1795705196.879613056] [lifecycle_manager_localization]: [34m[1mDeactivating amcl[0m[0m
+[INFO] [1795705196.995443436] [lifecycle_manager_localization]: [34m[1mDeactivating map_server[0m[0m
+[INFO] [1795705197.111033893] [lifecycle_manager_localization]: [34m[1mCleaning up amcl[0m[0m
+[INFO] [1795705197.234102808] [lifecycle_manager_localization]: [34m[1mCleaning up map_server[0m[0m
+[INFO] [1795705197.253807916] [lifecycle_manager_localization]: [34m[1mManaged nodes have been reset[0m[0m
+[INFO] [1795705197.479378725] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [1795705197.479521281] [lifecycle_manager_localization]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_localization)

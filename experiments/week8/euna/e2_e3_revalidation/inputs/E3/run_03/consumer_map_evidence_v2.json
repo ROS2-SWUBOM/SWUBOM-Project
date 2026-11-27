@@ -1,0 +1,77 @@
+{
+  "scenario": "E3",
+  "run": "run_03",
+  "evaluation_scope": "ARTIFACT_LEVEL",
+  "mapping_origin": "EVALUATOR_SUPPLIED",
+  "finding_path": "/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+  "runtime_parameter_path": "/tmp/launch_params_5wg098dy",
+  "consumer_node": "/velocity_smoother",
+  "consumer_package": "nav2_velocity_smoother",
+  "expected_max_velocity": [
+    0.078,
+    0.0,
+    1.0
+  ],
+  "exact_runtime_path_match": false,
+  "evidence_files": [
+    {
+      "path": "experiments/week8/euna/e2_e3_revalidation/source/E3/run_03/integrity/scan_run/stage4_findings.json",
+      "sha256": "12d69b7df60c51fd3ef7af21fb2ac061f64da3b91829ed859d07dfd7de594af5"
+    },
+    {
+      "path": "experiments/week8/euna/e2_e3_revalidation/source/E3/run_03/runtime/applied_config.json",
+      "sha256": "b2433a307394b766786cca4d035e07dba9239a99fc9cbf721695c84ec0af39d8"
+    },
+    {
+      "path": "experiments/week8/euna/e2_e3_revalidation/source/E3/run_03/raw/observed_nav2_params.yaml",
+      "sha256": "271cd90cfb71b5e3e9d4297ac547aa8e695038f62744b9d75a282fa6991d51d8"
+    },
+    {
+      "path": "experiments/week8/euna/e2_e3_revalidation/inputs/E3/run_03/package_binding_evidence.json",
+      "sha256": "915d477516214ddf85aa5d1a1b1cd6e6f3aee2c13b19cd85355ece3d76666612"
+    },
+    {
+      "path": "experiments/week8/euna/e2_e3_revalidation/source/E3/run_03/runtime/effective_params_00.yaml",
+      "sha256": "29b48deb544ed9550782a2371186dc5b5a0dc2ef1dceae56ad9504588eba3939"
+    },
+    {
+      "path": "experiments/week8/euna/e2_e3_revalidation/source/E3/run_03/runtime/raw/driving/params/velocity_smoother.yaml",
+      "sha256": "e129260e1e4cd4db7ade7688d41b02e838d9030fe2dedb09fbd48897bb582552"
+    },
+    {
+      "path": "experiments/week8/euna/e2_e3_revalidation/source/E3/run_03/runtime/live_processes.json",
+      "sha256": "0112c8a86f73730eac91050c30848bb385871c9bccff8869824b779c9eabeb72"
+    },
+    {
+      "path": "experiments/week8/euna/e2_e3_revalidation/source/E3/run_03/raw/launch_command.json",
+      "sha256": "8f409fc10e27e88414c327bfcc3708511c3f8a9b7186b23c32ad4ca23646486a"
+    },
+    {
+      "path": "experiments/week8/euna/e2_e3_revalidation/source/E3/run_03/raw/mutation.diff",
+      "sha256": "6195d605b4b1e897faa041ee6222c34c6ace32f8d3259cc8bcd4c23b9917f5bb"
+    }
+  ],
+  "limitations": [
+    "The original configuration is passed to ROS launch.",
+    "The node receives a generated parameter file.",
+    "Original and effective parameter values agree.",
+    "Direct original-file access by the node was not observed.",
+    "Consumer mapping is supplied, not automatically discovered.",
+    "E2 comment text is not a functional control region.",
+    "The required basename field permits fallback matching; all affected paths in this run refer to the same target."
+  ],
+  "status": "PASS",
+  "consumer_map": "experiments/week8/euna/e2_e3_revalidation/inputs/E3/run_03/artifact_consumer_map_v2.json",
+  "consumer_map_sha256": "b09af7202334438406777618dcbf4b6051a7e4a18e6be045d013cd74bb5bcf4f",
+  "previous_consumer_map": "experiments/week8/euna/e2_e3_revalidation/inputs/E3/run_03/artifact_consumer_map.json",
+  "previous_consumer_map_sha256": "016fd282b0b4194c39ff31e646c9f7babb84274e7455edcf13485322eac63d8f",
+  "schema_repair": {
+    "field_added": "basename",
+    "value": "nav2_params.yaml",
+    "reason": "Required by both B2 and B3 input contracts",
+    "semantic_mapping_changed": false,
+    "basename_fallback_enabled": true,
+    "evaluated_finding_paths_unique": true,
+    "prediction_based_tuning": false
+  }
+}

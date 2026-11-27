@@ -1,0 +1,7 @@
+model,evaluation,runs,findings,gt_positive,gt_negative,gt_unknown,tp,tn,fp,explicit_fn,positive_abstention,negative_abstention,known_gt,decided_known_gt,precision,recall,f1,selective_accuracy,decision_coverage,unknown_rate,specificity
+B2,A_historical,33,42,30,6,6,18,6,0,0,12,0,36,24,100.0,60.0,75.0,100.0,66.666667,42.857143,100.0
+B2,B_revalidation_R4,6,12,12,0,0,12,0,0,0,0,0,12,12,100.0,100.0,100.0,100.0,100.0,0.0,
+B2,C_supplemented,33,42,30,6,6,30,6,0,0,0,0,36,36,100.0,100.0,100.0,100.0,100.0,14.285714,100.0
+B3,A_historical,33,42,30,6,6,18,6,0,0,12,0,36,24,100.0,60.0,75.0,100.0,66.666667,42.857143,100.0
+B3,B_revalidation_R4,6,12,12,0,0,12,0,0,0,0,0,12,12,100.0,100.0,100.0,100.0,100.0,0.0,
+B3,C_supplemented,33,42,30,6,6,30,6,0,0,0,0,36,36,100.0,100.0,100.0,100.0,100.0,14.285714,100.0

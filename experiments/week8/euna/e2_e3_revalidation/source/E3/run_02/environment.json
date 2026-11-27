@@ -1,0 +1,28 @@
+{
+  "captured_at": "2026-11-27T00:01:44.821302+09:00",
+  "os": "Ubuntu 22.04.5 LTS",
+  "kernel": "6.8.0-149-generic",
+  "python": "3.10.12",
+  "ros_distro": "humble",
+  "packages": {
+    "ros-humble-nav2-bringup": "1.1.20-1jammy.20260804.225407",
+    "ros-humble-nav2-velocity-smoother": "1.1.20-1jammy.20260804.204625",
+    "ros-humble-nav2-controller": "1.1.20-1jammy.20260804.211701",
+    "ros-humble-gazebo-ros": "3.9.0-1jammy.20260325.220654",
+    "gazebo": "11.10.2+dfsg-1"
+  },
+  "gzserver": [
+    "Gazebo multi-robot simulator, version 11.10.2"
+  ],
+  "swubom_commit": "4f7d1b2e1eb8803446fcbb55bbc2993379698352",
+  "swubom_code_dirty_paths": [],
+  "runner": {
+    "path": "tools_week5/run_nav2_experiment.py",
+    "sha256": "2e54f172864ab78c86a1118e0f76bb55837cecc1b4360a36a97fe527a9457291"
+  },
+  "dependencies": "/home/swubom/ros2_sbom_project/output/gazebo_demo_env",
+  "ros_domain_id": 105,
+  "gazebo_port": 11405,
+  "capture_seconds": 90.0,
+  "driving_snapshot_delay_s": 8.0
+}

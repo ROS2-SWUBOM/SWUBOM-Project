@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/home/swubom/ros2_sbom_pre_v3/scripts/run_stage5.py", line 232, in <module>
+    raise SystemExit(main())
+  File "/home/swubom/ros2_sbom_pre_v3/scripts/run_stage5.py", line 119, in main
+    validation.raise_if_failed()
+  File "/home/swubom/ros2_sbom_pre_v3/ros2_sbom/impact/input_contract.py", line 51, in raise_if_failed
+    raise ValueError(
+ValueError: Stage 5 입력 계약 검증 실패 (1건):
+  - artifact_consumer_map: mappings[0] 에 basename 없음.

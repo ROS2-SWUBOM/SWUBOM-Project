@@ -1,0 +1,13 @@
+/official_nav2_capture_probe
+  Subscribers:
+
+  Publishers:
+
+  Service Servers:
+
+  Service Clients:
+
+  Action Servers:
+
+  Action Clients:
+    /navigate_to_pose: nav2_msgs/action/NavigateToPose

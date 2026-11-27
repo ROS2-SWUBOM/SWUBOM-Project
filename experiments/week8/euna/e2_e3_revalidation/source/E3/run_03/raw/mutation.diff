@@ -1,0 +1,11 @@
+--- original/nav2_params.yaml
++++ modified/nav2_params.yaml
+@@ -340,7 +340,7 @@
+     smoothing_frequency: 20.0
+     scale_velocities: False
+     feedback: "OPEN_LOOP"
+-    max_velocity: [0.26, 0.0, 1.0]
++    max_velocity: [0.078, 0.0, 1.0]
+     min_velocity: [-0.26, 0.0, -1.0]
+     max_accel: [2.5, 0.0, 3.2]
+     max_decel: [-2.5, 0.0, -3.2]

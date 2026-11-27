@@ -1,0 +1,38 @@
+/local_costmap/local_costmap
+  Subscribers:
+    /clock: rosgraph_msgs/msg/Clock
+    /local_costmap/footprint: geometry_msgs/msg/Polygon
+    /parameter_events: rcl_interfaces/msg/ParameterEvent
+    /scan: sensor_msgs/msg/LaserScan
+  Publishers:
+    /local_costmap/clearing_endpoints: sensor_msgs/msg/PointCloud2
+    /local_costmap/costmap: nav_msgs/msg/OccupancyGrid
+    /local_costmap/costmap_raw: nav2_msgs/msg/Costmap
+    /local_costmap/costmap_updates: map_msgs/msg/OccupancyGridUpdate
+    /local_costmap/local_costmap/transition_event: lifecycle_msgs/msg/TransitionEvent
+    /local_costmap/published_footprint: geometry_msgs/msg/PolygonStamped
+    /local_costmap/voxel_grid: nav2_msgs/msg/VoxelGrid
+    /parameter_events: rcl_interfaces/msg/ParameterEvent
+    /rosout: rcl_interfaces/msg/Log
+  Service Servers:
+    /local_costmap/clear_around_local_costmap: nav2_msgs/srv/ClearCostmapAroundRobot
+    /local_costmap/clear_entirely_local_costmap: nav2_msgs/srv/ClearEntireCostmap
+    /local_costmap/clear_except_local_costmap: nav2_msgs/srv/ClearCostmapExceptRegion
+    /local_costmap/get_costmap: nav2_msgs/srv/GetCostmap
+    /local_costmap/local_costmap/change_state: lifecycle_msgs/srv/ChangeState
+    /local_costmap/local_costmap/describe_parameters: rcl_interfaces/srv/DescribeParameters
+    /local_costmap/local_costmap/get_available_states: lifecycle_msgs/srv/GetAvailableStates
+    /local_costmap/local_costmap/get_available_transitions: lifecycle_msgs/srv/GetAvailableTransitions
+    /local_costmap/local_costmap/get_parameter_types: rcl_interfaces/srv/GetParameterTypes
+    /local_costmap/local_costmap/get_parameters: rcl_interfaces/srv/GetParameters
+    /local_costmap/local_costmap/get_state: lifecycle_msgs/srv/GetState
+    /local_costmap/local_costmap/get_transition_graph: lifecycle_msgs/srv/GetAvailableTransitions
+    /local_costmap/local_costmap/list_parameters: rcl_interfaces/srv/ListParameters
+    /local_costmap/local_costmap/set_parameters: rcl_interfaces/srv/SetParameters
+    /local_costmap/local_costmap/set_parameters_atomically: rcl_interfaces/srv/SetParametersAtomically
+  Service Clients:
+
+  Action Servers:
+
+  Action Clients:
+

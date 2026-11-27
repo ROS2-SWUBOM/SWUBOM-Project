@@ -1,0 +1,109 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-11-27T04:00:48.785176+00:00",
+  "analysis_mode": "static_metadata_only",
+  "input_provenance": {
+    "stage2_sha256": "b35493fd0ee85828b69f295c448dcfb9cbdedc6b041cb339135c4a11bfa02951",
+    "stage4_sha256": "5c6964283f801a5926f3ae1576fa45e00def76c9dc14d7dab453a62dbc1b851d",
+    "critical_config_sha256": "e42f99ef373adb59cd7d12cb27df10d5ed54df78a2386b8f903ef001a1b484ca",
+    "node_package_map_sha256": null,
+    "effective_remappings_sha256": null,
+    "reconciliation_scope_sha256": null,
+    "artifact_consumer_map_sha256": "daa75b36bf89bc9c338628d64572e27e91e73ed637a8a59541a96ca21df04d77",
+    "artifact_region_map_sha256": "db40d3f0ff31b60f2676d4fd34f74835b089eaecbba8a57d949b7698fa055b2f",
+    "runtime_graph_sha256": null,
+    "runtime_capture": null,
+    "dependency_traversal": "finding_scoped"
+  },
+  "coverage": {
+    "total_findings": 2,
+    "findings_mapped_to_file": 2,
+    "findings_mapped_to_package_only": 0,
+    "packages_in_graph": 2,
+    "runtime_nodes_observed": 0,
+    "explicit_interface_edges": 0,
+    "inferred_interface_edges": 0,
+    "source_call_interface_edges": 0,
+    "type_inferred_interface_edges": 0,
+    "unresolved_type_only_interfaces": 0,
+    "unresolved_param_default_topics": 0
+  },
+  "graph_summary": {
+    "node_count": 6,
+    "edge_count": 5
+  },
+  "analysis_limitations": [
+    "static analysis cannot observe runtime-generated interfaces"
+  ],
+  "package_classification": {
+    "analyzed_packages": 1,
+    "reachable_packages": 0,
+    "unreachable_packages": 0,
+    "unknown_packages": 1
+  },
+  "packages": {
+    "nav2_bringup": [
+      {
+        "report_id": "nav2_bringup:hash_mismatch@13756c",
+        "finding_id": "hash_mismatch",
+        "package_name": "nav2_bringup",
+        "severity": "high",
+        "finding_confidence": 0.95,
+        "impact_status": "graph_evidence_missing",
+        "impact_score": null,
+        "risk_band": "none",
+        "factor": {
+          "severity_weight": 0.8,
+          "finding_confidence": 0.95,
+          "criticality_weight": 0.0,
+          "path_confidence": 0.0,
+          "distance": 0,
+          "distance_decay": 1.0,
+          "impact_score": 0.0
+        },
+        "best_path": null,
+        "alternative_paths": [],
+        "analysis_limitations": [
+          "finding-scoped consumer or runtime coverage evidence is incomplete"
+        ]
+      },
+      {
+        "report_id": "nav2_bringup:modified_known_package@13756c",
+        "finding_id": "modified_known_package",
+        "package_name": "nav2_bringup",
+        "severity": "critical",
+        "finding_confidence": 0.98,
+        "impact_status": "graph_evidence_missing",
+        "impact_score": null,
+        "risk_band": "none",
+        "factor": {
+          "severity_weight": 1.0,
+          "finding_confidence": 0.98,
+          "criticality_weight": 0.0,
+          "path_confidence": 0.0,
+          "distance": 0,
+          "distance_decay": 1.0,
+          "impact_score": 0.0
+        },
+        "best_path": null,
+        "alternative_paths": [],
+        "analysis_limitations": [
+          "finding-scoped consumer or runtime coverage evidence is incomplete"
+        ]
+      }
+    ]
+  },
+  "unmapped_findings": [],
+  "analysis_mode_legacy": "static",
+  "analysis_mode_evidence": {
+    "reported_analysis_mode": "static_metadata_only",
+    "recommended_analysis_mode": "static_metadata_only",
+    "consistent": true,
+    "runtime_nodes_observed": 0,
+    "static_interface_evidence_edges": 0,
+    "provenance_linked": false,
+    "reasons": [
+      "runtime_nodes_observed = 0, 소스 추출 근거 0"
+    ]
+  }
+}

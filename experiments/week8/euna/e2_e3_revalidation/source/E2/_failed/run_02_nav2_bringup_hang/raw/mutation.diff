@@ -1,0 +1,8 @@
+--- original/nav2_params.yaml
++++ modified/nav2_params.yaml
+@@ -348,3 +348,5 @@
+     odom_duration: 0.1
+     deadband_velocity: [0.0, 0.0, 0.0]
+     velocity_timeout: 1.0
++
++# WEEK5 E2 comment-only change

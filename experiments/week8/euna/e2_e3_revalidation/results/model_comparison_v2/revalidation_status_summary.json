@@ -1,0 +1,108 @@
+{
+  "graphs": 30,
+  "audits": {
+    "edge": {
+      "records": 6288,
+      "passed": 6288,
+      "failed": 0
+    },
+    "graph_path_edge": {
+      "records": 312,
+      "passed": 312,
+      "failed": 0
+    },
+    "path": {
+      "records": 72,
+      "passed": 72,
+      "failed": 0
+    },
+    "finding": {
+      "records": 60,
+      "passed": 60,
+      "failed": 0
+    }
+  },
+  "conditions": {
+    "R0": {
+      "edge_status": {
+        "CONFIRMED": 12,
+        "POSSIBLE": 6
+      },
+      "observation_status": {
+        "NOT_ASSESSED": 18
+      },
+      "path_status": {},
+      "finding_status": {
+        "NO_PATH": 12
+      }
+    },
+    "R1": {
+      "edge_status": {
+        "POSSIBLE": 162,
+        "CONFIRMED": 1914
+      },
+      "observation_status": {
+        "NOT_ASSESSED": 174,
+        "RUNTIME_ONLY": 1902
+      },
+      "path_status": {},
+      "finding_status": {
+        "NO_PATH": 12
+      }
+    },
+    "R2": {
+      "edge_status": {
+        "CONFIRMED": 12,
+        "POSSIBLE": 18
+      },
+      "observation_status": {
+        "NOT_ASSESSED": 18,
+        "STATIC_ONLY": 12
+      },
+      "path_status": {},
+      "finding_status": {
+        "NO_PATH": 12
+      }
+    },
+    "R3": {
+      "edge_status": {
+        "POSSIBLE": 168,
+        "CONFIRMED": 1914
+      },
+      "observation_status": {
+        "NOT_ASSESSED": 174,
+        "RUNTIME_ONLY": 1902,
+        "STATIC_ONLY": 6
+      },
+      "path_status": {
+        "POSSIBLE": 36
+      },
+      "finding_status": {
+        "POSSIBLE": 12
+      }
+    },
+    "R4": {
+      "edge_status": {
+        "POSSIBLE": 162,
+        "CONFIRMED": 1920
+      },
+      "observation_status": {
+        "NOT_ASSESSED": 168,
+        "RUNTIME_ONLY": 1908,
+        "STATIC_ONLY": 6
+      },
+      "path_status": {
+        "POSSIBLE": 36
+      },
+      "finding_status": {
+        "POSSIBLE": 12
+      }
+    }
+  },
+  "failed_checks": 0,
+  "findings_with_paths": 24,
+  "findings_without_paths": 36,
+  "confirmed_findings": 0,
+  "possible_findings": 24,
+  "status": "PASS"
+}

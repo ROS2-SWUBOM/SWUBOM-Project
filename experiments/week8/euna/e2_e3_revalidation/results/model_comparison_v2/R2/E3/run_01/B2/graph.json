@@ -1,0 +1,114 @@
+{
+  "nodes": [
+    {
+      "id": "pkg:nav2_bringup",
+      "kind": "package",
+      "meta": {
+        "name": "nav2_bringup",
+        "ecosystem": "ros"
+      }
+    },
+    {
+      "id": "finding:nav2_bringup:hash_mismatch@13756c",
+      "kind": "finding",
+      "meta": {
+        "report_id": "nav2_bringup:hash_mismatch@13756c",
+        "finding_id": "hash_mismatch",
+        "package_name": "nav2_bringup",
+        "severity": "high",
+        "confidence": 0.95
+      }
+    },
+    {
+      "id": "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+      "kind": "file",
+      "meta": {
+        "path": "/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+        "package": "nav2_bringup"
+      }
+    },
+    {
+      "id": "pkg:nav2_velocity_smoother",
+      "kind": "package",
+      "meta": {
+        "name": "nav2_velocity_smoother"
+      }
+    },
+    {
+      "id": "node:nav2_velocity_smoother:velocity_smoother",
+      "kind": "node",
+      "meta": {
+        "name": "/velocity_smoother",
+        "package": "nav2_velocity_smoother",
+        "configured": true,
+        "mapping_source": "artifact_provenance_config"
+      }
+    },
+    {
+      "id": "finding:nav2_bringup:modified_known_package@13756c",
+      "kind": "finding",
+      "meta": {
+        "report_id": "nav2_bringup:modified_known_package@13756c",
+        "finding_id": "modified_known_package",
+        "package_name": "nav2_bringup",
+        "severity": "critical",
+        "confidence": 0.98
+      }
+    }
+  ],
+  "edges": [
+    {
+      "src": "finding:nav2_bringup:hash_mismatch@13756c",
+      "dst": "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+      "kind": "finding_affects_file",
+      "confidence": 0.95,
+      "evidence_source": "stage4_affected_files",
+      "inference_method": "explicit"
+    },
+    {
+      "src": "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+      "dst": "pkg:nav2_bringup",
+      "kind": "file_belongs_to_package",
+      "confidence": 1.0,
+      "evidence_source": "stage4_affected_files",
+      "inference_method": "explicit"
+    },
+    {
+      "src": "pkg:nav2_velocity_smoother",
+      "dst": "node:nav2_velocity_smoother:velocity_smoother",
+      "kind": "package_runs_node",
+      "confidence": 1.0,
+      "evidence_source": "artifact_provenance_config",
+      "inference_method": "explicit"
+    },
+    {
+      "src": "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+      "dst": "node:nav2_velocity_smoother:velocity_smoother",
+      "kind": "configuration_consumed_by_node",
+      "confidence": 1.0,
+      "evidence_source": "experiments/week8/euna/e2_e3_revalidation/source/E3/run_01/runtime/applied_config.json",
+      "inference_method": "explicit"
+    },
+    {
+      "src": "finding:nav2_bringup:modified_known_package@13756c",
+      "dst": "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+      "kind": "finding_affects_file",
+      "confidence": 0.98,
+      "evidence_source": "stage4_affected_files",
+      "inference_method": "explicit"
+    }
+  ],
+  "input_provenance": {
+    "stage2_sha256": "d759b7cf6b25eb4b335061f7e0d673780f7354617e54513d96055ddf0646ca2e",
+    "stage4_sha256": "1d9f02dee20d2b6e398e31738224c46ea32aa3bf2d84cf97692561ebdf48f3e8",
+    "critical_config_sha256": "e42f99ef373adb59cd7d12cb27df10d5ed54df78a2386b8f903ef001a1b484ca",
+    "node_package_map_sha256": null,
+    "effective_remappings_sha256": null,
+    "reconciliation_scope_sha256": null,
+    "artifact_consumer_map_sha256": "ff07c6724829bcc7ad6e29bbbcd9f397fdced82ac2d2f1015903d072ea9bc627",
+    "artifact_region_map_sha256": "db40d3f0ff31b60f2676d4fd34f74835b089eaecbba8a57d949b7698fa055b2f",
+    "runtime_graph_sha256": null,
+    "runtime_capture": null,
+    "dependency_traversal": "finding_scoped"
+  }
+}

@@ -1,0 +1,35 @@
+[INFO] [1795705119.950037071] [bt_navigator]: 
+	bt_navigator lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1795705119.951092241] [bt_navigator]: Creating
+[INFO] [1795705120.498378248] [bt_navigator]: Configuring
+[INFO] [1795705124.390380258] [bt_navigator]: Activating
+[INFO] [1795705124.487653360] [bt_navigator]: Creating bond (bt_navigator) to lifecycle manager.
+[INFO] [1795705175.042667235] [bt_navigator]: Begin navigating from current location (-1.98, -0.52) to (1.50, -0.50)
+[WARN] [1795705182.172836938] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1795705183.153472821] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1795705186.836861114] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1795705186.885475120] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1795705186.945138575] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1795705186.946437229] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1795705186.977015750] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1795705187.016718681] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1795705187.046811183] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1795705196.802476393] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1795705197.123855168] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1795705197.144837629] [bt_navigator_navigate_to_pose_rclcpp_node]: Timed out while waiting for action server to acknowledge goal request for follow_path
+[WARN] [1795705197.183807384] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1795705197.225587610] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[INFO] [1795705197.314263179] [bt_navigator]: Deactivating
+[WARN] [1795705197.314287515] [bt_navigator]: [navigate_to_pose] [ActionServer] Requested to deactivate server but goal is still executing. Should check if action server is running before deactivating.
+[ERROR] [1795705197.345004830] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[WARN] [1795705197.345668414] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[INFO] [1795705197.346065906] [bt_navigator]: Goal canceled
+[WARN] [1795705197.346100310] [bt_navigator]: [navigate_to_pose] [ActionServer] Stopping the thread per request.
+[INFO] [1795705197.346193241] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[INFO] [1795705197.481857376] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [1795705197.481884577] [bt_navigator]: Running Nav2 LifecycleNode rcl preshutdown (bt_navigator)
+[INFO] [1795705197.482005062] [bt_navigator]: Cleaning up
+[INFO] [1795705197.702261925] [bt_navigator]: Completed Cleaning up
+[INFO] [1795705197.702326295] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
