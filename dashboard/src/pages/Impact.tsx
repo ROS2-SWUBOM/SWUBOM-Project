@@ -315,6 +315,77 @@ export function Impact() {
             </div>
           </section>
         )}
+
+        {v3 && data.behavior && (
+          <section className="card span-6">
+            <div className="card-head">
+              <h2>{t("imBehT")}</h2>
+              <span className="hint">{t("imBehH")}</span>
+            </div>
+            <div className="im-tbl-wrap"><table className="tbl im-tbl">
+              <thead>
+                <tr><th /><th>{t("imBehChange")}</th><th className="num">{t("imBehP95")}</th><th className="num">{t("imBehGoal")}</th></tr>
+              </thead>
+              <tbody>
+                {Object.entries(data.behavior.scenarios).map(([exp, sc]) => (
+                  <tr key={exp}>
+                    <td className="mono"><b>{exp}</b> <small>×{sc.runs.length}</small></td>
+                    <td className="mono">{data.behavior!.change[exp]}</td>
+                    <td className="mono num"><b>{sc.cmdVelP95.toFixed(3)}</b></td>
+                    <td className="mono num">{sc.runs.map((r) => r.goalTimeS?.toFixed(1) ?? "—").join(" / ")}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table></div>
+            <p className="im-note">{t("imBehNote").replace("{pct}", String(data.behavior.p95ReductionPct))}</p>
+            <p className="mono im-src">{t("imSource")}: {data.behavior.source}</p>
+          </section>
+        )}
+
+        {v3 && data.validation && (
+          <section className="card span-6">
+            <div className="card-head">
+              <h2>{t("imValT")}</h2>
+              <span className="hint">{t("imValH")}</span>
+            </div>
+            <div className="sec-lab" style={{ marginTop: 0 }}>{t("imValCondT")}</div>
+            <div className="im-tbl-wrap"><table className="tbl im-tbl">
+              <thead>
+                <tr><th /><th>{t("imValRuntime")}</th><th>{t("imValConsumer")}</th><th>{t("imValBinding")}</th><th className="num">TP</th><th className="num">{t("imValAbst")}</th><th className="num">Recall</th></tr>
+              </thead>
+              <tbody>
+                {data.validation.conditions.map((c) => (
+                  <tr key={c.condition}>
+                    <td className="mono"><b>{c.condition}</b></td>
+                    <td>{c.runtime ? "✓" : "–"}</td><td>{c.consumerMap ? "✓" : "–"}</td><td>{c.processBinding ? "✓" : "–"}</td>
+                    <td className="mono num">{c.tp}</td><td className="mono num">{c.positive_abstention}</td>
+                    <td className="mono num"><b>{c.recall.toFixed(0)}%</b></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table></div>
+            <div className="sec-lab">{t("imValEvalT")}</div>
+            <div className="im-tbl-wrap"><table className="tbl im-tbl">
+              <thead>
+                <tr><th /><th className="num">{t("imValRuns")}</th><th className="num">Finding</th><th className="num">Recall</th><th className="num">F1</th><th className="num">Coverage</th><th className="num">Precision</th></tr>
+              </thead>
+              <tbody>
+                {data.validation.evaluations.map((e) => (
+                  <tr key={e.evaluation}>
+                    <td>{t(e.evaluation.startsWith("A") ? "imValEvalA" : e.evaluation.startsWith("B") ? "imValEvalB" : "imValEvalC")}</td>
+                    <td className="mono num">{e.runs}</td><td className="mono num">{e.findings}</td>
+                    <td className="mono num"><b>{e.recall.toFixed(0)}%</b></td>
+                    <td className="mono num">{e.f1.toFixed(0)}%</td>
+                    <td className="mono num">{e.decision_coverage.toFixed(1)}%</td>
+                    <td className="mono num">{e.precision == null ? "—" : `${e.precision.toFixed(0)}%`}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table></div>
+            <p className="im-note">{t("imValNote")}</p>
+            <p className="mono im-src">{t("imSource")}: {data.validation.source}</p>
+          </section>
+        )}
       </div>
 
       <Drawer

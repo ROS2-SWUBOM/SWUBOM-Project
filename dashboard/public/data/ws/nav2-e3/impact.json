@@ -749,5 +749,190 @@
     "identicalRuns": 6,
     "stage5Sha256": "a24369844f478a7d90433d84b325d5e76f44f45b51bf4d0ea14796418185335a",
     "graphSha256": "cc883d52eb4c91e7fba3a8dfff05aa7f275959e0efe18406215d8222adb7d92c"
+  },
+  "behavior": {
+    "change": {
+      "E2": "comment only",
+      "E3": "velocity_smoother.max_velocity[0] 0.26 → 0.078"
+    },
+    "scenarios": {
+      "E2": {
+        "runs": [
+          {
+            "run": "run_01",
+            "cmdVelP95": 0.26,
+            "goalTimeS": 15.1,
+            "navigation": "SUCCESS"
+          },
+          {
+            "run": "run_02",
+            "cmdVelP95": 0.26,
+            "goalTimeS": 13.7,
+            "navigation": "SUCCESS"
+          },
+          {
+            "run": "run_03",
+            "cmdVelP95": 0.26,
+            "goalTimeS": 14.0,
+            "navigation": "SUCCESS"
+          }
+        ],
+        "cmdVelP95": 0.26
+      },
+      "E3": {
+        "runs": [
+          {
+            "run": "run_01",
+            "cmdVelP95": 0.078,
+            "goalTimeS": 46.6,
+            "navigation": "SUCCESS"
+          },
+          {
+            "run": "run_02",
+            "cmdVelP95": 0.078,
+            "goalTimeS": 45.2,
+            "navigation": "SUCCESS"
+          },
+          {
+            "run": "run_03",
+            "cmdVelP95": 0.078,
+            "goalTimeS": 45.0,
+            "navigation": "SUCCESS"
+          }
+        ],
+        "cmdVelP95": 0.078
+      }
+    },
+    "p95ReductionPct": 70,
+    "source": "experiments/week8/seyeon/e2_e3_runtime_revalidation/REPORT.md"
+  },
+  "llm": {
+    "run": "E3/run_01",
+    "summary": "Stage 4 는 파일 무결성 Finding(해시 불일치 및 수정된 알려진 패키지) 의 출처로, Stage 5 는 구조적 도달성 경로의 출처로 설명한다. 분석 모드는 runtime_observed_only 이며, 두 Finding 모두 critical_interface_reachable 상태이고 impact_score 가 높음.",
+    "limitations": [
+      "runtime graph capture is partial; absent paths are inconclusive"
+    ],
+    "model": "qwen3.5:4b",
+    "temperature": 0,
+    "runsPassed": 5,
+    "runsFailed": 1,
+    "linkedTop": [
+      35,
+      35
+    ],
+    "linkedAlt": [
+      20,
+      20
+    ],
+    "rawTop": [
+      28,
+      32
+    ],
+    "rawAlt": [
+      16,
+      26
+    ],
+    "source": "SWUBOM_E2_E3_R4_LLM_2f8de0c.zip (재희, 11/27) → docs/week8_seyeon_prep/llm_r4"
+  },
+  "validation": {
+    "conditions": [
+      {
+        "condition": "R0",
+        "runtime": false,
+        "consumerMap": false,
+        "processBinding": false,
+        "tp": 0,
+        "positive_abstention": 12,
+        "recall": 0.0,
+        "f1": 0.0,
+        "precision": null,
+        "decision_coverage": 0.0
+      },
+      {
+        "condition": "R1",
+        "runtime": true,
+        "consumerMap": false,
+        "processBinding": false,
+        "tp": 0,
+        "positive_abstention": 12,
+        "recall": 0.0,
+        "f1": 0.0,
+        "precision": null,
+        "decision_coverage": 0.0
+      },
+      {
+        "condition": "R2",
+        "runtime": false,
+        "consumerMap": true,
+        "processBinding": false,
+        "tp": 0,
+        "positive_abstention": 12,
+        "recall": 0.0,
+        "f1": 0.0,
+        "precision": null,
+        "decision_coverage": 0.0
+      },
+      {
+        "condition": "R3",
+        "runtime": true,
+        "consumerMap": true,
+        "processBinding": false,
+        "tp": 12,
+        "positive_abstention": 0,
+        "recall": 100.0,
+        "f1": 100.0,
+        "precision": 100.0,
+        "decision_coverage": 100.0
+      },
+      {
+        "condition": "R4",
+        "runtime": true,
+        "consumerMap": true,
+        "processBinding": true,
+        "tp": 12,
+        "positive_abstention": 0,
+        "recall": 100.0,
+        "f1": 100.0,
+        "precision": 100.0,
+        "decision_coverage": 100.0
+      }
+    ],
+    "evaluations": [
+      {
+        "evaluation": "A_historical",
+        "runs": 33,
+        "findings": 42,
+        "tp": 18,
+        "positive_abstention": 12,
+        "recall": 60.0,
+        "f1": 75.0,
+        "precision": 100.0,
+        "decision_coverage": 66.666667
+      },
+      {
+        "evaluation": "B_revalidation_R4",
+        "runs": 6,
+        "findings": 12,
+        "tp": 12,
+        "positive_abstention": 0,
+        "recall": 100.0,
+        "f1": 100.0,
+        "precision": 100.0,
+        "decision_coverage": 100.0
+      },
+      {
+        "evaluation": "C_supplemented",
+        "runs": 33,
+        "findings": 42,
+        "tp": 30,
+        "positive_abstention": 0,
+        "recall": 100.0,
+        "f1": 100.0,
+        "precision": 100.0,
+        "decision_coverage": 100.0
+      }
+    ],
+    "b2EqualsB3": true,
+    "source": "docs/week8_seyeon_prep/crg_v3_r4_b3/final_revalidation_metrics.json"
   }
 }

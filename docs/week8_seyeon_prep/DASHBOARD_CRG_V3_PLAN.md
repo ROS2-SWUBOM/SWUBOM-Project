@@ -288,3 +288,41 @@ P0 범위를 못 끝내면 줄이는 순서: 지표 패널 → LLM 카드 → �
 | 재희 | `/bond` 경유 대안 경로의 해석 | 원문 그대로 표시 (D9) |
 | 팀 | 새 워크스페이스 이름 "Nav2 · E3 변조 재검증" | 그대로 |
 | 팀 | Assistant 화면의 LLM 카드를 시연에 쓸지 | P1에서 만들고 시연 여부는 리허설 때 결정 |
+
+---
+
+## 12. 진행 결과 (2026-11-28)
+
+| 단계 | 상태 | 커밋 |
+|---|---|---|
+| P0 (단계 0~6) | 완료 | `e29b274` |
+| P1 (동작 패널·LLM 카드·지표 패널) | 완료 | 이 문서와 같은 커밋 |
+| 단계 7 (민서 SCTS 반영) | 대기: 회신 전까지 pending 표시 | – |
+| 단계 9 (시연 리허설) | 12/2 예정 | – |
+
+**완료 기준 확인**
+
+| # | 결과 |
+|---|---|
+| C1 | 변환기 자체 검증과 단위 테스트 6개 통과. 노드 195/엣지 347, 점수 0.722/0.9604, 경로 6개 모두 POSSIBLE, 엣지 CONFIRMED 320·POSSIBLE 27, 미검증 근거 29/349가 화면과 원본에서 같음 |
+| C2 | 상태 계산 로직 없음. 엣지·경로 상태는 `paths[].edges`와 `evidence_status`를 그대로 복사 |
+| C3 | 기존 워크스페이스 7개 × 화면 6개 = 42장 비교. 35장은 상단 티커를 빼면 픽셀이 같고, Impact 7장은 "예시 데이터" 배지만 다름(7장 모두 차이 픽셀 35,111로 같음) |
+| C4 | `nav2-e3` 화면에 SCTS 숫자 없음, Nav2 값 0.65 미노출 (스모크 테스트로 확인) |
+| C5 | Overview 요약을 v3 전용으로 분리("검증된 경로" 단정 제거). B2≠B3이면 변환기가 실패하도록 해서 지표 설명 문구와 데이터가 어긋나지 않게 함 |
+| C6 | `npm run build`, `npm run test:smoke`([4] nav2-e3 항목 포함) 통과. 다크/한국어, 라이트/영어, 1440/1100/700px 확인 |
+
+**구현 중 바뀐 점**
+- POSSIBLE 표시: 점선 대신 보라(`--high`) + "?" 표시 (6장 참고)
+- P1 데이터(behavior/llm/validation)는 `impact.json` 안에 넣음. 별도 파일로 두면 다른 워크스페이스에서 404가 콘솔 오류로 찍힘
+- LLM 원본 5개 파일을 `docs/week8_seyeon_prep/llm_r4/`로 복사 (재희 zip의 SHA256SUMS로 확인)
+- Overview 요약 v3 분기 추가 (6장 표)
+
+**남은 확인 (11장)**: 민서 SCTS, 재희 `/bond` 해석, 워크스페이스 이름.
+
+**재생성 방법**
+```bash
+python3 scripts/export_crg_v3_dashboard.py          # 입력 → dashboard/public/data/ws/nav2-e3/
+python3 -m pytest -q tests/unit/test_export_crg_v3_dashboard.py
+cd dashboard && npm run build && npm run test:smoke
+node tests/capture_ws.mjs <폴더>                    # 회귀 비교용 스크린샷
+```

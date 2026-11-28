@@ -215,6 +215,31 @@ export interface ImpactData {
     branch: string; commit: string; path: string; condition: string; model: string;
     run: string; identicalRuns: number; stage5Sha256: string; graphSha256: string;
   };
+  /* P1: Gazebo 실측 (CRG 출력 아님) */
+  behavior?: {
+    change: Record<string, string>;
+    scenarios: Record<string, { cmdVelP95: number; runs: { run: string; cmdVelP95: number; goalTimeS: number | null; navigation: string }[] }>;
+    p95ReductionPct: number;
+    source: string;
+  };
+  /* P1: LLM 설명 (재희 R4 재검증) */
+  llm?: {
+    run: string; summary: string; limitations: string[]; model: string; temperature: number;
+    runsPassed: number; runsFailed: number;
+    linkedTop: [number, number]; linkedAlt: [number, number]; rawTop: [number, number]; rawAlt: [number, number];
+    source: string;
+  };
+  /* P1: 은아 재검증 지표 (B3) */
+  validation?: {
+    conditions: ({ condition: string; runtime: boolean; consumerMap: boolean; processBinding: boolean } & ValMetric)[];
+    evaluations: ({ evaluation: string; runs: number; findings: number } & ValMetric)[];
+    b2EqualsB3: boolean;
+    source: string;
+  };
+}
+
+export interface ValMetric {
+  tp: number; positive_abstention: number; recall: number; f1: number; precision: number | null; decision_coverage: number;
 }
 
 export interface EvidenceMetric {

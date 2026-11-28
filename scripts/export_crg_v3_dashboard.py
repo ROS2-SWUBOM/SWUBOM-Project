@@ -38,7 +38,9 @@ from scripts.export_dashboard import (  # noqa: E402
 WS_ID = "nav2-e3"
 WS_NAME = "Nav2 · E3 변조 재검증"
 PREP = PROJECT_ROOT / "docs/week8_seyeon_prep/crg_v3_r4_b3"
-RUN_DIR = PROJECT_ROOT / "experiments/week8/seyeon/e2_e3_runtime_revalidation/E3/run_01"
+REVAL_DIR = PROJECT_ROOT / "experiments/week8/seyeon/e2_e3_runtime_revalidation"
+RUN_DIR = REVAL_DIR / "E3/run_01"
+LLM_DIR = PROJECT_ROOT / "docs/week8_seyeon_prep/llm_r4"
 DEFAULT_SOURCE = {
     "branch": "origin/feature/e2-e3-runtime-revalidation",
     "commit": "2f8de0c",
@@ -329,6 +331,90 @@ def build_impact(stage5: dict, graph: dict, critical: set[str], source: dict) ->
     }
 
 
+def build_behavior(reval_dir: Path) -> dict:
+    """P1 동작 패널: Gazebo 재검증 run 의 실측값 (CRG 출력이 아님)."""
+    scen = {}
+    for exp in ("E2", "E3"):
+        runs = []
+        for rec_path in sorted((reval_dir / exp).glob("run_0*/record.json")):
+            r = load(rec_path)
+            if r["validity"] != "VALID":
+                continue
+            runs.append({
+                "run": r["run_id"],
+                "cmdVelP95": r["cmd_vel_p95"],
+                "goalTimeS": round(r["goal_time_s"], 1) if r.get("goal_time_s") is not None else None,
+                "navigation": r["navigation_result"],
+            })
+        if len(runs) != 3:
+            raise ExportError(f"{exp}: VALID run 이 3개가 아님 ({len(runs)})")
+        p95s = {x["cmdVelP95"] for x in runs}
+        if len(p95s) != 1:
+            raise ExportError(f"{exp}: run 간 p95 가 다름 {p95s} — 대표값 하나로 표시하지 않음")
+        scen[exp] = {"runs": runs, "cmdVelP95": p95s.pop()}
+    e2, e3 = scen["E2"]["cmdVelP95"], scen["E3"]["cmdVelP95"]
+    return {
+        "change": {"E2": "comment only", "E3": "velocity_smoother.max_velocity[0] 0.26 → 0.078"},
+        "scenarios": scen,
+        "p95ReductionPct": round((1 - e3 / e2) * 100),
+        "source": _strip_root(str(reval_dir / "REPORT.md")),
+    }
+
+
+def build_llm(llm_dir: Path) -> dict:
+    """P1 LLM 카드: 재희 R4 LLM 재검증 결과 (모델 문장 그대로, 수치는 validation_totals 그대로)."""
+    linked = load(llm_dir / "linked/E3run01.linked.result.json")
+    totals = load(llm_dir / "validation_totals.json")
+    settings = load(llm_dir / "settings.json")
+    if totals["runs_passed"] + totals["runs_failed"] + totals["runs_pending"] != 6:
+        raise ExportError("LLM validation_totals 의 run 수가 6이 아님")
+    return {
+        "run": f"{linked['experiment_id']}/{linked['run_id']}",
+        "summary": linked["summary"],
+        "limitations": linked.get("limitations") or [],
+        "model": settings["model"],
+        "temperature": settings["options"]["temperature"],
+        "runsPassed": totals["runs_passed"],
+        "runsFailed": totals["runs_failed"],
+        "linkedTop": [totals["linked_top_matched"], totals["linked_top_cited"]],
+        "linkedAlt": [totals["linked_alt_matched"], totals["linked_alt_cited"]],
+        "rawTop": [totals["raw_top_matched"], totals["raw_top_cited"]],
+        "rawAlt": [totals["raw_alt_matched"], totals["raw_alt_cited"]],
+        "source": "SWUBOM_E2_E3_R4_LLM_2f8de0c.zip (재희, 11/27) → docs/week8_seyeon_prep/llm_r4",
+    }
+
+
+def build_validation(prep: Path) -> dict:
+    """P1 지표 패널: 은아 final_revalidation_metrics.json 의 B3 값 그대로."""
+    m = load(prep / "final_revalidation_metrics.json")
+    if m.get("status") != "PASS":
+        raise ExportError("final_revalidation_metrics.status 가 PASS 가 아님")
+    keep = ("tp", "positive_abstention", "recall", "f1", "precision", "decision_coverage")
+    # 입력 구성: 은아 final_revalidation_report.md 9장 표
+    inputs = {"R0": (False, False, False), "R1": (True, False, False), "R2": (False, True, False),
+              "R3": (True, True, False), "R4": (True, True, True)}
+    conds = [{"condition": c["condition"],
+              "runtime": inputs[c["condition"]][0], "consumerMap": inputs[c["condition"]][1],
+              "processBinding": inputs[c["condition"]][2],
+              **{k: c[k] for k in keep}}
+             for c in m["condition_metrics"] if c["model"] == "B3"]
+    evals = [{"evaluation": e["evaluation"], "runs": e["runs"], "findings": e["findings"], **{k: e[k] for k in keep}}
+             for e in m["evaluation_metrics"] if e["model"] == "B3"]
+    b2 = [(e["evaluation"], e["recall"]) for e in m["evaluation_metrics"] if e["model"] == "B2"]
+    b3 = [(e["evaluation"], e["recall"]) for e in m["evaluation_metrics"] if e["model"] == "B3"]
+    if [c["condition"] for c in conds] != ["R0", "R1", "R2", "R3", "R4"] or len(evals) != 3:
+        raise ExportError("조건 R0~R4 또는 평가 A/B/C 구성이 예상과 다름")
+    if b2 != b3:
+        # 화면 문구(imValNote)가 "B2 도 같은 값" 이라고 쓰므로, 다르면 문구를 고치기 전에는 내보내지 않는다
+        raise ExportError(f"B2 와 B3 평가 결과가 다름: {b2} vs {b3} — imValNote 문구 수정 필요")
+    return {
+        "conditions": conds,
+        "evaluations": evals,
+        "b2EqualsB3": b2 == b3,
+        "source": _strip_root(str(prep / "final_revalidation_metrics.json")),
+    }
+
+
 def build_summary(stage2: dict, stage4: dict, stage5: dict, findings: dict, interfaces: list[str], scanned_at: str) -> dict:
     """템플릿을 복사하지 않고 필요한 필드만 만든다 (D4: 다른 워크스페이스 값 섞임 방지)."""
     sev_full = {"crit": "critical", "high": "high", "med": "medium", "low": "low"}
@@ -437,6 +523,9 @@ def export(prep: Path, run_dir: Path, source_meta: dict, out_root: Path, workspa
         "graphSha256": sha256(graph_path),
     })
     impact = build_impact(stage5, graph, set(critical), source)
+    impact["behavior"] = build_behavior(REVAL_DIR)
+    impact["llm"] = build_llm(LLM_DIR)
+    impact["validation"] = build_validation(prep)
 
     # 출력 수치 = 원본 (5-4 #4, #5)
     node_ids = {n["id"] for n in impact["graph"]["nodes"]}

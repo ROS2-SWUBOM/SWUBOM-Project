@@ -58,6 +58,28 @@ export function Assistant() {
       <>
         <PageHead code="AS·07" title="SWUBOM Assistant" sub="" />
         <div className="scts-pending" role="note"><span>{t("asV3Notice")}</span></div>
+        {impact.data.llm && (() => {
+          const l = impact.data.llm;
+          const stats = t("asLlmStats")
+            .replace("{all}", String(l.runsPassed + l.runsFailed)).replace("{pass}", String(l.runsPassed)).replace("{fail}", String(l.runsFailed))
+            .replace("{lt}", String(l.linkedTop[0])).replace("{ltc}", String(l.linkedTop[1]))
+            .replace("{la}", String(l.linkedAlt[0])).replace("{lac}", String(l.linkedAlt[1]))
+            .replace("{rt}", String(l.rawTop[0])).replace("{rtc}", String(l.rawTop[1]))
+            .replace("{ra}", String(l.rawAlt[0])).replace("{rac}", String(l.rawAlt[1]));
+          return (
+            <section className="card im-llm" style={{ marginTop: 16 }}>
+              <div className="card-head">
+                <h2>{t("asLlmT")}</h2>
+                <span className="hint mono">{l.model} · temperature {l.temperature}</span>
+              </div>
+              <p className="im-llm-label">{t("asLlmLabel")}</p>
+              <blockquote className="im-llm-text">{l.summary}</blockquote>
+              {l.limitations.length > 0 && <p className="mono im-src">limitations: {l.limitations.join(" · ")}</p>}
+              <p className="im-note">{stats}</p>
+              <p className="mono im-src">{t("imSource")}: {l.source}</p>
+            </section>
+          );
+        })()}
       </>
     );
   }

@@ -126,11 +126,16 @@ try {
   check((await page.locator(".g-vmark.v-possible").count()) >= 1, "POSSIBLE 엣지 표시(?)");
   check((await page.locator(".im-finding").count()) === 2, "finding 카드 2개");
   check((await page.locator(".hero-lab .badge.neutral").count()) === 0, "실측 데이터에 예시 배지 없음");
+  check((await page.locator(".im-tbl").count()) === 3, "P1 동작·지표 패널 (표 3개)");
+  check((await page.locator(".content").innerText()).includes("60%"), "기존 Recall 60% 함께 표시");
   await page.click(".path-chips .btn");
   check((await page.locator(".drawer .im-ev").count()) >= 3, "증거 체인에 엣지별 근거 표시");
   await page.keyboard.press("Escape");
   await page.goto(BASE + "/scts", { waitUntil: "networkidle" });
   check(await page.locator(".scts-pending").isVisible(), "SCTS 미산출 표시 (다른 워크스페이스 값 없음)");
+  await page.goto(BASE + "/assistant", { waitUntil: "networkidle" });
+  check(await page.locator(".im-llm-text").isVisible(), "P1 LLM 설명 카드 (라벨 포함)");
+  check(await page.locator(".im-llm-label").isVisible(), "LLM 생성 문장 라벨");
   check(!(await page.locator(".content").innerText()).includes("0.65"), "Nav2 SCTS 값(0.65) 미노출");
   for (const vp of VIEWPORTS) {
     await page.setViewportSize(vp);

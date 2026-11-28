@@ -1,0 +1,112 @@
+{
+  "experiment_id": "E3",
+  "run_id": "run_01",
+  "summary": "Stage 4 는 파일 무결성 Finding(해시 불일치 및 수정된 알려진 패키지) 의 출처로, Stage 5 는 구조적 도달성 경로의 출처로 설명한다. 분석 모드는 runtime_observed_only 이며, 두 Finding 모두 critical_interface_reachable 상태이고 impact_score 가 높음.",
+  "evidence": [
+    {
+      "field": "supply_chain_risk.analysis_mode",
+      "value": "runtime_observed_only"
+    },
+    {
+      "field": "supply_chain_risk.packages.nav2_bringup[0].impact_status",
+      "value": "critical_interface_reachable"
+    },
+    {
+      "field": "supply_chain_risk.packages.nav2_bringup[0].impact_score",
+      "value": 0.722
+    },
+    {
+      "field": "supply_chain_risk.packages.nav2_bringup[0].best_path.target_interface",
+      "value": "/cmd_vel"
+    },
+    {
+      "field": "supply_chain_risk.packages.nav2_bringup[1].impact_status",
+      "value": "critical_interface_reachable"
+    },
+    {
+      "field": "supply_chain_risk.packages.nav2_bringup[1].impact_score",
+      "value": 0.9604
+    },
+    {
+      "field": "supply_chain_risk.packages.nav2_bringup[1].best_path.target_interface",
+      "value": "/cmd_vel"
+    }
+  ],
+  "alternative_paths": [
+    {
+      "report_id": "nav2_bringup:hash_mismatch@13756c",
+      "path_index": 0,
+      "path_description": "/cmd_vel 경로 (대안)",
+      "evidence": [
+        {
+          "field": "supply_chain_risk.packages.nav2_bringup[0].alternative_paths[0].nodes",
+          "value": [
+            "finding:nav2_bringup:hash_mismatch@13756c",
+            "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+            "node:/velocity_smoother",
+            "topic:/bond",
+            "node:/behavior_server",
+            "topic:/cmd_vel"
+          ]
+        }
+      ]
+    },
+    {
+      "report_id": "nav2_bringup:hash_mismatch@13756c",
+      "path_index": 1,
+      "path_description": "/cmd_vel_nav 경로 (대안)",
+      "evidence": [
+        {
+          "field": "supply_chain_risk.packages.nav2_bringup[0].alternative_paths[1].nodes",
+          "value": [
+            "finding:nav2_bringup:hash_mismatch@13756c",
+            "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+            "node:/velocity_smoother",
+            "topic:/bond",
+            "node:/controller_server",
+            "topic:/cmd_vel_nav"
+          ]
+        }
+      ]
+    },
+    {
+      "report_id": "nav2_bringup:modified_known_package@13756c",
+      "path_index": 0,
+      "path_description": "/cmd_vel 경로 (대안)",
+      "evidence": [
+        {
+          "field": "supply_chain_risk.packages.nav2_bringup[1].alternative_paths[0].nodes",
+          "value": [
+            "finding:nav2_bringup:modified_known_package@13756c",
+            "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+            "node:/velocity_smoother",
+            "topic:/bond",
+            "node:/behavior_server",
+            "topic:/cmd_vel"
+          ]
+        }
+      ]
+    },
+    {
+      "report_id": "nav2_bringup:modified_known_package@13756c",
+      "path_index": 1,
+      "path_description": "/cmd_vel_nav 경로 (대안)",
+      "evidence": [
+        {
+          "field": "supply_chain_risk.packages.nav2_bringup[1].alternative_paths[1].nodes",
+          "value": [
+            "finding:nav2_bringup:modified_known_package@13756c",
+            "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+            "node:/velocity_smoother",
+            "topic:/bond",
+            "node:/controller_server",
+            "topic:/cmd_vel_nav"
+          ]
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "runtime graph capture is partial; absent paths are inconclusive"
+  ]
+}

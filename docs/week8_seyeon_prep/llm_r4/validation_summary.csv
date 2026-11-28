@@ -1,0 +1,7 @@
+﻿run,status,analysis_mode,findings,top_expected,alt_expected,raw_top_matched,raw_top_cited,raw_alt_matched,raw_alt_cited,raw_top_required_covered,linked_top_matched,linked_top_cited,linked_alt_matched,linked_alt_cited,matched_alternative_paths,input_tokens,output_tokens,wall_seconds,error
+E2run01,PASS,runtime_observed_only,2,7,4,1,5,0,4,1,7,7,4,4,4,10267,972,398.28,
+E2run02,PASS,runtime_observed_only,2,7,4,5,5,4,4,3,7,7,4,4,4,10267,1016,407.61,
+E2run03,FAIL,runtime_observed_only,2,7,4,5,5,0,6,3,,,,,,10267,1403,463.03,"Model path nodes do not match the input: ('nav2_bringup:hash_mismatch@13756c', 0)"
+E3run01,PASS,runtime_observed_only,2,7,4,7,7,4,4,5,7,7,4,4,4,10267,1114,180.19,
+E3run02,PASS,runtime_observed_only,2,7,4,5,5,4,4,3,7,7,4,4,4,10267,1039,432.56,
+E3run03,PASS,runtime_observed_only,2,7,4,5,5,4,4,3,7,7,4,4,4,10267,1023,386.89,
