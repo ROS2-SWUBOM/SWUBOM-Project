@@ -2,6 +2,11 @@
 
 `unknown-injection` 브랜치 기준 (커밋 `901c11e`, 2026-07-16). 실질적으로 main 역할을 하는 개발 트렁크.
 
+> **2026-11-28 갱신 (최종 통합):** 아래 본문은 7월 기준이다. 이후 바뀐 큰 줄기는 다음과 같다.
+> - **Stage 5 → CRG v3** (`ros2_sbom/impact/vd_graph.py`, `models/impact.py`, `scripts/run_stage5.py`): 경로의 관계마다 근거 기록(출처·위치·관측 여부·검증 상태)과 근거 수준 `CONFIRMED / POSSIBLE / UNRESOLVED` 를 남긴다. 입력은 CVE 트랙과 **무결성 트랙**(Stage 4 `hash_mismatch` · `modified_known_package` → 영향 파일)이며, 런타임 ROS 그래프·설정 소비 매핑(consumer map)·process binding 을 근거로 쓴다. 평가·재검증: `experiments/week8/euna/`.
+> - **대시보드**: `dashboard/` (React + Vite, 정적 JSON). 파이프라인 결과는 `scripts/export_dashboard.py --ws <id>`, CRG v3 재검증 결과는 `scripts/export_crg_v3_dashboard.py` 로 변환. 설명: `dashboard/README.md`.
+> - 파이프라인 그림: `image/pipeline.svg`(원본) · `image/pipeline.png`.
+
 ---
 
 ## 1. 프로젝트가 하는 일 (한 문단)
@@ -172,14 +177,14 @@ python3 scripts/generate_pdf_report.py     # 최종 리포트
 | `docs/` | 프로젝트 분석 문서 (이 파일 포함) | 진행 중 |
 | `tests/` | pytest 스위트 | unit 13개, evaluation 4개, integration/api는 빈 폴더 |
 | `experiments/` | 논문/평가용 실험 코드 | 활발 (Stage 5 관련이 대부분) |
-| `api/` | FastAPI 백엔드 | **스캐폴딩만** — `.gitkeep`뿐 |
-| `frontend/` | 웹 UI | **스캐폴딩만** — `.gitkeep`뿐 |
-| `viz/` | Streamlit 시각화 | **스캐폴딩만** — `.gitkeep`뿐 |
+| `api/` | FastAPI 백엔드 | **스캐폴딩만** — 실제 API 는 `scripts/dashboard_api.py` |
+| `frontend/` | 웹 UI | **스캐폴딩만** — 실제 UI 는 `dashboard/` |
+| `viz/` | Streamlit 시각화 | **스캐폴딩만** |
+| `dashboard/` | React 대시보드 (시연용) | 완성 — `dashboard/README.md` |
+| `demo/` | PiCar-B 변조 시연, 부스 설치·실행 스크립트 | 완성 — `docs/DEMO_SCRIPT.md` |
 | `.devcontainer/` | Dev Container 설정 | 완성 |
 | `.github/workflows/` | CI (ci.yml, publish.yml) | 완성 |
-| `image/` | README용 이미지 (`pipeline.png`) | 완성 |
-
-> `api/`, `frontend/`, `viz/`는 `feature/dashboard` 브랜치에서 채워지고 있을 것으로 추정.
+| `image/` | 파이프라인 그림 (`pipeline.svg` 원본, `pipeline.png`) | 완성 (11/28 CRG v3 반영) |
 
 ---
 
