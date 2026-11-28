@@ -56,7 +56,7 @@ OBSERVATION = {"RUNTIME_ONLY", "STATIC_ONLY", "BOTH", "NOT_ASSESSED"}
 VALIDATION = {"VERIFIED", "UNVERIFIED"}
 # verdict.cls 는 대시보드 BadgeCls(crit|high|med|low|ok) 안에서만 쓴다
 IMPACT_STATUS = {
-    "critical_interface_reachable": ("crit", {"en": "Reachable", "ko": "도달 가능"}),
+    "critical_interface_reachable": ("crit", {"en": "Structurally reachable", "ko": "구조적 도달"}),
     "verified_not_reachable": ("ok", {"en": "Not reachable (verified)", "ko": "도달 불가(검증)"}),
     "graph_evidence_missing": ("med", {"en": "Inconclusive", "ko": "판단 유보"}),
     "no_critical_interface_configured": ("low", {"en": "Not assessable", "ko": "판정 불가"}),
@@ -415,6 +415,20 @@ def build_validation(prep: Path) -> dict:
     }
 
 
+def _distinct_action_titles(actions: list[dict], findings: dict) -> list[dict]:
+    """같은 패키지에 finding 이 여러 개면 공용 build_actions 의 카드 제목이 똑같아진다.
+    카드마다 finding 종류(hash mismatch 등)를 제목에 붙여 구분한다 (공용 함수는 다른 워크스페이스용이라 건드리지 않음)."""
+    label_by_id = {r["id"]: r["status"]["label"] for r in findings["cve"] + findings["config"]}
+    out = []
+    for a in actions:
+        rid = a["effect2"]["en"].split(" · ")[-1]
+        lab = label_by_id.get(rid)
+        if lab:
+            a = dict(a, title={"en": f"{a['title']['en']} · {lab['en']}", "ko": f"{a['title']['ko']} · {lab['ko']}"})
+        out.append(a)
+    return out
+
+
 def build_summary(stage2: dict, stage4: dict, stage5: dict, findings: dict, interfaces: list[str], scanned_at: str) -> dict:
     """템플릿을 복사하지 않고 필요한 필드만 만든다 (D4: 다른 워크스페이스 값 섞임 방지)."""
     sev_full = {"crit": "critical", "high": "high", "med": "medium", "low": "low"}
@@ -453,7 +467,9 @@ def build_summary(stage2: dict, stage4: dict, stage5: dict, findings: dict, inte
         "severity": severity,
         "topAffected": [{"name": k, "findings": v} for k, v in sorted(per_pkg.items(), key=lambda kv: -kv[1])[:4]],
         "ecosystems": eco,
+        # 분석 범위가 변조 파일 1개라 실행 표면은 수집하지 않았다 — 0 은 자리 채움이므로 화면은 "범위 밖"으로 표시
         "runtimeSurface": {"executables": 0, "libraries": 0, "launchFiles": 0, "pluginLibs": 0, "msgInterfaces": 0},
+        "runtimeSurfaceMeasured": False,
         "reachability": {
             "reachable": findings["triage"]["reachable"],
             "verifiedNotReachable": findings["triage"]["verifiedNotReachable"],
@@ -465,7 +481,7 @@ def build_summary(stage2: dict, stage4: dict, stage5: dict, findings: dict, inte
             "scts": [0], "behavior": [0], "impact": [0],
         },
         "sctsEvidence": {"behavior": [], "impact": []},
-        "actions": build_actions(findings),
+        "actions": _distinct_action_titles(build_actions(findings), findings),
     }
 
 

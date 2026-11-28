@@ -59,6 +59,7 @@
     "pluginLibs": 0,
     "msgInterfaces": 0
   },
+  "runtimeSurfaceMeasured": false,
   "reachability": {
     "reachable": 1,
     "verifiedNotReachable": 0,
@@ -102,8 +103,8 @@
     {
       "severity": "crit",
       "title": {
-        "en": "Quarantine nav2_bringup & verify provenance",
-        "ko": "nav2_bringup 격리 및 출처 증빙 확인"
+        "en": "Quarantine nav2_bringup & verify provenance · modified known package",
+        "ko": "nav2_bringup 격리 및 출처 증빙 확인 · modified known package"
       },
       "desc": {
         "en": "Behavior-based detection (modified known package, confidence 98%). Verify the package origin or remove it from the workspace.",
@@ -122,8 +123,8 @@
     {
       "severity": "high",
       "title": {
-        "en": "Quarantine nav2_bringup & verify provenance",
-        "ko": "nav2_bringup 격리 및 출처 증빙 확인"
+        "en": "Quarantine nav2_bringup & verify provenance · hash mismatch",
+        "ko": "nav2_bringup 격리 및 출처 증빙 확인 · hash mismatch"
       },
       "desc": {
         "en": "Behavior-based detection (hash mismatch, confidence 95%). Verify the package origin or remove it from the workspace.",

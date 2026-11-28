@@ -90,7 +90,7 @@ export function Assistant() {
         <div className="chat-ava"><IconRobot /></div>
         <div style={{ flex: 1 }}>
           <b>SWUBOM Assistant</b>
-          <span className="st">{lang === "ko" ? "온라인 · 현재 스캔 #52 기반 응답" : "Online · grounded in current scan #52"}</span>
+          <span className="st demo">{t("asDemoStatus")}</span>
         </div>
         <button className="icon-btn" aria-label="Reset conversation" onClick={() => setExtra([])}>
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -98,6 +98,8 @@ export function Assistant() {
           </svg>
         </button>
       </div>
+
+      <div className="chat-demo-note" role="note">{t("asDemoNote")}</div>
 
       <div className="chat-body" ref={bodyRef}>
         {messages.map((m, i) =>

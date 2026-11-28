@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useWorkspace, useWsApi } from "../api/WorkspaceContext";
-import { getFindings, getReports, getSummary, reportPdfUrl } from "../api/client";
+import { getFindings, getImpact, getReports, getSummary, reportPdfUrl } from "../api/client";
 import { useI18n } from "../i18n/I18nContext";
 import { PageHead } from "../components/PageHead";
 import { PageError, PageLoading } from "../components/DataState";
@@ -8,6 +8,7 @@ import { IconDownload } from "../components/icons";
 import { downloadSbom } from "../utils/exportSbom";
 import type { ReportKind, SeverityKey } from "../api/types";
 import { sctsGrade } from "../utils/sctsGrade";
+import { formatKst } from "../utils/time";
 
 /* 리포트 유형 셀렉트 → PDF 종류 (업계 표준 3축: SBOM 인벤토리 · 취약점/VEX · 라이선스 고지) */
 const REPORT_TYPES = [
@@ -32,6 +33,7 @@ export function Reports() {
   const summaryApi = useWsApi(getSummary);
   const findingsApi = useWsApi(getFindings);
   const reportsApi = useWsApi(getReports);
+  const impactApi = useWsApi(getImpact);
   const [reportType, setReportType] = useState<ReportTypeKey>("rpT1");
   const [detail, setDetail] = useState(2);
   const [inc, setInc] = useState({ appendix: true, recs: true, paths: true, lictext: false });
@@ -44,9 +46,15 @@ export function Reports() {
   const { scan, kpi, trust, severity, reachability } = summaryApi.data;
   const sevMax = Math.max(severity.critical, severity.high, severity.medium, severity.low, 1);
   const topCve = findingsApi.data.cve.slice(0, 3);
-  const genAt = scan.scannedAt.replace("T", " ").slice(0, 16);
+  const genAt = formatKst(scan.scannedAt);
+  const sctsPending = trust.status === "pending";
+  /* CRG v3 워크스페이스는 경로 근거 수준(POSSIBLE 등)을 함께 밝힌다 */
+  const v3Paths = impactApi.data?.kind === "crg_v3" ? impactApi.data.paths : [];
+  const pathLevel = v3Paths.length ? [...new Set(v3Paths.map((p) => p.evidenceStatus).filter(Boolean))].join("/") : "";
   const pdfKind = REPORT_TYPE_KIND[reportType];
   const pdf = reportsApi.data?.reports.find((r) => r.kind === pdfKind) ?? null;
+  /* PDF 매니페스트(reports.json)가 없는 워크스페이스 — 이 VM 에는 실시간 API 산출물도 없으므로 버튼을 미리 막고 이유를 보여준다 */
+  const noManifest = !reportsApi.loading && !reportsApi.data;
   const pdfTitle = !pdf ? t("rpPdfNA") : `${pdf.title[lang]} · ${pdf.pages}p · ${(pdf.bytes / 1024 / 1024).toFixed(1)} MB`;
 
   /* PDF 는 요청 시점에 API 가 파이프라인 산출물(output/<ws>/)로 즉석 렌더링한다.
@@ -55,9 +63,15 @@ export function Reports() {
     const q = new URLSearchParams({ detail: String(detail), appendix: inc.appendix ? "1" : "0", recs: inc.recs ? "1" : "0", paths: inc.paths ? "1" : "0", lictext: inc.lictext ? "1" : "0" });
     setGen({ busy: true, msg: null, err: false });
     const t0 = performance.now();
+    /* 실패 원인을 구분한다: API 미실행(네트워크 오류·프록시 5xx) vs API 는 떴지만 이 워크스페이스 산출물(output/<ws>/) 없음(404) */
+    let reason: "down" | "noOutput" | "other" = "other";
     try {
       const res = await fetch(`/api/reports/${encodeURIComponent(ws)}/${pdfKind}.pdf?${q}`);
-      if (!res.ok) throw new Error(`API ${res.status}`);
+      if (!res.ok) {
+        reason = res.status === 404 ? "noOutput" : res.status >= 500 ? "down" : "other";
+        throw new Error(`API ${res.status}`);
+      }
+      if (!(res.headers.get("Content-Type") ?? "").includes("pdf")) { reason = "down"; throw new Error("not a pdf"); }
       const blob = await res.blob();
       const cd = res.headers.get("Content-Disposition") ?? "";
       const m = /filename\*=UTF-8''([^;]+)/.exec(cd) ?? /filename="([^"]+)"/.exec(cd);
@@ -66,12 +80,16 @@ export function Reports() {
       const a = document.createElement("a"); a.href = url; a.download = name; a.click(); URL.revokeObjectURL(url);
       const pages = res.headers.get("X-Report-Pages"); const ms = Math.round(performance.now() - t0);
       setGen({ busy: false, msg: lang === "ko" ? `실시간 생성 완료 · ${pages}p · ${ms}ms` : `Generated live · ${pages}p · ${ms}ms`, err: false });
-    } catch {
+    } catch (e) {
+      if (e instanceof TypeError) reason = "down";
+      const why = t(reason === "noOutput" ? "rpWhyNoOutput" : reason === "down" ? "rpWhyDown" : "rpWhyOther");
       if (pdf) {
+        /* 정적 PDF 제공은 정상 경로다 — 오류(빨간색)로 보이지 않게 한다 */
         const a = document.createElement("a"); a.href = reportPdfUrl(ws, pdf.file); a.download = pdf.file; a.click();
-        setGen({ busy: false, msg: lang === "ko" ? "API 미실행 — export 시점의 정적 PDF로 대체" : "API offline — served static PDF from last export", err: true });
+        const at = reportsApi.data ? formatKst(reportsApi.data.generated_at) : "—";
+        setGen({ busy: false, msg: t("rpStaticServed").replace("{at}", at).replace("{why}", why), err: false });
       } else {
-        setGen({ busy: false, msg: lang === "ko" ? "API 미실행 · 정적 PDF 없음 (npm run api)" : "API offline and no static PDF (npm run api)", err: true });
+        setGen({ busy: false, msg: t("rpNoPdfFail").replace("{why}", why), err: true });
       }
     }
   };
@@ -109,10 +127,11 @@ export function Reports() {
           </details>
           <div className="rp-actions">
             <button className="btn" onClick={() => downloadSbom(ws)}>{t("sbExport")}</button>
-            <button className="btn primary" onClick={generatePdf} disabled={gen.busy} title={pdf ? pdfTitle : undefined} aria-busy={gen.busy}>
+            <button className="btn primary" onClick={generatePdf} disabled={gen.busy || noManifest} title={noManifest ? t("rpNoPdf") : pdf ? pdfTitle : undefined} aria-busy={gen.busy}>
               <IconDownload />{gen.busy ? (lang === "ko" ? "생성 중…" : "Generating…") : t("rpGen")}
             </button>
             {gen.msg && <span className={"rp-status" + (gen.err ? " err" : "")} role="status">{gen.msg}</span>}
+            {!gen.msg && noManifest && <span className="rp-status" role="status">{t("rpNoPdf")}</span>}
           </div>
         </div>
 
@@ -131,8 +150,14 @@ export function Reports() {
             <div className="p-sec">{t("ppExecT")}</div>
             <p style={{ margin: 0 }}>
               {lang === "ko"
-                ? `${kpi.packages}개 패키지(${kpi.components}개 구성요소) 중 ${kpi.openFindings}건의 진단이 미해결 상태입니다. 핵심 제어 인터페이스까지 검증된 도달 경로를 보유한 취약 구성요소는 ${reachability.reachable}개이며, 격리가 검증된 구성요소 ${reachability.verifiedNotReachable}개에는 SCTS 감점 완화가 적용되었습니다.`
-                : `Of ${kpi.packages} packages (${kpi.components} components), ${kpi.openFindings} findings remain open. ${reachability.reachable} vulnerable components hold a verified reachable path to a critical control interface; deduction relief is applied for ${reachability.verifiedNotReachable} components with verified isolation.`}
+                ? `${kpi.packages}개 패키지(${kpi.components}개 구성요소) 중 ${kpi.openFindings}건의 진단이 미해결 상태입니다. 핵심 제어 인터페이스까지 도달 가능한 경로가 있는 구성요소는 ${reachability.reachable}개입니다.`
+                  + (pathLevel ? ` 경로 근거 수준은 ${pathLevel}이며 확정된 경로가 아닙니다.` : "")
+                  + (reachability.verifiedNotReachable > 0 ? ` 격리가 검증된 구성요소 ${reachability.verifiedNotReachable}개에는 SCTS 감점 완화가 적용되었습니다.` : "")
+                  + (sctsPending ? " 이 워크스페이스의 SCTS는 아직 산출되지 않았습니다." : "")
+                : `Of ${kpi.packages} packages (${kpi.components} components), ${kpi.openFindings} findings remain open. ${reachability.reachable} components have a reachable path to a critical control interface.`
+                  + (pathLevel ? ` Path evidence level is ${pathLevel}; these paths are not confirmed.` : "")
+                  + (reachability.verifiedNotReachable > 0 ? ` Deduction relief is applied for ${reachability.verifiedNotReachable} components with verified isolation.` : "")
+                  + (sctsPending ? " SCTS has not been computed for this workspace yet." : "")}
             </p>
             <div className="p-stats">
               <div className="p-stat"><b>{kpi.packages}</b><span>{t("ppS1")}</span></div>

@@ -64,7 +64,7 @@ interface Row {
 /* 실측 리포트가 있으면 그 값으로, 없으면 설계 기준으로 행·집계를 만든다 */
 function useNisRows() {
   const { lang } = useI18n();
-  const { data } = useWsApi(getNis);
+  const { data, loading } = useWsApi(getNis);
   const measured = data !== null;
 
   const rows: Row[] = measured
@@ -91,15 +91,29 @@ function useNisRows() {
     (acc, row) => { acc[row.status]++; return acc; },
     { ok: 0, part: 0, miss: 0, na: 0 } as Record<NisStatus, number>,
   );
-  return { rows, counts, measured, data };
+  return { rows, counts, measured, data, loading };
 }
 
 /* Hero tile — big met/total number; click opens the 20-row table in a drawer (L1). */
 export function NisTile() {
   const { t, lang } = useI18n();
   const [open, setOpen] = useState(false);
-  const { counts, measured, data } = useNisRows();
+  const { counts, measured, data, loading } = useNisRows();
   const applicable = 20 - counts.na;
+
+  /* 이 워크스페이스에 실측 리포트(nis.json)가 없으면 설계 기준값으로 채우지 않는다 —
+     "충족"·"규제 충족 SBOM" 배지가 실측처럼 보이기 때문 (SCTS 미산출과 같은 규칙) */
+  if (!measured && !loading) {
+    return (
+      <div className="nis-tile">
+        <div className="hero-lab">{t("sbNisTile")}</div>
+        <div className="scts-pending nis-pending" role="note">
+          <b>{t("nisPendingV")}</b>
+          <span>{t("nisPendingBody")}</span>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <>

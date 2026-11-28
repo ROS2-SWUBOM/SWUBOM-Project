@@ -16,9 +16,16 @@ export async function downloadSbom(ws?: string, pkgs?: SbomPackage[]): Promise<v
   const fname = ws ? `${ws}_sbom.cdx.json` : "ros2_sbom.cdx.json";
   try {
     const res = await fetch(sbomCdxUrl(ws));
+    /* 파일이 없을 때 정적 서버(vite preview 등)는 SPA 폴백으로 index.html 을 200 으로 돌려준다.
+       status 만 보면 HTML 이 .cdx.json 으로 저장되므로, 실제 CycloneDX JSON 인지 확인한다. */
     if (res.ok) {
-      triggerDownload(await res.blob(), fname);
-      return;
+      const text = await res.text();
+      let doc: unknown = null;
+      try { doc = JSON.parse(text); } catch { /* HTML 등 — 아래 조립으로 */ }
+      if (doc && typeof doc === "object" && (doc as { bomFormat?: string }).bomFormat === "CycloneDX") {
+        triggerDownload(new Blob([text], { type: "application/vnd.cyclonedx+json" }), fname);
+        return;
+      }
     }
   } catch {
     /* fall through to client-side assembly */

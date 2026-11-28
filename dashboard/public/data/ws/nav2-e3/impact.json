@@ -330,8 +330,8 @@
       "verdict": {
         "cls": "crit",
         "label": {
-          "en": "Reachable",
-          "ko": "도달 가능"
+          "en": "Structurally reachable",
+          "ko": "구조적 도달"
         }
       },
       "route": "hash_mismatch → output/week5/active/nav2_params.yaml → /velocity_smoother → /cmd_vel",
@@ -377,8 +377,8 @@
       "verdict": {
         "cls": "crit",
         "label": {
-          "en": "Reachable",
-          "ko": "도달 가능"
+          "en": "Structurally reachable",
+          "ko": "구조적 도달"
         }
       },
       "route": "hash_mismatch → output/week5/active/nav2_params.yaml → /velocity_smoother → /bond → /behavior_server → /cmd_vel",
@@ -440,8 +440,8 @@
       "verdict": {
         "cls": "crit",
         "label": {
-          "en": "Reachable",
-          "ko": "도달 가능"
+          "en": "Structurally reachable",
+          "ko": "구조적 도달"
         }
       },
       "route": "hash_mismatch → output/week5/active/nav2_params.yaml → /velocity_smoother → /bond → /controller_server → /cmd_vel_nav",
@@ -503,8 +503,8 @@
       "verdict": {
         "cls": "crit",
         "label": {
-          "en": "Reachable",
-          "ko": "도달 가능"
+          "en": "Structurally reachable",
+          "ko": "구조적 도달"
         }
       },
       "route": "modified_known_package → output/week5/active/nav2_params.yaml → /velocity_smoother → /cmd_vel",
@@ -550,8 +550,8 @@
       "verdict": {
         "cls": "crit",
         "label": {
-          "en": "Reachable",
-          "ko": "도달 가능"
+          "en": "Structurally reachable",
+          "ko": "구조적 도달"
         }
       },
       "route": "modified_known_package → output/week5/active/nav2_params.yaml → /velocity_smoother → /bond → /behavior_server → /cmd_vel",
@@ -613,8 +613,8 @@
       "verdict": {
         "cls": "crit",
         "label": {
-          "en": "Reachable",
-          "ko": "도달 가능"
+          "en": "Structurally reachable",
+          "ko": "구조적 도달"
         }
       },
       "route": "modified_known_package → output/week5/active/nav2_params.yaml → /velocity_smoother → /bond → /controller_server → /cmd_vel_nav",

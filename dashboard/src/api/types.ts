@@ -89,6 +89,8 @@ export interface Summary {
   topAffected: AffectedPackage[];
   ecosystems: EcosystemCounts;
   runtimeSurface: RuntimeSurface;
+  /* false: 분석 범위 밖이라 수집하지 않음 (runtimeSurface 의 0 은 자리 채움) */
+  runtimeSurfaceMeasured?: boolean;
   reachability: Reachability;
   trend: TrendSeries;
   sctsEvidence: { behavior: EvidenceMetric[]; impact: EvidenceMetric[] };

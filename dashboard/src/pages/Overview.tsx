@@ -13,6 +13,7 @@ import { Tap } from "../components/Tap";
 import { useCountUp } from "../hooks/useCountUp";
 import { Num } from "../components/Num";
 import { IconCheck, IconCheckCircle, IconCube, IconGauge, IconWarn } from "../components/icons";
+import { scanAxis, niceMax, trendHint } from "../utils/time";
 import { sctsGrade } from "../utils/sctsGrade";
 import { SctsPending } from "../components/SctsPending";
 import type { DictKey } from "../i18n/dict";
@@ -74,6 +75,12 @@ export function Overview() {
   if (error || !data) return <PageError error={error} onRetry={refetch} />;
 
   const { kpi, trust, trend, scan, reachability } = data;
+  /* 같은 날 여러 번 스캔한 이력은 날짜가 겹치므로 x축을 스캔 번호로, 날짜 범위 토글(7d/30d/90d)은 숨긴다 */
+  const axis = scanAxis(trend.labels, scan.scanId);
+  const showRange = axis.distinctDates > 1;
+  const nPts = showRange ? RANGE_POINTS[range] : trend.labels.length;
+  const trOpen = trend.openFindings.slice(-nPts), trCrit = trend.criticalFindings.slice(-nPts);
+  const trHint = trendHint(t, trend.labels, Math.min(nPts, trend.labels.length));
   const grade = sctsGrade(trust.scts);
   const pending = trust.status === "pending";
   const im = impactApi.data;
@@ -119,13 +126,13 @@ export function Overview() {
         code="OV·01"
         title={t("ovTitle")}
         sub={<><span>{scan.workspace} · <span className="mono">{scan.workspacePath}</span> · </span>{timeAgo(scan.scannedAt, lang)}</>}
-        actions={
+        actions={showRange ? (
           <div className="pill-time" role="group" aria-label="Time range">
             {(Object.keys(RANGE_POINTS) as Range[]).map((r) => (
               <button key={r} aria-pressed={range === r} onClick={() => setRange(r)}>{r}</button>
             ))}
           </div>
-        }
+        ) : undefined}
       />
 
       {v3 ? (
@@ -143,8 +150,8 @@ export function Overview() {
           <span className="lab">{t("ovConclLab")}</span>
           <span>
             {lang === "ko"
-              ? <>진단 <b>{kpi.openFindings}</b>건 중 <b>{reachability.reachable}</b>{t("ovConclRisk")} · {reachability.interfaces[0]} 등 핵심 제어까지 검증된 경로가 있어 우선 조치가 필요합니다.</>
-              : <><b>{reachability.reachable}</b> of <b>{kpi.openFindings}</b> open findings {t("ovConclRisk")}. A verified path reaches {reachability.interfaces[0]} and others. Prioritize these first.</>}
+              ? <>진단 <b>{kpi.openFindings}</b>건 중 <b>{reachability.reachable}</b>{t("ovConclRisk")} · {reachability.interfaces[0]} 등 핵심 제어까지 도달 가능한 경로가 있어 우선 조치가 필요합니다.</>
+              : <><b>{reachability.reachable}</b> of <b>{kpi.openFindings}</b> open findings {t("ovConclRisk")}. A reachable path leads to {reachability.interfaces[0]} and others. Prioritize these first.</>}
           </span>
         </div>
       ) : (
@@ -213,14 +220,17 @@ export function Overview() {
                     ? <>{t("behavior")} × {trust.behaviorWeight} + {t("impactT")} × {trust.impactWeight} · 마지막 평가 스캔 <span className="mono">#{scan.scanId}</span></>
                     : <>{t("behavior")} × {trust.behaviorWeight} + {t("impactT")} × {trust.impactWeight} · last evaluated at scan <span className="mono">#{scan.scanId}</span></>}
                 </p>
-                <div className="iso-line">
-                  <IconCheck />
-                  <span>
-                    {lang === "ko"
-                      ? `격리 ${reachability.verifiedNotReachable}건 검증 → Impact 감점 완화`
-                      : `${reachability.verifiedNotReachable} isolated verified → Impact relief`}
-                  </span>
-                </div>
+                {/* 격리 검증이 0건이면 완화가 적용되지 않으므로 표시하지 않는다 */}
+                {reachability.verifiedNotReachable > 0 && (
+                  <div className="iso-line">
+                    <IconCheck />
+                    <span>
+                      {lang === "ko"
+                        ? `격리 ${reachability.verifiedNotReachable}건 검증 → Impact 감점 완화`
+                        : `${reachability.verifiedNotReachable} isolated verified → Impact relief`}
+                    </span>
+                  </div>
+                )}
               </div>
             </div>
             <div className="tm-row">
@@ -283,18 +293,19 @@ export function Overview() {
         <div className="card span-12">
           <div className="card-head">
             <h2>{t("fotT")}</h2>
-            <span className="hint">{t("fotH")}</span>
+            <span className="hint">{trHint}</span>
             <Link className="more" to="/findings">{t("allFind")}</Link>
           </div>
           <LineChart
             label="Findings over time"
-            labels={trend.labels.slice(-RANGE_POINTS[range])}
-            max={190}
+            labels={axis.labels.slice(-nPts)}
+            max={niceMax([...trOpen, ...trCrit])}
             height={215}
-            xEvery={range === "90d" ? 2 : 1}
+            xEvery={nPts > 8 ? 2 : 1}
+            fmt={(v) => String(Math.round(v))}
             series={[
-              { name: "Open", data: trend.openFindings.slice(-RANGE_POINTS[range]), color: "var(--accent)", area: true },
-              { name: "Critical", data: trend.criticalFindings.slice(-RANGE_POINTS[range]), color: "var(--crit)" },
+              { name: "Open", data: trOpen, color: "var(--accent)", area: true },
+              { name: "Critical", data: trCrit, color: "var(--crit)" },
             ]}
           />
           <div className="legend">

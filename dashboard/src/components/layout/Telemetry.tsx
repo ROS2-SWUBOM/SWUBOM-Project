@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useWsApi } from "../../api/WorkspaceContext";
+import { formatKst } from "../../utils/time";
 import { getSummary } from "../../api/client";
 import { useI18n } from "../../i18n/I18nContext";
 
@@ -23,7 +24,7 @@ export function Telemetry() {
   if (!data) return <div className="telemetry" aria-label="System telemetry" />;
 
   const { scan, kpi, trust, reachability: r } = data;
-  const scannedAt = scan.scannedAt.replace("T", " ").slice(0, 16);
+  const scannedAt = formatKst(scan.scannedAt);
   const delta = `${trust.delta >= 0 ? "+" : ""}${trust.delta.toFixed(2)}`;
   const ko = lang === "ko";
 

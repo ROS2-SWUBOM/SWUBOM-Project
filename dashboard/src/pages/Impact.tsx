@@ -214,11 +214,29 @@ export function Impact() {
             <span className="sep" />
           </>
         )}
-        <span><b><Num value={data.stats.nodes} /></b>{t("imNodes")}</span>
-        <span><b><Num value={data.stats.edges} /></b>{t("imEdges")}</span>
-        <span><b><Num value={data.stats.coverage * 100} decimals={1} suffix="%" /></b>{v3 ? t("imCovV3") : t("imCov")}</span>
-        <span><b>{data.stats.candidatePaths}</b>{t("imPaths")} <span className="mono">{data.stats.target}</span></span>
+        {v3 ? (
+          <>
+            <span><b><Num value={data.stats.nodes} /></b>{t("imNodes")}</span>
+            <span><b><Num value={data.stats.edges} /></b>{t("imEdges")}</span>
+            <span><b><Num value={data.stats.coverage * 100} decimals={1} suffix="%" /></b>{t("imCovV3")}</span>
+            <span><b>{data.stats.candidatePaths}</b>{t("imPaths")} <span className="mono">{data.stats.target}</span></span>
+          </>
+        ) : summary.data && (
+          /* 예시 그래프의 stats 는 손으로 만든 값이라 쓰지 않는다 — 실제 스캔 값(상단 띠·SCTS 와 동일 출처)만 표시 */
+          <>
+            <span><b><Num value={summary.data.scan.graphNodes} /></b>{t("imNodes")}</span>
+            <span><b><Num value={summary.data.scan.graphEdges} /></b>{t("imEdges")}</span>
+            <span><b><Num value={summary.data.scan.evidenceCoverage * 100} decimals={1} suffix="%" /></b>{t("imCov")}</span>
+          </>
+        )}
       </div>
+
+      {!v3 && (
+        <div className="im-limit im-demo" role="note">
+          <b>{t("imDemoT")}</b>
+          <span>{t("imDemoBody").replace("{pkg}", data.focus.pkg).replace("{cve}", data.focus.cve)}</span>
+        </div>
+      )}
 
       {v3 && limitText && (
         <div className="im-limit" role="note">
@@ -226,7 +244,7 @@ export function Impact() {
           <span>{limitText}</span>
           {data.source && (
             <span className="mono im-src">
-              {t("imSource")}: {data.source.branch} @ {data.source.commit} · {data.source.condition}·{data.source.model} · {data.source.run} ({data.source.identicalRuns}{t("imIdentical")})
+              {t("imSource")}: {data.source.branch} @ {data.source.commit} · {data.source.condition}·{data.source.model} · {data.source.run} ({data.source.identicalRuns}{lang === "ko" ? "" : " "}{t("imIdentical")})
             </span>
           )}
         </div>
@@ -303,9 +321,10 @@ export function Impact() {
                       <span className={`badge ${cls} plain`}>{lab}</span>
                     </div>
                     <dl className="kv">
+                      <dt>{t("imSev4")}</dt><dd className="mono">{f.severity}</dd>
                       <dt>impact_status</dt><dd className="mono">{f.impactStatus}</dd>
                       <dt>{t("imScore")}</dt><dd className="mono">{f.impactScore}</dd>
-                      <dt>{t("imRisk")}</dt><dd className="mono">{f.riskBand}</dd>
+                      <dt>{t("imRisk")}</dt><dd className="mono">{f.riskBand} <span className="im-note">{t("imRiskNote")}</span></dd>
                       <dt>{t("imPathEv")}</dt><dd><VBadge v={f.evidenceStatus} /></dd>
                       <dt>file</dt><dd className="mono">{f.file}</dd>
                     </dl>
@@ -330,9 +349,9 @@ export function Impact() {
                 {Object.entries(data.behavior.scenarios).map(([exp, sc]) => (
                   <tr key={exp}>
                     <td className="mono"><b>{exp}</b> <small>×{sc.runs.length}</small></td>
-                    <td className="mono">{data.behavior!.change[exp]}</td>
+                    <td className="mono im-change">{data.behavior!.change[exp]}</td>
                     <td className="mono num"><b>{sc.cmdVelP95.toFixed(3)}</b></td>
-                    <td className="mono num">{sc.runs.map((r) => r.goalTimeS?.toFixed(1) ?? "—").join(" / ")}</td>
+                    <td className="mono num im-goal">{sc.runs.map((r, i) => <span key={i}>{r.goalTimeS?.toFixed(1) ?? "—"}</span>)}</td>
                   </tr>
                 ))}
               </tbody>

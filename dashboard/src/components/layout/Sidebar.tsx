@@ -9,6 +9,7 @@ import {
 } from "../icons";
 import type { ReactNode } from "react";
 import { sctsGrade } from "../../utils/sctsGrade";
+import { formatKstDate } from "../../utils/time";
 
 interface NavEntry {
   to: string;
@@ -25,13 +26,13 @@ const OPERATE: NavEntry[] = [
 
 function ChainMini({ data }: { data: Summary | null }) {
   const { t, lang } = useI18n();
-  const reachTotal = data
-    ? data.reachability.reachable + data.reachability.verifiedNotReachable + data.reachability.evidenceMissing
-    : null;
+  /* 등록된 핵심 제어 인터페이스 수 (설정·SCTS 화면과 같은 값). 예전에는 도달 판정 구성요소 수를 세고 있었다 */
+  const reachTotal = data ? data.reachability.interfaces.length : null;
+  const surf = data && data.runtimeSurfaceMeasured !== false ? data.runtimeSurface : null;
   const rows: { labelKey: DictKey; count: number | null; color: string }[] = [
     { labelKey: "lgComp", count: data?.kpi.components ?? null, color: "var(--c-apt)" },
-    { labelKey: "lgExe", count: data?.runtimeSurface.executables ?? null, color: "var(--c-ros)" },
-    { labelKey: "rtLaunch", count: data?.runtimeSurface.launchFiles ?? null, color: "var(--accent)" },
+    { labelKey: "lgExe", count: surf?.executables ?? null, color: "var(--c-ros)" },
+    { labelKey: "rtLaunch", count: surf?.launchFiles ?? null, color: "var(--accent)" },
     { labelKey: "lgCrit", count: reachTotal, color: "var(--crit)" },
   ];
   return (
@@ -104,7 +105,7 @@ export function Sidebar() {
         {data && (
           <div className="side-scan">
             <span>SCAN #{data.scan.scanId}</span>
-            <span>{data.scan.scannedAt.slice(0, 10)}</span>
+            <span>{formatKstDate(data.scan.scannedAt)}</span>
           </div>
         )}
       </div>

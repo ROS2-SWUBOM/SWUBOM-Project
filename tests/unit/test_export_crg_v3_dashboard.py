@@ -107,3 +107,17 @@ def test_differing_run_fails(env, monkeypatch, tmp_path):
     p.write_text(json.dumps(s))
     with pytest.raises(conv.ExportError, match="E2/run_02"):
         run(prep, out, monkeypatch, tmp_path, write=False)
+
+
+def test_action_titles_distinct_per_finding():
+    """같은 패키지의 finding 2건이 같은 제목의 조치 카드로 나오지 않는다 (D2)."""
+    findings = {"cve": [], "config": [
+        {"id": "S4-001", "status": {"label": {"en": "hash mismatch", "ko": "hash mismatch"}}},
+        {"id": "S4-002", "status": {"label": {"en": "modified known package", "ko": "modified known package"}}},
+    ]}
+    base = {"title": {"en": "Quarantine p", "ko": "p 격리"}}
+    actions = [dict(base, effect2={"en": "HIGH · S4-001", "ko": "HIGH · S4-001"}),
+               dict(base, effect2={"en": "CRIT · S4-002", "ko": "CRIT · S4-002"})]
+    out = conv._distinct_action_titles(actions, findings)
+    assert len({a["title"]["ko"] for a in out}) == 2
+    assert out[0]["title"]["en"].endswith("hash mismatch")

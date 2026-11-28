@@ -7,9 +7,10 @@ import { useTheme } from "../theme/ThemeContext";
 import { WorkspaceDrawer } from "../components/WorkspaceDrawer";
 import type { WorkspaceSummary } from "../api/types";
 import { PageHead } from "../components/PageHead";
+import { formatKstDate } from "../utils/time";
 
-function Toggle({ pressed, onClick, label }: { pressed: boolean; onClick?: () => void; label: string }) {
-  return <button className="toggle" aria-pressed={pressed} aria-label={label} onClick={onClick} />;
+function Toggle({ pressed, onClick, label, disabled, title }: { pressed: boolean; onClick?: () => void; label: string; disabled?: boolean; title?: string }) {
+  return <button className="toggle" aria-pressed={pressed} aria-label={label} onClick={onClick} disabled={disabled} title={title} />;
 }
 
 export function Settings() {
@@ -18,7 +19,11 @@ export function Settings() {
   const fleet = useApi(getWorkspaces);
   const summary = useWsApi(getSummary);
   const { ws, setWs } = useWorkspace();
-  void summary;
+  const cur = summary.data;
+  /* 직전 스캔 대비 진단 변화 — trend 에 이전 점이 있을 때만 */
+  const fDelta = cur && cur.trend.openFindings.length >= 2
+    ? cur.trend.openFindings[cur.trend.openFindings.length - 1] - cur.trend.openFindings[cur.trend.openFindings.length - 2]
+    : null;
   const [autoRescan, setAutoRescan] = useState(true);
   const [selWs, setSelWs] = useState<WorkspaceSummary | null>(null);
   const [runtimeCapture, setRuntimeCapture] = useState(true);
@@ -28,7 +33,7 @@ export function Settings() {
       <PageHead code="ST·08" title={t("stTitle")} sub={t("stSub")} />
       <div className="grid">
         <div className="card span-6">
-          <div className="card-head"><h2>{t("stWsT")}</h2><button className="more">{t("stWsAdd")}</button></div>
+          <div className="card-head"><h2>{t("stWsT")}</h2><button className="more" disabled title={t("stDemoOnly")}>{t("stWsAdd")}</button></div>
           {(fleet.data ?? []).map((w) => {
             const active = w.id === ws;
             return (
@@ -67,10 +72,10 @@ export function Settings() {
           <div className="iface-chips">
             {(summary.data?.reachability.interfaces ?? []).map((i) => (
               <span className="iface-chip" key={i}>
-                {i} <button aria-label={`Remove ${i}`}>×</button>
+                {i} <button aria-label={`Remove ${i}`} disabled title={t("stDemoOnly")}>×</button>
               </span>
             ))}
-            <button className="chip" style={{ borderStyle: "dashed" }}>{t("stIfAdd")}</button>
+            <button className="chip" style={{ borderStyle: "dashed" }} disabled title={t("stDemoOnly")}>{t("stIfAdd")}</button>
           </div>
           <p style={{ fontSize: 11.5, color: "var(--ink-3)", margin: "12px 0 0" }}>{t("stIfP")}</p>
         </div>
@@ -86,24 +91,21 @@ export function Settings() {
                 </tr>
               </thead>
               <tbody>
-                <tr>
-                  <td className="mono">baseline-47</td><td>2026-06-02</td>
-                  <td className="num">139</td><td className="num" style={{ color: "var(--good)" }}>—</td>
-                  <td><span className="badge ok plain">{t("stPinned")}</span></td>
-                </tr>
-                <tr>
-                  <td className="mono">scan-51</td><td>2026-07-04</td>
-                  <td className="num">141</td><td className="num" style={{ color: "var(--crit)" }}>+6</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td className="mono">scan-52</td><td>2026-07-11</td>
-                  <td className="num">142</td><td className="num" style={{ color: "var(--good)" }}>−8</td>
-                  <td><span className="badge neutral plain">{t("stLatest")}</span></td>
-                </tr>
+                {/* 예전 고정 행(baseline-47 · scan-51 · scan-52)은 실제 데이터와 맞지 않아 제거 — 현재 스캔만 표시 */}
+                {cur && (
+                  <tr>
+                    <td className="mono">scan-{cur.scan.scanId}</td><td>{formatKstDate(cur.scan.scannedAt)}</td>
+                    <td className="num">{cur.kpi.packages}</td>
+                    <td className="num" style={{ color: fDelta ? (fDelta > 0 ? "var(--crit)" : "var(--good)") : undefined }}>
+                      {fDelta === null ? "—" : fDelta > 0 ? `+${fDelta}` : fDelta === 0 ? "±0" : `−${-fDelta}`}
+                    </td>
+                    <td><span className="badge neutral plain">{t("stLatest")}</span></td>
+                  </tr>
+                )}
               </tbody>
             </table>
           </div>
+          <p style={{ fontSize: 11.5, color: "var(--ink-3)", margin: "12px 0 0" }}>{t("stBaseNote")}</p>
         </div>
 
         <div className="card span-6">
@@ -117,12 +119,13 @@ export function Settings() {
               <b>{t("stScanT")}</b>
               <span>{t("stScanP")} <span className="mono">colcon build</span></span>
             </div>
-            <Toggle pressed={autoRescan} onClick={() => setAutoRescan(!autoRescan)} label="Auto re-scan" />
+            <Toggle pressed={autoRescan} onClick={() => setAutoRescan(!autoRescan)} label="Auto re-scan" disabled title={t("stDemoOnly")} />
           </div>
           <div className="set-row">
             <div className="grow"><b>{t("stRtT")}</b><span>{t("stRtP")}</span></div>
-            <Toggle pressed={runtimeCapture} onClick={() => setRuntimeCapture(!runtimeCapture)} label="Runtime evidence" />
+            <Toggle pressed={runtimeCapture} onClick={() => setRuntimeCapture(!runtimeCapture)} label="Runtime evidence" disabled title={t("stDemoOnly")} />
           </div>
+          <p style={{ fontSize: 11.5, color: "var(--ink-3)", margin: "12px 0 0" }}>{t("stDemoNote")}</p>
         </div>
       </div>
       <WorkspaceDrawer ws={selWs} onClose={() => setSelWs(null)} />

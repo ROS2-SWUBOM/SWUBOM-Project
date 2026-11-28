@@ -142,7 +142,7 @@ export function Topbar({ onSearchOpen }: Props) {
   return (
     <header className="topbar">
       <WsSelect />
-      {data && <span className="live-chip"><i /><span>SCAN #{data.scan.scanId} LIVE</span></span>}
+      {data && <span className="live-chip" title={t("scanChipTip")}><span>SCAN #{data.scan.scanId}</span></span>}
       <button className="search" onClick={onSearchOpen} aria-label="Search (⌘K)">
         <IconSearch />
         <span style={{ flex: 1, textAlign: "left", fontSize: 13.5 }}>{t("searchPh")}</span>

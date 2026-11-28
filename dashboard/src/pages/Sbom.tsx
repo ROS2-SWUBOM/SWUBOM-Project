@@ -151,7 +151,10 @@ export function Sbom() {
                 { name: "Tampered", value: integCounts.tampered, color: "var(--crit)" },
               ].filter((s) => s.value > 0)}
             />
-            {summary.data && (
+            {summary.data && summary.data.runtimeSurfaceMeasured === false && (
+              <p className="hero-note" style={{ marginTop: 6, fontSize: 11.5, color: "var(--ink-3)" }}>{t("rtOutOfScope")}</p>
+            )}
+            {summary.data && summary.data.runtimeSurfaceMeasured !== false && (
               <div className="hero-sub" style={{ marginTop: 6 }}>
                 <div><b><Num value={summary.data.runtimeSurface.executables} /></b><span>{t("rtExe")}</span></div>
                 <div><b><Num value={summary.data.runtimeSurface.libraries} format={(v) => Math.round(v).toLocaleString()} /></b><span>{t("rtLib")}</span></div>

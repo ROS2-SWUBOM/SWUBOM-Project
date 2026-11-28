@@ -326,3 +326,16 @@ python3 -m pytest -q tests/unit/test_export_crg_v3_dashboard.py
 cd dashboard && npm run build && npm run test:smoke
 node tests/capture_ws.mjs <폴더>                    # 회귀 비교용 스크린샷
 ```
+
+## 13. 시연 전 점검 수정 (11/28, P1 이후)
+
+시연 중 모순·오작동 점검에서 나온 A~D 항목을 수정했다. 스모크 테스트에 항목별 확인을 추가했다 (A·B·C·D 접두어).
+
+| 묶음 | 내용 |
+|---|---|
+| A 주장 모순 | 예시 그래프 안내·실측 숫자 줄(A1), 어시스턴트 "예시 대본" 표시(A2), "검증된 경로"→"도달 가능한 경로"·격리 0건이면 완화 문구 숨김·리포트 요약에 POSSIBLE/SCTS 미산출 반영(A3), NIS 리포트 없는 워크스페이스는 "NIS · 미산출"(A4), 경로 칩 "구조적 도달"(A5), finding 카드에 Stage 4 심각도 행(A6) |
+| B 숫자 불일치 | 사이드바 핵심 인터페이스 = 등록 인터페이스 수(B3), 설정 스냅샷은 현재 스캔만(B4), scannedAt 을 KST 로 변환(B6, nav2-e3 03:59Z→12:59 KST), 추이 차트 x축 스캔 번호·y축 자동·"12주" 제거(B7), 스캔 칩 "LIVE" 제거(B8) |
+| C 동작 실패 | SBOM 내보내기가 CycloneDX JSON 인지 검사(C1, SPA 폴백 HTML 저장 방지), PDF 정적 대체는 정상 안내·실패 원인 구분·PDF 없는 워크스페이스는 버튼 비활성(C2), 연결 안 된 설정 컨트롤 비활성(C4). C3(⌘K PyYAML 검색 없음)은 A1·A2 로 모순이 사라져 수정하지 않음 |
+| D 화면 | 동작 표 run 별 세로 표시(D1), 조치 카드 제목에 finding 종류(D2, 변환기 `_distinct_action_titles`), 실행 표면 "범위 밖" 안내(D3, `runtimeSurfaceMeasured: false`), 영어 공백(D4) |
+
+참고: 이 VM 에는 `.venv`·uvicorn 이 없어 실시간 PDF API(`npm run api`)를 실행할 수 없다. 시연에서는 미리 만든 PDF 가 제공된다.

@@ -1126,3 +1126,14 @@ body::before{animation:gridDrift 90s linear infinite}
 .im-tbl-wrap{overflow-x:auto;max-width:100%}
 .card.span-6{min-width:0}
 .im-tbl td.num{white-space:nowrap}
+/* 예시 그래프 안내 (CRG v3 한계 배너와 같은 틀, 중립색) */
+.im-limit.im-demo{border-color:var(--border-strong);border-left-color:var(--ink-3);background:var(--surface-2)}
+.chat-demo-note{padding:8px 18px;border-bottom:1px solid var(--border);background:color-mix(in srgb,var(--high) 7%,transparent);color:var(--ink-2);font-size:12px;line-height:1.5}
+.im-finding .im-note{display:block;margin-top:2px;font-family:var(--sans,inherit);font-size:11px;color:var(--ink-3)}
+.chat-head .st.demo{color:var(--ink-3)}.chat-head .st.demo::before{background:var(--ink-3)}
+.iso-line.neutral{color:var(--ink-2);border-color:var(--border-strong);background:var(--surface-2)}
+/* 연결되지 않은 데모 컨트롤 (설정) */
+.toggle:disabled,.card-head .more:disabled,.iface-chips .chip:disabled,.iface-chip button:disabled{opacity:.45;cursor:not-allowed}
+/* D1: run 별 도달 시간은 세로로 쌓아 표 폭을 줄인다 */
+.im-tbl td.im-goal span{display:block;line-height:1.45}
+.im-tbl td.im-change{word-break:break-word;min-width:0}

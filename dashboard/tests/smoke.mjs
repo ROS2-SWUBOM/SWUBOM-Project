@@ -127,6 +127,7 @@ try {
   check((await page.locator(".im-finding").count()) === 2, "finding 카드 2개");
   check((await page.locator(".hero-lab .badge.neutral").count()) === 0, "실측 데이터에 예시 배지 없음");
   check((await page.locator(".im-tbl").count()) === 3, "P1 동작·지표 패널 (표 3개)");
+  check(await page.evaluate(() => [...document.querySelectorAll(".im-tbl-wrap")].every((e) => e.scrollWidth <= e.clientWidth + 1)), "D1 동작·지표 표가 카드 안에서 잘리지 않음");
   check((await page.locator(".content").innerText()).includes("60%"), "기존 Recall 60% 함께 표시");
   await page.click(".path-chips .btn");
   check((await page.locator(".drawer .im-ev").count()) >= 3, "증거 체인에 엣지별 근거 표시");
@@ -137,6 +138,18 @@ try {
   check(await page.locator(".im-llm-text").isVisible(), "P1 LLM 설명 카드 (라벨 포함)");
   check(await page.locator(".im-llm-label").isVisible(), "LLM 생성 문장 라벨");
   check(!(await page.locator(".content").innerText()).includes("0.65"), "Nav2 SCTS 값(0.65) 미노출");
+  await page.goto(BASE + "/sbom", { waitUntil: "networkidle" });
+  check(await page.locator(".nis-pending").isVisible(), "A4 NIS 미산출 표시 (설계 기준값 대체 없음)");
+  check(!(await page.locator(".hero-sub").first().isVisible().catch(() => false)) || (await page.locator(".hero-sub").count()) === 0, "D3 실행 표면은 '범위 밖' 안내 (0 표시 없음)");
+  check(!(await page.locator(".content").innerText()).includes("국정원 규제 충족"), "A4 규제 충족 배지 미노출");
+  await page.goto(BASE + "/reports", { waitUntil: "networkidle" });
+  {
+    const txt = await page.locator(".paper").innerText();
+    check(!txt.includes("검증된 도달") && !txt.includes("감점 완화가 적용"), "A3 리포트 요약에 '검증된'·'완화 적용' 없음");
+    check(txt.includes("POSSIBLE"), "A3 리포트 요약에 경로 근거 수준(POSSIBLE)");
+  }
+  await page.goto(BASE + "/impact", { waitUntil: "networkidle" });
+  check(!(await page.locator(".path-chips").innerText()).includes("도달 가능"), "A5 경로 칩 '구조적 도달' 라벨");
   for (const vp of VIEWPORTS) {
     await page.setViewportSize(vp);
     await page.goto(BASE + "/impact", { waitUntil: "networkidle" });
@@ -147,6 +160,33 @@ try {
   await page.setViewportSize(VIEWPORTS[0]);
   await page.goto(BASE + "/impact", { waitUntil: "networkidle" });
   check((await page.locator(".hero-lab .badge.neutral").count()) === 1, "기본(nav2) 워크스페이스: 예시 데이터 배지");
+  check(await page.locator(".im-demo").isVisible(), "A1 기본(nav2) 예시 그래프 안내 배너");
+  await page.waitForTimeout(1500); // Num 카운트업 애니메이션 대기
+  check((await page.locator(".inline-stats").innerText()).includes("478"), "A1 노드 수는 실제 스캔 값(478)");
+  await page.goto(BASE + "/assistant", { waitUntil: "networkidle" });
+  check(await page.locator(".chat-demo-note").isVisible(), "A2 어시스턴트 예시 대본 안내");
+  check(!(await page.locator(".chat-shell").innerText()).includes("#52"), "A2 가짜 스캔 번호(#52) 미노출");
+  await page.goto(BASE + "/", { waitUntil: "networkidle" });
+  check(!(await page.locator(".content").innerText()).includes("검증된 경로"), "A3 종합 현황 '검증된 경로' 문구 없음");
+  check((await page.locator(".iso-line").count()) === 0, "A3 격리 0건이면 감점 완화 박스 숨김");
+  check(!(await page.locator(".live-chip").innerText()).includes("LIVE"), "B8 스캔 칩에 LIVE 없음");
+  check(!(await page.locator(".card", { hasText: /진단 추이|Findings over time/ }).innerText()).includes("12주"), "B7 추이 부제에 '12주' 없음");
+  check((await page.locator(".card", { hasText: /진단 추이|Findings over time/ }).innerText()).includes("#7"), "B7 같은 날 스캔은 x축 스캔 번호(#7)");
+  await page.goto(BASE + "/settings", { waitUntil: "networkidle" });
+  check(!(await page.locator(".content").innerText()).includes("scan-52"), "B4 설정에 가짜 스냅샷(scan-52) 없음");
+  check((await page.locator(".content button:disabled").count()) >= 4, "C4 연결 안 된 설정 컨트롤 비활성");
+  await page.evaluate(() => localStorage.setItem("swubom.ws", "nav2-e3"));
+  await page.goto(BASE + "/scts", { waitUntil: "networkidle" });
+  await page.goto(BASE + "/reports", { waitUntil: "networkidle" });
+  check((await page.locator(".paper").innerText()).includes("12:59"), "B6 nav2-e3 스캔 시각 KST 변환 (03:59Z → 12:59)");
+  check(await page.locator(".rp-actions .btn.primary").isDisabled(), "C2 PDF 없는 워크스페이스는 생성 버튼 비활성 + 이유 표시");
+  {
+    const [dl] = await Promise.all([page.waitForEvent("download"), page.click(".rp-actions .btn:not(.primary)")]);
+    const body = await (await dl.createReadStream()).toArray().then((c) => Buffer.concat(c).toString("utf8"));
+    let bom = null; try { bom = JSON.parse(body); } catch { /* HTML */ }
+    check(bom?.bomFormat === "CycloneDX", "C1 SBOM 내보내기가 HTML 이 아닌 CycloneDX JSON");
+  }
+  await page.evaluate(() => localStorage.removeItem("swubom.ws"));
 
   check(errors.length === 0, `전체 세션 에러 0건${errors.length ? ` — ${errors[0]}` : ""}`);
 

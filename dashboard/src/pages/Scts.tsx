@@ -4,6 +4,7 @@ import { useI18n } from "../i18n/I18nContext";
 import { PageHead } from "../components/PageHead";
 import { PageError, PageLoading } from "../components/DataState";
 import { LineChart } from "../components/charts/LineChart";
+import { formatKst, scanAxis, trendHint } from "../utils/time";
 import { Gauge } from "../components/charts/Gauge";
 import { Disclosure } from "../components/Disclosure";
 import { Num } from "../components/Num";
@@ -67,7 +68,7 @@ export function Scts() {
     );
   }
   const { trust, sctsEvidence, trend, reachability, scan, kpi, runtimeSurface } = data;
-  const evaluatedAt = scan.scannedAt.replace("T", " ").slice(0, 16);
+  const evaluatedAt = formatKst(scan.scannedAt);
   const grade = sctsGrade(trust.scts);
   const ifaceTotal = reachability.interfaces.length;
   const withVerdict = sctsEvidence.impact.find((m) => m.labelKey === "im1")?.value ?? `${ifaceTotal} / ${ifaceTotal}`;
@@ -192,11 +193,15 @@ export function Scts() {
               <dd>{scan.workspace} · {kpi.packages} {lang === "ko" ? "패키지" : "packages"} · {ifaceTotal} {lang === "ko" ? "핵심 인터페이스" : "critical interfaces"}</dd>
               <dt>{t("scLastEval")}</dt><dd className="mono">#{scan.scanId} · {evaluatedAt} KST</dd>
             </dl>
-            <div className="iso-line">
+            <div className={`iso-line${reachability.verifiedNotReachable > 0 ? "" : " neutral"}`}>
               <span>
-                {lang === "ko"
-                  ? `격리 ${reachability.verifiedNotReachable}건 검증(미도달) → Impact 감점 완화 · 도달 ${reachability.reachable} / 증거 부족 ${reachability.evidenceMissing}`
-                  : `${reachability.verifiedNotReachable} isolated (verified not reachable) → Impact deduction relief · ${reachability.reachable} reachable / ${reachability.evidenceMissing} evidence missing`}
+                {reachability.verifiedNotReachable > 0
+                  ? (lang === "ko"
+                    ? `격리 ${reachability.verifiedNotReachable}건 검증(미도달) → Impact 감점 완화 · 도달 ${reachability.reachable} / 증거 부족 ${reachability.evidenceMissing}`
+                    : `${reachability.verifiedNotReachable} isolated (verified not reachable) → Impact deduction relief · ${reachability.reachable} reachable / ${reachability.evidenceMissing} evidence missing`)
+                  : (lang === "ko"
+                    ? `격리 검증 0건 → 감점 완화 없음 · 도달 ${reachability.reachable} / 증거 부족 ${reachability.evidenceMissing}`
+                    : `0 isolated → no deduction relief · ${reachability.reachable} reachable / ${reachability.evidenceMissing} evidence missing`)}
               </span>
             </div>
           </div>
@@ -286,11 +291,11 @@ export function Scts() {
         <div className="card span-6">
           <div className="card-head">
             <h2>{t("scTrendT")}</h2>
-            <span className="hint">{t("scTrendH")}</span>
+            <span className="hint">{trendHint(t, trend.labels, trend.labels.length, "scTrendH")}</span>
           </div>
           <LineChart
             label="SCTS trend"
-            labels={trend.labels}
+            labels={scanAxis(trend.labels, scan.scanId).labels}
             max={1.05}
             height={270}
             fmt={(v) => v.toFixed(2)}
