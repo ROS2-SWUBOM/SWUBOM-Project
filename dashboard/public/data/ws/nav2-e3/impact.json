@@ -1,0 +1,753 @@
+{
+  "kind": "crg_v3",
+  "stats": {
+    "nodes": 195,
+    "edges": 347,
+    "coverage": 1.0,
+    "candidatePaths": 6,
+    "target": "/cmd_vel"
+  },
+  "focus": {
+    "pkg": "nav2_bringup",
+    "cve": "hash_mismatch · modified_known_package"
+  },
+  "graph": {
+    "layers": [
+      {
+        "label": "FINDING",
+        "x": 70
+      },
+      {
+        "label": "ARTIFACT",
+        "x": 218
+      },
+      {
+        "label": "ROS NODE",
+        "x": 366
+      },
+      {
+        "label": "TOPIC",
+        "x": 514
+      },
+      {
+        "label": "ROS NODE",
+        "x": 662
+      },
+      {
+        "label": "CRITICAL IF",
+        "x": 810
+      }
+    ],
+    "nodes": [
+      {
+        "id": "finding:nav2_bringup:hash_mismatch@13756c",
+        "x": 70,
+        "y": 110.0,
+        "type": "finding",
+        "label": "hash_mismatch"
+      },
+      {
+        "id": "finding:nav2_bringup:modified_known_package@13756c",
+        "x": 70,
+        "y": 420.0,
+        "type": "finding",
+        "label": "modified_known_pa…",
+        "sub": "modified_known_package"
+      },
+      {
+        "id": "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+        "x": 218,
+        "y": 265.0,
+        "type": "file",
+        "label": "nav2_params.yaml",
+        "sub": "nav2_bringup"
+      },
+      {
+        "id": "node:/velocity_smoother",
+        "x": 366,
+        "y": 265.0,
+        "type": "node",
+        "label": "/velocity_smoother"
+      },
+      {
+        "id": "topic:/bond",
+        "x": 514,
+        "y": 265.0,
+        "type": "topic",
+        "label": "/bond"
+      },
+      {
+        "id": "node:/behavior_server",
+        "x": 662,
+        "y": 110.0,
+        "type": "node",
+        "label": "/behavior_server"
+      },
+      {
+        "id": "node:/controller_server",
+        "x": 662,
+        "y": 420.0,
+        "type": "node",
+        "label": "/controller_server"
+      },
+      {
+        "id": "topic:/cmd_vel",
+        "x": 810,
+        "y": 110.0,
+        "type": "crit",
+        "label": "/cmd_vel"
+      },
+      {
+        "id": "topic:/cmd_vel_nav",
+        "x": 810,
+        "y": 420.0,
+        "type": "crit",
+        "label": "/cmd_vel_nav"
+      }
+    ],
+    "edges": [
+      {
+        "from": "finding:nav2_bringup:hash_mismatch@13756c",
+        "to": "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+        "paths": [
+          1,
+          2,
+          3
+        ],
+        "kind": "finding_affects_file",
+        "verification": "CONFIRMED",
+        "observation": "NOT_ASSESSED",
+        "confidence": 0.95,
+        "evidence": [
+          {
+            "type": "STAGE4_FINDING",
+            "artifact": "experiments/week8/euna/e2_e3_revalidation/source/E3/run_01/integrity/scan_run/stage4_findings.json",
+            "locator": "$.findings[0].affected_files[0]",
+            "observed": false,
+            "validation": "VERIFIED",
+            "runId": null,
+            "collectedAt": null
+          }
+        ]
+      },
+      {
+        "from": "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+        "to": "node:/velocity_smoother",
+        "paths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "kind": "configuration_consumed_by_node",
+        "verification": "POSSIBLE",
+        "observation": "STATIC_ONLY",
+        "confidence": 1.0,
+        "evidence": [
+          {
+            "type": "STATIC_LAUNCH_CONFIG",
+            "artifact": "experiments/week8/euna/e2_e3_revalidation/inputs/E3/run_01/artifact_consumer_map_v2.json",
+            "locator": "$.mappings[0]",
+            "observed": false,
+            "validation": "UNVERIFIED",
+            "runId": null,
+            "collectedAt": null
+          }
+        ]
+      },
+      {
+        "from": "node:/velocity_smoother",
+        "to": "topic:/cmd_vel",
+        "paths": [
+          1,
+          4
+        ],
+        "kind": "node_publishes_topic",
+        "verification": "CONFIRMED",
+        "observation": "RUNTIME_ONLY",
+        "confidence": 1.0,
+        "evidence": [
+          {
+            "type": "RUNTIME_ROS_GRAPH",
+            "artifact": "experiments/week8/euna/e2_e3_revalidation/inputs/E3/run_01/runtime_graph_bound.json",
+            "locator": "$.nodes[24].publishers[1]",
+            "observed": true,
+            "validation": "VERIFIED",
+            "runId": null,
+            "collectedAt": null
+          }
+        ]
+      },
+      {
+        "from": "node:/velocity_smoother",
+        "to": "topic:/bond",
+        "paths": [
+          2,
+          3,
+          5,
+          6
+        ],
+        "kind": "node_publishes_topic",
+        "verification": "CONFIRMED",
+        "observation": "RUNTIME_ONLY",
+        "confidence": 1.0,
+        "evidence": [
+          {
+            "type": "RUNTIME_ROS_GRAPH",
+            "artifact": "experiments/week8/euna/e2_e3_revalidation/inputs/E3/run_01/runtime_graph_bound.json",
+            "locator": "$.nodes[24].publishers[0]",
+            "observed": true,
+            "validation": "VERIFIED",
+            "runId": null,
+            "collectedAt": null
+          }
+        ]
+      },
+      {
+        "from": "topic:/bond",
+        "to": "node:/behavior_server",
+        "paths": [
+          2,
+          5
+        ],
+        "kind": "topic_subscribed_by_node",
+        "verification": "CONFIRMED",
+        "observation": "RUNTIME_ONLY",
+        "confidence": 1.0,
+        "evidence": [
+          {
+            "type": "RUNTIME_ROS_GRAPH",
+            "artifact": "experiments/week8/euna/e2_e3_revalidation/inputs/E3/run_01/runtime_graph_bound.json",
+            "locator": "$.nodes[1].subscribers[0]",
+            "observed": true,
+            "validation": "VERIFIED",
+            "runId": null,
+            "collectedAt": null
+          }
+        ]
+      },
+      {
+        "from": "node:/behavior_server",
+        "to": "topic:/cmd_vel",
+        "paths": [
+          2,
+          5
+        ],
+        "kind": "node_publishes_topic",
+        "verification": "CONFIRMED",
+        "observation": "RUNTIME_ONLY",
+        "confidence": 1.0,
+        "evidence": [
+          {
+            "type": "RUNTIME_ROS_GRAPH",
+            "artifact": "experiments/week8/euna/e2_e3_revalidation/inputs/E3/run_01/runtime_graph_bound.json",
+            "locator": "$.nodes[1].publishers[2]",
+            "observed": true,
+            "validation": "VERIFIED",
+            "runId": null,
+            "collectedAt": null
+          }
+        ]
+      },
+      {
+        "from": "topic:/bond",
+        "to": "node:/controller_server",
+        "paths": [
+          3,
+          6
+        ],
+        "kind": "topic_subscribed_by_node",
+        "verification": "CONFIRMED",
+        "observation": "RUNTIME_ONLY",
+        "confidence": 1.0,
+        "evidence": [
+          {
+            "type": "RUNTIME_ROS_GRAPH",
+            "artifact": "experiments/week8/euna/e2_e3_revalidation/inputs/E3/run_01/runtime_graph_bound.json",
+            "locator": "$.nodes[5].subscribers[0]",
+            "observed": true,
+            "validation": "VERIFIED",
+            "runId": null,
+            "collectedAt": null
+          }
+        ]
+      },
+      {
+        "from": "node:/controller_server",
+        "to": "topic:/cmd_vel_nav",
+        "paths": [
+          3,
+          6
+        ],
+        "kind": "node_publishes_topic",
+        "verification": "CONFIRMED",
+        "observation": "RUNTIME_ONLY",
+        "confidence": 1.0,
+        "evidence": [
+          {
+            "type": "RUNTIME_ROS_GRAPH",
+            "artifact": "experiments/week8/euna/e2_e3_revalidation/inputs/E3/run_01/runtime_graph_bound.json",
+            "locator": "$.nodes[5].publishers[1]",
+            "observed": true,
+            "validation": "VERIFIED",
+            "runId": null,
+            "collectedAt": null
+          }
+        ]
+      },
+      {
+        "from": "finding:nav2_bringup:modified_known_package@13756c",
+        "to": "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+        "paths": [
+          4,
+          5,
+          6
+        ],
+        "kind": "finding_affects_file",
+        "verification": "CONFIRMED",
+        "observation": "NOT_ASSESSED",
+        "confidence": 0.98,
+        "evidence": [
+          {
+            "type": "STAGE4_FINDING",
+            "artifact": "experiments/week8/euna/e2_e3_revalidation/source/E3/run_01/integrity/scan_run/stage4_findings.json",
+            "locator": "$.findings[1].affected_files[0]",
+            "observed": false,
+            "validation": "VERIFIED",
+            "runId": null,
+            "collectedAt": null
+          }
+        ]
+      }
+    ]
+  },
+  "paths": [
+    {
+      "k": 1,
+      "confidence": 0.95,
+      "verdict": {
+        "cls": "crit",
+        "label": {
+          "en": "Reachable",
+          "ko": "도달 가능"
+        }
+      },
+      "route": "hash_mismatch → output/week5/active/nav2_params.yaml → /velocity_smoother → /cmd_vel",
+      "steps": {
+        "en": [
+          [
+            "affects file",
+            "hash_mismatch → output/week5/active/nav2_params.yaml — CONFIRMED · NOT_ASSESSED · STAGE4_FINDING(VERIFIED)"
+          ],
+          [
+            "config consumed by",
+            "output/week5/active/nav2_params.yaml → /velocity_smoother — POSSIBLE · STATIC_ONLY · STATIC_LAUNCH_CONFIG(UNVERIFIED)"
+          ],
+          [
+            "publishes",
+            "/velocity_smoother → /cmd_vel — CONFIRMED · RUNTIME_ONLY · RUNTIME_ROS_GRAPH(VERIFIED)"
+          ]
+        ],
+        "ko": [
+          [
+            "변조 파일",
+            "hash_mismatch → output/week5/active/nav2_params.yaml — CONFIRMED · NOT_ASSESSED · STAGE4_FINDING(VERIFIED)"
+          ],
+          [
+            "설정 소비",
+            "output/week5/active/nav2_params.yaml → /velocity_smoother — POSSIBLE · STATIC_ONLY · STATIC_LAUNCH_CONFIG(UNVERIFIED)"
+          ],
+          [
+            "발행",
+            "/velocity_smoother → /cmd_vel — CONFIRMED · RUNTIME_ONLY · RUNTIME_ROS_GRAPH(VERIFIED)"
+          ]
+        ]
+      },
+      "finding": "nav2_bringup:hash_mismatch@13756c",
+      "role": "best",
+      "evidenceStatus": "POSSIBLE",
+      "distance": 3,
+      "target": "/cmd_vel"
+    },
+    {
+      "k": 2,
+      "confidence": 0.95,
+      "verdict": {
+        "cls": "crit",
+        "label": {
+          "en": "Reachable",
+          "ko": "도달 가능"
+        }
+      },
+      "route": "hash_mismatch → output/week5/active/nav2_params.yaml → /velocity_smoother → /bond → /behavior_server → /cmd_vel",
+      "steps": {
+        "en": [
+          [
+            "affects file",
+            "hash_mismatch → output/week5/active/nav2_params.yaml — CONFIRMED · NOT_ASSESSED · STAGE4_FINDING(VERIFIED)"
+          ],
+          [
+            "config consumed by",
+            "output/week5/active/nav2_params.yaml → /velocity_smoother — POSSIBLE · STATIC_ONLY · STATIC_LAUNCH_CONFIG(UNVERIFIED)"
+          ],
+          [
+            "publishes",
+            "/velocity_smoother → /bond — CONFIRMED · RUNTIME_ONLY · RUNTIME_ROS_GRAPH(VERIFIED)"
+          ],
+          [
+            "subscribed by",
+            "/bond → /behavior_server — CONFIRMED · RUNTIME_ONLY · RUNTIME_ROS_GRAPH(VERIFIED)"
+          ],
+          [
+            "publishes",
+            "/behavior_server → /cmd_vel — CONFIRMED · RUNTIME_ONLY · RUNTIME_ROS_GRAPH(VERIFIED)"
+          ]
+        ],
+        "ko": [
+          [
+            "변조 파일",
+            "hash_mismatch → output/week5/active/nav2_params.yaml — CONFIRMED · NOT_ASSESSED · STAGE4_FINDING(VERIFIED)"
+          ],
+          [
+            "설정 소비",
+            "output/week5/active/nav2_params.yaml → /velocity_smoother — POSSIBLE · STATIC_ONLY · STATIC_LAUNCH_CONFIG(UNVERIFIED)"
+          ],
+          [
+            "발행",
+            "/velocity_smoother → /bond — CONFIRMED · RUNTIME_ONLY · RUNTIME_ROS_GRAPH(VERIFIED)"
+          ],
+          [
+            "구독됨",
+            "/bond → /behavior_server — CONFIRMED · RUNTIME_ONLY · RUNTIME_ROS_GRAPH(VERIFIED)"
+          ],
+          [
+            "발행",
+            "/behavior_server → /cmd_vel — CONFIRMED · RUNTIME_ONLY · RUNTIME_ROS_GRAPH(VERIFIED)"
+          ]
+        ]
+      },
+      "finding": "nav2_bringup:hash_mismatch@13756c",
+      "role": "alternative",
+      "evidenceStatus": "POSSIBLE",
+      "distance": 5,
+      "target": "/cmd_vel"
+    },
+    {
+      "k": 3,
+      "confidence": 0.95,
+      "verdict": {
+        "cls": "crit",
+        "label": {
+          "en": "Reachable",
+          "ko": "도달 가능"
+        }
+      },
+      "route": "hash_mismatch → output/week5/active/nav2_params.yaml → /velocity_smoother → /bond → /controller_server → /cmd_vel_nav",
+      "steps": {
+        "en": [
+          [
+            "affects file",
+            "hash_mismatch → output/week5/active/nav2_params.yaml — CONFIRMED · NOT_ASSESSED · STAGE4_FINDING(VERIFIED)"
+          ],
+          [
+            "config consumed by",
+            "output/week5/active/nav2_params.yaml → /velocity_smoother — POSSIBLE · STATIC_ONLY · STATIC_LAUNCH_CONFIG(UNVERIFIED)"
+          ],
+          [
+            "publishes",
+            "/velocity_smoother → /bond — CONFIRMED · RUNTIME_ONLY · RUNTIME_ROS_GRAPH(VERIFIED)"
+          ],
+          [
+            "subscribed by",
+            "/bond → /controller_server — CONFIRMED · RUNTIME_ONLY · RUNTIME_ROS_GRAPH(VERIFIED)"
+          ],
+          [
+            "publishes",
+            "/controller_server → /cmd_vel_nav — CONFIRMED · RUNTIME_ONLY · RUNTIME_ROS_GRAPH(VERIFIED)"
+          ]
+        ],
+        "ko": [
+          [
+            "변조 파일",
+            "hash_mismatch → output/week5/active/nav2_params.yaml — CONFIRMED · NOT_ASSESSED · STAGE4_FINDING(VERIFIED)"
+          ],
+          [
+            "설정 소비",
+            "output/week5/active/nav2_params.yaml → /velocity_smoother — POSSIBLE · STATIC_ONLY · STATIC_LAUNCH_CONFIG(UNVERIFIED)"
+          ],
+          [
+            "발행",
+            "/velocity_smoother → /bond — CONFIRMED · RUNTIME_ONLY · RUNTIME_ROS_GRAPH(VERIFIED)"
+          ],
+          [
+            "구독됨",
+            "/bond → /controller_server — CONFIRMED · RUNTIME_ONLY · RUNTIME_ROS_GRAPH(VERIFIED)"
+          ],
+          [
+            "발행",
+            "/controller_server → /cmd_vel_nav — CONFIRMED · RUNTIME_ONLY · RUNTIME_ROS_GRAPH(VERIFIED)"
+          ]
+        ]
+      },
+      "finding": "nav2_bringup:hash_mismatch@13756c",
+      "role": "alternative",
+      "evidenceStatus": "POSSIBLE",
+      "distance": 5,
+      "target": "/cmd_vel_nav"
+    },
+    {
+      "k": 4,
+      "confidence": 0.98,
+      "verdict": {
+        "cls": "crit",
+        "label": {
+          "en": "Reachable",
+          "ko": "도달 가능"
+        }
+      },
+      "route": "modified_known_package → output/week5/active/nav2_params.yaml → /velocity_smoother → /cmd_vel",
+      "steps": {
+        "en": [
+          [
+            "affects file",
+            "modified_known_package → output/week5/active/nav2_params.yaml — CONFIRMED · NOT_ASSESSED · STAGE4_FINDING(VERIFIED)"
+          ],
+          [
+            "config consumed by",
+            "output/week5/active/nav2_params.yaml → /velocity_smoother — POSSIBLE · STATIC_ONLY · STATIC_LAUNCH_CONFIG(UNVERIFIED)"
+          ],
+          [
+            "publishes",
+            "/velocity_smoother → /cmd_vel — CONFIRMED · RUNTIME_ONLY · RUNTIME_ROS_GRAPH(VERIFIED)"
+          ]
+        ],
+        "ko": [
+          [
+            "변조 파일",
+            "modified_known_package → output/week5/active/nav2_params.yaml — CONFIRMED · NOT_ASSESSED · STAGE4_FINDING(VERIFIED)"
+          ],
+          [
+            "설정 소비",
+            "output/week5/active/nav2_params.yaml → /velocity_smoother — POSSIBLE · STATIC_ONLY · STATIC_LAUNCH_CONFIG(UNVERIFIED)"
+          ],
+          [
+            "발행",
+            "/velocity_smoother → /cmd_vel — CONFIRMED · RUNTIME_ONLY · RUNTIME_ROS_GRAPH(VERIFIED)"
+          ]
+        ]
+      },
+      "finding": "nav2_bringup:modified_known_package@13756c",
+      "role": "best",
+      "evidenceStatus": "POSSIBLE",
+      "distance": 3,
+      "target": "/cmd_vel"
+    },
+    {
+      "k": 5,
+      "confidence": 0.98,
+      "verdict": {
+        "cls": "crit",
+        "label": {
+          "en": "Reachable",
+          "ko": "도달 가능"
+        }
+      },
+      "route": "modified_known_package → output/week5/active/nav2_params.yaml → /velocity_smoother → /bond → /behavior_server → /cmd_vel",
+      "steps": {
+        "en": [
+          [
+            "affects file",
+            "modified_known_package → output/week5/active/nav2_params.yaml — CONFIRMED · NOT_ASSESSED · STAGE4_FINDING(VERIFIED)"
+          ],
+          [
+            "config consumed by",
+            "output/week5/active/nav2_params.yaml → /velocity_smoother — POSSIBLE · STATIC_ONLY · STATIC_LAUNCH_CONFIG(UNVERIFIED)"
+          ],
+          [
+            "publishes",
+            "/velocity_smoother → /bond — CONFIRMED · RUNTIME_ONLY · RUNTIME_ROS_GRAPH(VERIFIED)"
+          ],
+          [
+            "subscribed by",
+            "/bond → /behavior_server — CONFIRMED · RUNTIME_ONLY · RUNTIME_ROS_GRAPH(VERIFIED)"
+          ],
+          [
+            "publishes",
+            "/behavior_server → /cmd_vel — CONFIRMED · RUNTIME_ONLY · RUNTIME_ROS_GRAPH(VERIFIED)"
+          ]
+        ],
+        "ko": [
+          [
+            "변조 파일",
+            "modified_known_package → output/week5/active/nav2_params.yaml — CONFIRMED · NOT_ASSESSED · STAGE4_FINDING(VERIFIED)"
+          ],
+          [
+            "설정 소비",
+            "output/week5/active/nav2_params.yaml → /velocity_smoother — POSSIBLE · STATIC_ONLY · STATIC_LAUNCH_CONFIG(UNVERIFIED)"
+          ],
+          [
+            "발행",
+            "/velocity_smoother → /bond — CONFIRMED · RUNTIME_ONLY · RUNTIME_ROS_GRAPH(VERIFIED)"
+          ],
+          [
+            "구독됨",
+            "/bond → /behavior_server — CONFIRMED · RUNTIME_ONLY · RUNTIME_ROS_GRAPH(VERIFIED)"
+          ],
+          [
+            "발행",
+            "/behavior_server → /cmd_vel — CONFIRMED · RUNTIME_ONLY · RUNTIME_ROS_GRAPH(VERIFIED)"
+          ]
+        ]
+      },
+      "finding": "nav2_bringup:modified_known_package@13756c",
+      "role": "alternative",
+      "evidenceStatus": "POSSIBLE",
+      "distance": 5,
+      "target": "/cmd_vel"
+    },
+    {
+      "k": 6,
+      "confidence": 0.98,
+      "verdict": {
+        "cls": "crit",
+        "label": {
+          "en": "Reachable",
+          "ko": "도달 가능"
+        }
+      },
+      "route": "modified_known_package → output/week5/active/nav2_params.yaml → /velocity_smoother → /bond → /controller_server → /cmd_vel_nav",
+      "steps": {
+        "en": [
+          [
+            "affects file",
+            "modified_known_package → output/week5/active/nav2_params.yaml — CONFIRMED · NOT_ASSESSED · STAGE4_FINDING(VERIFIED)"
+          ],
+          [
+            "config consumed by",
+            "output/week5/active/nav2_params.yaml → /velocity_smoother — POSSIBLE · STATIC_ONLY · STATIC_LAUNCH_CONFIG(UNVERIFIED)"
+          ],
+          [
+            "publishes",
+            "/velocity_smoother → /bond — CONFIRMED · RUNTIME_ONLY · RUNTIME_ROS_GRAPH(VERIFIED)"
+          ],
+          [
+            "subscribed by",
+            "/bond → /controller_server — CONFIRMED · RUNTIME_ONLY · RUNTIME_ROS_GRAPH(VERIFIED)"
+          ],
+          [
+            "publishes",
+            "/controller_server → /cmd_vel_nav — CONFIRMED · RUNTIME_ONLY · RUNTIME_ROS_GRAPH(VERIFIED)"
+          ]
+        ],
+        "ko": [
+          [
+            "변조 파일",
+            "modified_known_package → output/week5/active/nav2_params.yaml — CONFIRMED · NOT_ASSESSED · STAGE4_FINDING(VERIFIED)"
+          ],
+          [
+            "설정 소비",
+            "output/week5/active/nav2_params.yaml → /velocity_smoother — POSSIBLE · STATIC_ONLY · STATIC_LAUNCH_CONFIG(UNVERIFIED)"
+          ],
+          [
+            "발행",
+            "/velocity_smoother → /bond — CONFIRMED · RUNTIME_ONLY · RUNTIME_ROS_GRAPH(VERIFIED)"
+          ],
+          [
+            "구독됨",
+            "/bond → /controller_server — CONFIRMED · RUNTIME_ONLY · RUNTIME_ROS_GRAPH(VERIFIED)"
+          ],
+          [
+            "발행",
+            "/controller_server → /cmd_vel_nav — CONFIRMED · RUNTIME_ONLY · RUNTIME_ROS_GRAPH(VERIFIED)"
+          ]
+        ]
+      },
+      "finding": "nav2_bringup:modified_known_package@13756c",
+      "role": "alternative",
+      "evidenceStatus": "POSSIBLE",
+      "distance": 5,
+      "target": "/cmd_vel_nav"
+    }
+  ],
+  "findings": [
+    {
+      "reportId": "nav2_bringup:hash_mismatch@13756c",
+      "findingId": "hash_mismatch",
+      "pkg": "nav2_bringup",
+      "severity": "high",
+      "impactStatus": "critical_interface_reachable",
+      "impactScore": 0.722,
+      "riskBand": "critical",
+      "evidenceStatus": "POSSIBLE",
+      "factor": {
+        "severity_weight": 0.8,
+        "finding_confidence": 0.95,
+        "criticality_weight": 1.0,
+        "path_confidence": 0.95,
+        "distance": 3,
+        "distance_decay": 1.0,
+        "impact_score": 0.722
+      },
+      "file": "output/week5/active/nav2_params.yaml"
+    },
+    {
+      "reportId": "nav2_bringup:modified_known_package@13756c",
+      "findingId": "modified_known_package",
+      "pkg": "nav2_bringup",
+      "severity": "critical",
+      "impactStatus": "critical_interface_reachable",
+      "impactScore": 0.9604,
+      "riskBand": "critical",
+      "evidenceStatus": "POSSIBLE",
+      "factor": {
+        "severity_weight": 1.0,
+        "finding_confidence": 0.98,
+        "criticality_weight": 1.0,
+        "path_confidence": 0.98,
+        "distance": 3,
+        "distance_decay": 1.0,
+        "impact_score": 0.9604
+      },
+      "file": "output/week5/active/nav2_params.yaml"
+    }
+  ],
+  "edgeSummary": {
+    "total": 347,
+    "verification": {
+      "CONFIRMED": 320,
+      "POSSIBLE": 27
+    },
+    "observation": {
+      "NOT_ASSESSED": 28,
+      "RUNTIME_ONLY": 318,
+      "STATIC_ONLY": 1
+    },
+    "validation": {
+      "UNVERIFIED": 29,
+      "VERIFIED": 320
+    }
+  },
+  "analysisMode": "runtime_observed_only",
+  "runtimeCapture": {
+    "coverage": "partial",
+    "phase": "driving",
+    "startedAt": "2026-11-26T23:57:10.182042+09:00",
+    "finishedAt": "2026-11-26T23:58:00.628046+09:00"
+  },
+  "limitations": [
+    "runtime graph capture is partial; absent paths are inconclusive"
+  ],
+  "source": {
+    "branch": "origin/feature/e2-e3-runtime-revalidation",
+    "commit": "2f8de0c",
+    "path": "experiments/week8/euna/e2_e3_revalidation/results/model_comparison_v2/R4/{E2,E3}/run_0{1,2,3}/B3",
+    "condition": "R4",
+    "model": "B3",
+    "run": "E3/run_01",
+    "identicalRuns": 6,
+    "stage5Sha256": "a24369844f478a7d90433d84b325d5e76f44f45b51bf4d0ea14796418185335a",
+    "graphSha256": "cc883d52eb4c91e7fba3a8dfff05aa7f275959e0efe18406215d8222adb7d92c"
+  }
+}

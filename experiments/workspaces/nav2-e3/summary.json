@@ -1,0 +1,48 @@
+{
+  "workspace": "nav2-e3",
+  "exported_at": "2026-11-27T03:59:44",
+  "git_commit": "2f8de0c",
+  "source_dir": "experiments/week8/euna/e2_e3_revalidation/results/model_comparison_v2/R4/{E2,E3}/run_0{1,2,3}/B3",
+  "stage1_2": {
+    "packages": 1,
+    "ecosystems": {
+      "ros": 1
+    }
+  },
+  "stage3_sbom": {
+    "components": 1
+  },
+  "stage4_findings": {
+    "total": 2,
+    "by_severity": {
+      "critical": 1,
+      "high": 1
+    },
+    "detail": [
+      {
+        "package": "nav2_bringup",
+        "finding": "hash_mismatch",
+        "severity": "high",
+        "confidence": 0.95
+      },
+      {
+        "package": "nav2_bringup",
+        "finding": "modified_known_package",
+        "severity": "critical",
+        "confidence": 0.98
+      }
+    ]
+  },
+  "stage5_impact": {
+    "graph_summary": {
+      "node_count": 195,
+      "edge_count": 347
+    },
+    "package_classification": {
+      "analyzed_packages": 1,
+      "reachable_packages": 1,
+      "unreachable_packages": 0,
+      "unknown_packages": 0
+    }
+  }
+}

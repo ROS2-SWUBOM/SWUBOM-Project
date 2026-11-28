@@ -1,0 +1,143 @@
+{
+  "scan": {
+    "scanId": 1,
+    "workspace": "Nav2 · E3 변조 재검증",
+    "workspacePath": "integrity scope: nav2_bringup/nav2_params.yaml",
+    "rosDistro": "HUMBLE",
+    "os": "UBUNTU 22.04",
+    "scannedAt": "2026-11-27T03:59:44.217911+00:00",
+    "graphNodes": 195,
+    "graphEdges": 347,
+    "evidenceCoverage": 1.0
+  },
+  "kpi": {
+    "packages": 1,
+    "packagesSpark": [
+      1
+    ],
+    "components": 1,
+    "componentsSpark": [
+      1
+    ],
+    "openFindings": 2,
+    "criticalFindings": 1,
+    "findingsSpark": [
+      2
+    ]
+  },
+  "trust": {
+    "scts": 0,
+    "behavior": 0,
+    "impact": 0,
+    "behaviorWeight": 0.4,
+    "impactWeight": 0.6,
+    "delta": 0,
+    "status": "pending"
+  },
+  "severity": {
+    "critical": 1,
+    "high": 1,
+    "medium": 0,
+    "low": 0
+  },
+  "topAffected": [
+    {
+      "name": "nav2_bringup",
+      "findings": 2
+    }
+  ],
+  "ecosystems": {
+    "ros": 1,
+    "apt": 0,
+    "pip": 0,
+    "unknown": 0
+  },
+  "runtimeSurface": {
+    "executables": 0,
+    "libraries": 0,
+    "launchFiles": 0,
+    "pluginLibs": 0,
+    "msgInterfaces": 0
+  },
+  "reachability": {
+    "reachable": 1,
+    "verifiedNotReachable": 0,
+    "evidenceMissing": 0,
+    "interfaces": [
+      "/cmd_vel",
+      "/cmd_vel_nav",
+      "/ackermann_cmd",
+      "/drive",
+      "/steering",
+      "/throttle",
+      "/brake",
+      "/reset_controller"
+    ]
+  },
+  "trend": {
+    "labels": [
+      "11-27"
+    ],
+    "openFindings": [
+      2
+    ],
+    "criticalFindings": [
+      1
+    ],
+    "scts": [
+      0
+    ],
+    "behavior": [
+      0
+    ],
+    "impact": [
+      0
+    ]
+  },
+  "sctsEvidence": {
+    "behavior": [],
+    "impact": []
+  },
+  "actions": [
+    {
+      "severity": "crit",
+      "title": {
+        "en": "Quarantine nav2_bringup & verify provenance",
+        "ko": "nav2_bringup 격리 및 출처 증빙 확인"
+      },
+      "desc": {
+        "en": "Behavior-based detection (modified known package, confidence 98%). Verify the package origin or remove it from the workspace.",
+        "ko": "행동 기반 탐지(modified known package, 신뢰도 98%). 패키지 출처를 증빙하거나 워크스페이스에서 제거하세요."
+      },
+      "effect": {
+        "en": "Open findings −1",
+        "ko": "미해결 진단 −1"
+      },
+      "effect2": {
+        "en": "CRIT · S4-002",
+        "ko": "CRIT · S4-002"
+      },
+      "to": "/findings"
+    },
+    {
+      "severity": "high",
+      "title": {
+        "en": "Quarantine nav2_bringup & verify provenance",
+        "ko": "nav2_bringup 격리 및 출처 증빙 확인"
+      },
+      "desc": {
+        "en": "Behavior-based detection (hash mismatch, confidence 95%). Verify the package origin or remove it from the workspace.",
+        "ko": "행동 기반 탐지(hash mismatch, 신뢰도 95%). 패키지 출처를 증빙하거나 워크스페이스에서 제거하세요."
+      },
+      "effect": {
+        "en": "Open findings −1",
+        "ko": "미해결 진단 −1"
+      },
+      "effect2": {
+        "en": "HIGH · S4-001",
+        "ko": "HIGH · S4-001"
+      },
+      "to": "/findings"
+    }
+  ]
+}

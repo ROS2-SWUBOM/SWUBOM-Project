@@ -153,7 +153,7 @@ export interface TrustScores { …기존…; status?: "measured" | "pending" }  
 3. **열 배치:** 열 번호 = 모든 경로에서 그 노드가 나오는 위치 중 가장 큰 값. 단 crit 노드는 항상 마지막 열이다. 결과는 6열이다: FINDING · ARTIFACT · ROS NODE · TOPIC · ROS NODE · CRITICAL IF. x = 70 + 열 × 148 (목업 좌표 880폭 기준). y는 열 안에서 균등 분배한다.
 4. **라벨:** finding은 `finding_id`, file은 basename, node·topic은 이름 그대로. 18자를 넘으면 자르고 `…`를 붙이며, 전체 이름은 `sub`/툴팁에 둔다. 칩이 겹치지 않게 하기 위해서다(목업 열 간격 148 기준).
 5. **엣지:** 경로의 `edges`에서 `(src,dst,kind)`가 같은 것을 하나로 합치고 `paths`에 k를 모은다. v3 필드는 **경로 엣지 원문에서 그대로 복사**한다(D7).
-6. **verdict:** `impact_status`를 매핑한다. critical_interface_reachable → crit "도달 가능", verified_not_reachable → good "도달 불가(검증)", graph_evidence_missing → med "판단 유보", no_critical_interface_configured / package_not_in_graph → info "판정 불가". 경로 근거 수준(`evidenceStatus`)은 별도 배지로 표시한다.
+6. **verdict:** `impact_status`를 매핑한다. critical_interface_reachable → crit "도달 가능", verified_not_reachable → ok "도달 불가(검증)", graph_evidence_missing → med "판단 유보", no_critical_interface_configured / package_not_in_graph → low "판정 불가" (기존 `BadgeCls` 범위 안에서만 사용). 경로 근거 수준(`evidenceStatus`)은 별도 배지로 표시한다.
 7. **steps:** 엣지마다 `[kind 한글명, "verification · observation · 근거 type(validation)"]`. 한글명 표는 변환기 상수로 둔다(아래).
 8. **findings[]:** stage5 값을 그대로 넣는다. 반올림은 화면에서만 한다.
 9. **edgeSummary:** `graph.json` 전체 엣지(347개)의 상태별 개수와 evidence validation 개수.
@@ -189,11 +189,12 @@ export interface TrustScores { …기존…; status?: "measured" | "pending" }  
 | 파일 | 변경 | 단계 |
 |---|---|---|
 | `src/api/types.ts` | 4장 계약 | P0 |
-| `src/pages/Impact.tsx` | ① 엣지 스타일: CONFIRMED 실선, POSSIBLE 점선, UNRESOLVED 회색 점선 ② 범례를 데이터에 있는 타입·상태로만 동적 생성 ③ 경로 칩에 `evidenceStatus` 배지 추가 ④ finding 카드: impact_status, impact_score, risk_band, evidence_status ⑤ 한계 배너 ⑥ `kind==="demo"`면 "예시 데이터" 배지 ⑦ 증거 체인 Drawer: 엣지별 verification·observation·evidence 목록(type, artifact, locator, validation) | P0 |
+| `src/pages/Impact.tsx` | ① 엣지 스타일: CONFIRMED 기본색, POSSIBLE 보라(`--high`) + "?" 표시, UNRESOLVED 회색 + "?" 표시 (구현 중 변경: 점선은 기존 경로 강조 애니메이션이 이미 쓰고 있고, `--med`는 강조색과 같은 파랑이라 구분이 안 됨) ② 범례를 데이터에 있는 타입·상태로만 동적 생성 ③ 경로 칩에 `evidenceStatus` 배지 추가 ④ finding 카드: impact_status, impact_score, risk_band, evidence_status ⑤ 한계 배너 ⑥ `kind==="demo"`면 "예시 데이터" 배지 ⑦ 증거 체인 Drawer: 엣지별 verification·observation·evidence 목록(type, artifact, locator, validation) | P0 |
 | `src/i18n/dict.ts` | 새 문구 ko/en (7장) | P0 |
 | `src/styles/swubom.css` | `.g-edge.v-possible`, `.v-unresolved`, 상태 배지 색 (기존 토큰 `--crit/--med/--good` 재사용, 다크·라이트 확인) | P0 |
 | `Scts.tsx`, `Overview.tsx`, `Sidebar.tsx`, `Ticker.tsx`, `Telemetry.tsx`, `Reports.tsx` | `trust.status === "pending"`이면 숫자 대신 "미산출" 표시, 게이지 숨김, delta 숨김 (D4) | P0 |
 | `src/pages/Assistant.tsx` | `nav2-e3`이면 안내 문구 (D12) | P0 |
+| `src/pages/Overview.tsx` | (구현 중 추가) `kind==="crg_v3"`이면 요약 문구를 finding 단위로 세고 경로 근거 수준을 밝힌다. 기존 문구는 "검증된 경로"라고 단정하고 패키지 수를 finding 수처럼 써서 표현 규칙과 맞지 않음. 기존 워크스페이스 문구는 그대로 둠(C3) | P0 |
 | `Assistant.tsx` | 재희 LLM `summary` 읽기 전용 카드 (D12) | P1 |
 | `Impact.tsx` | 동작 근거 패널: E2 vs E3 p95, 목표 도달 시간 (출처: 세연 REPORT.md) + "동작 차이는 Gazebo 측정 결과" 문구 | P1 |
 | `Impact.tsx` 또는 `Scts.tsx` | 검증 지표 패널: R0~R4, 평가 A/B/C (출처 명시) | P1 (선택) |

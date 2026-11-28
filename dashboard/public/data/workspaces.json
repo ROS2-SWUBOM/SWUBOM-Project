@@ -337,5 +337,41 @@
     "reachable": 2,
     "hasDetail": true,
     "productName": "PiCar-B"
+  },
+  {
+    "id": "nav2-e3",
+    "name": "Nav2 · E3 변조 재검증",
+    "exportedAt": "2026-11-27T03:59:44",
+    "gitCommit": "2f8de0c",
+    "packages": 1,
+    "components": 1,
+    "ecosystems": {
+      "ros": 1
+    },
+    "findings": 2,
+    "findingsBySeverity": {
+      "critical": 1,
+      "high": 1
+    },
+    "findingsDetail": [
+      {
+        "package": "nav2_bringup",
+        "finding": "hash_mismatch",
+        "severity": "high",
+        "confidence": 0.95
+      },
+      {
+        "package": "nav2_bringup",
+        "finding": "modified_known_package",
+        "severity": "critical",
+        "confidence": 0.98
+      }
+    ],
+    "nisScore": null,
+    "graphNodes": 195,
+    "graphEdges": 347,
+    "reachable": 1,
+    "hasDetail": true,
+    "productName": "Nav2 · E3 변조 재검증"
   }
 ]

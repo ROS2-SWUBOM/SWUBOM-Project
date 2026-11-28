@@ -36,7 +36,9 @@ export function Telemetry() {
     <>{ko ? "증거 커버리지" : "EVIDENCE COV"} <b className="tup">{(scan.evidenceCoverage * 100).toFixed(1)}%</b></>,
     <>{ko ? "미해결 진단" : "OPEN FINDINGS"} <b>{kpi.openFindings}</b> · CRITICAL <b className="tdown">{kpi.criticalFindings}</b></>,
     <>{ko ? "도달성" : "REACHABILITY"} · {ko ? "도달" : "REACHABLE"} <b className="tdown">{r.reachable}</b> / {ko ? "격리" : "ISOLATED"} <b className="tup">{r.verifiedNotReachable}</b> / {ko ? "증거부족" : "MISSING"} <b>{r.evidenceMissing}</b></>,
-    <>SCTS <b className="tup">{trust.scts.toFixed(2)}</b> · {ko ? "직전 대비" : "VS PREV"} <b className="tup">{delta}</b></>,
+    trust.status === "pending"
+      ? <>SCTS <b>{ko ? "미산출" : "NOT COMPUTED"}</b></>
+      : <>SCTS <b className="tup">{trust.scts.toFixed(2)}</b> · {ko ? "직전 대비" : "VS PREV"} <b className="tup">{delta}</b></>,
   ];
 
   const band = (key: string, hidden = false) => (

@@ -138,7 +138,9 @@ export function Reports() {
               <div className="p-stat"><b>{kpi.packages}</b><span>{t("ppS1")}</span></div>
               <div className="p-stat"><b>{kpi.openFindings}</b><span>{t("ppS2")}</span></div>
               <div className="p-stat"><b>{reachability.reachable}</b><span>{t("ppS3")}</span></div>
-              <div className="p-stat"><b style={{ color: "#2563EB" }}>{trust.scts.toFixed(2)}</b><span>SCTS · {sctsGrade(trust.scts).label}</span></div>
+              {trust.status === "pending"
+                ? <div className="p-stat"><b style={{ color: "#64748B" }}>—</b><span>SCTS · {t("scPending")}</span></div>
+                : <div className="p-stat"><b style={{ color: "#2563EB" }}>{trust.scts.toFixed(2)}</b><span>SCTS · {sctsGrade(trust.scts).label}</span></div>}
             </div>
             <div className="p-sec">{t("ppBarsT")}</div>
             <div className="p-bars">

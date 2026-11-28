@@ -11,6 +11,7 @@ import { IconList, IconShield } from "../components/icons";
 import { useCountUp } from "../hooks/useCountUp";
 import type { EvidenceMetric } from "../api/types";
 import type { DictKey } from "../i18n/dict";
+import { SctsPending } from "../components/SctsPending";
 import { sctsGrade } from "../utils/sctsGrade";
 
 function EvidenceTable({ metrics, title, color }: { metrics: EvidenceMetric[]; title: string; color: string }) {
@@ -57,6 +58,14 @@ export function Scts() {
   if (loading) return <PageLoading />;
   if (error || !data) return <PageError error={error} onRetry={refetch} />;
 
+  if (data.trust.status === "pending") {
+    return (
+      <>
+        <PageHead code="SC·05" title={t("scTitle")} sub={t("scSub")} />
+        <SctsPending />
+      </>
+    );
+  }
   const { trust, sctsEvidence, trend, reachability, scan, kpi, runtimeSurface } = data;
   const evaluatedAt = scan.scannedAt.replace("T", " ").slice(0, 16);
   const grade = sctsGrade(trust.scts);

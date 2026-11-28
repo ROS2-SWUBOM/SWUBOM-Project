@@ -74,7 +74,9 @@ export function Sidebar() {
     { to: "/scts", labelKey: "mScts", icon: <IconGauge /> },
   ];
 
-  const scts = data?.trust.scts ?? null;
+  /* pending 이면 숫자 자리 채움(0)을 쓰지 않는다 */
+  const pending = data?.trust.status === "pending";
+  const scts = pending ? null : data?.trust.scts ?? null;
 
   return (
     <aside className="sidebar">
@@ -95,7 +97,7 @@ export function Sidebar() {
         <div className="side-score">
           <div className="side-score-lab">{`${t("sideScore")} · ${ws.toUpperCase()}`}</div>
           <div className="side-score-num">
-            {scts != null ? scts.toFixed(2) : "—"} <small>/ 1.00 · {scts != null ? sctsGrade(scts).label : "—"}</small>
+            {scts != null ? scts.toFixed(2) : "—"} <small>/ 1.00 · {scts != null ? sctsGrade(scts).label : pending ? t("scPending") : "—"}</small>
           </div>
           <div className="side-meter"><i style={{ width: `${(scts ?? 0) * 100}%`, background: scts != null ? sctsGrade(scts).color : undefined }} /></div>
         </div>

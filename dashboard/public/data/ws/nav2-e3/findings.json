@@ -1,0 +1,60 @@
+{
+  "cve": [],
+  "config": [
+    {
+      "severity": "high",
+      "id": "S4-001",
+      "pkg": "nav2_bringup",
+      "confidence": 95,
+      "status": {
+        "cls": "high",
+        "label": {
+          "en": "hash mismatch",
+          "ko": "hash mismatch"
+        }
+      },
+      "file": {
+        "en": "output/week5/active/nav2_params.yaml",
+        "ko": "output/week5/active/nav2_params.yaml"
+      },
+      "title": {
+        "en": "nav2_bringup: hash mismatch",
+        "ko": "nav2_bringup: hash mismatch"
+      },
+      "desc": {
+        "en": "Package 'nav2_bringup' has a file hash mismatch. The inspected file differs from the recorded baseline, indicating possible tampering.",
+        "ko": "Package 'nav2_bringup' has a file hash mismatch. The inspected file differs from the recorded baseline, indicating possible tampering."
+      }
+    },
+    {
+      "severity": "crit",
+      "id": "S4-002",
+      "pkg": "nav2_bringup",
+      "confidence": 98,
+      "status": {
+        "cls": "crit",
+        "label": {
+          "en": "modified known package",
+          "ko": "modified known package"
+        }
+      },
+      "file": {
+        "en": "output/week5/active/nav2_params.yaml",
+        "ko": "output/week5/active/nav2_params.yaml"
+      },
+      "title": {
+        "en": "nav2_bringup: modified known package",
+        "ko": "nav2_bringup: modified known package"
+      },
+      "desc": {
+        "en": "Package 'nav2_bringup' is a known package but its inspected files differ from the recorded baseline. This does not establish malicious intent.",
+        "ko": "Package 'nav2_bringup' is a known package but its inspected files differ from the recorded baseline. This does not establish malicious intent."
+      }
+    }
+  ],
+  "triage": {
+    "reachable": 1,
+    "verifiedNotReachable": 0,
+    "needsEvidence": 0
+  }
+}

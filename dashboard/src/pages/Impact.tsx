@@ -8,15 +8,41 @@ import { PageHead } from "../components/PageHead";
 import { PageError, PageLoading } from "../components/DataState";
 import { ChartTip } from "../components/charts/ChartTip";
 import type { TipState } from "../components/charts/ChartTip";
-import type { GraphNodeType, ImpactData } from "../api/types";
+import type { GraphEdge, GraphNodeType, ImpactData, ImpactPath, VerificationStatus } from "../api/types";
 import type { DictKey } from "../i18n/dict";
 
 const TCOL: Record<GraphNodeType, string> = {
   comp: "var(--c-apt)", exe: "var(--c-ros)", node: "var(--accent)", topic: "var(--c-pip)", crit: "var(--crit)",
+  finding: "var(--crit)", file: "var(--c-unk)",
 };
 const TNAME: Record<GraphNodeType, DictKey> = {
   comp: "lgComp", exe: "lgExe", node: "lgNode", topic: "lgTopic", crit: "lgCrit",
+  finding: "lgFinding", file: "lgFile",
 };
+const TORDER: GraphNodeType[] = ["finding", "file", "comp", "exe", "node", "topic", "crit"];
+
+/* CRG v3 검증 상태 → 배지 색. 상태 자체는 CRG 출력값을 그대로 쓴다 */
+/* POSSIBLE 은 --high(보라): --med 는 강조색(--accent)과 같은 파랑이라 경로 강조와 구분되지 않는다 */
+const VCLS: Record<VerificationStatus, string> = { CONFIRMED: "ok", POSSIBLE: "high", UNRESOLVED: "neutral" };
+const VORDER: VerificationStatus[] = ["CONFIRMED", "POSSIBLE", "UNRESOLVED"];
+
+function VBadge({ v }: { v: VerificationStatus }) {
+  return <span className={`badge ${VCLS[v]} plain`}>{v}</span>;
+}
+
+/* 경로 k 에 속한 엣지를 경로 순서대로 (시작 노드부터 이어 붙임) */
+function pathEdges(edges: GraphEdge[], k: number): GraphEdge[] {
+  const mine = edges.filter((e) => e.paths.includes(k));
+  const targets = new Set(mine.map((e) => e.to));
+  const out: GraphEdge[] = [];
+  let cur = mine.find((e) => !targets.has(e.from));
+  while (cur && out.length < mine.length) {
+    out.push(cur);
+    const next: string = cur.to;
+    cur = mine.find((e) => e.from === next);
+  }
+  return out.length === mine.length ? out : mine;
+}
 
 /* mockup's chip width heuristic: CJK chars count wider */
 function chipW(s: string): number {
@@ -49,14 +75,41 @@ function ReachGraph({ data, sel }: { data: ImpactData["graph"]; sel: number }) {
         {data.edges.map((e, i) => {
           const a = byId[e.from], b = byId[e.to];
           const sx = a.x + a.w / 2 + 3, tx = b.x - b.w / 2 - 5, mx = (sx + tx) / 2;
+          const v = e.verification;
+          const on = e.paths.includes(sel);
           return (
-            <path
+            <g
               key={i}
-              d={`M${sx},${a.y} C${mx},${a.y} ${mx},${b.y} ${tx},${b.y}`}
-              className={"g-edge" + (e.paths.includes(sel) ? " hl" : "")}
-              pathLength={e.paths.includes(sel) ? undefined : 1}
-              style={e.paths.includes(sel) ? undefined : { animation: "drawPath 1s ease forwards", strokeDasharray: 1, strokeDashoffset: 1, animationDelay: `${(i % 7) * 60}ms` }}
-            />
+              onMouseMove={v ? (ev) => setTip({
+                x: ev.clientX, y: ev.clientY,
+                content: (
+                  <>
+                    <b>{e.kind}</b>
+                    <div className="row"><span>{t("imVerif")}</span><span>{v}</span></div>
+                    <div className="row"><span>{t("imObs")}</span><span>{e.observation}</span></div>
+                    {(e.evidence ?? []).map((x, j) => (
+                      <div className="row" key={j}><span>{x.type}</span><span>{x.validation}</span></div>
+                    ))}
+                  </>
+                ),
+              }) : undefined}
+              onMouseLeave={v ? () => setTip(null) : undefined}
+            >
+              <path
+                d={`M${sx},${a.y} C${mx},${a.y} ${mx},${b.y} ${tx},${b.y}`}
+                className={"g-edge" + (on ? " hl" : "") + (v ? ` v-${v.toLowerCase()}` : "")}
+                pathLength={on ? undefined : 1}
+                style={on ? undefined : { animation: "drawPath 1s ease forwards", strokeDasharray: 1, strokeDashoffset: 1, animationDelay: `${(i % 7) * 60}ms` }}
+              />
+              {v && v !== "CONFIRMED" && (
+                /* POSSIBLE/UNRESOLVED 는 색 외에 "?" 표시로도 구분 (색각 이상 대응) */
+                <g className={`g-vmark v-${v.toLowerCase()}`} transform={`translate(${mx},${(a.y + b.y) / 2})`}>
+                  <circle r={8} />
+                  <text y={3.5} textAnchor="middle">?</text>
+                </g>
+              )}
+              {v && <path d={`M${sx},${a.y} C${mx},${a.y} ${mx},${b.y} ${tx},${b.y}`} className="g-edge-hit" />}
+            </g>
           );
         })}
         {data.nodes.map((n0) => {
@@ -77,6 +130,7 @@ function ReachGraph({ data, sel }: { data: ImpactData["graph"]; sel: number }) {
                         <span>{t(TNAME[n.type])}</span>
                         {n.vuln && <span style={{ color: "var(--crit)" }}>CVE</span>}
                       </div>
+                      {n.sub && <div className="row"><span className="mono">{n.sub}</span></div>}
                     </>
                   ),
                 })
@@ -120,8 +174,22 @@ export function Impact() {
   if (loading) return <PageLoading />;
   if (error || !data) return <PageError error={error} onRetry={refetch} />;
 
-  const selPath = data.paths.find((p) => p.k === sel) ?? data.paths[0];
+  const v3 = data.kind === "crg_v3";
+  const selPath: ImpactPath = data.paths.find((p) => p.k === sel) ?? data.paths[0];
   const reach = summary.data?.reachability;
+  const presentTypes = TORDER.filter((ty) => data.graph.nodes.some((n) => n.type === ty));
+  const presentV = VORDER.filter((v) => data.graph.edges.some((e) => e.verification === v));
+  const selEdges = v3 ? pathEdges(data.graph.edges, selPath.k) : [];
+  const label = (id: string) => data.graph.nodes.find((n) => n.id === id)?.label ?? id;
+  const es = data.edgeSummary;
+  const limitText = v3 && es
+    ? t("imLimitBody")
+        .replace("{phase}", data.runtimeCapture?.phase ?? "—")
+        .replace("{paths}", String(data.paths.length))
+        .replace("{possible}", String(data.paths.filter((p) => p.evidenceStatus === "POSSIBLE").length))
+        .replace("{ev}", String((es.validation.VERIFIED ?? 0) + (es.validation.UNVERIFIED ?? 0)))
+        .replace("{unv}", String(es.validation.UNVERIFIED ?? 0))
+    : "";
 
   return (
     <>
@@ -140,7 +208,7 @@ export function Impact() {
       <div className="inline-stats">
         {reach && (
           <>
-            <span><b style={{ color: "var(--crit)" }}><Num value={reach.reachable} /></b>{t("imReach")}</span>
+            <span><b style={{ color: "var(--crit)" }}><Num value={reach.reachable} /></b>{v3 ? t("imPkgUnit") + " " : ""}{t("imReach")}</span>
             <span><b style={{ color: "var(--good)" }}><Num value={reach.verifiedNotReachable} /></b>{t("imNotReach")}</span>
             <span><b style={{ color: "var(--med)" }}><Num value={reach.evidenceMissing} /></b>{t("imNeeds")}</span>
             <span className="sep" />
@@ -148,16 +216,31 @@ export function Impact() {
         )}
         <span><b><Num value={data.stats.nodes} /></b>{t("imNodes")}</span>
         <span><b><Num value={data.stats.edges} /></b>{t("imEdges")}</span>
-        <span><b><Num value={data.stats.coverage * 100} decimals={1} suffix="%" /></b>{t("imCov")}</span>
+        <span><b><Num value={data.stats.coverage * 100} decimals={1} suffix="%" /></b>{v3 ? t("imCovV3") : t("imCov")}</span>
         <span><b>{data.stats.candidatePaths}</b>{t("imPaths")} <span className="mono">{data.stats.target}</span></span>
       </div>
+
+      {v3 && limitText && (
+        <div className="im-limit" role="note">
+          <b>{t("imLimitT")}</b>
+          <span>{limitText}</span>
+          {data.source && (
+            <span className="mono im-src">
+              {t("imSource")}: {data.source.branch} @ {data.source.commit} · {data.source.condition}·{data.source.model} · {data.source.run} ({data.source.identicalRuns}{t("imIdentical")})
+            </span>
+          )}
+        </div>
+      )}
 
       <div className="grid">
         <section className="hero single" style={{ padding: "20px 22px" }}>
           <div className="hero-col">
             <div className="hero-lab">
               {t("imGraphT")}
-              <span style={{ color: "var(--ink-3)", fontWeight: 500, letterSpacing: 0, textTransform: "none" }}>{data.focus.pkg} · {data.focus.cve}</span>
+              <span style={{ color: "var(--ink-3)", fontWeight: 500, letterSpacing: 0, textTransform: "none" }}>
+                {data.focus.pkg} · {v3 ? `${t("imFocusFinding")}: ` : ""}{data.focus.cve}
+              </span>
+              {!v3 && <span className="badge neutral plain" title={t("imDemoTip")}>{t("imDemo")}</span>}
             </div>
             <div className="path-chips" role="group" aria-label={t("imPathsT")}>
               <span className="hero-lab" style={{ color: "var(--ink-3)" }}>{t("imPathsT")}</span>
@@ -172,6 +255,7 @@ export function Impact() {
                   <span className="rt">
                     <span className={`badge ${p.verdict.cls} plain`}>{p.verdict.label[lang]}</span>
                     P-{p.k}
+                    {p.evidenceStatus && <VBadge v={p.evidenceStatus} />}
                     <span className="cf">{p.confidence.toFixed(2)}</span>
                   </span>
                 </button>
@@ -185,32 +269,98 @@ export function Impact() {
               <ReachGraph data={data.graph} sel={mode === "vuln" ? sel : 0} />
             </div>
             <div className="legend">
-              <span><i style={{ background: "var(--c-apt)" }} />{t("lgComp")}</span>
-              <span><i style={{ background: "var(--c-ros)" }} />{t("lgExe")}</span>
-              <span><i style={{ background: "var(--accent)" }} />{t("lgNode")}</span>
-              <span><i style={{ background: "var(--c-pip)" }} />{t("lgTopic")}</span>
-              <span><i style={{ background: "var(--crit)" }} />{t("lgCrit")}</span>
+              {presentTypes.map((ty) => (
+                <span key={ty}><i style={{ background: TCOL[ty] }} />{t(TNAME[ty])}</span>
+              ))}
+              {presentV.length > 0 && (
+                <>
+                  <span className="sep" />
+                  <span style={{ color: "var(--ink-3)" }}>{t("imStatusLegend")}</span>
+                  {presentV.map((v) => <VBadge key={v} v={v} />)}
+                </>
+              )}
               <span style={{ marginLeft: "auto", color: "var(--ink-3)" }} className="mono">{selPath.route}</span>
             </div>
           </div>
         </section>
+
+        {v3 && data.findings && (
+          <section className="card span-12">
+            <div className="card-head">
+              <h2>{t("imFindingT")}</h2>
+              <span className="hint">{t("imFindingH")}</span>
+            </div>
+            <div className="im-findings">
+              {data.findings.map((f) => {
+                const [cls, lab] = (() => {
+                  const p = data.paths.find((x) => x.finding === f.reportId);
+                  return p ? [p.verdict.cls, p.verdict.label[lang]] : ["neutral", f.impactStatus];
+                })();
+                return (
+                  <div className="im-finding" key={f.reportId}>
+                    <div className="im-f-top">
+                      <b className="mono">{f.findingId}</b>
+                      <span className={`badge ${cls} plain`}>{lab}</span>
+                    </div>
+                    <dl className="kv">
+                      <dt>impact_status</dt><dd className="mono">{f.impactStatus}</dd>
+                      <dt>{t("imScore")}</dt><dd className="mono">{f.impactScore}</dd>
+                      <dt>{t("imRisk")}</dt><dd className="mono">{f.riskBand}</dd>
+                      <dt>{t("imPathEv")}</dt><dd><VBadge v={f.evidenceStatus} /></dd>
+                      <dt>file</dt><dd className="mono">{f.file}</dd>
+                    </dl>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+        )}
       </div>
 
       <Drawer
         open={chainOpen}
         onClose={() => setChainOpen(false)}
-        eyebrow={`Path P-${selPath.k} · ${selPath.verdict.label[lang]} · ${selPath.confidence.toFixed(2)}`}
+        eyebrow={`Path P-${selPath.k} · ${selPath.verdict.label[lang]} · ${selPath.confidence.toFixed(2)}${selPath.evidenceStatus ? ` · ${selPath.evidenceStatus}` : ""}`}
         title={lang === "ko" ? "증거 체인" : "Evidence chain"}
       >
         <p className="mono" style={{ color: "var(--ink-3)", wordBreak: "break-all" }}>{selPath.route}</p>
-        <div className="step-detail" style={{ borderTop: "none", marginTop: 0, paddingTop: 0 }}>
-          {selPath.steps[lang].map((st, i) => (
-            <div className="step" key={i}>
-              <span className="step-n">{i + 1}</span>
-              <div><b>{st[0]}</b><span>{st[1]}</span></div>
-            </div>
-          ))}
-        </div>
+        {v3 ? (
+          <div className="step-detail" style={{ borderTop: "none", marginTop: 0, paddingTop: 0 }}>
+            {selEdges.map((e, i) => (
+              <div className="step" key={i}>
+                <span className="step-n">{i + 1}</span>
+                <div className="im-edge">
+                  <b>{selPath.steps[lang][i]?.[0] ?? e.kind}</b>
+                  <span>{label(e.from)} → {label(e.to)}</span>
+                  <div className="im-edge-st">
+                    {e.verification && <VBadge v={e.verification} />}
+                    <span className="badge neutral plain">{e.observation}</span>
+                  </div>
+                  {e.kind === "configuration_consumed_by_node" && e.verification === "POSSIBLE" && (
+                    <p className="im-edge-note">{t("imConsumerTip")}</p>
+                  )}
+                  {(e.evidence ?? []).map((x, j) => (
+                    <dl className="kv im-ev" key={j}>
+                      <dt>type</dt><dd className="mono">{x.type}</dd>
+                      <dt>{t("imValid")}</dt><dd className="mono">{x.validation} · {x.observed ? t("imObserved") : t("imInferred")}</dd>
+                      <dt>artifact</dt><dd className="mono">{x.artifact}</dd>
+                      <dt>locator</dt><dd className="mono">{x.locator}</dd>
+                    </dl>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div className="step-detail" style={{ borderTop: "none", marginTop: 0, paddingTop: 0 }}>
+            {selPath.steps[lang].map((st, i) => (
+              <div className="step" key={i}>
+                <span className="step-n">{i + 1}</span>
+                <div><b>{st[0]}</b><span>{st[1]}</span></div>
+              </div>
+            ))}
+          </div>
+        )}
         <div className="sec-lab">{t("imPathsT")}</div>
         <div>
           {data.paths.map((p) => (
@@ -218,6 +368,7 @@ export function Impact() {
               <span className="rt">
                 <span className={`badge ${p.verdict.cls} plain`}>{p.verdict.label[lang]}</span>
                 Path P-{p.k}
+                {p.evidenceStatus && <VBadge v={p.evidenceStatus} />}
                 <span className="cf">{p.confidence.toFixed(2)}</span>
               </span>
               <span className="steps">{p.route}</span>

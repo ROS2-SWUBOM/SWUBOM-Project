@@ -114,6 +114,35 @@ try {
       check(overflow <= 1, `${vp.width}px ${route} (overflow ${overflow}px)`);
     }
   }
+  console.log("[4] CRG v3 워크스페이스 (nav2-e3)");
+  await page.setViewportSize(VIEWPORTS[0]);
+  await page.evaluate(() => localStorage.setItem("swubom.ws", "nav2-e3"));
+  for (const route of ROUTES) {
+    await page.goto(BASE + route, { waitUntil: "networkidle" });
+    check(await page.locator(".content, .chat-shell").first().isVisible(), `nav2-e3 ${route} 렌더`);
+  }
+  await page.goto(BASE + "/impact", { waitUntil: "networkidle" });
+  check(await page.locator(".im-limit").isVisible(), "한계 배너 표시");
+  check((await page.locator(".g-vmark.v-possible").count()) >= 1, "POSSIBLE 엣지 표시(?)");
+  check((await page.locator(".im-finding").count()) === 2, "finding 카드 2개");
+  check((await page.locator(".hero-lab .badge.neutral").count()) === 0, "실측 데이터에 예시 배지 없음");
+  await page.click(".path-chips .btn");
+  check((await page.locator(".drawer .im-ev").count()) >= 3, "증거 체인에 엣지별 근거 표시");
+  await page.keyboard.press("Escape");
+  await page.goto(BASE + "/scts", { waitUntil: "networkidle" });
+  check(await page.locator(".scts-pending").isVisible(), "SCTS 미산출 표시 (다른 워크스페이스 값 없음)");
+  check(!(await page.locator(".content").innerText()).includes("0.65"), "Nav2 SCTS 값(0.65) 미노출");
+  for (const vp of VIEWPORTS) {
+    await page.setViewportSize(vp);
+    await page.goto(BASE + "/impact", { waitUntil: "networkidle" });
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    check(overflow <= 1, `nav2-e3 ${vp.width}px /impact (overflow ${overflow}px)`);
+  }
+  await page.evaluate(() => localStorage.removeItem("swubom.ws"));
+  await page.setViewportSize(VIEWPORTS[0]);
+  await page.goto(BASE + "/impact", { waitUntil: "networkidle" });
+  check((await page.locator(".hero-lab .badge.neutral").count()) === 1, "기본(nav2) 워크스페이스: 예시 데이터 배지");
+
   check(errors.length === 0, `전체 세션 에러 0건${errors.length ? ` — ${errors[0]}` : ""}`);
 
   await browser.close();

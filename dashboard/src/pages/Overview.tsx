@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useWsApi } from "../api/WorkspaceContext";
-import { getSummary } from "../api/client";
+import { getImpact, getSummary } from "../api/client";
 import { useI18n } from "../i18n/I18nContext";
 import { PageHead } from "../components/PageHead";
 import { PageError, PageLoading } from "../components/DataState";
@@ -14,6 +14,7 @@ import { useCountUp } from "../hooks/useCountUp";
 import { Num } from "../components/Num";
 import { IconCheck, IconCheckCircle, IconCube, IconGauge, IconWarn } from "../components/icons";
 import { sctsGrade } from "../utils/sctsGrade";
+import { SctsPending } from "../components/SctsPending";
 import type { DictKey } from "../i18n/dict";
 
 interface DemoAction {
@@ -64,6 +65,7 @@ function timeAgo(iso: string, lang: "ko" | "en"): string {
 export function Overview() {
   const { t, lang } = useI18n();
   const { data, error, loading, refetch } = useWsApi(getSummary);
+  const impactApi = useWsApi(getImpact);
   const [range, setRange] = useState<Range>("30d");
   const [detail, setDetail] = useState<ActionRow | null>(null);
   const sctsAnim = useCountUp(data?.trust.scts ?? 0, 1100, 2);
@@ -73,6 +75,16 @@ export function Overview() {
 
   const { kpi, trust, trend, scan, reachability } = data;
   const grade = sctsGrade(trust.scts);
+  const pending = trust.status === "pending";
+  const im = impactApi.data;
+  const v3 = im?.kind === "crg_v3" && im.findings
+    ? {
+        total: im.findings.length,
+        reach: im.findings.filter((f) => f.impactStatus === "critical_interface_reachable").length,
+        targets: [...new Set(im.paths.map((p) => p.target).filter(Boolean))].join(", "),
+        levels: [...new Set(im.findings.map((f) => f.evidenceStatus))].join(" / "),
+      }
+    : null;
   /* 실측 Action Center(summary.actions — export_dashboard --findings 산출)가 있으면 우선,
      없으면 i18n 데모 카드로 폴백 */
   const actionRows: ActionRow[] = data.actions
@@ -116,7 +128,17 @@ export function Overview() {
         }
       />
 
-      {reachability.reachable > 0 ? (
+      {v3 ? (
+        /* CRG v3: finding 단위로 세고, 경로 근거 수준(POSSIBLE 등)을 그대로 밝힌다 — "검증된 경로"라고 단정하지 않음 */
+        <div className="ov-concl">
+          <span className="lab">{t("ovConclLab")}</span>
+          <span>
+            {lang === "ko"
+              ? <>Finding <b>{v3.total}</b>건 중 <b>{v3.reach}</b>건이 핵심 제어 인터페이스 <span className="mono">{v3.targets}</span>까지 구조적 도달 경로가 있습니다 · 경로 근거 수준 <b>{v3.levels}</b> (확정 아님, 영향 경로 분석에서 근거 확인)</>
+              : <><b>{v3.reach}</b> of <b>{v3.total}</b> findings have a structural path to <span className="mono">{v3.targets}</span> · path evidence <b>{v3.levels}</b> (not confirmed; see Impact Analysis for evidence)</>}
+          </span>
+        </div>
+      ) : reachability.reachable > 0 ? (
         <div className="ov-concl">
           <span className="lab">{t("ovConclLab")}</span>
           <span>
@@ -171,6 +193,7 @@ export function Overview() {
               SCTS · Supply-Chain Trust Score
               <Link className="more" to="/scts">{t("ovSctsMore")}</Link>
             </div>
+            {pending ? <SctsPending /> : (<>
             <div style={{ display: "flex", alignItems: "center", gap: 22 }}>
               <div className="hero-gauge">
                 <Gauge value={trust.scts} size={220} thick={16} />
@@ -210,6 +233,7 @@ export function Overview() {
               <div className="tm-track" style={{ height: 14 }}><i className="grow-x" style={{ width: `${trust.impact * 100}%`, background: "var(--accent)", animationDelay: "120ms" }} /></div>
               <b><Num value={trust.impact} decimals={2} /></b>
             </div>
+            </>)}
           </div>
         </section>
 
@@ -243,6 +267,7 @@ export function Overview() {
           </div>
           <div className="card kpi">
             <div className="kpi-top"><div className="kpi-ic"><IconGauge size={16} /></div><span className="kpi-lab">{t("kScts")}</span></div>
+            {pending ? <SctsPending compact /> : (<>
             <div className="kpi-row">
               <span className="kpi-val"><Num value={trust.scts} decimals={2} duration={1100} /></span>
               <span className="kpi-gauge"><Gauge value={trust.scts} size={56} thick={6} /></span>
@@ -250,6 +275,7 @@ export function Overview() {
             <span className={`kpi-delta ${sctsDelta > 0 ? "up" : sctsDelta < 0 ? "down" : "flat"}`}>
               {lang === "ko" ? `${arrow(sctsDelta)} 직전 스캔 대비 ${sctsDelta > 0 ? "+" : ""}${sctsDelta.toFixed(2)}` : `${arrow(sctsDelta)} ${sctsDelta > 0 ? "+" : ""}${sctsDelta.toFixed(2)} vs last scan`}
             </span>
+            </>)}
           </div>
         </div>
 

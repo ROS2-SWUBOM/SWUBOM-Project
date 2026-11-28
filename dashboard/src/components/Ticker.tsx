@@ -12,19 +12,20 @@ export function buildTicks(s: Summary, lang: Lang): string[] {
   const cov = (s.scan.evidenceCoverage * 100).toFixed(1);
   const delta = `${s.trust.delta >= 0 ? "+" : ""}${s.trust.delta.toFixed(2)}`;
   const r = s.reachability;
+  const pending = s.trust.status === "pending";
   if (lang === "ko") {
     return [
       `SCAN <b>#${s.scan.scanId}</b> 완료 · 구성요소 ${s.kpi.components}개 분석 · 미해결 진단 ${s.kpi.openFindings}건`,
       `증거 커버리지 <b>${cov}%</b> · 그래프 ${s.scan.graphNodes}N / ${s.scan.graphEdges}E`,
       `핵심 인터페이스 도달성 · 도달 <b>${r.reachable}</b> / 격리 <b>${r.verifiedNotReachable}</b> / 증거부족 <b>${r.evidenceMissing}</b>`,
-      `SCTS <b>${s.trust.scts.toFixed(2)}</b> · 직전 스캔 대비 ${delta}`,
+      pending ? "SCTS <b>미산출</b>" : `SCTS <b>${s.trust.scts.toFixed(2)}</b> · 직전 스캔 대비 ${delta}`,
     ];
   }
   return [
     `SCAN <b>#${s.scan.scanId}</b> complete · ${s.kpi.components} components analyzed · ${s.kpi.openFindings} open findings`,
     `EVIDENCE COVERAGE <b>${cov}%</b> · graph ${s.scan.graphNodes}N / ${s.scan.graphEdges}E`,
     `REACHABILITY · <b>${r.reachable}</b> reachable / <b>${r.verifiedNotReachable}</b> isolated / <b>${r.evidenceMissing}</b> evidence missing`,
-    `SCTS <b>${s.trust.scts.toFixed(2)}</b> · ${delta} vs previous scan`,
+    pending ? "SCTS <b>not computed</b>" : `SCTS <b>${s.trust.scts.toFixed(2)}</b> · ${delta} vs previous scan`,
   ];
 }
 

@@ -2,6 +2,9 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useI18n } from "../i18n/I18nContext";
 import { IconRobot } from "../components/icons";
 import { botReply, cardHtml, CHAT } from "./assistantScript";
+import { useWsApi } from "../api/WorkspaceContext";
+import { getImpact } from "../api/client";
+import { PageHead } from "../components/PageHead";
 
 interface Msg {
   role: "user" | "bot";
@@ -15,7 +18,8 @@ function BotAvatar() {
 }
 
 export function Assistant() {
-  const { lang } = useI18n();
+  const { lang, t } = useI18n();
+  const impact = useWsApi(getImpact);
   const script = CHAT[lang];
   const bodyRef = useRef<HTMLDivElement>(null);
   const [input, setInput] = useState("");
@@ -46,6 +50,16 @@ export function Assistant() {
     setTimeout(() => {
       setExtra((m) => [...m, { role: "bot", html: botReply(script, text), time: script.ev }]);
     }, 420);
+  }
+
+  /* 스크립트 데모(PyYAML 예시)는 CRG v3 실측 워크스페이스와 맞지 않으므로 보여주지 않는다 */
+  if (impact.data?.kind === "crg_v3") {
+    return (
+      <>
+        <PageHead code="AS·07" title="SWUBOM Assistant" sub="" />
+        <div className="scts-pending" role="note"><span>{t("asV3Notice")}</span></div>
+      </>
+    );
   }
 
   return (

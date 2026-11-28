@@ -34,6 +34,8 @@ export interface TrustScores {
   behaviorWeight: number;
   impactWeight: number;
   delta: number; // vs previous scan
+  /* pending: 이 워크스페이스의 SCTS 가 아직 산출되지 않음 — 숫자 필드는 자리 채움이라 화면에 쓰면 안 된다 */
+  status?: "measured" | "pending";
 }
 
 export interface SeverityCounts {
@@ -122,7 +124,8 @@ export interface FindingsData {
   triage: { verifiedNotReachable: number; reachable: number; needsEvidence: number };
 }
 
-export type GraphNodeType = "comp" | "exe" | "node" | "topic" | "crit";
+/* finding·file 은 CRG v3 (scripts/export_crg_v3_dashboard.py) 에서만 나온다 */
+export type GraphNodeType = "comp" | "exe" | "node" | "topic" | "crit" | "finding" | "file";
 
 export interface GraphNode {
   id: string;
@@ -134,10 +137,30 @@ export interface GraphNode {
   vuln?: boolean;
 }
 
+/* CRG v3 상태값 — CRG 출력 필드를 그대로 표시한다 (대시보드에서 다시 계산하지 않음) */
+export type VerificationStatus = "CONFIRMED" | "POSSIBLE" | "UNRESOLVED";
+export type ObservationStatus = "RUNTIME_ONLY" | "STATIC_ONLY" | "BOTH" | "NOT_ASSESSED";
+
+export interface EvidenceRef {
+  type: string;
+  artifact: string;
+  locator: string;
+  observed: boolean;
+  validation: "VERIFIED" | "UNVERIFIED";
+  runId: string | null;
+  collectedAt: string | null;
+}
+
 export interface GraphEdge {
   from: string;
   to: string;
   paths: number[];
+  /* CRG v3 전용 (demo 데이터에는 없음) */
+  kind?: string;
+  verification?: VerificationStatus;
+  observation?: ObservationStatus;
+  confidence?: number;
+  evidence?: EvidenceRef[];
 }
 
 export interface ImpactPath {
@@ -146,6 +169,25 @@ export interface ImpactPath {
   verdict: { cls: BadgeCls; label: LocalizedText };
   route: string;
   steps: { en: [string, string][]; ko: [string, string][] };
+  /* CRG v3 전용 */
+  finding?: string;
+  role?: "best" | "alternative";
+  evidenceStatus?: VerificationStatus;
+  distance?: number;
+  target?: string;
+}
+
+export interface ImpactFinding {
+  reportId: string;
+  findingId: string;
+  pkg: string;
+  severity: string;
+  impactStatus: string;
+  impactScore: number;
+  riskBand: string;
+  evidenceStatus: VerificationStatus;
+  factor: Record<string, number>;
+  file: string;
 }
 
 export interface ImpactData {
@@ -157,6 +199,22 @@ export interface ImpactData {
     edges: GraphEdge[];
   };
   paths: ImpactPath[];
+  /* 없으면 demo (손으로 만든 예시 그래프) */
+  kind?: "demo" | "crg_v3";
+  findings?: ImpactFinding[];
+  edgeSummary?: {
+    total: number;
+    verification: Partial<Record<VerificationStatus, number>>;
+    observation: Partial<Record<ObservationStatus, number>>;
+    validation: Partial<Record<"VERIFIED" | "UNVERIFIED", number>>;
+  };
+  analysisMode?: string;
+  runtimeCapture?: { coverage: string | null; phase: string | null; startedAt: string | null; finishedAt: string | null };
+  limitations?: string[];
+  source?: {
+    branch: string; commit: string; path: string; condition: string; model: string;
+    run: string; identicalRuns: number; stage5Sha256: string; graphSha256: string;
+  };
 }
 
 export interface EvidenceMetric {
