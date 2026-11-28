@@ -1,0 +1,28 @@
+{
+  "evidence_records": 6324,
+  "audit_status": {
+    "PASS": 6324
+  },
+  "locator_status": {
+    "RESOLVED": 6324
+  },
+  "manifest_binding": {
+    "MANIFEST_BOUND": 6324
+  },
+  "source_hash_status": {
+    "MATCH": 6324
+  },
+  "semantic_status": {
+    "MATCH": 6324
+  },
+  "original_graph_status": {
+    "NOT_APPLICABLE": 144,
+    "MATCH": 6174,
+    "PROCESS_AUDIT_REQUIRED": 6
+  },
+  "model_validation": {
+    "VERIFIED": 5772,
+    "UNVERIFIED": 552
+  },
+  "status": "PASS"
+}

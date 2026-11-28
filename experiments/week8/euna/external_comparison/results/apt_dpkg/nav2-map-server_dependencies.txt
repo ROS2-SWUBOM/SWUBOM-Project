@@ -1,0 +1,20 @@
+ros-humble-nav2-map-server
+  Depends: libc6
+  Depends: libconsole-bridge1.0
+  Depends: libgcc-s1
+  Depends: libgraphicsmagick++-q16-12
+  Depends: libstdc++6
+  Depends: libyaml-cpp0.7
+  Depends: graphicsmagick-libmagick-dev-compat
+  Depends: libgraphicsmagick++1-dev
+  Depends: ros-humble-launch-ros
+  Depends: ros-humble-launch-testing
+  Depends: ros-humble-nav-msgs
+  Depends: ros-humble-nav2-msgs
+  Depends: ros-humble-nav2-util
+  Depends: ros-humble-rclcpp
+  Depends: ros-humble-rclcpp-lifecycle
+  Depends: ros-humble-std-msgs
+  Depends: ros-humble-tf2
+  Depends: ros-humble-yaml-cpp-vendor
+  Depends: ros-humble-ros-workspace

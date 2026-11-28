@@ -1,0 +1,5 @@
+{
+  "at": "2026-11-26T23:46:28.096414+09:00",
+  "error_type": "RuntimeError",
+  "error": "ros2 CLI capture failed: [{'argv': ['ros2', 'node', 'info', '/controller_server'], 'returncode': 1, 'stderr': \"Unable to find node '/controller_server'\"}, {'argv': ['ros2', 'node', 'info', '/local_costmap/local_costmap'], 'returncode': 1, 'stderr': \"Unable to find node '/local_costmap/local_costmap'\"}, {'argv': ['ros2', 'node', 'info', '/robot_state_publisher'], 'returncode': 1, 'stderr': \"Unable to find node '/robot_state_publisher'\"}]"
+}

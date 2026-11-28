@@ -1,0 +1,415 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-11-21T01:15:38.969366+00:00",
+  "analysis_mode": "runtime_observed_only",
+  "input_provenance": {
+    "stage2_sha256": "74156ebd7ed818a7be2be929a5f420858754ddfc0aebdd1490c3230934d65219",
+    "stage4_sha256": "09dca78ce72cb263c3f6bf2e6622200ca7653e6c44eb48e947c343ae6d60cf24",
+    "critical_config_sha256": "e42f99ef373adb59cd7d12cb27df10d5ed54df78a2386b8f903ef001a1b484ca",
+    "node_package_map_sha256": null,
+    "effective_remappings_sha256": null,
+    "reconciliation_scope_sha256": null,
+    "artifact_consumer_map_sha256": "6d029a2a790a801e39fe3f1780dea72c6f2c7c1e0f71c02f92982bdf3b55f58b",
+    "artifact_region_map_sha256": null,
+    "runtime_graph_sha256": "3e28dd6528a4b4fe074476b76f5d9cef5ee4bf563ed30511c40587177b441668",
+    "runtime_capture": {
+      "coverage": "partial",
+      "launch_profile": "tb3_simulation_launch",
+      "missing_components": []
+    },
+    "dependency_traversal": "finding_scoped"
+  },
+  "coverage": {
+    "total_findings": 2,
+    "findings_mapped_to_file": 2,
+    "findings_mapped_to_package_only": 0,
+    "packages_in_graph": 47,
+    "runtime_nodes_observed": 27,
+    "explicit_interface_edges": 15,
+    "inferred_interface_edges": 0,
+    "source_call_interface_edges": 0,
+    "type_inferred_interface_edges": 0,
+    "unresolved_type_only_interfaces": 0,
+    "unresolved_param_default_topics": 0
+  },
+  "graph_summary": {
+    "node_count": 319,
+    "edge_count": 1183
+  },
+  "analysis_limitations": [
+    "runtime graph capture is partial; absent paths are inconclusive"
+  ],
+  "package_classification": {
+    "analyzed_packages": 1,
+    "reachable_packages": 1,
+    "unreachable_packages": 0,
+    "unknown_packages": 0
+  },
+  "packages": {
+    "nav2_bringup": [
+      {
+        "report_id": "nav2_bringup:hash_mismatch@13756c",
+        "finding_id": "hash_mismatch",
+        "package_name": "nav2_bringup",
+        "severity": "high",
+        "finding_confidence": 0.95,
+        "impact_status": "critical_interface_reachable",
+        "impact_score": 0.722,
+        "risk_band": "critical",
+        "factor": {
+          "severity_weight": 0.8,
+          "finding_confidence": 0.95,
+          "criticality_weight": 1.0,
+          "path_confidence": 0.95,
+          "distance": 3,
+          "distance_decay": 1.0,
+          "impact_score": 0.722
+        },
+        "best_path": {
+          "target_interface": "/cmd_vel",
+          "interface_kind": "topic",
+          "nodes": [
+            "finding:nav2_bringup:hash_mismatch@13756c",
+            "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+            "node:/velocity_smoother",
+            "topic:/cmd_vel"
+          ],
+          "edges": [
+            {
+              "src": "finding:nav2_bringup:hash_mismatch@13756c",
+              "dst": "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+              "kind": "finding_affects_file",
+              "confidence": 0.95,
+              "evidence_source": "stage4_affected_files",
+              "inference_method": "explicit"
+            },
+            {
+              "src": "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+              "dst": "node:/velocity_smoother",
+              "kind": "configuration_consumed_by_node",
+              "confidence": 1.0,
+              "evidence_source": "E13A/run_03/original_vs_observed.patch + applied_config.json; key-specific mapping for this run",
+              "inference_method": "explicit"
+            },
+            {
+              "src": "node:/velocity_smoother",
+              "dst": "topic:/cmd_vel",
+              "kind": "node_publishes_topic",
+              "confidence": 1.0,
+              "evidence_source": "week5_live_ros_graph",
+              "inference_method": "explicit"
+            }
+          ],
+          "path_confidence": 0.95,
+          "distance": 3,
+          "inferred_only": false
+        },
+        "alternative_paths": [
+          {
+            "target_interface": "/cmd_vel",
+            "interface_kind": "topic",
+            "nodes": [
+              "finding:nav2_bringup:hash_mismatch@13756c",
+              "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+              "node:/velocity_smoother",
+              "topic:/bond",
+              "node:/behavior_server",
+              "topic:/cmd_vel"
+            ],
+            "edges": [
+              {
+                "src": "finding:nav2_bringup:hash_mismatch@13756c",
+                "dst": "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+                "kind": "finding_affects_file",
+                "confidence": 0.95,
+                "evidence_source": "stage4_affected_files",
+                "inference_method": "explicit"
+              },
+              {
+                "src": "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+                "dst": "node:/velocity_smoother",
+                "kind": "configuration_consumed_by_node",
+                "confidence": 1.0,
+                "evidence_source": "E13A/run_03/original_vs_observed.patch + applied_config.json; key-specific mapping for this run",
+                "inference_method": "explicit"
+              },
+              {
+                "src": "node:/velocity_smoother",
+                "dst": "topic:/bond",
+                "kind": "node_publishes_topic",
+                "confidence": 1.0,
+                "evidence_source": "week5_live_ros_graph",
+                "inference_method": "explicit"
+              },
+              {
+                "src": "topic:/bond",
+                "dst": "node:/behavior_server",
+                "kind": "topic_subscribed_by_node",
+                "confidence": 1.0,
+                "evidence_source": "week5_live_ros_graph",
+                "inference_method": "explicit"
+              },
+              {
+                "src": "node:/behavior_server",
+                "dst": "topic:/cmd_vel",
+                "kind": "node_publishes_topic",
+                "confidence": 1.0,
+                "evidence_source": "week5_live_ros_graph",
+                "inference_method": "explicit"
+              }
+            ],
+            "path_confidence": 0.95,
+            "distance": 5,
+            "inferred_only": false
+          },
+          {
+            "target_interface": "/cmd_vel_nav",
+            "interface_kind": "topic",
+            "nodes": [
+              "finding:nav2_bringup:hash_mismatch@13756c",
+              "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+              "node:/velocity_smoother",
+              "topic:/bond",
+              "node:/controller_server",
+              "topic:/cmd_vel_nav"
+            ],
+            "edges": [
+              {
+                "src": "finding:nav2_bringup:hash_mismatch@13756c",
+                "dst": "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+                "kind": "finding_affects_file",
+                "confidence": 0.95,
+                "evidence_source": "stage4_affected_files",
+                "inference_method": "explicit"
+              },
+              {
+                "src": "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+                "dst": "node:/velocity_smoother",
+                "kind": "configuration_consumed_by_node",
+                "confidence": 1.0,
+                "evidence_source": "E13A/run_03/original_vs_observed.patch + applied_config.json; key-specific mapping for this run",
+                "inference_method": "explicit"
+              },
+              {
+                "src": "node:/velocity_smoother",
+                "dst": "topic:/bond",
+                "kind": "node_publishes_topic",
+                "confidence": 1.0,
+                "evidence_source": "week5_live_ros_graph",
+                "inference_method": "explicit"
+              },
+              {
+                "src": "topic:/bond",
+                "dst": "node:/controller_server",
+                "kind": "topic_subscribed_by_node",
+                "confidence": 1.0,
+                "evidence_source": "week5_live_ros_graph",
+                "inference_method": "explicit"
+              },
+              {
+                "src": "node:/controller_server",
+                "dst": "topic:/cmd_vel_nav",
+                "kind": "node_publishes_topic",
+                "confidence": 1.0,
+                "evidence_source": "week5_live_ros_graph",
+                "inference_method": "explicit"
+              }
+            ],
+            "path_confidence": 0.95,
+            "distance": 5,
+            "inferred_only": false
+          }
+        ],
+        "analysis_limitations": []
+      },
+      {
+        "report_id": "nav2_bringup:modified_known_package@13756c",
+        "finding_id": "modified_known_package",
+        "package_name": "nav2_bringup",
+        "severity": "critical",
+        "finding_confidence": 0.98,
+        "impact_status": "critical_interface_reachable",
+        "impact_score": 0.9604,
+        "risk_band": "critical",
+        "factor": {
+          "severity_weight": 1.0,
+          "finding_confidence": 0.98,
+          "criticality_weight": 1.0,
+          "path_confidence": 0.98,
+          "distance": 3,
+          "distance_decay": 1.0,
+          "impact_score": 0.9604
+        },
+        "best_path": {
+          "target_interface": "/cmd_vel",
+          "interface_kind": "topic",
+          "nodes": [
+            "finding:nav2_bringup:modified_known_package@13756c",
+            "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+            "node:/velocity_smoother",
+            "topic:/cmd_vel"
+          ],
+          "edges": [
+            {
+              "src": "finding:nav2_bringup:modified_known_package@13756c",
+              "dst": "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+              "kind": "finding_affects_file",
+              "confidence": 0.98,
+              "evidence_source": "stage4_affected_files",
+              "inference_method": "explicit"
+            },
+            {
+              "src": "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+              "dst": "node:/velocity_smoother",
+              "kind": "configuration_consumed_by_node",
+              "confidence": 1.0,
+              "evidence_source": "E13A/run_03/original_vs_observed.patch + applied_config.json; key-specific mapping for this run",
+              "inference_method": "explicit"
+            },
+            {
+              "src": "node:/velocity_smoother",
+              "dst": "topic:/cmd_vel",
+              "kind": "node_publishes_topic",
+              "confidence": 1.0,
+              "evidence_source": "week5_live_ros_graph",
+              "inference_method": "explicit"
+            }
+          ],
+          "path_confidence": 0.98,
+          "distance": 3,
+          "inferred_only": false
+        },
+        "alternative_paths": [
+          {
+            "target_interface": "/cmd_vel",
+            "interface_kind": "topic",
+            "nodes": [
+              "finding:nav2_bringup:modified_known_package@13756c",
+              "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+              "node:/velocity_smoother",
+              "topic:/bond",
+              "node:/behavior_server",
+              "topic:/cmd_vel"
+            ],
+            "edges": [
+              {
+                "src": "finding:nav2_bringup:modified_known_package@13756c",
+                "dst": "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+                "kind": "finding_affects_file",
+                "confidence": 0.98,
+                "evidence_source": "stage4_affected_files",
+                "inference_method": "explicit"
+              },
+              {
+                "src": "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+                "dst": "node:/velocity_smoother",
+                "kind": "configuration_consumed_by_node",
+                "confidence": 1.0,
+                "evidence_source": "E13A/run_03/original_vs_observed.patch + applied_config.json; key-specific mapping for this run",
+                "inference_method": "explicit"
+              },
+              {
+                "src": "node:/velocity_smoother",
+                "dst": "topic:/bond",
+                "kind": "node_publishes_topic",
+                "confidence": 1.0,
+                "evidence_source": "week5_live_ros_graph",
+                "inference_method": "explicit"
+              },
+              {
+                "src": "topic:/bond",
+                "dst": "node:/behavior_server",
+                "kind": "topic_subscribed_by_node",
+                "confidence": 1.0,
+                "evidence_source": "week5_live_ros_graph",
+                "inference_method": "explicit"
+              },
+              {
+                "src": "node:/behavior_server",
+                "dst": "topic:/cmd_vel",
+                "kind": "node_publishes_topic",
+                "confidence": 1.0,
+                "evidence_source": "week5_live_ros_graph",
+                "inference_method": "explicit"
+              }
+            ],
+            "path_confidence": 0.98,
+            "distance": 5,
+            "inferred_only": false
+          },
+          {
+            "target_interface": "/cmd_vel_nav",
+            "interface_kind": "topic",
+            "nodes": [
+              "finding:nav2_bringup:modified_known_package@13756c",
+              "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+              "node:/velocity_smoother",
+              "topic:/bond",
+              "node:/controller_server",
+              "topic:/cmd_vel_nav"
+            ],
+            "edges": [
+              {
+                "src": "finding:nav2_bringup:modified_known_package@13756c",
+                "dst": "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+                "kind": "finding_affects_file",
+                "confidence": 0.98,
+                "evidence_source": "stage4_affected_files",
+                "inference_method": "explicit"
+              },
+              {
+                "src": "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+                "dst": "node:/velocity_smoother",
+                "kind": "configuration_consumed_by_node",
+                "confidence": 1.0,
+                "evidence_source": "E13A/run_03/original_vs_observed.patch + applied_config.json; key-specific mapping for this run",
+                "inference_method": "explicit"
+              },
+              {
+                "src": "node:/velocity_smoother",
+                "dst": "topic:/bond",
+                "kind": "node_publishes_topic",
+                "confidence": 1.0,
+                "evidence_source": "week5_live_ros_graph",
+                "inference_method": "explicit"
+              },
+              {
+                "src": "topic:/bond",
+                "dst": "node:/controller_server",
+                "kind": "topic_subscribed_by_node",
+                "confidence": 1.0,
+                "evidence_source": "week5_live_ros_graph",
+                "inference_method": "explicit"
+              },
+              {
+                "src": "node:/controller_server",
+                "dst": "topic:/cmd_vel_nav",
+                "kind": "node_publishes_topic",
+                "confidence": 1.0,
+                "evidence_source": "week5_live_ros_graph",
+                "inference_method": "explicit"
+              }
+            ],
+            "path_confidence": 0.98,
+            "distance": 5,
+            "inferred_only": false
+          }
+        ],
+        "analysis_limitations": []
+      }
+    ]
+  },
+  "unmapped_findings": [],
+  "analysis_mode_legacy": "hybrid",
+  "analysis_mode_evidence": {
+    "reported_analysis_mode": "runtime_observed_only",
+    "recommended_analysis_mode": "runtime_observed_only",
+    "consistent": true,
+    "runtime_nodes_observed": 27,
+    "static_interface_evidence_edges": 0,
+    "provenance_linked": true,
+    "reasons": [
+      "정적 인터페이스 근거 엣지 0 (source_call·inferred·type_inferred 모두 0) → hybrid 조건 ② 미충족"
+    ]
+  }
+}

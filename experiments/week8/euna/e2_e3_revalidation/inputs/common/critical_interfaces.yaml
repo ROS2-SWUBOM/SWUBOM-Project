@@ -1,0 +1,96 @@
+# config/critical_interfaces.yaml
+#
+# Stage 5 가 "finding 이 도달하면 위험한" ROS 제어 인터페이스를 정의한다.
+# 하드코딩된 CRITICAL_TOPICS 를 대체한다 (문서 #4).
+#
+# 각 항목:
+#   name        : 인터페이스 이름 (예: /cmd_vel)
+#   kind        : topic | service | action  (반드시 구분 — #4)
+#   criticality : critical | high | medium | low
+#   weight      : impact score 의 criticality_weight (0.0~1.0)
+#
+# 주의 (#4):
+#   /navigate_to_pose 는 action 이지 topic 이 아니다.
+#   /move_base 는 ROS 1 계열 이름이므로 ROS 2(nav2)에는 넣지 않는다.
+#
+# 프로젝트별로 이 파일을 복제해서 쓸 수 있다:
+#   config/critical_interfaces_nav2.yaml
+#   config/critical_interfaces_ros2_control.yaml
+#   config/critical_interfaces_autoware.yaml
+
+version: "1.0"
+profile: nav2
+
+# namespace remapping 정책: runtime_graph 의 remapping 을 적용할지
+remapping:
+  apply: true
+  # 예: /cmd_vel 가 /robot1/cmd_vel 로 remap 돼도 동일 critical 로 인정
+  match_base_name: true
+
+actuator_nodes:
+  - /picar_b_bridge
+
+interfaces:
+  # ── 직접 구동 제어 (가장 위험) ──
+  - name: /cmd_vel
+    kind: topic
+    criticality: critical
+    weight: 1.0
+    description: "Differential/holonomic base velocity command"
+
+  - name: /cmd_vel_nav
+    kind: topic
+    criticality: critical
+    weight: 1.0
+    description: "nav2 velocity command before smoothing"
+
+  - name: /ackermann_cmd
+    kind: topic
+    criticality: critical
+    weight: 1.0
+    description: "Ackermann steering command"
+
+  - name: /drive
+    kind: topic
+    criticality: critical
+    weight: 1.0
+
+  - name: /steering
+    kind: topic
+    criticality: critical
+    weight: 1.0
+
+  - name: /throttle
+    kind: topic
+    criticality: critical
+    weight: 1.0
+
+  - name: /brake
+    kind: topic
+    criticality: critical
+    weight: 1.0
+    description: "Brake command — safety critical"
+
+  # ── 상위 항법 명령 (중요하지만 직접 구동은 아님) ──
+  - name: /navigate_to_pose
+    kind: action
+    criticality: medium
+    weight: 0.4
+    description: "nav2 high-level navigation action"
+
+  - name: /follow_path
+    kind: action
+    criticality: medium
+    weight: 0.4
+
+  - name: /compute_path_to_pose
+    kind: action
+    criticality: low
+    weight: 0.2
+
+  # ── 안전 관련 서비스 ──
+  - name: /reset_controller
+    kind: service
+    criticality: high
+    weight: 0.7
+    description: "Controller reset — can disrupt active control"

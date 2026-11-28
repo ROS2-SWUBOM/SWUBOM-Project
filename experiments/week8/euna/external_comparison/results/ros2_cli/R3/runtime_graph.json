@@ -1,0 +1,35 @@
+{
+  "nodes": [
+    {
+      "package": "external_experiment",
+      "node": "/external_action_client",
+      "subscribers": [],
+      "publishers": [],
+      "services": [],
+      "service_clients": [],
+      "action_servers": [],
+      "action_clients": [
+        "/fibonacci"
+      ]
+    },
+    {
+      "package": "examples_rclpy_minimal_action_server",
+      "node": "/minimal_action_server",
+      "subscribers": [],
+      "publishers": [],
+      "services": [],
+      "service_clients": [],
+      "action_servers": [
+        "/fibonacci"
+      ],
+      "action_clients": []
+    }
+  ],
+  "remappings": [],
+  "source": "runtime_ros_graph",
+  "capture": {
+    "coverage": "partial",
+    "launch_profile": "external_cli_R3",
+    "missing_components": []
+  }
+}

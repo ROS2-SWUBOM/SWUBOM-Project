@@ -1,0 +1,6 @@
+package,stage2_apt_version,current_apt_candidate,same_apt_version,stage2_count,apt_count,matched_count,apt_only_count,stage2_only_count,stage2_agreement,jaccard_similarity
+nav2_bringup,1.1.20-1jammy.20260804.225407,1.1.20-1jammy.20261123.224650,False,4,5,4,1,0,1.0,0.8
+navigation2,1.1.20-1jammy.20260804.223401,1.1.20-1jammy.20261123.222744,False,28,29,28,1,0,1.0,0.9655172413793104
+nav2_controller,1.1.20-1jammy.20260804.211701,1.1.20-1jammy.20261110.121111,False,10,11,10,1,0,1.0,0.9090909090909091
+nav2_velocity_smoother,1.1.20-1jammy.20260804.204625,1.1.20-1jammy.20261110.104623,False,4,5,4,1,0,1.0,0.8
+nav2_map_server,1.1.20-1jammy.20260326.003002,1.1.20-1jammy.20261110.104635,False,11,11,10,1,1,0.9090909090909091,0.8333333333333334

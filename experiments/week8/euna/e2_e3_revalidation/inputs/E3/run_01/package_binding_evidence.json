@@ -1,0 +1,27 @@
+{
+  "scenario": "E3",
+  "run": "run_01",
+  "node": "/velocity_smoother",
+  "package": "nav2_velocity_smoother",
+  "pid": 111603,
+  "executable": "/opt/ros/humble/lib/nav2_velocity_smoother/velocity_smoother",
+  "recorded_executable_sha256": "4a8f95f3480a7fb982f7373aa004e1f03f7d7a81abe48c6577b2b7eb126ffd2e",
+  "params_file": "/tmp/launch_params_qyznqndb",
+  "process_artifact": "experiments/week8/euna/e2_e3_revalidation/source/E3/run_01/runtime/live_processes.json",
+  "process_artifact_sha256": "3343bd355e36ed7ceaf7c0ae9130ebd39dc5bddc1bd07f0bcdee291e7b0c1a49",
+  "process_locator": "$[12]",
+  "node_locator": "$.nodes[24]",
+  "binding_locator": "$.nodes[24].package_binding",
+  "filtered_graph": "experiments/week8/euna/e2_e3_revalidation/inputs/E3/run_01/runtime_graph_filtered.json",
+  "filtered_graph_sha256": "2dcdd0b3b0398d4da5a58214c2a88113d294487a130027dc56df9f1d602a030c",
+  "binding_basis": "Unique executable match, explicit node-name argument and same-run ROS CLI node record.",
+  "limitations": [
+    "Process-to-node association is supported by executable and explicit node-name arguments.",
+    "DDS endpoint-to-PID identity was not independently established.",
+    "Executable hash is a recorded value, not a fresh binary verification.",
+    "No graph coverage upgrade was performed."
+  ],
+  "status": "PASS",
+  "derived_graph": "experiments/week8/euna/e2_e3_revalidation/inputs/E3/run_01/runtime_graph_bound.json",
+  "derived_graph_sha256": "32d362e2dbb9b4c584fce54b5ea4c403b5ad1c39d69e98dc06da47a81388686b"
+}

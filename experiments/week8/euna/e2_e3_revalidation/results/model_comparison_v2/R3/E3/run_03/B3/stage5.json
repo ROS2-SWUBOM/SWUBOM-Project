@@ -1,0 +1,791 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-11-27T04:00:53.728578+00:00",
+  "analysis_mode": "runtime_observed_only",
+  "input_provenance": {
+    "stage2_sha256": "7f795f2a04a235e4378c43eef3b41eb5fcfaad29d47f7640abbae849595a3846",
+    "stage4_sha256": "12d69b7df60c51fd3ef7af21fb2ac061f64da3b91829ed859d07dfd7de594af5",
+    "critical_config_sha256": "e42f99ef373adb59cd7d12cb27df10d5ed54df78a2386b8f903ef001a1b484ca",
+    "node_package_map_sha256": null,
+    "effective_remappings_sha256": null,
+    "reconciliation_scope_sha256": null,
+    "artifact_consumer_map_sha256": "b09af7202334438406777618dcbf4b6051a7e4a18e6be045d013cd74bb5bcf4f",
+    "artifact_region_map_sha256": "db40d3f0ff31b60f2676d4fd34f74835b089eaecbba8a57d949b7698fa055b2f",
+    "runtime_graph_sha256": "d12bc9b076236458f1a4d4eb3a005b5263cf65b3389246ce6a56c9165ea1ee01",
+    "runtime_capture": {
+      "coverage": "partial",
+      "launch_profile": "tb3_simulation_launch",
+      "missing_components": [],
+      "phase": "driving",
+      "raw_dir": "runtime/raw/driving",
+      "started_at": "2026-11-27T00:06:20.468024+09:00",
+      "finished_at": "2026-11-27T00:07:40.658892+09:00"
+    },
+    "dependency_traversal": "finding_scoped"
+  },
+  "coverage": {
+    "total_findings": 2,
+    "findings_mapped_to_file": 2,
+    "findings_mapped_to_package_only": 0,
+    "packages_in_graph": 21,
+    "runtime_nodes_observed": 26,
+    "explicit_interface_edges": 13,
+    "inferred_interface_edges": 0,
+    "source_call_interface_edges": 0,
+    "type_inferred_interface_edges": 0,
+    "unresolved_type_only_interfaces": 0,
+    "unresolved_param_default_topics": 0
+  },
+  "graph_summary": {
+    "node_count": 195,
+    "edge_count": 347
+  },
+  "analysis_limitations": [
+    "runtime graph capture is partial; absent paths are inconclusive"
+  ],
+  "package_classification": {
+    "analyzed_packages": 1,
+    "reachable_packages": 1,
+    "unreachable_packages": 0,
+    "unknown_packages": 0
+  },
+  "packages": {
+    "nav2_bringup": [
+      {
+        "report_id": "nav2_bringup:hash_mismatch@13756c",
+        "finding_id": "hash_mismatch",
+        "package_name": "nav2_bringup",
+        "severity": "high",
+        "finding_confidence": 0.95,
+        "impact_status": "critical_interface_reachable",
+        "impact_score": 0.722,
+        "risk_band": "critical",
+        "factor": {
+          "severity_weight": 0.8,
+          "finding_confidence": 0.95,
+          "criticality_weight": 1.0,
+          "path_confidence": 0.95,
+          "distance": 3,
+          "distance_decay": 1.0,
+          "impact_score": 0.722
+        },
+        "best_path": {
+          "target_interface": "/cmd_vel",
+          "interface_kind": "topic",
+          "nodes": [
+            "finding:nav2_bringup:hash_mismatch@13756c",
+            "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+            "node:/velocity_smoother",
+            "topic:/cmd_vel"
+          ],
+          "edges": [
+            {
+              "src": "finding:nav2_bringup:hash_mismatch@13756c",
+              "dst": "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+              "kind": "finding_affects_file",
+              "confidence": 0.95,
+              "evidence_source": "stage4_affected_files",
+              "inference_method": "explicit",
+              "evidence": [
+                {
+                  "evidence_id": "ev:stage4:/home/swubom/ros2_sbom_project/experiments/week8/euna/e2_e3_revalidation/source/E3/run_03/integrity/scan_run/stage4_findings.json:$.findings[0].affected_files[0]::finding:nav2_bringup:hash_mismatch@13756c:file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+                  "type": "STAGE4_FINDING",
+                  "artifact": "/home/swubom/ros2_sbom_project/experiments/week8/euna/e2_e3_revalidation/source/E3/run_03/integrity/scan_run/stage4_findings.json",
+                  "locator": "$.findings[0].affected_files[0]",
+                  "observed": false,
+                  "run_id": null,
+                  "collected_at": null,
+                  "validation": "VERIFIED"
+                }
+              ],
+              "verification_status": "CONFIRMED",
+              "observation_status": "NOT_ASSESSED"
+            },
+            {
+              "src": "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+              "dst": "node:/velocity_smoother",
+              "kind": "configuration_consumed_by_node",
+              "confidence": 1.0,
+              "evidence_source": "experiments/week8/euna/e2_e3_revalidation/source/E3/run_03/runtime/applied_config.json",
+              "inference_method": "explicit",
+              "evidence": [
+                {
+                  "evidence_id": "ev:STATIC_LAUNCH_CONFIG:/home/swubom/ros2_sbom_project/experiments/week8/euna/e2_e3_revalidation/inputs/E3/run_03/artifact_consumer_map_v2.json:::$.mappings[0]:file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml:node:/velocity_smoother",
+                  "type": "STATIC_LAUNCH_CONFIG",
+                  "artifact": "/home/swubom/ros2_sbom_project/experiments/week8/euna/e2_e3_revalidation/inputs/E3/run_03/artifact_consumer_map_v2.json",
+                  "locator": "$.mappings[0]",
+                  "observed": false,
+                  "run_id": null,
+                  "collected_at": null,
+                  "validation": "UNVERIFIED"
+                }
+              ],
+              "verification_status": "POSSIBLE",
+              "observation_status": "STATIC_ONLY"
+            },
+            {
+              "src": "node:/velocity_smoother",
+              "dst": "topic:/cmd_vel",
+              "kind": "node_publishes_topic",
+              "confidence": 1.0,
+              "evidence_source": "week5_live_ros_graph",
+              "inference_method": "explicit",
+              "evidence": [
+                {
+                  "evidence_id": "ev:RUNTIME_ROS_GRAPH:/home/swubom/ros2_sbom_project/experiments/week8/euna/e2_e3_revalidation/inputs/E3/run_03/runtime_graph_filtered.json:::$.nodes[24].publishers[1]:node:/velocity_smoother:topic:/cmd_vel",
+                  "type": "RUNTIME_ROS_GRAPH",
+                  "artifact": "/home/swubom/ros2_sbom_project/experiments/week8/euna/e2_e3_revalidation/inputs/E3/run_03/runtime_graph_filtered.json",
+                  "locator": "$.nodes[24].publishers[1]",
+                  "observed": true,
+                  "run_id": null,
+                  "collected_at": null,
+                  "validation": "VERIFIED"
+                }
+              ],
+              "verification_status": "CONFIRMED",
+              "observation_status": "RUNTIME_ONLY"
+            }
+          ],
+          "path_confidence": 0.95,
+          "distance": 3,
+          "inferred_only": false,
+          "evidence_status": "POSSIBLE"
+        },
+        "alternative_paths": [
+          {
+            "target_interface": "/cmd_vel",
+            "interface_kind": "topic",
+            "nodes": [
+              "finding:nav2_bringup:hash_mismatch@13756c",
+              "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+              "node:/velocity_smoother",
+              "topic:/bond",
+              "node:/behavior_server",
+              "topic:/cmd_vel"
+            ],
+            "edges": [
+              {
+                "src": "finding:nav2_bringup:hash_mismatch@13756c",
+                "dst": "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+                "kind": "finding_affects_file",
+                "confidence": 0.95,
+                "evidence_source": "stage4_affected_files",
+                "inference_method": "explicit",
+                "evidence": [
+                  {
+                    "evidence_id": "ev:stage4:/home/swubom/ros2_sbom_project/experiments/week8/euna/e2_e3_revalidation/source/E3/run_03/integrity/scan_run/stage4_findings.json:$.findings[0].affected_files[0]::finding:nav2_bringup:hash_mismatch@13756c:file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+                    "type": "STAGE4_FINDING",
+                    "artifact": "/home/swubom/ros2_sbom_project/experiments/week8/euna/e2_e3_revalidation/source/E3/run_03/integrity/scan_run/stage4_findings.json",
+                    "locator": "$.findings[0].affected_files[0]",
+                    "observed": false,
+                    "run_id": null,
+                    "collected_at": null,
+                    "validation": "VERIFIED"
+                  }
+                ],
+                "verification_status": "CONFIRMED",
+                "observation_status": "NOT_ASSESSED"
+              },
+              {
+                "src": "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+                "dst": "node:/velocity_smoother",
+                "kind": "configuration_consumed_by_node",
+                "confidence": 1.0,
+                "evidence_source": "experiments/week8/euna/e2_e3_revalidation/source/E3/run_03/runtime/applied_config.json",
+                "inference_method": "explicit",
+                "evidence": [
+                  {
+                    "evidence_id": "ev:STATIC_LAUNCH_CONFIG:/home/swubom/ros2_sbom_project/experiments/week8/euna/e2_e3_revalidation/inputs/E3/run_03/artifact_consumer_map_v2.json:::$.mappings[0]:file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml:node:/velocity_smoother",
+                    "type": "STATIC_LAUNCH_CONFIG",
+                    "artifact": "/home/swubom/ros2_sbom_project/experiments/week8/euna/e2_e3_revalidation/inputs/E3/run_03/artifact_consumer_map_v2.json",
+                    "locator": "$.mappings[0]",
+                    "observed": false,
+                    "run_id": null,
+                    "collected_at": null,
+                    "validation": "UNVERIFIED"
+                  }
+                ],
+                "verification_status": "POSSIBLE",
+                "observation_status": "STATIC_ONLY"
+              },
+              {
+                "src": "node:/velocity_smoother",
+                "dst": "topic:/bond",
+                "kind": "node_publishes_topic",
+                "confidence": 1.0,
+                "evidence_source": "week5_live_ros_graph",
+                "inference_method": "explicit",
+                "evidence": [
+                  {
+                    "evidence_id": "ev:RUNTIME_ROS_GRAPH:/home/swubom/ros2_sbom_project/experiments/week8/euna/e2_e3_revalidation/inputs/E3/run_03/runtime_graph_filtered.json:::$.nodes[24].publishers[0]:node:/velocity_smoother:topic:/bond",
+                    "type": "RUNTIME_ROS_GRAPH",
+                    "artifact": "/home/swubom/ros2_sbom_project/experiments/week8/euna/e2_e3_revalidation/inputs/E3/run_03/runtime_graph_filtered.json",
+                    "locator": "$.nodes[24].publishers[0]",
+                    "observed": true,
+                    "run_id": null,
+                    "collected_at": null,
+                    "validation": "VERIFIED"
+                  }
+                ],
+                "verification_status": "CONFIRMED",
+                "observation_status": "RUNTIME_ONLY"
+              },
+              {
+                "src": "topic:/bond",
+                "dst": "node:/behavior_server",
+                "kind": "topic_subscribed_by_node",
+                "confidence": 1.0,
+                "evidence_source": "week5_live_ros_graph",
+                "inference_method": "explicit",
+                "evidence": [
+                  {
+                    "evidence_id": "ev:RUNTIME_ROS_GRAPH:/home/swubom/ros2_sbom_project/experiments/week8/euna/e2_e3_revalidation/inputs/E3/run_03/runtime_graph_filtered.json:::$.nodes[1].subscribers[0]:node:/behavior_server:topic:/bond",
+                    "type": "RUNTIME_ROS_GRAPH",
+                    "artifact": "/home/swubom/ros2_sbom_project/experiments/week8/euna/e2_e3_revalidation/inputs/E3/run_03/runtime_graph_filtered.json",
+                    "locator": "$.nodes[1].subscribers[0]",
+                    "observed": true,
+                    "run_id": null,
+                    "collected_at": null,
+                    "validation": "VERIFIED"
+                  }
+                ],
+                "verification_status": "CONFIRMED",
+                "observation_status": "RUNTIME_ONLY"
+              },
+              {
+                "src": "node:/behavior_server",
+                "dst": "topic:/cmd_vel",
+                "kind": "node_publishes_topic",
+                "confidence": 1.0,
+                "evidence_source": "week5_live_ros_graph",
+                "inference_method": "explicit",
+                "evidence": [
+                  {
+                    "evidence_id": "ev:RUNTIME_ROS_GRAPH:/home/swubom/ros2_sbom_project/experiments/week8/euna/e2_e3_revalidation/inputs/E3/run_03/runtime_graph_filtered.json:::$.nodes[1].publishers[2]:node:/behavior_server:topic:/cmd_vel",
+                    "type": "RUNTIME_ROS_GRAPH",
+                    "artifact": "/home/swubom/ros2_sbom_project/experiments/week8/euna/e2_e3_revalidation/inputs/E3/run_03/runtime_graph_filtered.json",
+                    "locator": "$.nodes[1].publishers[2]",
+                    "observed": true,
+                    "run_id": null,
+                    "collected_at": null,
+                    "validation": "VERIFIED"
+                  }
+                ],
+                "verification_status": "CONFIRMED",
+                "observation_status": "RUNTIME_ONLY"
+              }
+            ],
+            "path_confidence": 0.95,
+            "distance": 5,
+            "inferred_only": false,
+            "evidence_status": "POSSIBLE"
+          },
+          {
+            "target_interface": "/cmd_vel_nav",
+            "interface_kind": "topic",
+            "nodes": [
+              "finding:nav2_bringup:hash_mismatch@13756c",
+              "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+              "node:/velocity_smoother",
+              "topic:/bond",
+              "node:/controller_server",
+              "topic:/cmd_vel_nav"
+            ],
+            "edges": [
+              {
+                "src": "finding:nav2_bringup:hash_mismatch@13756c",
+                "dst": "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+                "kind": "finding_affects_file",
+                "confidence": 0.95,
+                "evidence_source": "stage4_affected_files",
+                "inference_method": "explicit",
+                "evidence": [
+                  {
+                    "evidence_id": "ev:stage4:/home/swubom/ros2_sbom_project/experiments/week8/euna/e2_e3_revalidation/source/E3/run_03/integrity/scan_run/stage4_findings.json:$.findings[0].affected_files[0]::finding:nav2_bringup:hash_mismatch@13756c:file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+                    "type": "STAGE4_FINDING",
+                    "artifact": "/home/swubom/ros2_sbom_project/experiments/week8/euna/e2_e3_revalidation/source/E3/run_03/integrity/scan_run/stage4_findings.json",
+                    "locator": "$.findings[0].affected_files[0]",
+                    "observed": false,
+                    "run_id": null,
+                    "collected_at": null,
+                    "validation": "VERIFIED"
+                  }
+                ],
+                "verification_status": "CONFIRMED",
+                "observation_status": "NOT_ASSESSED"
+              },
+              {
+                "src": "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+                "dst": "node:/velocity_smoother",
+                "kind": "configuration_consumed_by_node",
+                "confidence": 1.0,
+                "evidence_source": "experiments/week8/euna/e2_e3_revalidation/source/E3/run_03/runtime/applied_config.json",
+                "inference_method": "explicit",
+                "evidence": [
+                  {
+                    "evidence_id": "ev:STATIC_LAUNCH_CONFIG:/home/swubom/ros2_sbom_project/experiments/week8/euna/e2_e3_revalidation/inputs/E3/run_03/artifact_consumer_map_v2.json:::$.mappings[0]:file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml:node:/velocity_smoother",
+                    "type": "STATIC_LAUNCH_CONFIG",
+                    "artifact": "/home/swubom/ros2_sbom_project/experiments/week8/euna/e2_e3_revalidation/inputs/E3/run_03/artifact_consumer_map_v2.json",
+                    "locator": "$.mappings[0]",
+                    "observed": false,
+                    "run_id": null,
+                    "collected_at": null,
+                    "validation": "UNVERIFIED"
+                  }
+                ],
+                "verification_status": "POSSIBLE",
+                "observation_status": "STATIC_ONLY"
+              },
+              {
+                "src": "node:/velocity_smoother",
+                "dst": "topic:/bond",
+                "kind": "node_publishes_topic",
+                "confidence": 1.0,
+                "evidence_source": "week5_live_ros_graph",
+                "inference_method": "explicit",
+                "evidence": [
+                  {
+                    "evidence_id": "ev:RUNTIME_ROS_GRAPH:/home/swubom/ros2_sbom_project/experiments/week8/euna/e2_e3_revalidation/inputs/E3/run_03/runtime_graph_filtered.json:::$.nodes[24].publishers[0]:node:/velocity_smoother:topic:/bond",
+                    "type": "RUNTIME_ROS_GRAPH",
+                    "artifact": "/home/swubom/ros2_sbom_project/experiments/week8/euna/e2_e3_revalidation/inputs/E3/run_03/runtime_graph_filtered.json",
+                    "locator": "$.nodes[24].publishers[0]",
+                    "observed": true,
+                    "run_id": null,
+                    "collected_at": null,
+                    "validation": "VERIFIED"
+                  }
+                ],
+                "verification_status": "CONFIRMED",
+                "observation_status": "RUNTIME_ONLY"
+              },
+              {
+                "src": "topic:/bond",
+                "dst": "node:/controller_server",
+                "kind": "topic_subscribed_by_node",
+                "confidence": 1.0,
+                "evidence_source": "week5_live_ros_graph",
+                "inference_method": "explicit",
+                "evidence": [
+                  {
+                    "evidence_id": "ev:RUNTIME_ROS_GRAPH:/home/swubom/ros2_sbom_project/experiments/week8/euna/e2_e3_revalidation/inputs/E3/run_03/runtime_graph_filtered.json:::$.nodes[5].subscribers[0]:node:/controller_server:topic:/bond",
+                    "type": "RUNTIME_ROS_GRAPH",
+                    "artifact": "/home/swubom/ros2_sbom_project/experiments/week8/euna/e2_e3_revalidation/inputs/E3/run_03/runtime_graph_filtered.json",
+                    "locator": "$.nodes[5].subscribers[0]",
+                    "observed": true,
+                    "run_id": null,
+                    "collected_at": null,
+                    "validation": "VERIFIED"
+                  }
+                ],
+                "verification_status": "CONFIRMED",
+                "observation_status": "RUNTIME_ONLY"
+              },
+              {
+                "src": "node:/controller_server",
+                "dst": "topic:/cmd_vel_nav",
+                "kind": "node_publishes_topic",
+                "confidence": 1.0,
+                "evidence_source": "week5_live_ros_graph",
+                "inference_method": "explicit",
+                "evidence": [
+                  {
+                    "evidence_id": "ev:RUNTIME_ROS_GRAPH:/home/swubom/ros2_sbom_project/experiments/week8/euna/e2_e3_revalidation/inputs/E3/run_03/runtime_graph_filtered.json:::$.nodes[5].publishers[1]:node:/controller_server:topic:/cmd_vel_nav",
+                    "type": "RUNTIME_ROS_GRAPH",
+                    "artifact": "/home/swubom/ros2_sbom_project/experiments/week8/euna/e2_e3_revalidation/inputs/E3/run_03/runtime_graph_filtered.json",
+                    "locator": "$.nodes[5].publishers[1]",
+                    "observed": true,
+                    "run_id": null,
+                    "collected_at": null,
+                    "validation": "VERIFIED"
+                  }
+                ],
+                "verification_status": "CONFIRMED",
+                "observation_status": "RUNTIME_ONLY"
+              }
+            ],
+            "path_confidence": 0.95,
+            "distance": 5,
+            "inferred_only": false,
+            "evidence_status": "POSSIBLE"
+          }
+        ],
+        "analysis_limitations": [],
+        "evidence_status": "POSSIBLE"
+      },
+      {
+        "report_id": "nav2_bringup:modified_known_package@13756c",
+        "finding_id": "modified_known_package",
+        "package_name": "nav2_bringup",
+        "severity": "critical",
+        "finding_confidence": 0.98,
+        "impact_status": "critical_interface_reachable",
+        "impact_score": 0.9604,
+        "risk_band": "critical",
+        "factor": {
+          "severity_weight": 1.0,
+          "finding_confidence": 0.98,
+          "criticality_weight": 1.0,
+          "path_confidence": 0.98,
+          "distance": 3,
+          "distance_decay": 1.0,
+          "impact_score": 0.9604
+        },
+        "best_path": {
+          "target_interface": "/cmd_vel",
+          "interface_kind": "topic",
+          "nodes": [
+            "finding:nav2_bringup:modified_known_package@13756c",
+            "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+            "node:/velocity_smoother",
+            "topic:/cmd_vel"
+          ],
+          "edges": [
+            {
+              "src": "finding:nav2_bringup:modified_known_package@13756c",
+              "dst": "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+              "kind": "finding_affects_file",
+              "confidence": 0.98,
+              "evidence_source": "stage4_affected_files",
+              "inference_method": "explicit",
+              "evidence": [
+                {
+                  "evidence_id": "ev:stage4:/home/swubom/ros2_sbom_project/experiments/week8/euna/e2_e3_revalidation/source/E3/run_03/integrity/scan_run/stage4_findings.json:$.findings[1].affected_files[0]::finding:nav2_bringup:modified_known_package@13756c:file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+                  "type": "STAGE4_FINDING",
+                  "artifact": "/home/swubom/ros2_sbom_project/experiments/week8/euna/e2_e3_revalidation/source/E3/run_03/integrity/scan_run/stage4_findings.json",
+                  "locator": "$.findings[1].affected_files[0]",
+                  "observed": false,
+                  "run_id": null,
+                  "collected_at": null,
+                  "validation": "VERIFIED"
+                }
+              ],
+              "verification_status": "CONFIRMED",
+              "observation_status": "NOT_ASSESSED"
+            },
+            {
+              "src": "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+              "dst": "node:/velocity_smoother",
+              "kind": "configuration_consumed_by_node",
+              "confidence": 1.0,
+              "evidence_source": "experiments/week8/euna/e2_e3_revalidation/source/E3/run_03/runtime/applied_config.json",
+              "inference_method": "explicit",
+              "evidence": [
+                {
+                  "evidence_id": "ev:STATIC_LAUNCH_CONFIG:/home/swubom/ros2_sbom_project/experiments/week8/euna/e2_e3_revalidation/inputs/E3/run_03/artifact_consumer_map_v2.json:::$.mappings[0]:file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml:node:/velocity_smoother",
+                  "type": "STATIC_LAUNCH_CONFIG",
+                  "artifact": "/home/swubom/ros2_sbom_project/experiments/week8/euna/e2_e3_revalidation/inputs/E3/run_03/artifact_consumer_map_v2.json",
+                  "locator": "$.mappings[0]",
+                  "observed": false,
+                  "run_id": null,
+                  "collected_at": null,
+                  "validation": "UNVERIFIED"
+                }
+              ],
+              "verification_status": "POSSIBLE",
+              "observation_status": "STATIC_ONLY"
+            },
+            {
+              "src": "node:/velocity_smoother",
+              "dst": "topic:/cmd_vel",
+              "kind": "node_publishes_topic",
+              "confidence": 1.0,
+              "evidence_source": "week5_live_ros_graph",
+              "inference_method": "explicit",
+              "evidence": [
+                {
+                  "evidence_id": "ev:RUNTIME_ROS_GRAPH:/home/swubom/ros2_sbom_project/experiments/week8/euna/e2_e3_revalidation/inputs/E3/run_03/runtime_graph_filtered.json:::$.nodes[24].publishers[1]:node:/velocity_smoother:topic:/cmd_vel",
+                  "type": "RUNTIME_ROS_GRAPH",
+                  "artifact": "/home/swubom/ros2_sbom_project/experiments/week8/euna/e2_e3_revalidation/inputs/E3/run_03/runtime_graph_filtered.json",
+                  "locator": "$.nodes[24].publishers[1]",
+                  "observed": true,
+                  "run_id": null,
+                  "collected_at": null,
+                  "validation": "VERIFIED"
+                }
+              ],
+              "verification_status": "CONFIRMED",
+              "observation_status": "RUNTIME_ONLY"
+            }
+          ],
+          "path_confidence": 0.98,
+          "distance": 3,
+          "inferred_only": false,
+          "evidence_status": "POSSIBLE"
+        },
+        "alternative_paths": [
+          {
+            "target_interface": "/cmd_vel",
+            "interface_kind": "topic",
+            "nodes": [
+              "finding:nav2_bringup:modified_known_package@13756c",
+              "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+              "node:/velocity_smoother",
+              "topic:/bond",
+              "node:/behavior_server",
+              "topic:/cmd_vel"
+            ],
+            "edges": [
+              {
+                "src": "finding:nav2_bringup:modified_known_package@13756c",
+                "dst": "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+                "kind": "finding_affects_file",
+                "confidence": 0.98,
+                "evidence_source": "stage4_affected_files",
+                "inference_method": "explicit",
+                "evidence": [
+                  {
+                    "evidence_id": "ev:stage4:/home/swubom/ros2_sbom_project/experiments/week8/euna/e2_e3_revalidation/source/E3/run_03/integrity/scan_run/stage4_findings.json:$.findings[1].affected_files[0]::finding:nav2_bringup:modified_known_package@13756c:file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+                    "type": "STAGE4_FINDING",
+                    "artifact": "/home/swubom/ros2_sbom_project/experiments/week8/euna/e2_e3_revalidation/source/E3/run_03/integrity/scan_run/stage4_findings.json",
+                    "locator": "$.findings[1].affected_files[0]",
+                    "observed": false,
+                    "run_id": null,
+                    "collected_at": null,
+                    "validation": "VERIFIED"
+                  }
+                ],
+                "verification_status": "CONFIRMED",
+                "observation_status": "NOT_ASSESSED"
+              },
+              {
+                "src": "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+                "dst": "node:/velocity_smoother",
+                "kind": "configuration_consumed_by_node",
+                "confidence": 1.0,
+                "evidence_source": "experiments/week8/euna/e2_e3_revalidation/source/E3/run_03/runtime/applied_config.json",
+                "inference_method": "explicit",
+                "evidence": [
+                  {
+                    "evidence_id": "ev:STATIC_LAUNCH_CONFIG:/home/swubom/ros2_sbom_project/experiments/week8/euna/e2_e3_revalidation/inputs/E3/run_03/artifact_consumer_map_v2.json:::$.mappings[0]:file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml:node:/velocity_smoother",
+                    "type": "STATIC_LAUNCH_CONFIG",
+                    "artifact": "/home/swubom/ros2_sbom_project/experiments/week8/euna/e2_e3_revalidation/inputs/E3/run_03/artifact_consumer_map_v2.json",
+                    "locator": "$.mappings[0]",
+                    "observed": false,
+                    "run_id": null,
+                    "collected_at": null,
+                    "validation": "UNVERIFIED"
+                  }
+                ],
+                "verification_status": "POSSIBLE",
+                "observation_status": "STATIC_ONLY"
+              },
+              {
+                "src": "node:/velocity_smoother",
+                "dst": "topic:/bond",
+                "kind": "node_publishes_topic",
+                "confidence": 1.0,
+                "evidence_source": "week5_live_ros_graph",
+                "inference_method": "explicit",
+                "evidence": [
+                  {
+                    "evidence_id": "ev:RUNTIME_ROS_GRAPH:/home/swubom/ros2_sbom_project/experiments/week8/euna/e2_e3_revalidation/inputs/E3/run_03/runtime_graph_filtered.json:::$.nodes[24].publishers[0]:node:/velocity_smoother:topic:/bond",
+                    "type": "RUNTIME_ROS_GRAPH",
+                    "artifact": "/home/swubom/ros2_sbom_project/experiments/week8/euna/e2_e3_revalidation/inputs/E3/run_03/runtime_graph_filtered.json",
+                    "locator": "$.nodes[24].publishers[0]",
+                    "observed": true,
+                    "run_id": null,
+                    "collected_at": null,
+                    "validation": "VERIFIED"
+                  }
+                ],
+                "verification_status": "CONFIRMED",
+                "observation_status": "RUNTIME_ONLY"
+              },
+              {
+                "src": "topic:/bond",
+                "dst": "node:/behavior_server",
+                "kind": "topic_subscribed_by_node",
+                "confidence": 1.0,
+                "evidence_source": "week5_live_ros_graph",
+                "inference_method": "explicit",
+                "evidence": [
+                  {
+                    "evidence_id": "ev:RUNTIME_ROS_GRAPH:/home/swubom/ros2_sbom_project/experiments/week8/euna/e2_e3_revalidation/inputs/E3/run_03/runtime_graph_filtered.json:::$.nodes[1].subscribers[0]:node:/behavior_server:topic:/bond",
+                    "type": "RUNTIME_ROS_GRAPH",
+                    "artifact": "/home/swubom/ros2_sbom_project/experiments/week8/euna/e2_e3_revalidation/inputs/E3/run_03/runtime_graph_filtered.json",
+                    "locator": "$.nodes[1].subscribers[0]",
+                    "observed": true,
+                    "run_id": null,
+                    "collected_at": null,
+                    "validation": "VERIFIED"
+                  }
+                ],
+                "verification_status": "CONFIRMED",
+                "observation_status": "RUNTIME_ONLY"
+              },
+              {
+                "src": "node:/behavior_server",
+                "dst": "topic:/cmd_vel",
+                "kind": "node_publishes_topic",
+                "confidence": 1.0,
+                "evidence_source": "week5_live_ros_graph",
+                "inference_method": "explicit",
+                "evidence": [
+                  {
+                    "evidence_id": "ev:RUNTIME_ROS_GRAPH:/home/swubom/ros2_sbom_project/experiments/week8/euna/e2_e3_revalidation/inputs/E3/run_03/runtime_graph_filtered.json:::$.nodes[1].publishers[2]:node:/behavior_server:topic:/cmd_vel",
+                    "type": "RUNTIME_ROS_GRAPH",
+                    "artifact": "/home/swubom/ros2_sbom_project/experiments/week8/euna/e2_e3_revalidation/inputs/E3/run_03/runtime_graph_filtered.json",
+                    "locator": "$.nodes[1].publishers[2]",
+                    "observed": true,
+                    "run_id": null,
+                    "collected_at": null,
+                    "validation": "VERIFIED"
+                  }
+                ],
+                "verification_status": "CONFIRMED",
+                "observation_status": "RUNTIME_ONLY"
+              }
+            ],
+            "path_confidence": 0.98,
+            "distance": 5,
+            "inferred_only": false,
+            "evidence_status": "POSSIBLE"
+          },
+          {
+            "target_interface": "/cmd_vel_nav",
+            "interface_kind": "topic",
+            "nodes": [
+              "finding:nav2_bringup:modified_known_package@13756c",
+              "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+              "node:/velocity_smoother",
+              "topic:/bond",
+              "node:/controller_server",
+              "topic:/cmd_vel_nav"
+            ],
+            "edges": [
+              {
+                "src": "finding:nav2_bringup:modified_known_package@13756c",
+                "dst": "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+                "kind": "finding_affects_file",
+                "confidence": 0.98,
+                "evidence_source": "stage4_affected_files",
+                "inference_method": "explicit",
+                "evidence": [
+                  {
+                    "evidence_id": "ev:stage4:/home/swubom/ros2_sbom_project/experiments/week8/euna/e2_e3_revalidation/source/E3/run_03/integrity/scan_run/stage4_findings.json:$.findings[1].affected_files[0]::finding:nav2_bringup:modified_known_package@13756c:file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+                    "type": "STAGE4_FINDING",
+                    "artifact": "/home/swubom/ros2_sbom_project/experiments/week8/euna/e2_e3_revalidation/source/E3/run_03/integrity/scan_run/stage4_findings.json",
+                    "locator": "$.findings[1].affected_files[0]",
+                    "observed": false,
+                    "run_id": null,
+                    "collected_at": null,
+                    "validation": "VERIFIED"
+                  }
+                ],
+                "verification_status": "CONFIRMED",
+                "observation_status": "NOT_ASSESSED"
+              },
+              {
+                "src": "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+                "dst": "node:/velocity_smoother",
+                "kind": "configuration_consumed_by_node",
+                "confidence": 1.0,
+                "evidence_source": "experiments/week8/euna/e2_e3_revalidation/source/E3/run_03/runtime/applied_config.json",
+                "inference_method": "explicit",
+                "evidence": [
+                  {
+                    "evidence_id": "ev:STATIC_LAUNCH_CONFIG:/home/swubom/ros2_sbom_project/experiments/week8/euna/e2_e3_revalidation/inputs/E3/run_03/artifact_consumer_map_v2.json:::$.mappings[0]:file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml:node:/velocity_smoother",
+                    "type": "STATIC_LAUNCH_CONFIG",
+                    "artifact": "/home/swubom/ros2_sbom_project/experiments/week8/euna/e2_e3_revalidation/inputs/E3/run_03/artifact_consumer_map_v2.json",
+                    "locator": "$.mappings[0]",
+                    "observed": false,
+                    "run_id": null,
+                    "collected_at": null,
+                    "validation": "UNVERIFIED"
+                  }
+                ],
+                "verification_status": "POSSIBLE",
+                "observation_status": "STATIC_ONLY"
+              },
+              {
+                "src": "node:/velocity_smoother",
+                "dst": "topic:/bond",
+                "kind": "node_publishes_topic",
+                "confidence": 1.0,
+                "evidence_source": "week5_live_ros_graph",
+                "inference_method": "explicit",
+                "evidence": [
+                  {
+                    "evidence_id": "ev:RUNTIME_ROS_GRAPH:/home/swubom/ros2_sbom_project/experiments/week8/euna/e2_e3_revalidation/inputs/E3/run_03/runtime_graph_filtered.json:::$.nodes[24].publishers[0]:node:/velocity_smoother:topic:/bond",
+                    "type": "RUNTIME_ROS_GRAPH",
+                    "artifact": "/home/swubom/ros2_sbom_project/experiments/week8/euna/e2_e3_revalidation/inputs/E3/run_03/runtime_graph_filtered.json",
+                    "locator": "$.nodes[24].publishers[0]",
+                    "observed": true,
+                    "run_id": null,
+                    "collected_at": null,
+                    "validation": "VERIFIED"
+                  }
+                ],
+                "verification_status": "CONFIRMED",
+                "observation_status": "RUNTIME_ONLY"
+              },
+              {
+                "src": "topic:/bond",
+                "dst": "node:/controller_server",
+                "kind": "topic_subscribed_by_node",
+                "confidence": 1.0,
+                "evidence_source": "week5_live_ros_graph",
+                "inference_method": "explicit",
+                "evidence": [
+                  {
+                    "evidence_id": "ev:RUNTIME_ROS_GRAPH:/home/swubom/ros2_sbom_project/experiments/week8/euna/e2_e3_revalidation/inputs/E3/run_03/runtime_graph_filtered.json:::$.nodes[5].subscribers[0]:node:/controller_server:topic:/bond",
+                    "type": "RUNTIME_ROS_GRAPH",
+                    "artifact": "/home/swubom/ros2_sbom_project/experiments/week8/euna/e2_e3_revalidation/inputs/E3/run_03/runtime_graph_filtered.json",
+                    "locator": "$.nodes[5].subscribers[0]",
+                    "observed": true,
+                    "run_id": null,
+                    "collected_at": null,
+                    "validation": "VERIFIED"
+                  }
+                ],
+                "verification_status": "CONFIRMED",
+                "observation_status": "RUNTIME_ONLY"
+              },
+              {
+                "src": "node:/controller_server",
+                "dst": "topic:/cmd_vel_nav",
+                "kind": "node_publishes_topic",
+                "confidence": 1.0,
+                "evidence_source": "week5_live_ros_graph",
+                "inference_method": "explicit",
+                "evidence": [
+                  {
+                    "evidence_id": "ev:RUNTIME_ROS_GRAPH:/home/swubom/ros2_sbom_project/experiments/week8/euna/e2_e3_revalidation/inputs/E3/run_03/runtime_graph_filtered.json:::$.nodes[5].publishers[1]:node:/controller_server:topic:/cmd_vel_nav",
+                    "type": "RUNTIME_ROS_GRAPH",
+                    "artifact": "/home/swubom/ros2_sbom_project/experiments/week8/euna/e2_e3_revalidation/inputs/E3/run_03/runtime_graph_filtered.json",
+                    "locator": "$.nodes[5].publishers[1]",
+                    "observed": true,
+                    "run_id": null,
+                    "collected_at": null,
+                    "validation": "VERIFIED"
+                  }
+                ],
+                "verification_status": "CONFIRMED",
+                "observation_status": "RUNTIME_ONLY"
+              }
+            ],
+            "path_confidence": 0.98,
+            "distance": 5,
+            "inferred_only": false,
+            "evidence_status": "POSSIBLE"
+          }
+        ],
+        "analysis_limitations": [],
+        "evidence_status": "POSSIBLE"
+      }
+    ]
+  },
+  "unmapped_findings": [],
+  "analysis_mode_legacy": "hybrid",
+  "analysis_mode_evidence": {
+    "reported_analysis_mode": "runtime_observed_only",
+    "recommended_analysis_mode": "runtime_observed_only",
+    "consistent": true,
+    "runtime_nodes_observed": 26,
+    "static_interface_evidence_edges": 0,
+    "provenance_linked": true,
+    "reasons": [
+      "정적 인터페이스 근거 엣지 0 (source_call·inferred·type_inferred 모두 0) → hybrid 조건 ② 미충족"
+    ]
+  }
+}

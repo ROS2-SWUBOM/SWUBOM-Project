@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-11-25T03:12:03.006932+00:00",
+  "analysis_mode": "static_metadata_only",
+  "input_provenance": {
+    "stage2_sha256": "531fc0e18ff589764ea8c354b581c2af24253a25d5f688e2ade99513e9ae36be",
+    "stage4_sha256": "92fda10169627fef9cdfaf82342667d70d8ed3c4aef21f6fb16ca52aba2b7117",
+    "critical_config_sha256": "e42f99ef373adb59cd7d12cb27df10d5ed54df78a2386b8f903ef001a1b484ca",
+    "node_package_map_sha256": null,
+    "effective_remappings_sha256": null,
+    "reconciliation_scope_sha256": null,
+    "artifact_consumer_map_sha256": null,
+    "artifact_region_map_sha256": null,
+    "runtime_graph_sha256": null,
+    "runtime_capture": null,
+    "dependency_traversal": "finding_scoped"
+  },
+  "coverage": {
+    "total_findings": 0,
+    "findings_mapped_to_file": 0,
+    "findings_mapped_to_package_only": 0,
+    "packages_in_graph": 1,
+    "runtime_nodes_observed": 0,
+    "explicit_interface_edges": 0,
+    "inferred_interface_edges": 0,
+    "source_call_interface_edges": 0,
+    "type_inferred_interface_edges": 0,
+    "unresolved_type_only_interfaces": 0,
+    "unresolved_param_default_topics": 0
+  },
+  "graph_summary": {
+    "node_count": 1,
+    "edge_count": 0
+  },
+  "analysis_limitations": [
+    "static analysis cannot observe runtime-generated interfaces"
+  ],
+  "package_classification": {
+    "analyzed_packages": 0,
+    "reachable_packages": 0,
+    "unreachable_packages": 0,
+    "unknown_packages": 0
+  },
+  "packages": {},
+  "unmapped_findings": [],
+  "analysis_mode_legacy": "static",
+  "analysis_mode_evidence": {
+    "reported_analysis_mode": "static_metadata_only",
+    "recommended_analysis_mode": "static_metadata_only",
+    "consistent": true,
+    "runtime_nodes_observed": 0,
+    "static_interface_evidence_edges": 0,
+    "provenance_linked": false,
+    "reasons": [
+      "runtime_nodes_observed = 0, 소스 추출 근거 0"
+    ]
+  }
+}

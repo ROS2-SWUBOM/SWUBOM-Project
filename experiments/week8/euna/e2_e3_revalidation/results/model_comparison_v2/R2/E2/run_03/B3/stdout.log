@@ -1,0 +1,5 @@
+[경고 2건]
+  ! stage2: 'nav2_bringup' 권장 필드 'rosdep' 없음.
+  ! runtime_graph 없음 → static 모드. topic 연결이 launch/AST 추론에 의존하므로 confidence 가 낮아질 수 있음.
+Generated Stage 5 impact report: /home/swubom/ros2_sbom_project/experiments/week8/euna/e2_e3_revalidation/results/model_comparison_v2/R2/E2/run_03/B3/stage5.json
+Generated Stage 5 graph debug output: /home/swubom/ros2_sbom_project/experiments/week8/euna/e2_e3_revalidation/results/model_comparison_v2/R2/E2/run_03/B3/graph.json

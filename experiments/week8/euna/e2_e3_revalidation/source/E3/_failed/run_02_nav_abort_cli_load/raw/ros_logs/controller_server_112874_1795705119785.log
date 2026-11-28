@@ -1,0 +1,102 @@
+[INFO] [1795705119.981988825] [controller_server]: 
+	controller_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1795705119.983245685] [controller_server]: Creating controller server
+[INFO] [1795705120.044519300] [local_costmap.local_costmap]: 
+	local_costmap lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1795705120.044853523] [local_costmap.local_costmap]: Creating Costmap
+[INFO] [1795705120.093262406] [controller_server]: Configuring controller interface
+[INFO] [1795705120.093683983] [controller_server]: getting goal checker plugins..
+[INFO] [1795705120.093976950] [controller_server]: Controller frequency set to 20.0000Hz
+[INFO] [1795705120.094004091] [local_costmap.local_costmap]: Configuring
+[INFO] [1795705120.102516308] [local_costmap.local_costmap]: Using plugin "voxel_layer"
+[INFO] [1795705120.104403971] [local_costmap.local_costmap]: Subscribed to Topics: scan
+[INFO] [1795705120.116726930] [local_costmap.local_costmap]: Initialized plugin "voxel_layer"
+[INFO] [1795705120.116841944] [local_costmap.local_costmap]: Using plugin "inflation_layer"
+[INFO] [1795705120.118015465] [local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[INFO] [1795705120.133312254] [controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[INFO] [1795705120.134100014] [controller_server]: Created goal checker : general_goal_checker of type nav2_controller::SimpleGoalChecker
+[INFO] [1795705120.135255771] [controller_server]: Controller Server has general_goal_checker  goal checkers available.
+[INFO] [1795705120.136020238] [controller_server]: Created controller : FollowPath of type dwb_core::DWBLocalPlanner
+[INFO] [1795705120.136562089] [controller_server]: Setting transform_tolerance to 0.200000
+[INFO] [1795705120.150478106] [controller_server]: Using critic "RotateToGoal" (dwb_critics::RotateToGoalCritic)
+[INFO] [1795705120.151153868] [controller_server]: Critic plugin initialized
+[INFO] [1795705120.151375151] [controller_server]: Using critic "Oscillation" (dwb_critics::OscillationCritic)
+[INFO] [1795705120.152385416] [controller_server]: Critic plugin initialized
+[INFO] [1795705120.152643818] [controller_server]: Using critic "BaseObstacle" (dwb_critics::BaseObstacleCritic)
+[INFO] [1795705120.153021573] [controller_server]: Critic plugin initialized
+[INFO] [1795705120.153221557] [controller_server]: Using critic "GoalAlign" (dwb_critics::GoalAlignCritic)
+[INFO] [1795705120.153822598] [controller_server]: Critic plugin initialized
+[INFO] [1795705120.153990913] [controller_server]: Using critic "PathAlign" (dwb_critics::PathAlignCritic)
+[INFO] [1795705120.154705526] [controller_server]: Critic plugin initialized
+[INFO] [1795705120.154905409] [controller_server]: Using critic "PathDist" (dwb_critics::PathDistCritic)
+[INFO] [1795705120.155528322] [controller_server]: Critic plugin initialized
+[INFO] [1795705120.155951171] [controller_server]: Using critic "GoalDist" (dwb_critics::GoalDistCritic)
+[INFO] [1795705120.156584964] [controller_server]: Critic plugin initialized
+[INFO] [1795705120.156607927] [controller_server]: Controller Server has FollowPath  controllers available.
+[INFO] [1795705120.673437767] [controller_server]: Activating
+[INFO] [1795705120.673499112] [local_costmap.local_costmap]: Activating
+[INFO] [1795705120.673507197] [local_costmap.local_costmap]: Checking transform
+[INFO] [1795705120.673539146] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1795705121.173988540] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1795705121.673690409] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1795705122.174069417] [local_costmap.local_costmap]: start
+[INFO] [1795705122.376145614] [controller_server]: Creating bond (controller_server) to lifecycle manager.
+[INFO] [1795705168.633684025] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 44.702 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1795705175.064182231] [controller_server]: Received a goal, begin computing control effort.
+[WARN] [1795705175.064287818] [controller_server]: No goal checker was specified in parameter 'current_goal_checker'. Server will use only plugin loaded general_goal_checker . This warning will appear once.
+[INFO] [1795705176.114974063] [controller_server]: Passing new path to controller.
+[INFO] [1795705177.114498226] [controller_server]: Passing new path to controller.
+[INFO] [1795705178.164568362] [controller_server]: Passing new path to controller.
+[INFO] [1795705179.165286599] [controller_server]: Passing new path to controller.
+[INFO] [1795705180.214803925] [controller_server]: Passing new path to controller.
+[INFO] [1795705181.214652389] [controller_server]: Passing new path to controller.
+[INFO] [1795705182.265091131] [controller_server]: Passing new path to controller.
+[INFO] [1795705183.265213813] [controller_server]: Passing new path to controller.
+[INFO] [1795705184.264856971] [controller_server]: Passing new path to controller.
+[INFO] [1795705185.314664124] [controller_server]: Passing new path to controller.
+[INFO] [1795705186.314622411] [controller_server]: Passing new path to controller.
+[WARN] [1795705196.786178590] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[ERROR] [1795705196.856886319] [tf_help]: Transform data too old when converting from odom to map
+[ERROR] [1795705196.856942053] [tf_help]: Data time: 63s 980000000ns, Transform time: 63s 703000000ns
+[WARN] [1795705196.856984512] [controller_server]: Unable to transform robot pose into global plan's frame
+[ERROR] [1795705196.911407692] [tf_help]: Transform data too old when converting from odom to map
+[ERROR] [1795705196.911489324] [tf_help]: Data time: 64s 150000000ns, Transform time: 63s 703000000ns
+[WARN] [1795705196.911518399] [controller_server]: Unable to transform robot pose into global plan's frame
+[ERROR] [1795705196.962516148] [tf_help]: Transform data too old when converting from odom to map
+[ERROR] [1795705196.962536566] [tf_help]: Data time: 64s 354000000ns, Transform time: 63s 703000000ns
+[WARN] [1795705196.962550552] [controller_server]: Unable to transform robot pose into global plan's frame
+[ERROR] [1795705196.962570549] [controller_server]: Controller patience exceeded
+[WARN] [1795705196.962614531] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[INFO] [1795705197.115693951] [controller_server]: Received a goal, begin computing control effort.
+[ERROR] [1795705197.115907359] [tf_help]: Transform data too old when converting from odom to map
+[ERROR] [1795705197.116016072] [tf_help]: Data time: 64s 524000000ns, Transform time: 63s 703000000ns
+[WARN] [1795705197.116043383] [controller_server]: Unable to transform robot pose into global plan's frame
+[INFO] [1795705197.155466687] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[INFO] [1795705197.218295085] [controller_server]: Passing new path to controller.
+[ERROR] [1795705197.218442400] [tf_help]: Transform data too old when converting from odom to map
+[ERROR] [1795705197.218461906] [tf_help]: Data time: 64s 592000000ns, Transform time: 63s 703000000ns
+[WARN] [1795705197.218481613] [controller_server]: Unable to transform robot pose into global plan's frame
+[WARN] [1795705197.218619671] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[ERROR] [1795705197.218659144] [tf_help]: Transform data too old when converting from odom to map
+[ERROR] [1795705197.218676657] [tf_help]: Data time: 64s 592000000ns, Transform time: 63s 703000000ns
+[WARN] [1795705197.218686445] [controller_server]: Unable to transform robot pose into global plan's frame
+[ERROR] [1795705197.266674367] [tf_help]: Transform data too old when converting from odom to map
+[ERROR] [1795705197.266725733] [tf_help]: Data time: 64s 626000000ns, Transform time: 63s 703000000ns
+[WARN] [1795705197.266750930] [controller_server]: Unable to transform robot pose into global plan's frame
+[ERROR] [1795705197.316566734] [tf_help]: Transform data too old when converting from odom to map
+[ERROR] [1795705197.316597622] [tf_help]: Data time: 64s 660000000ns, Transform time: 63s 703000000ns
+[WARN] [1795705197.316908081] [controller_server]: Unable to transform robot pose into global plan's frame
+[INFO] [1795705197.365987965] [controller_server]: Goal was canceled. Stopping the robot.
+[INFO] [1795705197.366029363] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[INFO] [1795705197.482788504] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [1795705197.482818800] [controller_server]: Running Nav2 LifecycleNode rcl preshutdown (controller_server)
+[INFO] [1795705197.482848105] [controller_server]: Deactivating
+[INFO] [1795705197.482868714] [local_costmap.local_costmap]: Deactivating
+[INFO] [1795705197.612352361] [controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[INFO] [1795705197.712991203] [controller_server]: Cleaning up
+[INFO] [1795705197.717716452] [local_costmap.local_costmap]: Cleaning up
+[INFO] [1795705197.741463679] [controller_server]: Destroying bond (controller_server) to lifecycle manager.

@@ -1,0 +1,4 @@
+case,cli_relations,collector_relations,cli_collector_matched,collector_missing,collector_extra,expected_crg_edges,actual_crg_edges,matched_crg_edges,missing_crg_edges,extra_crg_edges,evidence_pass,confirmed,runtime_only,package_bindings,binding_pass,input_hash_pass,shutdown_pass,execution_pass,result
+R1,2,2,2,0,0,3,3,3,0,0,3,3,3,2,True,True,True,True,PASS
+R2,2,2,2,0,0,2,2,2,0,0,2,2,2,2,True,True,True,True,PASS
+R3,2,2,2,0,0,2,2,2,0,0,2,2,2,2,True,True,True,True,PASS

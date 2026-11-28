@@ -1,0 +1,31 @@
+/planner_server
+  Subscribers:
+    /bond: bond/msg/Status
+    /clock: rosgraph_msgs/msg/Clock
+    /parameter_events: rcl_interfaces/msg/ParameterEvent
+  Publishers:
+    /bond: bond/msg/Status
+    /parameter_events: rcl_interfaces/msg/ParameterEvent
+    /plan: nav_msgs/msg/Path
+    /planner_server/transition_event: lifecycle_msgs/msg/TransitionEvent
+    /rosout: rcl_interfaces/msg/Log
+  Service Servers:
+    /is_path_valid: nav2_msgs/srv/IsPathValid
+    /planner_server/change_state: lifecycle_msgs/srv/ChangeState
+    /planner_server/describe_parameters: rcl_interfaces/srv/DescribeParameters
+    /planner_server/get_available_states: lifecycle_msgs/srv/GetAvailableStates
+    /planner_server/get_available_transitions: lifecycle_msgs/srv/GetAvailableTransitions
+    /planner_server/get_parameter_types: rcl_interfaces/srv/GetParameterTypes
+    /planner_server/get_parameters: rcl_interfaces/srv/GetParameters
+    /planner_server/get_state: lifecycle_msgs/srv/GetState
+    /planner_server/get_transition_graph: lifecycle_msgs/srv/GetAvailableTransitions
+    /planner_server/list_parameters: rcl_interfaces/srv/ListParameters
+    /planner_server/set_parameters: rcl_interfaces/srv/SetParameters
+    /planner_server/set_parameters_atomically: rcl_interfaces/srv/SetParametersAtomically
+  Service Clients:
+
+  Action Servers:
+    /compute_path_through_poses: nav2_msgs/action/ComputePathThroughPoses
+    /compute_path_to_pose: nav2_msgs/action/ComputePathToPose
+  Action Clients:
+

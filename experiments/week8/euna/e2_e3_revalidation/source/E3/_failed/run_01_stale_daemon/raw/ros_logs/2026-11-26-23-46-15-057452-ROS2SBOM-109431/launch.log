@@ -1,0 +1,44 @@
+1795704375.0591719 [INFO] [launch]: All log files can be found below /home/swubom/ros2_sbom_project/experiments/week8/seyeon/e2_e3_runtime_revalidation/E3/run_01/raw/ros_logs/2026-11-26-23-46-15-057452-ROS2SBOM-109431
+1795704375.0594058 [INFO] [launch]: Default logging verbosity is set to INFO
+1795704375.3174274 [INFO] [gzserver-1]: process started with pid [109445]
+1795704375.3175681 [INFO] [spawn_entity.py-2]: process started with pid [109447]
+1795704375.3176069 [INFO] [robot_state_publisher-3]: process started with pid [109449]
+1795704375.3177359 [INFO] [map_server-4]: process started with pid [109451]
+1795704375.3177757 [INFO] [amcl-5]: process started with pid [109453]
+1795704375.3178036 [INFO] [lifecycle_manager-6]: process started with pid [109455]
+1795704375.3178272 [INFO] [controller_server-7]: process started with pid [109460]
+1795704375.3178501 [INFO] [smoother_server-8]: process started with pid [109469]
+1795704375.3178709 [INFO] [planner_server-9]: process started with pid [109472]
+1795704375.3178923 [INFO] [behavior_server-10]: process started with pid [109475]
+1795704375.3179140 [INFO] [bt_navigator-11]: process started with pid [109477]
+1795704375.3179336 [INFO] [waypoint_follower-12]: process started with pid [109492]
+1795704375.3179531 [INFO] [velocity_smoother-13]: process started with pid [109537]
+1795704375.3179729 [INFO] [lifecycle_manager-14]: process started with pid [109548]
+1795704380.3026757 [INFO] [spawn_entity.py-2]: process has finished cleanly [pid 109447]
+1795704388.1263895 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+1795704388.1718962 [INFO] [lifecycle_manager-14]: sending signal 'SIGINT' to process[lifecycle_manager-14]
+1795704388.1770341 [INFO] [velocity_smoother-13]: sending signal 'SIGINT' to process[velocity_smoother-13]
+1795704388.1821213 [INFO] [waypoint_follower-12]: sending signal 'SIGINT' to process[waypoint_follower-12]
+1795704388.1867173 [INFO] [bt_navigator-11]: sending signal 'SIGINT' to process[bt_navigator-11]
+1795704388.1901433 [INFO] [behavior_server-10]: sending signal 'SIGINT' to process[behavior_server-10]
+1795704388.1925302 [ERROR] [velocity_smoother-13]: process has died [pid 109537, exit code -2, cmd '/opt/ros/humble/lib/nav2_velocity_smoother/velocity_smoother --ros-args --log-level info --ros-args -r __node:=velocity_smoother --params-file /tmp/launch_params_w26e9wib -r /tf:=tf -r /tf_static:=tf_static -r cmd_vel:=cmd_vel_nav -r cmd_vel_smoothed:=cmd_vel'].
+1795704388.1948941 [INFO] [planner_server-9]: sending signal 'SIGINT' to process[planner_server-9]
+1795704388.1987252 [INFO] [smoother_server-8]: sending signal 'SIGINT' to process[smoother_server-8]
+1795704388.2009499 [INFO] [controller_server-7]: sending signal 'SIGINT' to process[controller_server-7]
+1795704388.2080057 [INFO] [lifecycle_manager-6]: sending signal 'SIGINT' to process[lifecycle_manager-6]
+1795704388.2119792 [ERROR] [smoother_server-8]: process has died [pid 109469, exit code -2, cmd '/opt/ros/humble/lib/nav2_smoother/smoother_server --ros-args --log-level info --ros-args -r __node:=smoother_server --params-file /tmp/launch_params_w26e9wib -r /tf:=tf -r /tf_static:=tf_static'].
+1795704388.2136869 [INFO] [amcl-5]: sending signal 'SIGINT' to process[amcl-5]
+1795704388.2151382 [INFO] [map_server-4]: sending signal 'SIGINT' to process[map_server-4]
+1795704388.2154384 [ERROR] [lifecycle_manager-6]: process has died [pid 109455, exit code -2, cmd '/opt/ros/humble/lib/nav2_lifecycle_manager/lifecycle_manager --ros-args --log-level info --ros-args -r __node:=lifecycle_manager_localization --params-file /tmp/launch_params_fvbwp_eh --params-file /tmp/launch_params_6aakok5y --params-file /tmp/launch_params_rpasmjuu'].
+1795704388.2162232 [INFO] [robot_state_publisher-3]: sending signal 'SIGINT' to process[robot_state_publisher-3]
+1795704388.2170146 [INFO] [gzserver-1]: sending signal 'SIGINT' to process[gzserver-1]
+1795704388.2179663 [ERROR] [amcl-5]: process has died [pid 109453, exit code -2, cmd '/opt/ros/humble/lib/nav2_amcl/amcl --ros-args --log-level info --ros-args -r __node:=amcl --params-file /tmp/launch_params_8158ctg5 -r /tf:=tf -r /tf_static:=tf_static'].
+1795704388.2194221 [ERROR] [robot_state_publisher-3]: process has died [pid 109449, exit code -2, cmd '/opt/ros/humble/lib/robot_state_publisher/robot_state_publisher --ros-args -r __node:=robot_state_publisher -r __ns:=/ --params-file /tmp/launch_params_3nrbnutm -r /tf:=tf -r /tf_static:=tf_static'].
+1795704388.2196927 [ERROR] [map_server-4]: process has died [pid 109451, exit code -2, cmd '/opt/ros/humble/lib/nav2_map_server/map_server --ros-args --log-level info --ros-args -r __node:=map_server --params-file /tmp/launch_params_8158ctg5 -r /tf:=tf -r /tf_static:=tf_static'].
+1795704389.3693359 [INFO] [behavior_server-10]: process has finished cleanly [pid 109475]
+1795704389.4128361 [INFO] [waypoint_follower-12]: process has finished cleanly [pid 109492]
+1795704389.4272020 [INFO] [lifecycle_manager-14]: process has finished cleanly [pid 109548]
+1795704389.4304130 [INFO] [controller_server-7]: process has finished cleanly [pid 109460]
+1795704389.4438927 [INFO] [planner_server-9]: process has finished cleanly [pid 109472]
+1795704389.5028448 [INFO] [bt_navigator-11]: process has finished cleanly [pid 109477]
+1795704390.3428395 [INFO] [gzserver-1]: process has finished cleanly [pid 109445]

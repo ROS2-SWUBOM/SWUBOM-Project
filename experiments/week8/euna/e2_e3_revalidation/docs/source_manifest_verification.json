@@ -1,0 +1,102 @@
+{
+  "source_commit": "a9bdd4250f138c877debbd0c49873374a0b6e4ac",
+  "sealed_sha256": "21f6a890657da341a854efce403c895304a3ebc1a8f91f466348e720f2641380",
+  "runs": 6,
+  "passed_runs": 6,
+  "manifest_file_checks": 156,
+  "manifest_directory_checks": 18,
+  "errors": [],
+  "results": [
+    {
+      "scenario": "E2",
+      "run": "run_01",
+      "manifest_file_checks": 26,
+      "manifest_directory_checks": 3,
+      "mutation_checks": {
+        "original_matches_sealed": true,
+        "modified_matches_observed": true,
+        "modified_differs_original": true,
+        "recorded_restored_matches_original": true,
+        "restoration_flag": true
+      },
+      "errors": [],
+      "status": "PASS"
+    },
+    {
+      "scenario": "E2",
+      "run": "run_02",
+      "manifest_file_checks": 26,
+      "manifest_directory_checks": 3,
+      "mutation_checks": {
+        "original_matches_sealed": true,
+        "modified_matches_observed": true,
+        "modified_differs_original": true,
+        "recorded_restored_matches_original": true,
+        "restoration_flag": true
+      },
+      "errors": [],
+      "status": "PASS"
+    },
+    {
+      "scenario": "E2",
+      "run": "run_03",
+      "manifest_file_checks": 26,
+      "manifest_directory_checks": 3,
+      "mutation_checks": {
+        "original_matches_sealed": true,
+        "modified_matches_observed": true,
+        "modified_differs_original": true,
+        "recorded_restored_matches_original": true,
+        "restoration_flag": true
+      },
+      "errors": [],
+      "status": "PASS"
+    },
+    {
+      "scenario": "E3",
+      "run": "run_01",
+      "manifest_file_checks": 26,
+      "manifest_directory_checks": 3,
+      "mutation_checks": {
+        "original_matches_sealed": true,
+        "modified_matches_observed": true,
+        "modified_differs_original": true,
+        "recorded_restored_matches_original": true,
+        "restoration_flag": true
+      },
+      "errors": [],
+      "status": "PASS"
+    },
+    {
+      "scenario": "E3",
+      "run": "run_02",
+      "manifest_file_checks": 26,
+      "manifest_directory_checks": 3,
+      "mutation_checks": {
+        "original_matches_sealed": true,
+        "modified_matches_observed": true,
+        "modified_differs_original": true,
+        "recorded_restored_matches_original": true,
+        "restoration_flag": true
+      },
+      "errors": [],
+      "status": "PASS"
+    },
+    {
+      "scenario": "E3",
+      "run": "run_03",
+      "manifest_file_checks": 26,
+      "manifest_directory_checks": 3,
+      "mutation_checks": {
+        "original_matches_sealed": true,
+        "modified_matches_observed": true,
+        "modified_differs_original": true,
+        "recorded_restored_matches_original": true,
+        "restoration_flag": true
+      },
+      "errors": [],
+      "status": "PASS"
+    }
+  ],
+  "status": "PASS"
+}

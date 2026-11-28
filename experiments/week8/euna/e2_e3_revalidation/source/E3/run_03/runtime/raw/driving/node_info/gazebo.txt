@@ -1,0 +1,29 @@
+/gazebo
+  Subscribers:
+    /clock: rosgraph_msgs/msg/Clock
+    /parameter_events: rcl_interfaces/msg/ParameterEvent
+  Publishers:
+    /clock: rosgraph_msgs/msg/Clock
+    /parameter_events: rcl_interfaces/msg/ParameterEvent
+    /performance_metrics: gazebo_msgs/msg/PerformanceMetrics
+    /rosout: rcl_interfaces/msg/Log
+  Service Servers:
+    /delete_entity: gazebo_msgs/srv/DeleteEntity
+    /gazebo/describe_parameters: rcl_interfaces/srv/DescribeParameters
+    /gazebo/get_parameter_types: rcl_interfaces/srv/GetParameterTypes
+    /gazebo/get_parameters: rcl_interfaces/srv/GetParameters
+    /gazebo/list_parameters: rcl_interfaces/srv/ListParameters
+    /gazebo/set_parameters: rcl_interfaces/srv/SetParameters
+    /gazebo/set_parameters_atomically: rcl_interfaces/srv/SetParametersAtomically
+    /get_model_list: gazebo_msgs/srv/GetModelList
+    /pause_physics: std_srvs/srv/Empty
+    /reset_simulation: std_srvs/srv/Empty
+    /reset_world: std_srvs/srv/Empty
+    /spawn_entity: gazebo_msgs/srv/SpawnEntity
+    /unpause_physics: std_srvs/srv/Empty
+  Service Clients:
+
+  Action Servers:
+
+  Action Clients:
+

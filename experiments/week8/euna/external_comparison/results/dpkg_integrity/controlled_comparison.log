@@ -1,0 +1,115 @@
+INFO: === Stage 4 finding generation started ===
+INFO: Target packages: 1
+INFO: === Stage 4 completed ===
+INFO: Total findings: 0
+INFO: Output: /home/swubom/ros2_sbom_project/experiments/week8/euna/external_comparison/results/dpkg_integrity/controlled_comparison/D1/swubom/stage4_findings.json
+INFO: === Stage 4 finding generation started ===
+INFO: Target packages: 1
+INFO: [nav2_map_server] 2 finding(s): hash_mismatch, modified_known_package
+INFO: === Stage 4 completed ===
+INFO: Total findings: 2
+INFO: Output: /home/swubom/ros2_sbom_project/experiments/week8/euna/external_comparison/results/dpkg_integrity/controlled_comparison/D2/swubom/stage4_findings.json
+INFO: === Stage 4 finding generation started ===
+INFO: Target packages: 1
+INFO: [nav2_map_server] 2 finding(s): hash_mismatch, modified_known_package
+INFO: === Stage 4 completed ===
+INFO: Total findings: 2
+INFO: Output: /home/swubom/ros2_sbom_project/experiments/week8/euna/external_comparison/results/dpkg_integrity/controlled_comparison/D3/swubom/stage4_findings.json
+INFO: === Stage 4 finding generation started ===
+INFO: Target packages: 1
+INFO: === Stage 4 completed ===
+INFO: Total findings: 0
+INFO: Output: /home/swubom/ros2_sbom_project/experiments/week8/euna/external_comparison/results/dpkg_integrity/controlled_comparison/D4/swubom/stage4_findings.json
+
+=== D1: NORMAL ===
+{
+  "condition": "D1",
+  "description": "NORMAL",
+  "apt_version": "1.1.20-1jammy.20260915.212154",
+  "expected_changed": false,
+  "observed_md5": "7364cd45de46b17c7062894648850cba",
+  "observed_sha256": "c6d4d6ba4d7930b6eeb2dc9a27a688f33349df7f2082d982c56bd0d924f588b8",
+  "dpkg_exit_code": 0,
+  "dpkg_detected": false,
+  "dpkg_valid": true,
+  "swubom_status": "MATCH",
+  "swubom_detected": false,
+  "swubom_finding_ids": "",
+  "result": "PASS"
+}
+
+=== D2: COMMENT_ONLY ===
+{
+  "condition": "D2",
+  "description": "COMMENT_ONLY",
+  "apt_version": "1.1.20-1jammy.20260915.212154",
+  "expected_changed": true,
+  "observed_md5": "5ffba48c1da7fcc44f7a9c6bcd6cc333",
+  "observed_sha256": "173e973c207aa82428f5c8f2b5cb9d5b29b00e2f5a00831eb508df5829d2c8f6",
+  "dpkg_exit_code": 0,
+  "dpkg_detected": true,
+  "dpkg_valid": true,
+  "swubom_status": "MISMATCH",
+  "swubom_detected": true,
+  "swubom_finding_ids": "hash_mismatch;modified_known_package",
+  "result": "PASS"
+}
+
+=== D3: CONFIGURATION_CHANGED ===
+{
+  "condition": "D3",
+  "description": "CONFIGURATION_CHANGED",
+  "apt_version": "1.1.20-1jammy.20260915.212154",
+  "expected_changed": true,
+  "observed_md5": "470b6cdbb33a4e96b000cb3bdf50066d",
+  "observed_sha256": "ec8ff78f28c264fe87b79470687665fa0f576037889d463720be7b5b56fe6692",
+  "dpkg_exit_code": 0,
+  "dpkg_detected": true,
+  "dpkg_valid": true,
+  "swubom_status": "MISMATCH",
+  "swubom_detected": true,
+  "swubom_finding_ids": "hash_mismatch;modified_known_package",
+  "result": "PASS"
+}
+
+=== D4: RESTORED ===
+{
+  "condition": "D4",
+  "description": "RESTORED",
+  "apt_version": "1.1.20-1jammy.20260915.212154",
+  "expected_changed": false,
+  "observed_md5": "7364cd45de46b17c7062894648850cba",
+  "observed_sha256": "c6d4d6ba4d7930b6eeb2dc9a27a688f33349df7f2082d982c56bd0d924f588b8",
+  "dpkg_exit_code": 0,
+  "dpkg_detected": false,
+  "dpkg_valid": true,
+  "swubom_status": "MATCH",
+  "swubom_detected": false,
+  "swubom_finding_ids": "",
+  "result": "PASS"
+}
+
+Sandbox restored.
+Host target unchanged.
+
+=== FINAL METRICS ===
+{
+  "experiment": "controlled_same_file_comparison",
+  "condition_count": 4,
+  "passed_conditions": 4,
+  "dpkg_correct_conditions": 4,
+  "swubom_correct_conditions": 4,
+  "host_target_unchanged": true,
+  "sandbox_target_restored": true,
+  "runtime_execution_performed": false,
+  "limitations": [
+    "Single target file",
+    "One execution per condition",
+    "Controlled synthetic mutations",
+    "dpkg checks 35 reference files",
+    "SWUBOM scans one explicit target file",
+    "SHA256 baseline derived from installed file",
+    "No runtime behavior or control reachability validation",
+    "No general detection accuracy claim"
+  ]
+}

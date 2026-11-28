@@ -1,0 +1,14 @@
+dataset,scenario,run,src,dst,kind,evidence_source
+week5,E5,run_02,pkg:gazebo_plugins,node:/turtlebot3_diff_drive,package_runs_node,week5_run02_recorded_node_info
+week5,E5,run_02,node:/turtlebot3_diff_drive,topic:/odom,node_publishes_topic,week5_run02_recorded_node_info
+week5,E5,run_02,node:/turtlebot3_diff_drive,topic:/tf,node_publishes_topic,week5_run02_recorded_node_info
+week5,E5,run_02,node:/turtlebot3_diff_drive,topic:/clock,node_subscribes_topic,week5_run02_recorded_node_info
+week5,E5,run_02,topic:/clock,node:/turtlebot3_diff_drive,topic_subscribed_by_node,week5_run02_recorded_node_info
+week5,E5,run_02,node:/turtlebot3_diff_drive,topic:/cmd_vel,node_subscribes_topic,week5_run02_recorded_node_info
+week5,E5,run_02,topic:/cmd_vel,node:/turtlebot3_diff_drive,topic_subscribed_by_node,week5_run02_recorded_node_info
+week5,E5,run_02,pkg:gazebo_plugins,node:/turtlebot3_imu,package_runs_node,week5_run02_recorded_node_info
+week5,E5,run_02,node:/turtlebot3_imu,topic:/imu,node_publishes_topic,week5_run02_recorded_node_info
+week5,E5,run_02,node:/turtlebot3_imu,topic:/clock,node_subscribes_topic,week5_run02_recorded_node_info
+week5,E5,run_02,topic:/clock,node:/turtlebot3_imu,topic_subscribed_by_node,week5_run02_recorded_node_info
+week5,E5,run_02,file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/waffle.model,region:file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/waffle.model:imu.angular_velocity.z.noise.mean,file_contains_affected_region,stage4_affected_regions
+week5,E5,run_02,region:file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/waffle.model:imu.angular_velocity.z.noise.mean,node:/turtlebot3_imu,artifact_region_loaded_by_node,artifact_region_map

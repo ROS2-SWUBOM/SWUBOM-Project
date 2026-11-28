@@ -1,0 +1,8 @@
+case,src,dst,kind,edge_present,evidence_count,evidence_valid,confirmed,runtime_only
+R1,node:/listener,topic:/chatter,node_subscribes_topic,True,1,True,True,True
+R1,node:/talker,topic:/chatter,node_publishes_topic,True,1,True,True,True
+R1,topic:/chatter,node:/listener,topic_subscribed_by_node,True,1,True,True,True
+R2,node:/add_two_ints_server,service:/add_two_ints,node_provides_service,True,1,True,True,True
+R2,node:/external_service_client,service:/add_two_ints,node_calls_service,True,1,True,True,True
+R3,node:/external_action_client,action:/fibonacci,node_calls_action,True,1,True,True,True
+R3,node:/minimal_action_server,action:/fibonacci,node_provides_action,True,1,True,True,True

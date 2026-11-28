@@ -1,0 +1,76 @@
+{
+  "status": "PASS",
+  "repair_type": "INPUT_SCHEMA_COMPATIBILITY",
+  "maps_repaired": 6,
+  "previous_input_freeze_preserved": true,
+  "gt_modified": false,
+  "model_code_modified": false,
+  "stage2_modified": false,
+  "stage4_modified": false,
+  "runtime_graph_modified": false,
+  "previous_pilot_results_preserved": true,
+  "pilot_predictions_already_generated": true,
+  "repair_based_on": "Explicit input contract validation error",
+  "details": [
+    {
+      "scenario": "E2",
+      "run": "run_01",
+      "old_map": "experiments/week8/euna/e2_e3_revalidation/inputs/E2/run_01/artifact_consumer_map.json",
+      "old_sha256": "5fc27ebf6118d0074c4f3930f56649d2c201c3f8419b6b71aec01dbb64851640",
+      "new_map": "experiments/week8/euna/e2_e3_revalidation/inputs/E2/run_01/artifact_consumer_map_v2.json",
+      "new_sha256": "e61db53360f97ce55a30e0548d5d63a12220d5a3bc3d3e3c9c1f2c3cb382232a",
+      "only_basename_added": true,
+      "status": "PASS"
+    },
+    {
+      "scenario": "E2",
+      "run": "run_02",
+      "old_map": "experiments/week8/euna/e2_e3_revalidation/inputs/E2/run_02/artifact_consumer_map.json",
+      "old_sha256": "c8dd88e701fcb630a2c5c3d267f75ce178912723596338267e982b3a9a61b9de",
+      "new_map": "experiments/week8/euna/e2_e3_revalidation/inputs/E2/run_02/artifact_consumer_map_v2.json",
+      "new_sha256": "daa75b36bf89bc9c338628d64572e27e91e73ed637a8a59541a96ca21df04d77",
+      "only_basename_added": true,
+      "status": "PASS"
+    },
+    {
+      "scenario": "E2",
+      "run": "run_03",
+      "old_map": "experiments/week8/euna/e2_e3_revalidation/inputs/E2/run_03/artifact_consumer_map.json",
+      "old_sha256": "1006781796b2eb1763ce07552dbe8f4363f1d5d98d87fd15266eee95016426f1",
+      "new_map": "experiments/week8/euna/e2_e3_revalidation/inputs/E2/run_03/artifact_consumer_map_v2.json",
+      "new_sha256": "4f7f38dcff0765f7f34cb7e8397952c805a98ea9a6abe0f2c4447effd7a1f4bd",
+      "only_basename_added": true,
+      "status": "PASS"
+    },
+    {
+      "scenario": "E3",
+      "run": "run_01",
+      "old_map": "experiments/week8/euna/e2_e3_revalidation/inputs/E3/run_01/artifact_consumer_map.json",
+      "old_sha256": "1ca1ebf1fca03bbda294893821b9c860aed17db843f349662f36a1be96110056",
+      "new_map": "experiments/week8/euna/e2_e3_revalidation/inputs/E3/run_01/artifact_consumer_map_v2.json",
+      "new_sha256": "ff07c6724829bcc7ad6e29bbbcd9f397fdced82ac2d2f1015903d072ea9bc627",
+      "only_basename_added": true,
+      "status": "PASS"
+    },
+    {
+      "scenario": "E3",
+      "run": "run_02",
+      "old_map": "experiments/week8/euna/e2_e3_revalidation/inputs/E3/run_02/artifact_consumer_map.json",
+      "old_sha256": "e542ca658c03a9c86a410b77e7692bdb90a625707e247936d7565db347d6fbbb",
+      "new_map": "experiments/week8/euna/e2_e3_revalidation/inputs/E3/run_02/artifact_consumer_map_v2.json",
+      "new_sha256": "9c46064ec0714fd5f5838d91001173cd1075e559920859f3f47f7bd7d3038967",
+      "only_basename_added": true,
+      "status": "PASS"
+    },
+    {
+      "scenario": "E3",
+      "run": "run_03",
+      "old_map": "experiments/week8/euna/e2_e3_revalidation/inputs/E3/run_03/artifact_consumer_map.json",
+      "old_sha256": "016fd282b0b4194c39ff31e646c9f7babb84274e7455edcf13485322eac63d8f",
+      "new_map": "experiments/week8/euna/e2_e3_revalidation/inputs/E3/run_03/artifact_consumer_map_v2.json",
+      "new_sha256": "b09af7202334438406777618dcbf4b6051a7e4a18e6be045d013cd74bb5bcf4f",
+      "only_basename_added": true,
+      "status": "PASS"
+    }
+  ]
+}

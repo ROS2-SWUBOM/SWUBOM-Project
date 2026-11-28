@@ -1,0 +1,12 @@
+=== STAGE4 RELATION AUDIT ===
+Records: 48
+{'MATCH': 48}
+Match rate: 100.0
+
+=== BY RELATION ===
+('file_contains_affected_region', 'MATCH') 6
+('finding_affects_file', 'MATCH') 42
+
+=== NON-MATCH RECORDS ===
+
+Saved: experiments/week8/euna/results/model_comparison/final_week8_v2/full_stage4_relation_audit.csv

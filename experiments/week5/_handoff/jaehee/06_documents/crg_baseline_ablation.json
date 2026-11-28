@@ -1,0 +1,72 @@
+{
+  "schema_version": "week5-crg-baseline-ablation-2.0",
+  "comparison_rule": "Preserve the pinned crg-v2 result as the pre-patch baseline and record crg-v2-week5 as a separate post-patch result.",
+  "pre_patch": {
+    "version": "crg-v2",
+    "experiment_results": {
+      "E1": "NOT_APPLICABLE",
+      "E2": "GRAPH_EVIDENCE_MISSING",
+      "E3": "GRAPH_EVIDENCE_MISSING",
+      "E4": "NOT_APPLICABLE",
+      "E5": "GRAPH_EVIDENCE_MISSING"
+    },
+    "reason": {
+      "E2_E3": "The pinned graph has no configuration-file to /velocity_smoother consumer binding.",
+      "E5": "The pinned graph has no SDF affected-region binding and no finding-scoped complete runtime evidence."
+    },
+    "legacy_structure_ablation": {
+      "full_crg": {
+        "raw_reachable": 6,
+        "in_scope_reachable": 5
+      },
+      "plugin_host_removed": {
+        "raw_reachable": 5,
+        "in_scope_reachable": 4
+      },
+      "node_attribution_removed": {
+        "raw_reachable": 1,
+        "in_scope_reachable": 0
+      },
+      "remapping_removed": {
+        "raw_reachable": 3,
+        "in_scope_reachable": 2
+      },
+      "forward_dependencies_only": {
+        "raw_reachable": 6,
+        "in_scope_reachable": 5
+      },
+      "limitation": "This is path-censoring over the pinned crg-v2 top-k paths and must not be relabeled as the post-patch ablation."
+    }
+  },
+  "post_patch": {
+    "version": "crg-v2-week5",
+    "git_branch": "feature/crg_v2-week5",
+    "git_commit": "c5695cb",
+    "full_results": {
+      "E2_E3": {
+        "critical_interface_reachable": 12
+      },
+      "E5": {
+        "verified_not_reachable": 6
+      }
+    },
+    "component_ablation": {
+      "consumer_binding_removed": {
+        "target": "E2_E3",
+        "graph_evidence_missing": 12,
+        "interpretation": "The file-to-consumer provenance is required for the E2 and E3 reachability decision."
+      },
+      "sdf_region_binding_removed": {
+        "target": "E5",
+        "graph_evidence_missing": 6,
+        "interpretation": "The SDF affected-region binding is required to avoid conflating the IMU and diff-drive regions."
+      },
+      "scoped_completeness_removed": {
+        "target": "E5",
+        "graph_evidence_missing": 6,
+        "interpretation": "Finding-scoped complete evidence is required before VERIFIED_NOT_REACHABLE can be emitted."
+      }
+    },
+    "result": "PASS"
+  }
+}

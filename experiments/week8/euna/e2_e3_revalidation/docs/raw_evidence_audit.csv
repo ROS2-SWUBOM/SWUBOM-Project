@@ -1,0 +1,7 @@
+scenario,run,checks,passed,status,source_max_velocity,dump_max_velocity,cmd_vel_p95,nonzero_cmd_vel_samples,finding_count,failed_checks
+E2,run_01,25,25,PASS,0.26,0.26,0.26,1279,2,
+E2,run_02,25,25,PASS,0.26,0.26,0.26,1264,2,
+E2,run_03,25,25,PASS,0.26,0.26,0.26,1275,2,
+E3,run_01,25,25,PASS,0.078,0.078,0.078,956,2,
+E3,run_02,25,25,PASS,0.078,0.078,0.078,1516,2,
+E3,run_03,25,25,PASS,0.078,0.078,0.078,1551,2,

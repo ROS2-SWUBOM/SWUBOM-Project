@@ -1,0 +1,382 @@
+{
+  "generated_at": "2026-11-08T11:12:32.148310+00:00",
+  "scenario_count": 11,
+  "case_count": 14,
+  "metrics": {
+    "path_reachability_precision": 1.0,
+    "path_reachability_recall": 1.0,
+    "critical_interface_recall": 1.0,
+    "topk_path_recall": 1.0,
+    "status_exact_accuracy": 1.0,
+    "status_class_accuracy": 1.0,
+    "none_vs_zero_discrimination": 1.0,
+    "impact_ranking_accuracy": 1.0,
+    "unmapped_finding_rate": 0.0,
+    "explicit_edge_ratio": 0.75,
+    "inferred_edge_ratio": 0.25,
+    "scenarios_passed": 11,
+    "cases_passed": 14,
+    "case_count": 14
+  },
+  "scenarios": [
+    {
+      "scenario_id": "S10",
+      "name": "package_not_in_graph",
+      "mode": "static",
+      "passed": true,
+      "unmapped_findings": 0,
+      "cases": [
+        {
+          "scenario_id": "S10",
+          "report_id": "s10_ghost",
+          "expected_status": "package_not_in_graph",
+          "actual_status": "package_not_in_graph",
+          "impact_score": null,
+          "expected_rank": null,
+          "passed": true,
+          "checks": {
+            "status_exact": true,
+            "class_correct": true,
+            "interface_exact": true,
+            "score_none_correct": true,
+            "score_bound_ok": true
+          },
+          "notes": []
+        }
+      ]
+    },
+    {
+      "scenario_id": "S11",
+      "name": "no_critical_interface_configured",
+      "mode": "static",
+      "passed": true,
+      "unmapped_findings": 0,
+      "cases": [
+        {
+          "scenario_id": "S11",
+          "report_id": "s11_noconf",
+          "expected_status": "no_critical_interface_configured",
+          "actual_status": "no_critical_interface_configured",
+          "impact_score": null,
+          "expected_rank": null,
+          "passed": true,
+          "checks": {
+            "status_exact": true,
+            "class_correct": true,
+            "interface_exact": true,
+            "score_none_correct": true,
+            "score_bound_ok": true
+          },
+          "notes": []
+        }
+      ]
+    },
+    {
+      "scenario_id": "S1",
+      "name": "direct_cmd_vel_reachable",
+      "mode": "static",
+      "passed": true,
+      "unmapped_findings": 0,
+      "cases": [
+        {
+          "scenario_id": "S1",
+          "report_id": "s1_direct",
+          "expected_status": "critical_interface_reachable",
+          "actual_status": "critical_interface_reachable",
+          "impact_score": 0.4536,
+          "expected_rank": 1,
+          "passed": true,
+          "checks": {
+            "status_exact": true,
+            "class_correct": true,
+            "interface_exact": true,
+            "interface_kind_correct": true,
+            "topk_hit": true,
+            "score_none_correct": true,
+            "score_bound_ok": true,
+            "inferred_only_correct": true
+          },
+          "notes": []
+        }
+      ]
+    },
+    {
+      "scenario_id": "S2",
+      "name": "non_critical_utility_package",
+      "mode": "static",
+      "passed": true,
+      "unmapped_findings": 0,
+      "cases": [
+        {
+          "scenario_id": "S2",
+          "report_id": "s2_utility",
+          "expected_status": "verified_not_reachable",
+          "actual_status": "verified_not_reachable",
+          "impact_score": 0.0,
+          "expected_rank": null,
+          "passed": true,
+          "checks": {
+            "status_exact": true,
+            "class_correct": true,
+            "interface_exact": true,
+            "score_none_correct": true,
+            "score_bound_ok": true
+          },
+          "notes": []
+        }
+      ]
+    },
+    {
+      "scenario_id": "S3",
+      "name": "transitive_dependency_path",
+      "mode": "static",
+      "passed": true,
+      "unmapped_findings": 0,
+      "cases": [
+        {
+          "scenario_id": "S3",
+          "report_id": "s3_dep",
+          "expected_status": "critical_interface_reachable",
+          "actual_status": "critical_interface_reachable",
+          "impact_score": 0.40824,
+          "expected_rank": 2,
+          "passed": true,
+          "checks": {
+            "status_exact": true,
+            "class_correct": true,
+            "interface_exact": true,
+            "interface_kind_correct": true,
+            "topk_hit": true,
+            "score_none_correct": true,
+            "score_bound_ok": true,
+            "path_contains_kind": true
+          },
+          "notes": []
+        }
+      ]
+    },
+    {
+      "scenario_id": "S4",
+      "name": "namespace_remapping",
+      "mode": "hybrid",
+      "passed": true,
+      "unmapped_findings": 0,
+      "cases": [
+        {
+          "scenario_id": "S4",
+          "report_id": "s4_remap",
+          "expected_status": "critical_interface_reachable",
+          "actual_status": "critical_interface_reachable",
+          "impact_score": 0.8,
+          "expected_rank": null,
+          "passed": true,
+          "checks": {
+            "status_exact": true,
+            "class_correct": true,
+            "interface_exact": true,
+            "interface_kind_correct": true,
+            "topk_hit": true,
+            "score_none_correct": true,
+            "score_bound_ok": true,
+            "inferred_only_correct": true,
+            "path_contains_kind": true
+          },
+          "notes": []
+        }
+      ]
+    },
+    {
+      "scenario_id": "S5",
+      "name": "multiple_paths_runtime_beats_keyword",
+      "mode": "hybrid",
+      "passed": true,
+      "unmapped_findings": 0,
+      "cases": [
+        {
+          "scenario_id": "S5",
+          "report_id": "s5_multi",
+          "expected_status": "critical_interface_reachable",
+          "actual_status": "critical_interface_reachable",
+          "impact_score": 0.648,
+          "expected_rank": null,
+          "passed": true,
+          "checks": {
+            "status_exact": true,
+            "class_correct": true,
+            "interface_exact": true,
+            "interface_kind_correct": true,
+            "topk_hit": true,
+            "score_none_correct": true,
+            "score_bound_ok": true,
+            "inferred_only_correct": true,
+            "inferred_alternative_present": true
+          },
+          "notes": []
+        }
+      ]
+    },
+    {
+      "scenario_id": "S6",
+      "name": "graph_coverage_missing",
+      "mode": "static",
+      "passed": true,
+      "unmapped_findings": 0,
+      "cases": [
+        {
+          "scenario_id": "S6",
+          "report_id": "s6_unknown",
+          "expected_status": "graph_evidence_missing",
+          "actual_status": "graph_evidence_missing",
+          "impact_score": null,
+          "expected_rank": null,
+          "passed": true,
+          "checks": {
+            "status_exact": true,
+            "class_correct": true,
+            "interface_exact": true,
+            "score_none_correct": true,
+            "score_bound_ok": true
+          },
+          "notes": []
+        }
+      ]
+    },
+    {
+      "scenario_id": "S7",
+      "name": "action_interface_impact",
+      "mode": "hybrid",
+      "passed": true,
+      "unmapped_findings": 0,
+      "cases": [
+        {
+          "scenario_id": "S7",
+          "report_id": "s7_action",
+          "expected_status": "critical_interface_reachable",
+          "actual_status": "critical_interface_reachable",
+          "impact_score": 0.128,
+          "expected_rank": null,
+          "passed": true,
+          "checks": {
+            "status_exact": true,
+            "class_correct": true,
+            "interface_exact": true,
+            "interface_kind_correct": true,
+            "topk_hit": true,
+            "score_none_correct": true,
+            "score_bound_ok": true
+          },
+          "notes": []
+        }
+      ]
+    },
+    {
+      "scenario_id": "S8",
+      "name": "cycle_and_shared_dependency_isolation",
+      "mode": "static",
+      "passed": true,
+      "unmapped_findings": 0,
+      "cases": [
+        {
+          "scenario_id": "S8",
+          "report_id": "s8_cycle",
+          "expected_status": "verified_not_reachable",
+          "actual_status": "verified_not_reachable",
+          "impact_score": 0.0,
+          "expected_rank": null,
+          "passed": true,
+          "checks": {
+            "status_exact": true,
+            "class_correct": true,
+            "interface_exact": true,
+            "score_none_correct": true,
+            "score_bound_ok": true
+          },
+          "notes": []
+        }
+      ]
+    },
+    {
+      "scenario_id": "S9",
+      "name": "d2_real_stage4_scan",
+      "mode": "static",
+      "passed": true,
+      "unmapped_findings": 0,
+      "cases": [
+        {
+          "scenario_id": "S9",
+          "report_id": "fixture_subprocess_reachable:suspicious_subprocess_behavior@64192b",
+          "expected_status": "critical_interface_reachable",
+          "actual_status": "critical_interface_reachable",
+          "impact_score": 0.196875,
+          "expected_rank": null,
+          "passed": true,
+          "checks": {
+            "status_exact": true,
+            "class_correct": true,
+            "interface_exact": true,
+            "interface_kind_correct": true,
+            "topk_hit": true,
+            "score_none_correct": true,
+            "score_bound_ok": true,
+            "inferred_only_correct": true
+          },
+          "notes": []
+        },
+        {
+          "scenario_id": "S9",
+          "report_id": "fixture_subprocess_isolated:suspicious_subprocess_behavior@2b54d1",
+          "expected_status": "verified_not_reachable",
+          "actual_status": "verified_not_reachable",
+          "impact_score": 0.0,
+          "expected_rank": null,
+          "passed": true,
+          "checks": {
+            "status_exact": true,
+            "class_correct": true,
+            "interface_exact": true,
+            "score_none_correct": true,
+            "score_bound_ok": true
+          },
+          "notes": []
+        },
+        {
+          "scenario_id": "S9",
+          "report_id": "fixture_network_keyword:suspicious_network_behavior@9fe796",
+          "expected_status": "critical_interface_reachable",
+          "actual_status": "critical_interface_reachable",
+          "impact_score": 0.049219,
+          "expected_rank": null,
+          "passed": true,
+          "checks": {
+            "status_exact": true,
+            "class_correct": true,
+            "interface_exact": true,
+            "interface_kind_correct": true,
+            "topk_hit": true,
+            "score_none_correct": true,
+            "score_bound_ok": true,
+            "inferred_only_correct": true
+          },
+          "notes": []
+        },
+        {
+          "scenario_id": "S9",
+          "report_id": "fixture_obfuscation_isolated:suspicious_obfuscation_behavior@f08a27",
+          "expected_status": "verified_not_reachable",
+          "actual_status": "verified_not_reachable",
+          "impact_score": 0.0,
+          "expected_rank": null,
+          "passed": true,
+          "checks": {
+            "status_exact": true,
+            "class_correct": true,
+            "interface_exact": true,
+            "score_none_correct": true,
+            "score_bound_ok": true
+          },
+          "notes": []
+        }
+      ]
+    }
+  ]
+}

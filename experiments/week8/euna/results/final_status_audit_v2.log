@@ -1,0 +1,28 @@
+=== FULL STATUS AUDIT ===
+Runs: 33
+
+=== EDGE ===
+Records: 21365
+{'PASS': 21365}
+
+=== PATH ===
+Records: 54
+{'PASS': 54}
+
+=== FINDING ===
+Records: 42
+{'PASS': 42}
+
+=== FINDING STATUS DISTRIBUTION ===
+{None: 24, 'POSSIBLE': 18}
+
+=== OBSERVATION STATUS DISTRIBUTION ===
+{'NOT_ASSESSED': 549, 'STATIC_ONLY': 14937, 'RUNTIME_ONLY': 5879}
+
+=== BOTH SCOPE REVIEW ===
+{'NOT_APPLICABLE': 21365}
+
+=== FINAL AUDIT RESULT ===
+Failed checks: 0
+Pending BOTH scope reviews: 0
+PASS

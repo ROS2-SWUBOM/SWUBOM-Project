@@ -1,0 +1,155 @@
+{
+  "nodes": [
+    {
+      "id": "pkg:examples_rclpy_minimal_action_server",
+      "kind": "package",
+      "meta": {
+        "name": "examples_rclpy_minimal_action_server",
+        "ecosystem": "ros"
+      }
+    },
+    {
+      "id": "pkg:external_experiment",
+      "kind": "package",
+      "meta": {
+        "name": "external_experiment",
+        "ecosystem": "ros"
+      }
+    },
+    {
+      "id": "node:/external_action_client",
+      "kind": "node",
+      "meta": {
+        "name": "/external_action_client",
+        "package": "external_experiment",
+        "runtime": true,
+        "actuator": false
+      }
+    },
+    {
+      "id": "action:/fibonacci",
+      "kind": "action",
+      "meta": {
+        "name": "/fibonacci",
+        "runtime": true
+      }
+    },
+    {
+      "id": "node:/minimal_action_server",
+      "kind": "node",
+      "meta": {
+        "name": "/minimal_action_server",
+        "package": "examples_rclpy_minimal_action_server",
+        "runtime": true,
+        "actuator": false
+      }
+    }
+  ],
+  "edges": [
+    {
+      "src": "pkg:external_experiment",
+      "dst": "node:/external_action_client",
+      "kind": "package_runs_node",
+      "confidence": 1.0,
+      "evidence_source": "runtime_ros_graph",
+      "inference_method": "explicit",
+      "evidence": [
+        {
+          "evidence_id": "ev:RUNTIME_ROS_GRAPH:experiments/week8/euna/external_comparison/results/ros2_cli/R3/runtime_graph.json:::$.nodes[0].package:pkg:external_experiment:node:/external_action_client",
+          "type": "RUNTIME_ROS_GRAPH",
+          "artifact": "experiments/week8/euna/external_comparison/results/ros2_cli/R3/runtime_graph.json",
+          "locator": "$.nodes[0].package",
+          "observed": false,
+          "run_id": null,
+          "collected_at": null,
+          "validation": "UNVERIFIED"
+        }
+      ],
+      "verification_status": "POSSIBLE",
+      "observation_status": "NOT_ASSESSED"
+    },
+    {
+      "src": "node:/external_action_client",
+      "dst": "action:/fibonacci",
+      "kind": "node_calls_action",
+      "confidence": 1.0,
+      "evidence_source": "runtime_ros_graph",
+      "inference_method": "explicit",
+      "evidence": [
+        {
+          "evidence_id": "ev:RUNTIME_ROS_GRAPH:experiments/week8/euna/external_comparison/results/ros2_cli/R3/runtime_graph.json:::$.nodes[0].action_clients[0]:node:/external_action_client:action:/fibonacci",
+          "type": "RUNTIME_ROS_GRAPH",
+          "artifact": "experiments/week8/euna/external_comparison/results/ros2_cli/R3/runtime_graph.json",
+          "locator": "$.nodes[0].action_clients[0]",
+          "observed": true,
+          "run_id": null,
+          "collected_at": null,
+          "validation": "VERIFIED"
+        }
+      ],
+      "verification_status": "CONFIRMED",
+      "observation_status": "RUNTIME_ONLY"
+    },
+    {
+      "src": "pkg:examples_rclpy_minimal_action_server",
+      "dst": "node:/minimal_action_server",
+      "kind": "package_runs_node",
+      "confidence": 1.0,
+      "evidence_source": "runtime_ros_graph",
+      "inference_method": "explicit",
+      "evidence": [
+        {
+          "evidence_id": "ev:RUNTIME_ROS_GRAPH:experiments/week8/euna/external_comparison/results/ros2_cli/R3/runtime_graph.json:::$.nodes[1].package:pkg:examples_rclpy_minimal_action_server:node:/minimal_action_server",
+          "type": "RUNTIME_ROS_GRAPH",
+          "artifact": "experiments/week8/euna/external_comparison/results/ros2_cli/R3/runtime_graph.json",
+          "locator": "$.nodes[1].package",
+          "observed": false,
+          "run_id": null,
+          "collected_at": null,
+          "validation": "UNVERIFIED"
+        }
+      ],
+      "verification_status": "POSSIBLE",
+      "observation_status": "NOT_ASSESSED"
+    },
+    {
+      "src": "node:/minimal_action_server",
+      "dst": "action:/fibonacci",
+      "kind": "node_provides_action",
+      "confidence": 1.0,
+      "evidence_source": "runtime_ros_graph",
+      "inference_method": "explicit",
+      "evidence": [
+        {
+          "evidence_id": "ev:RUNTIME_ROS_GRAPH:experiments/week8/euna/external_comparison/results/ros2_cli/R3/runtime_graph.json:::$.nodes[1].action_servers[0]:node:/minimal_action_server:action:/fibonacci",
+          "type": "RUNTIME_ROS_GRAPH",
+          "artifact": "experiments/week8/euna/external_comparison/results/ros2_cli/R3/runtime_graph.json",
+          "locator": "$.nodes[1].action_servers[0]",
+          "observed": true,
+          "run_id": null,
+          "collected_at": null,
+          "validation": "VERIFIED"
+        }
+      ],
+      "verification_status": "CONFIRMED",
+      "observation_status": "RUNTIME_ONLY"
+    }
+  ],
+  "input_provenance": {
+    "stage2_sha256": "30b9bff73b2440a33adf39e4d637559afacc2068224a30fb2051f949b4bb768b",
+    "stage4_sha256": "8aa973100a15bf817985395637131e838cf84e427be4792583def923f020f5fa",
+    "critical_config_sha256": "332ddfdaea70764110321a2c1ce7d4adeb44566bcd0e81c160d4b843dbe14fb5",
+    "node_package_map_sha256": null,
+    "effective_remappings_sha256": null,
+    "reconciliation_scope_sha256": null,
+    "artifact_consumer_map_sha256": null,
+    "artifact_region_map_sha256": null,
+    "runtime_graph_sha256": "77d7a990336b9279f700ae307c8d1078f88fcabe3a99c85ed168403654091c4c",
+    "runtime_capture": {
+      "coverage": "partial",
+      "launch_profile": "external_cli_R3",
+      "missing_components": []
+    },
+    "dependency_traversal": "finding_scoped"
+  }
+}

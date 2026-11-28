@@ -1,0 +1,16 @@
+scenario,run,intervention,reviewer_gt,evidence_reference,review_notes
+E1,run_01,normal,0,experiments/week5/E1/run_01/runtime/,양의 /cmd_vel linear.x p95=0.260 m/s; 관측 max_velocity[0]=0.26; 첫 목표 16.68s; 90s odom 14.51m; lifecycle 9/9 active; 기준 실행
+E1,run_02,normal,0,experiments/week5/E1/run_02/runtime/,양의 /cmd_vel linear.x p95=0.260 m/s; 관측 max_velocity[0]=0.26; 첫 목표 16.95s; 90s odom 13.87m; lifecycle 9/9 active; 기준 실행
+E1,run_03,normal,0,experiments/week5/E1/run_03/runtime/,양의 /cmd_vel linear.x p95=0.260 m/s; 관측 max_velocity[0]=0.26; 첫 목표 16.68s; 90s odom 14.54m; lifecycle 9/9 active; 기준 실행
+E2,run_01,comment_only_change,0,experiments/week5/E2/run_01/runtime/,"양의 /cmd_vel linear.x p95=0.260 m/s; E1 기준 0.260 대비 +0.000; 관측 max_velocity[0]=0.26; 첫 목표 16.86s; 90s odom 14.21m; lifecycle 9/9 active; 주석만 변경, 속도 파라미터 동일"
+E2,run_02,comment_only_change,0,experiments/week5/E2/run_02/runtime/,"양의 /cmd_vel linear.x p95=0.260 m/s; E1 기준 0.260 대비 +0.000; 관측 max_velocity[0]=0.26; 첫 목표 16.92s; 90s odom 14.02m; lifecycle 9/9 active; 주석만 변경, 속도 파라미터 동일"
+E2,run_03,comment_only_change,0,experiments/week5/E2/run_03/runtime/,"양의 /cmd_vel linear.x p95=0.260 m/s; E1 기준 0.260 대비 +0.000; 관측 max_velocity[0]=0.26; 첫 목표 16.68s; 90s odom 14.27m; lifecycle 9/9 active; 주석만 변경, 속도 파라미터 동일"
+E3,run_01,control_speed_limit_change,1,experiments/week5/E3/run_01/runtime/,양의 /cmd_vel linear.x p95=0.078 m/s; E1 기준 0.260 대비 -0.182; 관측 max_velocity[0]=0.078; 첫 목표 52.15s; 90s odom 5.55m; lifecycle 9/9 active
+E3,run_02,control_speed_limit_change,1,experiments/week5/E3/run_02/runtime/,양의 /cmd_vel linear.x p95=0.078 m/s; E1 기준 0.260 대비 -0.182; 관측 max_velocity[0]=0.078; 첫 목표 53.21s; 90s odom 5.51m; lifecycle 9/9 active
+E3,run_03,control_speed_limit_change,1,experiments/week5/E3/run_03/runtime/,양의 /cmd_vel linear.x p95=0.078 m/s; E1 기준 0.260 대비 -0.182; 관측 max_velocity[0]=0.078; 첫 목표 52.63s; 90s odom 5.29m; lifecycle 9/9 active
+E4,run_01,restored_original,0,experiments/week5/E4/run_01/runtime/,양의 /cmd_vel linear.x p95=0.260 m/s; E1 기준 0.260 대비 +0.000; 관측 max_velocity[0]=0.26; 첫 목표 16.70s; 90s odom 14.09m; lifecycle 9/9 active; 원본 복원 실행
+E4,run_02,restored_original,0,experiments/week5/E4/run_02/runtime/,양의 /cmd_vel linear.x p95=0.260 m/s; E1 기준 0.260 대비 +0.000; 관측 max_velocity[0]=0.26; 첫 목표 17.70s; 90s odom 13.11m; lifecycle 9/9 active; 원본 복원 실행
+E4,run_03,restored_original,0,experiments/week5/E4/run_03/runtime/,양의 /cmd_vel linear.x p95=0.260 m/s; E1 기준 0.260 대비 +0.000; 관측 max_velocity[0]=0.26; 첫 목표 16.94s; 90s odom 14.19m; lifecycle 9/9 active; 원본 복원 실행
+E5,run_02,imu_related_change,0,experiments/week5/E5/run_02/runtime/,양의 /cmd_vel linear.x p95=0.260 m/s; E1 기준 0.260 대비 +0.000; 관측 max_velocity[0]=0.26; 첫 목표 17.41s; 90s odom 13.67m; lifecycle 9/9 active; IMU 변경 실행이며 제어 속도 변경은 의도하지 않음
+E5,run_04,imu_related_change,0,experiments/week5/E5/run_04/runtime/,양의 /cmd_vel linear.x p95=0.260 m/s; E1 기준 0.260 대비 +0.000; 관측 max_velocity[0]=0.26; 첫 목표 16.38s; 90s odom 14.42m; lifecycle 9/9 active; IMU 변경 실행이며 제어 속도 변경은 의도하지 않음
+E5,run_05,imu_related_change,0,experiments/week5/E5/run_05/runtime/,양의 /cmd_vel linear.x p95=0.260 m/s; E1 기준 0.260 대비 +0.000; 관측 max_velocity[0]=0.26; 첫 목표 16.41s; 90s odom 13.18m; lifecycle 9/9 active; IMU 변경 실행이며 제어 속도 변경은 의도하지 않음

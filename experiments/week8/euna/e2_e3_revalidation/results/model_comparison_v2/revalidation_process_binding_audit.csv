@@ -1,0 +1,7 @@
+scenario,run,pid,node,package,process_artifact,process_locator,binding_locator,checks,passed_checks,status,errors
+E2,run_01,117485,/velocity_smoother,nav2_velocity_smoother,experiments/week8/euna/e2_e3_revalidation/source/E2/run_01/runtime/live_processes.json,$[12],$.nodes[24].package_binding,40,40,PASS,
+E2,run_02,119296,/velocity_smoother,nav2_velocity_smoother,experiments/week8/euna/e2_e3_revalidation/source/E2/run_02/runtime/live_processes.json,$[12],$.nodes[24].package_binding,40,40,PASS,
+E2,run_03,120601,/velocity_smoother,nav2_velocity_smoother,experiments/week8/euna/e2_e3_revalidation/source/E2/run_03/runtime/live_processes.json,$[12],$.nodes[24].package_binding,40,40,PASS,
+E3,run_01,111603,/velocity_smoother,nav2_velocity_smoother,experiments/week8/euna/e2_e3_revalidation/source/E3/run_01/runtime/live_processes.json,$[12],$.nodes[24].package_binding,40,40,PASS,
+E3,run_02,114819,/velocity_smoother,nav2_velocity_smoother,experiments/week8/euna/e2_e3_revalidation/source/E3/run_02/runtime/live_processes.json,$[12],$.nodes[24].package_binding,40,40,PASS,
+E3,run_03,116192,/velocity_smoother,nav2_velocity_smoother,experiments/week8/euna/e2_e3_revalidation/source/E3/run_03/runtime/live_processes.json,$[12],$.nodes[24].package_binding,40,40,PASS,

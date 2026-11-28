@@ -1,0 +1,51 @@
+{
+  "nodes": [
+    {
+      "package": "imu_topic_info",
+      "node": "/imu_topic_info",
+      "subscribers": [],
+      "publishers": [],
+      "services": [],
+      "service_clients": [],
+      "action_servers": [],
+      "action_clients": []
+    },
+    {
+      "package": "gazebo_plugins",
+      "node": "/turtlebot3_diff_drive",
+      "subscribers": [
+        "/clock",
+        "/cmd_vel"
+      ],
+      "publishers": [
+        "/odom",
+        "/tf"
+      ],
+      "services": [],
+      "service_clients": [],
+      "action_servers": [],
+      "action_clients": []
+    },
+    {
+      "package": "gazebo_plugins",
+      "node": "/turtlebot3_imu",
+      "subscribers": [
+        "/clock"
+      ],
+      "publishers": [
+        "/imu"
+      ],
+      "services": [],
+      "service_clients": [],
+      "action_servers": [],
+      "action_clients": []
+    }
+  ],
+  "remappings": [],
+  "source": "runtime_ros_graph",
+  "capture": {
+    "coverage": "complete",
+    "launch_profile": "tb3_simulation_launch",
+    "missing_components": []
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "nodes": [
+    {
+      "package": "demo_nodes_py",
+      "node": "/add_two_ints_server",
+      "subscribers": [],
+      "publishers": [],
+      "services": [
+        "/add_two_ints"
+      ],
+      "service_clients": [],
+      "action_servers": [],
+      "action_clients": []
+    },
+    {
+      "package": "external_experiment",
+      "node": "/external_service_client",
+      "subscribers": [],
+      "publishers": [],
+      "services": [],
+      "service_clients": [
+        "/add_two_ints"
+      ],
+      "action_servers": [],
+      "action_clients": []
+    }
+  ],
+  "remappings": [],
+  "source": "runtime_ros_graph",
+  "capture": {
+    "coverage": "partial",
+    "launch_profile": "external_cli_R2",
+    "missing_components": []
+  }
+}

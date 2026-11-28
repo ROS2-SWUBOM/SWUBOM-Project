@@ -1,0 +1,348 @@
+{
+  "batch_id": "final_week8_v1",
+  "run_count": 33,
+  "finding_count": 42,
+  "metrics": [
+    {
+      "section": "Execution",
+      "metric": "execution_success",
+      "numerator": 66,
+      "denominator": 66,
+      "value_percent": 100.0
+    },
+    {
+      "section": "Preservation",
+      "metric": "nodes_identical",
+      "numerator": 33,
+      "denominator": 33,
+      "value_percent": 100.0
+    },
+    {
+      "section": "Preservation",
+      "metric": "legacy_edges_identical",
+      "numerator": 33,
+      "denominator": 33,
+      "value_percent": 100.0
+    },
+    {
+      "section": "Preservation",
+      "metric": "status_preserved",
+      "numerator": 42,
+      "denominator": 42,
+      "value_percent": 100.0
+    },
+    {
+      "section": "Preservation",
+      "metric": "score_preserved",
+      "numerator": 42,
+      "denominator": 42,
+      "value_percent": 100.0
+    },
+    {
+      "section": "Preservation",
+      "metric": "best_path_preserved",
+      "numerator": 42,
+      "denominator": 42,
+      "value_percent": 100.0
+    },
+    {
+      "section": "Preservation",
+      "metric": "alternative_paths_preserved",
+      "numerator": 42,
+      "denominator": 42,
+      "value_percent": 100.0
+    },
+    {
+      "section": "Preservation",
+      "metric": "legacy_result_preserved",
+      "numerator": 42,
+      "denominator": 42,
+      "value_percent": 100.0
+    },
+    {
+      "section": "Evidence",
+      "metric": "edge_evidence_completeness",
+      "numerator": 21347,
+      "denominator": 21365,
+      "value_percent": 99.91575
+    },
+    {
+      "section": "Evidence",
+      "metric": "locator_status",
+      "numerator": 21800,
+      "denominator": 21800,
+      "value_percent": 100.0
+    },
+    {
+      "section": "Evidence",
+      "metric": "manifest_binding",
+      "numerator": 21800,
+      "denominator": 21800,
+      "value_percent": 100.0
+    },
+    {
+      "section": "Evidence",
+      "metric": "source_hash_status",
+      "numerator": 21800,
+      "denominator": 21800,
+      "value_percent": 100.0
+    },
+    {
+      "section": "Evidence",
+      "metric": "verified_relation_audit_coverage",
+      "numerator": 6306,
+      "denominator": 6306,
+      "value_percent": 100.0
+    },
+    {
+      "section": "Evidence",
+      "metric": "verified_relation_source_match",
+      "numerator": 6306,
+      "denominator": 6306,
+      "value_percent": 100.0
+    },
+    {
+      "section": "Evidence",
+      "metric": "runtime_relation_match",
+      "numerator": 6258,
+      "denominator": 6258,
+      "value_percent": 100.0
+    },
+    {
+      "section": "Evidence",
+      "metric": "stage4_relation_match",
+      "numerator": 48,
+      "denominator": 48,
+      "value_percent": 100.0
+    },
+    {
+      "section": "Evidence",
+      "metric": "best_path_evidence_completeness",
+      "numerator": 54,
+      "denominator": 54,
+      "value_percent": 100.0
+    },
+    {
+      "section": "Consistency",
+      "metric": "edge_status_invariants",
+      "numerator": 21365,
+      "denominator": 21365,
+      "value_percent": 100.0
+    },
+    {
+      "section": "Consistency",
+      "metric": "path_status_aggregation",
+      "numerator": 54,
+      "denominator": 54,
+      "value_percent": 100.0
+    },
+    {
+      "section": "Consistency",
+      "metric": "finding_status_aggregation",
+      "numerator": 42,
+      "denominator": 42,
+      "value_percent": 100.0
+    },
+    {
+      "section": "Consistency",
+      "metric": "graph_path_evidence_match",
+      "numerator": 234,
+      "denominator": 234,
+      "value_percent": 100.0
+    },
+    {
+      "section": "Reachability_B2",
+      "metric": "precision",
+      "numerator": 18,
+      "denominator": 18,
+      "value_percent": 100.0
+    },
+    {
+      "section": "Reachability_B2",
+      "metric": "recall_including_positive_abstention",
+      "numerator": 18,
+      "denominator": 30,
+      "value_percent": 60.0
+    },
+    {
+      "section": "Reachability_B2",
+      "metric": "f1_including_positive_abstention",
+      "numerator": 36,
+      "denominator": 48,
+      "value_percent": 75.0
+    },
+    {
+      "section": "Reachability_B2",
+      "metric": "selective_accuracy",
+      "numerator": 24,
+      "denominator": 24,
+      "value_percent": 100.0
+    },
+    {
+      "section": "Reachability_B2",
+      "metric": "decision_coverage_known_gt",
+      "numerator": 24,
+      "denominator": 36,
+      "value_percent": 66.666667
+    },
+    {
+      "section": "Reachability_B2",
+      "metric": "unknown_rate_all_findings",
+      "numerator": 18,
+      "denominator": 42,
+      "value_percent": 42.857143
+    },
+    {
+      "section": "Reachability_B3",
+      "metric": "precision",
+      "numerator": 18,
+      "denominator": 18,
+      "value_percent": 100.0
+    },
+    {
+      "section": "Reachability_B3",
+      "metric": "recall_including_positive_abstention",
+      "numerator": 18,
+      "denominator": 30,
+      "value_percent": 60.0
+    },
+    {
+      "section": "Reachability_B3",
+      "metric": "f1_including_positive_abstention",
+      "numerator": 36,
+      "denominator": 48,
+      "value_percent": 75.0
+    },
+    {
+      "section": "Reachability_B3",
+      "metric": "selective_accuracy",
+      "numerator": 24,
+      "denominator": 24,
+      "value_percent": 100.0
+    },
+    {
+      "section": "Reachability_B3",
+      "metric": "decision_coverage_known_gt",
+      "numerator": 24,
+      "denominator": 36,
+      "value_percent": 66.666667
+    },
+    {
+      "section": "Reachability_B3",
+      "metric": "unknown_rate_all_findings",
+      "numerator": 18,
+      "denominator": 42,
+      "value_percent": 42.857143
+    },
+    {
+      "section": "Confirmed",
+      "metric": "confirmed_reachable_finding_coverage",
+      "numerator": 0,
+      "denominator": 18,
+      "value_percent": 0.0
+    },
+    {
+      "section": "Confirmed",
+      "metric": "confirmed_precision_known_gt",
+      "numerator": 0,
+      "denominator": 0,
+      "value_percent": null
+    }
+  ],
+  "reachability": {
+    "b2": {
+      "tp": 18,
+      "tn": 6,
+      "fp": 0,
+      "explicit_fn": 0,
+      "positive_abstention": 12,
+      "negative_abstention": 0,
+      "known_gt": 36,
+      "decided_known_gt": 24,
+      "confusion_counts": [
+        {
+          "gt": "NOT_REACHABLE",
+          "prediction": "NOT_REACHABLE",
+          "count": 6
+        },
+        {
+          "gt": "REACHABLE",
+          "prediction": "REACHABLE",
+          "count": 18
+        },
+        {
+          "gt": "REACHABLE",
+          "prediction": "UNKNOWN",
+          "count": 12
+        },
+        {
+          "gt": "UNKNOWN",
+          "prediction": "UNKNOWN",
+          "count": 6
+        }
+      ]
+    },
+    "b3": {
+      "tp": 18,
+      "tn": 6,
+      "fp": 0,
+      "explicit_fn": 0,
+      "positive_abstention": 12,
+      "negative_abstention": 0,
+      "known_gt": 36,
+      "decided_known_gt": 24,
+      "confusion_counts": [
+        {
+          "gt": "NOT_REACHABLE",
+          "prediction": "NOT_REACHABLE",
+          "count": 6
+        },
+        {
+          "gt": "REACHABLE",
+          "prediction": "REACHABLE",
+          "count": 18
+        },
+        {
+          "gt": "REACHABLE",
+          "prediction": "UNKNOWN",
+          "count": 12
+        },
+        {
+          "gt": "UNKNOWN",
+          "prediction": "UNKNOWN",
+          "count": 6
+        }
+      ]
+    }
+  },
+  "distributions": {
+    "edge_verification": {
+      "CONFIRMED": 5906,
+      "POSSIBLE": 15441,
+      "UNRESOLVED": 18
+    },
+    "edge_observation": {
+      "NOT_ASSESSED": 567,
+      "STATIC_ONLY": 14937,
+      "RUNTIME_ONLY": 5861
+    },
+    "evidence_validation": {
+      "VERIFIED": 6306,
+      "UNVERIFIED": 15494
+    },
+    "finding_evidence_status": {
+      "NO_PATH": 24,
+      "POSSIBLE": 18
+    }
+  },
+  "limitations": [
+    "Finding records are not independent interventions.",
+    "E5 negative GT is scoped to the annotated region.",
+    "UNKNOWN GT is excluded from binary accuracy metrics.",
+    "Positive abstentions reduce retrieval recall.",
+    "Evidence source match is not causal validation.",
+    "Consumer and region mappings are supplied inputs.",
+    "BOTH scope validation requires separate cases.",
+    "CLI elapsed time is not isolated graph build time."
+  ]
+}

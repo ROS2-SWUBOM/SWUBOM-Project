@@ -1,0 +1,93 @@
+[INFO] [1795669983.508661532] [external_service_client]: SERVICE_RESULT=5
+/add_two_ints_server
+/external_service_client
+/add_two_ints_server
+  Subscribers:
+
+  Publishers:
+    /parameter_events: rcl_interfaces/msg/ParameterEvent
+    /rosout: rcl_interfaces/msg/Log
+  Service Servers:
+    /add_two_ints: example_interfaces/srv/AddTwoInts
+    /add_two_ints_server/describe_parameters: rcl_interfaces/srv/DescribeParameters
+    /add_two_ints_server/get_parameter_types: rcl_interfaces/srv/GetParameterTypes
+    /add_two_ints_server/get_parameters: rcl_interfaces/srv/GetParameters
+    /add_two_ints_server/list_parameters: rcl_interfaces/srv/ListParameters
+    /add_two_ints_server/set_parameters: rcl_interfaces/srv/SetParameters
+    /add_two_ints_server/set_parameters_atomically: rcl_interfaces/srv/SetParametersAtomically
+  Service Clients:
+
+  Action Servers:
+
+  Action Clients:
+
+/external_service_client
+  Subscribers:
+
+  Publishers:
+    /parameter_events: rcl_interfaces/msg/ParameterEvent
+    /rosout: rcl_interfaces/msg/Log
+  Service Servers:
+    /external_service_client/describe_parameters: rcl_interfaces/srv/DescribeParameters
+    /external_service_client/get_parameter_types: rcl_interfaces/srv/GetParameterTypes
+    /external_service_client/get_parameters: rcl_interfaces/srv/GetParameters
+    /external_service_client/list_parameters: rcl_interfaces/srv/ListParameters
+    /external_service_client/set_parameters: rcl_interfaces/srv/SetParameters
+    /external_service_client/set_parameters_atomically: rcl_interfaces/srv/SetParametersAtomically
+  Service Clients:
+    /add_two_ints: example_interfaces/srv/AddTwoInts
+  Action Servers:
+
+  Action Clients:
+
+/add_two_ints [example_interfaces/srv/AddTwoInts]
+/add_two_ints_server/describe_parameters [rcl_interfaces/srv/DescribeParameters]
+/add_two_ints_server/get_parameter_types [rcl_interfaces/srv/GetParameterTypes]
+/add_two_ints_server/get_parameters [rcl_interfaces/srv/GetParameters]
+/add_two_ints_server/list_parameters [rcl_interfaces/srv/ListParameters]
+/add_two_ints_server/set_parameters [rcl_interfaces/srv/SetParameters]
+/add_two_ints_server/set_parameters_atomically [rcl_interfaces/srv/SetParametersAtomically]
+/external_service_client/describe_parameters [rcl_interfaces/srv/DescribeParameters]
+/external_service_client/get_parameter_types [rcl_interfaces/srv/GetParameterTypes]
+/external_service_client/get_parameters [rcl_interfaces/srv/GetParameters]
+/external_service_client/list_parameters [rcl_interfaces/srv/ListParameters]
+/external_service_client/set_parameters [rcl_interfaces/srv/SetParameters]
+/external_service_client/set_parameters_atomically [rcl_interfaces/srv/SetParametersAtomically]
+example_interfaces/srv/AddTwoInts
+runtime_graph 생성: 2 nodes, 2 interfaces -> experiments/week8/euna/external_comparison/results/ros2_cli/R2/runtime_graph.json
+{
+  "nodes": [
+    {
+      "package": "demo_nodes_py",
+      "node": "/add_two_ints_server",
+      "subscribers": [],
+      "publishers": [],
+      "services": [
+        "/add_two_ints"
+      ],
+      "service_clients": [],
+      "action_servers": [],
+      "action_clients": []
+    },
+    {
+      "package": "external_experiment",
+      "node": "/external_service_client",
+      "subscribers": [],
+      "publishers": [],
+      "services": [],
+      "service_clients": [
+        "/add_two_ints"
+      ],
+      "action_servers": [],
+      "action_clients": []
+    }
+  ],
+  "remappings": [],
+  "source": "runtime_ros_graph",
+  "capture": {
+    "coverage": "partial",
+    "launch_profile": "external_cli_R2",
+    "missing_components": []
+  }
+}
+R2 CAPTURE COMPLETE

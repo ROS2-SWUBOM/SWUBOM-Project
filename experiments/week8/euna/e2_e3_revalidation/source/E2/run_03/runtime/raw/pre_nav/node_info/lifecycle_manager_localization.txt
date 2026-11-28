@@ -1,0 +1,28 @@
+/lifecycle_manager_localization
+  Subscribers:
+    /bond: bond/msg/Status
+    /clock: rosgraph_msgs/msg/Clock
+    /parameter_events: rcl_interfaces/msg/ParameterEvent
+  Publishers:
+    /bond: bond/msg/Status
+    /diagnostics: diagnostic_msgs/msg/DiagnosticArray
+    /parameter_events: rcl_interfaces/msg/ParameterEvent
+    /rosout: rcl_interfaces/msg/Log
+  Service Servers:
+    /lifecycle_manager_localization/describe_parameters: rcl_interfaces/srv/DescribeParameters
+    /lifecycle_manager_localization/get_parameter_types: rcl_interfaces/srv/GetParameterTypes
+    /lifecycle_manager_localization/get_parameters: rcl_interfaces/srv/GetParameters
+    /lifecycle_manager_localization/is_active: std_srvs/srv/Trigger
+    /lifecycle_manager_localization/list_parameters: rcl_interfaces/srv/ListParameters
+    /lifecycle_manager_localization/manage_nodes: nav2_msgs/srv/ManageLifecycleNodes
+    /lifecycle_manager_localization/set_parameters: rcl_interfaces/srv/SetParameters
+    /lifecycle_manager_localization/set_parameters_atomically: rcl_interfaces/srv/SetParametersAtomically
+  Service Clients:
+    /amcl/change_state: lifecycle_msgs/srv/ChangeState
+    /amcl/get_state: lifecycle_msgs/srv/GetState
+    /map_server/change_state: lifecycle_msgs/srv/ChangeState
+    /map_server/get_state: lifecycle_msgs/srv/GetState
+  Action Servers:
+
+  Action Clients:
+

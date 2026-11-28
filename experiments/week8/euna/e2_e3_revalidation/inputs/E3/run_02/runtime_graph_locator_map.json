@@ -1,0 +1,166 @@
+{
+  "source_path": "experiments/week8/euna/e2_e3_revalidation/source/E3/run_02/runtime/runtime_graph.json",
+  "source_sha256": "0cac7ad2a0916f6a3d01782ae8ee19674a8082936c3a86a65f7515c675dd2f48",
+  "derived_path": "experiments/week8/euna/e2_e3_revalidation/inputs/E3/run_02/runtime_graph_filtered.json",
+  "derived_sha256": "87f4b6a3ef1eb911ab84fb54a47cae48e7e1713bedd067529d62c58ab6d03d79",
+  "node_locator_map": [
+    {
+      "node": "/amcl",
+      "original_locator": "$.nodes[0]",
+      "derived_locator": "$.nodes[0]"
+    },
+    {
+      "node": "/behavior_server",
+      "original_locator": "$.nodes[1]",
+      "derived_locator": "$.nodes[1]"
+    },
+    {
+      "node": "/bt_navigator",
+      "original_locator": "$.nodes[2]",
+      "derived_locator": "$.nodes[2]"
+    },
+    {
+      "node": "/bt_navigator_navigate_through_poses_rclcpp_node",
+      "original_locator": "$.nodes[3]",
+      "derived_locator": "$.nodes[3]"
+    },
+    {
+      "node": "/bt_navigator_navigate_to_pose_rclcpp_node",
+      "original_locator": "$.nodes[4]",
+      "derived_locator": "$.nodes[4]"
+    },
+    {
+      "node": "/controller_server",
+      "original_locator": "$.nodes[5]",
+      "derived_locator": "$.nodes[5]"
+    },
+    {
+      "node": "/gazebo",
+      "original_locator": "$.nodes[6]",
+      "derived_locator": "$.nodes[6]"
+    },
+    {
+      "node": "/global_costmap/global_costmap",
+      "original_locator": "$.nodes[7]",
+      "derived_locator": "$.nodes[7]"
+    },
+    {
+      "node": "/lifecycle_manager_localization",
+      "original_locator": "$.nodes[8]",
+      "derived_locator": "$.nodes[8]"
+    },
+    {
+      "node": "/lifecycle_manager_navigation",
+      "original_locator": "$.nodes[9]",
+      "derived_locator": "$.nodes[9]"
+    },
+    {
+      "node": "/local_costmap/local_costmap",
+      "original_locator": "$.nodes[10]",
+      "derived_locator": "$.nodes[10]"
+    },
+    {
+      "node": "/map_server",
+      "original_locator": "$.nodes[11]",
+      "derived_locator": "$.nodes[11]"
+    },
+    {
+      "node": "/planner_server",
+      "original_locator": "$.nodes[13]",
+      "derived_locator": "$.nodes[12]"
+    },
+    {
+      "node": "/robot_state_publisher",
+      "original_locator": "$.nodes[14]",
+      "derived_locator": "$.nodes[13]"
+    },
+    {
+      "node": "/smoother_server",
+      "original_locator": "$.nodes[15]",
+      "derived_locator": "$.nodes[14]"
+    },
+    {
+      "node": "/transform_listener_impl_569a425069c0",
+      "original_locator": "$.nodes[16]",
+      "derived_locator": "$.nodes[15]"
+    },
+    {
+      "node": "/transform_listener_impl_5734cf872eb0",
+      "original_locator": "$.nodes[17]",
+      "derived_locator": "$.nodes[16]"
+    },
+    {
+      "node": "/transform_listener_impl_5d5d259ab6d0",
+      "original_locator": "$.nodes[18]",
+      "derived_locator": "$.nodes[17]"
+    },
+    {
+      "node": "/transform_listener_impl_5eb11cc9daf0",
+      "original_locator": "$.nodes[19]",
+      "derived_locator": "$.nodes[18]"
+    },
+    {
+      "node": "/transform_listener_impl_645033e870e0",
+      "original_locator": "$.nodes[20]",
+      "derived_locator": "$.nodes[19]"
+    },
+    {
+      "node": "/turtlebot3_diff_drive",
+      "original_locator": "$.nodes[21]",
+      "derived_locator": "$.nodes[20]"
+    },
+    {
+      "node": "/turtlebot3_imu",
+      "original_locator": "$.nodes[22]",
+      "derived_locator": "$.nodes[21]"
+    },
+    {
+      "node": "/turtlebot3_joint_state",
+      "original_locator": "$.nodes[23]",
+      "derived_locator": "$.nodes[22]"
+    },
+    {
+      "node": "/turtlebot3_laserscan",
+      "original_locator": "$.nodes[24]",
+      "derived_locator": "$.nodes[23]"
+    },
+    {
+      "node": "/velocity_smoother",
+      "original_locator": "$.nodes[25]",
+      "derived_locator": "$.nodes[24]"
+    },
+    {
+      "node": "/waypoint_follower",
+      "original_locator": "$.nodes[26]",
+      "derived_locator": "$.nodes[25]"
+    }
+  ],
+  "removed_nodes": [
+    {
+      "node": "/official_nav2_capture_probe",
+      "original_locator": "$.nodes[12]",
+      "reason": "Experiment instrumentation",
+      "removed_relations": {
+        "subscribers": [
+          "/amcl_pose",
+          "/clock",
+          "/cmd_vel",
+          "/cmd_vel_nav",
+          "/odom",
+          "/tf",
+          "/tf_static"
+        ],
+        "publishers": [
+          "/initialpose"
+        ],
+        "services": [],
+        "service_clients": [],
+        "action_servers": [],
+        "action_clients": [
+          "/navigate_to_pose"
+        ]
+      }
+    }
+  ],
+  "locator_rule": "Replace derived node index with original node index; all retained node fields and list indices are unchanged."
+}

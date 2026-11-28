@@ -1,0 +1,28 @@
+/waypoint_follower
+  Subscribers:
+    /bond: bond/msg/Status
+    /clock: rosgraph_msgs/msg/Clock
+    /parameter_events: rcl_interfaces/msg/ParameterEvent
+  Publishers:
+    /bond: bond/msg/Status
+    /parameter_events: rcl_interfaces/msg/ParameterEvent
+    /rosout: rcl_interfaces/msg/Log
+    /waypoint_follower/transition_event: lifecycle_msgs/msg/TransitionEvent
+  Service Servers:
+    /waypoint_follower/change_state: lifecycle_msgs/srv/ChangeState
+    /waypoint_follower/describe_parameters: rcl_interfaces/srv/DescribeParameters
+    /waypoint_follower/get_available_states: lifecycle_msgs/srv/GetAvailableStates
+    /waypoint_follower/get_available_transitions: lifecycle_msgs/srv/GetAvailableTransitions
+    /waypoint_follower/get_parameter_types: rcl_interfaces/srv/GetParameterTypes
+    /waypoint_follower/get_parameters: rcl_interfaces/srv/GetParameters
+    /waypoint_follower/get_state: lifecycle_msgs/srv/GetState
+    /waypoint_follower/get_transition_graph: lifecycle_msgs/srv/GetAvailableTransitions
+    /waypoint_follower/list_parameters: rcl_interfaces/srv/ListParameters
+    /waypoint_follower/set_parameters: rcl_interfaces/srv/SetParameters
+    /waypoint_follower/set_parameters_atomically: rcl_interfaces/srv/SetParametersAtomically
+  Service Clients:
+
+  Action Servers:
+    /follow_waypoints: nav2_msgs/action/FollowWaypoints
+  Action Clients:
+    /navigate_to_pose: nav2_msgs/action/NavigateToPose

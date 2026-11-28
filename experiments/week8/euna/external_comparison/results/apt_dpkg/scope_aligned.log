@@ -1,0 +1,31 @@
+=== SCOPE ALIGNED RESULTS ===
+{
+  "comparison_type": "ros_apt_scope_aligned",
+  "classification_basis": "current_apt_cache",
+  "original_union_count": 62,
+  "aligned_union_count": 61,
+  "excluded_count": 1,
+  "stage2_count": 56,
+  "apt_count": 61,
+  "matched_count": 56,
+  "apt_only_count": 5,
+  "stage2_only_count": 0,
+  "stage2_agreement": 1.0,
+  "jaccard_similarity": 0.9180327868852459,
+  "limitations": [
+    "Different Debian build versions",
+    "Current APT package availability used for classification",
+    "ROS exec and Debian Depends differ in semantics",
+    "Not an independent accuracy benchmark"
+  ]
+}
+
+=== EXCLUDED RELATIONS ===
+nav2_map_server -> graphicsmagick | NO_ROS_APT_PACKAGE_RECORD
+
+=== REMAINING DIFFERENCES ===
+nav2_bringup -> ros_workspace | APT_ONLY
+navigation2 -> ros_workspace | APT_ONLY
+nav2_controller -> ros_workspace | APT_ONLY
+nav2_velocity_smoother -> ros_workspace | APT_ONLY
+nav2_map_server -> ros_workspace | APT_ONLY

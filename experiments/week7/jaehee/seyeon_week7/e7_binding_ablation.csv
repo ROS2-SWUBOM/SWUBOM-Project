@@ -1,0 +1,5 @@
+﻿condition,run,variant,finding_id,status,impact_score,target,path
+E7,run_01,actual_consumer_binding,nav2_bringup:hash_mismatch@13756c,critical_interface_reachable,0.722,/cmd_vel_nav,finding:nav2_bringup:hash_mismatch@13756c -> file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml -> node:/controller_server -> topic:/cmd_vel_nav
+E7,run_01,actual_consumer_binding,nav2_bringup:modified_known_package@13756c,critical_interface_reachable,0.9604,/cmd_vel_nav,finding:nav2_bringup:modified_known_package@13756c -> file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml -> node:/controller_server -> topic:/cmd_vel_nav
+E7,run_01,consumer_binding_removed,nav2_bringup:hash_mismatch@13756c,graph_evidence_missing,,,
+E7,run_01,consumer_binding_removed,nav2_bringup:modified_known_package@13756c,graph_evidence_missing,,,

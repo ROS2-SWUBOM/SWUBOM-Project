@@ -1,0 +1,5 @@
+[오류 1건]
+  ✗ artifact_consumer_map: mappings[0] 에 basename 없음.
+[경고 2건]
+  ! stage2: 'nav2_bringup' 권장 필드 'rosdep' 없음.
+  ! runtime_graph 없음 → static 모드. topic 연결이 launch/AST 추론에 의존하므로 confidence 가 낮아질 수 있음.

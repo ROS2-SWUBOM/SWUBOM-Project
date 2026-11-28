@@ -1,0 +1,169 @@
+{
+  "nodes": [
+    {
+      "id": "pkg:demo_nodes_cpp",
+      "kind": "package",
+      "meta": {
+        "name": "demo_nodes_cpp",
+        "ecosystem": "ros"
+      }
+    },
+    {
+      "id": "node:/listener",
+      "kind": "node",
+      "meta": {
+        "name": "/listener",
+        "package": "demo_nodes_cpp",
+        "runtime": true,
+        "actuator": false
+      }
+    },
+    {
+      "id": "topic:/chatter",
+      "kind": "topic",
+      "meta": {
+        "name": "/chatter",
+        "runtime": true
+      }
+    },
+    {
+      "id": "node:/talker",
+      "kind": "node",
+      "meta": {
+        "name": "/talker",
+        "package": "demo_nodes_cpp",
+        "runtime": true,
+        "actuator": false
+      }
+    }
+  ],
+  "edges": [
+    {
+      "src": "pkg:demo_nodes_cpp",
+      "dst": "node:/listener",
+      "kind": "package_runs_node",
+      "confidence": 1.0,
+      "evidence_source": "runtime_ros_graph",
+      "inference_method": "explicit",
+      "evidence": [
+        {
+          "evidence_id": "ev:RUNTIME_ROS_GRAPH:experiments/week8/euna/external_comparison/results/ros2_cli/R1/runtime_graph.json:::$.nodes[0].package:pkg:demo_nodes_cpp:node:/listener",
+          "type": "RUNTIME_ROS_GRAPH",
+          "artifact": "experiments/week8/euna/external_comparison/results/ros2_cli/R1/runtime_graph.json",
+          "locator": "$.nodes[0].package",
+          "observed": false,
+          "run_id": null,
+          "collected_at": null,
+          "validation": "UNVERIFIED"
+        }
+      ],
+      "verification_status": "POSSIBLE",
+      "observation_status": "NOT_ASSESSED"
+    },
+    {
+      "src": "node:/listener",
+      "dst": "topic:/chatter",
+      "kind": "node_subscribes_topic",
+      "confidence": 1.0,
+      "evidence_source": "runtime_ros_graph",
+      "inference_method": "explicit",
+      "evidence": [
+        {
+          "evidence_id": "ev:RUNTIME_ROS_GRAPH:experiments/week8/euna/external_comparison/results/ros2_cli/R1/runtime_graph.json:::$.nodes[0].subscribers[0]:node:/listener:topic:/chatter",
+          "type": "RUNTIME_ROS_GRAPH",
+          "artifact": "experiments/week8/euna/external_comparison/results/ros2_cli/R1/runtime_graph.json",
+          "locator": "$.nodes[0].subscribers[0]",
+          "observed": true,
+          "run_id": null,
+          "collected_at": null,
+          "validation": "VERIFIED"
+        }
+      ],
+      "verification_status": "CONFIRMED",
+      "observation_status": "RUNTIME_ONLY"
+    },
+    {
+      "src": "topic:/chatter",
+      "dst": "node:/listener",
+      "kind": "topic_subscribed_by_node",
+      "confidence": 1.0,
+      "evidence_source": "runtime_ros_graph",
+      "inference_method": "explicit",
+      "evidence": [
+        {
+          "evidence_id": "ev:RUNTIME_ROS_GRAPH:experiments/week8/euna/external_comparison/results/ros2_cli/R1/runtime_graph.json:::$.nodes[0].subscribers[0]:node:/listener:topic:/chatter",
+          "type": "RUNTIME_ROS_GRAPH",
+          "artifact": "experiments/week8/euna/external_comparison/results/ros2_cli/R1/runtime_graph.json",
+          "locator": "$.nodes[0].subscribers[0]",
+          "observed": true,
+          "run_id": null,
+          "collected_at": null,
+          "validation": "VERIFIED"
+        }
+      ],
+      "verification_status": "CONFIRMED",
+      "observation_status": "RUNTIME_ONLY"
+    },
+    {
+      "src": "pkg:demo_nodes_cpp",
+      "dst": "node:/talker",
+      "kind": "package_runs_node",
+      "confidence": 1.0,
+      "evidence_source": "runtime_ros_graph",
+      "inference_method": "explicit",
+      "evidence": [
+        {
+          "evidence_id": "ev:RUNTIME_ROS_GRAPH:experiments/week8/euna/external_comparison/results/ros2_cli/R1/runtime_graph.json:::$.nodes[1].package:pkg:demo_nodes_cpp:node:/talker",
+          "type": "RUNTIME_ROS_GRAPH",
+          "artifact": "experiments/week8/euna/external_comparison/results/ros2_cli/R1/runtime_graph.json",
+          "locator": "$.nodes[1].package",
+          "observed": false,
+          "run_id": null,
+          "collected_at": null,
+          "validation": "UNVERIFIED"
+        }
+      ],
+      "verification_status": "POSSIBLE",
+      "observation_status": "NOT_ASSESSED"
+    },
+    {
+      "src": "node:/talker",
+      "dst": "topic:/chatter",
+      "kind": "node_publishes_topic",
+      "confidence": 1.0,
+      "evidence_source": "runtime_ros_graph",
+      "inference_method": "explicit",
+      "evidence": [
+        {
+          "evidence_id": "ev:RUNTIME_ROS_GRAPH:experiments/week8/euna/external_comparison/results/ros2_cli/R1/runtime_graph.json:::$.nodes[1].publishers[0]:node:/talker:topic:/chatter",
+          "type": "RUNTIME_ROS_GRAPH",
+          "artifact": "experiments/week8/euna/external_comparison/results/ros2_cli/R1/runtime_graph.json",
+          "locator": "$.nodes[1].publishers[0]",
+          "observed": true,
+          "run_id": null,
+          "collected_at": null,
+          "validation": "VERIFIED"
+        }
+      ],
+      "verification_status": "CONFIRMED",
+      "observation_status": "RUNTIME_ONLY"
+    }
+  ],
+  "input_provenance": {
+    "stage2_sha256": "0201fd4cd4876a302700d71937cfc54b84ad193a1c0c985a59f670a232e9d884",
+    "stage4_sha256": "8aa973100a15bf817985395637131e838cf84e427be4792583def923f020f5fa",
+    "critical_config_sha256": "402073bc2944483c572f91df558a581de1537da41c0237c92643f872eb21ca58",
+    "node_package_map_sha256": null,
+    "effective_remappings_sha256": null,
+    "reconciliation_scope_sha256": null,
+    "artifact_consumer_map_sha256": null,
+    "artifact_region_map_sha256": null,
+    "runtime_graph_sha256": "f2c96e93d8cc1969dad570972ccc9057654fa2a24d3dec651baeaae775380885",
+    "runtime_capture": {
+      "coverage": "partial",
+      "launch_profile": "external_cli_R1",
+      "missing_components": []
+    },
+    "dependency_traversal": "finding_scoped"
+  }
+}

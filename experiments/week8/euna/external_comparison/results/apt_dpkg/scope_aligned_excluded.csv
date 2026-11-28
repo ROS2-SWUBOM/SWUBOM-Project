@@ -1,0 +1,2 @@
+source_package,dependency,in_stage2,in_apt,status,queried_apt_package,ros_package_record_found,classification_basis,exclusion_reason
+nav2_map_server,graphicsmagick,True,False,STAGE2_ONLY,ros-humble-graphicsmagick,False,current_apt_cache,NO_ROS_APT_PACKAGE_RECORD

@@ -1,0 +1,16 @@
+{
+  "experiment": "current_installed_package_verification",
+  "package_count": 4,
+  "md5_reference_count": 1013,
+  "packages_without_reported_discrepancy": 4,
+  "packages_requiring_review": 0,
+  "verification_output_lines": 0,
+  "controlled_tampering_performed": false,
+  "limitations": [
+    "Local dpkg MD5 reference database",
+    "Reference entries are not full system coverage",
+    "No discrepancy does not prove absence of tampering",
+    "Different environment from historical E2/E3",
+    "No detection accuracy claim"
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "input_provenance": {
+    "finding_origin": "REAL",
+    "scope": "explicit_configuration_file_only",
+    "recorded_at": "2026-11-26T14:04:28.740824+09:00",
+    "project_commit": "2aa53b608e7ed6c91d5ac05463935d192efc6be2",
+    "working_tree_dirty": true,
+    "target_file": "/dev/shm/swubom_dpkg_27tegcee/root/opt/ros/humble/share/nav2_map_server/launch/map_saver_server.launch.py",
+    "baseline_file": "/dev/shm/swubom_dpkg_27tegcee/baseline.launch.py",
+    "baseline_sha256": "c6d4d6ba4d7930b6eeb2dc9a27a688f33349df7f2082d982c56bd0d924f588b8",
+    "observed_sha256": "ec8ff78f28c264fe87b79470687665fa0f576037889d463720be7b5b56fe6692",
+    "package_attribution": "caller-supplied; corroborate with recorded dpkg/launch evidence",
+    "scanner_sha256": "ace7b63dacabca7f3b62355b1c40f1ff31d19365cd022f9c1b4ed5509031a14f"
+  },
+  "packages": [
+    {
+      "name": "nav2_map_server",
+      "version": "1.1.20",
+      "ecosystem": "ros",
+      "runtime_surface": {
+        "executables": [],
+        "libraries": [],
+        "launch_files": [],
+        "plugin_xml_files": [],
+        "plugin_libraries": [],
+        "python_files": [],
+        "message_interfaces": [],
+        "configuration_files": [
+          "/dev/shm/swubom_dpkg_27tegcee/root/opt/ros/humble/share/nav2_map_server/launch/map_saver_server.launch.py"
+        ],
+        "baseline_diff": null,
+        "provenance_hint": null
+      },
+      "file_hashes": [
+        {
+          "path": "/dev/shm/swubom_dpkg_27tegcee/root/opt/ros/humble/share/nav2_map_server/launch/map_saver_server.launch.py",
+          "hash": "ec8ff78f28c264fe87b79470687665fa0f576037889d463720be7b5b56fe6692",
+          "file_type": "configuration",
+          "baseline_sha256": "c6d4d6ba4d7930b6eeb2dc9a27a688f33349df7f2082d982c56bd0d924f588b8",
+          "baseline_source": "/dev/shm/swubom_dpkg_27tegcee/baseline.launch.py",
+          "integrity_status": "mismatched"
+        }
+      ],
+      "security_status": {
+        "provenance_status": "unknown",
+        "integrity_status": "mismatched",
+        "runtime_surface_status": "unchanged",
+        "behavior_evidence_status": "none",
+        "derived_label": "known_modified_content",
+        "llm_classification": null,
+        "llm_confidence": null
+      },
+      "affected_regions": []
+    }
+  ]
+}

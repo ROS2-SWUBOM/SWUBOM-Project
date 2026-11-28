@@ -1,0 +1,21 @@
+
+=== MODEL COMPARISON ===
+Runs: 33
+Findings: 42
+nodes_identical 33 / 33
+legacy_edges_identical 33 / 33
+status_preserved 42 / 42
+score_preserved 42 / 42
+best_path_preserved 42 / 42
+alternative_paths_preserved 42 / 42
+legacy_result_preserved 42 / 42
+
+=== EVIDENCE ===
+Total edges: 21365
+Evidence edges: 21365
+Missing edges: 0
+Evidence completeness: 100.0
+Missing edge types: {}
+Finding evidence status: {None: 24, 'POSSIBLE': 18}
+
+Saved comparison tables to: /home/swubom/ros2_sbom_project/experiments/week8/euna/results/model_comparison/final_week8_v2

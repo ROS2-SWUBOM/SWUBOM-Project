@@ -1,0 +1,570 @@
+{
+  "runs": 6,
+  "passed_runs": 6,
+  "total_checks": 150,
+  "passed_checks": 150,
+  "findings": 12,
+  "crg_predictions_used": false,
+  "errors": [],
+  "status": "PASS",
+  "details": [
+    {
+      "scenario": "E2",
+      "run": "run_01",
+      "checks": 25,
+      "passed": 25,
+      "status": "PASS",
+      "source_max_velocity": 0.26,
+      "dump_max_velocity": 0.26,
+      "cmd_vel_p95": 0.26,
+      "nonzero_cmd_vel_samples": 1279,
+      "finding_count": 2,
+      "failed_checks": "",
+      "checks_detail": {
+        "valid_run": true,
+        "baseline_hash": true,
+        "observed_hash": true,
+        "mutation_semantics": true,
+        "source_parameter": true,
+        "dump_parameter": true,
+        "applied_parameter": true,
+        "applied_target_hash": true,
+        "active_consumer": true,
+        "unique_consumer_process": true,
+        "launch_binding": true,
+        "effective_parameter_binding": true,
+        "node_subscribes_cmd_vel_nav": true,
+        "node_publishes_cmd_vel": true,
+        "topic_controller_publisher": true,
+        "topic_smoother_subscriber": true,
+        "topic_smoother_publisher": true,
+        "topic_robot_subscriber": true,
+        "nonzero_command_during_capture": true,
+        "recorded_p95_matches_expected": true,
+        "navigation_success": true,
+        "finding_count": true,
+        "finding_types": true,
+        "unique_report_ids": true,
+        "finding_artifact_match": true
+      },
+      "stage4_sha256": "790be699e3a1e05a80d1ba93b9eb90d8c1dafbdf6b3197e2feb502b90aaf850b",
+      "consumer_executable": "/opt/ros/humble/lib/nav2_velocity_smoother/velocity_smoother",
+      "consumer_parameter_paths": [
+        "/tmp/launch_params_2i2kpdtj"
+      ],
+      "cmd_vel_endpoints": [
+        [
+          "/behavior_server",
+          "PUBLISHER"
+        ],
+        [
+          "/behavior_server",
+          "PUBLISHER"
+        ],
+        [
+          "/behavior_server",
+          "PUBLISHER"
+        ],
+        [
+          "/behavior_server",
+          "PUBLISHER"
+        ],
+        [
+          "/behavior_server",
+          "PUBLISHER"
+        ],
+        [
+          "/velocity_smoother",
+          "PUBLISHER"
+        ],
+        [
+          "/official_nav2_capture_probe",
+          "SUBSCRIPTION"
+        ],
+        [
+          "/turtlebot3_diff_drive",
+          "SUBSCRIPTION"
+        ]
+      ],
+      "cmd_vel_nav_endpoints": [
+        [
+          "/controller_server",
+          "PUBLISHER"
+        ],
+        [
+          "/official_nav2_capture_probe",
+          "SUBSCRIPTION"
+        ],
+        [
+          "/velocity_smoother",
+          "SUBSCRIPTION"
+        ]
+      ]
+    },
+    {
+      "scenario": "E2",
+      "run": "run_02",
+      "checks": 25,
+      "passed": 25,
+      "status": "PASS",
+      "source_max_velocity": 0.26,
+      "dump_max_velocity": 0.26,
+      "cmd_vel_p95": 0.26,
+      "nonzero_cmd_vel_samples": 1264,
+      "finding_count": 2,
+      "failed_checks": "",
+      "checks_detail": {
+        "valid_run": true,
+        "baseline_hash": true,
+        "observed_hash": true,
+        "mutation_semantics": true,
+        "source_parameter": true,
+        "dump_parameter": true,
+        "applied_parameter": true,
+        "applied_target_hash": true,
+        "active_consumer": true,
+        "unique_consumer_process": true,
+        "launch_binding": true,
+        "effective_parameter_binding": true,
+        "node_subscribes_cmd_vel_nav": true,
+        "node_publishes_cmd_vel": true,
+        "topic_controller_publisher": true,
+        "topic_smoother_subscriber": true,
+        "topic_smoother_publisher": true,
+        "topic_robot_subscriber": true,
+        "nonzero_command_during_capture": true,
+        "recorded_p95_matches_expected": true,
+        "navigation_success": true,
+        "finding_count": true,
+        "finding_types": true,
+        "unique_report_ids": true,
+        "finding_artifact_match": true
+      },
+      "stage4_sha256": "5c6964283f801a5926f3ae1576fa45e00def76c9dc14d7dab453a62dbc1b851d",
+      "consumer_executable": "/opt/ros/humble/lib/nav2_velocity_smoother/velocity_smoother",
+      "consumer_parameter_paths": [
+        "/tmp/launch_params_7ya00ees"
+      ],
+      "cmd_vel_endpoints": [
+        [
+          "/velocity_smoother",
+          "PUBLISHER"
+        ],
+        [
+          "/behavior_server",
+          "PUBLISHER"
+        ],
+        [
+          "/behavior_server",
+          "PUBLISHER"
+        ],
+        [
+          "/behavior_server",
+          "PUBLISHER"
+        ],
+        [
+          "/behavior_server",
+          "PUBLISHER"
+        ],
+        [
+          "/behavior_server",
+          "PUBLISHER"
+        ],
+        [
+          "/official_nav2_capture_probe",
+          "SUBSCRIPTION"
+        ],
+        [
+          "/turtlebot3_diff_drive",
+          "SUBSCRIPTION"
+        ]
+      ],
+      "cmd_vel_nav_endpoints": [
+        [
+          "/controller_server",
+          "PUBLISHER"
+        ],
+        [
+          "/velocity_smoother",
+          "SUBSCRIPTION"
+        ],
+        [
+          "/official_nav2_capture_probe",
+          "SUBSCRIPTION"
+        ]
+      ]
+    },
+    {
+      "scenario": "E2",
+      "run": "run_03",
+      "checks": 25,
+      "passed": 25,
+      "status": "PASS",
+      "source_max_velocity": 0.26,
+      "dump_max_velocity": 0.26,
+      "cmd_vel_p95": 0.26,
+      "nonzero_cmd_vel_samples": 1275,
+      "finding_count": 2,
+      "failed_checks": "",
+      "checks_detail": {
+        "valid_run": true,
+        "baseline_hash": true,
+        "observed_hash": true,
+        "mutation_semantics": true,
+        "source_parameter": true,
+        "dump_parameter": true,
+        "applied_parameter": true,
+        "applied_target_hash": true,
+        "active_consumer": true,
+        "unique_consumer_process": true,
+        "launch_binding": true,
+        "effective_parameter_binding": true,
+        "node_subscribes_cmd_vel_nav": true,
+        "node_publishes_cmd_vel": true,
+        "topic_controller_publisher": true,
+        "topic_smoother_subscriber": true,
+        "topic_smoother_publisher": true,
+        "topic_robot_subscriber": true,
+        "nonzero_command_during_capture": true,
+        "recorded_p95_matches_expected": true,
+        "navigation_success": true,
+        "finding_count": true,
+        "finding_types": true,
+        "unique_report_ids": true,
+        "finding_artifact_match": true
+      },
+      "stage4_sha256": "72f97b50a184261905ff9472b30c1257f06d554238c3b227fc26def95cf9399a",
+      "consumer_executable": "/opt/ros/humble/lib/nav2_velocity_smoother/velocity_smoother",
+      "consumer_parameter_paths": [
+        "/tmp/launch_params_8s4r9eyb"
+      ],
+      "cmd_vel_endpoints": [
+        [
+          "/velocity_smoother",
+          "PUBLISHER"
+        ],
+        [
+          "/behavior_server",
+          "PUBLISHER"
+        ],
+        [
+          "/behavior_server",
+          "PUBLISHER"
+        ],
+        [
+          "/behavior_server",
+          "PUBLISHER"
+        ],
+        [
+          "/behavior_server",
+          "PUBLISHER"
+        ],
+        [
+          "/behavior_server",
+          "PUBLISHER"
+        ],
+        [
+          "/official_nav2_capture_probe",
+          "SUBSCRIPTION"
+        ],
+        [
+          "/turtlebot3_diff_drive",
+          "SUBSCRIPTION"
+        ]
+      ],
+      "cmd_vel_nav_endpoints": [
+        [
+          "/controller_server",
+          "PUBLISHER"
+        ],
+        [
+          "/velocity_smoother",
+          "SUBSCRIPTION"
+        ],
+        [
+          "/official_nav2_capture_probe",
+          "SUBSCRIPTION"
+        ]
+      ]
+    },
+    {
+      "scenario": "E3",
+      "run": "run_01",
+      "checks": 25,
+      "passed": 25,
+      "status": "PASS",
+      "source_max_velocity": 0.078,
+      "dump_max_velocity": 0.078,
+      "cmd_vel_p95": 0.078,
+      "nonzero_cmd_vel_samples": 956,
+      "finding_count": 2,
+      "failed_checks": "",
+      "checks_detail": {
+        "valid_run": true,
+        "baseline_hash": true,
+        "observed_hash": true,
+        "mutation_semantics": true,
+        "source_parameter": true,
+        "dump_parameter": true,
+        "applied_parameter": true,
+        "applied_target_hash": true,
+        "active_consumer": true,
+        "unique_consumer_process": true,
+        "launch_binding": true,
+        "effective_parameter_binding": true,
+        "node_subscribes_cmd_vel_nav": true,
+        "node_publishes_cmd_vel": true,
+        "topic_controller_publisher": true,
+        "topic_smoother_subscriber": true,
+        "topic_smoother_publisher": true,
+        "topic_robot_subscriber": true,
+        "nonzero_command_during_capture": true,
+        "recorded_p95_matches_expected": true,
+        "navigation_success": true,
+        "finding_count": true,
+        "finding_types": true,
+        "unique_report_ids": true,
+        "finding_artifact_match": true
+      },
+      "stage4_sha256": "1d9f02dee20d2b6e398e31738224c46ea32aa3bf2d84cf97692561ebdf48f3e8",
+      "consumer_executable": "/opt/ros/humble/lib/nav2_velocity_smoother/velocity_smoother",
+      "consumer_parameter_paths": [
+        "/tmp/launch_params_qyznqndb"
+      ],
+      "cmd_vel_endpoints": [
+        [
+          "/behavior_server",
+          "PUBLISHER"
+        ],
+        [
+          "/behavior_server",
+          "PUBLISHER"
+        ],
+        [
+          "/behavior_server",
+          "PUBLISHER"
+        ],
+        [
+          "/behavior_server",
+          "PUBLISHER"
+        ],
+        [
+          "/behavior_server",
+          "PUBLISHER"
+        ],
+        [
+          "/velocity_smoother",
+          "PUBLISHER"
+        ],
+        [
+          "/official_nav2_capture_probe",
+          "SUBSCRIPTION"
+        ],
+        [
+          "/turtlebot3_diff_drive",
+          "SUBSCRIPTION"
+        ]
+      ],
+      "cmd_vel_nav_endpoints": [
+        [
+          "/controller_server",
+          "PUBLISHER"
+        ],
+        [
+          "/official_nav2_capture_probe",
+          "SUBSCRIPTION"
+        ],
+        [
+          "/velocity_smoother",
+          "SUBSCRIPTION"
+        ]
+      ]
+    },
+    {
+      "scenario": "E3",
+      "run": "run_02",
+      "checks": 25,
+      "passed": 25,
+      "status": "PASS",
+      "source_max_velocity": 0.078,
+      "dump_max_velocity": 0.078,
+      "cmd_vel_p95": 0.078,
+      "nonzero_cmd_vel_samples": 1516,
+      "finding_count": 2,
+      "failed_checks": "",
+      "checks_detail": {
+        "valid_run": true,
+        "baseline_hash": true,
+        "observed_hash": true,
+        "mutation_semantics": true,
+        "source_parameter": true,
+        "dump_parameter": true,
+        "applied_parameter": true,
+        "applied_target_hash": true,
+        "active_consumer": true,
+        "unique_consumer_process": true,
+        "launch_binding": true,
+        "effective_parameter_binding": true,
+        "node_subscribes_cmd_vel_nav": true,
+        "node_publishes_cmd_vel": true,
+        "topic_controller_publisher": true,
+        "topic_smoother_subscriber": true,
+        "topic_smoother_publisher": true,
+        "topic_robot_subscriber": true,
+        "nonzero_command_during_capture": true,
+        "recorded_p95_matches_expected": true,
+        "navigation_success": true,
+        "finding_count": true,
+        "finding_types": true,
+        "unique_report_ids": true,
+        "finding_artifact_match": true
+      },
+      "stage4_sha256": "5a139a26ea9fdef395383ba752441543593a82343f009df4c400047b28f0c9b1",
+      "consumer_executable": "/opt/ros/humble/lib/nav2_velocity_smoother/velocity_smoother",
+      "consumer_parameter_paths": [
+        "/tmp/launch_params_3bvb1jkf"
+      ],
+      "cmd_vel_endpoints": [
+        [
+          "/behavior_server",
+          "PUBLISHER"
+        ],
+        [
+          "/behavior_server",
+          "PUBLISHER"
+        ],
+        [
+          "/behavior_server",
+          "PUBLISHER"
+        ],
+        [
+          "/behavior_server",
+          "PUBLISHER"
+        ],
+        [
+          "/behavior_server",
+          "PUBLISHER"
+        ],
+        [
+          "/velocity_smoother",
+          "PUBLISHER"
+        ],
+        [
+          "/official_nav2_capture_probe",
+          "SUBSCRIPTION"
+        ],
+        [
+          "/turtlebot3_diff_drive",
+          "SUBSCRIPTION"
+        ]
+      ],
+      "cmd_vel_nav_endpoints": [
+        [
+          "/controller_server",
+          "PUBLISHER"
+        ],
+        [
+          "/official_nav2_capture_probe",
+          "SUBSCRIPTION"
+        ],
+        [
+          "/velocity_smoother",
+          "SUBSCRIPTION"
+        ]
+      ]
+    },
+    {
+      "scenario": "E3",
+      "run": "run_03",
+      "checks": 25,
+      "passed": 25,
+      "status": "PASS",
+      "source_max_velocity": 0.078,
+      "dump_max_velocity": 0.078,
+      "cmd_vel_p95": 0.078,
+      "nonzero_cmd_vel_samples": 1551,
+      "finding_count": 2,
+      "failed_checks": "",
+      "checks_detail": {
+        "valid_run": true,
+        "baseline_hash": true,
+        "observed_hash": true,
+        "mutation_semantics": true,
+        "source_parameter": true,
+        "dump_parameter": true,
+        "applied_parameter": true,
+        "applied_target_hash": true,
+        "active_consumer": true,
+        "unique_consumer_process": true,
+        "launch_binding": true,
+        "effective_parameter_binding": true,
+        "node_subscribes_cmd_vel_nav": true,
+        "node_publishes_cmd_vel": true,
+        "topic_controller_publisher": true,
+        "topic_smoother_subscriber": true,
+        "topic_smoother_publisher": true,
+        "topic_robot_subscriber": true,
+        "nonzero_command_during_capture": true,
+        "recorded_p95_matches_expected": true,
+        "navigation_success": true,
+        "finding_count": true,
+        "finding_types": true,
+        "unique_report_ids": true,
+        "finding_artifact_match": true
+      },
+      "stage4_sha256": "12d69b7df60c51fd3ef7af21fb2ac061f64da3b91829ed859d07dfd7de594af5",
+      "consumer_executable": "/opt/ros/humble/lib/nav2_velocity_smoother/velocity_smoother",
+      "consumer_parameter_paths": [
+        "/tmp/launch_params_5wg098dy"
+      ],
+      "cmd_vel_endpoints": [
+        [
+          "/behavior_server",
+          "PUBLISHER"
+        ],
+        [
+          "/behavior_server",
+          "PUBLISHER"
+        ],
+        [
+          "/behavior_server",
+          "PUBLISHER"
+        ],
+        [
+          "/behavior_server",
+          "PUBLISHER"
+        ],
+        [
+          "/behavior_server",
+          "PUBLISHER"
+        ],
+        [
+          "/velocity_smoother",
+          "PUBLISHER"
+        ],
+        [
+          "/official_nav2_capture_probe",
+          "SUBSCRIPTION"
+        ],
+        [
+          "/turtlebot3_diff_drive",
+          "SUBSCRIPTION"
+        ]
+      ],
+      "cmd_vel_nav_endpoints": [
+        [
+          "/controller_server",
+          "PUBLISHER"
+        ],
+        [
+          "/official_nav2_capture_probe",
+          "SUBSCRIPTION"
+        ],
+        [
+          "/velocity_smoother",
+          "SUBSCRIPTION"
+        ]
+      ]
+    }
+  ]
+}

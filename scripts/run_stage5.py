@@ -3,8 +3,9 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import sys
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -57,6 +58,7 @@ def main(argv: list[str] | None = None) -> int:
 
     from ros2_sbom.impact.input_contract import extract_findings, load_json, load_yaml, validate_all
     from ros2_sbom.impact.static import analyze_static_impact
+    from ros2_sbom.impact.vd_graph import RECORDED_IMU_SOURCE
     from ros2_sbom.resolver.purl import enrich_stage2_purls
 
     stage2 = load_json(args.stage2)
@@ -110,6 +112,16 @@ def main(argv: list[str] | None = None) -> int:
         reconciliation_scope = load_json(reconciliation_scope_path)
         critical_cfg["reconciliation_scope"] = reconciliation_scope
     runtime_graph = load_json(args.runtime_graph) if args.runtime_graph else None
+    evidence_artifacts = {
+        "runtime_graph": args.runtime_graph,
+        "stage4_findings": args.findings,
+        "node_package_map": node_package_map_path,
+        "artifact_consumer_map": artifact_consumer_map_path,
+        "artifact_region_map": artifact_region_map_path,
+    }
+    critical_cfg["_evidence_artifacts"] = {
+        name: path.as_posix() for name, path in evidence_artifacts.items() if path is not None
+    }
 
     if args.mode == "runtime" and runtime_graph is None:
         raise ValueError("--mode runtime requires --runtime-graph.")
@@ -117,6 +129,16 @@ def main(argv: list[str] | None = None) -> int:
     validation = validate_all(stage2, stage4, critical_cfg, runtime_graph)
     print(validation.report())
     validation.raise_if_failed()
+
+    if (
+        args.mode in {"runtime", "hybrid"}
+        and args.runtime_graph is not None
+        and isinstance(runtime_graph, dict)
+        and runtime_graph.get("source") == RECORDED_IMU_SOURCE
+    ):
+        recorded_imu = _load_recorded_imu_evidence(args.runtime_graph, runtime_graph, PROJECT_ROOT)
+        if recorded_imu is not None:
+            critical_cfg["_recorded_imu_evidence"] = recorded_imu
 
     findings = extract_findings(stage4)
     report = analyze_static_impact(
@@ -197,6 +219,58 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Generated Stage 5 graph debug output: {args.graph_output}")
 
     return 0
+
+
+def _load_recorded_imu_evidence(
+    scoped_path: Path, scoped_graph: dict, project_root: Path
+):
+    from ros2_sbom.impact.vd_graph import RecordedImuEvidence
+
+    run = scoped_path.parent.parent.name
+    if (
+        scoped_path.parent.name != "inputs"
+        or scoped_path.name != "runtime_graph_scoped_complete.json"
+        or not re.fullmatch(r"run_[0-9]+", run)
+    ):
+        return None
+
+    source_relative = Path("experiments", "week5", "E5", run, "runtime", "imu_graph.json")
+    root = project_root.resolve()
+    source_path = (root / source_relative).resolve()
+    if not source_path.is_relative_to(root):
+        return None
+
+    try:
+        manifest = json.loads(scoped_path.with_name("manifest.json").read_bytes())
+        if (
+            not isinstance(manifest, dict)
+            or manifest.get("schema_version") != "crg-v2.1-week5-inputs-1.0"
+        ):
+            return None
+        source_entry = PurePosixPath(str(manifest.get("source_imu_graph") or ""))
+        scoped_entry = PurePosixPath(str(manifest.get("runtime_output") or ""))
+        if (
+            source_entry.parts[-len(source_relative.parts):] != source_relative.parts
+            or scoped_entry.parts[-4:] != ("E5", run, "inputs", scoped_path.name)
+        ):
+            return None
+
+        scoped_bytes = scoped_path.read_bytes()
+        if (
+            hashlib.sha256(scoped_bytes).hexdigest() != manifest.get("runtime_output_sha256")
+            or json.loads(scoped_bytes) != scoped_graph
+        ):
+            return None
+        source_bytes = source_path.read_bytes()
+        if hashlib.sha256(source_bytes).hexdigest() != manifest.get("source_imu_graph_sha256"):
+            return None
+        capture = json.loads(source_bytes)
+    except (OSError, ValueError):
+        return None
+
+    if not isinstance(capture, dict):
+        return None
+    return RecordedImuEvidence(source_path.as_posix(), scoped_path.as_posix(), capture)
 
 
 def _resolve_config_input(

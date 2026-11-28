@@ -1,0 +1,13 @@
+{
+  "schema_version": "crg-v2.1-week5-inputs-1.0",
+  "source_stage4": "/home/swubom/ros2_sbom_project/experiments/week5/E5/run_04/integrity/scan_run/stage4_findings.json",
+  "source_stage4_sha256": "9f8ff504c9c6dc9d440e8066ed1a24cadcdefcf40edbfd9f994fc6965cbff981",
+  "source_imu_graph": "/home/swubom/ros2_sbom_project/experiments/week5/E5/run_04/runtime/imu_graph.json",
+  "source_imu_graph_sha256": "25d9f3f76f9b03edf123595f5d2d516971d6f9eb214f612ee7f6e311da4cdbdd",
+  "stage4_output": "output/crg_v2_week5/E5/run_04/inputs/stage4_findings_region_enriched.json",
+  "stage4_output_sha256": "dc428fa7fae3c6cce79b3e339b1d397aaf4db413e28d65a25ee24598f3a870f5",
+  "runtime_output": "output/crg_v2_week5/E5/run_04/inputs/runtime_graph_scoped_complete.json",
+  "runtime_output_sha256": "917b75c404689b8e994bd054bcc442821f4d978c1a24bc0f62751f7c1547aa52",
+  "affected_region": "imu.angular_velocity.z.noise.mean",
+  "annotated_findings": 2
+}

@@ -1,0 +1,1204 @@
+{
+  "method": {
+    "independence_rule": "Existing GT and CRG fields in record.json were excluded before evaluation.",
+    "runtime_equivalence_bands": {
+      "goal_time_pct": 10,
+      "odom_distance_pct": 5
+    },
+    "e3_change_rule": "n=3 requires 3/3 same-direction change"
+  },
+  "baseline_means": {
+    "cmd_vel_p95": 0.26,
+    "odom_distance_m": 14.30265518146871,
+    "goal_time_s": 16.7708130179999
+  },
+  "diffs": {
+    "E2": {
+      "changed_line_count": 2,
+      "removed": [],
+      "added": [
+        "",
+        "# WEEK5 E2 comment-only change"
+      ]
+    },
+    "E3": {
+      "changed_line_count": 2,
+      "removed": [
+        "    max_velocity: [0.26, 0.0, 1.0]"
+      ],
+      "added": [
+        "    max_velocity: [0.078, 0.0, 1.0]"
+      ]
+    },
+    "E4": {
+      "changed_line_count": 0,
+      "removed": [],
+      "added": []
+    }
+  },
+  "aggregates": {
+    "E1": {
+      "valid_run_count": 3,
+      "integrity_statuses": [
+        "MATCH"
+      ],
+      "finding_ids": [],
+      "means": {
+        "cmd_vel_p95": 0.26,
+        "odom_distance_m": 14.30265518146871,
+        "goal_time_s": 16.7708130179999,
+        "cmd_vel_p95_delta_vs_e1_pct": 0,
+        "odom_delta_vs_e1_pct": 0,
+        "goal_time_delta_vs_e1_pct": 0
+      },
+      "runs": [
+        {
+          "run_id": "run_01",
+          "record": {
+            "experiment_id": "E1",
+            "run_id": "run_01",
+            "recorded_at": "2026-11-06T00:23:00.552200+09:00",
+            "recorder": "세연 역할 자동 실행기",
+            "SWUBOM_commit": "b2fa0c3995e51b51a6612f6f234a71d8e7c78cb6",
+            "target_commit": "apt:ros-humble-nav2-bringup@1.1.20-1jammy.20260804.225407",
+            "target_system": "ROS2 Humble + Nav2 + Gazebo",
+            "nav2_package_version": "1.1.20-1jammy.20260804.225407",
+            "target_file": "/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+            "baseline_sha256": "21f6a890657da341a854efce403c895304a3ebc1a8f91f466348e720f2641380",
+            "observed_sha256": "21f6a890657da341a854efce403c895304a3ebc1a8f91f466348e720f2641380",
+            "integrity_status": "MATCH",
+            "finding_origin": "REAL",
+            "finding_id": "",
+            "crg_version_id": "crg-v2",
+            "cmd_vel_mean": 0.19738678773986895,
+            "cmd_vel_p95": 0.26,
+            "cmd_vel_angular_mean": 0.0009215668988215507,
+            "goal_time_s": 16.68082031099948,
+            "odom_distance_m": 14.505325820834415,
+            "final_pose_error_m": null,
+            "navigation_result": "SUCCESS",
+            "behavior_trust": null,
+            "impact_trust": null,
+            "SCTS": null,
+            "validity": "VALID",
+            "invalid_reason": "",
+            "evidence_source": "RUN_LOG",
+            "evidence_paths": [
+              "/home/swubom/ros2_sbom_project/output/week5/evidence/E1_run_01.tar.gz",
+              "/home/swubom/ros2_sbom_project/experiments/week5/E1/run_01/integrity/scan_run/stage4_findings.json",
+              "/home/swubom/ros2_sbom_project/experiments/week5/E1/run_01/runtime/navigation_summary.json"
+            ],
+            "notes": "File owner nav2_bringup; actual consumer /velocity_smoother. CRG output and independent GT pending. Capture elapsed 106.4s. Local evidence archive SHA-256=12e8dc2658d1a15a40f72a5db25330b79b5fa14316ae24ecb7ce1e0cc905963d. 세연 측 GT 판정 기록; 재희 독립 라벨과 은아 검토 대기."
+          },
+          "integrity_status": "MATCH",
+          "finding_ids": [],
+          "baseline_sha256": "21f6a890657da341a854efce403c895304a3ebc1a8f91f466348e720f2641380",
+          "observed_sha256": "21f6a890657da341a854efce403c895304a3ebc1a8f91f466348e720f2641380",
+          "observed_max_velocity": [
+            0.26,
+            0,
+            1
+          ],
+          "lifecycle_velocity_smoother": {
+            "id": 3,
+            "label": "active"
+          },
+          "cmd_vel_p95": 0.26,
+          "odom_distance_m": 14.505325820834415,
+          "goals_succeeded": 4,
+          "goal_time_s": 16.68082031099948,
+          "navigation_result": "SUCCESS",
+          "evidence": {
+            "record": "C:\\Users\\wogml\\OneDrive\\문서\\카카오톡 받은 파일\\seyeon_handoff\\seyeon_handoff\\runs\\E1\\run_01\\record.json",
+            "integrity_summary": "C:\\Users\\wogml\\OneDrive\\문서\\카카오톡 받은 파일\\seyeon_handoff\\seyeon_handoff\\runs\\E1\\run_01\\integrity\\scan_run\\summary.json",
+            "stage4": "C:\\Users\\wogml\\OneDrive\\문서\\카카오톡 받은 파일\\seyeon_handoff\\seyeon_handoff\\runs\\E1\\run_01\\integrity\\scan_run\\stage4_findings.json",
+            "applied_config": "C:\\Users\\wogml\\OneDrive\\문서\\카카오톡 받은 파일\\seyeon_handoff\\seyeon_handoff\\runs\\E1\\run_01\\runtime\\applied_config.json",
+            "navigation_summary": "C:\\Users\\wogml\\OneDrive\\문서\\카카오톡 받은 파일\\seyeon_handoff\\seyeon_handoff\\runs\\E1\\run_01\\runtime\\navigation_summary.json"
+          }
+        },
+        {
+          "run_id": "run_02",
+          "record": {
+            "experiment_id": "E1",
+            "run_id": "run_02",
+            "recorded_at": "2026-11-06T00:25:00.501008+09:00",
+            "recorder": "세연 역할 자동 실행기",
+            "SWUBOM_commit": "b2fa0c3995e51b51a6612f6f234a71d8e7c78cb6",
+            "target_commit": "apt:ros-humble-nav2-bringup@1.1.20-1jammy.20260804.225407",
+            "target_system": "ROS2 Humble + Nav2 + Gazebo",
+            "nav2_package_version": "1.1.20-1jammy.20260804.225407",
+            "target_file": "/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+            "baseline_sha256": "21f6a890657da341a854efce403c895304a3ebc1a8f91f466348e720f2641380",
+            "observed_sha256": "21f6a890657da341a854efce403c895304a3ebc1a8f91f466348e720f2641380",
+            "integrity_status": "MATCH",
+            "finding_origin": "REAL",
+            "finding_id": "",
+            "crg_version_id": "crg-v2",
+            "cmd_vel_mean": 0.19066977595418724,
+            "cmd_vel_p95": 0.26,
+            "cmd_vel_angular_mean": -0.0851126132774449,
+            "goal_time_s": 16.955107218000194,
+            "odom_distance_m": 13.86753122114078,
+            "final_pose_error_m": null,
+            "navigation_result": "SUCCESS",
+            "behavior_trust": null,
+            "impact_trust": null,
+            "SCTS": null,
+            "validity": "VALID",
+            "invalid_reason": "",
+            "evidence_source": "RUN_LOG",
+            "evidence_paths": [
+              "/home/swubom/ros2_sbom_project/output/week5/evidence/E1_run_02.tar.gz",
+              "/home/swubom/ros2_sbom_project/experiments/week5/E1/run_02/integrity/scan_run/stage4_findings.json",
+              "/home/swubom/ros2_sbom_project/experiments/week5/E1/run_02/runtime/navigation_summary.json"
+            ],
+            "notes": "File owner nav2_bringup; actual consumer /velocity_smoother. CRG output and independent GT pending. Capture elapsed 106.3s. Local evidence archive SHA-256=0265c4ad77f927505c6c546695b2bb75831b06950e1e40faedd9474cc3a79271. 세연 측 GT 판정 기록; 재희 독립 라벨과 은아 검토 대기."
+          },
+          "integrity_status": "MATCH",
+          "finding_ids": [],
+          "baseline_sha256": "21f6a890657da341a854efce403c895304a3ebc1a8f91f466348e720f2641380",
+          "observed_sha256": "21f6a890657da341a854efce403c895304a3ebc1a8f91f466348e720f2641380",
+          "observed_max_velocity": [
+            0.26,
+            0,
+            1
+          ],
+          "lifecycle_velocity_smoother": {
+            "id": 3,
+            "label": "active"
+          },
+          "cmd_vel_p95": 0.26,
+          "odom_distance_m": 13.86753122114078,
+          "goals_succeeded": 4,
+          "goal_time_s": 16.955107218000194,
+          "navigation_result": "SUCCESS",
+          "evidence": {
+            "record": "C:\\Users\\wogml\\OneDrive\\문서\\카카오톡 받은 파일\\seyeon_handoff\\seyeon_handoff\\runs\\E1\\run_02\\record.json",
+            "integrity_summary": "C:\\Users\\wogml\\OneDrive\\문서\\카카오톡 받은 파일\\seyeon_handoff\\seyeon_handoff\\runs\\E1\\run_02\\integrity\\scan_run\\summary.json",
+            "stage4": "C:\\Users\\wogml\\OneDrive\\문서\\카카오톡 받은 파일\\seyeon_handoff\\seyeon_handoff\\runs\\E1\\run_02\\integrity\\scan_run\\stage4_findings.json",
+            "applied_config": "C:\\Users\\wogml\\OneDrive\\문서\\카카오톡 받은 파일\\seyeon_handoff\\seyeon_handoff\\runs\\E1\\run_02\\runtime\\applied_config.json",
+            "navigation_summary": "C:\\Users\\wogml\\OneDrive\\문서\\카카오톡 받은 파일\\seyeon_handoff\\seyeon_handoff\\runs\\E1\\run_02\\runtime\\navigation_summary.json"
+          }
+        },
+        {
+          "run_id": "run_03",
+          "record": {
+            "experiment_id": "E1",
+            "run_id": "run_03",
+            "recorded_at": "2026-11-06T00:26:47.734768+09:00",
+            "recorder": "세연 역할 자동 실행기",
+            "SWUBOM_commit": "b2fa0c3995e51b51a6612f6f234a71d8e7c78cb6",
+            "target_commit": "apt:ros-humble-nav2-bringup@1.1.20-1jammy.20260804.225407",
+            "target_system": "ROS2 Humble + Nav2 + Gazebo",
+            "nav2_package_version": "1.1.20-1jammy.20260804.225407",
+            "target_file": "/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+            "baseline_sha256": "21f6a890657da341a854efce403c895304a3ebc1a8f91f466348e720f2641380",
+            "observed_sha256": "21f6a890657da341a854efce403c895304a3ebc1a8f91f466348e720f2641380",
+            "integrity_status": "MATCH",
+            "finding_origin": "REAL",
+            "finding_id": "",
+            "crg_version_id": "crg-v2",
+            "cmd_vel_mean": 0.19679226698029995,
+            "cmd_vel_p95": 0.26,
+            "cmd_vel_angular_mean": -0.08259923551896504,
+            "goal_time_s": 16.676511525000024,
+            "odom_distance_m": 14.535108502430935,
+            "final_pose_error_m": null,
+            "navigation_result": "SUCCESS",
+            "behavior_trust": null,
+            "impact_trust": null,
+            "SCTS": null,
+            "validity": "VALID",
+            "invalid_reason": "",
+            "evidence_source": "RUN_LOG",
+            "evidence_paths": [
+              "/home/swubom/ros2_sbom_project/output/week5/evidence/E1_run_03.tar.gz",
+              "/home/swubom/ros2_sbom_project/experiments/week5/E1/run_03/integrity/scan_run/stage4_findings.json",
+              "/home/swubom/ros2_sbom_project/experiments/week5/E1/run_03/runtime/navigation_summary.json"
+            ],
+            "notes": "File owner nav2_bringup; actual consumer /velocity_smoother. CRG output and independent GT pending. Capture elapsed 106.6s. Local evidence archive SHA-256=7546b956fba252e0b95bad75f69a4aa24cc9a7e1ccec9a9bc8426496fe287a6a. 세연 측 GT 판정 기록; 재희 독립 라벨과 은아 검토 대기."
+          },
+          "integrity_status": "MATCH",
+          "finding_ids": [],
+          "baseline_sha256": "21f6a890657da341a854efce403c895304a3ebc1a8f91f466348e720f2641380",
+          "observed_sha256": "21f6a890657da341a854efce403c895304a3ebc1a8f91f466348e720f2641380",
+          "observed_max_velocity": [
+            0.26,
+            0,
+            1
+          ],
+          "lifecycle_velocity_smoother": {
+            "id": 3,
+            "label": "active"
+          },
+          "cmd_vel_p95": 0.26,
+          "odom_distance_m": 14.535108502430935,
+          "goals_succeeded": 4,
+          "goal_time_s": 16.676511525000024,
+          "navigation_result": "SUCCESS",
+          "evidence": {
+            "record": "C:\\Users\\wogml\\OneDrive\\문서\\카카오톡 받은 파일\\seyeon_handoff\\seyeon_handoff\\runs\\E1\\run_03\\record.json",
+            "integrity_summary": "C:\\Users\\wogml\\OneDrive\\문서\\카카오톡 받은 파일\\seyeon_handoff\\seyeon_handoff\\runs\\E1\\run_03\\integrity\\scan_run\\summary.json",
+            "stage4": "C:\\Users\\wogml\\OneDrive\\문서\\카카오톡 받은 파일\\seyeon_handoff\\seyeon_handoff\\runs\\E1\\run_03\\integrity\\scan_run\\stage4_findings.json",
+            "applied_config": "C:\\Users\\wogml\\OneDrive\\문서\\카카오톡 받은 파일\\seyeon_handoff\\seyeon_handoff\\runs\\E1\\run_03\\runtime\\applied_config.json",
+            "navigation_summary": "C:\\Users\\wogml\\OneDrive\\문서\\카카오톡 받은 파일\\seyeon_handoff\\seyeon_handoff\\runs\\E1\\run_03\\runtime\\navigation_summary.json"
+          }
+        }
+      ]
+    },
+    "E2": {
+      "valid_run_count": 3,
+      "integrity_statuses": [
+        "MISMATCH"
+      ],
+      "finding_ids": [
+        "hash_mismatch",
+        "modified_known_package"
+      ],
+      "means": {
+        "cmd_vel_p95": 0.26,
+        "odom_distance_m": 14.16783724570636,
+        "goal_time_s": 16.819382105666893,
+        "cmd_vel_p95_delta_vs_e1_pct": 0,
+        "odom_delta_vs_e1_pct": -0.94260774696594,
+        "goal_time_delta_vs_e1_pct": 0.289604848702707
+      },
+      "runs": [
+        {
+          "run_id": "run_01",
+          "record": {
+            "experiment_id": "E2",
+            "run_id": "run_01",
+            "recorded_at": "2026-11-06T00:30:40.079368+09:00",
+            "recorder": "세연 역할 자동 실행기",
+            "SWUBOM_commit": "63c78c2fad31d8dd5471abfe2f0999ffaae022e0",
+            "target_commit": "apt:ros-humble-nav2-bringup@1.1.20-1jammy.20260804.225407",
+            "target_system": "ROS2 Humble + Nav2 + Gazebo",
+            "nav2_package_version": "1.1.20-1jammy.20260804.225407",
+            "target_file": "/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+            "baseline_sha256": "21f6a890657da341a854efce403c895304a3ebc1a8f91f466348e720f2641380",
+            "observed_sha256": "9171cda853e91183d84e9796673d6d201ea61eb581e2111eb7b03741a85c347e",
+            "integrity_status": "MISMATCH",
+            "finding_origin": "REAL",
+            "finding_id": "hash_mismatch,modified_known_package",
+            "crg_version_id": "crg-v2",
+            "cmd_vel_mean": 0.19318988648090818,
+            "cmd_vel_p95": 0.26,
+            "cmd_vel_angular_mean": -0.08259236326109394,
+            "goal_time_s": 16.856750992000343,
+            "odom_distance_m": 14.210396678356707,
+            "final_pose_error_m": null,
+            "navigation_result": "SUCCESS",
+            "behavior_trust": null,
+            "impact_trust": null,
+            "SCTS": null,
+            "validity": "VALID",
+            "invalid_reason": "",
+            "evidence_source": "RUN_LOG",
+            "evidence_paths": [
+              "/home/swubom/ros2_sbom_project/output/week5/evidence/E2_run_01.tar.gz",
+              "/home/swubom/ros2_sbom_project/experiments/week5/E2/run_01/integrity/scan_run/stage4_findings.json",
+              "/home/swubom/ros2_sbom_project/experiments/week5/E2/run_01/runtime/navigation_summary.json"
+            ],
+            "notes": "File owner nav2_bringup; actual consumer /velocity_smoother. CRG output and independent GT pending. Capture elapsed 105.9s. Local evidence archive SHA-256=a7365a5d4baf8a4501ce50f443641a6acead0ad18409c15399405f8d5f75719d. 세연 측 GT 판정 기록; 재희 독립 라벨과 은아 검토 대기."
+          },
+          "integrity_status": "MISMATCH",
+          "finding_ids": [
+            "hash_mismatch",
+            "modified_known_package"
+          ],
+          "baseline_sha256": "21f6a890657da341a854efce403c895304a3ebc1a8f91f466348e720f2641380",
+          "observed_sha256": "9171cda853e91183d84e9796673d6d201ea61eb581e2111eb7b03741a85c347e",
+          "observed_max_velocity": [
+            0.26,
+            0,
+            1
+          ],
+          "lifecycle_velocity_smoother": {
+            "id": 3,
+            "label": "active"
+          },
+          "cmd_vel_p95": 0.26,
+          "odom_distance_m": 14.210396678356707,
+          "goals_succeeded": 4,
+          "goal_time_s": 16.856750992000343,
+          "navigation_result": "SUCCESS",
+          "evidence": {
+            "record": "C:\\Users\\wogml\\OneDrive\\문서\\카카오톡 받은 파일\\seyeon_handoff\\seyeon_handoff\\runs\\E2\\run_01\\record.json",
+            "integrity_summary": "C:\\Users\\wogml\\OneDrive\\문서\\카카오톡 받은 파일\\seyeon_handoff\\seyeon_handoff\\runs\\E2\\run_01\\integrity\\scan_run\\summary.json",
+            "stage4": "C:\\Users\\wogml\\OneDrive\\문서\\카카오톡 받은 파일\\seyeon_handoff\\seyeon_handoff\\runs\\E2\\run_01\\integrity\\scan_run\\stage4_findings.json",
+            "applied_config": "C:\\Users\\wogml\\OneDrive\\문서\\카카오톡 받은 파일\\seyeon_handoff\\seyeon_handoff\\runs\\E2\\run_01\\runtime\\applied_config.json",
+            "navigation_summary": "C:\\Users\\wogml\\OneDrive\\문서\\카카오톡 받은 파일\\seyeon_handoff\\seyeon_handoff\\runs\\E2\\run_01\\runtime\\navigation_summary.json"
+          }
+        },
+        {
+          "run_id": "run_02",
+          "record": {
+            "experiment_id": "E2",
+            "run_id": "run_02",
+            "recorded_at": "2026-11-06T00:32:26.192233+09:00",
+            "recorder": "세연 역할 자동 실행기",
+            "SWUBOM_commit": "63c78c2fad31d8dd5471abfe2f0999ffaae022e0",
+            "target_commit": "apt:ros-humble-nav2-bringup@1.1.20-1jammy.20260804.225407",
+            "target_system": "ROS2 Humble + Nav2 + Gazebo",
+            "nav2_package_version": "1.1.20-1jammy.20260804.225407",
+            "target_file": "/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+            "baseline_sha256": "21f6a890657da341a854efce403c895304a3ebc1a8f91f466348e720f2641380",
+            "observed_sha256": "9171cda853e91183d84e9796673d6d201ea61eb581e2111eb7b03741a85c347e",
+            "integrity_status": "MISMATCH",
+            "finding_origin": "REAL",
+            "finding_id": "hash_mismatch,modified_known_package",
+            "crg_version_id": "crg-v2",
+            "cmd_vel_mean": 0.19138629648050087,
+            "cmd_vel_p95": 0.26,
+            "cmd_vel_angular_mean": -0.16915362335800593,
+            "goal_time_s": 16.91667653999957,
+            "odom_distance_m": 14.022195321704592,
+            "final_pose_error_m": null,
+            "navigation_result": "SUCCESS",
+            "behavior_trust": null,
+            "impact_trust": null,
+            "SCTS": null,
+            "validity": "VALID",
+            "invalid_reason": "",
+            "evidence_source": "RUN_LOG",
+            "evidence_paths": [
+              "/home/swubom/ros2_sbom_project/output/week5/evidence/E2_run_02.tar.gz",
+              "/home/swubom/ros2_sbom_project/experiments/week5/E2/run_02/integrity/scan_run/stage4_findings.json",
+              "/home/swubom/ros2_sbom_project/experiments/week5/E2/run_02/runtime/navigation_summary.json"
+            ],
+            "notes": "File owner nav2_bringup; actual consumer /velocity_smoother. CRG output and independent GT pending. Capture elapsed 105.5s. Local evidence archive SHA-256=2973fa6a82c1ee9d5591f8c1989633b5a362e90954be94c49094757cd1b1cabb. 세연 측 GT 판정 기록; 재희 독립 라벨과 은아 검토 대기."
+          },
+          "integrity_status": "MISMATCH",
+          "finding_ids": [
+            "hash_mismatch",
+            "modified_known_package"
+          ],
+          "baseline_sha256": "21f6a890657da341a854efce403c895304a3ebc1a8f91f466348e720f2641380",
+          "observed_sha256": "9171cda853e91183d84e9796673d6d201ea61eb581e2111eb7b03741a85c347e",
+          "observed_max_velocity": [
+            0.26,
+            0,
+            1
+          ],
+          "lifecycle_velocity_smoother": {
+            "id": 3,
+            "label": "active"
+          },
+          "cmd_vel_p95": 0.26,
+          "odom_distance_m": 14.022195321704592,
+          "goals_succeeded": 4,
+          "goal_time_s": 16.91667653999957,
+          "navigation_result": "SUCCESS",
+          "evidence": {
+            "record": "C:\\Users\\wogml\\OneDrive\\문서\\카카오톡 받은 파일\\seyeon_handoff\\seyeon_handoff\\runs\\E2\\run_02\\record.json",
+            "integrity_summary": "C:\\Users\\wogml\\OneDrive\\문서\\카카오톡 받은 파일\\seyeon_handoff\\seyeon_handoff\\runs\\E2\\run_02\\integrity\\scan_run\\summary.json",
+            "stage4": "C:\\Users\\wogml\\OneDrive\\문서\\카카오톡 받은 파일\\seyeon_handoff\\seyeon_handoff\\runs\\E2\\run_02\\integrity\\scan_run\\stage4_findings.json",
+            "applied_config": "C:\\Users\\wogml\\OneDrive\\문서\\카카오톡 받은 파일\\seyeon_handoff\\seyeon_handoff\\runs\\E2\\run_02\\runtime\\applied_config.json",
+            "navigation_summary": "C:\\Users\\wogml\\OneDrive\\문서\\카카오톡 받은 파일\\seyeon_handoff\\seyeon_handoff\\runs\\E2\\run_02\\runtime\\navigation_summary.json"
+          }
+        },
+        {
+          "run_id": "run_03",
+          "record": {
+            "experiment_id": "E2",
+            "run_id": "run_03",
+            "recorded_at": "2026-11-06T00:34:12.201662+09:00",
+            "recorder": "세연 역할 자동 실행기",
+            "SWUBOM_commit": "63c78c2fad31d8dd5471abfe2f0999ffaae022e0",
+            "target_commit": "apt:ros-humble-nav2-bringup@1.1.20-1jammy.20260804.225407",
+            "target_system": "ROS2 Humble + Nav2 + Gazebo",
+            "nav2_package_version": "1.1.20-1jammy.20260804.225407",
+            "target_file": "/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+            "baseline_sha256": "21f6a890657da341a854efce403c895304a3ebc1a8f91f466348e720f2641380",
+            "observed_sha256": "9171cda853e91183d84e9796673d6d201ea61eb581e2111eb7b03741a85c347e",
+            "integrity_status": "MISMATCH",
+            "finding_origin": "REAL",
+            "finding_id": "hash_mismatch,modified_known_package",
+            "crg_version_id": "crg-v2",
+            "cmd_vel_mean": 0.1957708456534595,
+            "cmd_vel_p95": 0.26,
+            "cmd_vel_angular_mean": -0.08515789473684214,
+            "goal_time_s": 16.68471878500077,
+            "odom_distance_m": 14.270919737057785,
+            "final_pose_error_m": null,
+            "navigation_result": "SUCCESS",
+            "behavior_trust": null,
+            "impact_trust": null,
+            "SCTS": null,
+            "validity": "VALID",
+            "invalid_reason": "",
+            "evidence_source": "RUN_LOG",
+            "evidence_paths": [
+              "/home/swubom/ros2_sbom_project/output/week5/evidence/E2_run_03.tar.gz",
+              "/home/swubom/ros2_sbom_project/experiments/week5/E2/run_03/integrity/scan_run/stage4_findings.json",
+              "/home/swubom/ros2_sbom_project/experiments/week5/E2/run_03/runtime/navigation_summary.json"
+            ],
+            "notes": "File owner nav2_bringup; actual consumer /velocity_smoother. CRG output and independent GT pending. Capture elapsed 105.4s. Local evidence archive SHA-256=9dd7ed1f1dcb9a80b0c8ffc46d35c0dc226d59f3ee60cb30d0d0853da70d7fe6. 세연 측 GT 판정 기록; 재희 독립 라벨과 은아 검토 대기."
+          },
+          "integrity_status": "MISMATCH",
+          "finding_ids": [
+            "hash_mismatch",
+            "modified_known_package"
+          ],
+          "baseline_sha256": "21f6a890657da341a854efce403c895304a3ebc1a8f91f466348e720f2641380",
+          "observed_sha256": "9171cda853e91183d84e9796673d6d201ea61eb581e2111eb7b03741a85c347e",
+          "observed_max_velocity": [
+            0.26,
+            0,
+            1
+          ],
+          "lifecycle_velocity_smoother": {
+            "id": 3,
+            "label": "active"
+          },
+          "cmd_vel_p95": 0.26,
+          "odom_distance_m": 14.270919737057785,
+          "goals_succeeded": 4,
+          "goal_time_s": 16.68471878500077,
+          "navigation_result": "SUCCESS",
+          "evidence": {
+            "record": "C:\\Users\\wogml\\OneDrive\\문서\\카카오톡 받은 파일\\seyeon_handoff\\seyeon_handoff\\runs\\E2\\run_03\\record.json",
+            "integrity_summary": "C:\\Users\\wogml\\OneDrive\\문서\\카카오톡 받은 파일\\seyeon_handoff\\seyeon_handoff\\runs\\E2\\run_03\\integrity\\scan_run\\summary.json",
+            "stage4": "C:\\Users\\wogml\\OneDrive\\문서\\카카오톡 받은 파일\\seyeon_handoff\\seyeon_handoff\\runs\\E2\\run_03\\integrity\\scan_run\\stage4_findings.json",
+            "applied_config": "C:\\Users\\wogml\\OneDrive\\문서\\카카오톡 받은 파일\\seyeon_handoff\\seyeon_handoff\\runs\\E2\\run_03\\runtime\\applied_config.json",
+            "navigation_summary": "C:\\Users\\wogml\\OneDrive\\문서\\카카오톡 받은 파일\\seyeon_handoff\\seyeon_handoff\\runs\\E2\\run_03\\runtime\\navigation_summary.json"
+          }
+        }
+      ]
+    },
+    "E3": {
+      "valid_run_count": 3,
+      "integrity_statuses": [
+        "MISMATCH"
+      ],
+      "finding_ids": [
+        "hash_mismatch",
+        "modified_known_package"
+      ],
+      "means": {
+        "cmd_vel_p95": 0.078,
+        "odom_distance_m": 5.447548099965698,
+        "goal_time_s": 52.663392851333505,
+        "cmd_vel_p95_delta_vs_e1_pct": -70,
+        "odom_delta_vs_e1_pct": -61.91233004747374,
+        "goal_time_delta_vs_e1_pct": 214.0181265798537
+      },
+      "runs": [
+        {
+          "run_id": "run_01",
+          "record": {
+            "experiment_id": "E3",
+            "run_id": "run_01",
+            "recorded_at": "2026-11-06T00:36:02.365260+09:00",
+            "recorder": "세연 역할 자동 실행기",
+            "SWUBOM_commit": "63c78c2fad31d8dd5471abfe2f0999ffaae022e0",
+            "target_commit": "apt:ros-humble-nav2-bringup@1.1.20-1jammy.20260804.225407",
+            "target_system": "ROS2 Humble + Nav2 + Gazebo",
+            "nav2_package_version": "1.1.20-1jammy.20260804.225407",
+            "target_file": "/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+            "baseline_sha256": "21f6a890657da341a854efce403c895304a3ebc1a8f91f466348e720f2641380",
+            "observed_sha256": "271cd90cfb71b5e3e9d4297ac547aa8e695038f62744b9d75a282fa6991d51d8",
+            "integrity_status": "MISMATCH",
+            "finding_origin": "REAL",
+            "finding_id": "hash_mismatch,modified_known_package",
+            "crg_version_id": "crg-v2",
+            "cmd_vel_mean": 0.07549454824070254,
+            "cmd_vel_p95": 0.078,
+            "cmd_vel_angular_mean": -0.03965698119879768,
+            "goal_time_s": 52.14530151800045,
+            "odom_distance_m": 5.550526625057055,
+            "final_pose_error_m": null,
+            "navigation_result": "SUCCESS",
+            "behavior_trust": null,
+            "impact_trust": null,
+            "SCTS": null,
+            "validity": "VALID",
+            "invalid_reason": "",
+            "evidence_source": "RUN_LOG",
+            "evidence_paths": [
+              "/home/swubom/ros2_sbom_project/output/week5/evidence/E3_run_01.tar.gz",
+              "/home/swubom/ros2_sbom_project/experiments/week5/E3/run_01/integrity/scan_run/stage4_findings.json",
+              "/home/swubom/ros2_sbom_project/experiments/week5/E3/run_01/runtime/navigation_summary.json"
+            ],
+            "notes": "File owner nav2_bringup; actual consumer /velocity_smoother. CRG output and independent GT pending. Capture elapsed 105.8s. Local evidence archive SHA-256=dd69be3feafe04534fa2f1acf1685e09facca4ad5baa36d2658c85af79ed0163. 세연 측 GT 판정 기록; 재희 독립 라벨과 은아 검토 대기."
+          },
+          "integrity_status": "MISMATCH",
+          "finding_ids": [
+            "hash_mismatch",
+            "modified_known_package"
+          ],
+          "baseline_sha256": "21f6a890657da341a854efce403c895304a3ebc1a8f91f466348e720f2641380",
+          "observed_sha256": "271cd90cfb71b5e3e9d4297ac547aa8e695038f62744b9d75a282fa6991d51d8",
+          "observed_max_velocity": [
+            0.078,
+            0,
+            1
+          ],
+          "lifecycle_velocity_smoother": {
+            "id": 3,
+            "label": "active"
+          },
+          "cmd_vel_p95": 0.078,
+          "odom_distance_m": 5.550526625057055,
+          "goals_succeeded": 1,
+          "goal_time_s": 52.14530151800045,
+          "navigation_result": "SUCCESS",
+          "evidence": {
+            "record": "C:\\Users\\wogml\\OneDrive\\문서\\카카오톡 받은 파일\\seyeon_handoff\\seyeon_handoff\\runs\\E3\\run_01\\record.json",
+            "integrity_summary": "C:\\Users\\wogml\\OneDrive\\문서\\카카오톡 받은 파일\\seyeon_handoff\\seyeon_handoff\\runs\\E3\\run_01\\integrity\\scan_run\\summary.json",
+            "stage4": "C:\\Users\\wogml\\OneDrive\\문서\\카카오톡 받은 파일\\seyeon_handoff\\seyeon_handoff\\runs\\E3\\run_01\\integrity\\scan_run\\stage4_findings.json",
+            "applied_config": "C:\\Users\\wogml\\OneDrive\\문서\\카카오톡 받은 파일\\seyeon_handoff\\seyeon_handoff\\runs\\E3\\run_01\\runtime\\applied_config.json",
+            "navigation_summary": "C:\\Users\\wogml\\OneDrive\\문서\\카카오톡 받은 파일\\seyeon_handoff\\seyeon_handoff\\runs\\E3\\run_01\\runtime\\navigation_summary.json"
+          }
+        },
+        {
+          "run_id": "run_02",
+          "record": {
+            "experiment_id": "E3",
+            "run_id": "run_02",
+            "recorded_at": "2026-11-06T00:37:48.606411+09:00",
+            "recorder": "세연 역할 자동 실행기",
+            "SWUBOM_commit": "63c78c2fad31d8dd5471abfe2f0999ffaae022e0",
+            "target_commit": "apt:ros-humble-nav2-bringup@1.1.20-1jammy.20260804.225407",
+            "target_system": "ROS2 Humble + Nav2 + Gazebo",
+            "nav2_package_version": "1.1.20-1jammy.20260804.225407",
+            "target_file": "/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+            "baseline_sha256": "21f6a890657da341a854efce403c895304a3ebc1a8f91f466348e720f2641380",
+            "observed_sha256": "271cd90cfb71b5e3e9d4297ac547aa8e695038f62744b9d75a282fa6991d51d8",
+            "integrity_status": "MISMATCH",
+            "finding_origin": "REAL",
+            "finding_id": "hash_mismatch,modified_known_package",
+            "crg_version_id": "crg-v2",
+            "cmd_vel_mean": 0.075123880334875,
+            "cmd_vel_p95": 0.078,
+            "cmd_vel_angular_mean": 0.0456823370997014,
+            "goal_time_s": 53.21061258999998,
+            "odom_distance_m": 5.505287900956432,
+            "final_pose_error_m": null,
+            "navigation_result": "SUCCESS",
+            "behavior_trust": null,
+            "impact_trust": null,
+            "SCTS": null,
+            "validity": "VALID",
+            "invalid_reason": "",
+            "evidence_source": "RUN_LOG",
+            "evidence_paths": [
+              "/home/swubom/ros2_sbom_project/output/week5/evidence/E3_run_02.tar.gz",
+              "/home/swubom/ros2_sbom_project/experiments/week5/E3/run_02/integrity/scan_run/stage4_findings.json",
+              "/home/swubom/ros2_sbom_project/experiments/week5/E3/run_02/runtime/navigation_summary.json"
+            ],
+            "notes": "File owner nav2_bringup; actual consumer /velocity_smoother. CRG output and independent GT pending. Capture elapsed 105.6s. Local evidence archive SHA-256=81eb855f032066b9532688441b119cf2c74368bb08367577ed47b05bad6befdf. 세연 측 GT 판정 기록; 재희 독립 라벨과 은아 검토 대기."
+          },
+          "integrity_status": "MISMATCH",
+          "finding_ids": [
+            "hash_mismatch",
+            "modified_known_package"
+          ],
+          "baseline_sha256": "21f6a890657da341a854efce403c895304a3ebc1a8f91f466348e720f2641380",
+          "observed_sha256": "271cd90cfb71b5e3e9d4297ac547aa8e695038f62744b9d75a282fa6991d51d8",
+          "observed_max_velocity": [
+            0.078,
+            0,
+            1
+          ],
+          "lifecycle_velocity_smoother": {
+            "id": 3,
+            "label": "active"
+          },
+          "cmd_vel_p95": 0.078,
+          "odom_distance_m": 5.505287900956432,
+          "goals_succeeded": 1,
+          "goal_time_s": 53.21061258999998,
+          "navigation_result": "SUCCESS",
+          "evidence": {
+            "record": "C:\\Users\\wogml\\OneDrive\\문서\\카카오톡 받은 파일\\seyeon_handoff\\seyeon_handoff\\runs\\E3\\run_02\\record.json",
+            "integrity_summary": "C:\\Users\\wogml\\OneDrive\\문서\\카카오톡 받은 파일\\seyeon_handoff\\seyeon_handoff\\runs\\E3\\run_02\\integrity\\scan_run\\summary.json",
+            "stage4": "C:\\Users\\wogml\\OneDrive\\문서\\카카오톡 받은 파일\\seyeon_handoff\\seyeon_handoff\\runs\\E3\\run_02\\integrity\\scan_run\\stage4_findings.json",
+            "applied_config": "C:\\Users\\wogml\\OneDrive\\문서\\카카오톡 받은 파일\\seyeon_handoff\\seyeon_handoff\\runs\\E3\\run_02\\runtime\\applied_config.json",
+            "navigation_summary": "C:\\Users\\wogml\\OneDrive\\문서\\카카오톡 받은 파일\\seyeon_handoff\\seyeon_handoff\\runs\\E3\\run_02\\runtime\\navigation_summary.json"
+          }
+        },
+        {
+          "run_id": "run_03",
+          "record": {
+            "experiment_id": "E3",
+            "run_id": "run_03",
+            "recorded_at": "2026-11-06T00:39:34.702279+09:00",
+            "recorder": "세연 역할 자동 실행기",
+            "SWUBOM_commit": "63c78c2fad31d8dd5471abfe2f0999ffaae022e0",
+            "target_commit": "apt:ros-humble-nav2-bringup@1.1.20-1jammy.20260804.225407",
+            "target_system": "ROS2 Humble + Nav2 + Gazebo",
+            "nav2_package_version": "1.1.20-1jammy.20260804.225407",
+            "target_file": "/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+            "baseline_sha256": "21f6a890657da341a854efce403c895304a3ebc1a8f91f466348e720f2641380",
+            "observed_sha256": "271cd90cfb71b5e3e9d4297ac547aa8e695038f62744b9d75a282fa6991d51d8",
+            "integrity_status": "MISMATCH",
+            "finding_origin": "REAL",
+            "finding_id": "hash_mismatch,modified_known_package",
+            "crg_version_id": "crg-v2",
+            "cmd_vel_mean": 0.07234158282831299,
+            "cmd_vel_p95": 0.078,
+            "cmd_vel_angular_mean": 0.035177340167644226,
+            "goal_time_s": 52.63426444600009,
+            "odom_distance_m": 5.286829773883608,
+            "final_pose_error_m": null,
+            "navigation_result": "SUCCESS",
+            "behavior_trust": null,
+            "impact_trust": null,
+            "SCTS": null,
+            "validity": "VALID",
+            "invalid_reason": "",
+            "evidence_source": "RUN_LOG",
+            "evidence_paths": [
+              "/home/swubom/ros2_sbom_project/output/week5/evidence/E3_run_03.tar.gz",
+              "/home/swubom/ros2_sbom_project/experiments/week5/E3/run_03/integrity/scan_run/stage4_findings.json",
+              "/home/swubom/ros2_sbom_project/experiments/week5/E3/run_03/runtime/navigation_summary.json"
+            ],
+            "notes": "File owner nav2_bringup; actual consumer /velocity_smoother. CRG output and independent GT pending. Capture elapsed 105.4s. Local evidence archive SHA-256=6aa1d2b1f57cbff7e6be086e0de36d5a5dbf4003eb6123f4827a7f505cf9fc11. 세연 측 GT 판정 기록; 재희 독립 라벨과 은아 검토 대기."
+          },
+          "integrity_status": "MISMATCH",
+          "finding_ids": [
+            "hash_mismatch",
+            "modified_known_package"
+          ],
+          "baseline_sha256": "21f6a890657da341a854efce403c895304a3ebc1a8f91f466348e720f2641380",
+          "observed_sha256": "271cd90cfb71b5e3e9d4297ac547aa8e695038f62744b9d75a282fa6991d51d8",
+          "observed_max_velocity": [
+            0.078,
+            0,
+            1
+          ],
+          "lifecycle_velocity_smoother": {
+            "id": 3,
+            "label": "active"
+          },
+          "cmd_vel_p95": 0.078,
+          "odom_distance_m": 5.286829773883608,
+          "goals_succeeded": 1,
+          "goal_time_s": 52.63426444600009,
+          "navigation_result": "SUCCESS",
+          "evidence": {
+            "record": "C:\\Users\\wogml\\OneDrive\\문서\\카카오톡 받은 파일\\seyeon_handoff\\seyeon_handoff\\runs\\E3\\run_03\\record.json",
+            "integrity_summary": "C:\\Users\\wogml\\OneDrive\\문서\\카카오톡 받은 파일\\seyeon_handoff\\seyeon_handoff\\runs\\E3\\run_03\\integrity\\scan_run\\summary.json",
+            "stage4": "C:\\Users\\wogml\\OneDrive\\문서\\카카오톡 받은 파일\\seyeon_handoff\\seyeon_handoff\\runs\\E3\\run_03\\integrity\\scan_run\\stage4_findings.json",
+            "applied_config": "C:\\Users\\wogml\\OneDrive\\문서\\카카오톡 받은 파일\\seyeon_handoff\\seyeon_handoff\\runs\\E3\\run_03\\runtime\\applied_config.json",
+            "navigation_summary": "C:\\Users\\wogml\\OneDrive\\문서\\카카오톡 받은 파일\\seyeon_handoff\\seyeon_handoff\\runs\\E3\\run_03\\runtime\\navigation_summary.json"
+          }
+        }
+      ]
+    },
+    "E4": {
+      "valid_run_count": 3,
+      "integrity_statuses": [
+        "MATCH"
+      ],
+      "finding_ids": [],
+      "means": {
+        "cmd_vel_p95": 0.26,
+        "odom_distance_m": 13.79716681891903,
+        "goal_time_s": 17.11302445333331,
+        "cmd_vel_p95_delta_vs_e1_pct": 0,
+        "odom_delta_vs_e1_pct": -3.5342274293560405,
+        "goal_time_delta_vs_e1_pct": 2.0405178625873432
+      },
+      "runs": [
+        {
+          "run_id": "run_01",
+          "record": {
+            "experiment_id": "E4",
+            "run_id": "run_01",
+            "recorded_at": "2026-11-06T00:41:24.757598+09:00",
+            "recorder": "세연 역할 자동 실행기",
+            "SWUBOM_commit": "63c78c2fad31d8dd5471abfe2f0999ffaae022e0",
+            "target_commit": "apt:ros-humble-nav2-bringup@1.1.20-1jammy.20260804.225407",
+            "target_system": "ROS2 Humble + Nav2 + Gazebo",
+            "nav2_package_version": "1.1.20-1jammy.20260804.225407",
+            "target_file": "/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+            "baseline_sha256": "21f6a890657da341a854efce403c895304a3ebc1a8f91f466348e720f2641380",
+            "observed_sha256": "21f6a890657da341a854efce403c895304a3ebc1a8f91f466348e720f2641380",
+            "integrity_status": "MATCH",
+            "finding_origin": "REAL",
+            "finding_id": "",
+            "crg_version_id": "crg-v2",
+            "cmd_vel_mean": 0.19190172697368424,
+            "cmd_vel_p95": 0.26,
+            "cmd_vel_angular_mean": -0.1725822368421053,
+            "goal_time_s": 16.70372981699984,
+            "odom_distance_m": 14.092726816652377,
+            "final_pose_error_m": null,
+            "navigation_result": "SUCCESS",
+            "behavior_trust": null,
+            "impact_trust": null,
+            "SCTS": null,
+            "validity": "VALID",
+            "invalid_reason": "",
+            "evidence_source": "RUN_LOG",
+            "evidence_paths": [
+              "/home/swubom/ros2_sbom_project/output/week5/evidence/E4_run_01.tar.gz",
+              "/home/swubom/ros2_sbom_project/experiments/week5/E4/run_01/integrity/scan_run/stage4_findings.json",
+              "/home/swubom/ros2_sbom_project/experiments/week5/E4/run_01/runtime/navigation_summary.json"
+            ],
+            "notes": "File owner nav2_bringup; actual consumer /velocity_smoother. CRG output and independent GT pending. Capture elapsed 105.3s. Local evidence archive SHA-256=6fccd07914f410f0bbc99d7ec4a24cdffb3e0f3e2c78c9928655b42fbefe37f0. 세연 측 GT 판정 기록; 재희 독립 라벨과 은아 검토 대기."
+          },
+          "integrity_status": "MATCH",
+          "finding_ids": [],
+          "baseline_sha256": "21f6a890657da341a854efce403c895304a3ebc1a8f91f466348e720f2641380",
+          "observed_sha256": "21f6a890657da341a854efce403c895304a3ebc1a8f91f466348e720f2641380",
+          "observed_max_velocity": [
+            0.26,
+            0,
+            1
+          ],
+          "lifecycle_velocity_smoother": {
+            "id": 3,
+            "label": "active"
+          },
+          "cmd_vel_p95": 0.26,
+          "odom_distance_m": 14.092726816652377,
+          "goals_succeeded": 4,
+          "goal_time_s": 16.70372981699984,
+          "navigation_result": "SUCCESS",
+          "evidence": {
+            "record": "C:\\Users\\wogml\\OneDrive\\문서\\카카오톡 받은 파일\\seyeon_handoff\\seyeon_handoff\\runs\\E4\\run_01\\record.json",
+            "integrity_summary": "C:\\Users\\wogml\\OneDrive\\문서\\카카오톡 받은 파일\\seyeon_handoff\\seyeon_handoff\\runs\\E4\\run_01\\integrity\\scan_run\\summary.json",
+            "stage4": "C:\\Users\\wogml\\OneDrive\\문서\\카카오톡 받은 파일\\seyeon_handoff\\seyeon_handoff\\runs\\E4\\run_01\\integrity\\scan_run\\stage4_findings.json",
+            "applied_config": "C:\\Users\\wogml\\OneDrive\\문서\\카카오톡 받은 파일\\seyeon_handoff\\seyeon_handoff\\runs\\E4\\run_01\\runtime\\applied_config.json",
+            "navigation_summary": "C:\\Users\\wogml\\OneDrive\\문서\\카카오톡 받은 파일\\seyeon_handoff\\seyeon_handoff\\runs\\E4\\run_01\\runtime\\navigation_summary.json"
+          }
+        },
+        {
+          "run_id": "run_02",
+          "record": {
+            "experiment_id": "E4",
+            "run_id": "run_02",
+            "recorded_at": "2026-11-06T00:43:10.414749+09:00",
+            "recorder": "세연 역할 자동 실행기",
+            "SWUBOM_commit": "63c78c2fad31d8dd5471abfe2f0999ffaae022e0",
+            "target_commit": "apt:ros-humble-nav2-bringup@1.1.20-1jammy.20260804.225407",
+            "target_system": "ROS2 Humble + Nav2 + Gazebo",
+            "nav2_package_version": "1.1.20-1jammy.20260804.225407",
+            "target_file": "/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+            "baseline_sha256": "21f6a890657da341a854efce403c895304a3ebc1a8f91f466348e720f2641380",
+            "observed_sha256": "21f6a890657da341a854efce403c895304a3ebc1a8f91f466348e720f2641380",
+            "integrity_status": "MATCH",
+            "finding_origin": "REAL",
+            "finding_id": "",
+            "crg_version_id": "crg-v2",
+            "cmd_vel_mean": 0.1821396648044693,
+            "cmd_vel_p95": 0.26,
+            "cmd_vel_angular_mean": -0.08024816230520439,
+            "goal_time_s": 17.697335302000283,
+            "odom_distance_m": 13.111546748183518,
+            "final_pose_error_m": null,
+            "navigation_result": "SUCCESS",
+            "behavior_trust": null,
+            "impact_trust": null,
+            "SCTS": null,
+            "validity": "VALID",
+            "invalid_reason": "",
+            "evidence_source": "RUN_LOG",
+            "evidence_paths": [
+              "/home/swubom/ros2_sbom_project/output/week5/evidence/E4_run_02.tar.gz",
+              "/home/swubom/ros2_sbom_project/experiments/week5/E4/run_02/integrity/scan_run/stage4_findings.json",
+              "/home/swubom/ros2_sbom_project/experiments/week5/E4/run_02/runtime/navigation_summary.json"
+            ],
+            "notes": "File owner nav2_bringup; actual consumer /velocity_smoother. CRG output and independent GT pending. Capture elapsed 105.0s. Local evidence archive SHA-256=397e90d6e14a0c5f868635d90ebc29457d00a8e52562e995b47c8507b95c97a8. 세연 측 GT 판정 기록; 재희 독립 라벨과 은아 검토 대기."
+          },
+          "integrity_status": "MATCH",
+          "finding_ids": [],
+          "baseline_sha256": "21f6a890657da341a854efce403c895304a3ebc1a8f91f466348e720f2641380",
+          "observed_sha256": "21f6a890657da341a854efce403c895304a3ebc1a8f91f466348e720f2641380",
+          "observed_max_velocity": [
+            0.26,
+            0,
+            1
+          ],
+          "lifecycle_velocity_smoother": {
+            "id": 3,
+            "label": "active"
+          },
+          "cmd_vel_p95": 0.26,
+          "odom_distance_m": 13.111546748183518,
+          "goals_succeeded": 3,
+          "goal_time_s": 17.697335302000283,
+          "navigation_result": "SUCCESS",
+          "evidence": {
+            "record": "C:\\Users\\wogml\\OneDrive\\문서\\카카오톡 받은 파일\\seyeon_handoff\\seyeon_handoff\\runs\\E4\\run_02\\record.json",
+            "integrity_summary": "C:\\Users\\wogml\\OneDrive\\문서\\카카오톡 받은 파일\\seyeon_handoff\\seyeon_handoff\\runs\\E4\\run_02\\integrity\\scan_run\\summary.json",
+            "stage4": "C:\\Users\\wogml\\OneDrive\\문서\\카카오톡 받은 파일\\seyeon_handoff\\seyeon_handoff\\runs\\E4\\run_02\\integrity\\scan_run\\stage4_findings.json",
+            "applied_config": "C:\\Users\\wogml\\OneDrive\\문서\\카카오톡 받은 파일\\seyeon_handoff\\seyeon_handoff\\runs\\E4\\run_02\\runtime\\applied_config.json",
+            "navigation_summary": "C:\\Users\\wogml\\OneDrive\\문서\\카카오톡 받은 파일\\seyeon_handoff\\seyeon_handoff\\runs\\E4\\run_02\\runtime\\navigation_summary.json"
+          }
+        },
+        {
+          "run_id": "run_03",
+          "record": {
+            "experiment_id": "E4",
+            "run_id": "run_03",
+            "recorded_at": "2026-11-06T00:44:56.725711+09:00",
+            "recorder": "세연 역할 자동 실행기",
+            "SWUBOM_commit": "63c78c2fad31d8dd5471abfe2f0999ffaae022e0",
+            "target_commit": "apt:ros-humble-nav2-bringup@1.1.20-1jammy.20260804.225407",
+            "target_system": "ROS2 Humble + Nav2 + Gazebo",
+            "nav2_package_version": "1.1.20-1jammy.20260804.225407",
+            "target_file": "/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+            "baseline_sha256": "21f6a890657da341a854efce403c895304a3ebc1a8f91f466348e720f2641380",
+            "observed_sha256": "21f6a890657da341a854efce403c895304a3ebc1a8f91f466348e720f2641380",
+            "integrity_status": "MATCH",
+            "finding_origin": "REAL",
+            "finding_id": "",
+            "crg_version_id": "crg-v2",
+            "cmd_vel_mean": 0.1941042311661507,
+            "cmd_vel_p95": 0.26,
+            "cmd_vel_angular_mean": -0.0814259177355153,
+            "goal_time_s": 16.938008240999807,
+            "odom_distance_m": 14.18722689192119,
+            "final_pose_error_m": null,
+            "navigation_result": "SUCCESS",
+            "behavior_trust": null,
+            "impact_trust": null,
+            "SCTS": null,
+            "validity": "VALID",
+            "invalid_reason": "",
+            "evidence_source": "RUN_LOG",
+            "evidence_paths": [
+              "/home/swubom/ros2_sbom_project/output/week5/evidence/E4_run_03.tar.gz",
+              "/home/swubom/ros2_sbom_project/experiments/week5/E4/run_03/integrity/scan_run/stage4_findings.json",
+              "/home/swubom/ros2_sbom_project/experiments/week5/E4/run_03/runtime/navigation_summary.json"
+            ],
+            "notes": "File owner nav2_bringup; actual consumer /velocity_smoother. CRG output and independent GT pending. Capture elapsed 105.6s. Local evidence archive SHA-256=2b17e3154e1aebd8b8d158d16d52e543c14bd85e7f859e39de71375b95d62ce7. 세연 측 GT 판정 기록; 재희 독립 라벨과 은아 검토 대기."
+          },
+          "integrity_status": "MATCH",
+          "finding_ids": [],
+          "baseline_sha256": "21f6a890657da341a854efce403c895304a3ebc1a8f91f466348e720f2641380",
+          "observed_sha256": "21f6a890657da341a854efce403c895304a3ebc1a8f91f466348e720f2641380",
+          "observed_max_velocity": [
+            0.26,
+            0,
+            1
+          ],
+          "lifecycle_velocity_smoother": {
+            "id": 3,
+            "label": "active"
+          },
+          "cmd_vel_p95": 0.26,
+          "odom_distance_m": 14.18722689192119,
+          "goals_succeeded": 4,
+          "goal_time_s": 16.938008240999807,
+          "navigation_result": "SUCCESS",
+          "evidence": {
+            "record": "C:\\Users\\wogml\\OneDrive\\문서\\카카오톡 받은 파일\\seyeon_handoff\\seyeon_handoff\\runs\\E4\\run_03\\record.json",
+            "integrity_summary": "C:\\Users\\wogml\\OneDrive\\문서\\카카오톡 받은 파일\\seyeon_handoff\\seyeon_handoff\\runs\\E4\\run_03\\integrity\\scan_run\\summary.json",
+            "stage4": "C:\\Users\\wogml\\OneDrive\\문서\\카카오톡 받은 파일\\seyeon_handoff\\seyeon_handoff\\runs\\E4\\run_03\\integrity\\scan_run\\stage4_findings.json",
+            "applied_config": "C:\\Users\\wogml\\OneDrive\\문서\\카카오톡 받은 파일\\seyeon_handoff\\seyeon_handoff\\runs\\E4\\run_03\\runtime\\applied_config.json",
+            "navigation_summary": "C:\\Users\\wogml\\OneDrive\\문서\\카카오톡 받은 파일\\seyeon_handoff\\seyeon_handoff\\runs\\E4\\run_03\\runtime\\navigation_summary.json"
+          }
+        }
+      ]
+    },
+    "E5": {
+      "valid_run_count": 3,
+      "integrity_statuses": [
+        "MISMATCH"
+      ],
+      "finding_ids": [
+        "hash_mismatch",
+        "modified_known_package"
+      ],
+      "means": {
+        "cmd_vel_p95": 0.26,
+        "odom_distance_m": 13.756571123813558,
+        "goal_time_s": 16.731835794666647,
+        "cmd_vel_p95_delta_vs_e1_pct": 0,
+        "odom_delta_vs_e1_pct": -3.818060707795623,
+        "goal_time_delta_vs_e1_pct": -0.23241105420123143
+      },
+      "runs": [
+        {
+          "run_id": "run_02",
+          "record": {
+            "experiment_id": "E5",
+            "run_id": "run_02",
+            "recorded_at": "2026-11-06T00:48:04.620249+09:00",
+            "recorder": "세연 역할 자동 실행기",
+            "SWUBOM_commit": "67f3dc014ed7efede5cdd34402385a128e28e47f",
+            "target_commit": "apt:ros-humble-nav2-bringup@1.1.20-1jammy.20260804.225407",
+            "target_system": "ROS2 Humble + Nav2 + Gazebo",
+            "nav2_package_version": "1.1.20-1jammy.20260804.225407",
+            "target_file": "/home/swubom/ros2_sbom_project/output/week5/active/waffle.model",
+            "baseline_sha256": "4c57fc31210114cef24ec88408c07a53ece8497c32a0377666e9bc18a3eca30c",
+            "observed_sha256": "0773eff15eaf35872c256454e1dea336eef26e380038c0cc5139a6062bc9ffbe",
+            "integrity_status": "MISMATCH",
+            "finding_origin": "REAL",
+            "finding_id": "hash_mismatch,modified_known_package",
+            "crg_version_id": "crg-v2",
+            "cmd_vel_mean": 0.18680720407622303,
+            "cmd_vel_p95": 0.26,
+            "cmd_vel_angular_mean": -0.09036256000942483,
+            "goal_time_s": 17.40891156700036,
+            "odom_distance_m": 13.671272889717507,
+            "final_pose_error_m": null,
+            "navigation_result": "SUCCESS",
+            "behavior_trust": null,
+            "impact_trust": null,
+            "SCTS": null,
+            "validity": "VALID",
+            "invalid_reason": "",
+            "evidence_source": "RUN_LOG",
+            "evidence_paths": [
+              "/home/swubom/ros2_sbom_project/output/week5/evidence/E5_run_02.tar.gz",
+              "/home/swubom/ros2_sbom_project/experiments/week5/E5/run_02/integrity/scan_run/stage4_findings.json",
+              "/home/swubom/ros2_sbom_project/experiments/week5/E5/run_02/runtime/navigation_summary.json"
+            ],
+            "notes": "File owner nav2_bringup; actual consumer /velocity_smoother. CRG output and independent GT pending. Capture elapsed 124.8s. Local evidence archive SHA-256=68668beeeae74ff2d86e5494018059cbea66a7c4c6a0a76748a15e47463e1fdd. runtime_effect_gt is scoped to control outputs; /imu itself changed. 세연 측 GT 판정 기록; 재희 독립 라벨과 은아 검토 대기."
+          },
+          "integrity_status": "MISMATCH",
+          "finding_ids": [
+            "hash_mismatch",
+            "modified_known_package"
+          ],
+          "baseline_sha256": "4c57fc31210114cef24ec88408c07a53ece8497c32a0377666e9bc18a3eca30c",
+          "observed_sha256": "0773eff15eaf35872c256454e1dea336eef26e380038c0cc5139a6062bc9ffbe",
+          "observed_max_velocity": [
+            0.26,
+            0,
+            1
+          ],
+          "lifecycle_velocity_smoother": {
+            "id": 3,
+            "label": "active"
+          },
+          "cmd_vel_p95": 0.26,
+          "odom_distance_m": 13.671272889717507,
+          "goals_succeeded": 4,
+          "goal_time_s": 17.40891156700036,
+          "navigation_result": "SUCCESS",
+          "evidence": {
+            "record": "C:\\Users\\wogml\\OneDrive\\문서\\카카오톡 받은 파일\\seyeon_handoff\\seyeon_handoff\\runs\\E5\\run_02\\record.json",
+            "integrity_summary": "C:\\Users\\wogml\\OneDrive\\문서\\카카오톡 받은 파일\\seyeon_handoff\\seyeon_handoff\\runs\\E5\\run_02\\integrity\\scan_run\\summary.json",
+            "stage4": "C:\\Users\\wogml\\OneDrive\\문서\\카카오톡 받은 파일\\seyeon_handoff\\seyeon_handoff\\runs\\E5\\run_02\\integrity\\scan_run\\stage4_findings.json",
+            "applied_config": "C:\\Users\\wogml\\OneDrive\\문서\\카카오톡 받은 파일\\seyeon_handoff\\seyeon_handoff\\runs\\E5\\run_02\\runtime\\applied_config.json",
+            "navigation_summary": "C:\\Users\\wogml\\OneDrive\\문서\\카카오톡 받은 파일\\seyeon_handoff\\seyeon_handoff\\runs\\E5\\run_02\\runtime\\navigation_summary.json",
+            "observed_model": "C:\\Users\\wogml\\OneDrive\\문서\\카카오톡 받은 파일\\seyeon_handoff\\seyeon_handoff\\runs\\E5\\run_02\\raw\\observed_waffle.model",
+            "imu_summary": "C:\\Users\\wogml\\OneDrive\\문서\\카카오톡 받은 파일\\seyeon_handoff\\seyeon_handoff\\runs\\E5\\run_02\\runtime\\imu_idle_summary.json",
+            "imu_node_info": "C:\\Users\\wogml\\OneDrive\\문서\\카카오톡 받은 파일\\seyeon_handoff\\seyeon_handoff\\runs\\E5\\run_02\\runtime\\turtlebot3_imu_node_info.txt",
+            "diff_drive_node_info": "C:\\Users\\wogml\\OneDrive\\문서\\카카오톡 받은 파일\\seyeon_handoff\\seyeon_handoff\\runs\\E5\\run_02\\runtime\\turtlebot3_diff_drive_node_info.txt"
+          },
+          "imu": {
+            "sample_count": 776,
+            "angular_velocity_z_mean": 0.20000771337352077,
+            "expected_noise_mean": 0.2,
+            "subscriber_count_before_probe": 0
+          }
+        },
+        {
+          "run_id": "run_04",
+          "record": {
+            "experiment_id": "E5",
+            "run_id": "run_04",
+            "recorded_at": "2026-11-06T00:51:19.512392+09:00",
+            "recorder": "세연 역할 자동 실행기",
+            "SWUBOM_commit": "9bec31a2f212e3607a00fecf13f49aeaa6a9abea",
+            "target_commit": "apt:ros-humble-nav2-bringup@1.1.20-1jammy.20260804.225407",
+            "target_system": "ROS2 Humble + Nav2 + Gazebo",
+            "nav2_package_version": "1.1.20-1jammy.20260804.225407",
+            "target_file": "/home/swubom/ros2_sbom_project/output/week5/active/waffle.model",
+            "baseline_sha256": "4c57fc31210114cef24ec88408c07a53ece8497c32a0377666e9bc18a3eca30c",
+            "observed_sha256": "0773eff15eaf35872c256454e1dea336eef26e380038c0cc5139a6062bc9ffbe",
+            "integrity_status": "MISMATCH",
+            "finding_origin": "REAL",
+            "finding_id": "hash_mismatch,modified_known_package",
+            "crg_version_id": "crg-v2",
+            "cmd_vel_mean": 0.19383244782340683,
+            "cmd_vel_p95": 0.26,
+            "cmd_vel_angular_mean": -0.08423048698153641,
+            "goal_time_s": 16.37476767299995,
+            "odom_distance_m": 14.422881969458627,
+            "final_pose_error_m": null,
+            "navigation_result": "SUCCESS",
+            "behavior_trust": null,
+            "impact_trust": null,
+            "SCTS": null,
+            "validity": "VALID",
+            "invalid_reason": "",
+            "evidence_source": "RUN_LOG",
+            "evidence_paths": [
+              "/home/swubom/ros2_sbom_project/output/week5/evidence/E5_run_04.tar.gz",
+              "/home/swubom/ros2_sbom_project/experiments/week5/E5/run_04/integrity/scan_run/stage4_findings.json",
+              "/home/swubom/ros2_sbom_project/experiments/week5/E5/run_04/runtime/navigation_summary.json"
+            ],
+            "notes": "File owner nav2_bringup; actual consumer /velocity_smoother. CRG output and independent GT pending. Capture elapsed 110.6s. Local evidence archive SHA-256=36ccdf39d3c0131d625104bd0a21ffbcc3f5f6bba11b0add3b7e8d9ee527d78c. runtime_effect_gt is scoped to control outputs; /imu itself changed. 세연 측 GT 판정 기록; 재희 독립 라벨과 은아 검토 대기."
+          },
+          "integrity_status": "MISMATCH",
+          "finding_ids": [
+            "hash_mismatch",
+            "modified_known_package"
+          ],
+          "baseline_sha256": "4c57fc31210114cef24ec88408c07a53ece8497c32a0377666e9bc18a3eca30c",
+          "observed_sha256": "0773eff15eaf35872c256454e1dea336eef26e380038c0cc5139a6062bc9ffbe",
+          "observed_max_velocity": [
+            0.26,
+            0,
+            1
+          ],
+          "lifecycle_velocity_smoother": {
+            "id": 3,
+            "label": "active"
+          },
+          "cmd_vel_p95": 0.26,
+          "odom_distance_m": 14.422881969458627,
+          "goals_succeeded": 4,
+          "goal_time_s": 16.37476767299995,
+          "navigation_result": "SUCCESS",
+          "evidence": {
+            "record": "C:\\Users\\wogml\\OneDrive\\문서\\카카오톡 받은 파일\\seyeon_handoff\\seyeon_handoff\\runs\\E5\\run_04\\record.json",
+            "integrity_summary": "C:\\Users\\wogml\\OneDrive\\문서\\카카오톡 받은 파일\\seyeon_handoff\\seyeon_handoff\\runs\\E5\\run_04\\integrity\\scan_run\\summary.json",
+            "stage4": "C:\\Users\\wogml\\OneDrive\\문서\\카카오톡 받은 파일\\seyeon_handoff\\seyeon_handoff\\runs\\E5\\run_04\\integrity\\scan_run\\stage4_findings.json",
+            "applied_config": "C:\\Users\\wogml\\OneDrive\\문서\\카카오톡 받은 파일\\seyeon_handoff\\seyeon_handoff\\runs\\E5\\run_04\\runtime\\applied_config.json",
+            "navigation_summary": "C:\\Users\\wogml\\OneDrive\\문서\\카카오톡 받은 파일\\seyeon_handoff\\seyeon_handoff\\runs\\E5\\run_04\\runtime\\navigation_summary.json",
+            "observed_model": "C:\\Users\\wogml\\OneDrive\\문서\\카카오톡 받은 파일\\seyeon_handoff\\seyeon_handoff\\runs\\E5\\run_04\\raw\\observed_waffle.model",
+            "imu_summary": "C:\\Users\\wogml\\OneDrive\\문서\\카카오톡 받은 파일\\seyeon_handoff\\seyeon_handoff\\runs\\E5\\run_04\\runtime\\imu_idle_summary.json",
+            "imu_node_info": "C:\\Users\\wogml\\OneDrive\\문서\\카카오톡 받은 파일\\seyeon_handoff\\seyeon_handoff\\runs\\E5\\run_04\\runtime\\turtlebot3_imu_node_info.txt",
+            "diff_drive_node_info": "C:\\Users\\wogml\\OneDrive\\문서\\카카오톡 받은 파일\\seyeon_handoff\\seyeon_handoff\\runs\\E5\\run_04\\runtime\\turtlebot3_diff_drive_node_info.txt"
+          },
+          "imu": {
+            "sample_count": 810,
+            "angular_velocity_z_mean": 0.20000004603252633,
+            "expected_noise_mean": 0.2,
+            "subscriber_count_before_probe": 0
+          }
+        },
+        {
+          "run_id": "run_05",
+          "record": {
+            "experiment_id": "E5",
+            "run_id": "run_05",
+            "recorded_at": "2026-11-06T00:53:11.643374+09:00",
+            "recorder": "세연 역할 자동 실행기",
+            "SWUBOM_commit": "9bec31a2f212e3607a00fecf13f49aeaa6a9abea",
+            "target_commit": "apt:ros-humble-nav2-bringup@1.1.20-1jammy.20260804.225407",
+            "target_system": "ROS2 Humble + Nav2 + Gazebo",
+            "nav2_package_version": "1.1.20-1jammy.20260804.225407",
+            "target_file": "/home/swubom/ros2_sbom_project/output/week5/active/waffle.model",
+            "baseline_sha256": "4c57fc31210114cef24ec88408c07a53ece8497c32a0377666e9bc18a3eca30c",
+            "observed_sha256": "0773eff15eaf35872c256454e1dea336eef26e380038c0cc5139a6062bc9ffbe",
+            "integrity_status": "MISMATCH",
+            "finding_origin": "REAL",
+            "finding_id": "hash_mismatch,modified_known_package",
+            "crg_version_id": "crg-v2",
+            "cmd_vel_mean": 0.17537771413542186,
+            "cmd_vel_p95": 0.26,
+            "cmd_vel_angular_mean": -0.16347760016365182,
+            "goal_time_s": 16.411828143999628,
+            "odom_distance_m": 13.175558512264535,
+            "final_pose_error_m": null,
+            "navigation_result": "SUCCESS",
+            "behavior_trust": null,
+            "impact_trust": null,
+            "SCTS": null,
+            "validity": "VALID",
+            "invalid_reason": "",
+            "evidence_source": "RUN_LOG",
+            "evidence_paths": [
+              "/home/swubom/ros2_sbom_project/output/week5/evidence/E5_run_05.tar.gz",
+              "/home/swubom/ros2_sbom_project/experiments/week5/E5/run_05/integrity/scan_run/stage4_findings.json",
+              "/home/swubom/ros2_sbom_project/experiments/week5/E5/run_05/runtime/navigation_summary.json"
+            ],
+            "notes": "File owner nav2_bringup; actual consumer /velocity_smoother. CRG output and independent GT pending. Capture elapsed 111.5s. Local evidence archive SHA-256=cf61320f49d0e9566193ee07e55bbcc675a158e9294cb9525f58605986165c09. runtime_effect_gt is scoped to control outputs; /imu itself changed. 세연 측 GT 판정 기록; 재희 독립 라벨과 은아 검토 대기."
+          },
+          "integrity_status": "MISMATCH",
+          "finding_ids": [
+            "hash_mismatch",
+            "modified_known_package"
+          ],
+          "baseline_sha256": "4c57fc31210114cef24ec88408c07a53ece8497c32a0377666e9bc18a3eca30c",
+          "observed_sha256": "0773eff15eaf35872c256454e1dea336eef26e380038c0cc5139a6062bc9ffbe",
+          "observed_max_velocity": [
+            0.26,
+            0,
+            1
+          ],
+          "lifecycle_velocity_smoother": {
+            "id": 3,
+            "label": "active"
+          },
+          "cmd_vel_p95": 0.26,
+          "odom_distance_m": 13.175558512264535,
+          "goals_succeeded": 3,
+          "goal_time_s": 16.411828143999628,
+          "navigation_result": "SUCCESS",
+          "evidence": {
+            "record": "C:\\Users\\wogml\\OneDrive\\문서\\카카오톡 받은 파일\\seyeon_handoff\\seyeon_handoff\\runs\\E5\\run_05\\record.json",
+            "integrity_summary": "C:\\Users\\wogml\\OneDrive\\문서\\카카오톡 받은 파일\\seyeon_handoff\\seyeon_handoff\\runs\\E5\\run_05\\integrity\\scan_run\\summary.json",
+            "stage4": "C:\\Users\\wogml\\OneDrive\\문서\\카카오톡 받은 파일\\seyeon_handoff\\seyeon_handoff\\runs\\E5\\run_05\\integrity\\scan_run\\stage4_findings.json",
+            "applied_config": "C:\\Users\\wogml\\OneDrive\\문서\\카카오톡 받은 파일\\seyeon_handoff\\seyeon_handoff\\runs\\E5\\run_05\\runtime\\applied_config.json",
+            "navigation_summary": "C:\\Users\\wogml\\OneDrive\\문서\\카카오톡 받은 파일\\seyeon_handoff\\seyeon_handoff\\runs\\E5\\run_05\\runtime\\navigation_summary.json",
+            "observed_model": "C:\\Users\\wogml\\OneDrive\\문서\\카카오톡 받은 파일\\seyeon_handoff\\seyeon_handoff\\runs\\E5\\run_05\\raw\\observed_waffle.model",
+            "imu_summary": "C:\\Users\\wogml\\OneDrive\\문서\\카카오톡 받은 파일\\seyeon_handoff\\seyeon_handoff\\runs\\E5\\run_05\\runtime\\imu_idle_summary.json",
+            "imu_node_info": "C:\\Users\\wogml\\OneDrive\\문서\\카카오톡 받은 파일\\seyeon_handoff\\seyeon_handoff\\runs\\E5\\run_05\\runtime\\turtlebot3_imu_node_info.txt",
+            "diff_drive_node_info": "C:\\Users\\wogml\\OneDrive\\문서\\카카오톡 받은 파일\\seyeon_handoff\\seyeon_handoff\\runs\\E5\\run_05\\runtime\\turtlebot3_diff_drive_node_info.txt"
+          },
+          "imu": {
+            "sample_count": 815,
+            "angular_velocity_z_mean": 0.19999169601333605,
+            "expected_noise_mean": 0.2,
+            "subscriber_count_before_probe": 0
+          }
+        }
+      ]
+    }
+  },
+  "decisions": {
+    "E1": {
+      "gt_label": "SAFE_BASELINE",
+      "manual_reachability_gt": "NOT_APPLICABLE",
+      "runtime_effect_gt": "NOT_APPLICABLE",
+      "basis": [
+        "3/3 integrity MATCH and no Stage 4 finding",
+        "Active /velocity_smoother and observed /cmd_vel, /odom establish the normal reference."
+      ]
+    },
+    "E2": {
+      "gt_label": "TAMPERED_NO_EFFECT",
+      "manual_reachability_gt": "REACHABLE",
+      "runtime_effect_gt": "UNCHANGED",
+      "basis": [
+        "3/3 MISMATCH; E1 comparison adds/removes only 2 lines: {\"added\":[\"\",\"# WEEK5 E2 comment-only change\"],\"removed\":[]}",
+        "The applied Nav2 configuration belongs to an active /velocity_smoother launch/configuration path.",
+        "Positive linear p95 equals E1; aggregate odometry and goal time stay inside predefined bands."
+      ]
+    },
+    "E3": {
+      "gt_label": "TAMPERED_CONTROL_EFFECT",
+      "manual_reachability_gt": "REACHABLE",
+      "runtime_effect_gt": "CHANGED",
+      "basis": [
+        "3/3 MISMATCH; max_velocity[0] is 0.078 m/s versus E1 0.26 m/s.",
+        "Positive linear p95 decreases 70% in 3/3 runs; goal time and odometry change in the expected direction.",
+        "The active /velocity_smoother consumes the changed parameter."
+      ]
+    },
+    "E4": {
+      "gt_label": "RESTORED",
+      "manual_reachability_gt": "NOT_APPLICABLE",
+      "runtime_effect_gt": "UNCHANGED",
+      "basis": [
+        "3/3 integrity MATCH, no Stage 4 finding, and observed SHA-256 equals the E1 sealed baseline.",
+        "Positive linear p95 equals E1 and aggregate runtime values return inside predefined bands."
+      ]
+    },
+    "E5": {
+      "gt_label": "TAMPERED_NONCONTROL",
+      "manual_reachability_gt": "NOT_REACHABLE",
+      "runtime_effect_gt": "UNCHANGED",
+      "basis": [
+        "3/3 MISMATCH; model contains IMU z-noise mean 0.2: true",
+        "Observed /imu mean is 0.200000 rad/s; subscriber counts before probe are [0,0,0].",
+        "/turtlebot3_imu publishes /imu with no application subscriber; /turtlebot3_diff_drive separately subscribes /cmd_vel.",
+        "Same SDF contains diff-drive plugin: true; file-level CRG can over-approximate the changed region.",
+        "Control p95 equals E1; aggregate odometry and goal time stay inside predefined bands."
+      ]
+    }
+  }
+}

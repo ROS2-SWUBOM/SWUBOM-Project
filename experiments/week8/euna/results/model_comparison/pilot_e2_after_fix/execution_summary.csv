@@ -1,0 +1,3 @@
+model,dataset,scenario,run,mode,runtime_coverage,expected_findings,input_manifest_sha256,started_at,elapsed_seconds,returncode,status,output_dir
+B2,week5,E2,run_01,static,unavailable,2,de6d9d4c84e3b4cdacd470eddc2cc808a29657235cd7fbbe08455fcc8fee23bb,2026-11-25T03:04:51.535696+00:00,0.121743,0,PASS,experiments/week8/euna/results/model_comparison/pilot_e2_after_fix/B2/week5/E2/run_01
+B3,week5,E2,run_01,static,unavailable,2,de6d9d4c84e3b4cdacd470eddc2cc808a29657235cd7fbbe08455fcc8fee23bb,2026-11-25T03:04:51.662441+00:00,0.119886,0,PASS,experiments/week8/euna/results/model_comparison/pilot_e2_after_fix/B3/week5/E2/run_01

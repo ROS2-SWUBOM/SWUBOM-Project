@@ -1,0 +1,124 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-11-08T11:01:41.612500+00:00",
+  "analysis_mode": "runtime_observed_only",
+  "input_provenance": {
+    "stage2_sha256": "8c3e19dae7d7018758176acf5bd3730b570f6ffccf7efe1752f917f52837060e",
+    "stage4_sha256": "dc428fa7fae3c6cce79b3e339b1d397aaf4db413e28d65a25ee24598f3a870f5",
+    "critical_config_sha256": "e42f99ef373adb59cd7d12cb27df10d5ed54df78a2386b8f903ef001a1b484ca",
+    "node_package_map_sha256": null,
+    "effective_remappings_sha256": null,
+    "reconciliation_scope_sha256": null,
+    "artifact_consumer_map_sha256": null,
+    "artifact_region_map_sha256": null,
+    "runtime_graph_sha256": "917b75c404689b8e994bd054bcc442821f4d978c1a24bc0f62751f7c1547aa52",
+    "runtime_capture": {
+      "coverage": "scoped_complete",
+      "launch_profile": "tb3_simulation_launch",
+      "missing_components": [],
+      "scope": {
+        "nodes": [
+          "/turtlebot3_imu",
+          "/turtlebot3_diff_drive"
+        ],
+        "interfaces": [
+          "/imu",
+          "/cmd_vel"
+        ],
+        "assertions": {
+          "imu_subscriber_count": 0,
+          "diff_drive_subscribes_cmd_vel": true
+        }
+      }
+    }
+  },
+  "coverage": {
+    "total_findings": 2,
+    "findings_mapped_to_file": 2,
+    "findings_mapped_to_package_only": 0,
+    "packages_in_graph": 2,
+    "runtime_nodes_observed": 2,
+    "explicit_interface_edges": 1,
+    "inferred_interface_edges": 0,
+    "source_call_interface_edges": 0,
+    "type_inferred_interface_edges": 0,
+    "unresolved_type_only_interfaces": 0,
+    "unresolved_param_default_topics": 0
+  },
+  "graph_summary": {
+    "node_count": 12,
+    "edge_count": 14
+  },
+  "analysis_limitations": [],
+  "package_classification": {
+    "analyzed_packages": 1,
+    "reachable_packages": 0,
+    "unreachable_packages": 0,
+    "unknown_packages": 1
+  },
+  "packages": {
+    "nav2_bringup": [
+      {
+        "report_id": "nav2_bringup:hash_mismatch@482952",
+        "finding_id": "hash_mismatch",
+        "package_name": "nav2_bringup",
+        "severity": "high",
+        "finding_confidence": 0.95,
+        "impact_status": "graph_evidence_missing",
+        "impact_score": null,
+        "risk_band": "none",
+        "factor": {
+          "severity_weight": 0.8,
+          "finding_confidence": 0.95,
+          "criticality_weight": 0.0,
+          "path_confidence": 0.0,
+          "distance": 0,
+          "distance_decay": 1.0,
+          "impact_score": 0.0
+        },
+        "best_path": null,
+        "alternative_paths": [],
+        "analysis_limitations": [
+          "finding-scoped consumer or runtime coverage evidence is incomplete"
+        ]
+      },
+      {
+        "report_id": "nav2_bringup:modified_known_package@482952",
+        "finding_id": "modified_known_package",
+        "package_name": "nav2_bringup",
+        "severity": "critical",
+        "finding_confidence": 0.98,
+        "impact_status": "graph_evidence_missing",
+        "impact_score": null,
+        "risk_band": "none",
+        "factor": {
+          "severity_weight": 1.0,
+          "finding_confidence": 0.98,
+          "criticality_weight": 0.0,
+          "path_confidence": 0.0,
+          "distance": 0,
+          "distance_decay": 1.0,
+          "impact_score": 0.0
+        },
+        "best_path": null,
+        "alternative_paths": [],
+        "analysis_limitations": [
+          "finding-scoped consumer or runtime coverage evidence is incomplete"
+        ]
+      }
+    ]
+  },
+  "unmapped_findings": [],
+  "analysis_mode_legacy": "hybrid",
+  "analysis_mode_evidence": {
+    "reported_analysis_mode": "runtime_observed_only",
+    "recommended_analysis_mode": "runtime_observed_only",
+    "consistent": true,
+    "runtime_nodes_observed": 2,
+    "static_interface_evidence_edges": 0,
+    "provenance_linked": true,
+    "reasons": [
+      "정적 인터페이스 근거 엣지 0 (source_call·inferred·type_inferred 모두 0) → hybrid 조건 ② 미충족"
+    ]
+  }
+}

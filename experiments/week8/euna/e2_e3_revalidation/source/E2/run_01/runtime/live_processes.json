@@ -1,0 +1,275 @@
+[
+  {
+    "pid": 117404,
+    "argv": [
+      "/usr/bin/python3",
+      "/opt/ros/humble/bin/ros2",
+      "launch",
+      "nav2_bringup",
+      "tb3_simulation_launch.py",
+      "headless:=True",
+      "use_rviz:=False",
+      "use_composition:=False",
+      "use_sim_time:=True",
+      "params_file:=/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml"
+    ],
+    "executable": "/usr/bin/python3.10",
+    "sha256": "a2f33a6e006989270f4340528eb61f8f97366e00a5d1b602ac8672ea44fc56ae"
+  },
+  {
+    "pid": 117418,
+    "argv": [
+      "gzserver",
+      "-s",
+      "libgazebo_ros_init.so",
+      "-s",
+      "libgazebo_ros_factory.so",
+      "/opt/ros/humble/share/nav2_bringup/worlds/world_only.model"
+    ],
+    "executable": "/usr/bin/gzserver-11.10.2",
+    "sha256": "689e61236ef90aeb17099bd9cab70280bc457d18fd3bf37a32b9bae77b1bf9d8"
+  },
+  {
+    "pid": 117422,
+    "argv": [
+      "/opt/ros/humble/lib/robot_state_publisher/robot_state_publisher",
+      "--ros-args",
+      "-r",
+      "__node:=robot_state_publisher",
+      "-r",
+      "__ns:=/",
+      "--params-file",
+      "/tmp/launch_params__ihghcrd",
+      "-r",
+      "/tf:=tf",
+      "-r",
+      "/tf_static:=tf_static"
+    ],
+    "executable": "/opt/ros/humble/lib/robot_state_publisher/robot_state_publisher",
+    "sha256": "3ae12e3a260f4dd406cdadb37cb57022f5089761d27505d4d57ffb54bc0bb52e"
+  },
+  {
+    "pid": 117424,
+    "argv": [
+      "/opt/ros/humble/lib/nav2_map_server/map_server",
+      "--ros-args",
+      "--log-level",
+      "info",
+      "--ros-args",
+      "-r",
+      "__node:=map_server",
+      "--params-file",
+      "/tmp/launch_params_fozskbwv",
+      "-r",
+      "/tf:=tf",
+      "-r",
+      "/tf_static:=tf_static"
+    ],
+    "executable": "/opt/ros/humble/lib/nav2_map_server/map_server",
+    "sha256": "b4b0e73451293bc2c987c56d5b7d5378bda9f09c45da31368bf19a92cd7544ef"
+  },
+  {
+    "pid": 117428,
+    "argv": [
+      "/opt/ros/humble/lib/nav2_amcl/amcl",
+      "--ros-args",
+      "--log-level",
+      "info",
+      "--ros-args",
+      "-r",
+      "__node:=amcl",
+      "--params-file",
+      "/tmp/launch_params_fozskbwv",
+      "-r",
+      "/tf:=tf",
+      "-r",
+      "/tf_static:=tf_static"
+    ],
+    "executable": "/opt/ros/humble/lib/nav2_amcl/amcl",
+    "sha256": "60a12c1b5ff1cb72d2036bfa63a5e5037c3ae8bf45c900c11b4d4f90411ddff0"
+  },
+  {
+    "pid": 117430,
+    "argv": [
+      "/opt/ros/humble/lib/nav2_lifecycle_manager/lifecycle_manager",
+      "--ros-args",
+      "--log-level",
+      "info",
+      "--ros-args",
+      "-r",
+      "__node:=lifecycle_manager_localization",
+      "--params-file",
+      "/tmp/launch_params_xlk7wlua",
+      "--params-file",
+      "/tmp/launch_params_g162xh73",
+      "--params-file",
+      "/tmp/launch_params_ltdyhazf"
+    ],
+    "executable": "/opt/ros/humble/lib/nav2_lifecycle_manager/lifecycle_manager",
+    "sha256": "c8736ab021bcefb613d2e88ce308214cc422d9ab0abd070db73419390e03cef6"
+  },
+  {
+    "pid": 117440,
+    "argv": [
+      "/opt/ros/humble/lib/nav2_controller/controller_server",
+      "--ros-args",
+      "--log-level",
+      "info",
+      "--ros-args",
+      "--params-file",
+      "/tmp/launch_params_2i2kpdtj",
+      "-r",
+      "/tf:=tf",
+      "-r",
+      "/tf_static:=tf_static",
+      "-r",
+      "cmd_vel:=cmd_vel_nav"
+    ],
+    "executable": "/opt/ros/humble/lib/nav2_controller/controller_server",
+    "sha256": "c7b541c90678c7d0cd027163c01b63829791a0b41ebc36cefa6787c604bf703d"
+  },
+  {
+    "pid": 117451,
+    "argv": [
+      "/opt/ros/humble/lib/nav2_smoother/smoother_server",
+      "--ros-args",
+      "--log-level",
+      "info",
+      "--ros-args",
+      "-r",
+      "__node:=smoother_server",
+      "--params-file",
+      "/tmp/launch_params_2i2kpdtj",
+      "-r",
+      "/tf:=tf",
+      "-r",
+      "/tf_static:=tf_static"
+    ],
+    "executable": "/opt/ros/humble/lib/nav2_smoother/smoother_server",
+    "sha256": "0596edf10e0263e875dacf63265e6b1e0977b82d351f8814af950404d2f479bb"
+  },
+  {
+    "pid": 117454,
+    "argv": [
+      "/opt/ros/humble/lib/nav2_planner/planner_server",
+      "--ros-args",
+      "--log-level",
+      "info",
+      "--ros-args",
+      "-r",
+      "__node:=planner_server",
+      "--params-file",
+      "/tmp/launch_params_2i2kpdtj",
+      "-r",
+      "/tf:=tf",
+      "-r",
+      "/tf_static:=tf_static"
+    ],
+    "executable": "/opt/ros/humble/lib/nav2_planner/planner_server",
+    "sha256": "0dc228216049ddfd42db5474c808cde55b659800eab1bbe3f587910f306f9673"
+  },
+  {
+    "pid": 117457,
+    "argv": [
+      "/opt/ros/humble/lib/nav2_behaviors/behavior_server",
+      "--ros-args",
+      "--log-level",
+      "info",
+      "--ros-args",
+      "-r",
+      "__node:=behavior_server",
+      "--params-file",
+      "/tmp/launch_params_2i2kpdtj",
+      "-r",
+      "/tf:=tf",
+      "-r",
+      "/tf_static:=tf_static"
+    ],
+    "executable": "/opt/ros/humble/lib/nav2_behaviors/behavior_server",
+    "sha256": "4b4c6273fcf1885787889f076148a67d91ea3a0206f3b64f0655756bbde5d7a6"
+  },
+  {
+    "pid": 117459,
+    "argv": [
+      "/opt/ros/humble/lib/nav2_bt_navigator/bt_navigator",
+      "--ros-args",
+      "--log-level",
+      "info",
+      "--ros-args",
+      "-r",
+      "__node:=bt_navigator",
+      "--params-file",
+      "/tmp/launch_params_2i2kpdtj",
+      "-r",
+      "/tf:=tf",
+      "-r",
+      "/tf_static:=tf_static"
+    ],
+    "executable": "/opt/ros/humble/lib/nav2_bt_navigator/bt_navigator",
+    "sha256": "915d3b32485fcd459086049a04ca46492c1e829c5ea2f495336ec12ebe0ea023"
+  },
+  {
+    "pid": 117468,
+    "argv": [
+      "/opt/ros/humble/lib/nav2_waypoint_follower/waypoint_follower",
+      "--ros-args",
+      "--log-level",
+      "info",
+      "--ros-args",
+      "-r",
+      "__node:=waypoint_follower",
+      "--params-file",
+      "/tmp/launch_params_2i2kpdtj",
+      "-r",
+      "/tf:=tf",
+      "-r",
+      "/tf_static:=tf_static"
+    ],
+    "executable": "/opt/ros/humble/lib/nav2_waypoint_follower/waypoint_follower",
+    "sha256": "dd51c087a9e88f9253f72ddae40ed7c08a53a2d1d98f47687817924b2d44fa48"
+  },
+  {
+    "pid": 117485,
+    "argv": [
+      "/opt/ros/humble/lib/nav2_velocity_smoother/velocity_smoother",
+      "--ros-args",
+      "--log-level",
+      "info",
+      "--ros-args",
+      "-r",
+      "__node:=velocity_smoother",
+      "--params-file",
+      "/tmp/launch_params_2i2kpdtj",
+      "-r",
+      "/tf:=tf",
+      "-r",
+      "/tf_static:=tf_static",
+      "-r",
+      "cmd_vel:=cmd_vel_nav",
+      "-r",
+      "cmd_vel_smoothed:=cmd_vel"
+    ],
+    "executable": "/opt/ros/humble/lib/nav2_velocity_smoother/velocity_smoother",
+    "sha256": "4a8f95f3480a7fb982f7373aa004e1f03f7d7a81abe48c6577b2b7eb126ffd2e"
+  },
+  {
+    "pid": 117487,
+    "argv": [
+      "/opt/ros/humble/lib/nav2_lifecycle_manager/lifecycle_manager",
+      "--ros-args",
+      "--log-level",
+      "info",
+      "--ros-args",
+      "-r",
+      "__node:=lifecycle_manager_navigation",
+      "--params-file",
+      "/tmp/launch_params_f661k_65",
+      "--params-file",
+      "/tmp/launch_params_f419elxs",
+      "--params-file",
+      "/tmp/launch_params_hzwuv98p"
+    ],
+    "executable": "/opt/ros/humble/lib/nav2_lifecycle_manager/lifecycle_manager",
+    "sha256": "c8736ab021bcefb613d2e88ce308214cc422d9ab0abd070db73419390e03cef6"
+  }
+]

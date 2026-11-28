@@ -1,0 +1,5 @@
+Action: /fibonacci
+Action clients: 1
+    /external_action_client
+Action servers: 1
+    /minimal_action_server

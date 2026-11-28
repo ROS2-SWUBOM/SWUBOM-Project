@@ -1,0 +1,26 @@
+{
+  "summary": "제공된 JSON 데이터는 ROS2 공급망 분석 실험 (E1, run_03) 의 결과를 나타내며, 정적 메타데이터 기반 분석 모드에서 수행되었습니다. 분석은 단일 패키지만 포함하고 있으며, 런타임 노드나 인터페이스 간 연결이 관찰되지 않았습니다. SCTS 점수는 명시적으로 제공되지 않았으며, GNN 예측은 실험적 POC 단계로 검증되지 않았습니다.",
+  "supply_chain_explanation": "정적 메타데이터 만을 기반으로 한 분석 모드에서 실행되었으며, 런타임 노드가 관찰되지 않아 (runtime_nodes_observed: 0) 런타임 인터페이스 생성이나 호출이 확인되지 않았습니다. 그래프에는 노드 1 개와 엣지 0 개만 존재하며, 패키지는 분석되었으나 도달 가능한 패키지는 없습니다. 분석의 한계로 정적 분석은 런타임에서 생성된 인터페이스를 관찰할 수 없음을 명시했습니다.",
+  "control_impact_explanation": "/cmd_vel 이 제어 인터페이스로 지정되어 있으나, 관련 엣지가 하나도 존재하지 않습니다 (relevant_edges: []). 이는 단일 패키지만 포함되고 인터페이스 연결이 없는 구조에서 제어 영향력이 검증되지 않았음을 의미합니다.",
+  "evidence_used": [
+    "supply_chain_risk.analysis_mode",
+    "supply_chain_risk.coverage",
+    "supply_chain_risk.graph_summary",
+    "supply_chain_risk.analysis_limitations",
+    "SCTS.source",
+    "control_impact.critical_interface",
+    "control_impact.relevant_edges",
+    "GNN.status",
+    "unknowns"
+  ],
+  "limitations": [
+    "정적 분석은 런타임에서 생성된 인터페이스를 관찰할 수 없습니다.",
+    "SCTS 점수는 소스 데이터에 명시적으로 제공되지 않았습니다.",
+    "GNN 예측은 실험적 POC 단계로 검증되지 않았습니다."
+  ],
+  "unknowns": [
+    "SCTS 점수",
+    "런타임 인터페이스 연결",
+    "제어 영향력의 구체적 경로"
+  ]
+}

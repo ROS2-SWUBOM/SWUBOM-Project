@@ -1,0 +1,319 @@
+{
+  "evaluation": "external_tool_complementary_validation",
+  "project_commit": "2aa53b608e7ed6c91d5ac05463935d192efc6be2",
+  "branch": "feature/external-tool-evaluation",
+  "b3_model_commit": "4974eae02fcc3262eac1390f836a533f440aefa1",
+  "b3_code_difference": false,
+  "independent_detection_benchmark": false,
+  "source_files": {
+    "apt_original": {
+      "path": "experiments/week8/euna/external_comparison/results/apt_dpkg/dependency_comparison_metrics.json",
+      "sha256": "a578136e146dde8c9be1cffdb4332adec77cb9bb2af4a31a3b1a5283d266e49e"
+    },
+    "apt_scope_aligned": {
+      "path": "experiments/week8/euna/external_comparison/results/apt_dpkg/scope_aligned_metrics.json",
+      "sha256": "ea99032a256a59cd47770c8200c63f9316a362b94df980a1e15517b7e746a7e3"
+    },
+    "dpkg_installed": {
+      "path": "experiments/week8/euna/external_comparison/results/dpkg_integrity/integrity_metrics.json",
+      "sha256": "e57b8cfca1ab049b0257f4efe87a4128193c9dc2c016e75df6a347d45044dc37"
+    },
+    "dpkg_controlled": {
+      "path": "experiments/week8/euna/external_comparison/results/dpkg_integrity/controlled_comparison/comparison_metrics.json",
+      "sha256": "9ddd8e5294aaea09f897728da3bca7fa33ee57deefc420ec26bcfb4bf50ea6f2"
+    },
+    "ros2_cli": {
+      "path": "experiments/week8/euna/external_comparison/results/ros2_cli/comparison_metrics.json",
+      "sha256": "4ee52a65eadaa786d0c3d1c33d3cfd9811e0197b87cddeca3e680c2fe8fbdceb"
+    }
+  },
+  "results": {
+    "apt_original": {
+      "comparison_type": "cross_version_metadata_agreement",
+      "package_count": 5,
+      "reference_sha256_verified": true,
+      "reference_baseline_eligible": false,
+      "scope": "Direct ROS exec vs concrete ROS Humble APT Depends",
+      "limitations": [
+        "Different Debian build versions",
+        "ROS exec and Debian Depends have different semantics",
+        "Non-ROS dependencies excluded from APT comparison",
+        "Alternative and virtual dependencies excluded",
+        "Not an independent accuracy benchmark"
+      ],
+      "totals": {
+        "stage2_count": 57,
+        "apt_count": 61,
+        "matched_count": 56,
+        "apt_only_count": 5,
+        "stage2_only_count": 1,
+        "stage2_agreement": 0.9824561403508771,
+        "jaccard_similarity": 0.9032258064516129
+      },
+      "packages": [
+        {
+          "package": "nav2_bringup",
+          "stage2_apt_version": "1.1.20-1jammy.20260804.225407",
+          "current_apt_candidate": "1.1.20-1jammy.20261123.224650",
+          "same_apt_version": false,
+          "stage2_count": 4,
+          "apt_count": 5,
+          "matched_count": 4,
+          "apt_only_count": 1,
+          "stage2_only_count": 0,
+          "stage2_agreement": 1.0,
+          "jaccard_similarity": 0.8
+        },
+        {
+          "package": "navigation2",
+          "stage2_apt_version": "1.1.20-1jammy.20260804.223401",
+          "current_apt_candidate": "1.1.20-1jammy.20261123.222744",
+          "same_apt_version": false,
+          "stage2_count": 28,
+          "apt_count": 29,
+          "matched_count": 28,
+          "apt_only_count": 1,
+          "stage2_only_count": 0,
+          "stage2_agreement": 1.0,
+          "jaccard_similarity": 0.9655172413793104
+        },
+        {
+          "package": "nav2_controller",
+          "stage2_apt_version": "1.1.20-1jammy.20260804.211701",
+          "current_apt_candidate": "1.1.20-1jammy.20261110.121111",
+          "same_apt_version": false,
+          "stage2_count": 10,
+          "apt_count": 11,
+          "matched_count": 10,
+          "apt_only_count": 1,
+          "stage2_only_count": 0,
+          "stage2_agreement": 1.0,
+          "jaccard_similarity": 0.9090909090909091
+        },
+        {
+          "package": "nav2_velocity_smoother",
+          "stage2_apt_version": "1.1.20-1jammy.20260804.204625",
+          "current_apt_candidate": "1.1.20-1jammy.20261110.104623",
+          "same_apt_version": false,
+          "stage2_count": 4,
+          "apt_count": 5,
+          "matched_count": 4,
+          "apt_only_count": 1,
+          "stage2_only_count": 0,
+          "stage2_agreement": 1.0,
+          "jaccard_similarity": 0.8
+        },
+        {
+          "package": "nav2_map_server",
+          "stage2_apt_version": "1.1.20-1jammy.20260326.003002",
+          "current_apt_candidate": "1.1.20-1jammy.20261110.104635",
+          "same_apt_version": false,
+          "stage2_count": 11,
+          "apt_count": 11,
+          "matched_count": 10,
+          "apt_only_count": 1,
+          "stage2_only_count": 1,
+          "stage2_agreement": 0.9090909090909091,
+          "jaccard_similarity": 0.8333333333333334
+        }
+      ]
+    },
+    "apt_scope_aligned": {
+      "comparison_type": "ros_apt_scope_aligned",
+      "classification_basis": "current_apt_cache",
+      "original_union_count": 62,
+      "aligned_union_count": 61,
+      "excluded_count": 1,
+      "stage2_count": 56,
+      "apt_count": 61,
+      "matched_count": 56,
+      "apt_only_count": 5,
+      "stage2_only_count": 0,
+      "stage2_agreement": 1.0,
+      "jaccard_similarity": 0.9180327868852459,
+      "limitations": [
+        "Different Debian build versions",
+        "Current APT package availability used for classification",
+        "ROS exec and Debian Depends differ in semantics",
+        "Not an independent accuracy benchmark"
+      ]
+    },
+    "dpkg_installed": {
+      "experiment": "current_installed_package_verification",
+      "package_count": 4,
+      "md5_reference_count": 1013,
+      "packages_without_reported_discrepancy": 4,
+      "packages_requiring_review": 0,
+      "verification_output_lines": 0,
+      "controlled_tampering_performed": false,
+      "limitations": [
+        "Local dpkg MD5 reference database",
+        "Reference entries are not full system coverage",
+        "No discrepancy does not prove absence of tampering",
+        "Different environment from historical E2/E3",
+        "No detection accuracy claim"
+      ]
+    },
+    "dpkg_controlled": {
+      "experiment": "controlled_same_file_comparison",
+      "condition_count": 4,
+      "passed_conditions": 4,
+      "dpkg_correct_conditions": 4,
+      "swubom_correct_conditions": 4,
+      "host_target_unchanged": true,
+      "sandbox_target_restored": true,
+      "runtime_execution_performed": false,
+      "limitations": [
+        "Single target file",
+        "One execution per condition",
+        "Controlled synthetic mutations",
+        "dpkg checks 35 reference files",
+        "SWUBOM scans one explicit target file",
+        "SHA256 baseline derived from installed file",
+        "No runtime behavior or control reachability validation",
+        "No general detection accuracy claim"
+      ]
+    },
+    "ros2_cli": {
+      "case_count": 3,
+      "passed_cases": 3,
+      "cli_relations": 6,
+      "cli_collector_matched": 6,
+      "expected_crg_edges": 7,
+      "matched_crg_edges": 7,
+      "missing_crg_edges": 0,
+      "extra_crg_edges": 0,
+      "evidence_pass": 7,
+      "confirmed": 7,
+      "runtime_only": 7,
+      "package_bindings": 6,
+      "binding_pass_cases": 3,
+      "input_hash_pass_cases": 3,
+      "independent_detection_benchmark": false,
+      "limitations": [
+        "Shared ROS2 CLI observation source",
+        "Three small controlled communication scenarios",
+        "One capture per scenario",
+        "Infrastructure interfaces excluded",
+        "Researcher-supplied package mapping",
+        "Minimal Stage2 fixture and empty findings",
+        "No robot control impact validation",
+        "Reverse subscription edge is derived"
+      ]
+    }
+  },
+  "summary_metrics": [
+    {
+      "group": "APT",
+      "metric": "stage2_agreement_original",
+      "numerator": 56,
+      "denominator": 57,
+      "percentage": 98.245614,
+      "interpretation": "Cross-version metadata agreement"
+    },
+    {
+      "group": "APT",
+      "metric": "jaccard_original",
+      "numerator": 56,
+      "denominator": 62,
+      "percentage": 90.322581,
+      "interpretation": "Dependency set similarity"
+    },
+    {
+      "group": "APT",
+      "metric": "stage2_agreement_scope_aligned",
+      "numerator": 56,
+      "denominator": 56,
+      "percentage": 100.0,
+      "interpretation": "Post-hoc scope alignment"
+    },
+    {
+      "group": "APT",
+      "metric": "jaccard_scope_aligned",
+      "numerator": 56,
+      "denominator": 61,
+      "percentage": 91.803279,
+      "interpretation": "Post-hoc dependency set similarity"
+    },
+    {
+      "group": "dpkg",
+      "metric": "installed_packages_without_discrepancy",
+      "numerator": 4,
+      "denominator": 4,
+      "percentage": 100.0,
+      "interpretation": "No discrepancy reported; not detection accuracy"
+    },
+    {
+      "group": "dpkg",
+      "metric": "controlled_dpkg_correct",
+      "numerator": 4,
+      "denominator": 4,
+      "percentage": 100.0,
+      "interpretation": "Single-file controlled conditions"
+    },
+    {
+      "group": "SWUBOM",
+      "metric": "controlled_swubom_correct",
+      "numerator": 4,
+      "denominator": 4,
+      "percentage": 100.0,
+      "interpretation": "Single-file controlled conditions"
+    },
+    {
+      "group": "ROS2 CLI",
+      "metric": "collector_relation_agreement",
+      "numerator": 6,
+      "denominator": 6,
+      "percentage": 100.0,
+      "interpretation": "Shared observation source"
+    },
+    {
+      "group": "CRG",
+      "metric": "runtime_edge_agreement",
+      "numerator": 7,
+      "denominator": 7,
+      "percentage": 100.0,
+      "interpretation": "Includes derived reverse subscription edge"
+    },
+    {
+      "group": "CRG",
+      "metric": "runtime_evidence_validity",
+      "numerator": 7,
+      "denominator": 7,
+      "percentage": 100.0,
+      "interpretation": "Artifact and locator match"
+    },
+    {
+      "group": "CRG",
+      "metric": "runtime_confirmed_status",
+      "numerator": 7,
+      "denominator": 7,
+      "percentage": 100.0,
+      "interpretation": "Expected status consistency"
+    },
+    {
+      "group": "CRG",
+      "metric": "runtime_only_status",
+      "numerator": 7,
+      "denominator": 7,
+      "percentage": 100.0,
+      "interpretation": "Expected observation status"
+    },
+    {
+      "group": "CRG",
+      "metric": "binding_status_case_pass",
+      "numerator": 3,
+      "denominator": 3,
+      "percentage": 100.0,
+      "interpretation": "Supplied package mapping; POSSIBLE status"
+    },
+    {
+      "group": "CRG",
+      "metric": "input_hash_case_pass",
+      "numerator": 3,
+      "denominator": 3,
+      "percentage": 100.0,
+      "interpretation": "Four input hashes checked per case"
+    }
+  ]
+}

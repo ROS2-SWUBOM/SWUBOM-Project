@@ -1,0 +1,516 @@
+{
+  "manifest_version": "week8-week5-input-v1",
+  "status": "INPUT_CANDIDATE",
+  "gt_freeze_version": "week8-gt-v1",
+  "models": {
+    "B2": "8d5c7813758356acbf7174430986e57ef031518d",
+    "B3": "6a1d240264845f2517682f2e554c7fac1c5a5049"
+  },
+  "critical_config": {
+    "path": "config/critical_interfaces.yaml",
+    "sha256": "e42f99ef373adb59cd7d12cb27df10d5ed54df78a2386b8f903ef001a1b484ca"
+  },
+  "runs": [
+    {
+      "dataset": "week5",
+      "scenario": "E1",
+      "run": "run_01",
+      "mode": "static",
+      "max_depth": 8,
+      "top_k": 3,
+      "finding_count": 0,
+      "runtime_coverage": "unavailable",
+      "stage2": {
+        "path": "experiments/week5/E1/run_01/integrity/scan_run/stage2_metadata.json",
+        "sha256": "7c8dd0afa0efaa4308da734073f6a0c85f8fcc0b470499871a579924bf86f5ce"
+      },
+      "raw_stage2": {
+        "path": "experiments/week5/E1/run_01/integrity/scan_run/stage2_metadata.json",
+        "sha256": "7c8dd0afa0efaa4308da734073f6a0c85f8fcc0b470499871a579924bf86f5ce"
+      },
+      "stage4": {
+        "path": "experiments/week5/E1/run_01/integrity/scan_run/stage4_findings.json",
+        "sha256": "8ea618c523f332e3bc65b3beab1bd2d12f03ef278e8aa672c2d7fde0be7b8e80"
+      },
+      "raw_stage4": {
+        "path": "experiments/week5/E1/run_01/integrity/scan_run/stage4_findings.json",
+        "sha256": "8ea618c523f332e3bc65b3beab1bd2d12f03ef278e8aa672c2d7fde0be7b8e80"
+      },
+      "runtime_graph": null,
+      "artifact_consumer_map": null,
+      "artifact_region_map": null,
+      "stage2_dependency_context": "ORIGINAL_SCAN",
+      "consumer_binding": "NONE"
+    },
+    {
+      "dataset": "week5",
+      "scenario": "E1",
+      "run": "run_02",
+      "mode": "static",
+      "max_depth": 8,
+      "top_k": 3,
+      "finding_count": 0,
+      "runtime_coverage": "unavailable",
+      "stage2": {
+        "path": "experiments/week5/E1/run_02/integrity/scan_run/stage2_metadata.json",
+        "sha256": "bfdbb50ad210cd0326631b41e88416ca345b7ee3c8e6a2e4b95151f173e08648"
+      },
+      "raw_stage2": {
+        "path": "experiments/week5/E1/run_02/integrity/scan_run/stage2_metadata.json",
+        "sha256": "bfdbb50ad210cd0326631b41e88416ca345b7ee3c8e6a2e4b95151f173e08648"
+      },
+      "stage4": {
+        "path": "experiments/week5/E1/run_02/integrity/scan_run/stage4_findings.json",
+        "sha256": "e197b85eea6eb6af8f6b624ad379f3fe9337135bb80ce5872ebf06b0cdc8a12b"
+      },
+      "raw_stage4": {
+        "path": "experiments/week5/E1/run_02/integrity/scan_run/stage4_findings.json",
+        "sha256": "e197b85eea6eb6af8f6b624ad379f3fe9337135bb80ce5872ebf06b0cdc8a12b"
+      },
+      "runtime_graph": null,
+      "artifact_consumer_map": null,
+      "artifact_region_map": null,
+      "stage2_dependency_context": "ORIGINAL_SCAN",
+      "consumer_binding": "NONE"
+    },
+    {
+      "dataset": "week5",
+      "scenario": "E1",
+      "run": "run_03",
+      "mode": "static",
+      "max_depth": 8,
+      "top_k": 3,
+      "finding_count": 0,
+      "runtime_coverage": "unavailable",
+      "stage2": {
+        "path": "experiments/week5/E1/run_03/integrity/scan_run/stage2_metadata.json",
+        "sha256": "68f158ea1aaa9093cda8df64f401560273aa3fd505c6a7808391ce8a05d6d0b4"
+      },
+      "raw_stage2": {
+        "path": "experiments/week5/E1/run_03/integrity/scan_run/stage2_metadata.json",
+        "sha256": "68f158ea1aaa9093cda8df64f401560273aa3fd505c6a7808391ce8a05d6d0b4"
+      },
+      "stage4": {
+        "path": "experiments/week5/E1/run_03/integrity/scan_run/stage4_findings.json",
+        "sha256": "38670d135c8c3458754dda8f53d0a53a51c4aa2764ef20cd3e2cffdd0c947ecd"
+      },
+      "raw_stage4": {
+        "path": "experiments/week5/E1/run_03/integrity/scan_run/stage4_findings.json",
+        "sha256": "38670d135c8c3458754dda8f53d0a53a51c4aa2764ef20cd3e2cffdd0c947ecd"
+      },
+      "runtime_graph": null,
+      "artifact_consumer_map": null,
+      "artifact_region_map": null,
+      "stage2_dependency_context": "ORIGINAL_SCAN",
+      "consumer_binding": "NONE"
+    },
+    {
+      "dataset": "week5",
+      "scenario": "E2",
+      "run": "run_01",
+      "mode": "static",
+      "max_depth": 8,
+      "top_k": 3,
+      "finding_count": 2,
+      "runtime_coverage": "unavailable",
+      "stage2": {
+        "path": "experiments/week5/E2/run_01/integrity/scan_run/stage2_metadata.json",
+        "sha256": "d4083ce509e748fc0a1f872781078e9b2b256d529e757a84a31e0caca4b81724"
+      },
+      "raw_stage2": {
+        "path": "experiments/week5/E2/run_01/integrity/scan_run/stage2_metadata.json",
+        "sha256": "d4083ce509e748fc0a1f872781078e9b2b256d529e757a84a31e0caca4b81724"
+      },
+      "stage4": {
+        "path": "experiments/week5/E2/run_01/integrity/scan_run/stage4_findings.json",
+        "sha256": "d165a8f91586e0a52c61f9c18cadec1688fbc3f46cb44cb21cdeb40229d68a94"
+      },
+      "raw_stage4": {
+        "path": "experiments/week5/E2/run_01/integrity/scan_run/stage4_findings.json",
+        "sha256": "d165a8f91586e0a52c61f9c18cadec1688fbc3f46cb44cb21cdeb40229d68a94"
+      },
+      "runtime_graph": null,
+      "artifact_consumer_map": {
+        "path": "experiments/week6/week5_crg_v2_week5/04_config/week5_artifact_consumers.json",
+        "sha256": "8c92286a8c88e3bf21301e529f019f929de089736e23dd01ee57f7c58ee156d8"
+      },
+      "artifact_region_map": null,
+      "stage2_dependency_context": "ORIGINAL_SCAN",
+      "consumer_binding": "SUPPLIED_ARTIFACT"
+    },
+    {
+      "dataset": "week5",
+      "scenario": "E2",
+      "run": "run_02",
+      "mode": "static",
+      "max_depth": 8,
+      "top_k": 3,
+      "finding_count": 2,
+      "runtime_coverage": "unavailable",
+      "stage2": {
+        "path": "experiments/week5/E2/run_02/integrity/scan_run/stage2_metadata.json",
+        "sha256": "e9cba9061901b094832d84be302bddee6fcb1a2c30a35dd0a999d598a49e2fc1"
+      },
+      "raw_stage2": {
+        "path": "experiments/week5/E2/run_02/integrity/scan_run/stage2_metadata.json",
+        "sha256": "e9cba9061901b094832d84be302bddee6fcb1a2c30a35dd0a999d598a49e2fc1"
+      },
+      "stage4": {
+        "path": "experiments/week5/E2/run_02/integrity/scan_run/stage4_findings.json",
+        "sha256": "abdafc427db0fa0d7e35ecc5eac18901cd2ab2bd059e6c3b54ee1a412559164c"
+      },
+      "raw_stage4": {
+        "path": "experiments/week5/E2/run_02/integrity/scan_run/stage4_findings.json",
+        "sha256": "abdafc427db0fa0d7e35ecc5eac18901cd2ab2bd059e6c3b54ee1a412559164c"
+      },
+      "runtime_graph": null,
+      "artifact_consumer_map": {
+        "path": "experiments/week6/week5_crg_v2_week5/04_config/week5_artifact_consumers.json",
+        "sha256": "8c92286a8c88e3bf21301e529f019f929de089736e23dd01ee57f7c58ee156d8"
+      },
+      "artifact_region_map": null,
+      "stage2_dependency_context": "ORIGINAL_SCAN",
+      "consumer_binding": "SUPPLIED_ARTIFACT"
+    },
+    {
+      "dataset": "week5",
+      "scenario": "E2",
+      "run": "run_03",
+      "mode": "static",
+      "max_depth": 8,
+      "top_k": 3,
+      "finding_count": 2,
+      "runtime_coverage": "unavailable",
+      "stage2": {
+        "path": "experiments/week5/E2/run_03/integrity/scan_run/stage2_metadata.json",
+        "sha256": "f15237b9d8861f342d4d4361a418e52366d45e0649931fd643f75ac61af7d492"
+      },
+      "raw_stage2": {
+        "path": "experiments/week5/E2/run_03/integrity/scan_run/stage2_metadata.json",
+        "sha256": "f15237b9d8861f342d4d4361a418e52366d45e0649931fd643f75ac61af7d492"
+      },
+      "stage4": {
+        "path": "experiments/week5/E2/run_03/integrity/scan_run/stage4_findings.json",
+        "sha256": "2b5f84f2679e18086f232372ff4da9b8572820b5d638ccec8343187c22d55003"
+      },
+      "raw_stage4": {
+        "path": "experiments/week5/E2/run_03/integrity/scan_run/stage4_findings.json",
+        "sha256": "2b5f84f2679e18086f232372ff4da9b8572820b5d638ccec8343187c22d55003"
+      },
+      "runtime_graph": null,
+      "artifact_consumer_map": {
+        "path": "experiments/week6/week5_crg_v2_week5/04_config/week5_artifact_consumers.json",
+        "sha256": "8c92286a8c88e3bf21301e529f019f929de089736e23dd01ee57f7c58ee156d8"
+      },
+      "artifact_region_map": null,
+      "stage2_dependency_context": "ORIGINAL_SCAN",
+      "consumer_binding": "SUPPLIED_ARTIFACT"
+    },
+    {
+      "dataset": "week5",
+      "scenario": "E3",
+      "run": "run_01",
+      "mode": "static",
+      "max_depth": 8,
+      "top_k": 3,
+      "finding_count": 2,
+      "runtime_coverage": "unavailable",
+      "stage2": {
+        "path": "experiments/week5/E3/run_01/integrity/scan_run/stage2_metadata.json",
+        "sha256": "b548629667aa8c10c79dd475f913778a8857f7582a03217c53c837402aecdc10"
+      },
+      "raw_stage2": {
+        "path": "experiments/week5/E3/run_01/integrity/scan_run/stage2_metadata.json",
+        "sha256": "b548629667aa8c10c79dd475f913778a8857f7582a03217c53c837402aecdc10"
+      },
+      "stage4": {
+        "path": "experiments/week5/E3/run_01/integrity/scan_run/stage4_findings.json",
+        "sha256": "afffcdcfece69407346f781d699ed03491f4541014e99c605a576c7094893a84"
+      },
+      "raw_stage4": {
+        "path": "experiments/week5/E3/run_01/integrity/scan_run/stage4_findings.json",
+        "sha256": "afffcdcfece69407346f781d699ed03491f4541014e99c605a576c7094893a84"
+      },
+      "runtime_graph": null,
+      "artifact_consumer_map": {
+        "path": "experiments/week6/week5_crg_v2_week5/04_config/week5_artifact_consumers.json",
+        "sha256": "8c92286a8c88e3bf21301e529f019f929de089736e23dd01ee57f7c58ee156d8"
+      },
+      "artifact_region_map": null,
+      "stage2_dependency_context": "ORIGINAL_SCAN",
+      "consumer_binding": "SUPPLIED_ARTIFACT"
+    },
+    {
+      "dataset": "week5",
+      "scenario": "E3",
+      "run": "run_02",
+      "mode": "static",
+      "max_depth": 8,
+      "top_k": 3,
+      "finding_count": 2,
+      "runtime_coverage": "unavailable",
+      "stage2": {
+        "path": "experiments/week5/E3/run_02/integrity/scan_run/stage2_metadata.json",
+        "sha256": "af40f95b2489db67d74862e25e9ddb24ba94d77eb993f8f1c267b995885a0fcc"
+      },
+      "raw_stage2": {
+        "path": "experiments/week5/E3/run_02/integrity/scan_run/stage2_metadata.json",
+        "sha256": "af40f95b2489db67d74862e25e9ddb24ba94d77eb993f8f1c267b995885a0fcc"
+      },
+      "stage4": {
+        "path": "experiments/week5/E3/run_02/integrity/scan_run/stage4_findings.json",
+        "sha256": "f16baf99523cb1dba6e9eec6deebf0a16edaf717c49a82b277996ea13a2c084f"
+      },
+      "raw_stage4": {
+        "path": "experiments/week5/E3/run_02/integrity/scan_run/stage4_findings.json",
+        "sha256": "f16baf99523cb1dba6e9eec6deebf0a16edaf717c49a82b277996ea13a2c084f"
+      },
+      "runtime_graph": null,
+      "artifact_consumer_map": {
+        "path": "experiments/week6/week5_crg_v2_week5/04_config/week5_artifact_consumers.json",
+        "sha256": "8c92286a8c88e3bf21301e529f019f929de089736e23dd01ee57f7c58ee156d8"
+      },
+      "artifact_region_map": null,
+      "stage2_dependency_context": "ORIGINAL_SCAN",
+      "consumer_binding": "SUPPLIED_ARTIFACT"
+    },
+    {
+      "dataset": "week5",
+      "scenario": "E3",
+      "run": "run_03",
+      "mode": "static",
+      "max_depth": 8,
+      "top_k": 3,
+      "finding_count": 2,
+      "runtime_coverage": "unavailable",
+      "stage2": {
+        "path": "experiments/week5/E3/run_03/integrity/scan_run/stage2_metadata.json",
+        "sha256": "12fe6c14c999d7be02ff92b5a46fbff9e30bf4fdb39f112a44c132364e411336"
+      },
+      "raw_stage2": {
+        "path": "experiments/week5/E3/run_03/integrity/scan_run/stage2_metadata.json",
+        "sha256": "12fe6c14c999d7be02ff92b5a46fbff9e30bf4fdb39f112a44c132364e411336"
+      },
+      "stage4": {
+        "path": "experiments/week5/E3/run_03/integrity/scan_run/stage4_findings.json",
+        "sha256": "2a88cbc4c652f7c79a29ffbc2d8fbd3d005b3f60dd17a5281f030391fd7d5593"
+      },
+      "raw_stage4": {
+        "path": "experiments/week5/E3/run_03/integrity/scan_run/stage4_findings.json",
+        "sha256": "2a88cbc4c652f7c79a29ffbc2d8fbd3d005b3f60dd17a5281f030391fd7d5593"
+      },
+      "runtime_graph": null,
+      "artifact_consumer_map": {
+        "path": "experiments/week6/week5_crg_v2_week5/04_config/week5_artifact_consumers.json",
+        "sha256": "8c92286a8c88e3bf21301e529f019f929de089736e23dd01ee57f7c58ee156d8"
+      },
+      "artifact_region_map": null,
+      "stage2_dependency_context": "ORIGINAL_SCAN",
+      "consumer_binding": "SUPPLIED_ARTIFACT"
+    },
+    {
+      "dataset": "week5",
+      "scenario": "E4",
+      "run": "run_01",
+      "mode": "static",
+      "max_depth": 8,
+      "top_k": 3,
+      "finding_count": 0,
+      "runtime_coverage": "unavailable",
+      "stage2": {
+        "path": "experiments/week5/E4/run_01/integrity/scan_run/stage2_metadata.json",
+        "sha256": "531fc0e18ff589764ea8c354b581c2af24253a25d5f688e2ade99513e9ae36be"
+      },
+      "raw_stage2": {
+        "path": "experiments/week5/E4/run_01/integrity/scan_run/stage2_metadata.json",
+        "sha256": "531fc0e18ff589764ea8c354b581c2af24253a25d5f688e2ade99513e9ae36be"
+      },
+      "stage4": {
+        "path": "experiments/week5/E4/run_01/integrity/scan_run/stage4_findings.json",
+        "sha256": "92fda10169627fef9cdfaf82342667d70d8ed3c4aef21f6fb16ca52aba2b7117"
+      },
+      "raw_stage4": {
+        "path": "experiments/week5/E4/run_01/integrity/scan_run/stage4_findings.json",
+        "sha256": "92fda10169627fef9cdfaf82342667d70d8ed3c4aef21f6fb16ca52aba2b7117"
+      },
+      "runtime_graph": null,
+      "artifact_consumer_map": null,
+      "artifact_region_map": null,
+      "stage2_dependency_context": "ORIGINAL_SCAN",
+      "consumer_binding": "NONE"
+    },
+    {
+      "dataset": "week5",
+      "scenario": "E4",
+      "run": "run_02",
+      "mode": "static",
+      "max_depth": 8,
+      "top_k": 3,
+      "finding_count": 0,
+      "runtime_coverage": "unavailable",
+      "stage2": {
+        "path": "experiments/week5/E4/run_02/integrity/scan_run/stage2_metadata.json",
+        "sha256": "7ddd9554a55fd1b0ebdb2a3a3ac18a7918feb3c321e203ec3e1b66e000af5fc3"
+      },
+      "raw_stage2": {
+        "path": "experiments/week5/E4/run_02/integrity/scan_run/stage2_metadata.json",
+        "sha256": "7ddd9554a55fd1b0ebdb2a3a3ac18a7918feb3c321e203ec3e1b66e000af5fc3"
+      },
+      "stage4": {
+        "path": "experiments/week5/E4/run_02/integrity/scan_run/stage4_findings.json",
+        "sha256": "904b837150ed916814fee545059be4610b29ecdc7f4ab28522fe04fdf9099973"
+      },
+      "raw_stage4": {
+        "path": "experiments/week5/E4/run_02/integrity/scan_run/stage4_findings.json",
+        "sha256": "904b837150ed916814fee545059be4610b29ecdc7f4ab28522fe04fdf9099973"
+      },
+      "runtime_graph": null,
+      "artifact_consumer_map": null,
+      "artifact_region_map": null,
+      "stage2_dependency_context": "ORIGINAL_SCAN",
+      "consumer_binding": "NONE"
+    },
+    {
+      "dataset": "week5",
+      "scenario": "E4",
+      "run": "run_03",
+      "mode": "static",
+      "max_depth": 8,
+      "top_k": 3,
+      "finding_count": 0,
+      "runtime_coverage": "unavailable",
+      "stage2": {
+        "path": "experiments/week5/E4/run_03/integrity/scan_run/stage2_metadata.json",
+        "sha256": "058d0e093acc52dcaee19f65ff2100c0c2e581a0bf48040960627f1f98c44156"
+      },
+      "raw_stage2": {
+        "path": "experiments/week5/E4/run_03/integrity/scan_run/stage2_metadata.json",
+        "sha256": "058d0e093acc52dcaee19f65ff2100c0c2e581a0bf48040960627f1f98c44156"
+      },
+      "stage4": {
+        "path": "experiments/week5/E4/run_03/integrity/scan_run/stage4_findings.json",
+        "sha256": "9437c9fe95af04f83ac4eab80a218585110f31aa4879f444c62820f4319bed5f"
+      },
+      "raw_stage4": {
+        "path": "experiments/week5/E4/run_03/integrity/scan_run/stage4_findings.json",
+        "sha256": "9437c9fe95af04f83ac4eab80a218585110f31aa4879f444c62820f4319bed5f"
+      },
+      "runtime_graph": null,
+      "artifact_consumer_map": null,
+      "artifact_region_map": null,
+      "stage2_dependency_context": "ORIGINAL_SCAN",
+      "consumer_binding": "NONE"
+    },
+    {
+      "dataset": "week5",
+      "scenario": "E5",
+      "run": "run_02",
+      "mode": "hybrid",
+      "max_depth": 8,
+      "top_k": 3,
+      "finding_count": 2,
+      "runtime_coverage": "scoped_complete",
+      "stage2": {
+        "path": "experiments/week5/E5/run_02/integrity/scan_run/stage2_metadata.json",
+        "sha256": "937bf2916412d4fa219548923ad87649946324d0a7c1a0ae5512d3c0d61e97f0"
+      },
+      "raw_stage2": {
+        "path": "experiments/week5/E5/run_02/integrity/scan_run/stage2_metadata.json",
+        "sha256": "937bf2916412d4fa219548923ad87649946324d0a7c1a0ae5512d3c0d61e97f0"
+      },
+      "stage4": {
+        "path": "experiments/week6/week5_crg_v2_week5/02_full_results/E5/run_02/inputs/stage4_findings_region_enriched.json",
+        "sha256": "b2b9963a3e8890e532ee1c1821f2a7b98677d52d2cb920c9bace7130f3bef058"
+      },
+      "raw_stage4": {
+        "path": "experiments/week5/E5/run_02/integrity/scan_run/stage4_findings.json",
+        "sha256": "9d3d4910aa164a911edb40e60d411f3b0f68689d45db04349d55ecb00f0e396a"
+      },
+      "runtime_graph": {
+        "path": "experiments/week6/week5_crg_v2_week5/02_full_results/E5/run_02/inputs/runtime_graph_scoped_complete.json",
+        "sha256": "4c5d34f615f724620b6ed1468376091bc440f17d9d0b7bd25c069faaee501632"
+      },
+      "artifact_consumer_map": null,
+      "artifact_region_map": {
+        "path": "experiments/week6/week5_crg_v2_week5/04_config/week5_artifact_regions.json",
+        "sha256": "775396781cda9248ddfff56c652da46974472363dc0fe9fd8cf0ad7cd77e3f25"
+      },
+      "stage2_dependency_context": "ORIGINAL_SCAN",
+      "consumer_binding": "SUPPLIED_REGION"
+    },
+    {
+      "dataset": "week5",
+      "scenario": "E5",
+      "run": "run_04",
+      "mode": "hybrid",
+      "max_depth": 8,
+      "top_k": 3,
+      "finding_count": 2,
+      "runtime_coverage": "scoped_complete",
+      "stage2": {
+        "path": "experiments/week5/E5/run_04/integrity/scan_run/stage2_metadata.json",
+        "sha256": "8c3e19dae7d7018758176acf5bd3730b570f6ffccf7efe1752f917f52837060e"
+      },
+      "raw_stage2": {
+        "path": "experiments/week5/E5/run_04/integrity/scan_run/stage2_metadata.json",
+        "sha256": "8c3e19dae7d7018758176acf5bd3730b570f6ffccf7efe1752f917f52837060e"
+      },
+      "stage4": {
+        "path": "experiments/week6/week5_crg_v2_week5/02_full_results/E5/run_04/inputs/stage4_findings_region_enriched.json",
+        "sha256": "dc428fa7fae3c6cce79b3e339b1d397aaf4db413e28d65a25ee24598f3a870f5"
+      },
+      "raw_stage4": {
+        "path": "experiments/week5/E5/run_04/integrity/scan_run/stage4_findings.json",
+        "sha256": "9f8ff504c9c6dc9d440e8066ed1a24cadcdefcf40edbfd9f994fc6965cbff981"
+      },
+      "runtime_graph": {
+        "path": "experiments/week6/week5_crg_v2_week5/02_full_results/E5/run_04/inputs/runtime_graph_scoped_complete.json",
+        "sha256": "917b75c404689b8e994bd054bcc442821f4d978c1a24bc0f62751f7c1547aa52"
+      },
+      "artifact_consumer_map": null,
+      "artifact_region_map": {
+        "path": "experiments/week6/week5_crg_v2_week5/04_config/week5_artifact_regions.json",
+        "sha256": "775396781cda9248ddfff56c652da46974472363dc0fe9fd8cf0ad7cd77e3f25"
+      },
+      "stage2_dependency_context": "ORIGINAL_SCAN",
+      "consumer_binding": "SUPPLIED_REGION"
+    },
+    {
+      "dataset": "week5",
+      "scenario": "E5",
+      "run": "run_05",
+      "mode": "hybrid",
+      "max_depth": 8,
+      "top_k": 3,
+      "finding_count": 2,
+      "runtime_coverage": "scoped_complete",
+      "stage2": {
+        "path": "experiments/week5/E5/run_05/integrity/scan_run/stage2_metadata.json",
+        "sha256": "2a460ff6b6901b6ab1e9bfac73c526b9b79cc71abf6e4f866f68e3ce8148fbe2"
+      },
+      "raw_stage2": {
+        "path": "experiments/week5/E5/run_05/integrity/scan_run/stage2_metadata.json",
+        "sha256": "2a460ff6b6901b6ab1e9bfac73c526b9b79cc71abf6e4f866f68e3ce8148fbe2"
+      },
+      "stage4": {
+        "path": "experiments/week6/week5_crg_v2_week5/02_full_results/E5/run_05/inputs/stage4_findings_region_enriched.json",
+        "sha256": "53c7d1f2df4d847fafa5c1194453ac89ecf45620fe048fccafd60a30cfd8b9a4"
+      },
+      "raw_stage4": {
+        "path": "experiments/week5/E5/run_05/integrity/scan_run/stage4_findings.json",
+        "sha256": "096ff7c638c857b6b1d2b7baa71463f2fb9e6b73fd4d2fd1cb995fb4ab93bbac"
+      },
+      "runtime_graph": {
+        "path": "experiments/week6/week5_crg_v2_week5/02_full_results/E5/run_05/inputs/runtime_graph_scoped_complete.json",
+        "sha256": "917b75c404689b8e994bd054bcc442821f4d978c1a24bc0f62751f7c1547aa52"
+      },
+      "artifact_consumer_map": null,
+      "artifact_region_map": {
+        "path": "experiments/week6/week5_crg_v2_week5/04_config/week5_artifact_regions.json",
+        "sha256": "775396781cda9248ddfff56c652da46974472363dc0fe9fd8cf0ad7cd77e3f25"
+      },
+      "stage2_dependency_context": "ORIGINAL_SCAN",
+      "consumer_binding": "SUPPLIED_REGION"
+    }
+  ]
+}

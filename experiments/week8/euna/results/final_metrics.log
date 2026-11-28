@@ -1,0 +1,67 @@
+=== EXECUTION ===
+execution_success: 66/66 = 100.0000%
+
+=== LEGACY PRESERVATION ===
+nodes_identical: 33/33 = 100.0000%
+legacy_edges_identical: 33/33 = 100.0000%
+status_preserved: 42/42 = 100.0000%
+score_preserved: 42/42 = 100.0000%
+best_path_preserved: 42/42 = 100.0000%
+alternative_paths_preserved: 42/42 = 100.0000%
+legacy_result_preserved: 42/42 = 100.0000%
+
+=== EVIDENCE QUALITY ===
+edge_evidence_completeness: 21347/21365 = 99.9158%
+locator_status: 21800/21800 = 100.0000%
+manifest_binding: 21800/21800 = 100.0000%
+source_hash_status: 21800/21800 = 100.0000%
+verified_relation_audit_coverage: 6306/6306 = 100.0000%
+verified_relation_source_match: 6306/6306 = 100.0000%
+runtime_relation_match: 6258/6258 = 100.0000%
+stage4_relation_match: 48/48 = 100.0000%
+best_path_evidence_completeness: 54/54 = 100.0000%
+
+=== STATUS CONSISTENCY ===
+edge_status_invariants: 21365/21365 = 100.0000%
+path_status_aggregation: 54/54 = 100.0000%
+finding_status_aggregation: 42/42 = 100.0000%
+graph_path_evidence_match: 234/234 = 100.0000%
+
+=== REACHABILITY ===
+
+--- B2 ---
+('NOT_REACHABLE', 'NOT_REACHABLE') 6
+('REACHABLE', 'REACHABLE') 18
+('REACHABLE', 'UNKNOWN') 12
+('UNKNOWN', 'UNKNOWN') 6
+precision: 18/18 = 100.0000%
+recall_including_positive_abstention: 18/30 = 60.0000%
+f1_including_positive_abstention: 36/48 = 75.0000%
+selective_accuracy: 24/24 = 100.0000%
+decision_coverage_known_gt: 24/36 = 66.6667%
+unknown_rate_all_findings: 18/42 = 42.8571%
+
+--- B3 ---
+('NOT_REACHABLE', 'NOT_REACHABLE') 6
+('REACHABLE', 'REACHABLE') 18
+('REACHABLE', 'UNKNOWN') 12
+('UNKNOWN', 'UNKNOWN') 6
+precision: 18/18 = 100.0000%
+recall_including_positive_abstention: 18/30 = 60.0000%
+f1_including_positive_abstention: 36/48 = 75.0000%
+selective_accuracy: 24/24 = 100.0000%
+decision_coverage_known_gt: 24/36 = 66.6667%
+unknown_rate_all_findings: 18/42 = 42.8571%
+
+=== CONFIRMED REACHABILITY ===
+confirmed_reachable_finding_coverage: 0/18 = 0.0000%
+confirmed_precision_known_gt: 0/0 = N/A
+
+=== DISTRIBUTIONS ===
+edge_verification {'CONFIRMED': 5906, 'POSSIBLE': 15441, 'UNRESOLVED': 18}
+edge_observation {'NOT_ASSESSED': 567, 'STATIC_ONLY': 14937, 'RUNTIME_ONLY': 5861}
+evidence_validation {'VERIFIED': 6306, 'UNVERIFIED': 15494}
+finding_evidence_status {'NO_PATH': 24, 'POSSIBLE': 18}
+
+Saved: experiments/week8/euna/results/model_comparison/final_week8_v1/final_metrics.csv
+Saved: experiments/week8/euna/results/model_comparison/final_week8_v1/final_metrics.json

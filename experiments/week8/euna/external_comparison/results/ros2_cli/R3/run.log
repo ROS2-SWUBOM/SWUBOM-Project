@@ -1,0 +1,85 @@
+[INFO] [1795670041.363383004] [external_action_client]: ACTION_RESULT=[0, 1, 1, 2, 3, 5]
+[INFO] [1795670041.364305782] [external_action_client]: ACTION_SUCCEEDED
+/external_action_client
+/minimal_action_server
+/minimal_action_server
+  Subscribers:
+
+  Publishers:
+    /parameter_events: rcl_interfaces/msg/ParameterEvent
+    /rosout: rcl_interfaces/msg/Log
+  Service Servers:
+    /minimal_action_server/describe_parameters: rcl_interfaces/srv/DescribeParameters
+    /minimal_action_server/get_parameter_types: rcl_interfaces/srv/GetParameterTypes
+    /minimal_action_server/get_parameters: rcl_interfaces/srv/GetParameters
+    /minimal_action_server/list_parameters: rcl_interfaces/srv/ListParameters
+    /minimal_action_server/set_parameters: rcl_interfaces/srv/SetParameters
+    /minimal_action_server/set_parameters_atomically: rcl_interfaces/srv/SetParametersAtomically
+  Service Clients:
+
+  Action Servers:
+    /fibonacci: example_interfaces/action/Fibonacci
+  Action Clients:
+
+/external_action_client
+  Subscribers:
+
+  Publishers:
+    /parameter_events: rcl_interfaces/msg/ParameterEvent
+    /rosout: rcl_interfaces/msg/Log
+  Service Servers:
+    /external_action_client/describe_parameters: rcl_interfaces/srv/DescribeParameters
+    /external_action_client/get_parameter_types: rcl_interfaces/srv/GetParameterTypes
+    /external_action_client/get_parameters: rcl_interfaces/srv/GetParameters
+    /external_action_client/list_parameters: rcl_interfaces/srv/ListParameters
+    /external_action_client/set_parameters: rcl_interfaces/srv/SetParameters
+    /external_action_client/set_parameters_atomically: rcl_interfaces/srv/SetParametersAtomically
+  Service Clients:
+
+  Action Servers:
+
+  Action Clients:
+    /fibonacci: example_interfaces/action/Fibonacci
+/fibonacci [example_interfaces/action/Fibonacci]
+Action: /fibonacci
+Action clients: 1
+    /external_action_client
+Action servers: 1
+    /minimal_action_server
+runtime_graph 생성: 2 nodes, 2 interfaces -> experiments/week8/euna/external_comparison/results/ros2_cli/R3/runtime_graph.json
+{
+  "nodes": [
+    {
+      "package": "external_experiment",
+      "node": "/external_action_client",
+      "subscribers": [],
+      "publishers": [],
+      "services": [],
+      "service_clients": [],
+      "action_servers": [],
+      "action_clients": [
+        "/fibonacci"
+      ]
+    },
+    {
+      "package": "examples_rclpy_minimal_action_server",
+      "node": "/minimal_action_server",
+      "subscribers": [],
+      "publishers": [],
+      "services": [],
+      "service_clients": [],
+      "action_servers": [
+        "/fibonacci"
+      ],
+      "action_clients": []
+    }
+  ],
+  "remappings": [],
+  "source": "runtime_ros_graph",
+  "capture": {
+    "coverage": "partial",
+    "launch_profile": "external_cli_R3",
+    "missing_components": []
+  }
+}
+R3 CAPTURE COMPLETE
