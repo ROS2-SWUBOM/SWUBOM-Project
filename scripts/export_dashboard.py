@@ -31,6 +31,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
@@ -143,8 +144,16 @@ def _loc(text: str) -> dict:
     return {"en": text, "ko": text}
 
 
+_FOREIGN_ROOT = re.compile(r"(?:/[^\s:\"']+)?/ros2_sbom_project/")
+
+
 def _strip_root(path: str) -> str:
-    return path.replace(str(PROJECT_ROOT) + "/", "")
+    """절대경로 → 저장소 기준 상대경로.
+
+    현재 체크아웃 위치뿐 아니라 다른 PC 에서 만든 산출물의 저장소 경로(…/ros2_sbom_project/)도 잘라낸다.
+    (근거 파일 경로는 실험한 VM 의 절대경로라, 저장소를 다른 위치에 받으면 그대로 남는 문제가 있었다)
+    """
+    return _FOREIGN_ROOT.sub("", path.replace(str(PROJECT_ROOT) + "/", ""))
 
 
 def build_findings(stage4: dict | None, cve: dict | None, impact: dict | None) -> dict:
