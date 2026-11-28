@@ -1,0 +1,37 @@
+{
+  "ros_packages_swubom": 40,
+  "tools": {
+    "syft": {
+      "components_total": 24,
+      "name_match": 5,
+      "name_match_pct": 12.5,
+      "name_match_ecosystems": {
+        "dwb_msgs": [
+          "pypi"
+        ],
+        "nav2_common": [
+          "pypi"
+        ],
+        "nav2_msgs": [
+          "pypi"
+        ],
+        "nav2_simple_commander": [
+          "pypi"
+        ],
+        "nav_2d_msgs": [
+          "pypi"
+        ]
+      },
+      "ros_identified": 0,
+      "ros_identified_pct": 0.0
+    },
+    "trivy": {
+      "components_total": 0,
+      "name_match": 0,
+      "name_match_pct": 0.0,
+      "name_match_ecosystems": {},
+      "ros_identified": 0,
+      "ros_identified_pct": 0.0
+    }
+  }
+}
