@@ -10,6 +10,9 @@ import "@fontsource/archivo/700.css";
 import "@fontsource/archivo/800.css";
 import "./styles/swubom.css";
 import "./styles/app.css";
+import { applyDemoParams } from "./utils/demoParams";
+
+applyDemoParams();
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
