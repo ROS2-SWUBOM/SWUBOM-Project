@@ -1,0 +1,28 @@
+[INFO] [1795183470.713912704] [behavior_server]: 
+	behavior_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1795183471.487808987] [behavior_server]: Configuring
+[INFO] [1795183471.502259888] [behavior_server]: Creating behavior plugin spin of type nav2_behaviors/Spin
+[INFO] [1795183471.503530214] [behavior_server]: Configuring spin
+[INFO] [1795183471.514574055] [behavior_server]: Creating behavior plugin backup of type nav2_behaviors/BackUp
+[INFO] [1795183471.515413559] [behavior_server]: Configuring backup
+[INFO] [1795183471.524535762] [behavior_server]: Creating behavior plugin drive_on_heading of type nav2_behaviors/DriveOnHeading
+[INFO] [1795183471.525244709] [behavior_server]: Configuring drive_on_heading
+[INFO] [1795183471.534752678] [behavior_server]: Creating behavior plugin assisted_teleop of type nav2_behaviors/AssistedTeleop
+[INFO] [1795183471.536968680] [behavior_server]: Configuring assisted_teleop
+[INFO] [1795183471.552096529] [behavior_server]: Creating behavior plugin wait of type nav2_behaviors/Wait
+[INFO] [1795183471.553390889] [behavior_server]: Configuring wait
+[INFO] [1795183475.246997373] [behavior_server]: Activating
+[INFO] [1795183475.247026276] [behavior_server]: Activating spin
+[INFO] [1795183475.247036164] [behavior_server]: Activating backup
+[INFO] [1795183475.247042415] [behavior_server]: Activating drive_on_heading
+[INFO] [1795183475.247048446] [behavior_server]: Activating assisted_teleop
+[INFO] [1795183475.247054056] [behavior_server]: Activating wait
+[INFO] [1795183475.247064395] [behavior_server]: Creating bond (behavior_server) to lifecycle manager.
+[INFO] [1795183573.486841571] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [1795183573.486898716] [behavior_server]: Running Nav2 LifecycleNode rcl preshutdown (behavior_server)
+[INFO] [1795183573.486932508] [behavior_server]: Deactivating
+[INFO] [1795183573.486950450] [behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[INFO] [1795183573.497424725] [behavior_server]: Cleaning up
+[INFO] [1795183573.538124500] [behavior_server]: Destroying bond (behavior_server) to lifecycle manager.

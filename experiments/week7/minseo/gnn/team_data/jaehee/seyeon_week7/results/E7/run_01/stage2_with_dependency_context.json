@@ -1,0 +1,840 @@
+{
+  "input_provenance": {
+    "design": "original_week7_stage2_enriched_with_frozen_apt_dependency_snapshot",
+    "week7_original_stage2_sha256": "c349a34ff5bec6a520098ce9b7e449f38e76523358760b7cf48c5a81e3301324",
+    "official_apt_snapshot_sha256": "7c20e9e4ef8ce0e3b9f681f1bdf13ae90e41efacbbdd8ca024bea947a47d074c",
+    "week7_record_sha256": "11c6562db221f079d8d41e22fe7abc2323c4ebd3a5f3fa4241b98450c085ad54",
+    "week7_original_stage2_available": true,
+    "target_file": "/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+    "observed_sha256": "824e3c20a37b796d7fd3ad820224b4ebb0221c22b0b80ea2de2ccca370b36572"
+  },
+  "packages": [
+    {
+      "name": "costmap_queue",
+      "version": "1.1.20-1jammy.20260804.212556",
+      "ecosystem": "ros",
+      "depends": {
+        "exec": [
+          "nav2_costmap_2d",
+          "rclcpp"
+        ]
+      },
+      "runtime_surface": {}
+    },
+    {
+      "name": "dwb_core",
+      "version": "1.1.20-1jammy.20260804.210929",
+      "ecosystem": "ros",
+      "depends": {
+        "exec": [
+          "dwb_msgs",
+          "geometry_msgs",
+          "nav2_core",
+          "nav2_costmap_2d",
+          "nav2_util",
+          "nav_2d_utils",
+          "nav_msgs",
+          "pluginlib",
+          "rclcpp",
+          "std_msgs",
+          "tf2_ros"
+        ]
+      },
+      "runtime_surface": {}
+    },
+    {
+      "name": "dwb_critics",
+      "version": "1.1.20-1jammy.20260804.213207",
+      "ecosystem": "ros",
+      "depends": {
+        "exec": [
+          "angles",
+          "costmap_queue",
+          "dwb_core",
+          "geometry_msgs",
+          "nav2_costmap_2d",
+          "nav2_util",
+          "nav_2d_msgs",
+          "nav_2d_utils",
+          "pluginlib",
+          "rclcpp",
+          "sensor_msgs"
+        ]
+      },
+      "runtime_surface": {}
+    },
+    {
+      "name": "dwb_msgs",
+      "version": "1.1.20-1jammy.20260718.015755",
+      "ecosystem": "ros",
+      "depends": {
+        "exec": [
+          "builtin_interfaces",
+          "geometry_msgs",
+          "nav_2d_msgs",
+          "nav_msgs",
+          "rosidl_default_runtime",
+          "std_msgs"
+        ]
+      },
+      "runtime_surface": {}
+    },
+    {
+      "name": "dwb_plugins",
+      "version": "1.1.20-1jammy.20260804.211529",
+      "ecosystem": "ros",
+      "depends": {
+        "exec": [
+          "angles",
+          "dwb_core",
+          "nav2_util",
+          "nav_2d_msgs",
+          "nav_2d_utils",
+          "pluginlib",
+          "rclcpp"
+        ]
+      },
+      "runtime_surface": {}
+    },
+    {
+      "name": "nav_2d_msgs",
+      "version": "1.1.20-1jammy.20260718.015028",
+      "ecosystem": "ros",
+      "depends": {
+        "exec": [
+          "geometry_msgs",
+          "rosidl_default_generators",
+          "std_msgs"
+        ]
+      },
+      "runtime_surface": {}
+    },
+    {
+      "name": "nav_2d_utils",
+      "version": "1.1.20-1jammy.20260804.200726",
+      "ecosystem": "ros",
+      "depends": {
+        "exec": [
+          "geometry_msgs",
+          "nav2_msgs",
+          "nav2_util",
+          "nav_2d_msgs",
+          "nav_msgs",
+          "std_msgs",
+          "tf2",
+          "tf2_geometry_msgs"
+        ]
+      },
+      "runtime_surface": {}
+    },
+    {
+      "name": "nav2_amcl",
+      "version": "1.1.20-1jammy.20260804.200729",
+      "ecosystem": "ros",
+      "depends": {
+        "exec": [
+          "geometry_msgs",
+          "launch_ros",
+          "launch_testing",
+          "message_filters",
+          "nav2_msgs",
+          "nav2_util",
+          "nav_msgs",
+          "pluginlib",
+          "rclcpp",
+          "sensor_msgs",
+          "std_srvs",
+          "tf2",
+          "tf2_geometry_msgs",
+          "tf2_ros"
+        ]
+      },
+      "runtime_surface": {}
+    },
+    {
+      "name": "nav2_behavior_tree",
+      "version": "1.1.20-1jammy.20260804.200724",
+      "ecosystem": "ros",
+      "depends": {
+        "exec": [
+          "behaviortree_cpp_v3",
+          "builtin_interfaces",
+          "geometry_msgs",
+          "lifecycle_msgs",
+          "nav2_msgs",
+          "nav2_util",
+          "nav_msgs",
+          "rclcpp",
+          "rclcpp_action",
+          "rclcpp_lifecycle",
+          "sensor_msgs",
+          "std_msgs",
+          "tf2",
+          "tf2_geometry_msgs",
+          "tf2_ros"
+        ]
+      },
+      "runtime_surface": {}
+    },
+    {
+      "name": "nav2_behaviors",
+      "version": "1.1.20-1jammy.20260804.211503",
+      "ecosystem": "ros",
+      "depends": {
+        "exec": [
+          "geometry_msgs",
+          "nav2_behavior_tree",
+          "nav2_core",
+          "nav2_costmap_2d",
+          "nav2_msgs",
+          "nav2_util",
+          "nav_msgs",
+          "pluginlib",
+          "rclcpp",
+          "rclcpp_action",
+          "rclcpp_lifecycle"
+        ]
+      },
+      "runtime_surface": {}
+    },
+    {
+      "name": "nav2_bringup",
+      "version": "1.1.20-1jammy.20260804.225407",
+      "ecosystem": "ros",
+      "runtime_surface": {
+        "executables": [],
+        "libraries": [],
+        "launch_files": [],
+        "plugin_xml_files": [],
+        "plugin_libraries": [],
+        "python_files": [],
+        "message_interfaces": [],
+        "configuration_files": [
+          "/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml"
+        ],
+        "baseline_diff": null,
+        "provenance_hint": null
+      },
+      "file_hashes": [
+        {
+          "path": "/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+          "hash": "824e3c20a37b796d7fd3ad820224b4ebb0221c22b0b80ea2de2ccca370b36572",
+          "file_type": "configuration",
+          "baseline_sha256": "21f6a890657da341a854efce403c895304a3ebc1a8f91f466348e720f2641380",
+          "baseline_source": "/home/swubom/ros2_sbom_project/experiments/week5/_sealed/E1_original/nav2_params.yaml",
+          "integrity_status": "mismatched"
+        }
+      ],
+      "security_status": {
+        "provenance_status": "unknown",
+        "integrity_status": "mismatched",
+        "runtime_surface_status": "unchanged",
+        "behavior_evidence_status": "none",
+        "derived_label": "known_modified_content",
+        "llm_classification": null,
+        "llm_confidence": null
+      },
+      "affected_regions": [],
+      "depends": {
+        "exec": [
+          "launch_ros",
+          "nav2_common",
+          "navigation2",
+          "slam_toolbox"
+        ]
+      }
+    },
+    {
+      "name": "nav2_bt_navigator",
+      "version": "1.1.20-1jammy.20260804.210949",
+      "ecosystem": "ros",
+      "depends": {
+        "exec": [
+          "behaviortree_cpp_v3",
+          "geometry_msgs",
+          "nav2_behavior_tree",
+          "nav2_core",
+          "nav2_msgs",
+          "nav2_util",
+          "nav_msgs",
+          "rclcpp",
+          "rclcpp_action",
+          "rclcpp_lifecycle",
+          "std_msgs",
+          "tf2_ros"
+        ]
+      },
+      "runtime_surface": {}
+    },
+    {
+      "name": "nav2_collision_monitor",
+      "version": "1.1.20-1jammy.20260804.210733",
+      "ecosystem": "ros",
+      "depends": {
+        "exec": [
+          "geometry_msgs",
+          "nav2_common",
+          "nav2_costmap_2d",
+          "nav2_util",
+          "rclcpp",
+          "rclcpp_components",
+          "sensor_msgs",
+          "tf2",
+          "tf2_geometry_msgs",
+          "tf2_ros"
+        ]
+      },
+      "runtime_surface": {}
+    },
+    {
+      "name": "nav2_common",
+      "version": "1.1.20-1jammy.20260310.165603",
+      "ecosystem": "ros",
+      "depends": {
+        "exec": [
+          "launch",
+          "launch_ros",
+          "osrf_pycommon",
+          "python3-yaml",
+          "rclpy"
+        ]
+      },
+      "runtime_surface": {}
+    },
+    {
+      "name": "nav2_constrained_smoother",
+      "version": "1.1.20-1jammy.20260804.211651",
+      "ecosystem": "ros",
+      "depends": {
+        "exec": [
+          "angles",
+          "libceres-dev",
+          "nav2_common",
+          "nav2_core",
+          "nav2_costmap_2d",
+          "nav2_msgs",
+          "nav2_util",
+          "pluginlib",
+          "rclcpp"
+        ]
+      },
+      "runtime_surface": {}
+    },
+    {
+      "name": "nav2_controller",
+      "version": "1.1.20-1jammy.20260804.211701",
+      "ecosystem": "ros",
+      "depends": {
+        "exec": [
+          "angles",
+          "nav2_core",
+          "nav2_msgs",
+          "nav2_util",
+          "nav_2d_msgs",
+          "nav_2d_utils",
+          "pluginlib",
+          "rclcpp",
+          "rclcpp_action",
+          "std_msgs"
+        ]
+      },
+      "runtime_surface": {}
+    },
+    {
+      "name": "nav2_core",
+      "version": "1.1.20-1jammy.20260804.210614",
+      "ecosystem": "ros",
+      "depends": {
+        "exec": [
+          "geometry_msgs",
+          "nav2_costmap_2d",
+          "nav2_util",
+          "nav_msgs",
+          "pluginlib",
+          "rclcpp",
+          "rclcpp_lifecycle",
+          "std_msgs",
+          "tf2_ros"
+        ]
+      },
+      "runtime_surface": {}
+    },
+    {
+      "name": "nav2_costmap_2d",
+      "version": "1.1.20-1jammy.20260804.204611",
+      "ecosystem": "ros",
+      "depends": {
+        "exec": [
+          "angles",
+          "geometry_msgs",
+          "laser_geometry",
+          "map_msgs",
+          "message_filters",
+          "nav2_msgs",
+          "nav2_util",
+          "nav2_voxel_grid",
+          "nav_msgs",
+          "pluginlib",
+          "rclcpp",
+          "rclcpp_lifecycle",
+          "sensor_msgs",
+          "std_msgs",
+          "std_srvs",
+          "tf2",
+          "tf2_geometry_msgs",
+          "tf2_ros",
+          "tf2_sensor_msgs",
+          "visualization_msgs"
+        ]
+      },
+      "runtime_surface": {}
+    },
+    {
+      "name": "nav2_dwb_controller",
+      "version": "1.1.20-1jammy.20260804.214121",
+      "ecosystem": "ros",
+      "depends": {
+        "exec": [
+          "costmap_queue",
+          "dwb_core",
+          "dwb_critics",
+          "dwb_msgs",
+          "dwb_plugins",
+          "nav_2d_msgs",
+          "nav_2d_utils"
+        ]
+      },
+      "runtime_surface": {}
+    },
+    {
+      "name": "nav2_lifecycle_manager",
+      "version": "1.1.20-1jammy.20260804.204208",
+      "ecosystem": "ros",
+      "depends": {
+        "exec": [
+          "bondcpp",
+          "diagnostic_updater",
+          "geometry_msgs",
+          "lifecycle_msgs",
+          "nav2_msgs",
+          "nav2_util",
+          "rclcpp_action",
+          "rclcpp_lifecycle",
+          "std_msgs",
+          "std_srvs",
+          "tf2_geometry_msgs"
+        ]
+      },
+      "runtime_surface": {}
+    },
+    {
+      "name": "nav2_map_server",
+      "version": "1.1.20-1jammy.20260326.003002",
+      "ecosystem": "ros",
+      "depends": {
+        "exec": [
+          "graphicsmagick",
+          "launch_ros",
+          "launch_testing",
+          "nav2_msgs",
+          "nav2_util",
+          "nav_msgs",
+          "rclcpp",
+          "rclcpp_lifecycle",
+          "std_msgs",
+          "tf2",
+          "yaml_cpp_vendor"
+        ]
+      },
+      "runtime_surface": {}
+    },
+    {
+      "name": "nav2_mppi_controller",
+      "version": "1.1.20-1jammy.20260804.210952",
+      "ecosystem": "ros",
+      "depends": {
+        "exec": [
+          "benchmark",
+          "geometry_msgs",
+          "libomp-dev",
+          "nav2_common",
+          "nav2_core",
+          "nav2_costmap_2d",
+          "nav2_msgs",
+          "nav2_util",
+          "pluginlib",
+          "rclcpp",
+          "std_msgs",
+          "tf2",
+          "tf2_eigen",
+          "tf2_geometry_msgs",
+          "tf2_ros",
+          "visualization_msgs",
+          "xsimd",
+          "xtensor"
+        ]
+      },
+      "runtime_surface": {}
+    },
+    {
+      "name": "nav2_msgs",
+      "version": "1.1.20-1jammy.20260325.220819",
+      "ecosystem": "ros",
+      "depends": {
+        "exec": [
+          "action_msgs",
+          "builtin_interfaces",
+          "geometry_msgs",
+          "nav_msgs",
+          "rclcpp",
+          "rosidl_default_generators",
+          "std_msgs"
+        ]
+      },
+      "runtime_surface": {}
+    },
+    {
+      "name": "nav2_navfn_planner",
+      "version": "1.1.20-1jammy.20260804.211009",
+      "ecosystem": "ros",
+      "depends": {
+        "exec": [
+          "builtin_interfaces",
+          "geometry_msgs",
+          "nav2_common",
+          "nav2_core",
+          "nav2_costmap_2d",
+          "nav2_msgs",
+          "nav2_util",
+          "nav_msgs",
+          "pluginlib",
+          "rclcpp",
+          "rclcpp_action",
+          "rclcpp_lifecycle",
+          "tf2_ros",
+          "visualization_msgs"
+        ]
+      },
+      "runtime_surface": {}
+    },
+    {
+      "name": "nav2_planner",
+      "version": "1.1.20-1jammy.20260804.211018",
+      "ecosystem": "ros",
+      "depends": {
+        "exec": [
+          "builtin_interfaces",
+          "geometry_msgs",
+          "nav2_common",
+          "nav2_core",
+          "nav2_costmap_2d",
+          "nav2_msgs",
+          "nav2_util",
+          "nav_msgs",
+          "pluginlib",
+          "rclcpp",
+          "rclcpp_action",
+          "rclcpp_lifecycle",
+          "tf2_ros",
+          "visualization_msgs"
+        ]
+      },
+      "runtime_surface": {}
+    },
+    {
+      "name": "nav2_regulated_pure_pursuit_controller",
+      "version": "1.1.20-1jammy.20260804.211511",
+      "ecosystem": "ros",
+      "depends": {
+        "exec": [
+          "geometry_msgs",
+          "nav2_common",
+          "nav2_core",
+          "nav2_costmap_2d",
+          "nav2_msgs",
+          "nav2_util",
+          "pluginlib",
+          "rclcpp",
+          "tf2",
+          "tf2_geometry_msgs"
+        ]
+      },
+      "runtime_surface": {}
+    },
+    {
+      "name": "nav2_rotation_shim_controller",
+      "version": "1.1.20-1jammy.20260804.212406",
+      "ecosystem": "ros",
+      "depends": {
+        "exec": [
+          "angles",
+          "geometry_msgs",
+          "nav2_common",
+          "nav2_controller",
+          "nav2_core",
+          "nav2_costmap_2d",
+          "nav2_msgs",
+          "nav2_util",
+          "pluginlib",
+          "rclcpp",
+          "tf2"
+        ]
+      },
+      "runtime_surface": {}
+    },
+    {
+      "name": "nav2_route",
+      "version": "1.1.20-1jammy.20260804.211218",
+      "ecosystem": "ros",
+      "depends": {
+        "exec": [
+          "angles",
+          "geometry_msgs",
+          "libnanoflann-dev",
+          "nav2_core",
+          "nav2_costmap_2d",
+          "nav2_msgs",
+          "nav2_util",
+          "nav_msgs",
+          "nlohmann-json-dev",
+          "pluginlib",
+          "rclcpp",
+          "rclcpp_lifecycle",
+          "std_msgs",
+          "tf2_ros",
+          "visualization_msgs"
+        ]
+      },
+      "runtime_surface": {}
+    },
+    {
+      "name": "nav2_rviz_plugins",
+      "version": "1.1.20-1jammy.20260804.222728",
+      "ecosystem": "ros",
+      "depends": {
+        "exec": [
+          "geometry_msgs",
+          "libqt5-core",
+          "libqt5-gui",
+          "libqt5-opengl",
+          "libqt5-widgets",
+          "nav2_lifecycle_manager",
+          "nav2_msgs",
+          "nav2_util",
+          "nav_msgs",
+          "pluginlib",
+          "rclcpp",
+          "rclcpp_lifecycle",
+          "resource_retriever",
+          "rviz_common",
+          "rviz_default_plugins",
+          "rviz_ogre_vendor",
+          "rviz_rendering",
+          "std_msgs",
+          "tf2_geometry_msgs",
+          "visualization_msgs"
+        ]
+      },
+      "runtime_surface": {}
+    },
+    {
+      "name": "nav2_simple_commander",
+      "version": "1.1.20-1jammy.20260725.070212",
+      "ecosystem": "ros",
+      "depends": {
+        "exec": [
+          "action_msgs",
+          "geometry_msgs",
+          "lifecycle_msgs",
+          "nav2_msgs",
+          "rclpy"
+        ]
+      },
+      "runtime_surface": {}
+    },
+    {
+      "name": "nav2_smac_planner",
+      "version": "1.1.20-1jammy.20260804.211106",
+      "ecosystem": "ros",
+      "depends": {
+        "exec": [
+          "angles",
+          "builtin_interfaces",
+          "eigen",
+          "eigen3_cmake_module",
+          "geometry_msgs",
+          "nav2_common",
+          "nav2_core",
+          "nav2_costmap_2d",
+          "nav2_msgs",
+          "nav2_util",
+          "nav_msgs",
+          "nlohmann-json-dev",
+          "ompl",
+          "pluginlib",
+          "rclcpp",
+          "rclcpp_action",
+          "rclcpp_lifecycle",
+          "tf2_ros",
+          "visualization_msgs"
+        ]
+      },
+      "runtime_surface": {}
+    },
+    {
+      "name": "nav2_smoother",
+      "version": "1.1.20-1jammy.20260804.211703",
+      "ecosystem": "ros",
+      "depends": {
+        "exec": [
+          "angles",
+          "nav2_core",
+          "nav2_msgs",
+          "nav2_util",
+          "nav_2d_msgs",
+          "nav_2d_utils",
+          "pluginlib",
+          "rclcpp",
+          "rclcpp_action",
+          "rclcpp_components",
+          "std_msgs"
+        ]
+      },
+      "runtime_surface": {}
+    },
+    {
+      "name": "nav2_theta_star_planner",
+      "version": "1.1.20-1jammy.20260804.211111",
+      "ecosystem": "ros",
+      "depends": {
+        "exec": [
+          "builtin_interfaces",
+          "nav2_common",
+          "nav2_core",
+          "nav2_costmap_2d",
+          "nav2_msgs",
+          "nav2_util",
+          "pluginlib",
+          "rclcpp",
+          "rclcpp_action",
+          "rclcpp_lifecycle",
+          "tf2_ros"
+        ]
+      },
+      "runtime_surface": {}
+    },
+    {
+      "name": "nav2_util",
+      "version": "1.1.20-1jammy.20260326.002119",
+      "ecosystem": "ros",
+      "depends": {
+        "exec": [
+          "action_msgs",
+          "bond",
+          "bondcpp",
+          "geometry_msgs",
+          "launch",
+          "launch_testing_ament_cmake",
+          "libboost-program-options",
+          "lifecycle_msgs",
+          "nav2_common",
+          "nav2_msgs",
+          "nav_msgs",
+          "rcl_interfaces",
+          "rclcpp",
+          "rclcpp_action",
+          "rclcpp_lifecycle",
+          "tf2",
+          "tf2_geometry_msgs",
+          "tf2_ros"
+        ]
+      },
+      "runtime_surface": {}
+    },
+    {
+      "name": "nav2_velocity_smoother",
+      "version": "1.1.20-1jammy.20260804.204625",
+      "ecosystem": "ros",
+      "depends": {
+        "exec": [
+          "geometry_msgs",
+          "nav2_util",
+          "rclcpp",
+          "rclcpp_components"
+        ]
+      },
+      "runtime_surface": {}
+    },
+    {
+      "name": "nav2_voxel_grid",
+      "version": "1.1.20-1jammy.20260724.030656",
+      "ecosystem": "ros",
+      "depends": {
+        "exec": [
+          "rclcpp"
+        ]
+      },
+      "runtime_surface": {}
+    },
+    {
+      "name": "nav2_waypoint_follower",
+      "version": "1.1.20-1jammy.20260804.210929",
+      "ecosystem": "ros",
+      "depends": {
+        "exec": [
+          "cv_bridge",
+          "image_transport",
+          "nav2_common",
+          "nav2_core",
+          "nav2_msgs",
+          "nav2_util",
+          "nav_msgs",
+          "pluginlib",
+          "rclcpp",
+          "rclcpp_action",
+          "rclcpp_lifecycle",
+          "tf2_ros"
+        ]
+      },
+      "runtime_surface": {}
+    },
+    {
+      "name": "navigation2",
+      "version": "1.1.20-1jammy.20260804.223401",
+      "ecosystem": "ros",
+      "depends": {
+        "exec": [
+          "nav2_amcl",
+          "nav2_behavior_tree",
+          "nav2_behaviors",
+          "nav2_bt_navigator",
+          "nav2_collision_monitor",
+          "nav2_constrained_smoother",
+          "nav2_controller",
+          "nav2_core",
+          "nav2_costmap_2d",
+          "nav2_dwb_controller",
+          "nav2_lifecycle_manager",
+          "nav2_map_server",
+          "nav2_mppi_controller",
+          "nav2_msgs",
+          "nav2_navfn_planner",
+          "nav2_planner",
+          "nav2_regulated_pure_pursuit_controller",
+          "nav2_rotation_shim_controller",
+          "nav2_route",
+          "nav2_rviz_plugins",
+          "nav2_simple_commander",
+          "nav2_smac_planner",
+          "nav2_smoother",
+          "nav2_theta_star_planner",
+          "nav2_util",
+          "nav2_velocity_smoother",
+          "nav2_voxel_grid",
+          "nav2_waypoint_follower"
+        ]
+      },
+      "runtime_surface": {}
+    }
+  ]
+}

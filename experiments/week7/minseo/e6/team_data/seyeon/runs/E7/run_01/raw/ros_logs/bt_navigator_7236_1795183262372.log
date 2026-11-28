@@ -1,0 +1,22 @@
+[INFO] [1795183262.530607937] [bt_navigator]: 
+	bt_navigator lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1795183262.530681096] [bt_navigator]: Creating
+[INFO] [1795183263.076701012] [bt_navigator]: Configuring
+[INFO] [1795183266.418915158] [bt_navigator]: Activating
+[INFO] [1795183266.511181650] [bt_navigator]: Creating bond (bt_navigator) to lifecycle manager.
+[INFO] [1795183274.018227492] [bt_navigator]: Begin navigating from current location (-1.97, -0.50) to (1.50, -0.50)
+[WARN] [1795183328.105290793] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[INFO] [1795183328.565669185] [bt_navigator]: Goal succeeded
+[INFO] [1795183328.650711662] [bt_navigator]: Begin navigating from current location (1.27, -0.60) to (-2.00, -0.50)
+[ERROR] [1795183364.221900584] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[INFO] [1795183364.222008270] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[INFO] [1795183364.222113601] [bt_navigator]: Goal canceled
+[INFO] [1795183365.299411956] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [1795183365.299443997] [bt_navigator]: Running Nav2 LifecycleNode rcl preshutdown (bt_navigator)
+[INFO] [1795183365.299473363] [bt_navigator]: Deactivating
+[INFO] [1795183365.299484414] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[INFO] [1795183365.310901252] [bt_navigator]: Cleaning up
+[INFO] [1795183365.518242779] [bt_navigator]: Completed Cleaning up
+[INFO] [1795183365.518302182] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.

@@ -1,0 +1,48 @@
+{
+  "before_fix_shared_traversal": {
+    "reachable_pkg": {
+      "impact_status": "critical_interface_reachable",
+      "impact_score": 0.63,
+      "best_path": [
+        "finding:reach",
+        "dep:pkg:pypi/pyyaml@5.3.1",
+        "pkg:reachable_pkg",
+        "exe:reachable_pkg:drive_node",
+        "node:reachable_pkg:drive_node",
+        "topic:/cmd_vel"
+      ]
+    },
+    "isolated_pkg": {
+      "impact_status": "critical_interface_reachable",
+      "impact_score": 0.63,
+      "best_path": [
+        "finding:iso",
+        "dep:pkg:pypi/pyyaml@5.3.1",
+        "pkg:reachable_pkg",
+        "exe:reachable_pkg:drive_node",
+        "node:reachable_pkg:drive_node",
+        "topic:/cmd_vel"
+      ]
+    }
+  },
+  "after_fix": {
+    "reachable_pkg": {
+      "impact_status": "critical_interface_reachable",
+      "impact_score": 0.63,
+      "best_path": [
+        "finding:reach",
+        "dep:pkg:pypi/pyyaml@5.3.1",
+        "pkg:reachable_pkg",
+        "exe:reachable_pkg:drive_node",
+        "node:reachable_pkg:drive_node",
+        "topic:/cmd_vel"
+      ]
+    },
+    "isolated_pkg": {
+      "impact_status": "verified_not_reachable",
+      "impact_score": 0.0,
+      "best_path": null
+    }
+  },
+  "fixture": "tests/unit/test_vd_graph.py::_shared_pyyaml_stage2 (pkg:pypi/pyyaml@5.3.1, CVE-2020-14343 형태 dependency finding)"
+}

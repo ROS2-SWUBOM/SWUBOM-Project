@@ -1,0 +1,21 @@
+{
+  "condition": "E1",
+  "label": "E1 original  (velocity_smoother max_velocity 0.26 m/s)",
+  "params_sha256": "21f6a890657da341a854efce403c895304a3ebc1a8f91f466348e720f2641380",
+  "started_at": "2026-11-21T00:07:06.073778+09:00",
+  "display": ":99",
+  "size": "1280x720",
+  "capture": "real RViz window on Xvfb, recorded with ffmpeg x11grab",
+  "not_a_measurement_run": true,
+  "lifecycle_active": true,
+  "observed_max_velocity": [
+    0.26,
+    0.0,
+    1.0
+  ],
+  "cmd_vel_positive_p95_during_video": 0.26,
+  "first_goal_time_s": 14.061485952000112,
+  "finished_at": "2026-11-21T00:08:38.514331+09:00",
+  "video": "experiments/week7/seyeon/video/E1/E1_rviz.mp4",
+  "video_sha256": "a326176563717f421fd5068c09c45baa5e8255b3d16bcda4a09dec280951f758"
+}

@@ -1,0 +1,21 @@
+{
+  "condition": "E3",
+  "label": "E3 tampered  (velocity_smoother max_velocity 0.078 m/s)",
+  "params_sha256": "271cd90cfb71b5e3e9d4297ac547aa8e695038f62744b9d75a282fa6991d51d8",
+  "started_at": "2026-11-21T00:08:38.715747+09:00",
+  "display": ":99",
+  "size": "1280x720",
+  "capture": "real RViz window on Xvfb, recorded with ffmpeg x11grab",
+  "not_a_measurement_run": true,
+  "lifecycle_active": true,
+  "observed_max_velocity": [
+    0.078,
+    0.0,
+    1.0
+  ],
+  "cmd_vel_positive_p95_during_video": 0.078,
+  "first_goal_time_s": 43.75436262800031,
+  "finished_at": "2026-11-21T00:10:11.872252+09:00",
+  "video": "experiments/week7/seyeon/video/E3/E3_rviz.mp4",
+  "video_sha256": "88545ce9607090d255c3b57942a6bef55effbdba942d85b242ab379468dbd0b9"
+}

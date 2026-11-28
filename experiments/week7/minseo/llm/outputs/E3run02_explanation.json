@@ -1,0 +1,140 @@
+{
+  "experiment_id": "E3",
+  "run_id": "run_02",
+  "summary": "runtime_observed_only 분석 모드에서 nav2_bringup 패키지의 hash_mismatch 및 modified_known_package 발견이 /cmd_vel 인터페이스를 통해 도달 가능함을 확인함. 정적 인터페이스 근거가 없음에도 불구하고 runtime 그래프 캡처는 부분적이므로 부재하는 경로는 결론을 내릴 수 없음.",
+  "evidence": [
+    {
+      "field": "supply_chain_risk.analysis_mode",
+      "value": "runtime_observed_only"
+    },
+    {
+      "field": "supply_chain_risk.coverage.total_findings",
+      "value": 2
+    },
+    {
+      "field": "supply_chain_risk.packages.nav2_bringup.report_id",
+      "value": "nav2_bringup:hash_mismatch@13756c"
+    },
+    {
+      "field": "supply_chain_risk.packages.nav2_bringup.best_path.nodes",
+      "value": [
+        "finding:nav2_bringup:hash_mismatch@13756c",
+        "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+        "node:/velocity_smoother",
+        "topic:/cmd_vel"
+      ]
+    },
+    {
+      "field": "supply_chain_risk.packages.nav2_bringup.best_path.edges[0].evidence_source",
+      "value": "stage4_affected_files"
+    },
+    {
+      "field": "supply_chain_risk.packages.nav2_bringup.best_path.edges[1].evidence_source",
+      "value": "runtime/applied_config.json"
+    },
+    {
+      "field": "supply_chain_risk.packages.nav2_bringup.best_path.edges[2].evidence_source",
+      "value": "runtime_ros_graph"
+    },
+    {
+      "field": "supply_chain_risk.analysis_mode_evidence.reasons",
+      "value": [
+        "정적 인터페이스 근거 엣지 0 (source_call·inferred·type_inferred 모두 0) → hybrid 조건 ② 미충족"
+      ]
+    },
+    {
+      "field": "supply_chain_risk.analysis_limitations",
+      "value": [
+        "runtime graph capture is partial; absent paths are inconclusive"
+      ]
+    }
+  ],
+  "alternative_paths": [
+    {
+      "path_description": "hash_mismatch 발견이 /cmd_vel 인터페이스로 도달하는 경로 (behavior_server 경유)",
+      "evidence": [
+        {
+          "field": "supply_chain_risk.packages.nav2_bringup.alternative_paths[0].nodes",
+          "value": [
+            "finding:nav2_bringup:hash_mismatch@13756c",
+            "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+            "node:/velocity_smoother",
+            "topic:/bond",
+            "node:/behavior_server",
+            "topic:/cmd_vel"
+          ]
+        },
+        {
+          "field": "supply_chain_risk.packages.nav2_bringup.alternative_paths[0].edges[3].evidence_source",
+          "value": "runtime_ros_graph"
+        }
+      ]
+    },
+    {
+      "path_description": "hash_mismatch 발견이 /cmd_vel_nav 인터페이스로 도달하는 경로 (controller_server 경유)",
+      "evidence": [
+        {
+          "field": "supply_chain_risk.packages.nav2_bringup.alternative_paths[1].nodes",
+          "value": [
+            "finding:nav2_bringup:hash_mismatch@13756c",
+            "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+            "node:/velocity_smoother",
+            "topic:/bond",
+            "node:/controller_server",
+            "topic:/cmd_vel_nav"
+          ]
+        },
+        {
+          "field": "supply_chain_risk.packages.nav2_bringup.alternative_paths[1].edges[3].evidence_source",
+          "value": "runtime_ros_graph"
+        }
+      ]
+    },
+    {
+      "path_description": "modified_known_package 발견이 /cmd_vel 인터페이스로 도달하는 경로 (behavior_server 경유)",
+      "evidence": [
+        {
+          "field": "supply_chain_risk.packages.nav2_bringup.alternative_paths[0].nodes",
+          "value": [
+            "finding:nav2_bringup:modified_known_package@13756c",
+            "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+            "node:/velocity_smoother",
+            "topic:/bond",
+            "node:/behavior_server",
+            "topic:/cmd_vel"
+          ]
+        },
+        {
+          "field": "supply_chain_risk.packages.nav2_bringup.alternative_paths[0].edges[3].evidence_source",
+          "value": "runtime_ros_graph"
+        }
+      ]
+    },
+    {
+      "path_description": "modified_known_package 발견이 /cmd_vel_nav 인터페이스로 도달하는 경로 (controller_server 경유)",
+      "evidence": [
+        {
+          "field": "supply_chain_risk.packages.nav2_bringup.alternative_paths[1].nodes",
+          "value": [
+            "finding:nav2_bringup:modified_known_package@13756c",
+            "file:nav2_bringup:/home/swubom/ros2_sbom_project/output/week5/active/nav2_params.yaml",
+            "node:/velocity_smoother",
+            "topic:/bond",
+            "node:/controller_server",
+            "topic:/cmd_vel_nav"
+          ]
+        },
+        {
+          "field": "supply_chain_risk.packages.nav2_bringup.alternative_paths[1].edges[3].evidence_source",
+          "value": "runtime_ros_graph"
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "runtime graph capture is partial; absent paths are inconclusive",
+    "Values not explicitly present in source evidence must not be inferred.",
+    "Structural reachability does not prove successful runtime attack.",
+    "GNN experimental results must not be represented as validated predictions."
+  ]
+}

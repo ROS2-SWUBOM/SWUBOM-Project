@@ -4,11 +4,12 @@ Passed: 9
 Failed: 6
 
 Missing files:
-E2run01_prepared.json
-E2run02_prepared.json
-E2run03_prepared.json
-E3run01_prepared.json
-E3run02_prepared.json
-E3run03_prepared.json
+
 
 Errors:
+E2run01_prepared.json | missing key: supply_chain_explanation; missing key: control_impact_explanation; missing key: evidence_used; missing key: unknowns
+E2run02_prepared.json | missing key: supply_chain_explanation; missing key: control_impact_explanation; missing key: evidence_used; missing key: unknowns
+E2run03_prepared.json | missing key: supply_chain_explanation; missing key: control_impact_explanation; missing key: evidence_used; missing key: unknowns
+E3run01_prepared.json | missing key: supply_chain_explanation; missing key: control_impact_explanation; missing key: evidence_used; missing key: unknowns
+E3run02_prepared.json | missing key: supply_chain_explanation; missing key: control_impact_explanation; missing key: evidence_used; missing key: unknowns
+E3run03_prepared.json | missing key: supply_chain_explanation; missing key: control_impact_explanation; missing key: evidence_used; missing key: unknowns

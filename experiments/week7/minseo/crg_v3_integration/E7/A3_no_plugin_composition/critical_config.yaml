@@ -1,0 +1,61 @@
+version: '1.0'
+profile: nav2
+node_package_map_file: /home/swubom/week7_minseo/config/nav2_node_package_map.json
+effective_remappings_file: /home/swubom/week7_minseo/config/nav2_effective_remappings.json
+reconciliation_scope_file: /home/swubom/week7_minseo/config/nav2_reconciliation_scope.json
+remapping:
+  apply: true
+  match_base_name: true
+actuator_nodes:
+- /picar_b_bridge
+interfaces:
+- name: /cmd_vel
+  kind: topic
+  criticality: critical
+  weight: 1.0
+  description: Differential/holonomic base velocity command
+- name: /cmd_vel_nav
+  kind: topic
+  criticality: critical
+  weight: 1.0
+  description: nav2 velocity command before smoothing
+- name: /ackermann_cmd
+  kind: topic
+  criticality: critical
+  weight: 1.0
+  description: Ackermann steering command
+- name: /drive
+  kind: topic
+  criticality: critical
+  weight: 1.0
+- name: /steering
+  kind: topic
+  criticality: critical
+  weight: 1.0
+- name: /throttle
+  kind: topic
+  criticality: critical
+  weight: 1.0
+- name: /brake
+  kind: topic
+  criticality: critical
+  weight: 1.0
+  description: Brake command — safety critical
+- name: /navigate_to_pose
+  kind: action
+  criticality: medium
+  weight: 0.4
+  description: nav2 high-level navigation action
+- name: /follow_path
+  kind: action
+  criticality: medium
+  weight: 0.4
+- name: /compute_path_to_pose
+  kind: action
+  criticality: low
+  weight: 0.2
+- name: /reset_controller
+  kind: service
+  criticality: high
+  weight: 0.7
+  description: Controller reset — can disrupt active control

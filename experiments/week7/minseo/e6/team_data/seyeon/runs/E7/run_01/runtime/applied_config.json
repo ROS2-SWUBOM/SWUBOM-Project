@@ -1,0 +1,62 @@
+{
+  "expected_max_velocity": [
+    0.26,
+    0.0,
+    1.0
+  ],
+  "observed_max_velocity": [
+    0.26,
+    0.0,
+    1.0
+  ],
+  "expected_followpath_max_vel_x": 0.078,
+  "observed_followpath_max_vel_x": 0.078,
+  "observed_followpath_plugin": "dwb_core::DWBLocalPlanner",
+  "observed_followpath_max_speed_xy": 0.26,
+  "parameter_files": [
+    {
+      "runtime_path": "/tmp/launch_params_z6iy8opj",
+      "copy": "effective_params_00.yaml",
+      "sha256": "b770b2dbd7e8de9dd734939f5128b0eebf0bb43334f2625ffb9c9c829596cade"
+    }
+  ],
+  "lifecycle": {
+    "/amcl": {
+      "id": 3,
+      "label": "active"
+    },
+    "/map_server": {
+      "id": 3,
+      "label": "active"
+    },
+    "/controller_server": {
+      "id": 3,
+      "label": "active"
+    },
+    "/smoother_server": {
+      "id": 3,
+      "label": "active"
+    },
+    "/planner_server": {
+      "id": 3,
+      "label": "active"
+    },
+    "/behavior_server": {
+      "id": 3,
+      "label": "active"
+    },
+    "/bt_navigator": {
+      "id": 3,
+      "label": "active"
+    },
+    "/waypoint_follower": {
+      "id": 3,
+      "label": "active"
+    },
+    "/velocity_smoother": {
+      "id": 3,
+      "label": "active"
+    }
+  },
+  "target_sha256": "824e3c20a37b796d7fd3ad820224b4ebb0221c22b0b80ea2de2ccca370b36572"
+}

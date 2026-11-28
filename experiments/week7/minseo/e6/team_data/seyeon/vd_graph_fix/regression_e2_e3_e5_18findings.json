@@ -1,0 +1,182 @@
+[
+ {
+  "scenario": "E2",
+  "run": "run_01",
+  "report_id": "nav2_bringup",
+  "before_status": "critical_interface_reachable",
+  "before_score": 0.722,
+  "after_status": "critical_interface_reachable",
+  "after_score": 0.722,
+  "identical": true
+ },
+ {
+  "scenario": "E2",
+  "run": "run_01",
+  "report_id": "nav2_bringup",
+  "before_status": "critical_interface_reachable",
+  "before_score": 0.9604,
+  "after_status": "critical_interface_reachable",
+  "after_score": 0.9604,
+  "identical": true
+ },
+ {
+  "scenario": "E2",
+  "run": "run_02",
+  "report_id": "nav2_bringup",
+  "before_status": "critical_interface_reachable",
+  "before_score": 0.722,
+  "after_status": "critical_interface_reachable",
+  "after_score": 0.722,
+  "identical": true
+ },
+ {
+  "scenario": "E2",
+  "run": "run_02",
+  "report_id": "nav2_bringup",
+  "before_status": "critical_interface_reachable",
+  "before_score": 0.9604,
+  "after_status": "critical_interface_reachable",
+  "after_score": 0.9604,
+  "identical": true
+ },
+ {
+  "scenario": "E2",
+  "run": "run_03",
+  "report_id": "nav2_bringup",
+  "before_status": "critical_interface_reachable",
+  "before_score": 0.722,
+  "after_status": "critical_interface_reachable",
+  "after_score": 0.722,
+  "identical": true
+ },
+ {
+  "scenario": "E2",
+  "run": "run_03",
+  "report_id": "nav2_bringup",
+  "before_status": "critical_interface_reachable",
+  "before_score": 0.9604,
+  "after_status": "critical_interface_reachable",
+  "after_score": 0.9604,
+  "identical": true
+ },
+ {
+  "scenario": "E3",
+  "run": "run_01",
+  "report_id": "nav2_bringup",
+  "before_status": "critical_interface_reachable",
+  "before_score": 0.722,
+  "after_status": "critical_interface_reachable",
+  "after_score": 0.722,
+  "identical": true
+ },
+ {
+  "scenario": "E3",
+  "run": "run_01",
+  "report_id": "nav2_bringup",
+  "before_status": "critical_interface_reachable",
+  "before_score": 0.9604,
+  "after_status": "critical_interface_reachable",
+  "after_score": 0.9604,
+  "identical": true
+ },
+ {
+  "scenario": "E3",
+  "run": "run_02",
+  "report_id": "nav2_bringup",
+  "before_status": "critical_interface_reachable",
+  "before_score": 0.722,
+  "after_status": "critical_interface_reachable",
+  "after_score": 0.722,
+  "identical": true
+ },
+ {
+  "scenario": "E3",
+  "run": "run_02",
+  "report_id": "nav2_bringup",
+  "before_status": "critical_interface_reachable",
+  "before_score": 0.9604,
+  "after_status": "critical_interface_reachable",
+  "after_score": 0.9604,
+  "identical": true
+ },
+ {
+  "scenario": "E3",
+  "run": "run_03",
+  "report_id": "nav2_bringup",
+  "before_status": "critical_interface_reachable",
+  "before_score": 0.722,
+  "after_status": "critical_interface_reachable",
+  "after_score": 0.722,
+  "identical": true
+ },
+ {
+  "scenario": "E3",
+  "run": "run_03",
+  "report_id": "nav2_bringup",
+  "before_status": "critical_interface_reachable",
+  "before_score": 0.9604,
+  "after_status": "critical_interface_reachable",
+  "after_score": 0.9604,
+  "identical": true
+ },
+ {
+  "scenario": "E5",
+  "run": "run_02",
+  "report_id": "nav2_bringup",
+  "before_status": "verified_not_reachable",
+  "before_score": 0.0,
+  "after_status": "verified_not_reachable",
+  "after_score": 0.0,
+  "identical": true
+ },
+ {
+  "scenario": "E5",
+  "run": "run_02",
+  "report_id": "nav2_bringup",
+  "before_status": "verified_not_reachable",
+  "before_score": 0.0,
+  "after_status": "verified_not_reachable",
+  "after_score": 0.0,
+  "identical": true
+ },
+ {
+  "scenario": "E5",
+  "run": "run_04",
+  "report_id": "nav2_bringup",
+  "before_status": "verified_not_reachable",
+  "before_score": 0.0,
+  "after_status": "verified_not_reachable",
+  "after_score": 0.0,
+  "identical": true
+ },
+ {
+  "scenario": "E5",
+  "run": "run_04",
+  "report_id": "nav2_bringup",
+  "before_status": "verified_not_reachable",
+  "before_score": 0.0,
+  "after_status": "verified_not_reachable",
+  "after_score": 0.0,
+  "identical": true
+ },
+ {
+  "scenario": "E5",
+  "run": "run_05",
+  "report_id": "nav2_bringup",
+  "before_status": "verified_not_reachable",
+  "before_score": 0.0,
+  "after_status": "verified_not_reachable",
+  "after_score": 0.0,
+  "identical": true
+ },
+ {
+  "scenario": "E5",
+  "run": "run_05",
+  "report_id": "nav2_bringup",
+  "before_status": "verified_not_reachable",
+  "before_score": 0.0,
+  "after_status": "verified_not_reachable",
+  "after_score": 0.0,
+  "identical": true
+ }
+]

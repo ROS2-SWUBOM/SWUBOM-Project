@@ -2,29 +2,39 @@
 
 ## 1. Purpose
 
-This experiment evaluates the quality and consistency of LLM-generated explanations
-from prepared ROS2 supply-chain analysis evidence. The LLM is used as an
-evidence-grounded explanation component, not as an independent vulnerability
-detector.
+This experiment evaluates the quality and consistency of LLM-generated
+explanations based on prepared ROS2 supply-chain analysis evidence.
+The LLM is an evidence-grounded explanation component, not an independent
+vulnerability detector.
 
 ## 2. Experimental Setup
 
-- Prepared inputs: 15 cases
+- Prepared input cases: 15
 - Experiments: E1, E2, E3, E4, E5
-- Repeated runs: 3 runs per experiment, with E5 using run02, run04, run05
-- Generated outputs: 9 JSON files
-- Failed generations: 6 cases (E2 and E3)
-- Failure type recorded: HTTP 400 Bad Request
-- Output structure: summary, supply_chain_explanation,
-  control_impact_explanation, evidence_used, limitations, unknowns
+- Runs: 3 per experiment (E5 uses run02, run04, run05)
+- Generated explanation outputs: 15 JSON files
+- Model used for the delegated E2/E3 inference: qwen3.5:4b
+- E2/E3 inference settings: temperature 0, seed 42, num_ctx 16384
+- Output formats: two experiment-group-specific JSON schemas
+
+E1, E4, and E5 use the earlier explanation schema with
+`summary`, `supply_chain_explanation`, `control_impact_explanation`,
+`evidence_used`, `limitations`, and `unknowns`.
+
+E2 and E3 use the newer schema with `experiment_id`, `run_id`, `summary`,
+`evidence`, `alternative_paths`, and `limitations`.
 
 ## 3. Structural Validation
 
-The output validator checked required keys and value types.
-All 9 generated outputs passed structural validation.
+All 15 output files were successfully parsed as JSON.
 
+- Legacy-format outputs (E1, E4, E5): 9
+- New-format outputs (E2, E3): 6
+- E2/E3 required-key and value-type validation: 6/6 PASS
+- Total output files: 15
+
+The two schemas were checked according to their respective required fields.
 Structural validation does not establish factual correctness.
-Generated explanations were manually compared with evidence where available.
 
 ## 4. Manual Quality Review
 
@@ -33,108 +43,148 @@ Each output was scored using five criteria, each from 0 to 2:
 | Criterion | Description |
 |---|---|
 | Evidence Consistency | Consistency with supplied evidence |
-| Factual Correctness | Correctness of extracted facts and numerical values |
+| Factual Correctness | Correctness of facts and numerical values |
 | Reachability Interpretation | Appropriate interpretation of structural reachability |
-| Uncertainty Handling | Avoidance of unsupported or overly certain conclusions |
-| Output Completeness | Presence and adequacy of required explanation fields |
+| Uncertainty Handling | Avoidance of unsupported conclusions |
+| Output Completeness | Presence and adequacy of explanation fields |
 
 Maximum score: 10 points per output.
 
 The review also recorded hallucination status as NO, YES, or UNCERTAIN.
-E5 scores are provisional because its outputs were not all directly compared with
-their complete prepared input evidence during the initial review.
+The scores are manual evaluator judgments, not model accuracy or detection metrics.
 
 ## 5. Results
+
+| Experiment | Runs | Total score | Mean |
+|---|---:|---:|---:|
+| E1 | 3 | 26 | 8.67/10 |
+| E2 | 3 | 28 | 9.33/10 |
+| E3 | 3 | 26 | 8.67/10 |
+| E4 | 3 | 27 | 9.00/10 |
+| E5 | 3 | 18 | 6.00/10 |
+
+- Total reviewed outputs: 15
+- Total score: 125/150
+- Mean score: 8.33/10
+- Structurally available outputs: 15/15
+
+### Per-run results
 
 | Experiment | Run | Score | Hallucination |
 |---|---|---:|---|
 | E1 | run01 | 9/10 | UNCERTAIN |
 | E1 | run02 | 10/10 | NO |
 | E1 | run03 | 7/10 | YES |
+| E2 | run01 | 10/10 | NO |
+| E2 | run02 | 9/10 | YES |
+| E2 | run03 | 9/10 | YES |
+| E3 | run01 | 10/10 | NO |
+| E3 | run02 | 8/10 | YES |
+| E3 | run03 | 8/10 | YES |
 | E4 | run01 | 10/10 | NO |
 | E4 | run02 | 7/10 | YES |
 | E4 | run03 | 10/10 | NO |
-| E5 | run02 | 6/10 | YES (provisional) |
-| E5 | run04 | 6/10 | UNCERTAIN (provisional) |
-| E5 | run05 | 6/10 | UNCERTAIN (provisional) |
+| E5 | run02 | 6/10 | YES |
+| E5 | run04 | 6/10 | UNCERTAIN |
+| E5 | run05 | 6/10 | UNCERTAIN |
 
-- Total reviewed outputs: 9
-- Total score: 71/90
-- Mean score: 7.89/10
-- Structurally valid outputs: 9/9
-- Generation failures: 6/15
+## 6. Evidence Comparison for E2/E3
 
-The mean score is a manual quality-review score for these outputs. It is not
-model accuracy, detection precision, recall, or a generalization metric.
+The six new E2/E3 outputs were compared against their prepared input evidence.
 
-## 6. Observed Error Patterns
+- Total evidence entries checked: 48
+- Exact field-path/value matches: 40
+- Missing or invalid field paths: 8
+- Value mismatches: 0
 
-### 6.1 Package-count interpretation
+Issues identified:
+- E2run02: one misspelled analysis-mode evidence path.
+- E2run03: one invalid `SCTS.coverage.total_findings` path.
+- E3run02: five invalid evidence paths caused by missing package-array indexing.
+  The alternative-path references also incorrectly reused the first package's
+  path references for the second finding.
+- E3run03: one misspelled analysis-mode evidence path.
 
-Some explanations confused the number of package nodes included in the graph
-(`packages_in_graph`) with the number of packages actually analyzed
-(`analyzed_packages`). In E1run03 and E4run02, the source reported
-`packages_in_graph = 1` and `analyzed_packages = 0`, but the explanations
-suggested a package had been analyzed.
+These issues concern evidence references and traceability. They should not be
+described as eight incorrect evidence values: no value mismatches were observed
+in the 48 checked entries.
 
-### 6.2 Reachability overstatement
+## 7. Observed Error Patterns
+
+### 7.1 Package-count interpretation
+
+Some explanations confused `packages_in_graph` with `analyzed_packages`.
+In E1run03 and E4run02, the source reported one package in the graph but zero
+analyzed packages, while the explanation suggested that a package had been
+analyzed.
+
+### 7.2 Reachability overstatement
 
 The `verified_not_reachable` status was sometimes described as definitive
 proof that an attack path does not exist or that no real impact occurred.
-Such conclusions must be limited to the evidence and scope of the observed graph
-and analysis.
+Conclusions must remain limited to the observed graph and analysis scope.
 
-Structural reachability evidence alone does not prove successful runtime attack.
-Likewise, lack of observed reachability is not proof of universal impossibility.
+Structural reachability does not prove successful runtime exploitation.
+Likewise, absence of observed reachability does not prove universal impossibility.
 
-### 6.3 Run-to-run variation
+### 7.3 Evidence path errors
 
-Outputs for similar evidence differed in wording and in the interpretation of
-package counts and reachability. Repeated runs can expose explanation
-inconsistency even when the key source values remain unchanged.
+The new E2/E3 outputs exposed misspelled JSON paths, invalid paths, and
+array-indexing mistakes. A correct-looking value is not sufficient if its
+source field cannot be traced to the prepared input.
 
-## 7. Failed Generation Cases
+### 7.4 Run-to-run variation
 
-E2 and E3 outputs were not generated successfully during the delegated inference
-run. The recorded errors were HTTP 400 Bad Request.
+Similar evidence sometimes produced different wording and interpretations.
+Repeated runs help reveal explanation inconsistency but are not independent
+samples for general model-performance claims.
 
-| Experiment | Runs | Status |
-|---|---|---|
-| E2 | run01, run02, run03 | Failed generation |
-| E3 | run01, run02, run03 | Failed generation |
+## 8. Input Optimization Observation
 
-These cases were excluded from the quality score calculation. The HTTP 400
-responses are recorded, but their precise cause has not been confirmed.
+For E2run01, three input variants were compared in one delegated inference run:
 
-## 8. Limitations
+| Variant | Input tokens | Wall time |
+|---|---:|---:|
+| Prepared | 9,905 | 274.47 s |
+| Dedup | 6,255 | 172.11 s |
+| Compact | 5,085 | 132.42 s |
 
-- Only 9 outputs were available for manual quality review.
-- 6 of 15 inference cases failed to generate output.
-- E5 scores are provisional pending direct input/output comparison.
-- Repeated runs are not independent test samples for model performance.
-- The review criteria are manually scored and may contain evaluator subjectivity.
+Compared with Prepared, Dedup used approximately 36.9% fewer input tokens
+and 37.3% less wall time. Compact used approximately 48.7% fewer input tokens
+and 51.8% less wall time.
+
+This is a single-case observation, not a statistically established performance
+improvement. Output quality must also be considered when comparing variants.
+
+## 9. Limitations
+
+- The manual review covers only 15 prepared cases.
+- Scores are subjective and depend on the review criteria.
+- E5 scores retain their provisional status pending complete direct
+  input/output evidence rechecking.
+- E2/E3 contain evidence field-path issues that require correction.
 - Structural JSON validation is not factual validation.
-- The results should not be presented as statistically reliable model accuracy
-  or generalization performance.
+- Repeated runs are not independent test samples.
+- The results are not model accuracy, precision, recall, or generalization metrics.
 
-## 9. Conclusion
+## 10. Conclusion
 
-The LLM was able to generate structurally valid explanations for the 9 cases
-that completed inference. It generally summarized analysis mode, findings,
-graph information, control interfaces, and known limitations.
+All 15 planned explanation outputs are now available and have been manually
+reviewed, with a mean score of 8.33/10.
 
-However, manual review identified interpretation errors, particularly confusion
-between package counts and overstatement of reachability conclusions.
-The explanation component therefore requires evidence-grounded validation
-before its generated text can be treated as reliable.
+The results support a limited proof-of-concept for explaining existing ROS2
+supply-chain analysis evidence. However, package-count interpretation,
+reachability overstatement, and evidence-path traceability remain important
+quality concerns.
 
-The current result supports a limited proof-of-concept for explaining existing
-ROS2 supply-chain analysis results. It does not demonstrate autonomous
-vulnerability detection or validated model performance.
+The LLM should therefore be treated as an explanation component whose output
+requires evidence-grounded validation, not as an autonomous vulnerability
+detector.
 
-## 10. Files
+## 11. Files
 
 - `llm_quality_review.csv`: per-output manual scores and review notes
-- `validation_report.txt`: structural validation results
+- `validation_report.txt`: structural validation summary
+- `input_audit_report.txt`: input audit
 - `outputs/`: generated explanation JSON files
-- `logs/`: inference error logs
+- `logs/`: inference settings and execution summaries
