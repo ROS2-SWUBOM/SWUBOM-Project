@@ -215,6 +215,17 @@ try {
   }
   await page.evaluate(() => localStorage.removeItem("swubom.ws"));
 
+  console.log("[5] 시연 초기화 URL (?reset)");
+  await page.evaluate(() => { localStorage.setItem("swubom.ws", "picar-b"); localStorage.setItem("swubom-lang", "en"); localStorage.setItem("swubom-theme", "light"); });
+  await page.goto(BASE + "/impact?reset&ws=nav2-e3", { waitUntil: "networkidle" });
+  {
+    const st = await page.evaluate(() => [localStorage.getItem("swubom.ws"), localStorage.getItem("swubom-lang"), localStorage.getItem("swubom-theme"), location.search]);
+    check(st[0] === "nav2-e3" && st[1] === "ko" && st[2] === "dark" && st[3] === "", `?reset&ws= 적용 후 주소 정리 (${JSON.stringify(st)})`);
+    check(await page.locator(".im-limit").isVisible() && (await page.evaluate(() => document.documentElement.getAttribute("data-theme"))) === "dark", "초기화 후 nav2-e3 · 다크 · 한국어로 시작");
+  }
+  await page.goto(BASE + "/?reset", { waitUntil: "networkidle" });
+  check((await page.evaluate(() => localStorage.getItem("swubom.ws"))) === null, "?reset 만 주면 기본 워크스페이스(nav2)");
+
   check(errors.length === 0, `전체 세션 에러 0건${errors.length ? ` — ${errors[0]}` : ""}`);
 
   await browser.close();
