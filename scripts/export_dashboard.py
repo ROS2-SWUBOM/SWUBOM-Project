@@ -210,6 +210,10 @@ def build_actions(findings: dict) -> list[dict]:
         key=lambda r: (_SEVERITY_ORDER[r["severity"]], -r["confidence"]),
     )
     actions = []
+    # 같은 패키지에 행동 기반 finding 이 여럿이면 카드 제목이 똑같아지므로 finding 종류를 붙인다
+    pkg_count: dict[str, int] = {}
+    for r in rows[:3]:
+        pkg_count[r["pkg"].split(" ")[0]] = pkg_count.get(r["pkg"].split(" ")[0], 0) + 1
     for row in rows[:3]:
         pkg = row["pkg"].split(" ")[0]
         if row.get("cve"):
@@ -222,6 +226,9 @@ def build_actions(findings: dict) -> list[dict]:
                 "en": f"Quarantine {pkg} & verify provenance",
                 "ko": f"{pkg} 격리 및 출처 증빙 확인",
             }
+            if pkg_count[pkg] > 1:
+                lab = row["status"]["label"]
+                title = {"en": f"{title['en']} · {lab['en']}", "ko": f"{title['ko']} · {lab['ko']}"}
             desc = {
                 "en": f"Behavior-based detection ({row['status']['label']['en']}, confidence {row['confidence']}%). Verify the package origin or remove it from the workspace.",
                 "ko": f"행동 기반 탐지({row['status']['label']['en']}, 신뢰도 {row['confidence']}%). 패키지 출처를 증빙하거나 워크스페이스에서 제거하세요.",
@@ -515,6 +522,31 @@ def build_workspaces() -> list[dict]:
     return rows
 
 
+def merge_workspace_rows(existing_path: Path, fresh: list[dict], exported: list[str]) -> list[dict]:
+    """--ws export 는 방금 export 한 워크스페이스 행만 갱신하고 나머지 행은 기존 workspaces.json 그대로 둔다.
+
+    build_workspaces() 는 experiments/workspaces/*/summary.json 을 다시 읽는데, 그 요약이 화면 상세 데이터
+    (data/ws/<id>/)보다 오래된 워크스페이스가 있다(예: nav2 진단 6 → 4). 시연 스크립트(demo/analyze.sh)가
+    --ws picar 를 돌릴 때마다 다른 워크스페이스의 목록 숫자와 이름이 되돌아가지 않게 한다.
+    기존 파일이 없거나 읽을 수 없으면 fresh 를 그대로 쓴다.
+    """
+    existing = load_json(existing_path)
+    if not isinstance(existing, list) or not existing:
+        return fresh
+    fresh_by_id = {r["id"]: r for r in fresh}
+    rows = []
+    seen = set()
+    for r in existing:
+        rid = r.get("id")
+        seen.add(rid)
+        rows.append(fresh_by_id[rid] if rid in exported and rid in fresh_by_id else r)
+    rows += [fresh_by_id[w] for w in exported if w in fresh_by_id and w not in seen]
+    for r in rows:   # 상세 데이터 존재 여부는 실제 파일 기준으로 다시 맞춘다
+        r["hasDetail"] = (DATA_DIR / "ws" / r["id"] / "summary.json").exists()
+    rows.sort(key=lambda r: (not r["hasDetail"], -r["packages"]))
+    return rows
+
+
 def _ws_meta(ws_id: str) -> dict:
     """run_workspace_pipeline.py 가 남긴 output/<id>/workspace_meta.json."""
     return load_json(OUTPUT_DIR / ws_id / "workspace_meta.json") or {}
@@ -609,7 +641,7 @@ def main() -> None:
         ws_ids += sorted(p.parent.name for p in OUTPUT_DIR.glob("*/workspace_meta.json") if p.parent.name not in ws_ids)
     if ws_ids:
         done = [w for w in ws_ids if export_workspace(w, pdf=args.pdf)]
-        ws_rows = build_workspaces()
+        ws_rows = merge_workspace_rows(args.output_dir / "workspaces.json", build_workspaces(), done)
         args.output_dir.mkdir(parents=True, exist_ok=True)
         with open(args.output_dir / "workspaces.json", "w") as f:
             json.dump(ws_rows, f, ensure_ascii=False, indent=2)

@@ -132,8 +132,35 @@ try {
   await page.click(".path-chips .btn");
   check((await page.locator(".drawer .im-ev").count()) >= 3, "증거 체인에 엣지별 근거 표시");
   await page.keyboard.press("Escape");
+  // 3: 엣지 클릭 → 그 엣지 하나의 근거 서랍 (POSSIBLE 엣지 = "?" 표시가 있는 엣지)
+  await page.locator(".g-edge-btn:has(.g-vmark)").first().click({ force: true });
+  {
+    const dr = page.locator(".drawer.open, .drawer[aria-hidden='false'], .drawer").filter({ hasText: /엣지 근거|Edge evidence/ });
+    check(await dr.isVisible(), "엣지 클릭 → 엣지 근거 서랍");
+    check((await dr.innerText()).includes("POSSIBLE") && (await dr.locator(".im-ev").count()) >= 1, "엣지 근거 서랍에 상태·근거 표시");
+  }
+  await page.keyboard.press("Escape");
+  // 5: 주행 영상 (펼침 → 파일 실제 제공)
+  await page.locator(".im-video summary").click();
+  {
+    const src = await page.locator(".im-video video").getAttribute("src");
+    const res = await page.request.get(BASE + src);
+    check(res.ok() && (res.headers()["content-type"] ?? "").includes("video"), `주행 영상 제공 (${src})`);
+  }
   await page.goto(BASE + "/scts", { waitUntil: "networkidle" });
   check(await page.locator(".scts-pending").isVisible(), "SCTS 미산출 표시 (다른 워크스페이스 값 없음)");
+  // 4: 민서 SCTS v2.1(6요소) 회신이 들어온 경우를 가정해 summary 를 가로채 화면을 확인 (실데이터는 pending 유지)
+  await page.route("**/data/ws/nav2-e3/summary.json", async (route) => {
+    const res = await route.fetch(); const j = await res.json();
+    j.trust = { scts: 0.5, behavior: 0, impact: 0, behaviorWeight: 0, impactWeight: 0, delta: 0, status: "measured", model: "v2.1", source: "smoke-fixture",
+      factors: [{ key: "a", label: { ko: "요소A", en: "Factor A" }, value: 0.3, weight: 0.5 }, { key: "b", label: { ko: "요소B", en: "Factor B" }, value: 0.7, weight: 0.5 }] };
+    await route.fulfill({ response: res, json: j });
+  });
+  await page.goto(BASE + "/scts", { waitUntil: "networkidle" });
+  check((await page.locator(".scts-factors .tm-row").count()) === 2, "SCTS v2.1 회신 시 6요소 막대 화면 (fixture)");
+  await page.goto(BASE + "/", { waitUntil: "networkidle" });
+  check(await page.locator(".hero .scts-factors").isVisible() && !(await page.locator(".hero").first().innerText()).includes("Behavior Trust"), "SCTS v2.1 회신 시 종합 현황에 2요소 막대 대신 요소 막대");
+  await page.unroute("**/data/ws/nav2-e3/summary.json");
   await page.goto(BASE + "/assistant", { waitUntil: "networkidle" });
   check(await page.locator(".im-llm-text").isVisible(), "P1 LLM 설명 카드 (라벨 포함)");
   check(await page.locator(".im-llm-label").isVisible(), "LLM 생성 문장 라벨");

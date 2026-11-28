@@ -1137,3 +1137,13 @@ body::before{animation:gridDrift 90s linear infinite}
 /* D1: run 별 도달 시간은 세로로 쌓아 표 폭을 줄인다 */
 .im-tbl td.im-goal span{display:block;line-height:1.45}
 .im-tbl td.im-change{word-break:break-word;min-width:0}
+/* 엣지 클릭 → 근거 서랍 */
+.g-edge-btn{cursor:pointer;outline:none}
+.g-edge-btn .g-edge-hit{cursor:pointer}
+.g-edge-btn:hover .g-edge,.g-edge-btn:focus-visible .g-edge{stroke-width:3.2}
+.g-edge-btn:focus-visible .g-edge-hit{stroke:color-mix(in srgb,var(--accent) 25%,transparent)}
+/* 동작 패널 주행 영상 */
+.im-video{margin-top:10px;border-top:1px solid var(--border);padding-top:10px}
+.im-video summary{cursor:pointer;font-size:12.5px;font-weight:650;color:var(--accent-ink);list-style:none}
+.im-video summary::-webkit-details-marker{display:none}
+.im-video video{display:block;width:100%;margin-top:8px;border:1px solid var(--border);border-radius:6px;background:#000}

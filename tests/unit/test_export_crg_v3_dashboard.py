@@ -109,15 +109,31 @@ def test_differing_run_fails(env, monkeypatch, tmp_path):
         run(prep, out, monkeypatch, tmp_path, write=False)
 
 
+
 def test_action_titles_distinct_per_finding():
-    """같은 패키지의 finding 2건이 같은 제목의 조치 카드로 나오지 않는다 (D2)."""
-    findings = {"cve": [], "config": [
-        {"id": "S4-001", "status": {"label": {"en": "hash mismatch", "ko": "hash mismatch"}}},
-        {"id": "S4-002", "status": {"label": {"en": "modified known package", "ko": "modified known package"}}},
-    ]}
-    base = {"title": {"en": "Quarantine p", "ko": "p 격리"}}
-    actions = [dict(base, effect2={"en": "HIGH · S4-001", "ko": "HIGH · S4-001"}),
-               dict(base, effect2={"en": "CRIT · S4-002", "ko": "CRIT · S4-002"})]
-    out = conv._distinct_action_titles(actions, findings)
-    assert len({a["title"]["ko"] for a in out}) == 2
-    assert out[0]["title"]["en"].endswith("hash mismatch")
+    """같은 패키지의 finding 2건이 같은 제목의 조치 카드로 나오지 않는다 (D2, 공용 build_actions)."""
+    from scripts.export_dashboard import build_actions
+    def row(i, sev, lab, conf):
+        return {"id": i, "pkg": "p", "severity": sev, "confidence": conf,
+                "status": {"label": {"en": lab, "ko": lab}}}
+    findings = {"cve": [], "config": [row("S4-001", "high", "hash mismatch", 95), row("S4-002", "crit", "modified known package", 98)]}
+    titles = [a["title"]["ko"] for a in build_actions(findings)]
+    assert len(set(titles)) == 2 and any(t.endswith("hash mismatch") for t in titles)
+    single = build_actions({"cve": [], "config": [row("S4-001", "high", "hash mismatch", 95)]})
+    assert single[0]["title"]["ko"] == "p 격리 및 출처 증빙 확인"   # 패키지당 1건이면 기존 제목 그대로
+
+
+def test_scts_input_models_copied_not_recomputed():
+    """민서 SCTS 회신: 2요소·v2.1 모두 값 그대로 옮기고, 형식이 틀리면 실패한다 (D5)."""
+    assert conv.build_trust(None)["status"] == "pending"
+    two = conv.build_trust({"model": "2factor", "scts": 0.42, "behavior": 0.1, "impact": 0.6, "source": "minseo"})
+    assert (two["status"], two["scts"], two["behavior"], two["model"]) == ("measured", 0.42, 0.1, "2factor")
+    v21 = conv.build_trust({"model": "v2.1", "scts": 0.5, "source": "minseo", "factors": [
+        {"key": "a", "label_ko": "가", "label_en": "A", "value": 0.3, "weight": 0.5}]})
+    assert v21["factors"][0] == {"key": "a", "label": {"ko": "가", "en": "A"}, "value": 0.3, "weight": 0.5}
+    for bad in ({"model": "v3", "scts": 0.5, "source": "x"},
+                {"model": "2factor", "scts": 1.4, "behavior": 0, "impact": 0, "source": "x"},
+                {"model": "v2.1", "scts": 0.5, "source": "x", "factors": []},
+                {"model": "2factor", "scts": 0.5, "behavior": 0, "impact": 0}):
+        with pytest.raises(conv.ExportError):
+            conv.build_trust(bad)

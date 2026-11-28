@@ -339,3 +339,16 @@ node tests/capture_ws.mjs <폴더>                    # 회귀 비교용 스크�
 | D 화면 | 동작 표 run 별 세로 표시(D1), 조치 카드 제목에 finding 종류(D2, 변환기 `_distinct_action_titles`), 실행 표면 "범위 밖" 안내(D3, `runtimeSurfaceMeasured: false`), 영어 공백(D4) |
 
 참고: 이 VM 에는 `.venv`·uvicorn 이 없어 실시간 PDF API(`npm run api`)를 실행할 수 없다. 시연에서는 미리 만든 PDF 가 제공된다.
+
+## 14. 남은 개발 1~5 (11/28)
+
+| # | 내용 | 확인 |
+|---|---|---|
+| 1 | `export_dashboard.py --ws <id>` 는 **export 한 워크스페이스 행만 갱신**하고 나머지 행은 기존 `workspaces.json` 그대로 둔다(`merge_workspace_rows`). 전에는 `demo/analyze.sh` 를 돌릴 때마다 오래된 `experiments/workspaces/*/summary.json` 으로 목록 전체를 다시 만들어 nav2 진단 6→4, NIS 99.1→94.3, `nav2-e3` 이름 소실이 생겼다 | 단위 테스트 2개, 실제 PiCar 흐름에서 다른 행 8개 모두 동일 |
+| 2 | PiCar 시연 흐름 실행: `baseline.sh → tamper.sh → analyze.sh → restore.sh` (이 VM 의 `~/picar_ros2_ws`). 진단 1→3, SCTS 0.71→0.47, 화면 에러 0. 같은 패키지 finding 2건이 같은 제목의 조치 카드로 나오던 문제는 공용 `build_actions` 에서 수정(패키지당 1건이면 제목 그대로). 실행 후 PiCar 워크스페이스는 재빌드로 복구, 생성 데이터는 되돌림 | 스크린샷 확인 |
+| 2-결정 | **PiCar 영향 경로는 예시 그래프("예시" 표시)로 둔다.** PiCar stage5 는 CRG v2 형식(schema 1.0, 엣지에 verification/evidence 없음)이라 v3 변환기를 쓰려면 대시보드가 근거 상태를 만들어내야 한다(C2 위반) | — |
+| 3 | 그래프 엣지 클릭(또는 Enter) → 그 엣지 하나의 근거 서랍 + 그 엣지가 포함된 경로 목록 | 스모크 |
+| 4 | 민서 SCTS 회신 반영 경로: `--scts-json <파일>` (형식 `scts_input_template.json`). `2factor` 는 기존 화면, `v2.1` 은 요소별 막대 화면(종합 현황·SCTS). 값은 그대로 옮기고 형식 오류는 실패 | 단위 테스트, 스모크(fixture) |
+| 5 | 동작 패널에 E1 vs E3 주행 영상(7주차 RViz 녹화, 측정 실행 아님). 변환기가 README 의 SHA-256 을 확인하고 `public/media/` 로 복사, 15초 프레임을 포스터로 생성 | 스모크(파일 제공) |
+
+주의: 영상은 H.264 다. 시연 브라우저는 Chrome/Edge 를 쓴다(Playwright 기본 Chromium 은 H.264 재생 불가라 스모크는 파일 제공까지만 확인).

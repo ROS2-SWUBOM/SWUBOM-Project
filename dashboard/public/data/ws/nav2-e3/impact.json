@@ -804,7 +804,13 @@
       }
     },
     "p95ReductionPct": 70,
-    "source": "experiments/week8/seyeon/e2_e3_runtime_revalidation/REPORT.md"
+    "source": "experiments/week8/seyeon/e2_e3_runtime_revalidation/REPORT.md",
+    "video": {
+      "src": "/media/E1_vs_E3_side_by_side.mp4",
+      "sha256": "806a35994c37349bb697a7d80e7d412c11d5df98c68bd1332b4497c3f8e99e34",
+      "source": "experiments/week7/seyeon/video/README.md",
+      "poster": "/media/E1_vs_E3_side_by_side.poster.jpg"
+    }
   },
   "llm": {
     "run": "E3/run_01",

@@ -16,6 +16,7 @@ import { IconCheck, IconCheckCircle, IconCube, IconGauge, IconWarn } from "../co
 import { scanAxis, niceMax, trendHint } from "../utils/time";
 import { sctsGrade } from "../utils/sctsGrade";
 import { SctsPending } from "../components/SctsPending";
+import { SctsFactors } from "../components/SctsFactors";
 import type { DictKey } from "../i18n/dict";
 
 interface DemoAction {
@@ -83,6 +84,7 @@ export function Overview() {
   const trHint = trendHint(t, trend.labels, Math.min(nPts, trend.labels.length));
   const grade = sctsGrade(trust.scts);
   const pending = trust.status === "pending";
+  const v21 = trust.model === "v2.1";
   const im = impactApi.data;
   const v3 = im?.kind === "crg_v3" && im.findings
     ? {
@@ -216,12 +218,13 @@ export function Overview() {
                     : `${arrow(sctsDelta)} ${sctsDelta > 0 ? "+" : ""}${sctsDelta.toFixed(2)} vs last scan`}
                 </span>
                 <p className="hero-note" style={{ margin: 0 }}>
-                  {lang === "ko"
+                  {v21 ? t("scV21Short")
+                    : lang === "ko"
                     ? <>{t("behavior")} × {trust.behaviorWeight} + {t("impactT")} × {trust.impactWeight} · 마지막 평가 스캔 <span className="mono">#{scan.scanId}</span></>
                     : <>{t("behavior")} × {trust.behaviorWeight} + {t("impactT")} × {trust.impactWeight} · last evaluated at scan <span className="mono">#{scan.scanId}</span></>}
                 </p>
-                {/* 격리 검증이 0건이면 완화가 적용되지 않으므로 표시하지 않는다 */}
-                {reachability.verifiedNotReachable > 0 && (
+                {/* 격리 검증이 0건이면 완화가 적용되지 않으므로 표시하지 않는다 (v2.1 은 Impact 감점 개념이 달라 생략) */}
+                {!v21 && reachability.verifiedNotReachable > 0 && (
                   <div className="iso-line">
                     <IconCheck />
                     <span>
@@ -233,6 +236,7 @@ export function Overview() {
                 )}
               </div>
             </div>
+            {v21 ? <SctsFactors trust={trust} compact /> : (<>
             <div className="tm-row">
               <span>{t("behavior")}<small>weight × {trust.behaviorWeight}</small></span>
               <div className="tm-track" style={{ height: 14 }}><i className="grow-x" style={{ width: `${trust.behavior * 100}%`, background: "var(--c-apt)" }} /></div>
@@ -243,6 +247,7 @@ export function Overview() {
               <div className="tm-track" style={{ height: 14 }}><i className="grow-x" style={{ width: `${trust.impact * 100}%`, background: "var(--accent)", animationDelay: "120ms" }} /></div>
               <b><Num value={trust.impact} decimals={2} /></b>
             </div>
+            </>)}
             </>)}
           </div>
         </section>

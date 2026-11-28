@@ -36,6 +36,17 @@ export interface TrustScores {
   delta: number; // vs previous scan
   /* pending: 이 워크스페이스의 SCTS 가 아직 산출되지 않음 — 숫자 필드는 자리 채움이라 화면에 쓰면 안 된다 */
   status?: "measured" | "pending";
+  /* 외부(민서) 계산값을 받은 경우: 2factor = 기존 화면, v2.1 = 6요소 막대 (behavior/impact 는 자리 채움) */
+  model?: "2factor" | "v2.1";
+  factors?: SctsFactor[];
+  source?: string;
+}
+
+export interface SctsFactor {
+  key: string;
+  label: LocalizedText;
+  value: number;
+  weight: number;
 }
 
 export interface SeverityCounts {
@@ -223,6 +234,7 @@ export interface ImpactData {
     scenarios: Record<string, { cmdVelP95: number; runs: { run: string; cmdVelP95: number; goalTimeS: number | null; navigation: string }[] }>;
     p95ReductionPct: number;
     source: string;
+    video?: { src: string; sha256: string; source: string; poster?: string };
   };
   /* P1: LLM 설명 (재희 R4 재검증) */
   llm?: {

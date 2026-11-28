@@ -16,6 +16,8 @@
 from __future__ import annotations
 
 import argparse
+import shutil
+import subprocess
 import hashlib
 import json
 import sys
@@ -41,6 +43,9 @@ PREP = PROJECT_ROOT / "docs/week8_seyeon_prep/crg_v3_r4_b3"
 REVAL_DIR = PROJECT_ROOT / "experiments/week8/seyeon/e2_e3_runtime_revalidation"
 RUN_DIR = REVAL_DIR / "E3/run_01"
 LLM_DIR = PROJECT_ROOT / "docs/week8_seyeon_prep/llm_r4"
+# 시연 대본 ⑤ 주행 영상 (7주차 RViz 녹화, 측정 실행 아님). README 에 적힌 SHA-256 과 같아야 복사한다
+VIDEO = PROJECT_ROOT / "experiments/week7/seyeon/video/E1_vs_E3_side_by_side.mp4"
+VIDEO_SHA256 = "806a35994c37349bb697a7d80e7d412c11d5df98c68bd1332b4497c3f8e99e34"
 DEFAULT_SOURCE = {
     "branch": "origin/feature/e2-e3-runtime-revalidation",
     "commit": "2f8de0c",
@@ -361,6 +366,27 @@ def build_behavior(reval_dir: Path) -> dict:
     }
 
 
+def build_video(out_root: Path, write: bool) -> dict:
+    """동작 패널의 주행 영상: public/media/ 로 복사(오프라인 시연용)하고 해시를 기록한다."""
+    if sha256(VIDEO) != VIDEO_SHA256:
+        raise ExportError("주행 영상 해시가 README 기록과 다름 — 다른 파일을 보여주지 않음")
+    poster = VIDEO.with_suffix(".poster.jpg").name
+    has_poster = False
+    if write:
+        media = out_root.parent / "media"
+        media.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(VIDEO, media / VIDEO.name)
+        # 재생 전 검은 화면 대신 15초 지점 프레임을 보여준다 (ffmpeg 없으면 생략)
+        if shutil.which("ffmpeg"):
+            r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "15", "-i", str(VIDEO), "-frames:v", "1",
+                                "-q:v", "4", str(media / poster)], check=False)
+            has_poster = r.returncode == 0
+    out = {"src": f"/media/{VIDEO.name}", "sha256": VIDEO_SHA256, "source": _strip_root(str(VIDEO.parent / "README.md"))}
+    if has_poster:
+        out["poster"] = f"/media/{poster}"
+    return out
+
+
 def build_llm(llm_dir: Path) -> dict:
     """P1 LLM 카드: 재희 R4 LLM 재검증 결과 (모델 문장 그대로, 수치는 validation_totals 그대로)."""
     linked = load(llm_dir / "linked/E3run01.linked.result.json")
@@ -415,20 +441,6 @@ def build_validation(prep: Path) -> dict:
     }
 
 
-def _distinct_action_titles(actions: list[dict], findings: dict) -> list[dict]:
-    """같은 패키지에 finding 이 여러 개면 공용 build_actions 의 카드 제목이 똑같아진다.
-    카드마다 finding 종류(hash mismatch 등)를 제목에 붙여 구분한다 (공용 함수는 다른 워크스페이스용이라 건드리지 않음)."""
-    label_by_id = {r["id"]: r["status"]["label"] for r in findings["cve"] + findings["config"]}
-    out = []
-    for a in actions:
-        rid = a["effect2"]["en"].split(" · ")[-1]
-        lab = label_by_id.get(rid)
-        if lab:
-            a = dict(a, title={"en": f"{a['title']['en']} · {lab['en']}", "ko": f"{a['title']['ko']} · {lab['ko']}"})
-        out.append(a)
-    return out
-
-
 def build_summary(stage2: dict, stage4: dict, stage5: dict, findings: dict, interfaces: list[str], scanned_at: str) -> dict:
     """템플릿을 복사하지 않고 필요한 필드만 만든다 (D4: 다른 워크스페이스 값 섞임 방지)."""
     sev_full = {"crit": "critical", "high": "high", "med": "medium", "low": "low"}
@@ -463,7 +475,7 @@ def build_summary(stage2: dict, stage4: dict, stage5: dict, findings: dict, inte
             "components": n_pkg, "componentsSpark": [n_pkg],
             "openFindings": len(rows), "criticalFindings": severity["critical"], "findingsSpark": [len(rows)],
         },
-        "trust": {"scts": 0, "behavior": 0, "impact": 0, "behaviorWeight": 0.4, "impactWeight": 0.6, "delta": 0, "status": "pending"},
+        "trust": dict(PENDING_TRUST),
         "severity": severity,
         "topAffected": [{"name": k, "findings": v} for k, v in sorted(per_pkg.items(), key=lambda kv: -kv[1])[:4]],
         "ecosystems": eco,
@@ -481,7 +493,7 @@ def build_summary(stage2: dict, stage4: dict, stage5: dict, findings: dict, inte
             "scts": [0], "behavior": [0], "impact": [0],
         },
         "sctsEvidence": {"behavior": [], "impact": []},
-        "actions": _distinct_action_titles(build_actions(findings), findings),
+        "actions": build_actions(findings),   # 같은 패키지 finding 여럿이면 제목에 종류가 붙는다 (export_dashboard.build_actions)
     }
 
 
@@ -513,7 +525,52 @@ def build_fleet_entry(stage2: dict, stage4: dict, stage5: dict, scanned_at: str,
     }
 
 
-def export(prep: Path, run_dir: Path, source_meta: dict, out_root: Path, workspaces_json: Path, write: bool = True) -> dict:
+PENDING_TRUST = {"scts": 0, "behavior": 0, "impact": 0, "behaviorWeight": 0.4, "impactWeight": 0.6, "delta": 0, "status": "pending"}
+
+
+def build_trust(scts: dict | None) -> dict:
+    """민서가 계산한 SCTS 값(--scts-json)을 summary.trust 로 옮긴다. 값은 다시 계산하지 않는다 (C2).
+
+    입력 형식 (docs/week8_seyeon_prep/scts_input_template.json):
+      공통: scts(0~1), model("2factor"|"v2.1"), source(출처 문자열)
+      2factor: behavior, impact, behaviorWeight, impactWeight  → 기존 게이지·막대 화면 그대로
+      v2.1:    factors=[{key, label_ko, label_en, value(0~1), weight}]  → 6요소 막대 화면
+    없으면 pending (화면에 "미산출").
+    """
+    if scts is None:
+        return dict(PENDING_TRUST)
+
+    def unit(name, v):
+        if not isinstance(v, (int, float)) or not 0 <= v <= 1:
+            raise ExportError(f"SCTS 입력 {name}={v!r} — 0~1 숫자여야 함")
+        return float(v)
+
+    model = scts.get("model")
+    if not scts.get("source"):
+        raise ExportError("SCTS 입력에 source(누가·어떤 파일로 계산했는지)가 없음")
+    trust = {"scts": unit("scts", scts.get("scts")), "delta": 0, "status": "measured", "model": model, "source": scts["source"]}
+    if model == "2factor":
+        trust.update({
+            "behavior": unit("behavior", scts.get("behavior")), "impact": unit("impact", scts.get("impact")),
+            "behaviorWeight": unit("behaviorWeight", scts.get("behaviorWeight", 0.4)),
+            "impactWeight": unit("impactWeight", scts.get("impactWeight", 0.6)),
+        })
+    elif model == "v2.1":
+        factors = scts.get("factors") or []
+        if not factors:
+            raise ExportError("SCTS v2.1 입력에 factors 가 없음")
+        trust.update({"behavior": 0, "impact": 0, "behaviorWeight": 0, "impactWeight": 0, "factors": [
+            {"key": f["key"], "label": {"ko": f.get("label_ko", f["key"]), "en": f.get("label_en", f["key"])},
+             "value": unit(f"factors.{f['key']}.value", f.get("value")), "weight": unit(f"factors.{f['key']}.weight", f.get("weight"))}
+            for f in factors
+        ]})
+    else:
+        raise ExportError(f"SCTS 입력 model={model!r} — '2factor' 또는 'v2.1'")
+    return trust
+
+
+def export(prep: Path, run_dir: Path, source_meta: dict, out_root: Path, workspaces_json: Path, write: bool = True,
+           scts: dict | None = None) -> dict:
     stage5s = {r: load(prep / r / "stage5.json") for r in RUNS}
     ref = semantic(stage5s[REPRESENTATIVE])
     differing = [r for r in RUNS if semantic(stage5s[r]) != ref]
@@ -540,6 +597,7 @@ def export(prep: Path, run_dir: Path, source_meta: dict, out_root: Path, workspa
     })
     impact = build_impact(stage5, graph, set(critical), source)
     impact["behavior"] = build_behavior(REVAL_DIR)
+    impact["behavior"]["video"] = build_video(out_root, write)
     impact["llm"] = build_llm(LLM_DIR)
     impact["validation"] = build_validation(prep)
 
@@ -555,6 +613,9 @@ def export(prep: Path, run_dir: Path, source_meta: dict, out_root: Path, workspa
     findings = build_findings(stage4, None, stage5)
     scanned_at = stage5["generated_at"]
     summary = build_summary(stage2, stage4, stage5, findings, critical, scanned_at)
+    summary["trust"] = build_trust(scts)
+    if scts is not None:
+        summary["trend"].update(scts=[summary["trust"]["scts"]], behavior=[summary["trust"]["behavior"]], impact=[summary["trust"]["impact"]])
     sbom = build_sbom(stage2, None, {})
     entry = build_fleet_entry(stage2, stage4, stage5, scanned_at, source_meta["commit"])
 
@@ -591,10 +652,13 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--branch", default=DEFAULT_SOURCE["branch"])
     ap.add_argument("--commit", default=DEFAULT_SOURCE["commit"])
     ap.add_argument("--check", action="store_true", help="파일을 쓰지 않고 검증만")
+    ap.add_argument("--scts-json", type=Path, default=None,
+                    help="민서 SCTS 계산 결과 (형식: docs/week8_seyeon_prep/scts_input_template.json). 없으면 '미산출'")
     args = ap.parse_args(argv)
     meta = dict(DEFAULT_SOURCE, branch=args.branch, commit=args.commit)
     try:
-        impact = export(args.prep, args.run_dir, meta, args.out, args.out / "workspaces.json", write=not args.check)
+        scts = json.loads(args.scts_json.read_text(encoding="utf-8")) if args.scts_json else None
+        impact = export(args.prep, args.run_dir, meta, args.out, args.out / "workspaces.json", write=not args.check, scts=scts)
     except ExportError as exc:
         print(f"[실패] {exc}", file=sys.stderr)
         return 1

@@ -13,6 +13,7 @@ import { useCountUp } from "../hooks/useCountUp";
 import type { EvidenceMetric } from "../api/types";
 import type { DictKey } from "../i18n/dict";
 import { SctsPending } from "../components/SctsPending";
+import { SctsFactors } from "../components/SctsFactors";
 import { sctsGrade } from "../utils/sctsGrade";
 
 function EvidenceTable({ metrics, title, color }: { metrics: EvidenceMetric[]; title: string; color: string }) {
@@ -64,6 +65,29 @@ export function Scts() {
       <>
         <PageHead code="SC·05" title={t("scTitle")} sub={t("scSub")} />
         <SctsPending />
+      </>
+    );
+  }
+  /* v2.1(6요소) 외부 계산값: 기존 2요소 화면(Behavior/Impact 근거·추이)과 모델이 달라 별도 화면으로 보여준다 */
+  if (data.trust.model === "v2.1") {
+    const g = sctsGrade(data.trust.scts);
+    return (
+      <>
+        <PageHead code="SC·05" title={t("scTitle")} sub={<>{t("scV21Short")} · <span className="mono">#{data.scan.scanId} · {formatKst(data.scan.scannedAt)} KST</span></>} />
+        <div className="grid">
+          <section className="card span-12">
+            <div style={{ display: "flex", gap: 28, alignItems: "center", flexWrap: "wrap" }}>
+              <div className="hero-gauge">
+                <Gauge value={data.trust.scts} size={220} thick={16} />
+                <div className="scts-final-num">
+                  <b>{sctsAnim.toFixed(2)}</b>
+                  <span>SCTS · <span style={{ color: g.color, fontWeight: 750 }}>{g.label}</span></span>
+                </div>
+              </div>
+              <div style={{ flex: 1, minWidth: 280 }}><SctsFactors trust={data.trust} /></div>
+            </div>
+          </section>
+        </div>
       </>
     );
   }

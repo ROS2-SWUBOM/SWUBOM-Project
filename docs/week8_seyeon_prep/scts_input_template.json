@@ -1,0 +1,15 @@
+{
+  "_설명": "민서 SCTS 회신을 이 형식으로 저장한 뒤: python3 scripts/export_crg_v3_dashboard.py --scts-json <파일>. model 은 둘 중 하나만 쓰고 다른 쪽 필드는 지운다. 값은 대시보드에서 다시 계산하지 않고 그대로 표시한다.",
+  "model": "2factor 또는 v2.1",
+  "scts": 0.0,
+  "source": "예: 민서 SCTS v2.1 계산 (E3 run_01, R4 B3 입력), 파일명/커밋",
+
+  "behavior": 0.0,
+  "impact": 0.0,
+  "behaviorWeight": 0.4,
+  "impactWeight": 0.6,
+
+  "factors": [
+    {"key": "f1", "label_ko": "요소 1 이름", "label_en": "Factor 1", "value": 0.0, "weight": 0.0}
+  ]
+}

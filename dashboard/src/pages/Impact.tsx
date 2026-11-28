@@ -53,7 +53,7 @@ function chipW(s: string): number {
 
 const SX = 1200 / 880, SY = 560 / 470; // scale mockup coordinates to the larger hero canvas
 
-function ReachGraph({ data, sel }: { data: ImpactData["graph"]; sel: number }) {
+function ReachGraph({ data, sel, onEdgeClick }: { data: ImpactData["graph"]; sel: number; onEdgeClick?: (e: GraphEdge) => void }) {
   const { t } = useI18n();
   const [tip, setTip] = useState<TipState | null>(null);
 
@@ -94,6 +94,13 @@ function ReachGraph({ data, sel }: { data: ImpactData["graph"]; sel: number }) {
                 ),
               }) : undefined}
               onMouseLeave={v ? () => setTip(null) : undefined}
+              /* CRG v3 엣지는 클릭(또는 Enter)하면 그 엣지 하나의 근거를 서랍으로 연다 */
+              onClick={v && onEdgeClick ? () => { setTip(null); onEdgeClick(e); } : undefined}
+              onKeyDown={v && onEdgeClick ? (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); onEdgeClick(e); } } : undefined}
+              tabIndex={v && onEdgeClick ? 0 : undefined}
+              role={v && onEdgeClick ? "button" : undefined}
+              aria-label={v && onEdgeClick ? `${e.kind}: ${e.from} → ${e.to} (${v})` : undefined}
+              className={v && onEdgeClick ? "g-edge-btn" : undefined}
             >
               <path
                 d={`M${sx},${a.y} C${mx},${a.y} ${mx},${b.y} ${tx},${b.y}`}
@@ -163,6 +170,32 @@ function ReachGraph({ data, sel }: { data: ImpactData["graph"]; sel: number }) {
   );
 }
 
+/* 엣지 하나의 근거 (증거 체인 서랍·엣지 클릭 서랍 공용) — CRG 출력 필드를 그대로 표시 */
+function EdgeEvidence({ e, title, label }: { e: GraphEdge; title: string; label: (id: string) => string }) {
+  const { t } = useI18n();
+  return (
+    <div className="im-edge">
+      <b>{title}</b>
+      <span>{label(e.from)} → {label(e.to)}</span>
+      <div className="im-edge-st">
+        {e.verification && <VBadge v={e.verification} />}
+        <span className="badge neutral plain">{e.observation}</span>
+      </div>
+      {e.kind === "configuration_consumed_by_node" && e.verification === "POSSIBLE" && (
+        <p className="im-edge-note">{t("imConsumerTip")}</p>
+      )}
+      {(e.evidence ?? []).map((x, j) => (
+        <dl className="kv im-ev" key={j}>
+          <dt>type</dt><dd className="mono">{x.type}</dd>
+          <dt>{t("imValid")}</dt><dd className="mono">{x.validation} · {x.observed ? t("imObserved") : t("imInferred")}</dd>
+          <dt>artifact</dt><dd className="mono">{x.artifact}</dd>
+          <dt>locator</dt><dd className="mono">{x.locator}</dd>
+        </dl>
+      ))}
+    </div>
+  );
+}
+
 export function Impact() {
   const { t, lang } = useI18n();
   const { data, error, loading, refetch } = useWsApi(getImpact);
@@ -170,6 +203,7 @@ export function Impact() {
   const [sel, setSel] = useState(1);
   const [mode, setMode] = useState<"vuln" | "full">("vuln");
   const [chainOpen, setChainOpen] = useState(false);
+  const [edgeOpen, setEdgeOpen] = useState<GraphEdge | null>(null);
 
   if (loading) return <PageLoading />;
   if (error || !data) return <PageError error={error} onRetry={refetch} />;
@@ -284,7 +318,7 @@ export function Impact() {
             </div>
             <div className="graph-wrap">
               {/* full 모드는 경로 하이라이트 없이 전체 그래프를 동일 강조로 표시 */}
-              <ReachGraph data={data.graph} sel={mode === "vuln" ? sel : 0} />
+              <ReachGraph data={data.graph} sel={mode === "vuln" ? sel : 0} onEdgeClick={v3 ? setEdgeOpen : undefined} />
             </div>
             <div className="legend">
               {presentTypes.map((ty) => (
@@ -295,6 +329,7 @@ export function Impact() {
                   <span className="sep" />
                   <span style={{ color: "var(--ink-3)" }}>{t("imStatusLegend")}</span>
                   {presentV.map((v) => <VBadge key={v} v={v} />)}
+                  <span style={{ color: "var(--ink-3)", fontSize: 11.5 }}>· {t("imEdgeClickHint")}</span>
                 </>
               )}
               <span style={{ marginLeft: "auto", color: "var(--ink-3)" }} className="mono">{selPath.route}</span>
@@ -358,6 +393,15 @@ export function Impact() {
             </table></div>
             <p className="im-note">{t("imBehNote").replace("{pct}", String(data.behavior.p95ReductionPct))}</p>
             <p className="mono im-src">{t("imSource")}: {data.behavior.source}</p>
+            {data.behavior.video && (
+              /* 시연 대본 ⑤: 펼칠 때만 로드 (preload none) — 측정 실행이 아니라는 점을 함께 적는다 */
+              <details className="im-video">
+                <summary>{t("imVideoT")}</summary>
+                <video src={data.behavior.video.src} poster={data.behavior.video.poster} controls muted preload="none" playsInline />
+                <p className="im-note">{t("imVideoNote")}</p>
+                <p className="mono im-src">{t("imSource")}: {data.behavior.video.source} · sha256 {data.behavior.video.sha256.slice(0, 12)}…</p>
+              </details>
+            )}
           </section>
         )}
 
@@ -419,25 +463,7 @@ export function Impact() {
             {selEdges.map((e, i) => (
               <div className="step" key={i}>
                 <span className="step-n">{i + 1}</span>
-                <div className="im-edge">
-                  <b>{selPath.steps[lang][i]?.[0] ?? e.kind}</b>
-                  <span>{label(e.from)} → {label(e.to)}</span>
-                  <div className="im-edge-st">
-                    {e.verification && <VBadge v={e.verification} />}
-                    <span className="badge neutral plain">{e.observation}</span>
-                  </div>
-                  {e.kind === "configuration_consumed_by_node" && e.verification === "POSSIBLE" && (
-                    <p className="im-edge-note">{t("imConsumerTip")}</p>
-                  )}
-                  {(e.evidence ?? []).map((x, j) => (
-                    <dl className="kv im-ev" key={j}>
-                      <dt>type</dt><dd className="mono">{x.type}</dd>
-                      <dt>{t("imValid")}</dt><dd className="mono">{x.validation} · {x.observed ? t("imObserved") : t("imInferred")}</dd>
-                      <dt>artifact</dt><dd className="mono">{x.artifact}</dd>
-                      <dt>locator</dt><dd className="mono">{x.locator}</dd>
-                    </dl>
-                  ))}
-                </div>
+                <EdgeEvidence e={e} title={selPath.steps[lang][i]?.[0] ?? e.kind} label={label} />
               </div>
             ))}
           </div>
@@ -466,6 +492,41 @@ export function Impact() {
           ))}
         </div>
       </Drawer>
+
+      {v3 && (
+        <Drawer
+          open={edgeOpen !== null}
+          onClose={() => setEdgeOpen(null)}
+          eyebrow={edgeOpen ? `${edgeOpen.kind ?? ""}${edgeOpen.verification ? ` · ${edgeOpen.verification}` : ""}` : ""}
+          title={t("imEdgeEvT")}
+        >
+          {edgeOpen && (
+            <>
+              <div className="step-detail" style={{ borderTop: "none", marginTop: 0, paddingTop: 0 }}>
+                <div className="step">
+                  <span className="step-n">•</span>
+                  <EdgeEvidence e={edgeOpen} title={edgeOpen.kind ?? ""} label={label} />
+                </div>
+              </div>
+              <div className="sec-lab">{t("imEdgeInPaths")}</div>
+              <div>
+                {data.paths.filter((p) => edgeOpen.paths.includes(p.k)).map((p) => (
+                  <button key={p.k} className="path-item" aria-pressed={p.k === sel}
+                    onClick={() => { setSel(p.k); setMode("vuln"); setEdgeOpen(null); setChainOpen(true); }}>
+                    <span className="rt">
+                      <span className={`badge ${p.verdict.cls} plain`}>{p.verdict.label[lang]}</span>
+                      Path P-{p.k}
+                      {p.evidenceStatus && <VBadge v={p.evidenceStatus} />}
+                      <span className="cf">{p.confidence.toFixed(2)}</span>
+                    </span>
+                    <span className="steps">{p.route}</span>
+                  </button>
+                ))}
+              </div>
+            </>
+          )}
+        </Drawer>
+      )}
     </>
   );
 }
