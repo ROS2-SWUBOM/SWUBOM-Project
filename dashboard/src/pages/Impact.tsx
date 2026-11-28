@@ -99,7 +99,7 @@ function ReachGraph({ data, sel, onEdgeClick }: { data: ImpactData["graph"]; sel
               onKeyDown={v && onEdgeClick ? (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); onEdgeClick(e); } } : undefined}
               tabIndex={v && onEdgeClick ? 0 : undefined}
               role={v && onEdgeClick ? "button" : undefined}
-              aria-label={v && onEdgeClick ? `${e.kind}: ${e.from} → ${e.to} (${v})` : undefined}
+              aria-label={v && onEdgeClick ? `${e.kind}: ${a.label} → ${b.label} (${v})` : undefined}
               className={v && onEdgeClick ? "g-edge-btn" : undefined}
             >
               <path

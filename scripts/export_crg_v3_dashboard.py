@@ -625,7 +625,7 @@ def export(prep: Path, run_dir: Path, source_meta: dict, out_root: Path, workspa
         for name, data in (("impact", impact), ("findings", findings), ("summary", summary), ("sbom", sbom)):
             (ws_dir / f"{name}.json").write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         # 워크스페이스 목록: 기존 항목은 그대로 두고 nav2-e3 만 추가·교체 (계획서 8장 단계 2)
-        fleet = json.loads(workspaces_json.read_text(encoding="utf-8"))
+        fleet = json.loads(workspaces_json.read_text(encoding="utf-8")) if workspaces_json.exists() else []
         fleet = [w for w in fleet if w["id"] != WS_ID] + [entry]
         workspaces_json.write_text(json.dumps(fleet, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         # 향후 export_dashboard.py --workspaces 재생성 시에도 같은 항목이 나오도록 원천 요약도 남긴다
@@ -664,7 +664,7 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     print(f"[ok] {WS_ID}: 경로 {len(impact['paths'])} · 노드 {len(impact['graph']['nodes'])} · "
           f"엣지 {len(impact['graph']['edges'])} · 동일 run {impact['source']['identicalRuns']}"
-          + (" (검증만)" if args.check else f" → {(args.out / 'ws' / WS_ID).relative_to(PROJECT_ROOT)}"))
+          + (" (검증만)" if args.check else f" → {_strip_root(str(args.out / 'ws' / WS_ID))}"))
     return 0
 
 
