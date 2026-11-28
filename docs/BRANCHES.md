@@ -1,7 +1,24 @@
 # 브랜치 정리 (2026-11-28)
 
-원격 브랜치 32개를 조사해 **최종 결과를 `release/final` 하나로 모으고**, main 에 병합할 준비를 했다.
-아직 **아무 브랜치도 지우지 않았고 main 에도 병합하지 않았다** — 아래 "결정 필요" 확인 후 진행한다.
+원격 브랜치 32개를 조사해 **최종 결과를 `release/final` 하나로 모으고 main 에 반영했다** (11/28).
+
+## 0. 실행 결과 (11/28)
+
+| 단계 | 결과 |
+|---|---|
+| 보존 태그 | 정리 대상 29개 브랜치의 마지막 커밋에 `archive/<브랜치명>` 태그를 만들어 push (29/29, 커밋 일치 확인) |
+| main 반영 | `main` 을 `release/final`(`7483b35`)로 fast-forward — 강제 push 아님, 기존 main 이력 그대로 포함 |
+| 원격 삭제 | main 에 완전히 포함되고 태그가 있는 29개만 삭제 |
+| 남은 원격 브랜치 | `main`, `release/final`(발표 후 삭제 가능), 결정 대기 3개(`feature/scts-v2.1-hop-decay`, `feature/week4-nav2-v2`, `euna`) |
+
+**복구 방법** — 지운 브랜치가 다시 필요하면 태그에서 그대로 되살린다:
+
+```bash
+git fetch origin --tags
+git push origin refs/tags/archive/<브랜치명>:refs/heads/<브랜치명>
+```
+
+각자 로컬에서는 `git fetch --prune` 후 `git switch main && git pull` 로 맞추면 된다.
 
 ## 1. 현재 상태
 
@@ -37,7 +54,7 @@
 | `feature/week4-nav2-v2` | `14dba00` (10/27) | remap 된 인터페이스 키워드 fallback 억제 (`impact/vd_graph.py`) + week3 증거 재생성 | **은아 확인 필요.** CRG 경로 결과에 영향 가능 — 최종 평가(42/42 보존)는 이 수정 없이 수행됨. 넣지 않는 것을 권장 |
 | `euna` | `c124a8f` (7/2) | Stage 5 초기 스키마·입력 계약 | 같은 파일이 이후 크게 발전해 최종에 있음 → **대체됨**, 넣지 않음 |
 
-## 4. 정리 계획 (승인 후 실행)
+## 4. 정리 계획 (11/28 실행 — 0장 참고)
 
 1. 위 3번 결정 반영 → `release/final` → **main 으로 PR** (웹에서 생성: `https://github.com/ROS2-SWUBOM/SWUBOM-Project/compare/main...release/final`)
 2. PR 병합 후, 병합된 브랜치는 지우기 전에 **태그로 보존**: `archive/<브랜치명>` (언제든 복구 가능)
