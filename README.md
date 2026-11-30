@@ -34,7 +34,7 @@ SWUBOM은 소프트웨어 변경 사실만으로는 로봇의 제어 영향을 �
 - [시스템 아키텍처](docs/ARCHITECTURE.md)
 - [실행 및 재현 가이드](docs/RUNBOOK.md)
 
-![Pipeline](image/pipeline.png)
+![Pipeline](image/SWUBOM-pipeline-titled.png)
 
 ## 목차
 
