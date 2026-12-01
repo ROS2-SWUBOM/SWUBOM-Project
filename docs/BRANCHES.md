@@ -9,7 +9,18 @@
 | 보존 태그 | 정리 대상 29개 브랜치의 마지막 커밋에 `archive/<브랜치명>` 태그를 만들어 push (29/29, 커밋 일치 확인) |
 | main 반영 | `main` 을 `release/final`(`7483b35`)로 fast-forward — 강제 push 아님, 기존 main 이력 그대로 포함 |
 | 원격 삭제 | main 에 완전히 포함되고 태그가 있는 29개만 삭제 |
-| 남은 원격 브랜치 | `main`, `release/final`(발표 후 삭제 가능), 결정 대기 3개(`feature/scts-v2.1-hop-decay`, `feature/week4-nav2-v2`, `euna`) |
+| 남은 원격 브랜치 | `main`, `release/final`(발표 후 삭제 가능), 결정 대기 3개(`feature/pending-scts-hop-decay`, `feature/pending-crg-remap-fallback`, `feature/stage5-schema-draft`) |
+| 이름 변경 (12/1) | 결정 대기 3개를 내용이 드러나는 `feature/` 이름으로 변경. 커밋은 그대로이고, 변경 전 상태는 `archive/<옛 이름>` 태그로 보존 (아래 표) |
+
+**브랜치 이름 변경 (12/1)**
+
+| 옛 이름 | 새 이름 | 커밋 | 보존 태그 |
+|---|---|---|---|
+| `feature/scts-v2.1-hop-decay` | `feature/pending-scts-hop-decay` | `c7e0a33` | `archive/feature/scts-v2.1-hop-decay` |
+| `feature/week4-nav2-v2` | `feature/pending-crg-remap-fallback` | `14dba00` | `archive/feature/week4-nav2-v2` |
+| `euna` | `feature/stage5-schema-draft` | `c124a8f` | `archive/euna` |
+
+로컬에 옛 이름 브랜치가 있으면: `git fetch --prune` 후 `git branch -m <옛 이름> <새 이름>` → `git branch -u origin/<새 이름>`.
 
 **복구 방법** — 지운 브랜치가 다시 필요하면 태그에서 그대로 되살린다:
 
@@ -50,9 +61,9 @@ git push origin refs/tags/archive/<브랜치명>:refs/heads/<브랜치명>
 
 | 브랜치 | 커밋 | 내용 | 판단 |
 |---|---|---|---|
-| `feature/scts-v2.1-hop-decay` | `c7e0a33` (11/23) | SCTS v2.1 의존성 hop 감쇠 수정 (`models/impact.py`, 테스트 1개) | **민서 확인 필요.** SCTS v2.1 을 최종에 쓰면 넣어야 할 가능성이 큼. 넣으면 SCTS 값이 바뀔 수 있음 |
-| `feature/week4-nav2-v2` | `14dba00` (10/27) | remap 된 인터페이스 키워드 fallback 억제 (`impact/vd_graph.py`) + week3 증거 재생성 | **은아 확인 필요.** CRG 경로 결과에 영향 가능 — 최종 평가(42/42 보존)는 이 수정 없이 수행됨. 넣지 않는 것을 권장 |
-| `euna` | `c124a8f` (7/2) | Stage 5 초기 스키마·입력 계약 | 같은 파일이 이후 크게 발전해 최종에 있음 → **대체됨**, 넣지 않음 |
+| `feature/pending-scts-hop-decay` (옛 `feature/scts-v2.1-hop-decay`) | `c7e0a33` (11/23) | SCTS v2.1 의존성 hop 감쇠 수정 (`models/impact.py`, 테스트 1개) | **민서 확인 필요.** SCTS v2.1 을 최종에 쓰면 넣어야 할 가능성이 큼. 넣으면 SCTS 값이 바뀔 수 있음 |
+| `feature/pending-crg-remap-fallback` (옛 `feature/week4-nav2-v2`) | `14dba00` (10/27) | remap 된 인터페이스 키워드 fallback 억제 (`impact/vd_graph.py`) + week3 증거 재생성 | **은아 확인 필요.** CRG 경로 결과에 영향 가능 — 최종 평가(42/42 보존)는 이 수정 없이 수행됨. 넣지 않는 것을 권장 |
+| `feature/stage5-schema-draft` (옛 `euna`) | `c124a8f` (7/2) | Stage 5 초기 스키마·입력 계약 | 같은 파일이 이후 크게 발전해 최종에 있음 → **대체됨**, 넣지 않음 |
 
 ## 4. 정리 계획 (11/28 실행 — 0장 참고)
 
@@ -65,7 +76,7 @@ git push origin refs/tags/archive/<브랜치명>:refs/heads/<브랜치명>
 |---|---|
 | 최종에 포함 (head) | `feature/week8-dashboard-crg-v3`, `feature/e2-e3-runtime-revalidation`, `feature/week7-minseo-final-upload` |
 | 최종에 포함 (위 브랜치의 조상) | `CRG-v3`, `feature/crg-v3-evaluation`, `feature/external-tool-evaluation`, `week7-jaehee`, `feature/week7-minseo`, `feature/week8-seyeon-revalidation`, `feature/week6-seyeon-final`, `feature/week6-minseo-integration`, `feature/euna-scts`, `feature/crg_v2-week5`, `feature/week4-reconcile`, `feature/week3-baseline-approval`, `feature/week3-reconcile`, `feature/crg-semantics-week2`, `feature/week2-reconcile`, `feature/dashboard-v2`, `feature/dashboard`, `backend`, `0713_LimitAdjustment`, `feature/cpp-interface`, `cve-matching`, `wogml`, `banda59`, `fix/rosdep-resolver`, `sbom/setup`, `Stage2-v.1` |
-| 결정 후 처리 | `feature/scts-v2.1-hop-decay`, `feature/week4-nav2-v2`, `euna` (3번) |
+| 결정 후 처리 | `feature/pending-scts-hop-decay`, `feature/pending-crg-remap-fallback`, `feature/stage5-schema-draft` (3번) |
 
 브랜치별 상세(마지막 커밋, main 대비 앞/뒤, 포함 여부)는 `git for-each-ref` 로 다시 만들 수 있다:
 

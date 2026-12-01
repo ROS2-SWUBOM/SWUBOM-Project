@@ -7,7 +7,7 @@
 ## 0. 준비
 
 ### 12/2 (화) 리허설 전
-- [ ] 시연용 브랜치(최종 통합 브랜치)를 받는다
+- [ ] `main` 브랜치를 받는다 (`git switch main && git pull`). `release/final` 보다 `main` 이 최신이다 (인계 문서·카드 제목 변경 포함)
 - [ ] `bash demo/booth_setup.sh` — 의존성 설치 → 빌드 → 스모크 테스트 (인터넷 필요, 1회)
 - [ ] PiCar 파트(민서): `~/picar_ros2_ws` 가 빌드된 노트북에서 `demo/baseline.sh` 까지 실행해 둔다
 - [ ] 영상 재생 확인: Chrome 또는 Edge 에서 "영향 경로 분석 → 주행 측정 (Gazebo 시뮬레이션) → 주행 영상" 펼쳐 재생 (H.264)
