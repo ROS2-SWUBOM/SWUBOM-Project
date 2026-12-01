@@ -2,16 +2,16 @@
   {
     "id": "nav2",
     "name": "Nav2 Navigation Stack",
-    "exportedAt": "2026-08-25T12:01:14",
-    "gitCommit": "5577132",
+    "exportedAt": "2026-08-14T16:47:19",
+    "gitCommit": "38ba05d",
     "packages": 40,
     "components": 40,
     "ecosystems": {
       "ros": 40
     },
-    "findings": 6,
+    "findings": 4,
     "findingsBySeverity": {
-      "medium": 5,
+      "medium": 3,
       "high": 1
     },
     "findingsDetail": [
@@ -34,36 +34,24 @@
         "confidence": 0.75
       },
       {
-        "package": "nav2_graceful_controller",
-        "finding": "unverified_known_package",
-        "severity": "medium",
-        "confidence": 0.75
-      },
-      {
-        "package": "nav2_system_tests",
-        "finding": "unverified_known_package",
-        "severity": "medium",
-        "confidence": 0.75
-      },
-      {
         "package": "navigation2",
         "finding": "unverified_known_package",
         "severity": "medium",
         "confidence": 0.75
       }
     ],
-    "nisScore": 99.1,
-    "graphNodes": 478,
-    "graphEdges": 2525,
-    "reachable": 6,
+    "nisScore": 94.3,
+    "graphNodes": 348,
+    "graphEdges": 1211,
+    "reachable": 4,
     "hasDetail": true,
     "productName": "Nav2 Navigation Stack"
   },
   {
     "id": "ros2_control_demos",
     "name": "ros2_control Demos",
-    "exportedAt": "2026-08-25T12:46:52",
-    "gitCommit": "5577132",
+    "exportedAt": "2026-08-14T17:24:08",
+    "gitCommit": "18ccc36",
     "packages": 18,
     "components": 18,
     "ecosystems": {
@@ -88,8 +76,8 @@
       }
     ],
     "nisScore": 99.4,
-    "graphNodes": 250,
-    "graphEdges": 1412,
+    "graphNodes": 200,
+    "graphEdges": 714,
     "reachable": 2,
     "hasDetail": true,
     "productName": "ros2_control Demos"
@@ -97,92 +85,49 @@
   {
     "id": "smart_diffbot",
     "name": "SMART DiffBot",
-    "exportedAt": "2026-08-25T12:53:56",
-    "gitCommit": "5577132",
+    "exportedAt": "2026-08-14T18:41:33",
+    "gitCommit": "86ff1c4",
     "packages": 15,
     "components": 15,
     "ecosystems": {
       "ros": 15
     },
-    "findings": 6,
+    "findings": 1,
     "findingsBySeverity": {
-      "medium": 2,
-      "high": 4
+      "medium": 1
     },
     "findingsDetail": [
-      {
-        "package": "gz_ros2_control_tests",
-        "finding": "unverified_known_package",
-        "severity": "medium",
-        "confidence": 0.75
-      },
-      {
-        "package": "ign_ros2_control",
-        "finding": "plugin_library_mismatch",
-        "severity": "high",
-        "confidence": 0.85
-      },
       {
         "package": "ign_ros2_control_demos",
         "finding": "suspicious_launch_behavior",
         "severity": "medium",
         "confidence": 0.725
-      },
-      {
-        "package": "rviz_satellite",
-        "finding": "plugin_library_mismatch",
-        "severity": "high",
-        "confidence": 0.85
-      },
-      {
-        "package": "smart_diffbot_hardware",
-        "finding": "plugin_library_mismatch",
-        "severity": "high",
-        "confidence": 0.85
-      },
-      {
-        "package": "smart_diffbot_navigation",
-        "finding": "plugin_library_mismatch",
-        "severity": "high",
-        "confidence": 0.85
       }
     ],
-    "nisScore": 99.6,
-    "graphNodes": 215,
-    "graphEdges": 598,
-    "reachable": 6,
+    "nisScore": 100.0,
+    "graphNodes": 155,
+    "graphEdges": 317,
+    "reachable": 1,
     "hasDetail": true,
     "productName": "SMART DiffBot"
   },
   {
     "id": "turtlebot4",
     "name": "TurtleBot4",
-    "exportedAt": "2026-08-25T12:45:59",
-    "gitCommit": "5577132",
+    "exportedAt": "2026-08-14T16:54:32",
+    "gitCommit": "900485e",
     "packages": 15,
     "components": 15,
     "ecosystems": {
       "ros": 15
     },
-    "findings": 7,
+    "findings": 3,
     "findingsBySeverity": {
-      "medium": 7
+      "medium": 3
     },
     "findingsDetail": [
       {
-        "package": "turtlebot4_node",
-        "finding": "unverified_known_package",
-        "severity": "medium",
-        "confidence": 0.75
-      },
-      {
         "package": "turtlebot4_desktop",
-        "finding": "unverified_known_package",
-        "severity": "medium",
-        "confidence": 0.75
-      },
-      {
-        "package": "turtlebot4_base",
         "finding": "unverified_known_package",
         "severity": "medium",
         "confidence": 0.75
@@ -194,36 +139,24 @@
         "confidence": 0.75
       },
       {
-        "package": "turtlebot4_ignition_gui_plugins",
-        "finding": "unverified_known_package",
-        "severity": "medium",
-        "confidence": 0.75
-      },
-      {
-        "package": "turtlebot4_ignition_toolbox",
-        "finding": "unverified_known_package",
-        "severity": "medium",
-        "confidence": 0.75
-      },
-      {
         "package": "turtlebot4_simulator",
         "finding": "unverified_known_package",
         "severity": "medium",
         "confidence": 0.75
       }
     ],
-    "nisScore": 97.5,
-    "graphNodes": 209,
-    "graphEdges": 531,
-    "reachable": 7,
+    "nisScore": 98.9,
+    "graphNodes": 127,
+    "graphEdges": 245,
+    "reachable": 3,
     "hasDetail": true,
     "productName": "TurtleBot4"
   },
   {
     "id": "tortoisebot",
     "name": "TortoiseBot",
-    "exportedAt": "2026-08-25T12:01:25",
-    "gitCommit": "5577132",
+    "exportedAt": "2026-08-14T17:39:10",
+    "gitCommit": "b7e43ae",
     "packages": 10,
     "components": 10,
     "ecosystems": {
@@ -248,17 +181,17 @@
       }
     ],
     "nisScore": 99.5,
-    "graphNodes": 96,
-    "graphEdges": 177,
-    "reachable": 2,
+    "graphNodes": 61,
+    "graphEdges": 67,
+    "reachable": 1,
     "hasDetail": true,
     "productName": "TortoiseBot"
   },
   {
     "id": "linorobot2",
     "name": "Linorobot2",
-    "exportedAt": "2026-08-25T12:47:42",
-    "gitCommit": "5577132",
+    "exportedAt": "2026-08-14T16:47:19",
+    "gitCommit": "38ba05d",
     "packages": 6,
     "components": 6,
     "ecosystems": {
@@ -289,11 +222,47 @@
       }
     ],
     "nisScore": 98.2,
-    "graphNodes": 91,
-    "graphEdges": 168,
-    "reachable": 3,
+    "graphNodes": 62,
+    "graphEdges": 94,
+    "reachable": 1,
     "hasDetail": true,
     "productName": "Linorobot2"
+  },
+  {
+    "id": "picar",
+    "name": "PiCar-B Attack Demo",
+    "exportedAt": "2026-12-02T01:57:47",
+    "gitCommit": "b7c7788",
+    "packages": 1,
+    "components": 1,
+    "ecosystems": {
+      "ros": 1
+    },
+    "findings": 2,
+    "findingsBySeverity": {
+      "high": 1,
+      "critical": 1
+    },
+    "findingsDetail": [
+      {
+        "package": "picar_b_bridge",
+        "finding": "hash_mismatch",
+        "severity": "high",
+        "confidence": 0.95
+      },
+      {
+        "package": "picar_b_bridge",
+        "finding": "modified_known_package",
+        "severity": "critical",
+        "confidence": 0.98
+      }
+    ],
+    "nisScore": 100.0,
+    "graphNodes": 15,
+    "graphEdges": 18,
+    "reachable": 1,
+    "hasDetail": true,
+    "productName": "PiCar-B Attack Demo"
   },
   {
     "id": "picar-b",
@@ -335,7 +304,27 @@
     "graphNodes": 25,
     "graphEdges": 38,
     "reachable": 2,
-    "hasDetail": true,
-    "productName": "PiCar-B"
+    "hasDetail": false,
+    "productName": "picar-b"
+  },
+  {
+    "id": "picar_baseline",
+    "name": "picar_baseline",
+    "exportedAt": "2026-09-03T16:31:31",
+    "gitCommit": "24d023c",
+    "packages": 1,
+    "components": 1,
+    "ecosystems": {
+      "ros": 1
+    },
+    "findings": 0,
+    "findingsBySeverity": {},
+    "findingsDetail": [],
+    "nisScore": 100.0,
+    "graphNodes": 12,
+    "graphEdges": 15,
+    "reachable": 0,
+    "hasDetail": false,
+    "productName": "picar_baseline"
   }
 ]
