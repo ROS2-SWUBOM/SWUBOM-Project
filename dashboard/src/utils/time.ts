@@ -36,7 +36,7 @@ export function niceMax(values: number[], ticks = 4): number {
 /** 추이 카드 부제: "최근 n회 스캔" + 같은 날 실행이면 그 날짜, 1회뿐이면 비교 이력 없음 */
 export function trendHint(t: (k: DictKey) => string, labels: string[], n: number, key: "fotH" | "scTrendH" = "fotH"): string {
   const base = t(key).replace("{n}", String(n));
-  if (labels.length <= 1) return `${base} · ${t("trSingle")}`;
+  if (labels.length <= 1) return t("trSingle");
   if (new Set(labels).size === 1) return base + t("trSameDay").replace("{d}", labels[0]);
   return base;
 }

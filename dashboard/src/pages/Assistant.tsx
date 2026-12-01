@@ -72,7 +72,10 @@ export function Assistant() {
                 <h2>{t("asLlmT")}</h2>
                 <span className="hint mono">{l.model} · temperature {l.temperature}</span>
               </div>
-              <p className="im-llm-label">{t("asLlmLabel")}</p>
+              <p className="im-llm-label">
+                <span className="badge high plain">{t("asLlmBadge")}</span>
+                <span>{t("asLlmLabel").replace("{pass}", String(l.runsPassed)).replace("{all}", String(l.runsPassed + l.runsFailed))}</span>
+              </p>
               <blockquote className="im-llm-text">{l.summary}</blockquote>
               {l.limitations.length > 0 && <p className="mono im-src">limitations: {l.limitations.join(" · ")}</p>}
               <p className="im-note">{stats}</p>
