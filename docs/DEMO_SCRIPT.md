@@ -10,7 +10,7 @@
 - [ ] 시연용 브랜치(최종 통합 브랜치)를 받는다
 - [ ] `bash demo/booth_setup.sh` — 의존성 설치 → 빌드 → 스모크 테스트 (인터넷 필요, 1회)
 - [ ] PiCar 파트(민서): `~/picar_ros2_ws` 가 빌드된 노트북에서 `demo/baseline.sh` 까지 실행해 둔다
-- [ ] 영상 재생 확인: Chrome 또는 Edge 에서 "영향 경로 분석 → 실제 로봇 동작 → 주행 영상" 펼쳐 재생 (H.264)
+- [ ] 영상 재생 확인: Chrome 또는 Edge 에서 "영향 경로 분석 → 주행 측정 (Gazebo 시뮬레이션) → 주행 영상" 펼쳐 재생 (H.264)
 
 ### 12/3 (수) 부스 설치
 - [ ] 같은 노트북에서 `bash demo/booth_setup.sh` 다시 실행해 "스모크 테스트 전체 통과" 확인
@@ -35,7 +35,7 @@
 | 4 | **영향 경로 분석** | 한계 배너 → 그래프 → 경로 칩 | "Stage 5 CRG v3 가 이 변조 파일에서 핵심 제어 인터페이스 `/cmd_vel` 까지의 경로를 찾았습니다. 경로 6개 모두 **구조적으로 도달 가능**하고, 근거 수준은 **POSSIBLE** 입니다." |
 | 5 | 그래프의 **보라색 `?` 엣지 클릭** (`nav2_params.yaml → /velocity_smoother`) | 엣지 근거 서랍: POSSIBLE · STATIC_ONLY · consumer map · UNVERIFIED | "왜 확정이 아닌지 근거를 바로 볼 수 있습니다. 이 관계는 평가자가 제공한 소비 매핑에서 온 것이고, 노드가 이 파일을 직접 읽었다는 관측 근거는 없습니다. 그래서 CRG 는 이 엣지를 CONFIRMED 가 아니라 POSSIBLE 로 남깁니다." |
 | 6 | 서랍 닫고 **증거 체인** 버튼 | 엣지별 근거(type · artifact · locator · 검증) | "다른 엣지는 런타임 그래프에서 실제로 관측된 근거(VERIFIED)입니다. 관계마다 출처와 위치가 남아 있어 감사가 가능합니다." |
-| 7 | 아래로 → **실제 로봇 동작** + **주행 영상** 펼쳐 재생 | E2 p95 0.260 / E3 0.078, 영상 좌 E1 · 우 E3 | "같은 변조를 Gazebo 에서 실제로 돌린 측정입니다. E3 는 /cmd_vel p95 가 70% 낮아졌습니다. 이건 CRG 출력이 아니라 주행 측정이고, CRG 는 E2·E3 를 둘 다 구조적으로 도달 가능하다고만 판정합니다." |
+| 7 | 아래로 → **주행 측정 (Gazebo 시뮬레이션)** + **주행 영상** 펼쳐 재생 | E2 p95 0.260 / E3 0.078, 영상 좌 E1 · 우 E3 | "같은 변조를 Gazebo 에서 실제로 돌린 측정입니다. E3 는 /cmd_vel p95 가 70% 낮아졌습니다. 이건 CRG 출력이 아니라 주행 측정이고, CRG 는 E2·E3 를 둘 다 구조적으로 도달 가능하다고만 판정합니다." 영상을 틀면: "아래가 출발점, 위가 목표입니다. 로봇을 따라 움직이는 사각형은 로봇 주변 3m 장애물 지도입니다. 같은 시간에 왼쪽 원본은 이미 목표에 도착해 돌아오고, 오른쪽 변조본은 아직 가는 중입니다." |
 | 8 | **재검증 지표** | R0~R4, 평가 A·B·C | "기존 평가 Recall 60% 는 그대로입니다. 런타임 그래프와 consumer map 을 모두 보완하면 100% 로 판정이 복원되지만, 알고리즘 성능 향상이 아니라 입력 근거 보완의 결과입니다." |
 | 9 | **어시스턴트** | LLM 설명 카드 | "재희 파트의 LLM 설명입니다. 모델이 생성한 문장이라고 표시하고, 근거 연결은 후처리로 검증합니다. 6개 run 중 5개가 검증을 통과했습니다." |
 | 10 | (PiCar 라이브 — 민서) | 아래 2장 | |
@@ -81,9 +81,13 @@ bash demo/analyze.sh    # 분석 → 대시보드 picar 워크스페이스 갱�
 | 왜 전부 POSSIBLE 인가? | 설정 파일 → 노드 관계가 평가자 제공 consumer map 에서 왔고, 파일 직접 읽기 관측 근거가 없기 때문. process binding 을 넣으면 일부 package-node 관계는 CONFIRMED 로 올라간다 (은아 보고서 §8, §11.1) |
 | hash_mismatch 는 HIGH 인데 왜 위험 등급 critical? | 심각도는 Stage 4 finding 값, 위험 등급은 Stage 5 가 도달 대상(critical interface)까지 반영한 값. 카드에 둘 다 표시 |
 | 100% 면 다 맞힌 것 아닌가? | 재검증은 양성 GT 만 포함하고, finding·run 이 독립 변조 유형이 아니다 (은아 보고서 §14-6, 7) |
+| 100% 는 모든 공개 데이터셋 결과인가? | 아니다. E2·E3 재검증 finding **12건**(화면 표 제목에 표시)에서 12/12. 런타임 근거를 보완하면 판단 유보가 해소되는지 보는 실험이라 제어 영향이 있는 사례를 대상으로 했다. 기존 평가 60% 는 그대로 (`experiments/week8/seyeon/세연_8주차_제출자료/1_지표/euna_final_revalidation_metrics.json`) |
+| 영상 배경은 트랙인가? 움직이는 사각형은? | 트랙이 아니라 TurtleBot3 World 지도(팔각형 벽·원기둥 9개). 사각형은 로봇 주변 3m 장애물 지도(local costmap, `rolling_window: true`, 3m×3m). 로봇 모델 표시는 꺼져 있어 로봇 위치는 사각형 가운데 좌표축과 초록 점(위치 추정)으로 보인다. RViz 화면이다 (`experiments/week7/seyeon/video/README.md`) |
+| 영상에서 어느 쪽이 앞섰나? | 아래가 출발, 위가 목표. 15초에 왼쪽 E1 은 이미 도착 후 복귀 중, 오른쪽 E3 는 목표까지 2.42m 남음. 첫 목표 도착 E1 14.1초, E3 43.8초 |
+| PiCar 로 변조 영향을 측정했나? | PiCar 는 실제 ROS2 패키지 변조를 SWUBOM 이 탐지하는 흐름을 보여준다. 제어 영향은 반복 측정이 가능한 Gazebo 통제 실험(E1~E5 유효 15회)에서 확인했다 |
 | 다른 SBOM 도구는? | 같은 워크스페이스에서 Syft·Trivy 는 ROS 패키지로 식별 0/40. Syft 는 빌드 산출물에서 5개를 pip 패키지로만 잡음 (`experiments/tool_comparison/`) |
 | 기존 결과가 바뀌지 않았나? | 기존 42 finding 의 상태·점수·경로 42/42 보존 (`experiments/week8/euna/docs/crg_v3_final_evaluation_report.md` §7) |
-| 근거는 믿을 수 있나? | evidence locator·원본 해시 6324/6324, 그래프-경로 일관성 312/312 (은아 보고서 §11) |
+| 근거는 믿을 수 있나? | 시연 화면(E2·E3 재검증) 기준: evidence locator·원본 해시 6324/6324, 그래프-경로 일관성 312/312 (`experiments/week8/euna/e2_e3_revalidation/docs/final_revalidation_report.md` §11). ※ 발표 슬라이드의 6,342/6,342·234/234 는 **다른 보고서**(CRG v3 최종 평가, 42 finding, `experiments/week8/euna/docs/crg_v3_final_evaluation_report.md` §8·§10) 값이다. 둘 다 맞고 대상이 다르므로 섞지 않는다 |
 | LLM 이 틀리면? | 모델 문장은 라벨로 구분하고 근거 연결을 후처리 검증. 6개 중 1개 run 은 검증 실패로 기록 |
 
 ---
@@ -97,3 +101,5 @@ bash demo/analyze.sh    # 분석 → 대시보드 picar 워크스페이스 갱�
 | 영상이 재생되지 않음 | Chrome/Edge 로 열기. 안 되면 `dashboard/public/media/E1_vs_E3_side_by_side.mp4` 를 파일로 직접 재생 |
 | `start_dashboard.sh` 가 포트 사용 중 | `PORT=4180 bash demo/start_dashboard.sh` |
 | PiCar 분석 실패 | 1장 흐름만으로 진행 (CRG v3 는 1장에 모두 있음) |
+| `baseline.sh`/`analyze.sh` 후 워크스페이스 목록에 PiCar 가 두 개 보임 | **PiCar-B Attack Demo**(`picar`, 스크립트가 갱신하는 라이브 결과)를 고른다. `picar-b` 는 9/5 정적 스냅샷(진단 3건, SCTS 0.515)이라 라이브 수치(11/28 확인: 0.713 → 0.471, `output/picar/scan_history.json`)와 다르다 |
+| `analyze.sh` 가 "src/ 또는 install/ 경로가 없습니다" | PiCar 워크스페이스가 빌드되지 않은 상태. `bash demo/restore.sh`(재빌드) 후 `bash demo/baseline.sh` → 다시 `tamper.sh` |
