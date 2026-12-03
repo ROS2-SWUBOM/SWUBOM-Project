@@ -20,8 +20,6 @@ if [[ -f output/picar/runtime_graph.json ]]; then
   echo "[analyze] 런타임 그래프 발견 -> stage5 재실행 (CONFIRMED)"
   python3 scripts/run_stage5.py --stage2 output/picar/stage2_metadata.enriched.json --findings output/picar/stage4_findings.json --output output/picar/stage5_impact.json --mode hybrid --runtime-graph output/picar/runtime_graph.json
   python3 scripts/run_stage4_5.py --stage2 output/picar/stage2_metadata.enriched.json --impact output/picar/stage5_impact.json --output output/picar/scts_report.json
-  # 대시보드·PDF 가 읽는 최종 SCTS(scts_scores.json)도 갱신된 stage5 로 다시 계산
-  python3 scripts/generate_pdf_report.py --stage2 output/picar/stage2_metadata.enriched.json --findings output/picar/stage4_findings.json --impact output/picar/stage5_impact.json --output-dir output/picar --no-pdf
 fi
 
 # 대시보드 export + PDF 3종 (이전 PDF 는 지워서, 실패 시 지난 분석의 PDF 가 남지 않게 한다)

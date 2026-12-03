@@ -313,6 +313,7 @@ bash demo/analyze.sh        # 탐지 → 대시보드 갱신 + PDF 3종 재생�
 | 영상이 재생되지 않음 | Chrome/Edge 사용. 안 되면 `dashboard/public/media/E1_vs_E3_side_by_side.mp4` 파일을 직접 재생 |
 | 포트 사용 중 | `PORT=4180 bash demo/start_dashboard.sh` |
 | PiCar 가 목록에 없음 | `bash demo/analyze.sh` 를 한 번 실행하면 **PiCar-B Attack Demo**(`picar`)가 생긴다 |
+| 화면 그대로 PDF 가 필요함 | `bash demo/pdf_now.sh` (분석 재실행 없음, 스캔 번호 그대로) |
 | PiCar PDF 버튼 비활성 | `bash demo/setup_pdf.sh` 후 `bash demo/analyze.sh` 다시 |
 | PiCar 분석 실패 | Nav2 화면 흐름만으로 진행 (CRG v3 내용은 모두 Nav2 쪽에 있음) |
 | 질문에 답이 바로 안 떠오름 | "원본 데이터로 확인해서 정확히 말씀드리겠습니다" 후 이 문서 해당 장을 연다 |

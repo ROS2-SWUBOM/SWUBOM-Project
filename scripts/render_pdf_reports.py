@@ -496,7 +496,7 @@ def build_sbom_doc(ctx: dict, opts: dict | None = None) -> str:
     vuln_kv = kv_table([
         ("⑲ Vul. DB", f"{esc(nis_items[19]['detail'])} <span class='small'>· CISA KEV: 미연동(계획) · EPSS: 미연동(계획)</span>"),
         ("⑳ Vul. Info — 제품 스캔 결과", f"CVE 매칭 <b>{cve['total_matches']}건</b> (스캔 패키지 {cve['packages_scanned']}건, 기준 {esc(kst(cve['generated_at']))}). 백엔드 판정 {status_chip(nis_items[20]['status'])} — 아래 표·범위 참조"),
-        ("ROS 컴포넌트 OSV 조회", f"{osv['packages_queried']}개 purl 조회 → 검출 <b>{osv['total_vulns_found']}건</b> ({esc(osv['queried_at'])}). {esc(osv['note'])}"),
+        ("ROS 컴포넌트 OSV 조회", f"{osv['packages_queried']}개 purl 조회 → 검출 <b>{osv['total_vulns_found']}건</b> ({esc(osv['queried_at'])}). {esc(osv['note'])}{esc(osv_scope(ctx))}"),
         ("CVE 엔진 검증 (제품 외 fixture)", f"{esc(fx['fixture'])} — {esc(fx['cases'][0]['package'])} {esc(fx['cases'][0]['version'])}: <span class='mono'>{brk(fx['cve'])}</span> 검출(TP) / {esc(fx['cases'][1]['version'])}: 미검출(TN) · precision {fx['metrics']['precision']:.2f} recall {fx['metrics']['recall']:.2f}"),
     ])
     method_kv = kv_table([
@@ -653,8 +653,10 @@ def build_security_doc(ctx: dict, opts: dict | None = None) -> str:
     bw, iw = scts["behavior_weight"], scts["impact_weight"]
     if final is None: final = bw * bt + iw * it
     risk = 1 - final
-    BANDS = {"critical": (0.70, 1.00), "high": (0.40, 0.69), "medium": (0.20, 0.39), "low": (0.01, 0.19)}
-    band = next((k for k, (lo, hi) in BANDS.items() if lo <= risk <= hi), "none")
+    # 하한 기준 판정 (대시보드 utils/sctsGrade.ts 와 같은 경계). 구간 사이 값(예: 0.392)이 none 으로 빠지지 않게 한다
+    risk_r = round(risk, 6)
+    band = ("critical" if risk_r >= 0.70 else "high" if risk_r >= 0.40 else "medium" if risk_r >= 0.20
+            else "low" if risk_r >= 0.01 else "none")
     band_ko = {"critical": "위험", "high": "높음", "medium": "주의", "low": "낮음", "none": "양호"}[band]
     band_cls = {"critical": "c-crit", "high": "c-high", "medium": "c-med", "low": "c-low", "none": "c-ok"}[band]
     band_var = {"critical": "crit", "high": "high", "medium": "med", "low": "low", "none": "ok"}[band]
@@ -756,7 +758,7 @@ def build_security_doc(ctx: dict, opts: dict | None = None) -> str:
         ("파이프라인", "Stage 1 수집(package.xml·rosdep·install/) → Stage 2 의존성 분류 → Stage 3 지표 → Stage 4 행위 진단(AST 정적 분석·allowlist) → Stage 5 도달성 분석(VD 그래프 Top-K 경로 탐색)"),
         ("도구 · 버전", f"<span class='mono'>{esc(tool['name'])} {esc(tool['version'])}</span> (vendor {esc(tool['vendor'])})"),
         ("SBOM 생성 단계", "Analyzed / CycloneDX lifecycle <span class='mono'>post-build</span>"),
-        ("취약점 DB 스냅샷", f"OSV.dev — ROS purl 40건 조회 {esc(osv['queried_at'])} · PyPI fixture 조회 {esc(kst(fx['measured_at']))} · NVD: CVE 참조용 · KEV/EPSS: 미연동"),
+        ("취약점 DB 스냅샷", f"OSV.dev — ROS purl {osv['packages_queried']}건 조회 {esc(osv['queried_at'])}{esc(osv_scope(ctx))} · PyPI fixture 조회 {esc(kst(fx['measured_at']))} · NVD: CVE 참조용 · KEV/EPSS: 미연동"),
         ("스캔 범위 · 제외", f"OSV 조회는 <span class='mono'>pkg:pypi</span> purl에 한함(<span class='mono'>pkg:deb</span> 스킵, 미고정 버전 제외). 행위 진단은 Python 소스 AST 기반. 도달성은 정적 인터페이스 그래프(런타임 관측 노드 {cov['runtime_nodes_observed']}개)."),
         ("그래프 규모", f"노드 {gs['node_count']} · 엣지 {gs['edge_count']} · 그래프 내 패키지 {cov['packages_in_graph']} · 명시적 인터페이스 엣지 <b>{cov['explicit_interface_edges']}</b> / 추론(키워드) 엣지 <b>{cov['inferred_interface_edges']}</b>"),
         ("임계 인터페이스 정의", "<span class='mono'>config/critical_interfaces.yaml</span> (profile nav2) — /cmd_vel, /cmd_vel_nav, /ackermann_cmd, /drive, /steering 등 구동 제어 topic/action, 가중치 1.0"),
@@ -868,7 +870,7 @@ def build_security_doc(ctx: dict, opts: dict | None = None) -> str:
   <colgroup><col style="width:9%"><col style="width:17%"><col style="width:11%"><col style="width:7%"><col style="width:6%"><col style="width:19%"><col style="width:6%"><col style="width:6%"><col style="width:8%"><col style="width:11%"></colgroup>
   <thead><tr><th>구분</th><th>CVE ID</th><th>컴포넌트</th><th class="num">CVSS 3.1</th><th>등급</th><th>벡터</th><th>KEV</th><th>EPSS</th><th>조치 버전</th><th>출처</th></tr></thead>
   <tbody>
-    <tr><td>{chip('실측', 'c-meas')}</td><td colspan="9" class="muted">제품 컴포넌트 매칭 {cve['total_matches']}건 (스캔 {cve['packages_scanned']}건, {esc(kst(cve['generated_at']))}). ROS purl {osv['packages_queried']}건 OSV 조회 → {osv['total_vulns_found']}건. 사유: ROS 패키지는 OSV/NVD에 미수록 — CVE 기반 도구만으로는 ROS 위협을 탐지할 수 없음을 실측한 결과이며, 이것이 4-1 행위 진단이 필요한 이유다.</td></tr>
+    <tr><td>{chip('실측', 'c-meas')}</td><td colspan="9" class="muted">제품 컴포넌트 매칭 {cve['total_matches']}건 (스캔 {cve['packages_scanned']}건, {esc(kst(cve['generated_at']))}). ROS purl {osv['packages_queried']}건 OSV 조회 → {osv['total_vulns_found']}건{esc(osv_scope(ctx))}. 사유: ROS 패키지는 OSV/NVD에 미수록 — CVE 기반 도구만으로는 ROS 위협을 탐지할 수 없음을 실측한 결과이며, 이것이 4-1 행위 진단이 필요한 이유다.</td></tr>
     <tr><td>{chip('검증용', 'c-inj')}</td><td class="mono">{brk(fx['cve'])}</td><td class="mono">PyYAML {esc(fx['cases'][0]['version'])}</td><td class="num"><b>{v31_score}</b></td><td class="t-crit">{cvss_grade_ko(v31_score)}</td><td class="mono wrap-any" style="font-size:6.6pt">{brk(v31)}</td><td class="muted">미조회</td><td class="muted">미연동</td><td class="mono">{esc(fx['cases'][1]['version'])}</td><td class="mono">OSV<br>{brk(fx_vuln['id'])}</td></tr>
   </tbody>
 </table>
@@ -1153,6 +1155,12 @@ def sources_for(source_dir: Path | None) -> dict:
             "workspace_meta": d / "workspace_meta.json",
         })
     return src
+
+
+def osv_scope(ctx: dict) -> str:
+    """ROS purl OSV 조회(osv_ros_coverage.json)는 Nav2 SBOM 기준 실측 1회분이다.
+    다른 워크스페이스 보고서에서는 이 제품의 조회 결과로 읽히지 않게 범위를 밝힌다."""
+    return " [참고: Nav2 SBOM 기준 실측 — 이 제품 조회 아님]" if ctx.get("workspace_meta") else ""
 
 
 def workspace_label(ctx: dict) -> str:

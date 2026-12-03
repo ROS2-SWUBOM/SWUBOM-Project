@@ -105,6 +105,7 @@ bash demo/analyze.sh        # 변조 탐지 → 대시보드 picar 워크스페�
 |---|---|
 | 화면이 다른 워크스페이스·영어·라이트로 열림 | 시작 주소 `/?reset&ws=nav2-e3` 다시 열기 |
 | PDF 생성 시 "미리 만든 PDF를 제공했습니다" | 정상 (실시간 API 가 꺼져 있어 `analyze.sh` 가 만들어 둔 PDF 제공. 내용은 같은 분석 결과). 실시간으로 바꾸려면 `bash demo/start_api.sh` |
+| 지금 화면 그대로 PDF 가 필요함 (분석 다시 안 돌리고) | `bash demo/pdf_now.sh` → 화면과 같은 스캔 번호·SCTS 로 PDF 3종 + 보관본 `output/picar_pdf/<시각>_scan<N>/` |
 | PiCar PDF 버튼이 비활성 | `analyze.sh` 의 PDF 단계 실패. `bash demo/setup_pdf.sh` (인터넷 필요) 후 `bash demo/analyze.sh` 다시 실행 → `PDF 3종 생성 확인` |
 | 영상이 재생되지 않음 | Chrome/Edge 로 열기. 안 되면 `dashboard/public/media/E1_vs_E3_side_by_side.mp4` 를 파일로 직접 재생 |
 | `start_dashboard.sh` 가 포트 사용 중 | `PORT=4180 bash demo/start_dashboard.sh` |
