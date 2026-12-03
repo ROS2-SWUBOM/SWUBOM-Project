@@ -16,6 +16,12 @@ python3 scripts/run_workspace_pipeline.py \
   --ws-id picar \
   --workspace "$WS" \
   --product-name "PiCar-B Attack Demo"
+if [[ -f output/picar/runtime_graph.json ]]; then
+  echo "[analyze] 런타임 그래프 발견 -> stage5 재실행 (CONFIRMED)"
+  python3 scripts/run_stage5.py --stage2 output/picar/stage2_metadata.enriched.json --findings output/picar/stage4_findings.json --output output/picar/stage5_impact.json --mode hybrid --runtime-graph output/picar/runtime_graph.json
+  python3 scripts/run_stage4_5.py --stage2 output/picar/stage2_metadata.enriched.json --impact output/picar/stage5_impact.json --output output/picar/scts_report.json
+fi
 python3 scripts/export_dashboard.py --ws picar
+python3 scripts/export_picar_crg.py
 
 echo "완료: 대시보드를 새로고침한 뒤 PiCar-B Attack Demo를 선택하세요."

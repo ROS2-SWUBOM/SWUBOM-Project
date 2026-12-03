@@ -296,28 +296,21 @@
     "productName": "Linorobot2"
   },
   {
-    "id": "picar-b",
-    "name": "picar-b",
-    "exportedAt": "2026-09-05T18:55:51",
-    "gitCommit": "86a40ff",
-    "packages": 2,
-    "components": 2,
+    "id": "picar",
+    "name": "PiCar-B Attack Demo",
+    "exportedAt": "2026-12-02T01:57:47",
+    "gitCommit": "b7c7788",
+    "packages": 1,
+    "components": 1,
     "ecosystems": {
-      "ros": 2
+      "ros": 1
     },
-    "findings": 3,
+    "findings": 2,
     "findingsBySeverity": {
-      "medium": 1,
       "high": 1,
       "critical": 1
     },
     "findingsDetail": [
-      {
-        "package": "nav2_amc1",
-        "finding": "suspicious_network_behavior",
-        "severity": "medium",
-        "confidence": 0.75
-      },
       {
         "package": "picar_b_bridge",
         "finding": "hash_mismatch",
@@ -332,11 +325,11 @@
       }
     ],
     "nisScore": 100.0,
-    "graphNodes": 25,
-    "graphEdges": 38,
-    "reachable": 2,
+    "graphNodes": 15,
+    "graphEdges": 18,
+    "reachable": 1,
     "hasDetail": true,
-    "productName": "PiCar-B"
+    "productName": "PiCar-B Attack Demo"
   },
   {
     "id": "nav2-e3",
