@@ -103,7 +103,8 @@ def main() -> int:
 
     # Stage 3 — SBOM + CVE + NIS
     cdx = out / "ros2_sbom.nis.cdx.json"
-    step("Stage 3 SBOM·NIS", [PY, ROOT / "scripts/run_stage3.py", "--input", stage2_for_sbom, "--output", cdx], env=env)
+    step("Stage 3 SBOM·NIS", [PY, ROOT / "scripts/run_stage3.py", "--input", stage2_for_sbom, "--output", cdx,
+                              "--product-name", product, "--product-version", args.product_version], env=env)
     if cdx.exists():
         shutil.copyfile(cdx, out / "ros2_sbom.enriched.cdx.json")   # export_workspace_summary 호환
 

@@ -32,6 +32,16 @@ def main(argv: list[str] | None = None) -> int:
         default=DEFAULT_OUTPUT,
         help="CycloneDX JSON output path.",
     )
+    parser.add_argument(
+        "--product-name",
+        default=None,
+        help="NIS ⑥ 제품명 (SBOM metadata.component). 생략하면 NISEnricher 기본값.",
+    )
+    parser.add_argument(
+        "--product-version",
+        default=None,
+        help="NIS 제품 버전. 생략하면 NISEnricher 기본값.",
+    )
     args = parser.parse_args(argv)
 
     input_path = _resolve_input_path(args.input)
@@ -55,7 +65,9 @@ def main(argv: list[str] | None = None) -> int:
 
     # 국정원 NIS-SBOM 기본항목(표 35) 주입 + 적합성 리포트
     output_dir = args.output.parent
-    payload = NISEnricher(serial_file=output_dir / ".nis_serial.json").enrich(
+    product = {k: v for k, v in (("product_name", args.product_name),
+                                 ("product_version", args.product_version)) if v}
+    payload = NISEnricher(serial_file=output_dir / ".nis_serial.json", **product).enrich(
         payload,
         stage2_data=stage_data,
         workspace_src=stage_data.get("workspace"),

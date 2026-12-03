@@ -1,0 +1,5 @@
+# 대시보드 PDF 리포트 (scripts/render_pdf_reports.py) + 실시간 생성 API (scripts/dashboard_api.py)
+# 설치: bash demo/setup_pdf.sh  (프로젝트 .venv 에 설치, 2026-12-03 Ubuntu 22.04 에서 검증)
+weasyprint==70.0
+fastapi==0.162.5
+uvicorn==0.54.0

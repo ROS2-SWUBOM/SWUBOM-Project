@@ -50,6 +50,22 @@ SRC = {
     "logo": ROOT / "logo" / "swubom_logo.png",
 }
 
+# output/ 은 git 미포함이라 새 노트북·오프라인 부스에는 없다 → 저장소에 커밋된 대체본으로 폴백
+SNAPSHOT_DIR = ROOT / "experiments" / "paper_metrics" / "snapshots"
+FALLBACK = {
+    "cve_validation": SNAPSHOT_DIR / "cve_validation.json",
+    "osv_cache": SNAPSHOT_DIR / "osv_pyyaml_5.3.1.json",
+    "logo": ROOT / "dashboard" / "public" / "logo-full.png",
+}
+
+
+def resolve_src(key: str, path: Path | None) -> Path | None:
+    """원래 경로가 없으면 커밋된 대체본 경로를 돌려준다."""
+    if path is not None and Path(path).exists():
+        return path
+    fb = FALLBACK.get(key)
+    return fb if fb is not None and fb.exists() else path
+
 KST = timezone(timedelta(hours=9))
 INJECTED_PREFIX = "d2_"   # 주입 fixture 패키지 접두어 (experiments/d2/fixtures)
 CIRCLED = "①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳"
@@ -282,7 +298,7 @@ def fmt_path(bp) -> str:
     return "<span class='mono' style='font-size:6.8pt'>" + brk(" → ".join(short)) + "</span>" + tail
 
 def logo_data_uri() -> str:
-    return "data:image/png;base64," + base64.b64encode(SRC["logo"].read_bytes()).decode()
+    return "data:image/png;base64," + base64.b64encode(resolve_src("logo", SRC["logo"]).read_bytes()).decode()
 
 
 def chip(text, cls):
@@ -475,7 +491,7 @@ def build_sbom_doc(ctx: dict, opts: dict | None = None) -> str:
     product_info = kv_table([
         ("⑥ Product Name", f"{esc(product['name'])} <span class='mono small'>(bom-ref {esc(product['bom-ref'])})</span>"),
         ("⑦ Product Version", esc(product["version"])),
-        ("생성 맥락 (CISA 2025 Generation Context)", f"분석 모드 정적(static) · 입력 <span class='mono'>{esc(mprops.get('ros2_sbom:source_stage', ''))}</span> · 대상 워크스페이스 <span class='mono'>~/ros2_ws</span> (Ubuntu 22.04)"),
+        ("생성 맥락 (CISA 2025 Generation Context)", f"분석 모드 정적(static) · 입력 <span class='mono'>{esc(mprops.get('ros2_sbom:source_stage', ''))}</span> · 대상 워크스페이스 <span class='mono'>{esc(workspace_label(ctx))}</span> (Ubuntu 22.04)"),
     ])
     vuln_kv = kv_table([
         ("⑲ Vul. DB", f"{esc(nis_items[19]['detail'])} <span class='small'>· CISA KEV: 미연동(계획) · EPSS: 미연동(계획)</span>"),
@@ -730,7 +746,7 @@ def build_security_doc(ctx: dict, opts: dict | None = None) -> str:
     action_rows = "".join(f"<tr><td class='mono'>{i}</td><td><b>{esc(a[1])}</b></td><td>{esc(a[2])}</td><td class='small'>{esc(a[3])}</td></tr>" for i, a in enumerate(actions, 1))
 
     cover_kv = kv_table([
-        ("대상 시스템", f"{esc(product['name'])} · {esc(product['version'])} · 워크스페이스 <span class='mono'>~/ros2_ws</span>"),
+        ("대상 시스템", f"{esc(product['name'])} · {esc(product['version'])} · 워크스페이스 <span class='mono'>{esc(workspace_label(ctx))}</span>"),
         ("분석 일시", f"<span class='mono'>{esc(impact['generated_at'])}</span> <span class='muted'>({esc(kst(impact['generated_at']))})</span>"),
         ("분석 도구 · 모드", f"<span class='mono'>{esc(tool['name'])} {esc(tool['version'])}</span> · Stage 5 <span class='mono'>{esc(impact['analysis_mode'])}</span> (정적 경로 탐색)"),
         ("진단 건수", f"총 {len(findings)}건 — 실측 스캔 {n_meas}건 · 주입 검증 {n_inj}건 · 임계 인터페이스 도달 가능 <b>{reachable}</b>건"),
@@ -1134,23 +1150,33 @@ def sources_for(source_dir: Path | None) -> dict:
             "findings_measured": d / "stage4_findings.json", "impact": d / "stage5_impact.json",
             "cve": d / "cve_findings.json", "history": d / "scan_history.json",
             "stage2": d / "stage2_metadata.enriched.json",
+            "workspace_meta": d / "workspace_meta.json",
         })
     return src
 
 
+def workspace_label(ctx: dict) -> str:
+    """보고서에 적을 대상 워크스페이스 경로 — workspace_meta.json 의 실제 경로(홈은 ~ 로), 없으면 레거시 ~/ros2_ws."""
+    ws = (ctx.get("workspace_meta") or {}).get("workspace")
+    if not ws:
+        return "~/ros2_ws"
+    home = str(Path.home())
+    return "~" + ws[len(home):] if ws == home or ws.startswith(home + "/") else ws
+
+
 def load_ctx(source_dir: Path | None = None) -> dict:
     src = sources_for(source_dir)
-    keys = ("cdx", "nis", "scts", "findings", "findings_measured", "impact", "cve", "cve_validation", "osv_ros", "osv_cache", "history", "stage2")
+    keys = ("cdx", "nis", "scts", "findings", "findings_measured", "impact", "cve", "cve_validation", "osv_ros", "osv_cache", "history", "stage2", "workspace_meta")
     ctx = {}
     for k in keys:
-        path = src.get(k)
+        path = resolve_src(k, src.get(k))
         try:
             with open(path, encoding="utf-8") as f:
                 ctx[k] = json.load(f)
         except (FileNotFoundError, TypeError):
             if k in ("history",):
                 ctx[k] = []
-            elif k in ("stage2",):
+            elif k in ("stage2", "workspace_meta"):
                 ctx[k] = None
             else:
                 raise

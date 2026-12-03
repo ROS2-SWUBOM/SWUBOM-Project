@@ -1,0 +1,47 @@
+{
+  "fixture": "pyyaml_cve_2020_14343",
+  "cve": "CVE-2020-14343",
+  "confusion": {
+    "TP": 1,
+    "TN": 1,
+    "FP": 0,
+    "FN": 0
+  },
+  "metrics": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "accuracy": 1.0,
+    "cve_id_accuracy": 1.0
+  },
+  "cases": [
+    {
+      "case": "vulnerable/requirements.txt",
+      "package": "PyYAML",
+      "version": "5.3.1",
+      "expected_vulnerable": true,
+      "detected_vulnerable": true,
+      "expected_cve": "CVE-2020-14343",
+      "detected_cves": [
+        "CVE-2020-14343"
+      ],
+      "cve_id_match": true,
+      "outcome": "TP"
+    },
+    {
+      "case": "fixed/requirements.txt",
+      "package": "PyYAML",
+      "version": "5.4",
+      "expected_vulnerable": false,
+      "detected_vulnerable": false,
+      "expected_cve": null,
+      "detected_cves": [],
+      "cve_id_match": null,
+      "outcome": "TN"
+    }
+  ],
+  "n_cases": 2,
+  "measured_at": "2026-12-03T10:10:00.642676+00:00",
+  "source": "OSV.dev",
+  "ecosystem": "PyPI"
+}

@@ -45,7 +45,8 @@ _CACHE_MAX = 64
 _LOCK = threading.Lock()
 _INFLIGHT: dict[str, threading.Event] = {}
 _FP_FILES = ("ros2_sbom.nis.cdx.json", "nis_compliance_report.json", "scts_scores.json", "stage4_findings.json",
-             "stage5_impact.json", "cve_findings.json", "stage2_metadata.enriched.json", "scan_history.json")
+             "stage5_impact.json", "cve_findings.json", "stage2_metadata.enriched.json", "scan_history.json",
+             "workspace_meta.json")
 
 
 _CODE_FILES = (ROOT / "scripts" / "render_pdf_reports.py",)

@@ -8,20 +8,21 @@
 
 ### 12/2 (화) 리허설 전
 - [ ] `main` 브랜치를 받는다 (`git switch main && git pull`). `release/final` 보다 `main` 이 최신이다 (인계 문서·카드 제목 변경 포함)
-- [ ] `bash demo/booth_setup.sh` — 의존성 설치 → 빌드 → 스모크 테스트 (인터넷 필요, 1회)
+- [ ] `bash demo/booth_setup.sh` — 의존성 설치 → 빌드 → 스모크 테스트 → PDF 엔진(`.venv`) 설치 (인터넷 필요, 1회)
 - [ ] PiCar 파트(민서): `~/picar_ros2_ws` 가 빌드된 노트북에서 `demo/baseline.sh` 까지 실행해 둔다
 - [ ] 영상 재생 확인: Chrome 또는 Edge 에서 "영향 경로 분석 → 주행 측정 (Gazebo 시뮬레이션) → 주행 영상" 펼쳐 재생 (H.264)
 
 ### 12/3 (수) 부스 설치
 - [ ] 같은 노트북에서 `bash demo/booth_setup.sh` 다시 실행해 "스모크 테스트 전체 통과" 확인
-- [ ] 와이파이를 끈 상태에서 `bash demo/start_dashboard.sh` → 아래 시작 주소가 열리는지 확인
+- [ ] 와이파이를 끈 상태에서 `bash demo/start_dashboard.sh` → 아래 시작 주소가 열리는지 확인. 첫 줄에 `PDF API: 시작 (:8000…)` 이 보여야 한다 (실시간 PDF 생성)
+- [ ] PiCar 노트북에서 `bash demo/analyze.sh` 마지막에 **`[analyze] PDF 3종 생성 확인`** 이 나오는지 확인 (경고 배너가 나오면 `bash demo/setup_pdf.sh` 후 다시)
 - [ ] 브라우저 확대 100%, 전체 화면(F11), 알림 끄기
 
 ### 시연 직전 (매 회)
-1. `bash demo/start_dashboard.sh` (이미 떠 있으면 생략)
+1. `bash demo/start_dashboard.sh` (이미 떠 있으면 생략). 대시보드와 PDF API 를 함께 띄우고, `analyze.sh` 결과가 새로고침만으로 반영된다. 다른 기기에서 열 때는 `--host`
 2. 시작 주소 열기: **`http://localhost:4173/?reset&ws=nav2-e3`**
    → 이전 관람객이 바꾼 워크스페이스·언어·테마가 지워지고 "Nav2 · E3 변조 재검증"·한국어·다크로 시작한다
-3. PiCar 라이브를 할 차례면 PiCar 워크스페이스를 `demo/restore.sh` → `demo/baseline.sh` 로 정상 상태로 되돌려 둔다
+3. PiCar 라이브를 할 차례면 `bash demo/restore_fast.sh` → 브리지 재시작 → `bash demo/analyze.sh` 로 정상 상태로 되돌려 둔다
 
 ---
 
@@ -46,17 +47,23 @@
 
 ## 2. PiCar 라이브 (민서, 약 2분)
 
-이 VM 에서 11/28 에 끝까지 실행해 확인했다 (진단 1 → 3건, SCTS 0.71 → 0.47).
+실행 순서와 멘트는 민서 런북(`feature/picar-attack-demo` 병합분)을 따른다. 요지:
 
 ```bash
-bash demo/tamper.sh     # picar_b_bridge 파일 내용만 변경 (이름·버전 그대로)
-bash demo/analyze.sh    # 분석 → 대시보드 picar 워크스페이스 갱신 (수 초)
+bash demo/restore_fast.sh   # 정상 bridge.py 로 복구 (재빌드 없음, 수 초)
+#  → 브리지 재시작
+bash demo/analyze.sh        # 정상 상태 분석
+bash demo/tamper.sh         # picar_b_bridge 파일 내용만 변경 (이름·버전 그대로, 5초 후 가속하는 시한식 변조)
+#  → 브리지 재시작
+bash demo/analyze.sh        # 변조 탐지 → 대시보드 picar 워크스페이스 갱신 + PDF 3종 재생성 (약 6초)
 ```
 1. 대시보드 상단 워크스페이스 선택 → **PiCar-B Attack Demo** → 새로고침
-2. 종합 현황: 진단 3건(Critical 1), SCTS 하락, 조치 카드 `picar_b_bridge … · modified known package / hash mismatch`
-3. 끝나면 `bash demo/restore.sh` (재빌드) → 다음 회차 전에 `bash demo/baseline.sh`
+2. 종합 현황: 진단 증가(Critical 포함), SCTS 하락, 조치 카드 `picar_b_bridge … · modified known package / hash mismatch`
+3. 영향 경로: PiCar 도 CRG 근거 상태(CONFIRMED / POSSIBLE)가 표시된다 (`export_picar_crg.py`). `output/picar/runtime_graph.json` 이 있으면 런타임 근거로 확정
+4. **리포트 → PDF 생성**: 방금 분석한 결과로 PDF 를 즉석 생성한다 ("실시간 생성 완료 · Np"). 표지에 `PiCar-B Attack Demo` · `~/picar_ros2_ws`, 보안 보고서에 "이전 스캔 → 현재" SCTS
+5. 끝나면 `bash demo/restore_fast.sh` → 브리지 재시작 → `bash demo/analyze.sh`
 
-- PiCar 의 영향 경로 화면은 **예시 그래프**("예시" 표시)다. PiCar 분석 결과는 CRG v2 형식이라 근거 상태가 없다. → PiCar 에서는 영향 경로 화면으로 가지 말고, CRG v3 는 1장 4~6번으로 보여준다.
+- SCTS 값은 **그날 실행한 노트북의 화면 값**을 말한다. 워크스페이스 구성에 따라 달라진다 (12/3 세연 VM: 0.713 → 0.471, 진단 1 → 3건 / 민서 문서: 1.00 → 0.14).
 - `analyze.sh` 는 다른 워크스페이스 목록을 바꾸지 않는다 (11/28 수정).
 
 ---
@@ -97,9 +104,11 @@ bash demo/analyze.sh    # 분석 → 대시보드 picar 워크스페이스 갱�
 | 증상 | 조치 |
 |---|---|
 | 화면이 다른 워크스페이스·영어·라이트로 열림 | 시작 주소 `/?reset&ws=nav2-e3` 다시 열기 |
-| PDF 생성 시 "미리 만든 PDF를 제공했습니다" | 정상 (실시간 API 없이 미리 만든 PDF 제공) |
+| PDF 생성 시 "미리 만든 PDF를 제공했습니다" | 정상 (실시간 API 가 꺼져 있어 `analyze.sh` 가 만들어 둔 PDF 제공. 내용은 같은 분석 결과). 실시간으로 바꾸려면 `bash demo/start_api.sh` |
+| PiCar PDF 버튼이 비활성 | `analyze.sh` 의 PDF 단계 실패. `bash demo/setup_pdf.sh` (인터넷 필요) 후 `bash demo/analyze.sh` 다시 실행 → `PDF 3종 생성 확인` |
 | 영상이 재생되지 않음 | Chrome/Edge 로 열기. 안 되면 `dashboard/public/media/E1_vs_E3_side_by_side.mp4` 를 파일로 직접 재생 |
 | `start_dashboard.sh` 가 포트 사용 중 | `PORT=4180 bash demo/start_dashboard.sh` |
 | PiCar 분석 실패 | 1장 흐름만으로 진행 (CRG v3 는 1장에 모두 있음) |
-| `baseline.sh`/`analyze.sh` 후 워크스페이스 목록에 PiCar 가 두 개 보임 | **PiCar-B Attack Demo**(`picar`, 스크립트가 갱신하는 라이브 결과)를 고른다. `picar-b` 는 9/5 정적 스냅샷(진단 3건, SCTS 0.515)이라 라이브 수치(11/28 확인: 0.713 → 0.471, `output/picar/scan_history.json`)와 다르다 |
-| `analyze.sh` 가 "src/ 또는 install/ 경로가 없습니다" | PiCar 워크스페이스가 빌드되지 않은 상태. `bash demo/restore.sh`(재빌드) 후 `bash demo/baseline.sh` → 다시 `tamper.sh` |
+| 워크스페이스 목록에서 PiCar 를 못 찾음 | **PiCar-B Attack Demo**(`picar`)는 `analyze.sh` 를 한 번 실행해야 생긴다 (예전 정적 스냅샷 `picar-b` 는 12/3 병합으로 목록에서 빠짐) |
+| `analyze.sh` 가 "src/ 또는 install/ 경로가 없습니다" | PiCar 워크스페이스가 빌드되지 않은 상태. `bash demo/restore.sh`(재빌드) 후 `bash demo/analyze.sh` |
+| `restore_fast.sh` 가 "원본 백업이 없습니다" | 아직 변조한 적 없는 상태(백업은 `tamper.sh` 가 처음 만듦). 이미 정상이므로 그대로 `analyze.sh` |

@@ -17,6 +17,13 @@ python3 scripts/run_workspace_pipeline.py \
   --workspace "$WS" \
   --product-name "PiCar-B Attack Demo" \
   --write-baseline
-python3 scripts/export_dashboard.py --ws picar
+source "$ROOT/demo/lib_pdf.sh"
+rm -f dashboard/public/reports/picar/*.pdf dashboard/public/reports/picar/index.json dashboard/public/data/ws/picar/reports.json
+if PDFPY="$(pdf_python "$ROOT")"; then
+  "$PDFPY" scripts/export_dashboard.py --ws picar --pdf
+else
+  echo "[baseline] ⚠ weasyprint 없음 — PDF 생략 (bash demo/setup_pdf.sh 를 먼저 실행)" >&2
+  python3 scripts/export_dashboard.py --ws picar
+fi
 
 echo "정상 baseline 완료: 대시보드에서 PiCar-B Attack Demo를 선택할 수 있습니다."

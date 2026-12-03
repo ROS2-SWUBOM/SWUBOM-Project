@@ -276,25 +276,29 @@ PiCar-B 시연 진행·실물 설명은 **민서 담당**. 아래는 은아가 �
 
 - 실물 PiCar-B 에서 `/cmd_vel` 주행과 비상정지 확인: 민서 8/31 커밋(`86b5068`) 기록. 주행 로그·영상 파일은 저장소에 없으므로 실물 주행은 민서가 설명한다.
 
-### 부스 시연 흐름 (로봇을 움직이지 않고 "탐지"를 보여줌)
+### 부스 시연 흐름 (12/3 민서 `feature/picar-attack-demo` 병합 기준, 실물 주행 포함)
 
 ```bash
-bash demo/baseline.sh   # 정상 상태 기록 → 대시보드 "PiCar-B Attack Demo"
-bash demo/tamper.sh     # 설치된 bridge.py 끝에 주석 1줄 추가 (패키지 이름·버전 그대로, 해시만 바뀜)
-bash demo/analyze.sh    # 파이프라인 전체 실행 → 대시보드 갱신 (수 초)
-bash demo/restore.sh    # 재빌드로 원상복구 (다음 회차 전 baseline.sh)
+bash demo/restore_fast.sh   # 정상 bridge.py 로 복구 (재빌드 없음) → 브리지 재시작
+bash demo/analyze.sh        # 정상 상태 분석
+bash demo/tamper.sh         # 설치된 bridge.py 에 시한식 변조 (같은 /cmd_vel 입력인데 5초 뒤부터 스스로 가속). 이름·버전 그대로
+#  → 브리지 재시작 → 로봇 폭주, 비상정지
+bash demo/analyze.sh        # 탐지 → 대시보드 갱신 + PDF 3종 재생성
 ```
 
-| 시점 (11/28 확인) | 진단 | Critical | SCTS | 근거 |
-|---|---:|---:|---:|---|
-| 정상 baseline | 1 (`nav2_amc1` 위장 패키지의 의심 네트워크 패턴) | 0 | 0.713 | `output/picar/scan_history.json` (git 미포함 로컬 산출물, `analyze.sh` 실행 시 생성) |
-| 변조 후 | 3 (+ `hash_mismatch`, `modified_known_package`) | 1 | 0.471 | 같은 파일 |
+| 시점 (12/3 세연 VM 재실행) | 진단 | Critical | SCTS |
+|---|---:|---:|---:|
+| 정상 | 1 (`nav2_amc1` 위장 패키지의 의심 네트워크 패턴) | 0 | 0.713 |
+| 변조 후 | 3 (+ `hash_mismatch`, `modified_known_package`) | 1 | 0.471 |
+
+- SCTS 는 노트북의 PiCar 워크스페이스 구성에 따라 다르다 (민서 문서: 1.00 → 0.14). **발표 때는 그날 화면 값을 말한다.**
+- 실행 순서·멘트·실물 조작은 민서 런북이 기준이다.
 
 ### 할 수 있는 말 / 하지 않을 말
 
 | 이렇게 말하기 | 하지 않을 말 |
 |---|---|
-| "PiCar 에서는 실제 ROS 2 패키지 파일이 바뀌면, 이름·버전이 그대로여도 SWUBOM 이 탐지하는 흐름을 보여드립니다." | "PiCar 실물에서 변조로 동작이 바뀌는 것을 측정했다" (측정한 적 없음) |
+| "PiCar 에서는 실제 ROS 2 패키지 파일이 바뀌면, 이름·버전이 그대로여도 SWUBOM 이 탐지하는 흐름을 보여드립니다." | "PiCar 실물에서 변조 영향을 반복 측정했다" (실물은 시연, 반복 측정은 Gazebo) |
 | "제어에 미치는 영향은 반복 측정이 가능한 Gazebo 통제 실험에서 확인했습니다." | "실물 로봇에서 70% 감속을 확인했다" |
 
 ---
@@ -308,7 +312,8 @@ bash demo/restore.sh    # 재빌드로 원상복구 (다음 회차 전 baseline.
 | 다른 워크스페이스·영어·라이트 화면으로 열림 | `http://localhost:4173/?reset&ws=nav2-e3` 다시 열기 |
 | 영상이 재생되지 않음 | Chrome/Edge 사용. 안 되면 `dashboard/public/media/E1_vs_E3_side_by_side.mp4` 파일을 직접 재생 |
 | 포트 사용 중 | `PORT=4180 bash demo/start_dashboard.sh` |
-| PiCar 가 목록에 두 개 | **PiCar-B Attack Demo**(라이브, `picar`)를 고른다. `picar-b` 는 9/5 정적 스냅샷(SCTS 0.515) |
+| PiCar 가 목록에 없음 | `bash demo/analyze.sh` 를 한 번 실행하면 **PiCar-B Attack Demo**(`picar`)가 생긴다 |
+| PiCar PDF 버튼 비활성 | `bash demo/setup_pdf.sh` 후 `bash demo/analyze.sh` 다시 |
 | PiCar 분석 실패 | Nav2 화면 흐름만으로 진행 (CRG v3 내용은 모두 Nav2 쪽에 있음) |
 | 질문에 답이 바로 안 떠오름 | "원본 데이터로 확인해서 정확히 말씀드리겠습니다" 후 이 문서 해당 장을 연다 |
 
